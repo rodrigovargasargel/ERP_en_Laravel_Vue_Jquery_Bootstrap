@@ -1,0 +1,11 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class mantenedor_tipo_cliente extends Model
+{
+    protected $table = 'mantenedor_tipo_cliente';
+    public $timestamps = false;
+}
