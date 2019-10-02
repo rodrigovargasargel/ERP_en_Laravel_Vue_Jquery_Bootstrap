@@ -31,7 +31,9 @@
             </li>
             <li>
 
+
                 <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-user"></i> <span class="nav-label">Bodega</span> </a>
+
             </li>
             <li>
 
