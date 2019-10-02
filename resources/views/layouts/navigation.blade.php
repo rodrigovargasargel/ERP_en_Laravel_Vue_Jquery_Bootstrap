@@ -33,6 +33,10 @@
 
                 <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-user"></i> <span class="nav-label">Bodega</span> </a>
             </li>
+            <li>
+
+                <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"></i> <span class="nav-label">Proveedores</span> </a>
+            </li>
         </ul>
 
     </div>
