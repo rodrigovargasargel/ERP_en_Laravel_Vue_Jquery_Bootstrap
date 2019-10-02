@@ -29,6 +29,10 @@
 
                 <a href="{{ url('/cliente') }}"><i class="fa fa-user"></i> <span class="nav-label">Cliente</span> </a>
             </li>
+            <li>
+
+                <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-user"></i> <span class="nav-label">Bodegas</span> </a>
+            </li>
         </ul>
 
     </div>
