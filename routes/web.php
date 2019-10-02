@@ -1,4 +1,4 @@
-<?php
+p<?php
 
 /*
 |--------------------------------------------------------------------------
@@ -10,6 +10,7 @@
 | to using a Closure or controller method. Build something great!
 |
 */
+///mantenedores/bodegas_editar/
 Route::get('/', function () {
     return view('welcome');
 });
@@ -21,3 +22,10 @@ Auth::routes();
 
 Route::get('/home', 'HomeController@index')->name('home');
 Route::get('/cliente', 'ClienteController@showClase')->name('cliente');
+Route::get('/mantenedores/bodegas', 'mantenedor_bodegaController@show')->name('mantenedores/bodegas');
+Route::get('/mantenedores/bodegas_nuevo', 'mantenedor_bodegaController@nuevo')->name('mantenedores/bodegas_nuevo');
+Route::post('/mantenedores/bodegas_guardar', 'mantenedor_bodegaController@guardar')->name('mantenedores/bodegas_guardar');
+Route::get('/mantenedores/bodegas_editar/{id}', 'mantenedor_bodegaController@editar')->name('mantenedores/bodegas_editar/');
+Route::post('/mantenedores/bodegas_modificar', 'mantenedor_bodegaController@modificar')->name('mantenedores/bodegas_modificar');
+Route::get('/mantenedores/bodegas_eliminar/{id}', 'mantenedor_bodegaController@eliminar')->name('mantenedores/bodegas_eliminar/');
+
