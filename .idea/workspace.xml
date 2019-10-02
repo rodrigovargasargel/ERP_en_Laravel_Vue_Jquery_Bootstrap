@@ -12,29 +12,6 @@
   <component name="ExecutionTargetManager" SELECTED_TARGET="default_target" />
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
-      <file leaf-file-name="controller.js" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/public/js/clientes/controller.js">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="93">
-              <caret line="177" column="125" lean-forward="true" selection-start-line="177" selection-start-column="125" selection-end-line="177" selection-end-column="125" />
-              <folding>
-                <marker date="1569932484435" expanded="true" signature="6859:6893" ph="..." />
-                <marker date="1569932484435" expanded="true" signature="7095:7129" ph="..." />
-                <marker date="1569932484435" expanded="true" signature="13208:13242" ph="..." />
-                <marker date="1569932484435" expanded="true" signature="14249:14283" ph="..." />
-                <marker date="1569932484435" expanded="true" signature="15820:15868" ph="..." />
-                <marker date="1569932484435" expanded="true" signature="18757:18791" ph="..." />
-                <marker date="1569932484435" expanded="true" signature="21223:21257" ph="..." />
-                <marker date="1569932484435" expanded="true" signature="23342:23376" ph="..." />
-                <marker date="1569932484435" expanded="true" signature="25017:25051" ph="..." />
-                <marker date="1569932484435" expanded="true" signature="50438:50472" ph="..." />
-                <marker date="1569932484435" expanded="true" signature="52005:52039" ph="..." />
-                <marker date="1569932484435" expanded="true" signature="54165:54199" ph="..." />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
       <file leaf-file-name="tipolistModal.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/public/ajax/cliente/tipolistModal.php">
           <provider selected="true" editor-type-id="text-editor">
@@ -62,7 +39,7 @@
       <file leaf-file-name="dataCliente.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/public/ajax/cliente/dataCliente.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-907">
+            <state relative-caret-position="391">
               <caret line="23" column="55" lean-forward="true" selection-start-line="23" selection-start-column="55" selection-end-line="23" selection-end-column="55" />
               <folding>
                 <marker date="1569532942341" expanded="true" signature="146:281" ph="SELECT id, r... personaempresa" />
@@ -107,7 +84,7 @@
       <file leaf-file-name="Method.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/public/methods/Method.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="280">
+            <state relative-caret-position="4726">
               <caret line="278" column="86" lean-forward="false" selection-start-line="278" selection-start-column="66" selection-end-line="278" selection-end-column="86" />
               <folding>
                 <marker date="1569871103379" expanded="true" signature="1244:1403" ph="INSERT INTO log_query... " />
@@ -150,10 +127,10 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="controller.js" pinned="false" current-in-tab="true">
+      <file leaf-file-name="controller.js" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/public/js/servicios/controller.js">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-629">
+            <state relative-caret-position="1547">
               <caret line="656" column="41" lean-forward="true" selection-start-line="656" selection-start-column="41" selection-end-line="656" selection-end-column="41" />
               <folding>
                 <marker date="1569944598558" expanded="true" signature="3690:3724" ph="..." />
@@ -163,6 +140,16 @@
                 <marker date="1569944598558" expanded="true" signature="40853:40887" ph="..." />
                 <marker date="1569944598558" expanded="true" signature="46330:46364" ph="..." />
               </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name=".env" pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/.env">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="221">
+              <caret line="13" column="12" lean-forward="true" selection-start-line="13" selection-start-column="12" selection-end-line="13" selection-end-column="12" />
+              <folding />
             </state>
           </provider>
         </entry>
@@ -182,7 +169,7 @@
       <file leaf-file-name="bootstrap.js" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/public/js/bootstrap.js">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="618">
+            <state relative-caret-position="578">
               <caret line="38" column="41" lean-forward="true" selection-start-line="38" selection-start-column="41" selection-end-line="38" selection-end-column="41" />
               <folding>
                 <element signature="n#!!doc" expanded="true" />
@@ -225,13 +212,15 @@
       <find>DataTables_Table_1_length</find>
     </findStrings>
   </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
   <component name="IdeDocumentHistory">
     <option name="CHANGED_PATHS">
       <list>
         <option value="$PROJECT_DIR$/vendor/laravel/framework/src/Illuminate/Foundation/Auth/AuthenticatesUsers.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/Auth/LoginController.php" />
         <option value="$PROJECT_DIR$/vendor/laravel/framework/src/Illuminate/Auth/Authenticatable.php" />
-        <option value="$PROJECT_DIR$/.env" />
         <option value="$PROJECT_DIR$/app/User.php" />
         <option value="$PROJECT_DIR$/resources/views/auth/register.blade.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/Auth/RegisterController.php" />
@@ -268,6 +257,7 @@
         <option value="$PROJECT_DIR$/public/ajax/cliente/tipolistModal.php" />
         <option value="$PROJECT_DIR$/public/ajax/cliente/listArriendoEquipos.php" />
         <option value="$PROJECT_DIR$/public/js/servicios/controller.js" />
+        <option value="$PROJECT_DIR$/.env" />
       </list>
     </option>
   </component>
@@ -304,161 +294,27 @@
       <foldersAlwaysOnTop value="true" />
     </navigator>
     <panes>
-      <pane id="Scope" />
       <pane id="Scratches" />
       <pane id="ProjectPane">
         <subPane>
           <PATH>
             <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
+              <option name="myItemId" value="teledata_erp" />
               <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.ProjectViewProjectNode" />
             </PATH_ELEMENT>
             <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
-              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.ProjectViewProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="resources" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="views" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
-              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.ProjectViewProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="resources" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="views" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="clientes" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
-              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.ProjectViewProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="resources" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="views" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="clientes" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="resumen" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
-              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.ProjectViewProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="resources" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
-              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.ProjectViewProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="public" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
-              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.ProjectViewProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="public" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="ajax" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
-              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.ProjectViewProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="test6" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="public" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="ajax" />
-              <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="cliente" />
+              <option name="myItemId" value="teledata_erp" />
               <option name="myItemType" value="com.jetbrains.php.projectView.PhpTreeStructureProvider$1" />
             </PATH_ELEMENT>
           </PATH>
         </subPane>
       </pane>
+      <pane id="Scope" />
     </panes>
   </component>
   <component name="PropertiesComponent">
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/../Teledata" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
     <property name="SearchEverywhereHistoryKey" value="agregarDatosTecnicos&#9;null&#9;null&#10;listDatosTecnicos&#9;null&#9;null&#10;servicios/con&#9;FILE&#9;file://C:/laragon/www/test6/public/js/servicios/controller.js" />
   </component>
   <component name="RecentsManager">
@@ -564,23 +420,24 @@
       <workItem from="1569351126616" duration="7191000" />
       <workItem from="1569411876479" duration="46850000" />
       <workItem from="1569844373210" duration="21942000" />
+      <workItem from="1570018285284" duration="29000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="75983000" />
+    <option name="totallyTimeSpent" value="76012000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="-8" y="-8" width="1936" height="1056" extended-state="0" />
+    <editor active="true" />
     <layout>
       <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.15260416" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
       <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
       <window_info id="Event Log" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="7" side_tool="true" content_ui="tabs" />
       <window_info id="Database" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
-      <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32980973" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
-      <window_info id="Version Control" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="false" weight="0.33" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
-      <window_info id="Run" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
+      <window_info id="Version Control" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
       <window_info id="npm" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="2" side_tool="true" content_ui="tabs" />
+      <window_info id="Run" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
       <window_info id="Structure" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
       <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
       <window_info id="Favorites" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="2" side_tool="true" content_ui="tabs" />
@@ -590,6 +447,7 @@
       <window_info id="Commander" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
       <window_info id="Inspection" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="5" side_tool="false" content_ui="tabs" />
       <window_info id="Hierarchy" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="2" side_tool="false" content_ui="combo" />
+      <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32980973" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
       <window_info id="Ant Build" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
     </layout>
   </component>
@@ -606,7 +464,6 @@
     <watches-manager />
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/app/settings_mysql.php" />
     <entry file="file://$PROJECT_DIR$/app/methods.php" />
     <entry file="file://$PROJECT_DIR$/resources/views/clientes/formContactos.blade.php">
       <provider selected="true" editor-type-id="text-editor">
@@ -619,7 +476,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="187">
           <caret line="11" column="3" lean-forward="false" selection-start-line="11" selection-start-column="3" selection-end-line="11" selection-end-column="3" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -676,9 +532,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="255">
           <caret line="15" column="56" lean-forward="true" selection-start-line="15" selection-start-column="56" selection-end-line="15" selection-end-column="56" />
-          <folding>
-            <marker date="1569520660792" expanded="true" signature="153:191" ph="SELECT * FRO... regiones" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -686,9 +539,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="340">
           <caret line="20" column="3" lean-forward="true" selection-start-line="20" selection-start-column="3" selection-end-line="20" selection-end-column="3" />
-          <folding>
-            <marker date="1569527626368" expanded="true" signature="122:167" ph="SELECT nombr... giros" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -696,9 +546,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="34">
           <caret line="2" column="4" lean-forward="true" selection-start-line="2" selection-start-column="4" selection-end-line="2" selection-end-column="45" />
-          <folding>
-            <marker date="1569527485369" expanded="true" signature="122:221" ph="SELECT id, n... mantenedor_tipo_pago_bsale" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -706,9 +553,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="34">
           <caret line="2" column="0" lean-forward="false" selection-start-line="2" selection-start-column="0" selection-end-line="2" selection-end-column="41" />
-          <folding>
-            <marker date="1569523071483" expanded="true" signature="156:352" ph="SELECT ciuda... ciudades" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -716,12 +560,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="17">
           <caret line="1" column="59" lean-forward="true" selection-start-line="1" selection-start-column="4" selection-end-line="1" selection-end-column="59" />
-          <folding>
-            <marker date="1565103436000" expanded="true" signature="1521:2067" ph="INSERT INTO personaempresa... " />
-            <marker date="1565103436000" expanded="true" signature="2322:2546" ph="INSERT INTO contactos... " />
-            <marker date="1565103436000" expanded="true" signature="2423:2498" ph="SELECT id FR... mantenedor_tipo_contacto" />
-            <marker date="1565103436000" expanded="true" signature="2601:2654" ph="SELECT count... personaempresa" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -729,9 +567,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="51">
           <caret line="3" column="45" lean-forward="false" selection-start-line="3" selection-start-column="4" selection-end-line="3" selection-end-column="45" />
-          <folding>
-            <marker date="1569514676751" expanded="true" signature="85:418" ph="SELECT c.id,... contactos" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -739,9 +574,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="34">
           <caret line="2" column="45" lean-forward="false" selection-start-line="2" selection-start-column="4" selection-end-line="2" selection-end-column="45" />
-          <folding>
-            <marker date="1569528114997" expanded="true" signature="122:160" ph="SELECT * FRO... mantenedor_tipo_contacto" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -749,9 +581,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="34">
           <caret line="2" column="4" lean-forward="false" selection-start-line="2" selection-start-column="4" selection-end-line="2" selection-end-column="45" />
-          <folding>
-            <marker date="1569530410880" expanded="true" signature="122:188" ph="SELECT * FRO... personaempresa" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -759,7 +588,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="136">
           <caret line="8" column="6" lean-forward="false" selection-start-line="8" selection-start-column="6" selection-end-line="8" selection-end-column="6" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -767,7 +595,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="1139">
           <caret line="67" column="0" lean-forward="false" selection-start-line="67" selection-start-column="0" selection-end-line="67" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -775,7 +602,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="153">
           <caret line="11" column="34" lean-forward="false" selection-start-line="11" selection-start-column="4" selection-end-line="11" selection-end-column="34" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -783,7 +609,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="68">
           <caret line="4" column="4" lean-forward="false" selection-start-line="4" selection-start-column="4" selection-end-line="4" selection-end-column="4" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -791,7 +616,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="34">
           <caret line="2" column="0" lean-forward="false" selection-start-line="2" selection-start-column="0" selection-end-line="2" selection-end-column="31" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -799,7 +623,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="0">
           <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -807,7 +630,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="1173">
           <caret line="73" column="0" lean-forward="false" selection-start-line="73" selection-start-column="0" selection-end-line="73" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -815,7 +637,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="544">
           <caret line="32" column="0" lean-forward="true" selection-start-line="32" selection-start-column="0" selection-end-line="32" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -823,12 +644,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="572">
           <caret line="102" column="0" lean-forward="true" selection-start-line="102" selection-start-column="0" selection-end-line="102" selection-end-column="0" />
-          <folding>
-            <element signature="e#40#62#0#PHP" expanded="true" />
-            <marker date="1569532580593" expanded="true" signature="608:708" ph="INSERT INTO clase_clientes... " />
-            <marker date="1569532580593" expanded="true" signature="1764:1888" ph="UPDATE `clas... " />
-            <marker date="1569532580593" expanded="true" signature="2681:2734" ph="DELETE from " />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -836,7 +651,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="697">
           <caret line="42" column="5" lean-forward="false" selection-start-line="39" selection-start-column="4" selection-end-line="42" selection-end-column="5" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -844,7 +658,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="272">
           <caret line="16" column="37" lean-forward="false" selection-start-line="16" selection-start-column="36" selection-end-line="16" selection-end-column="37" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -852,10 +665,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="374">
           <caret line="22" column="23" lean-forward="false" selection-start-line="22" selection-start-column="23" selection-end-line="22" selection-end-column="23" />
-          <folding>
-            <marker date="1569530269872" expanded="true" signature="125:446" ph="SELECT id AS... personaempresa" />
-            <marker date="1569530269872" expanded="true" signature="277:372" ph="SELECT COUNT... servicios" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -863,7 +672,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="187">
           <caret line="11" column="3" lean-forward="true" selection-start-line="11" selection-start-column="3" selection-end-line="11" selection-end-column="3" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -871,7 +679,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="272">
           <caret line="16" column="38" lean-forward="false" selection-start-line="16" selection-start-column="38" selection-end-line="16" selection-end-column="38" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -879,7 +686,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="0">
           <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -887,7 +693,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="425">
           <caret line="37" column="72" lean-forward="false" selection-start-line="37" selection-start-column="72" selection-end-line="37" selection-end-column="72" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -895,7 +700,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="513">
           <caret line="232" column="56" lean-forward="true" selection-start-line="232" selection-start-column="56" selection-end-line="232" selection-end-column="56" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -903,10 +707,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="697">
           <caret line="44" column="0" lean-forward="true" selection-start-line="44" selection-start-column="0" selection-end-line="44" selection-end-column="0" />
-          <folding>
-            <element signature="n#style#0;n#div#0;n#form#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#div#2;n#div#0;n#div#0;n#div#0;n#form#0;n#!!top" expanded="true" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -914,9 +714,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="578">
           <caret line="34" column="3" lean-forward="true" selection-start-line="34" selection-start-column="3" selection-end-line="34" selection-end-column="3" />
-          <folding>
-            <marker date="1569872520132" expanded="true" signature="226:1682" ph="SELECT servi... servicios" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -924,43 +721,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-11934">
           <caret line="30" column="59" lean-forward="true" selection-start-line="30" selection-start-column="59" selection-end-line="30" selection-end-column="59" />
-          <folding>
-            <marker date="1569871103379" expanded="true" signature="1244:1403" ph="INSERT INTO log_query... " />
-            <marker date="1569871103379" expanded="true" signature="1618:1764" ph="INSERT INTO log_query... " />
-            <marker date="1569871103379" expanded="true" signature="5539:5616" ph="SELECT * FRO... servicios" />
-            <marker date="1569871103379" expanded="true" signature="5792:5868" ph="SELECT * FRO... facturas" />
-            <marker date="1569871103379" expanded="true" signature="6448:6683" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="8364:8518" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="9895:10055" ph="..." />
-            <marker date="1569871103379" expanded="false" signature="9914:9933" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="11635:11789" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="13793:14212" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="15259:15585" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="17044:17103" ph="SELECT * FRO... facturas_detalle" />
-            <marker date="1569871103379" expanded="true" signature="17500:18029" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="18578:18699" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="18594:18699" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="18608:18699" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="18623:18699" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="19094:19111" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="20520:20538" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="20606:20921" ph="..." />
-            <marker date="1569871103379" expanded="false" signature="20627:20645" ph="..." />
-            <marker date="1569871103379" expanded="false" signature="20780:20798" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="21935:21998" ph="SELECT token... variables_globales" />
-            <marker date="1569871103379" expanded="true" signature="23708:23771" ph="SELECT token... variables_globales" />
-            <marker date="1569871103379" expanded="true" signature="24865:24928" ph="SELECT token... variables_globales" />
-            <marker date="1569871103379" expanded="true" signature="27177:27324" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="27845:28328" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="27856:28271" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="27970:28259" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="28282:28317" ph="..." />
-            <marker date="1569871103379" expanded="true" signature="49593:49623" ph="SELECT * FRO... api_verify_email" />
-            <marker date="1569871103379" expanded="true" signature="52058:52149" ph="UPDATE usuar... " />
-            <marker date="1569871103379" expanded="true" signature="52497:52566" ph="SELECT estad... usuarios" />
-            <marker date="1569871103379" expanded="true" signature="53027:53130" ph="UPDATE usuar... " />
-            <marker date="1569871103379" expanded="true" signature="53488:53581" ph="SELECT tiemp... usuarios" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -968,28 +728,13 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-1479">
           <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding>
-            <marker date="1566316324000" expanded="true" signature="172:240" ph="SELECT Codig... servicios" />
-            <marker date="1566316324000" expanded="true" signature="531:583" ph="SELECT dv FR... personaempresa" />
-            <marker date="1566316324000" expanded="true" signature="719:791" ph="SELECT codig... mantenedor_tipo_factura" />
-            <marker date="1566316324000" expanded="true" signature="4011:5332" ph="INSERT INTO servicios... " />
-            <marker date="1566316324000" expanded="true" signature="5355:6560" ph="INSERT INTO servicios... " />
-            <marker date="1566316324000" expanded="true" signature="7103:7308" ph="INSERT INTO arriendo_equipos_datos... " />
-            <marker date="1566316324000" expanded="true" signature="8016:8216" ph="INSERT INTO servicio_internet... " />
-            <marker date="1566316324000" expanded="true" signature="8484:8635" ph="INSERT INTO mensualidad_puertos_publicos... " />
-            <marker date="1566316324000" expanded="true" signature="8708:8859" ph="INSERT INTO mensualidad_direccion_ip_fija... " />
-            <marker date="1566316324000" expanded="true" signature="8932:9087" ph="INSERT INTO mantencion_red... " />
-            <marker date="1566316324000" expanded="true" signature="9160:9300" ph="INSERT INTO trafico_generado... " />
-            <marker date="1566316324000" expanded="true" signature="9481:9571" ph="UPDATE servi... " />
-            <marker date="1566316324000" expanded="true" signature="9667:9773" ph="UPDATE servi... " />
-          </folding>
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/public/js/clientes/controller.js">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="93">
-          <caret line="177" column="125" lean-forward="true" selection-start-line="177" selection-start-column="125" selection-end-line="177" selection-end-column="125" />
+        <state relative-caret-position="3009">
+          <caret line="177" column="11" lean-forward="true" selection-start-line="177" selection-start-column="11" selection-end-line="177" selection-end-column="11" />
           <folding>
             <marker date="1569932484435" expanded="true" signature="6859:6893" ph="..." />
             <marker date="1569932484435" expanded="true" signature="7095:7129" ph="..." />
@@ -1011,13 +756,12 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="170">
           <caret line="10" column="51" lean-forward="false" selection-start-line="10" selection-start-column="51" selection-end-line="10" selection-end-column="51" />
-          <folding />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/public/js/bootstrap.js">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="618">
+        <state relative-caret-position="578">
           <caret line="38" column="41" lean-forward="true" selection-start-line="38" selection-start-column="41" selection-end-line="38" selection-end-column="41" />
           <folding>
             <element signature="n#!!doc" expanded="true" />
@@ -1027,7 +771,7 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/public/methods/Method.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="280">
+        <state relative-caret-position="4726">
           <caret line="278" column="86" lean-forward="false" selection-start-line="278" selection-start-column="66" selection-end-line="278" selection-end-column="86" />
           <folding>
             <marker date="1569871103379" expanded="true" signature="1244:1403" ph="INSERT INTO log_query... " />
@@ -1101,7 +845,7 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/public/ajax/cliente/dataCliente.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-907">
+        <state relative-caret-position="391">
           <caret line="23" column="55" lean-forward="true" selection-start-line="23" selection-start-column="55" selection-end-line="23" selection-end-column="55" />
           <folding>
             <marker date="1569532942341" expanded="true" signature="146:281" ph="SELECT id, r... personaempresa" />
@@ -1140,7 +884,7 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/public/js/servicios/controller.js">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-629">
+        <state relative-caret-position="1547">
           <caret line="656" column="41" lean-forward="true" selection-start-line="656" selection-start-column="41" selection-end-line="656" selection-end-column="41" />
           <folding>
             <marker date="1569944598558" expanded="true" signature="3690:3724" ph="..." />
@@ -1150,6 +894,14 @@
             <marker date="1569944598558" expanded="true" signature="40853:40887" ph="..." />
             <marker date="1569944598558" expanded="true" signature="46330:46364" ph="..." />
           </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/.env">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="221">
+          <caret line="13" column="12" lean-forward="true" selection-start-line="13" selection-start-column="12" selection-end-line="13" selection-end-column="12" />
+          <folding />
         </state>
       </provider>
     </entry>
