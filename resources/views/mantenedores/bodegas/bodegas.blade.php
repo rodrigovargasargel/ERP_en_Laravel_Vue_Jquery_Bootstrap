@@ -1,21 +1,86 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                <div class="card">
-                    <div class="card-header">Bodegas</div>
-                    <div class="head-list">
-                        <a href="{{ url('/mantenedores/bodegas_nuevo') }}" class="btn btn-info pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
-                    </div>
-                    <div class="card-body">
 
-                        @foreach($consulta as $bodega)
-                            {{$bodega->id}} --- {{$bodega->nombre}} --- {{$bodega->direccion}} <a href="{{ url('/mantenedores/bodegas_editar/'.$bodega->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
-                            <a href="{{ url('/mantenedores/bodegas_eliminar/'.$bodega->id) }}" ><i class="text danger fa fa-trash" title="Eliminar Registro "></i></a>
-                            <br>
-                        @endforeach
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-lg-10">
+            <h2>Data Tables</h2>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+                <li>
+                    <a>Tables</a>
+                </li>
+                <li class="active">
+                    <strong>Data Tables</strong>
+                </li>
+            </ol>
+        </div>
+        <div class="col-lg-2">
+            <div class="head-list" style="padding: 10px;">
+                <a href="{{ url('/mantenedores/bodegas_nuevo') }}" class="btn btn-info pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
+            </div>
+        </div>
+    </div>
+    <div class="wrapper wrapper-content animated fadeInRight">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>Basic Data Tables example with responsive plugin</h5>
+                        <div class="ibox-tools">
+                            <a class="collapse-link">
+                                <i class="fa fa-chevron-up"></i>
+                            </a>
+                            <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                                <i class="fa fa-wrench"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-user">
+                                <li><a href="#">Config option 1</a>
+                                </li>
+                                <li><a href="#">Config option 2</a>
+                                </li>
+                            </ul>
+                            <a class="close-link">
+                                <i class="fa fa-times"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="ibox-content">
+
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered table-hover dataTables-example" >
+                                <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Nombre</th>
+                                    <th>Dirección</th>
+                                    <th>Accion(s)</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($consulta as $bodega)
+                                    <tr>
+                                        <td>
+                                            {{$bodega->id}}
+                                        </td>
+                                        <td>
+                                            {{$bodega->nombre}}
+                                        </td>
+                                        <td>
+                                            {{$bodega->direccion}}
+                                        </td>
+                                        <td>
+                                            <a href="{{ url('/mantenedores/bodegas_editar/'.$bodega->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
+                                            <a href="{{ url('/mantenedores/bodegas_eliminar/'.$bodega->id) }}" ><i class="text danger fa fa-trash" title="Eliminar Registro "></i></a>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+
                     </div>
                 </div>
             </div>
