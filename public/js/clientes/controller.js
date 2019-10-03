@@ -15,34 +15,14 @@ $(document).ready(function() {
     });
 
     $('select[name="Grupo"]').load('../ajax/servicios/listGrupo.php', function() {
-        $('select[name="Grupo"]').selectpicker('refresh');
+
     });
 
     $('select[name="TipoContacto"]').load('../ajax/cliente/getTipoContactos.php', function () {
 
     });
     
-    if (($('#demo-dp-component .input-group.date').size() > 0) || ($('.input-daterange').size() > 0)) {
-        /*$.fn.datepicker.dates['es'] = {
-            days: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"],
-            daysShort: ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
-            daysMin: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sa", "Do"],
-            months: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
-            monthsShort: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
-            today: "Hoy"
-        };*/
 
-      //  $('#demo-dp-component .input-group.date').datepicker({ autoclose: true, format: "yyyy-mm-dd", weekStart: 1, language: 'es' });
-
-        $('.input-daterange').datepicker({
-            format: "yyyy/mm/dd",
-            weekStart: 1,
-            todayBtn: "linked",
-            autoclose: true,
-            todayHighlight: true,
-            language: 'es'
-        });
-    }
     $('body').on('focus', ".date", function() {
         $('.date').datepicker({
             format: "dd-mm-yyyy",
@@ -105,7 +85,7 @@ $(document).ready(function() {
     });
 
     $('.stateCliente').load('../ajax/cliente/selectEstadoCliente.php', function() {
-        $('.stateCliente').selectpicker('refresh');
+       // $('.stateCliente').selectpicker('refresh');
     });
 
     $('select[name="Giro"]').load('../ajax/cliente/selectGiros.php', function() {
@@ -113,15 +93,15 @@ $(document).ready(function() {
     });
 
     $('.ClaseCliente').load('../ajax/cliente/selectClaseCliente.php', function() {
-        $('.ClaseCliente').selectpicker('refresh');
+       // $('.ClaseCliente').selectpicker('refresh');
     });
 
     $('select[name="rutCliente"]').load('../ajax/servicios/selectClientes.php', function() {
-        $('select[name="rutCliente"]').selectpicker();
+       // $('select[name="rutCliente"]').selectpicker();
     });
 
     $('select[name="TipoFactura"]').load('../ajax/servicios/selectTipoFactura.php', function() {
-        $('select[name="TipoFactura"]').selectpicker('refresh');
+      //  $('select[name="TipoFactura"]').selectpicker('refresh');
     });
 
     $('[name="Valor"]').number(true, 2, ',', '.');
@@ -231,7 +211,7 @@ $(document).ready(function() {
                     listClientes();
                     bootbox.alert('<h3 class="text-center">El cliente #' + data + ' se registro con éxito.</h3>');
                     $('#insertCliente')[0].reset();
-                    $('.selectpicker').selectpicker('refresh')
+                    //$('.selectpicker').selectpicker('refresh')
                     TableContactos
                         .rows()
                         .remove()
@@ -259,17 +239,17 @@ $(document).ready(function() {
     $(document).on('change', '.tipoBusqueda', function() {
         if ($('.tipoBusqueda').selectpicker('val') == '1') {
             $('select[name="rutCliente"]').load('../ajax/cliente/selectRutCliente.php', function() {
-                $('select[name="rutCliente"]').selectpicker('refresh');
+              //  $('select[name="rutCliente"]').selectpicker('refresh');
             });
         } else {
             $('select[name="rutCliente"]').load('../ajax/cliente/selectNombreCliente.php', function() {
-                $('select[name="rutCliente"]').selectpicker('refresh');
+              //  $('select[name="rutCliente"]').selectpicker('refresh');
             });
         }
     });
 
     $(document).on('change', 'select[name="rutCliente"]', function() {
-        if ($(this).selectpicker('val') != '') {
+        if ($(this).val() != '') {
             servicio_rut_dv = $(this).find('option:selected').data('rut');
             $("#servicio_rut_dv").val(servicio_rut_dv);
             
@@ -311,7 +291,7 @@ $(document).ready(function() {
         $('#guardarContacto').html('Guardar');
         $('.form-group').removeClass('has-error');
         $('#insertContactos')[0].reset();
-        $('.selectpicker').selectpicker('refresh')
+      //  $('.selectpicker').selectpicker('refresh')
         $('#IdContactoOculto').val('');
     });
 
@@ -349,7 +329,7 @@ $(document).ready(function() {
                     
                     // bootbox.alert('<h3 class="text-center">El contacto ' + nombre + ' se registro con éxito.</h3>');
                     $('#insertContactos')[0].reset();
-                    $('.selectpicker').selectpicker('refresh')
+                   // $('.selectpicker').selectpicker('refresh')
                     $('.form-group').removeClass('has-error');
                 }
             });
@@ -380,7 +360,7 @@ $(document).ready(function() {
                     '' + '<i style="cursor: pointer; margin: 0 10px; font-size:15px;" class="fa fa-times delete-c"></i>' + '',
                 ]).draw(false).node();
                 $('#insertContactos')[0].reset();
-                $('.selectpicker').selectpicker('refresh')
+                //$('.selectpicker').selectpicker('refresh')
                 $('.form-group').removeClass('has-error');
                 alertas('success', 'El contacto ' + nombre + ' se Registro con éxito.');
             });
@@ -425,7 +405,7 @@ $(document).ready(function() {
             $('[name="CorreoContacto"]').val(value['DataContacto'][0]['correo']);
             $('[name="TelefonoContacto"]').val(value['DataContacto'][0]['telefono']);
             $('[name="IdContactoOculto"]').val(id);
-            $('.selectpicker').selectpicker('refresh')
+           // $('.selectpicker').selectpicker('refresh')
             
         });
     }
@@ -550,7 +530,7 @@ $(document).ready(function() {
             $('.containerTipoServicio').load('viewTipoServicio/' + data, function() {
                 $('[name="idServicio"]').val(id);
                 $('#destino_id').val(id)
-                $('select').selectpicker();
+               // $('select').selectpicker();
                 $('.date').datepicker({
                     locale: 'es',
                     format: 'yyyy-mm-dd'
@@ -568,8 +548,8 @@ $(document).ready(function() {
                     });
 
                     setTimeout(function() {
-                        $('#origen_id').selectpicker('render');
-                        $('#origen_id').selectpicker('refresh');
+                       // $('#origen_id').selectpicker('render');
+                       // $('#origen_id').selectpicker('refresh');
                     }, 1000);
                 }
             });
@@ -730,17 +710,17 @@ $(document).ready(function() {
             $('[name="TipoCliente_update"]').val(value[0]['tipo_cliente']);
             $('[name="Alias_update"]').val(value[0]['alias']);
             $('[name="Region_update"]').val(value[0]['region']);
-            $('.Region_update').selectpicker('refresh');
+            $('.Region_update').refresh;
             loadCiudades();
             setTimeout(() => {
                 $('[name="Ciudad_update"]').val(value[0]['ciudad']);
-                $('[name="Ciudad_update"]').selectpicker('refresh');
+               // $('[name="Ciudad_update"]').selectpicker('refresh');
             }, 2000);
             $('[name="IdCliente"]').val(value[0]['id']);
-            $('[name="Giro_update"]').selectpicker('refresh');
+           // $('[name="Giro_update"]').selectpicker('refresh');
             $('[name="TipoCliente_update"]').selectpicker('refresh');
             $('[name="TipoPago_update"]').val(value[0]['tipo_pago_bsale_id']);
-            $('[name="TipoPago_update"]').selectpicker('refresh');
+          //  $('[name="TipoPago_update"]').selectpicker('refresh');
             if(value[0]['posee_pac'] == 1){
                 $('[name="PoseePac_update').prop('checked',true);
             }else{
@@ -755,7 +735,7 @@ $(document).ready(function() {
                 $('[name="stateCliente"]').val('Activo sin emitir docs');
             }
             $('[name="stateCliente"]').val(value[0]['state']);
-            $('[name="stateCliente"]').selectpicker('refresh');
+           // $('[name="stateCliente"]').selectpicker('refresh');
             $('[name="stateOculto"]').val(value[0]['state']);
 
             if(value[0]['cliente_id_bsale']){
@@ -932,8 +912,8 @@ $(document).ready(function() {
         }
 
         setTimeout(function() {
-            $('#producto_id').selectpicker('render');
-            $('#producto_id').selectpicker('refresh');
+           // $('#producto_id').selectpicker('render');
+          //  $('#producto_id').selectpicker('refresh');
         }, 1000);
 
     });
@@ -994,13 +974,13 @@ $(document).ready(function() {
     });
 
     $(document).on('change', '#TipoCliente', function() {
-        if ($('.tipoBusqueda').selectpicker('val') == '1') {
+        if ($('.tipoBusqueda').val() == '1') {
             $('select[name="rutCliente"]').load('../ajax/cliente/selectRutCliente.php', function() {
-                $('select[name="rutCliente"]').selectpicker('refresh');
+               // $('select[name="rutCliente"]').selectpicker('refresh');
             });
         } else {
             $('select[name="rutCliente"]').load('../ajax/cliente/selectNombreCliente.php', function() {
-                $('select[name="rutCliente"]').selectpicker('refresh');
+               // $('select[name="rutCliente"]').selectpicker('refresh');
             });
         }
     });
@@ -1169,7 +1149,7 @@ $(document).ready(function() {
                     $('#Activo').val(1)
                     $('#divFechaActivacion').hide()
                 }
-                $('#Activo').selectpicker('refresh')
+              //  $('#Activo').selectpicker('refresh')
                 $('body').addClass('loaded');
             },
             error: function(xhr, status, error) {
@@ -1246,7 +1226,7 @@ $(document).ready(function() {
                 bootbox.alert('Registro Guardado Exitosamente')
 
                 $("#Giro").append('<option value="' + response.nombre + '" selected="">' + response.nombre + '</option>');
-                $("#Giro").selectpicker("refresh");
+                //$("#Giro").selectpicker("refresh");
 
             } else if (response.status == '2') {
                 bootbox.alert('Debe llenar todos los campos')
@@ -1272,11 +1252,11 @@ $(document).ready(function() {
         Region = $('select[name="Region_update"]').val();
         if (Number(Region) > 0) {
             $('select[name="Ciudad_update"]').load('../ajax/cliente/getCiudades.php', { Region: Region }, function(data) {
-                $('select[name="Ciudad_update"]').selectpicker('refresh');
+               // $('select[name="Ciudad_update"]').selectpicker('refresh');
             });
         } else {
             $('select[name="Ciudad_update"]').empty();
-            $('select[name="Ciudad_update"]').selectpicker('refresh')
+          //  $('select[name="Ciudad_update"]').selectpicker('refresh')
         }
     }
     $(document).on('click', '.updateDatosTecnicos', function() {
