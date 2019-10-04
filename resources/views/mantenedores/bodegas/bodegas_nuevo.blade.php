@@ -1,61 +1,95 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                <div class="card">
-                    <div class="card-header">Bodegas</div>
-                    <div class="head-list">
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-lg-10">
+            <h2>Teledata ERP</h2>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="">Home</a>
+                </li>
+                <li>
+                    <a>Mantenedores</a>
+                </li>
+                <li class="active">
+                    <strong>Nueva Ubicacion</strong>
+                </li>
+            </ol>
+        </div>
+        <div class="col-lg-2">
 
-                    </div>
-                    <div class="card-body">
-                        <div>
-                            @if (count($errors)>0)
-                                <div class="alert alert-danger">
-                                    <ul>
-                                        @foreach($errors->all() as $error)
-                                            <li>{{$error}}
-                                            </li>
-                                        @endforeach
-                                    </ul>
+        </div>
+    </div>
+    <div class="wrapper wrapper-content animated fadeInRight">
+        <div class="row">
+            <div class="col-lg-7">
+                <div class="ibox float-e-margins">
+
+                            <div class="ibox-title">
+                                <h5>Crear Nueva Ubicacion <small> Bodegas, CC, Unidades de almacenaje</small></h5>
+
+                            </div>
+
+                                <div>
+                                    @if (count($errors)>0)
+                                        <div class="alert alert-danger">
+                                            <ul>
+                                                @foreach($errors->all() as $error)
+                                                    <li>{{$error}}
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+                                    @endif
                                 </div>
-                            @endif
-                        </div>
-                        <form name="frmBodega" method="post" action="{{ url('mantenedores/bodegas_guardar') }}">
-{{--                            {{csrf_token()}}--}}
-                            //permite enviar el post con los datos
-                            {{csrf_field()}}
-                            <div class="form-data">
-                                <label for="">Nombre</label>
-                                <input type="text" name="nombre" class="form-control" value="{{old('nombre')}}">
-                            </div>
-                            <div class="form-data">
-                                <label for="">Dirección</label>
-                                <input type="text" name="direccion" class="form-control" value="{{old('direccion')}}">
-                            </div>
-                            <div class="form-data">
-                                <label for="">Télefono</label>
-                                <input type="text" name="telefono" class="form-control" value="{{old('telefono')}}">
-                            </div>
-                            <div class="form-data">
-                                <label for="">Persona Id</label>
-                                <input type="text" name="personal_id" class="form-control" value="{{old('personal_id')}}">
-                            </div>
-                            <div class="form-data">
-                                <label for="">Correo</label>
-                                <input type="text" name="correo" class="form-control" value="{{old('correo')}}">
-                            </div>
-                            <div class="form-data">
-                                <label for="">Principal</label>
-                                <input type="text" name="principal" class="form-control" value="{{old('principal')}}">
-                            </div>
-                            <br>
-                            <div class="form-data">
-                                <button class="btn btn-primary" type="submit"><i class="fa fa-save"></i> Guardar</button>
-                            </div>
-                        </form>
 
+                        <div class="ibox-content">
+                            <div class="row">
+                               <div class="col-lg-7">
+
+                                    <form name="frmBodega" method="post" action="{{ url('mantenedores/bodegas_guardar') }}">
+                                        {{csrf_field()}}
+                                        <div class="form-group">
+                                            <label>Nombre</label>
+                                            <input type="text" name="nombre" class="form-control" value="{{old('nombre')}}">
+                                        </div>
+                                        <div class="form-group">
+                                            <label >Dirección</label>
+                                            <input type="text" name="direccion" class="form-control" value="{{old('direccion')}}">
+                                        </div>
+                                        <div class="form-group">
+                                            <label >Télefono</label>
+                                            <input type="text" name="telefono" class="form-control" value="{{old('telefono')}}">
+                                        </div>
+                                        <div class="form-group">
+                                            <label >Persona Id</label>
+                                            <select name="personal_id" class="form-control">
+                                                <option value="">-Seleccione-</option>
+                                                @foreach($responsables as $responsable )
+                                                    <option value="{{$responsable->id}}" {{ old('personal_id') == $responsable->id ? 'selected' : '' }}>{{$responsable->nombre}}</option>
+                                                @endforeach
+                                            </select>
+
+                                        </div>
+                                        <div class="form-group">
+                                            <label >Correo</label>
+                                            <input type="text" name="correo" class="form-control" value="{{old('correo')}}">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="">Principal</label>
+                                            <select name="principal" class="form-control">
+                                                <option value="0" {{ old('principal') == 0 ? 'selected' : '' }}>NO</option>
+                                                <option value="1" {{ old('principal') == 1 ? 'selected' : '' }}>SÍ</option>
+                                            </select>
+
+                                        </div>
+                                        <br>
+                                        <div class="form-group">
+                                            <button class="btn btn-primary" type="submit"><i class="fa fa-save"></i> Guardar</button>
+                                        </div>
+                                    </form>
+                               </div>
+                        </div>
                     </div>
                 </div>
             </div>

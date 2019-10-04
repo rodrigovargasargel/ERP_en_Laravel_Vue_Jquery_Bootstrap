@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\User;
 use Illuminate\Http\Request;
 use App\mantenedor_bodega;
 
@@ -11,12 +12,15 @@ class mantenedor_bodegaController extends Controller
 {
     public function show(){
         $consulta=mantenedor_bodega::query()->get();
+       // $consulta=mantenedor_bodega::first();
+       // dd($consulta->responsable->nombre);
         return view('mantenedores.bodegas.bodegas',['consulta'=>$consulta]);
     }
 
     public function nuevo(){
 //        $consulta=mantenedor_bodega::query()->get();
-        return view('mantenedores.bodegas.bodegas_nuevo');
+        $responsables=User::all();
+        return view('mantenedores.bodegas.bodegas_nuevo',['responsables'=>$responsables]);
     }
 
     public function guardar(Request $request){
@@ -49,13 +53,15 @@ class mantenedor_bodegaController extends Controller
 
     public function editar($id_bodega){
         $consulta=mantenedor_bodega::query()->where('id','=',$id_bodega)->get();
+        $responsables=User::all();
 //        dd($consulta);
-        return view('mantenedores.bodegas.bodegas_editar', ['consulta'=>$consulta]);
+        return view('mantenedores.bodegas.bodegas_editar', ['consulta'=>$consulta,'responsables'=>$responsables]);
 
     }
 
     public function modificar(Request $request){
         $id_bodega=$request->id;
+
 
         $request->validate([
             'nombre'=>'required',

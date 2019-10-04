@@ -81,7 +81,7 @@
 
             <div class="content">
                 <div class="title m-b-md">
-                    Laravel LOKO
+                    Laravel Loko
                 </div>
 
                 <div class="links">
