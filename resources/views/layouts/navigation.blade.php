@@ -6,8 +6,8 @@
                     <a data-toggle="dropdown" class="dropdown-toggle" href="#">
                         <span class="clear">
                             <span class="block m-t-xs">
-                                <strong class="font-bold">Example user</strong>
-                            </span> <span class="text-muted text-xs block">Example menu <b class="caret"></b></span>
+                                <strong class="font-bold"><i class="fa fa-user-circle-o"></i> {{--Auth::user()->nombre--}}Daniel San</strong>
+                            </span> <span class="text-muted text-xs block"><i class="fa fa-arrow-circle-o-down"></i> <b class="caret"></b></span>
                         </span>
                     </a>
                     <ul class="dropdown-menu animated fadeInRight m-t-xs">
@@ -15,7 +15,7 @@
                     </ul>
                 </div>
                 <div class="logo-element">
-                    IN+
+                    TLD
                 </div>
             </li>
 
@@ -27,12 +27,12 @@
             </li>
             <li>
 
-                <a href="{{ url('/cliente') }}"><i class="fa fa-user"></i> <span class="nav-label">Cliente</span> </a>
+                <a href="{{ url('/cliente') }}"><i class="fa fa-group"></i> <span class="nav-label">Clientes</span> </a>
             </li>
             <li>
 
 
-                <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-user"></i> <span class="nav-label">Bodega</span> </a>
+                <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-archive"></i> <span class="nav-label">Ubicaciones Bodegas</span> </a>
 
             </li>
             <li>

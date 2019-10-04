@@ -37,4 +37,8 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public function bodegas(){
+        return $this->hasMany(mantenedor_bodega::class,'personal_id');
+    }
 }

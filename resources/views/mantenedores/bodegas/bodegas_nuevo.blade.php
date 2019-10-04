@@ -3,16 +3,16 @@
 @section('content')
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-10">
-            <h2>Data Tables</h2>
+            <h2>Teledata ERP</h2>
             <ol class="breadcrumb">
                 <li>
                     <a href="">Home</a>
                 </li>
                 <li>
-                    <a>Tables</a>
+                    <a>Mantenedores</a>
                 </li>
                 <li class="active">
-                    <strong>Data Tables</strong>
+                    <strong>Nueva Ubicacion</strong>
                 </li>
             </ol>
         </div>
@@ -26,26 +26,9 @@
                 <div class="ibox float-e-margins">
 
                             <div class="ibox-title">
-                                <h5>Ubicaciones <small> Bodegas, CC, Unidades de almacenaje</small></h5>
-                                <div class="ibox-tools">
-                                    <a class="collapse-link">
-                                        <i class="fa fa-chevron-up"></i>
-                                    </a>
-                                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                                        <i class="fa fa-wrench"></i>
-                                    </a>
-                                    <ul class="dropdown-menu dropdown-user">
-                                        <li><a href="#">Config option 1</a>
-                                        </li>
-                                        <li><a href="#">Config option 2</a>
-                                        </li>
-                                    </ul>
-                                    <a class="close-link">
-                                        <i class="fa fa-times"></i>
-                                    </a>
-                                </div>
-                            </div>
+                                <h5>Crear Nueva Ubicacion <small> Bodegas, CC, Unidades de almacenaje</small></h5>
 
+                            </div>
 
                                 <div>
                                     @if (count($errors)>0)
@@ -80,7 +63,13 @@
                                         </div>
                                         <div class="form-group">
                                             <label >Persona Id</label>
-                                            <input type="text" name="personal_id" class="form-control" value="{{old('personal_id')}}">
+                                            <select name="personal_id" class="form-control">
+                                                <option value="">-Seleccione-</option>
+                                                @foreach($responsables as $responsable )
+                                                    <option value="{{$responsable->id}}" {{ old('personal_id') == $responsable->id ? 'selected' : '' }}>{{$responsable->nombre}}</option>
+                                                @endforeach
+                                            </select>
+
                                         </div>
                                         <div class="form-group">
                                             <label >Correo</label>
@@ -88,7 +77,11 @@
                                         </div>
                                         <div class="form-group">
                                             <label for="">Principal</label>
-                                            <input type="text" name="principal" class="form-control" value="{{old('principal')}}">
+                                            <select name="principal" class="form-control">
+                                                <option value="0" {{ old('principal') == 0 ? 'selected' : '' }}>NO</option>
+                                                <option value="1" {{ old('principal') == 1 ? 'selected' : '' }}>SÍ</option>
+                                            </select>
+
                                         </div>
                                         <br>
                                         <div class="form-group">

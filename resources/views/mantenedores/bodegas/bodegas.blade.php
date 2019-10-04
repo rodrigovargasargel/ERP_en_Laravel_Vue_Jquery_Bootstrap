@@ -1,19 +1,21 @@
 @extends('layouts.app')
-
+@section('title')
+    Bodegas
+@endsection
 @section('content')
 
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-10">
-            <h2>Data Tables</h2>
+            <h2>Teledata ERP</h2>
             <ol class="breadcrumb">
                 <li>
                     <a href="index.html">Home</a>
                 </li>
                 <li>
-                    <a>Tables</a>
+                    <a>Mantenedores</a>
                 </li>
                 <li class="active">
-                    <strong>Data Tables</strong>
+                    <strong>Ubicaciones</strong>
                 </li>
             </ol>
         </div>
@@ -28,7 +30,7 @@
             <div class="col-lg-12">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
-                        <h5>Basic Data Tables example with responsive plugin</h5>
+                        <h5>Lista de Ubicaciones Disponibles</h5>
                         <div class="ibox-tools">
                             <a class="collapse-link">
                                 <i class="fa fa-chevron-up"></i>
@@ -56,11 +58,12 @@
                                     <th>Id</th>
                                     <th>Nombre</th>
                                     <th>Dirección</th>
+                                    <th>Responsable</th>
                                     <th>Accion(s)</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($consulta as $bodega)
+                                @foreach($consulta as $cont=>$bodega)
                                     <tr>
                                         <td>
                                             {{$bodega->id}}
@@ -70,6 +73,9 @@
                                         </td>
                                         <td>
                                             {{$bodega->direccion}}
+                                        </td>
+                                        <td>
+                                            {{$bodega->responsable->nombre}}
                                         </td>
                                         <td>
                                             <a href="{{ url('/mantenedores/bodegas_editar/'.$bodega->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
@@ -95,10 +101,9 @@
                 responsive: true,
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [
-                    { extend: 'copy'},
-                    {extend: 'csv'},
-                    {extend: 'excel', title: 'ExampleFile'},
-                    {extend: 'pdf', title: 'ExampleFile'},
+
+                    {extend: 'excel', title: 'Ubicaciones de Teledata'},
+                    {extend: 'pdf', title: 'Ubicaciones de Teledata'},
 
                     {extend: 'print',
                         customize: function (win){
