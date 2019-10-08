@@ -47,13 +47,13 @@ if(isset($_GET['startDate']) && isset($_GET['endDate'])){
 $query = "  SELECT 
                 compras_ingresos.*, 
                 mantenedor_proveedores.nombre as proveedor,
-                mantenedor_costos.nombre as centro_costo 
+                mantenedor_costo.nombre as centro_costo 
             FROM 
                 compras_ingresos 
             INNER JOIN 
-                mantenedor_costos 
+                mantenedor_costo 
             ON 
-                compras_ingresos.centro_costo_id = mantenedor_costos.id 
+                compras_ingresos.centro_costo_id = mantenedor_costo.id 
             INNER JOIN 
                 mantenedor_proveedores 
             ON 

@@ -7,7 +7,7 @@
             <div class="col-lg-12">
                 <div class="text-center m-t-lg">
                     <h1>
-                        hola content
+                        Bienvenido a TELEDATA ERP
                     </h1>
                     <small>Writen in minor.blade.php file.</small>
                 </div>

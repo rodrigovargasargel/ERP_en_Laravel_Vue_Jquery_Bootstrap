@@ -73,6 +73,7 @@
                                         <td>
                                             <a href="{{ url('/mantenedores/proveedores_editar/'.$proveedor->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
                                             <a class="delproveedor" id="{{$proveedor->id}}" href="#" ><i class="text danger fa fa-trash" title="Eliminar Registro "></i></a>
+                                            <a href="{{ url('/mantenedores/proveedores_eliminar/'.$proveedor->id) }}" ><i class="text-danger fa fa-trash" title="Eliminar Registro "></i></a>
                                         </td>
                                     </tr>
                                 @endforeach

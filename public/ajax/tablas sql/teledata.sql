@@ -396,7 +396,7 @@ CREATE TABLE `mantenedor_bodegas`  (
 ) ENGINE = InnoDB AUTO_INCREMENT = 9 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
--- Table structure for mantenedor_costos
+-- Table structure for mantenedor_costoController
 -- ----------------------------
 DROP TABLE IF EXISTS `mantenedor_costos`;
 CREATE TABLE `mantenedor_costos`  (

@@ -15,6 +15,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::post('/register', function () {
+    return view('auth.register');
+});
+
 Route::get('/main', 'HomeController@index')->name("main");
 Route::get('/minor', 'HomeController@minor')->name("minor");
 
@@ -29,6 +33,13 @@ Route::get('/mantenedores/bodegas_editar/{id}', 'mantenedor_bodegaController@edi
 Route::post('/mantenedores/bodegas_modificar', 'mantenedor_bodegaController@modificar')->name('mantenedores/bodegas_modificar');
 Route::get('/mantenedores/bodegas_eliminar/{id}', 'mantenedor_bodegaController@eliminar')->name('mantenedores/bodegas_eliminar');
 
+Route::get('/mantenedores/costos', 'mantenedor_costoController@show')->name('mantenedores/costos');
+Route::get('/mantenedores/costos_nuevo', 'mantenedor_costoController@nuevo')->name('mantenedores/costos_nuevo');
+Route::post('/mantenedores/costos_guardar', 'mantenedor_costoController@guardar')->name('mantenedores/costos_guardar');
+Route::get('/mantenedores/costos_editar/{id}', 'mantenedor_costoController@editar')->name('mantenedores/costos_editar');
+Route::post('/mantenedores/costos_modificar', 'mantenedor_costoController@modificar')->name('mantenedores/costos_modificar');
+Route::get('/mantenedores/costos_eliminar/{id}', 'mantenedor_costoController@eliminar')->name('mantenedores/costos_eliminar');
+
 Route::get('/mantenedores/proveedores', 'mantenedor_proveedorController@show')->name('mantenedores/proveedores');
 Route::get('/mantenedores/proveedores_nuevo', 'mantenedor_proveedorController@nuevo')->name('mantenedores/proveedores_nuevo');
 Route::post('/mantenedores/proveedores_guardar', 'mantenedor_proveedorController@guardar')->name('mantenedores/proveedores_guardar');
@@ -37,4 +48,9 @@ Route::post('/mantenedores/proveedores_modificar', 'mantenedor_proveedorControll
 Route::get('/mantenedores/proveedores_eliminar/{id}', 'mantenedor_proveedorController@eliminar')->name('mantenedores/proveedores_eliminar/');
 
 Route::get('/mantenedores/sites', 'mantenedor_siteController@show')->name('mantenedores/sites');
+Route::get('/mantenedores/productos', 'productoController@show')->name('mantenedores/productos');
 
+
+Auth::routes();
+
+Route::get('/home', 'HomeController@index')->name('home');

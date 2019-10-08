@@ -1,0 +1,20 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class mantenedor_modelo_marca extends Model
+{
+    protected $table = 'mantenedor_modelos_marca';
+    //public $timestamps = false;
+    use SoftDeletes;
+
+    public function marca(){
+        return $this->belongsTo(mantenedor_marca::class);
+    }
+    public function productos(){
+        return $this->hasMany(producto::class);
+    }
+}
