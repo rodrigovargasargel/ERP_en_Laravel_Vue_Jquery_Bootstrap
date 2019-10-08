@@ -39,6 +39,10 @@
 
                 <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"></i> <span class="nav-label">Proveedores</span> </a>
             </li>
+            <li>
+
+                <a href="{{ url('/mantenedores/radios') }}"><i class="fa fa-map-marker"></i> <span class="nav-label">Radio Planning</span> </a>
+            </li>
         </ul>
 
     </div>

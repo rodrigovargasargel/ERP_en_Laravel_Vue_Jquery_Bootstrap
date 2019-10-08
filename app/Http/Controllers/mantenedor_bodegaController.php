@@ -88,9 +88,12 @@ class mantenedor_bodegaController extends Controller
 
 
     public function eliminar($id_bodega){
-
+        $hoy = date('Y-m-d H:i:s');
         $sql=mantenedor_bodega::find($id_bodega);
-        $sql->delete();
-        return redirect()->route('mantenedores/bodegas');
+        $sql->deleted_at=$hoy;
+        $sql->save();
+        return response()
+            ->json(["Success"=>"True"]);
+//        return redirect()->route('mantenedores/bodegas');
     }
 }

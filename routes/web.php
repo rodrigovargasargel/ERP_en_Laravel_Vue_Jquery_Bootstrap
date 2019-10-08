@@ -18,7 +18,7 @@ Route::get('/', function () {
 Route::get('/main', 'HomeController@index')->name("main");
 Route::get('/minor', 'HomeController@minor')->name("minor");
 
-Auth::routes();
+//Auth::routes();
 
 Route::get('/home', 'HomeController@index')->name('home');
 Route::get('/cliente', 'ClienteController@showClase')->name('cliente');
@@ -36,5 +36,5 @@ Route::get('/mantenedores/proveedores_editar/{id}', 'mantenedor_proveedorControl
 Route::post('/mantenedores/proveedores_modificar', 'mantenedor_proveedorController@modificar')->name('mantenedores/proveedores_modificar');
 Route::get('/mantenedores/proveedores_eliminar/{id}', 'mantenedor_proveedorController@eliminar')->name('mantenedores/proveedores_eliminar/');
 
-
+Route::get('/mantenedores/sites', 'mantenedor_siteController@show')->name('mantenedores/sites');
 
