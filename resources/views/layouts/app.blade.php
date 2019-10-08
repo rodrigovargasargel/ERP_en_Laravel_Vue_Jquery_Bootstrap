@@ -46,7 +46,7 @@
 
 
             <!-- Footer -->
-            @include('layouts.footer')
+
 
         </div>
         <!-- End page wrapper-->
@@ -72,7 +72,7 @@
 
   <script src="{!! asset('plugins/jquery-mask/jquery.mask.min.js') !!}"></script>
   <script src="{!! asset('plugins/numbers/jquery.number.js') !!}"></script>
-  <script src="{!! asset('/plugins/pace/pace.min.js') !!}"></script>
+  <!--<script src="{--!! asset('/plugins/pace/pace.min.js') !!}"></script>-->
   <script src="{!! asset('plugins/sweetalert/sweetalert.min.js') !!}"></script>
 
   <script src="{!! asset('js/plugins/dataTables/datatables.min.js') !!}"></script>

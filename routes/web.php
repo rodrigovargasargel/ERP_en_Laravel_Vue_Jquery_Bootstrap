@@ -48,7 +48,11 @@ Route::post('/mantenedores/proveedores_modificar', 'mantenedor_proveedorControll
 Route::get('/mantenedores/proveedores_eliminar/{id}', 'mantenedor_proveedorController@eliminar')->name('mantenedores/proveedores_eliminar/');
 
 Route::get('/mantenedores/productos', 'productoController@show')->name('mantenedores/productos');
-
+Route::get('/mantenedores/productos_nuevo', 'productoController@nuevo')->name('mantenedores/productos_nuevo');
+Route::post('/mantenedores/productos_guardar', 'productoController@guardar')->name('mantenedores/productos_guardar');
+Route::get('/mantenedores/productos_editar/{id}', 'productoController@editar')->name('mantenedores/productos_editar');
+Route::post('/mantenedores/productos_modificar', 'productoController@modificar')->name('mantenedores/productos_modificar');
+Route::get('/cargar_marcas_modelos/{id}', 'productoController@cargar_marcas_modelos')->name('cargar_marcas_modelos');
 
 Auth::routes();
 

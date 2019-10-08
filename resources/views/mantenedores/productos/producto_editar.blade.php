@@ -1,0 +1,249 @@
+@extends('layouts.app')
+
+@section('content')
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-lg-10">
+            <h2>Teledata ERP</h2>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="">Home</a>
+                </li>
+                <li>
+                    <a>Mantenedores</a>
+                </li>
+                <li class="active">
+                    <strong>Editar Producto</strong>
+                </li>
+            </ol>
+        </div>
+        <div class="col-lg-2">
+
+        </div>
+    </div>
+    <div class="wrapper wrapper-content animated fadeInRight">
+        <div class="row">
+            <div class="col-lg-7">
+                <div class="ibox float-e-margins">
+
+                    <div class="ibox-title">
+                        <h5><i class="fa fa-shopping-bag"> </i>  Editar Producto <small> Aquí también puedes crear nuevos Tipos de productos, Marcas y Modelos [+]</small></h5>
+
+                    </div>
+
+                    <div>
+                        @if (count($errors)>0)
+                            <div class="alert alert-danger">
+                                <ul>
+                                    @foreach($errors->all() as $error)
+                                        <li>{{$error}}
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+                    </div>
+
+                    <div class="ibox-content">
+                        <div class="row">
+                            <div class="col-lg-7">
+
+                                <form name="frmProducto" method="post" action="{{ url('mantenedores/productos_modificar') }}">
+                                    {{csrf_field()}}
+                                    <div class="form-group">
+                                        <label>Tipo de Producto</label>
+                                        <input type="hidden" name="id_" value="{{$consulta->id}}">
+                                        <div class="input-group">
+                                            <select name="tipo_producto" class="form-control">
+                                                <option value="">-Seleccione-</option>
+                                                @foreach($tipos as $tipo )
+                                                    <option value="{{$tipo->id}}" {{ $consulta->mantenedor_tipo_producto_id == $tipo->id ? 'selected' : '' }}>{{$tipo->nombre}}</option>
+                                                @endforeach
+                                            </select>
+
+                                            <span class="input-group-btn">
+                                                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">
+                                                <i class="fa fa-plus"></i>
+                                                </button>
+                                            </span>
+                                        </div>
+
+                                    </div>
+                                    <div class="form-group">
+
+                                        <label >Marca Producto</label>
+                                        <div class="input-group">
+                                            <select name="marca" id="marca" class="form-control">
+                                                <option value="">-Seleccione-</option>
+                                                @foreach($marcas as $marca )
+                                                    <option value="{{$marca->id}}" {{ $consulta->mantenedor_marca_id == $marca->id ? 'selected' : '' }}>{{$marca->nombre}}</option>
+                                                @endforeach
+                                            </select>
+
+                                            <span class="input-group-btn">
+                                                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal2">
+                                                    <i class="fa fa-plus"></i>
+                                                </button>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label >Modelo</label>
+                                        <div class="input-group">
+                                            <select name="modelo" id="modelo" class="form-control">
+                                                <option value="">-Seleccione-</option>
+                                                @foreach($modelos as $modelo )
+                                                    <option value="{{$modelo->id}}" {{ $consulta->mantenedor_modelo_id == $modelo->id ? 'selected' : '' }}>{{$modelo->nombre}}</option>
+                                                @endforeach
+                                            </select>
+
+                                            <span class="input-group-btn">
+                                                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal3">
+                                                    <i class="fa fa-plus"></i>
+                                                </button>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Codigo de Barra</label>
+                                        <input type="text" name="codigo_barra" class="form-control" value="{{ $consulta->codigo_barra}}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Descripcion</label>
+                                        <input type="text" name="descripcion" class="form-control" value="{{$consulta->descripcion}}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label >Proveedor Principal</label>
+                                        <select name="proveedor" class="form-control">
+                                            <option value="">-Seleccione-</option>
+                                            @foreach($proveedores as $proveedor )
+                                                <option value="{{$proveedor->id}}" {{ $consulta->mantenedor_proveedores_id == $proveedor->id ? 'selected' : '' }}>{{$proveedor->nombre}}</option>
+                                            @endforeach
+                                        </select>
+
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="">Unico?</label>
+                                        <select name="unico" class="form-control">
+                                            <option value="0" {{ $consulta->unico == 0 ? 'selected' : '' }}>NO</option>
+                                            <option value="1" {{ $consulta->unico == 1 ? 'selected' : '' }}>SÍ</option>
+                                        </select>
+
+                                    </div>
+                                    <br>
+                                    <div class="form-group">
+                                        <button class="btn btn-primary" type="submit" onclick="frmProducto.submit();this.disabled=true"><i class="fa fa-save"></i> Guardar</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!- ******************************MODALS***************************************************************************************************************************************-->
+                        <div>
+
+
+                            <div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content animated bounceInRight">
+
+                                        <div class="modal-body">
+
+                                            <div class="form-group"><i class="fa fa-shopping-bag"></i> <label> Ingresa un nuevo tipo de producto</label> <input type="email" placeholder="Escribe aqui..." class="form-control"></div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
+                                            <button type="button" class="btn btn-primary"><i class="fa fa-save"></i> Guardar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ****************************** -->
+                        <div class="modal inmodal" id="myModal2" tabindex="-1" role="dialog" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content animated bounceInRight">
+
+                                    <div class="modal-body">
+
+                                        <div class="form-group"><i class="fa fa-map-marker"></i> <label> Ingresa una nueva Marca</label> <input type="email" placeholder="Escribe aqui..." class="form-control"></div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
+                                        <button type="button" class="btn btn-primary"><i class="fa fa-save"></i> Guardar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ****************************** -->
+
+                    <div class="modal inmodal" id="myModal3" tabindex="-1" role="dialog" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content animated bounceInRight">
+
+                                <div class="modal-body">
+
+                                    <div class="form-group"><i class="fa fa-mobile"></i> <label> Ingresa un nuevo Modelo</label> <input type="email" placeholder="Escribe aqui..." class="form-control"></div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
+                                    <button type="button" class="btn btn-primary"><i class="fa fa-save"></i> Guardar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ****************************** -->
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+
+@endsection
+@section('mijava')
+    <script>
+        document.onkeydown=function(evt){
+            var keyCode = evt.keyCode;
+            if(keyCode == 13)
+            {
+                return false;
+            }
+        }
+
+        //*********************************** cambio combo marca
+        $('#marca').on('change',function() {
+
+            //alert('cambio marca');
+            var id_
+            id_=this.value;
+            // alert('cambio marca'+id_)
+            $.ajax({
+
+                url: '/cargar_marcas_modelos/'+id_,
+                //type: $(dis).attr("method"),
+                dataType: "JSON",
+                //data: new FormData(this),
+                processData: false,
+                contentType: false,
+
+                //dataType: 'json',
+                success: function (data) {
+                    console.log(data.data.length);
+                    $("#modelo").empty();
+                    for(var i=0; i<data.data.length; i++){
+                        $("#modelo").append("<option value='"+data.data[i].id+"'>"+data.data[i].nombre+"</option>")
+                    }
+
+                },
+                error: function (data) {
+
+                    swal("ERROR", "NO seleccionaste ninguna marca!", "error");
+
+
+                }
+            })
+        })
+    </script>
+@endsection
