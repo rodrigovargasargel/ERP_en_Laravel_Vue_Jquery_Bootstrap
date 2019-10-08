@@ -1,0 +1,110 @@
+@extends('layouts.app')
+
+@section('content')
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-lg-10">
+            <h2>Teledata ERP</h2>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="">Home</a>
+                </li>
+                <li>
+                    <a>Mantenedores</a>
+                </li>
+                <li class="active">
+                    <strong>Nuevo Producto</strong>
+                </li>
+            </ol>
+        </div>
+        <div class="col-lg-2">
+
+        </div>
+    </div>
+    <div class="wrapper wrapper-content animated fadeInRight">
+        <div class="row">
+            <div class="col-lg-7">
+                <div class="ibox float-e-margins">
+
+                    <div class="ibox-title">
+                        <h5>Crear Nuevo Producto <small> Aquí también puede crear nuevos Tipos, Marcas y Modelos</small></h5>
+
+                    </div>
+
+                    <div>
+                        @if (count($errors)>0)
+                            <div class="alert alert-danger">
+                                <ul>
+                                    @foreach($errors->all() as $error)
+                                        <li>{{$error}}
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+                    </div>
+
+                    <div class="ibox-content">
+                        <div class="row">
+                            <div class="col-lg-7">
+
+                                <form name="frmBodega" method="post" action="{{ url('mantenedores/productos_guardar') }}">
+                                    {{csrf_field()}}
+                                    <div class="form-group">
+                                        <label>Nombre</label>
+                                        <input type="text" name="nombre" class="form-control" value="{{old('nombre')}}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label >Dirección</label>
+                                        <input type="text" name="direccion" class="form-control" value="{{old('direccion')}}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label >Télefono</label>
+                                        <input type="text" name="telefono" class="form-control" value="{{old('telefono')}}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label >Persona Id</label>
+                                        <select name="personal_id" class="form-control">
+                                            <option value="">-Seleccione-</option>
+                                            @foreach($responsables as $responsable )
+                                                <option value="{{$responsable->id}}" {{ old('personal_id') == $responsable->id ? 'selected' : '' }}>{{$responsable->nombre}}</option>
+                                            @endforeach
+                                        </select>
+
+                                    </div>
+                                    <div class="form-group">
+                                        <label >Correo</label>
+                                        <input type="text" name="correo" class="form-control" value="{{old('correo')}}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="">Principal</label>
+                                        <select name="principal" class="form-control">
+                                            <option value="0" {{ old('principal') == 0 ? 'selected' : '' }}>NO</option>
+                                            <option value="1" {{ old('principal') == 1 ? 'selected' : '' }}>SÍ</option>
+                                        </select>
+
+                                    </div>
+                                    <br>
+                                    <div class="form-group">
+                                        <button class="btn btn-primary" type="submit"><i class="fa fa-save"></i> Guardar</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+@section('mijava')
+    <script>
+        document.onkeydown=function(evt){
+            var keyCode = evt ? (evt.which ? evt.which : evt.keyCode) : event.keyCode;
+            if(keyCode == 13)
+            {
+                //your function call here
+                document.test.submit();
+            }
+        }
+    </script>
+@endsection

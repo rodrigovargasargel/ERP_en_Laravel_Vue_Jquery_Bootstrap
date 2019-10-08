@@ -3,11 +3,13 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class mantenedor_bodega extends Model
 {
     protected $table = 'mantenedor_bodegas';
     public $timestamps = false;
+    use SoftDeletes;
 
 
     public function responsable()

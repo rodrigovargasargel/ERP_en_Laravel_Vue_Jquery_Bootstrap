@@ -31,23 +31,7 @@
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
                         <h5>Lista de Ubicaciones Disponibles</h5>
-                        <div class="ibox-tools">
-                            <a class="collapse-link">
-                                <i class="fa fa-chevron-up"></i>
-                            </a>
-                            <a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                                <i class="fa fa-wrench"></i>
-                            </a>
-                            <ul class="dropdown-menu dropdown-user">
-                                <li><a href="#">Config option 1</a>
-                                </li>
-                                <li><a href="#">Config option 2</a>
-                                </li>
-                            </ul>
-                            <a class="close-link">
-                                <i class="fa fa-times"></i>
-                            </a>
-                        </div>
+
                     </div>
                     <div class="ibox-content">
 
@@ -79,7 +63,7 @@
                                         </td>
                                         <td>
                                             <a href="{{ url('/mantenedores/bodegas_editar/'.$bodega->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
-                                            <a href="{{ url('/mantenedores/bodegas_eliminar/'.$bodega->id) }}" ><i class="text danger fa fa-trash" title="Eliminar Registro "></i></a>
+                                            <a class="delbodega" id="{{$bodega->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -95,6 +79,7 @@
 @endsection
 @section('mijava')
     <script>
+        var exito
         $(document).ready(function(){
             $('.dataTables-example').DataTable({
                 pageLength: 25,
@@ -121,5 +106,37 @@
 
         });
 
+        $('.delbodega').click(function () { //RV Dice: SWAL para eliminar informes
+
+            var dis=this;
+
+            swal({
+                    title: "Estas seguro de eliminar?",
+                    text: "no podrás recuperar este registro en el futuro!",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#DD6B55",
+                    confirmButtonText: "Sí, Eliminar no mas!",
+                    cancelButtonText: "No, me arrepentí!",
+                    closeOnConfirm: false,
+                    closeOnCancel: false },
+                function (isConfirm) {
+                    if (isConfirm) {
+                        //console.log('holaa: '+ (dis.name));
+                        $.get("/mantenedores/bodegas_eliminar/"+dis.id+"", function  (response) {
+
+                            exito=response.Success;
+                        });
+
+                            swal("Eliminado!", "Este registro ha sido eliminado.", "success");
+                            $(dis).closest('tr').remove();
+
+                    } else {
+                        swal("Cancelado", "Este registro aun sigue vigente :)", "error");
+                    }
+                });
+        });
+
     </script>
 @endsection
+

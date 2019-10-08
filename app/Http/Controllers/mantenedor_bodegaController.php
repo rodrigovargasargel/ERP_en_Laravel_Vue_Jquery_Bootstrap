@@ -11,14 +11,14 @@ use App\mantenedor_bodega;
 class mantenedor_bodegaController extends Controller
 {
     public function show(){
-        $consulta=mantenedor_bodega::query()->get();
-       // $consulta=mantenedor_bodega::first();
-       // dd($consulta->responsable->nombre);
+       $consulta=mantenedor_bodega::query()->get();
+       //$consulta=mantenedor_bodegaController::first();
+       // dd($consulta[1]->responsable->nombre);
         return view('mantenedores.bodegas.bodegas',['consulta'=>$consulta]);
     }
 
     public function nuevo(){
-//        $consulta=mantenedor_bodega::query()->get();
+//        $consulta=mantenedor_bodegaController::query()->get();
         $responsables=User::all();
         return view('mantenedores.bodegas.bodegas_nuevo',['responsables'=>$responsables]);
     }
@@ -88,9 +88,18 @@ class mantenedor_bodegaController extends Controller
 
 
     public function eliminar($id_bodega){
-
+        $hoy = date('Y-m-d H:i:s');
         $sql=mantenedor_bodega::find($id_bodega);
-        $sql->delete();
-        return redirect()->route('mantenedores/bodegas');
+        $sql->deleted_at=$hoy;
+        $sql->save();
+
+        return response()
+            ->json(["Success"=>true]);
+        //return redirect()->route('mantenedores/bodegas');
+
+
+
+
+
     }
 }

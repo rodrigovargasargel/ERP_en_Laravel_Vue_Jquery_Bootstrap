@@ -72,7 +72,7 @@
 
                                         <td>
                                             <a href="{{ url('/mantenedores/proveedores_editar/'.$proveedor->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
-                                            <a href="{{ url('/mantenedores/proveedores_eliminar/'.$proveedor->id) }}" ><i class="text danger fa fa-trash" title="Eliminar Registro "></i></a>
+                                            <a href="{{ url('/mantenedores/proveedores_eliminar/'.$proveedor->id) }}" ><i class="text-danger fa fa-trash" title="Eliminar Registro "></i></a>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -95,8 +95,8 @@
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [
 
-                    {extend: 'excel', title: 'Ubicaciones de Teledata'},
-                    {extend: 'pdf', title: 'Ubicaciones de Teledata'},
+                    {extend: 'excel', title: 'Proveedores de Teledata'},
+                    {extend: 'pdf', title: 'Proveedores de Teledata'},
 
                     {extend: 'print',
                         customize: function (win){

@@ -96,3 +96,14 @@
         </div>
     </div>
 @endsection
+@section('mijava')
+    <script>
+        document.onkeydown=function(evt){
+            var keyCode = evt.keyCode;
+            if(keyCode == 13)
+            {
+               return false;
+            }
+        }
+    </script>
+@endsection

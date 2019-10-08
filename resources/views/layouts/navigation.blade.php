@@ -39,6 +39,14 @@
 
                 <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"></i> <span class="nav-label">Proveedores</span> </a>
             </li>
+            <li>
+
+                <a href="{{ url('/mantenedores/costos') }}"><i class="fa fa-dollar"></i> <span class="nav-label">Costos</span> </a>
+            </li>
+            <li>
+
+                <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"></i> <span class="nav-label">Productos/Insumos</span> </a>
+            </li>
         </ul>
 
     </div>
