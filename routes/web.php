@@ -47,6 +47,13 @@ Route::get('/mantenedores/proveedores_editar/{id}', 'mantenedor_proveedorControl
 Route::post('/mantenedores/proveedores_modificar', 'mantenedor_proveedorController@modificar')->name('mantenedores/proveedores_modificar');
 Route::get('/mantenedores/proveedores_eliminar/{id}', 'mantenedor_proveedorController@eliminar')->name('mantenedores/proveedores_eliminar/');
 
+Route::get('/mantenedores/sites', 'mantenedor_siteController@show')->name('mantenedores/sites');
+Route::get('/mantenedores/sites_nuevo', 'mantenedor_siteController@nuevo')->name('mantenedores/sites_nuevo');
+Route::post('/mantenedores/sites_guardar', 'mantenedor_siteController@guardar')->name('mantenedores/sites_guardar');
+Route::get('/mantenedores/sites_editar/{id}', 'mantenedor_siteController@editar')->name('mantenedores/sites_editar');
+Route::post('/mantenedores/sites_modificar', 'mantenedor_siteController@modificar')->name('mantenedores/sites_modificar');
+Route::get('/mantenedores/sites_eliminar/{id}', 'mantenedor_siteController@eliminar')->name('mantenedores/sites_eliminar');
+
 Route::get('/mantenedores/productos', 'productoController@show')->name('mantenedores/productos');
 Route::get('/mantenedores/productos_nuevo', 'productoController@nuevo')->name('mantenedores/productos_nuevo');
 Route::post('/mantenedores/productos_guardar', 'productoController@guardar')->name('mantenedores/productos_guardar');

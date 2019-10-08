@@ -45,4 +45,7 @@ class User extends Authenticatable
     public function costos(){
         return $this->hasMany(mantenedor_costo::class,'personal_id');
     }
+    public function sites(){
+        return $this->hasMany(mantenedor_site::class,'personal_id');
+    }
 }

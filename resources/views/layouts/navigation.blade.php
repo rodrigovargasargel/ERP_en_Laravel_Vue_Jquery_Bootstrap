@@ -41,6 +41,7 @@
             </li>
             <li>
 
+                <a href="{{ url('/mantenedores/sites') }}"><i class="fa fa-map-marker"></i> <span class="nav-label">Radio Planning</span> </a>
                 <a href="{{ url('/mantenedores/costos') }}"><i class="fa fa-dollar"></i> <span class="nav-label">Costos</span> </a>
             </li>
             <li>

@@ -10,6 +10,8 @@ class mantenedor_proveedor extends Model
     protected $table = 'mantenedor_proveedores';
     public $timestamps = false;
 
+    use SoftDeletes;
+
     public function productos(){
         return $this->hasMany(producto::class,'mantenedor_proveedores_id','id');
     }

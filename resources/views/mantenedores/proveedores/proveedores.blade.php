@@ -72,6 +72,7 @@
 
                                         <td>
                                             <a href="{{ url('/mantenedores/proveedores_editar/'.$proveedor->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
+                                            <a class="delproveedor" id="{{$proveedor->id}}" href="#" ><i class="text danger fa fa-trash" title="Eliminar Registro "></i></a>
                                             <a href="{{ url('/mantenedores/proveedores_eliminar/'.$proveedor->id) }}" ><i class="text-danger fa fa-trash" title="Eliminar Registro "></i></a>
                                         </td>
                                     </tr>
@@ -112,6 +113,34 @@
 
             });
 
+        });
+
+        $('.delproveedor').click(function () { //RV Dice: SWAL para eliminar informes
+
+            var dis=this;
+            swal({
+                    title: "Estas seguro de eliminar?",
+                    text: "no podrás recuperar este registro en el futuro!",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#DD6B55",
+                    confirmButtonText: "Sí, Eliminar no mas!",
+                    cancelButtonText: "No, me arrepentí!",
+                    closeOnConfirm: false,
+                    closeOnCancel: false },
+                function (isConfirm) {
+                    if (isConfirm) {
+                        //console.log('holaa: '+ (dis.name));
+                        $.get("/mantenedores/proveedores_eliminar/"+dis.id+"", function (response) {
+                            // console.log(response.success)
+                            $(dis).closest('tr').remove();
+                        });
+
+                        swal("Eliminado!", "Este registro ha sido eliminado.", "success");
+                    } else {
+                        swal("Cancelado", "Este registro aun sigue vigente :)", "error");
+                    }
+                });
         });
 
     </script>

@@ -63,7 +63,7 @@
                                         </td>
                                         <td>
                                             <a href="{{ url('/mantenedores/bodegas_editar/'.$bodega->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
-                                            <a class="delbodega" id="{{$bodega->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a>
+                                            <a class="delbodega" id="{{$bodega->id}}" href="#" ><i class="text danger fa fa-trash" title="Eliminar Registro "></i></a>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -79,7 +79,7 @@
 @endsection
 @section('mijava')
     <script>
-        var exito
+
         $(document).ready(function(){
             $('.dataTables-example').DataTable({
                 pageLength: 25,
@@ -87,8 +87,8 @@
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [
 
-                    {extend: 'excel', title: 'Ubicaciones de Teledata'},
-                    {extend: 'pdf', title: 'Ubicaciones de Teledata'},
+                    {extend: 'excel', title: 'Bodegas de Teledata'},
+                    {extend: 'pdf', title: 'Bodegas de Teledata'},
 
                     {extend: 'print',
                         customize: function (win){
@@ -123,14 +123,12 @@
                 function (isConfirm) {
                     if (isConfirm) {
                         //console.log('holaa: '+ (dis.name));
-                        $.get("/mantenedores/bodegas_eliminar/"+dis.id+"", function  (response) {
-
-                            exito=response.Success;
+                        $.get("/mantenedores/bodegas_eliminar/"+dis.id+"", function (response) {
+                            // console.log(response.success)
+                            $(dis).closest('tr').remove();
                         });
 
-                            swal("Eliminado!", "Este registro ha sido eliminado.", "success");
-                            $(dis).closest('tr').remove();
-
+                        swal("Eliminado!", "Este registro ha sido eliminado.", "success");
                     } else {
                         swal("Cancelado", "Este registro aun sigue vigente :)", "error");
                     }

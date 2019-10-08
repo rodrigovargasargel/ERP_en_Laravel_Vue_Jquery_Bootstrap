@@ -12,6 +12,7 @@ class mantenedor_bodega extends Model
     use SoftDeletes;
 
 
+    // metodo usado para las relaciones
     public function responsable()
     {
 

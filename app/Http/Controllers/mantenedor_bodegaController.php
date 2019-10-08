@@ -97,9 +97,5 @@ class mantenedor_bodegaController extends Controller
             ->json(["Success"=>true]);
         //return redirect()->route('mantenedores/bodegas');
 
-
-
-
-
     }
 }
