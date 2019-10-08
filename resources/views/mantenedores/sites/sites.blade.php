@@ -49,7 +49,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($consulta as $mantenedor_site)
+                                @foreach($consulta as $cont=>$mantenedor_site)
                                     <tr>
                                         <td>
                                             {{$mantenedor_site->nombre}}
@@ -64,7 +64,7 @@
                                             {{$mantenedor_site->contacto}}
                                         </td>
                                         <td>
-                                            {{$mantenedor_site->personal_id}}
+                                            {{$mantenedor_site->responsable->nombre}}
                                         </td>
                                         <td>
                                             {{$mantenedor_site->correo}}
@@ -72,7 +72,7 @@
 
                                         <td>
                                             <a href="{{ url('/mantenedores/sites_editar/'.$mantenedor_site->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
-                                            <a class="delsite" id="{{$mantenedor_site->id}}" href="#" ><i class="text danger fa fa-trash" title="Eliminar Registro "></i></a>
+                                            <a class="delsite" id="{{$mantenedor_site->id}}" href="#" ><i class="text-danger fa fa-trash" title="Eliminar Registro "></i></a>
                                         </td>
                                     </tr>
                                 @endforeach
