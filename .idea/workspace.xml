@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
+<<<<<<< HEAD
+    <list default="true" id="a273d3a8-dc0a-4409-861d-8131a47793e3" name="Default" comment="">
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
+    </list>
+=======
     <list default="true" id="a273d3a8-dc0a-4409-861d-8131a47793e3" name="Default" comment="" />
+>>>>>>> 84a86ae84838959fdee2d445fc13f527b080b971
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="TRACKING_ENABLED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -12,6 +18,7 @@
   <component name="ExecutionTargetManager" SELECTED_TARGET="default_target" />
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
+<<<<<<< HEAD
       <file leaf-file-name="productoController.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/Http/Controllers/productoController.php">
           <provider selected="true" editor-type-id="text-editor">
@@ -20,6 +27,14 @@
               <folding>
                 <element signature="e#40#57#0#PHP" expanded="true" />
               </folding>
+=======
+      <file leaf-file-name="welcome.blade.php" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/resources/views/welcome.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="2100">
+              <caret line="100" column="0" lean-forward="false" selection-start-line="100" selection-start-column="0" selection-end-line="100" selection-end-column="0" />
+              <folding />
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
             </state>
           </provider>
         </entry>
@@ -27,33 +42,61 @@
       <file leaf-file-name="productos.blade.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/resources/views/mantenedores/productos/productos.blade.php">
           <provider selected="true" editor-type-id="text-editor">
+<<<<<<< HEAD
             <state relative-caret-position="714">
               <caret line="90" column="22" lean-forward="true" selection-start-line="90" selection-start-column="22" selection-end-line="90" selection-end-column="22" />
+=======
+            <state relative-caret-position="336">
+              <caret line="16" column="32" lean-forward="false" selection-start-line="16" selection-start-column="32" selection-end-line="16" selection-end-column="32" />
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
               <folding />
             </state>
           </provider>
         </entry>
       </file>
+<<<<<<< HEAD
       <file leaf-file-name="producto_nuevo.blade.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/resources/views/mantenedores/productos/producto_nuevo.blade.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="776">
               <caret line="109" column="11" lean-forward="true" selection-start-line="98" selection-start-column="0" selection-end-line="109" selection-end-column="11" />
               <folding />
+=======
+      <file leaf-file-name="web.php" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/routes/web.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="84">
+              <caret line="13" column="29" lean-forward="false" selection-start-line="13" selection-start-column="29" selection-end-line="13" selection-end-column="29" />
+              <folding>
+                <element signature="e#8#387#0#PHP" expanded="true" />
+              </folding>
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
             </state>
           </provider>
         </entry>
       </file>
+<<<<<<< HEAD
       <file leaf-file-name="bodegas_nuevo.blade.php" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/resources/views/mantenedores/bodegas/bodegas_nuevo.blade.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="708">
               <caret line="103" column="13" lean-forward="true" selection-start-line="103" selection-start-column="13" selection-end-line="103" selection-end-column="13" />
               <folding />
+=======
+      <file leaf-file-name="mantenedor_proveedorController.php" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/mantenedor_proveedorController.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="1512">
+              <caret line="73" column="5" lean-forward="false" selection-start-line="73" selection-start-column="5" selection-end-line="73" selection-end-column="5" />
+              <folding>
+                <element signature="e#40#68#0#PHP" expanded="true" />
+              </folding>
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
             </state>
           </provider>
         </entry>
       </file>
+<<<<<<< HEAD
       <file leaf-file-name="producto.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/producto.php">
           <provider selected="true" editor-type-id="text-editor">
@@ -62,6 +105,24 @@
               <folding>
                 <element signature="e#23#62#0#PHP" expanded="true" />
               </folding>
+=======
+      <file leaf-file-name="proveedores_nuevo.blade.php" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/resources/views/mantenedores/proveedores/proveedores_nuevo.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="966">
+              <caret line="46" column="21" lean-forward="false" selection-start-line="46" selection-start-column="21" selection-end-line="46" selection-end-column="21" />
+              <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="proveedores_editar.blade.php" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/resources/views/mantenedores/proveedores/proveedores_editar.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="1386">
+              <caret line="66" column="14" lean-forward="false" selection-start-line="66" selection-start-column="14" selection-end-line="66" selection-end-column="14" />
+              <folding />
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
             </state>
           </provider>
         </entry>
@@ -69,11 +130,17 @@
       <file leaf-file-name="mantenedor_proveedor.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/mantenedor_proveedor.php">
           <provider selected="true" editor-type-id="text-editor">
+<<<<<<< HEAD
             <state relative-caret-position="272">
               <caret line="16" column="0" lean-forward="true" selection-start-line="16" selection-start-column="0" selection-end-line="16" selection-end-column="0" />
               <folding>
                 <element signature="e#23#62#0#PHP" expanded="true" />
               </folding>
+=======
+            <state relative-caret-position="231">
+              <caret line="11" column="0" lean-forward="false" selection-start-line="11" selection-start-column="0" selection-end-line="11" selection-end-column="0" />
+              <folding />
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
             </state>
           </provider>
         </entry>
@@ -81,15 +148,24 @@
       <file leaf-file-name="mantenedor_tipo_producto.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/mantenedor_tipo_producto.php">
           <provider selected="true" editor-type-id="text-editor">
+<<<<<<< HEAD
             <state relative-caret-position="85">
               <caret line="5" column="45" lean-forward="false" selection-start-line="5" selection-start-column="45" selection-end-line="5" selection-end-column="45" />
               <folding>
                 <element signature="e#23#62#0#PHP" expanded="true" />
+=======
+            <state relative-caret-position="1575">
+              <caret line="76" column="0" lean-forward="false" selection-start-line="76" selection-start-column="0" selection-end-line="76" selection-end-column="0" />
+              <folding>
+                <element signature="e#40#68#0#PHP" expanded="true" />
+                <marker date="1570049732032" expanded="true" signature="2289:2426" ph="..." />
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
               </folding>
             </state>
           </provider>
         </entry>
       </file>
+<<<<<<< HEAD
       <file leaf-file-name="mantenedor_modelo_marca.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/mantenedor_modelo_marca.php">
           <provider selected="true" editor-type-id="text-editor">
@@ -98,6 +174,24 @@
               <folding>
                 <element signature="e#23#62#0#PHP" expanded="true" />
               </folding>
+=======
+      <file leaf-file-name=".gitignore" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/.gitignore">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="273">
+              <caret line="13" column="0" lean-forward="false" selection-start-line="13" selection-start-column="0" selection-end-line="13" selection-end-column="0" />
+              <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="bodegas.blade.php" pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/resources/views/mantenedores/bodegas/bodegas.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="273">
+              <caret line="13" column="21" lean-forward="true" selection-start-line="13" selection-start-column="21" selection-end-line="13" selection-end-column="21" />
+              <folding />
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
             </state>
           </provider>
         </entry>
@@ -106,6 +200,7 @@
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
+      <find>selectpicker('refresh')</find>
       <find>change</find>
       <find>inser</find>
       <find>blur</find>
@@ -126,6 +221,7 @@
       <find>fa fa-ed</find>
       <find>class=&quot;fa fa-user&quot;</find>
       <find>&lt;div class=&quot;card-header&quot;&gt;Proveedores&lt;/div&gt;</find>
+      <find>valida</find>
       <find>mantenedor_bodegaController@guardar</find>
       <find>//permite enviar el post con los datos</find>
       <find>App\Http\Controllers\mantenedor_bodegaController@eliminar</find>
@@ -214,10 +310,17 @@
   </component>
   <component name="PhpWorkspaceProjectConfiguration" backward_compatibility_performed="true" />
   <component name="ProjectFrameBounds">
+<<<<<<< HEAD
+    <option name="x" value="-9" />
+    <option name="y" value="-9" />
+    <option name="width" value="1938" />
+    <option name="height" value="1048" />
+=======
     <option name="x" value="-8" />
     <option name="y" value="-8" />
     <option name="width" value="1936" />
     <option name="height" value="1056" />
+>>>>>>> 84a86ae84838959fdee2d445fc13f527b080b971
   </component>
   <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="2" id="Add" />
@@ -237,8 +340,11 @@
       <foldersAlwaysOnTop value="true" />
     </navigator>
     <panes>
+<<<<<<< HEAD
+=======
       <pane id="Scratches" />
       <pane id="Scope" />
+>>>>>>> 84a86ae84838959fdee2d445fc13f527b080b971
       <pane id="ProjectPane">
         <subPane>
           <PATH>
@@ -347,11 +453,20 @@
           </PATH>
         </subPane>
       </pane>
+<<<<<<< HEAD
+      <pane id="Scratches" />
+      <pane id="Scope" />
+=======
+>>>>>>> 84a86ae84838959fdee2d445fc13f527b080b971
     </panes>
   </component>
   <component name="PropertiesComponent">
     <property name="WebServerToolWindowFactoryState" value="false" />
+<<<<<<< HEAD
+    <property name="last_opened_file_path" value="C:/xampp/htdocs/Teledata" />
+=======
     <property name="last_opened_file_path" value="$PROJECT_DIR$/../inspinia" />
+>>>>>>> 84a86ae84838959fdee2d445fc13f527b080b971
     <property name="SearchEverywhereHistoryKey" value="workspace.x&#9;FILE&#9;file://C:/laragon/www/teledata_erp/.idea/workspace.xml&#10;workspace&#9;FILE&#9;file://C:/laragon/www/teledata_erp/.idea/workspace.xml&#10;mantenedores/proveedores_nuevo&#9;FILE&#9;file://C:/laragon/www/teledata_erp/resources/views/mantenedores/proveedores/proveedores_nuevo.blade.php&#10;mantene&#9;FILE&#9;file://C:/laragon/www/teledata_erp/app/Http/Controllers/mantenedor_bodegaController.php&#10;mantenedor_bodegaC&#9;FILE&#9;file://C:/laragon/www/teledata_erp/app/Http/Controllers/mantenedor_bodegaController.php&#10;agregarDatosTecnicos&#9;null&#9;null&#10;listDatosTecnicos&#9;null&#9;null&#10;servicios/con&#9;FILE&#9;file://C:/laragon/www/test6/public/js/servicios/controller.js" />
   </component>
   <component name="RecentsManager">
@@ -465,30 +580,56 @@
       <workItem from="1570018285284" duration="29000" />
       <workItem from="1570020239676" duration="1308000" />
       <workItem from="1570022158044" duration="23549000" />
+<<<<<<< HEAD
+      <workItem from="1570051040845" duration="1337000" />
+      <workItem from="1570115192343" duration="771000" />
+=======
       <workItem from="1570051040845" duration="880000" />
+<<<<<<< HEAD
       <workItem from="1570102882200" duration="56173000" />
+=======
+      <workItem from="1570102882200" duration="25496000" />
+>>>>>>> 84a86ae84838959fdee2d445fc13f527b080b971
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
+<<<<<<< HEAD
     <option name="totallyTimeSpent" value="157922000" />
+=======
+<<<<<<< HEAD
+    <option name="totallyTimeSpent" value="102977000" />
+  </component>
+  <component name="ToolWindowManager">
+    <frame x="-9" y="-9" width="1938" height="1048" extended-state="6" />
+    <layout>
+      <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.253125" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
+=======
+    <option name="totallyTimeSpent" value="127245000" />
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
   </component>
   <component name="ToolWindowManager">
     <frame x="-8" y="-8" width="1936" height="1056" extended-state="1" />
     <editor active="true" />
     <layout>
       <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.15520833" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
+>>>>>>> 84a86ae84838959fdee2d445fc13f527b080b971
       <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
       <window_info id="Event Log" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="7" side_tool="true" content_ui="tabs" />
       <window_info id="Database" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
+<<<<<<< HEAD
       <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4989429" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
       <window_info id="Run" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
+=======
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
       <window_info id="Version Control" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="9" side_tool="false" content_ui="tabs" />
+      <window_info id="Run" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
       <window_info id="npm" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="2" side_tool="true" content_ui="tabs" />
       <window_info id="Structure" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
       <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="8" side_tool="false" content_ui="tabs" />
-      <window_info id="Debug" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
       <window_info id="Favorites" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="3" side_tool="true" content_ui="tabs" />
+      <window_info id="Debug" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
       <window_info id="Cvs" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="4" side_tool="false" content_ui="tabs" />
       <window_info id="Message" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
       <window_info id="Commander" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
@@ -692,9 +833,19 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/mantenedores/proveedores/proveedores.blade.php">
       <provider selected="true" editor-type-id="text-editor">
+<<<<<<< HEAD
         <state relative-caret-position="436">
           <caret line="99" column="0" lean-forward="true" selection-start-line="99" selection-start-column="0" selection-end-line="99" selection-end-column="0" />
+=======
+<<<<<<< HEAD
+        <state relative-caret-position="189">
+          <caret line="9" column="25" lean-forward="false" selection-start-line="9" selection-start-column="25" selection-end-line="9" selection-end-column="25" />
+=======
+        <state relative-caret-position="0">
+          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
           <folding />
+>>>>>>> 84a86ae84838959fdee2d445fc13f527b080b971
         </state>
       </provider>
     </entry>
@@ -710,9 +861,19 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/public/ajax/tablas sql/teledata.sql">
       <provider selected="true" editor-type-id="text-editor">
+<<<<<<< HEAD
         <state relative-caret-position="438">
           <caret line="400" column="41" lean-forward="true" selection-start-line="400" selection-start-column="41" selection-end-line="400" selection-end-column="41" />
           <folding />
+=======
+<<<<<<< HEAD
+        <state relative-caret-position="-5">
+          <caret line="11" column="34" lean-forward="false" selection-start-line="11" selection-start-column="4" selection-end-line="11" selection-end-column="34" />
+=======
+        <state relative-caret-position="378">
+          <caret line="18" column="18" lean-forward="true" selection-start-line="18" selection-start-column="12" selection-end-line="18" selection-end-column="18" />
+>>>>>>> 84a86ae84838959fdee2d445fc13f527b080b971
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
         </state>
       </provider>
     </entry>
@@ -744,9 +905,14 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/mantenedores/costos/costos_editar.blade.php">
       <provider selected="true" editor-type-id="text-editor">
+<<<<<<< HEAD
         <state relative-caret-position="793">
           <caret line="66" column="84" lean-forward="true" selection-start-line="66" selection-start-column="84" selection-end-line="66" selection-end-column="84" />
           <folding />
+=======
+        <state relative-caret-position="0">
+          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
         </state>
       </provider>
     </entry>
@@ -770,11 +936,21 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/routes/web.php">
       <provider selected="true" editor-type-id="text-editor">
+<<<<<<< HEAD
         <state relative-caret-position="725">
           <caret line="51" column="0" lean-forward="true" selection-start-line="51" selection-start-column="0" selection-end-line="51" selection-end-column="0" />
+=======
+<<<<<<< HEAD
+        <state relative-caret-position="168">
+          <caret line="8" column="4" lean-forward="true" selection-start-line="8" selection-start-column="4" selection-end-line="9" selection-end-column="31" />
+=======
+        <state relative-caret-position="476">
+          <caret line="94" column="35" lean-forward="false" selection-start-line="94" selection-start-column="35" selection-end-line="94" selection-end-column="35" />
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
           <folding>
             <element signature="e#7#386#0#PHP" expanded="true" />
           </folding>
+>>>>>>> 84a86ae84838959fdee2d445fc13f527b080b971
         </state>
       </provider>
     </entry>
@@ -832,19 +1008,47 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/app/Http/Controllers/mantenedor_modelo_marcaController.php">
       <provider selected="true" editor-type-id="text-editor">
+<<<<<<< HEAD
         <state relative-caret-position="85">
           <caret line="5" column="0" lean-forward="true" selection-start-line="5" selection-start-column="0" selection-end-line="6" selection-end-column="58" />
+=======
+<<<<<<< HEAD
+        <state relative-caret-position="1575">
+          <caret line="76" column="0" lean-forward="false" selection-start-line="76" selection-start-column="0" selection-end-line="76" selection-end-column="0" />
+          <folding>
+            <element signature="e#40#68#0#PHP" expanded="true" />
+            <marker date="1570049732032" expanded="true" signature="2289:2426" ph="..." />
+          </folding>
+=======
+        <state relative-caret-position="323">
+          <caret line="19" column="0" lean-forward="true" selection-start-line="19" selection-start-column="0" selection-end-line="19" selection-end-column="0" />
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
           <folding />
+>>>>>>> 84a86ae84838959fdee2d445fc13f527b080b971
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/app/mantenedor_marca.php">
       <provider selected="true" editor-type-id="text-editor">
+<<<<<<< HEAD
         <state relative-caret-position="357">
           <caret line="21" column="1" lean-forward="true" selection-start-line="21" selection-start-column="1" selection-end-line="21" selection-end-column="1" />
           <folding>
             <element signature="e#23#62#0#PHP" expanded="true" />
           </folding>
+=======
+<<<<<<< HEAD
+        <state relative-caret-position="1512">
+          <caret line="73" column="5" lean-forward="false" selection-start-line="73" selection-start-column="5" selection-end-line="73" selection-end-column="5" />
+          <folding>
+            <element signature="e#40#68#0#PHP" expanded="true" />
+          </folding>
+=======
+        <state relative-caret-position="578">
+          <caret line="34" column="134" lean-forward="false" selection-start-line="34" selection-start-column="134" selection-end-line="34" selection-end-column="134" />
+          <folding />
+>>>>>>> 84a86ae84838959fdee2d445fc13f527b080b971
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
         </state>
       </provider>
     </entry>
@@ -878,8 +1082,18 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/app/Http/Controllers/productoController.php">
       <provider selected="true" editor-type-id="text-editor">
+<<<<<<< HEAD
         <state relative-caret-position="289">
           <caret line="17" column="0" lean-forward="true" selection-start-line="17" selection-start-column="0" selection-end-line="17" selection-end-column="0" />
+=======
+<<<<<<< HEAD
+        <state relative-caret-position="84">
+          <caret line="13" column="29" lean-forward="false" selection-start-line="13" selection-start-column="29" selection-end-line="13" selection-end-column="29" />
+=======
+        <state relative-caret-position="606">
+          <caret line="67" column="36" lean-forward="false" selection-start-line="67" selection-start-column="36" selection-end-line="67" selection-end-column="36" />
+>>>>>>> 84a86ae84838959fdee2d445fc13f527b080b971
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
           <folding>
             <element signature="e#40#57#0#PHP" expanded="true" />
           </folding>
@@ -906,8 +1120,17 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/mantenedores/productos/producto_nuevo.blade.php">
       <provider selected="true" editor-type-id="text-editor">
+<<<<<<< HEAD
         <state relative-caret-position="776">
           <caret line="109" column="11" lean-forward="true" selection-start-line="98" selection-start-column="0" selection-end-line="109" selection-end-column="11" />
+=======
+<<<<<<< HEAD
+        <state relative-caret-position="273">
+          <caret line="13" column="21" lean-forward="true" selection-start-line="13" selection-start-column="21" selection-end-line="13" selection-end-column="21" />
+=======
+        <state relative-caret-position="500">
+          <caret line="44" column="46" lean-forward="true" selection-start-line="44" selection-start-column="46" selection-end-line="44" selection-end-column="46" />
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
           <folding />
         </state>
       </provider>
@@ -930,6 +1153,7 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/app/mantenedor_modelo_marca.php">
       <provider selected="true" editor-type-id="text-editor">
+<<<<<<< HEAD
         <state relative-caret-position="340">
           <caret line="20" column="0" lean-forward="true" selection-start-line="20" selection-start-column="0" selection-end-line="20" selection-end-column="0" />
           <folding>
@@ -942,6 +1166,11 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="708">
           <caret line="103" column="13" lean-forward="true" selection-start-line="103" selection-start-column="13" selection-end-line="103" selection-end-column="13" />
+=======
+        <state relative-caret-position="1479">
+          <caret line="87" column="20" lean-forward="false" selection-start-line="87" selection-start-column="20" selection-end-line="87" selection-end-column="20" />
+>>>>>>> 84a86ae84838959fdee2d445fc13f527b080b971
+>>>>>>> 3e144a7c73622bd71cacbe8fd4ba8e410d639769
           <folding />
         </state>
       </provider>
