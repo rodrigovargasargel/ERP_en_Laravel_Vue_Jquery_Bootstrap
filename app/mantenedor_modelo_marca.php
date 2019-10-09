@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class mantenedor_modelo_marca extends Model
 {
     protected $table = 'mantenedor_modelos_marca';
+    protected $fillable = ['mantenedor_marca_id','nombre'];
     //public $timestamps = false;
     use SoftDeletes;
 

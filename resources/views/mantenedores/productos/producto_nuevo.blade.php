@@ -52,7 +52,7 @@
                                     <div class="form-group">
                                         <label>Tipo de Producto</label>
                                         <div class="input-group">
-                                            <select name="tipo_producto" class="form-control">
+                                            <select name="tipo_producto" id="tipo_producto" class="form-control">
                                                 <option value="">-Seleccione-</option>
                                                 @foreach($tipos as $tipo )
                                                     <option value="{{$tipo->id}}" {{ old('tipo_producto') == $tipo->id ? 'selected' : '' }}>{{$tipo->nombre}}</option>
@@ -90,9 +90,7 @@
                                         <div class="input-group">
                                             <select name="modelo" id="modelo" class="form-control">
                                                 <option value="">-Seleccione-</option>
-                                                @foreach($modelos as $modelo )
-                                                    <option value="{{$modelo->id}}" {{ old('modelo') == $modelo->id ? 'selected' : '' }}>{{$modelo->nombre}}</option>
-                                                @endforeach
+
                                             </select>
 
                                         <span class="input-group-btn">
@@ -147,11 +145,13 @@
 
                                         <div class="modal-body">
 
-                                            <div class="form-group"><i class="fa fa-shopping-bag"></i> <label> Ingresa un nuevo tipo de producto</label> <input type="email" placeholder="Escribe aqui..." class="form-control"></div>
+                                            <div class="form-group"><i class="fa fa-shopping-bag"></i> <label> Ingresa un nuevo tipo de producto</label>
+                                                <input type="text" name="txt_nuevo_tipo" id="txt_nuevo_tipo" placeholder="Escribe aqui..." class="form-control">
+                                            </div>
                                         </div>
                                         <div class="modal-footer">
                                             <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
-                                            <button type="button" class="btn btn-primary"><i class="fa fa-save"></i> Guardar</button>
+                                            <button type="button" name="btn_tipo" id="btn_tipo" class="btn btn-primary"><i class="fa fa-save"></i> Guardar</button>
                                         </div>
                                     </div>
                                 </div>
@@ -165,11 +165,12 @@
 
                                     <div class="modal-body">
 
-                                        <div class="form-group"><i class="fa fa-map-marker"></i> <label> Ingresa una nueva Marca</label> <input type="email" placeholder="Escribe aqui..." class="form-control"></div>
+                                        <div class="form-group"><i class="fa fa-map-marker"></i> <label> Ingresa una nueva Marca</label>
+                                            <input type="text" name="txt_nueva_marca" id="txt_nueva_marca" placeholder="Escribe aqui..." class="form-control"></div>
                                     </div>
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
-                                        <button type="button" class="btn btn-primary"><i class="fa fa-save"></i> Guardar</button>
+                                        <button type="button" name="btn_marca" id="btn_marca" class="btn btn-primary"><i class="fa fa-save"></i> Guardar</button>
                                     </div>
                                 </div>
                             </div>
@@ -183,11 +184,12 @@
 
                                 <div class="modal-body">
 
-                                    <div class="form-group"><i class="fa fa-mobile"></i> <label> Ingresa un nuevo Modelo</label> <input type="email" placeholder="Escribe aqui..." class="form-control"></div>
+                                    <div class="form-group"><i class="fa fa-mobile"></i> <label> Ingresa un nuevo Modelo</label>
+                                        <input type="email" name="txt_nuevo_modelo" id="txt_nuevo_modelo" placeholder="Escribe aqui..." class="form-control"></div>
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
-                                    <button type="button" class="btn btn-primary"><i class="fa fa-save"></i> Guardar</button>
+                                    <button type="button" name="btn_modelo" id="btn_modelo" class="btn btn-primary"><i class="fa fa-save"></i> Guardar</button>
                                 </div>
                             </div>
                         </div>
@@ -217,7 +219,7 @@
             //alert('cambio marca');
             var id_
             id_=this.value;
-           // alert('cambio marca'+id_)
+            //alert('cambio marca'+id_)
             $.ajax({
 
                 url: '/cargar_marcas_modelos/'+id_,
@@ -229,7 +231,7 @@
 
                 //dataType: 'json',
                 success: function (data) {
-                    console.log(data.data.length);
+                    console.log('modelos: '+data.data.length);
                     $("#modelo").empty();
                     for(var i=0; i<data.data.length; i++){
                         $("#modelo").append("<option value='"+data.data[i].id+"'>"+data.data[i].nombre+"</option>")
@@ -243,6 +245,101 @@
 
                 }
             })
+        })
+
+        //***************************************************************** NUEVO TIPO
+
+        $('#btn_tipo').on('click',function() {
+
+            var nombre_tipo
+            nombre_tipo=document.getElementById("txt_nuevo_tipo").value;
+
+            $.ajax({
+
+                url: '/nuevo_tipo_producto/'+nombre_tipo,
+                dataType: "JSON",
+                processData: false,
+                contentType: false,
+
+                success: function (data) {
+                    $("#tipo_producto").append("<option value='"+data.sql+"'>"+nombre_tipo+"</option>")
+                    swal("Listo!", nombre_tipo + " ha sido almacenado con éxito! id:"+data.sql, "success");
+                    $('#myModal').modal('hide');
+
+                },
+                error: function (data) {
+
+                    swal("ERROR", "NO se ha podido guardar "+nombre_tipo+" - "+data.sql, "error");
+
+                }
+            })
+        })
+
+        //***************************************************************** NUEVA MARCA
+
+        $('#btn_marca').on('click',function() {
+
+            var nombre_marca
+            nombre_marca=document.getElementById("txt_nueva_marca").value;
+
+            $.ajax({
+
+                url: '/nueva_marca_producto/'+nombre_marca,
+                dataType: "JSON",
+                processData: false,
+                contentType: false,
+
+                success: function (data) {
+                    $("#marca").append("<option value='"+data.sql+"'>"+nombre_marca+"</option>")
+                    swal("Listo!", "La marca "+nombre_marca + " ha sido almacenada con éxito! id:"+data.sql, "success");
+                    $('#myModal2').modal('hide');
+
+                },
+                error: function (data) {
+
+                    swal("ERROR", "NO se ha podido guardar la marca "+nombre_marca+" - "+data.sql, "error");
+
+                }
+            })
+        })
+
+        //***************************************************************** NUEVO MODELO
+
+        $('#btn_modelo').on('click',function() {
+
+            var nombre_modelo
+            var marca_id = document.getElementById('marca').value;
+           // alert(marca_id)
+            if (marca_id ===""){
+                swal("COMENTISTE UN ERROR", "Primero debes seleccionar una marca y luego crear el modelo", "error");
+            }
+            else{
+
+                nombre_modelo=document.getElementById("txt_nuevo_modelo").value;
+
+                $.ajax({
+
+                    url: '/nuevo_modelo_producto/'+marca_id+'/'+nombre_modelo,
+                    dataType: "JSON",
+                    processData: false,
+
+                    contentType: false,
+
+                    success: function (data) {
+                        $("#modelo").append("<option value='"+data.sql+"'>"+nombre_modelo+"</option>")
+                        swal("Listo!", "El Modelo "+nombre_modelo + " ha sido almacenado con éxito! id:"+data.sql, "success");
+                        $('#myModal3').modal('hide');
+
+                    },
+                    error: function (data) {
+
+                        swal("ERROR", "NO se ha podido guardar "+nombre_modelo+" - "+data.sql, "error");
+
+                    }
+                })
+
+            }
+
         })
     </script>
 @endsection

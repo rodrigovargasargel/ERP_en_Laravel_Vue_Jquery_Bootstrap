@@ -8,6 +8,8 @@ use App\mantenedor_proveedor;
 use App\mantenedor_tipo_producto;
 use App\producto;
 use Illuminate\Http\Request;
+use PHPUnit\Exception;
+
 
 class productoController extends Controller
 {
@@ -55,7 +57,7 @@ class productoController extends Controller
         $consulta=producto::query()->where('id','=',$id_)->first();
         $tipos=mantenedor_tipo_producto::all();
         $marcas=mantenedor_marca::all();
-        $modelos=mantenedor_modelo_marca::all();
+        $modelos=mantenedor_modelo_marca::where('mantenedor_marca_id',$consulta->mantenedor_marca_id)->get(); //asi cargo solo los modelos de la marca seleccionada
         $proveedores=mantenedor_proveedor::all();
         return view('mantenedores.productos.producto_editar',['consulta'=>$consulta,'tipos'=>$tipos,'marcas'=>$marcas,'modelos'=>$modelos,'proveedores'=>$proveedores]);
     }
@@ -86,9 +88,32 @@ class productoController extends Controller
     }
 
     public function cargar_marcas_modelos($id_){
-        $data=mantenedor_modelo_marca::where('id',$id_)->get();
+        $data=mantenedor_modelo_marca::where('mantenedor_marca_id',$id_)->get();
 
         return response()
             ->json(["data"=>$data]);
+    }
+
+    public function nuevo_tipo_producto($nuevo_tipo){
+
+            $sql= mantenedor_tipo_producto::create(['nombre' => $nuevo_tipo]);
+            return response()
+                ->json(["sql"=>$sql->id]);
+
+    }
+
+    public function nueva_marca_producto($nueva_marca){
+
+        $sql= mantenedor_marca::create(['nombre' => $nueva_marca]);
+        return response()
+            ->json(["sql"=>$sql->id]);
+
+    }
+    public function nuevo_modelo_producto($id_marca, $nuevo_modelo){
+
+        $sql= mantenedor_modelo_marca::create(['mantenedor_marca_id'=>$id_marca,'nombre' => $nuevo_modelo]);
+        return response()
+            ->json(["sql"=>$sql->id]);
+
     }
 }

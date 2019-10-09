@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="{!! asset('css/app.css') !!}" />
 
 </head>
-<body>
+<body class="md-skin">
 
   <!-- Wrapper-->
     <div id="wrapper">
