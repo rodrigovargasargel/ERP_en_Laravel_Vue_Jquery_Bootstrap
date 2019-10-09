@@ -79,7 +79,7 @@
                                             </div>
                                             <br>
                                             <div class="form-group">
-                                                <button class="btn btn-primary" type="submit"><i class="fa fa-save"></i> Guardar</button>
+                                                <button class="btn btn-primary" type="submit" onclick="frmProveedor.submit();this.disabled=true"><i class="fa fa-save"></i> Guardar</button>
                                             </div>
                                         </form>
                                     </div>

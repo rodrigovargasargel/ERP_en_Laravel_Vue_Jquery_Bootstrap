@@ -103,7 +103,7 @@
                                     </div>
                                     <br>
                                     <div class="form-data">
-                                        <button class="btn btn-primary" type="submit"><i class="fa fa-save"></i> Guardar</button>
+                                        <button class="btn btn-primary" type="submit" onclick="frmBodega.submit();this.disabled=true"><i class="fa fa-save"></i> Guardar</button>
                                     </div>
                                 </form>
 
