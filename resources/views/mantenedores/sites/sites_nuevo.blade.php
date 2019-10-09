@@ -103,11 +103,11 @@
                                         <div class="col-lg-4">
                                             <div class="form-group">
                                                 <label class="control-label" for="latitud_coordenada_site">Ingrese la latitud site</label>
-                                                <input id="latitud_coordenada_site" name="latitud_coordenada_site" type="text" placeholder="Ingrese la latitud site" class="form-control input-sm coordenadas insert" data-nombre="Latitud" value="{{old('latitud_coordenada_site')}}">
+                                                <input id="latitud_coordenada_site" name="latitud_coordenada_site" type="text" placeholder="Ingrese la latitud site" class="form-control input-sm coordenadas_site insert" data-nombre="Latitud" value="{{old('latitud_coordenada_site')}}" >
                                             </div>
                                             <div class="form-group">
                                                 <label class="control-label" for="longitud_coordenada_site">&nbsp;Ingrese la longitud site</label>
-                                                <input id="longitud_coordenada_site" name="longitud_coordenada_site" type="text" placeholder="Ingrese la longitud site" class="form-control input-sm coordenadas insert" data-nombre="Longitud" value="{{old('longitud_coordenada_site')}}">
+                                                <input id="longitud_coordenada_site" name="longitud_coordenada_site" type="text" placeholder="Ingrese la longitud site" class="form-control input-sm coordenadas_site insert" data-nombre="Longitud" value="{{old('longitud_coordenada_site')}}">
                                             </div>
                                         </div>
 
@@ -148,256 +148,186 @@
             }
         }
 
-        // Calculate maximum latitude value on mercator projection
-        var maxLat = Math.atan(Math.sinh(Math.PI)) * 180 / Math.PI;
-        var center
-        var mapOptions
-        var map
-        var mapCenter
-
-        $(document).ready(function(){
-            console.log(' entro en ready')
-            google.maps.event.addDomListener(window, 'load', initialize);
-
+        $(document).ready(function() {
+            var mapOptions;
+            var mapOptionsSite;
+            google.maps.event.addDomListener(window, 'load', initialize)
             function initialize() {
+                //mapa 1
+                var latitudEdit = $('#latitud_coordenada').val()
+                var longitudEdit = $('#longitud_coordenada').val();
+                if(latitudEdit == ''){
+                    $('#latitud_coordenada').val(-41.31398663408464)
+                    latitudEdit = -41.31398663408464;
+                }
+                if(longitudEdit == ''){
+                    $('#longitud_coordenada').val(-72.98765243141634);
+                    longitudEdit = -72.98765243141634;
+                }
+                ResizeEdit(latitudEdit, longitudEdit)
+                var centerEdit = new google.maps.LatLng(latitudEdit, longitudEdit);
 
-                center = new google.maps.LatLng(-41.3214705, -73.0138898);
                 mapOptions = {
-                    zoom: 8,
-                    center: center,
-                    mapTypeId: google.maps.MapTypeId.satellite
+                    zoom: 19,
+                    center: centerEdit,
+                    mapTypeId: google.maps.MapTypeId.ROADMAP
                 };
+                MapaEdit = new google.maps.Map(document.getElementById("EstacionFormMap"), mapOptions)
+                markerEdit = new google.maps.Marker({
+                    map: MapaEdit,
+                    draggable: true,
+                    position: centerEdit
 
-                EstacionFormMap = new google.maps.Map(document.getElementById("EstacionFormMap"), mapOptions);
-                EstacionFormSiteMap = new google.maps.Map(document.getElementById("EstacionFormSiteMap"), mapOptions);
-//                EstacionFormUpdateMap = new google.maps.Map(document.getElementById("EstacionFormUpdateMap"), mapOptions);
-//                EstacionFormUpdateSiteMap = new google.maps.Map(document.getElementById("EstacionFormUpdateSiteMap"), mapOptions);
-            }
-
-            function showMap(lat, lng) {
-
-                // Validate user input as numbers
-                lat = (!isNumber(lat) ? 0 : lat);
-                lng = (!isNumber(lng) ? 0 : lng);
-
-                console.log(lat);
-                // Create LatLng object
-                mapCenter = new google.maps.LatLng(lat, lng);
-
-                var marker = new google.maps.Marker({
-                    position: mapCenter,
-                    title: 'Marker title',
-                    map: EstacionFormUpdateMap
                 });
 
-                marker.setMap(EstacionFormUpdateMap);
-
-                setTimeout(function() {
-                    google.maps.event.trigger(EstacionFormUpdateMap, "resize");
-                    EstacionFormUpdateMap.setCenter(mapCenter);
-                    EstacionFormUpdateMap.setZoom(EstacionFormUpdateMap.getZoom());
-                }, 1000)
-            }
-
-            function showMapSite(lat, lng) {
-
-                // Validate user input as numbers
-                lat = (!isNumber(lat) ? 0 : lat);
-                lng = (!isNumber(lng) ? 0 : lng);
-
-                // Create LatLng object
-                mapCenter = new google.maps.LatLng(lat, lng);
-
-                var marker = new google.maps.Marker({
-                    position: mapCenter,
-                    title: 'Marker title',
-                    map: EstacionFormUpdateSiteMap
+                google.maps.event.addListener(markerEdit, 'dragend', function(evt) {
+                    $('#latitud_coordenada').val(evt.latLng.lat())
+                    $('#longitud_coordenada').val(evt.latLng.lng())
                 });
 
-                marker.setMap(EstacionFormUpdateSiteMap);
 
-                setTimeout(function() {
-                    google.maps.event.trigger(EstacionFormUpdateSiteMap, "resize");
-                    EstacionFormUpdateSiteMap.setCenter(mapCenter);
-                    EstacionFormUpdateSiteMap.setZoom(EstacionFormUpdateSiteMap.getZoom());
-                }, 1000)
+                //map 2
+                var latitudEditSite = $('#latitud_coordenada_site').val()
+                var longitudEditSite = $('#longitud_coordenada_site').val();
+
+                if(latitudEditSite == ''){
+                    $('#latitud_coordenada_site').val(-41.31398663408464)
+                    latitudEditSite = -41.31398663408464;
+                }
+                if(longitudEditSite == ''){
+                    $('#longitud_coordenada_site').val(-72.98765243141634);
+                    longitudEditSite = -72.98765243141634;
+                }
+
+                ResizeEditSite(latitudEditSite, longitudEditSite)
+                var centerEditSite = new google.maps.LatLng(latitudEditSite, longitudEditSite);
+
+                mapOptionsSite = {
+                    zoom: 19,
+                    center: centerEditSite,
+                    mapTypeId: google.maps.MapTypeId.ROADMAP
+                };
+                MapaEditSite = new google.maps.Map(document.getElementById("EstacionFormSiteMap"), mapOptionsSite)
+                markerEditSite = new google.maps.Marker({
+                    map: MapaEditSite,
+                    draggable: true,
+                    position: centerEditSite
+
+                });
+
+                google.maps.event.addListener(markerEditSite, 'dragend', function(evt) {
+                    $('#latitud_coordenada_site').val(evt.latLng.lat())
+                    $('#longitud_coordenada_site').val(evt.latLng.lng())
+                });
+                //fin map 2
             }
 
-            function isNumber(n) {
-                return !isNaN(parseFloat(n)) && isFinite(n);
-            }
-
-            function latRange(n) {
-                return Math.min(Math.max(parseInt(n), -maxLat), maxLat);
-            }
-
-            function lngRange(n) {
-                return Math.min(Math.max(parseInt(n), -180), 180);
-            }
-
-            function validLatitude(lat){
+            function validLatitude(lat) {
                 return isFinite(lat) && Math.abs(lat) <= 90;
             }
-
-            function validLongitude(lng){
+            function validLongitude(lng) {
                 return isFinite(lng) && Math.abs(lng) <= 180;
             }
-
             $(".coordenadas").on('blur', function() {
-                if($(this).hasClass('insert')){
-                    console.log(' dio click en coordenadas ')
-                    console.log(' tiene la clase insert....')
-                    if($(this).attr('id') == 'latitud_coordenada' || $(this).attr('id') == 'longitud_coordenada'){
-                        console.log(' tiene una coordenada en el input con attr')
-                        latitud = $('#storeEstacion').find('input[name="latitud_coordenada"]').val();
-                        longitud = $('#storeEstacion').find('input[name="longitud_coordenada"]').val();
 
-                        if($(this).attr('id') == 'latitud_coordenada' && latitud){
-                            if(latitud){
-                                if(!validLatitude(latitud)){
-                                    bootbox.alert("Ups! Debe ingresar una latitud valida");
-                                    $(this).val('')
-                                }
-                            }
-                        }else if($(this).attr('id') == 'longitud_coordenada' && longitud){
-                            if(!validLongitude(longitud)){
-                                bootbox.alert("Ups! Debe ingresar una longitud valida");
-                                $(this).val('')
-                            }
-                        }
+                var latitudEdit = $('#latitud_coordenada').val();
+                var longitudEdit = $('#longitud_coordenada').val();
 
-                        if(latitud && longitud){
-
-                            mapCenter = new google.maps.LatLng(latitud, longitud);
-
-                            // var marker = new google.maps.Marker({
-                            //     position: mapCenter,
-                            //     title: 'Marker title',
-                            //     map: EstacionFormMap
-                            // });
-
-                            // marker.setMap(EstacionFormMap);
-
-                            setTimeout(function() {
-                                google.maps.event.trigger(EstacionFormMap, "resize");
-                                EstacionFormMap.setCenter(mapCenter);
-                                EstacionFormMap.setZoom(EstacionFormMap.getZoom());
-                            }, 1000)
-                        }
-
-                    }else{
-                        latitud = $('#storeEstacion').find('input[name="latitud_coordenada_site"]').val();
-                        longitud = $('#storeEstacion').find('input[name="longitud_coordenada_site"]').val();
-
-                        if($(this).attr('id') == 'latitud_coordenada_site' && latitud){
-                            if(latitud){
-                                if(!validLatitude(latitud)){
-                                    bootbox.alert("Ups! Debe ingresar una latitud valida");
-                                    $(this).val('')
-                                }
-                            }
-                        }else if($(this).attr('id') == 'longitud_coordenada_site' && longitud){
-                            if(!validLongitude(longitud)){
-                                bootbox.alert("Ups! Debe ingresar una longitud valida");
-                                $(this).val('')
-                            }
-                        }
-
-                        if(latitud && longitud){
-
-                            mapCenter = new google.maps.LatLng(latitud, longitud);
-
-                            // var marker = new google.maps.Marker({
-                            //     position: mapCenter,
-                            //     title: 'Marker title',
-                            //     map: EstacionFormSiteMap
-                            // });
-
-                            // marker.setMap(EstacionFormMap);
-
-                            setTimeout(function() {
-                                google.maps.event.trigger(EstacionFormSiteMap, "resize");
-                                EstacionFormSiteMap.setCenter(mapCenter);
-                                EstacionFormSiteMap.setZoom(EstacionFormSiteMap.getZoom());
-                            }, 1000)
+                if ($(this).attr('id') == 'latitud_coordenada' && latitudEdit) {
+                    if (latitudEdit) {
+                        if (!validLatitude(latitudEdit)) {
+                            bootbox.alert("Ups! Debe ingresar una latitud valida");
+                            $(this).val('')
                         }
                     }
-                }else{
-                    if($(this).attr('id') == 'latitud_coordenada' || $(this).attr('id') == 'longitud_coordenada'){
-
-                        latitud = $('#updateEstacion').find('input[name="latitud_coordenada"]').val();
-                        longitud = $('#updateEstacion').find('input[name="longitud_coordenada"]').val();
-
-                        if($(this).attr('id') == 'latitud_coordenada' && latitud){
-                            if(!validLatitude(latitud)){
-                                bootbox.alert("Ups! Debe ingresar una latitud valida");
-                                $(this).val('')
-                            }
-                        }else if($(this).attr('id') == 'longitud_coordenada' && longitud){
-                            if(!validLongitude(longitud)){
-                                bootbox.alert("Ups! Debe ingresar una longitud valida");
-                                $(this).val('')
-                            }
-                        }
-
-                        if(latitud && longitud){
-
-                            mapCenter = new google.maps.LatLng(latitud, longitud);
-
-                            var marker = new google.maps.Marker({
-                                position: mapCenter,
-                                title: 'Marker title',
-                                map: EstacionFormUpdateMap
-                            });
-
-                            marker.setMap(EstacionFormUpdateMap);
-
-                            setTimeout(function() {
-                                google.maps.event.trigger(EstacionFormUpdateMap, "resize");
-                                EstacionFormUpdateMap.setCenter(mapCenter);
-                                EstacionFormUpdateMap.setZoom(EstacionFormUpdateMap.getZoom());
-                            }, 1000)
-                        }
-
-                    }else{
-                        latitud = $('#updateEstacion').find('input[name="latitud_coordenada_site"]').val();
-                        longitud = $('#updateEstacion').find('input[name="longitud_coordenada_site"]').val();
-
-                        if($(this).attr('id') == 'latitud_coordenada_site' && latitud){
-                            if(latitud){
-                                if(!validLatitude(latitud)){
-                                    bootbox.alert("Ups! Debe ingresar una latitud valida");
-                                    $(this).val('')
-                                }
-                            }
-                        }else if($(this).attr('id') == 'longitud_coordenada_site' && longitud){
-                            if(!validLongitude(longitud)){
-                                bootbox.alert("Ups! Debe ingresar una longitud valida");
-                                $(this).val('')
-                            }
-                        }
-
-                        if(latitud && longitud){
-
-                            mapCenter = new google.maps.LatLng(latitud, longitud);
-
-                            // var marker = new google.maps.Marker({
-                            //     position: mapCenter,
-                            //     title: 'Marker title',
-                            //     map: EstacionFormUpdateSiteMap
-                            // });
-
-                            // marker.setMap(EstacionFormMap);
-
-                            setTimeout(function() {
-                                google.maps.event.trigger(EstacionFormUpdateSiteMap, "resize");
-                                EstacionFormUpdateSiteMap.setCenter(mapCenter);
-                                EstacionFormUpdateSiteMap.setZoom(EstacionFormUpdateSiteMap.getZoom());
-                            }, 1000)
-                        }
+                } else if ($(this).attr('id') == 'longitud_coordenada' && longitudEdit) {
+                    if (!validLongitude(longitudEdit)) {
+                        bootbox.alert("Ups! Debe ingresar una longitud valida");
+                        $(this).val('')
                     }
                 }
+
+                if (latitudEdit && longitudEdit) {
+
+                    ResizeEdit(latitudEdit, longitudEdit)
+                }
             })
+            //map 2
+            $(".coordenadas_site").on('blur', function() {
+
+                var latitudEditSite = $('#latitud_coordenada_site').val();
+                var longitudEditSite = $('#longitud_coordenada_site').val();
+
+                if ($(this).attr('id') == 'latitud_coordenada_site' && latitudEditSite) {
+                    if (latitudEditSite) {
+                        if (!validLatitude(latitudEditSite)) {
+                            bootbox.alert("Ups! Debe ingresar una latitud valida");
+                            $(this).val('')
+                        }
+                    }
+                } else if ($(this).attr('id') == 'longitud_coordenada_site' && longitudEditSite) {
+                    if (!validLongitude(longitudEditSite)) {
+                        bootbox.alert("Ups! Debe ingresar una longitud valida");
+                        $(this).val('')
+                    }
+                }
+
+                if (latitudEditSite && longitudEditSite) {
+
+                    ResizeEditSite(latitudEditSite, longitudEditSite)
+                }
+            })
+            //fin map 2
+
+            ResizeEdit = function (latitudEdit, longitudEdit){
+                MapaEdit = new google.maps.Map(document.getElementById("EstacionFormMap"), mapOptions)
+                mapCenterEdit = new google.maps.LatLng(latitudEdit, longitudEdit);
+
+                markerEdit = new google.maps.Marker({
+                    map: MapaEdit,
+                    draggable: true,
+                    position: mapCenterEdit
+
+                });
+                google.maps.event.addListener(markerEdit, 'dragend', function(evt) {
+                    $('#latitud_coordenada').val(evt.latLng.lat())
+                    $('#longitud_coordenada').val(evt.latLng.lng())
+                });
+                setTimeout(function() {
+                    google.maps.event.trigger(MapaEdit, "resize");
+                    MapaEdit.setCenter(mapCenterEdit);
+                    MapaEdit.setZoom(MapaEdit.getZoom());
+
+                    markerEdit.setOptions({position: mapCenterEdit});
+
+                }, 1000)
+            }
+
+            //map 2
+            ResizeEditSite = function (latitudEditSite, longitudEditSite){
+                MapaEditSite = new google.maps.Map(document.getElementById("EstacionFormSiteMap"), mapOptionsSite)
+                mapCenterEditSite = new google.maps.LatLng(latitudEditSite, longitudEditSite);
+
+                markerEditSite = new google.maps.Marker({
+                    map: MapaEditSite,
+                    draggable: true,
+                    position: mapCenterEditSite
+
+                });
+                google.maps.event.addListener(markerEditSite, 'dragend', function(evt) {
+                    $('#longitud_coordenada_site').val(evt.latLng.lat())
+                    $('#latitud_coordenada_site').val(evt.latLng.lng())
+                });
+                setTimeout(function() {
+                    google.maps.event.trigger(MapaEditSite, "resize");
+                    MapaEditSite.setCenter(mapCenterEditSite);
+                    MapaEditSite.setZoom(MapaEditSite.getZoom());
+
+                    markerEditSite.setOptions({position: mapCenterEditSite});
+
+                }, 1000)
+            }
+            //fin map 2
         });
     </script>
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD7_zeAQWpASmr8DYdsCq1PsLxLr5Ig0_8" type="text/javascript"></script>
