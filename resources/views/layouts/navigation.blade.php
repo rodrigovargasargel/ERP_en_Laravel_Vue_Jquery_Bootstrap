@@ -48,6 +48,10 @@
 
                 <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"></i> <span class="nav-label">Productos/Insumos</span> </a>
             </li>
+            <li>
+
+                <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-shopping-bag"></i> <span class="nav-label">Productos/Marcas</span> </a>
+            </li>
         </ul>
 
     </div>

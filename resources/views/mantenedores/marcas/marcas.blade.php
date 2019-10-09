@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title')
-    Productos
+    Marcas
 @endsection
 @section('content')
 
@@ -15,13 +15,13 @@
                     <a>Mantenedores</a>
                 </li>
                 <li class="active">
-                    <strong>Productos</strong>
+                    <strong>Marcas</strong>
                 </li>
             </ol>
         </div>
         <div class="col-lg-2">
             <div class="head-list" style="padding: 10px;">
-                <a href="{{ url('/mantenedores/productos_nuevo') }}" class="btn btn-info pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
+                <a href="{{ url('/mantenedores/marcas_nuevo') }}" class="btn btn-info pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
             </div>
         </div>
     </div>
@@ -30,7 +30,7 @@
             <div class="col-lg-12">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
-                        <h5>Lista de Productos e Insumos Disponibles</h5>
+                        <h5>Lista de Marcas Disponibles</h5>
 
                     </div>
                     <div class="ibox-content">
@@ -41,46 +41,26 @@
                                 <thead>
                                 <tr>
                                     <th>Id</th>
-                                    <th>Codigo Barra</th>
-                                    <th>Tipo Producto</th>
-                                    <th>Marca</th>
-                                    <th>Modelo</th>
-                                    <th>Descripcion</th>
-                                    <th>Unico</th>
-                                    <th>Proveedor</th>
+                                    <th>Nombre</th>
+                                    <th>Descripción</th>
                                     <th>Accion(s)</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($consulta as $producto)
+                                @foreach($consulta as $marca)
                                     <tr>
                                         <td>
-                                            {{$producto->id}}
+                                            {{$marca->id}}
                                         </td>
                                         <td>
-                                            {{$producto->codigo_barra}}
+                                            {{$marca->nombre}}
                                         </td>
                                         <td>
-                                            {{$producto->tipo_producto->nombre}}
+                                            {{$marca->descripcion}}
                                         </td>
                                         <td>
-                                            {{$producto->marca->nombre}}
-                                        </td>
-                                        <td>
-                                            {{$producto->modelo->nombre}}
-                                        </td>
-                                        <td>
-                                            {{$producto->descripcion}}
-                                        </td>
-                                        <td>
-                                            {{$producto->unico}}
-                                        </td>
-                                        <td>
-                                            {{$producto->proveedor->nombre}}
-                                        </td>
-                                        <td>
-                                            <a href="{{ url('/mantenedores/productos_editar/'.$producto->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
-                                            <a class="del" id="{{$producto->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a>
+                                            <a href="{{ url('/mantenedores/marcas_editar/'.$marca->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
+                                            <a class="del" id="{{$marca->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -104,8 +84,8 @@
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [
 
-                    {extend: 'excel', title: 'Productos e Insumos de Teledata'},
-                    {extend: 'pdf', title: 'Productos e Insumos de Teledata'},
+                    {extend: 'excel', title: 'Marcas de Teledata'},
+                    {extend: 'pdf', title: 'Marcas de Insumos de Teledata'},
 
                     {extend: 'print',
                         customize: function (win){
@@ -140,7 +120,7 @@
                 function (isConfirm) {
                     if (isConfirm) {
                         //console.log('holaa: '+ (dis.name));
-                        $.get("/mantenedores/bodegas_eliminar/"+dis.id+"", function  (response) {
+                        $.get("/mantenedores/marcas_eliminar/"+dis.id+"", function  (response) {
 
                             exito=response.Success;
                         });
