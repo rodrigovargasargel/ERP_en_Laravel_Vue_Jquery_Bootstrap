@@ -48,16 +48,16 @@
 
                 <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"></i> <span class="nav-label">Productos/Insumos</span> </a>
             </li>
-
-
+            <li>
+                <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-th-list"></i> <span class="nav-label">Marcas</span> </a>
+            </li>
+            <li>
+                <a href="{{ url('/mantenedores/modelos') }}"><i class="fa fa-share-alt"></i> <span class="nav-label">Modelos</span> </a>
+            </li>
             <li>
                 <a href="{{ url('/inventarios/compras') }}"><i class="fa fa-shopping-cart"></i> <span class="nav-label"> Compras</span> </a>
 
             <li>
-
-                <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-shopping-bag"></i> <span class="nav-label">Productos/Marcas</span> </a>
-
-            </li>
         </ul>
 
     </div>
