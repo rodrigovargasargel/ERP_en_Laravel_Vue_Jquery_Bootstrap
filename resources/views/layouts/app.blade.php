@@ -36,7 +36,7 @@
         @include('layouts.navigation')
 
         <!-- Page wraper -->
-        <div id="page-wrapper" class="gray-bg">
+        <div id="page-wrapper" >
 
             <!-- Page wrapper -->
             @include('layouts.topnavbar')

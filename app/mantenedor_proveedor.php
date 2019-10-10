@@ -9,6 +9,7 @@ class mantenedor_proveedor extends Model
 {
     protected $table = 'mantenedor_proveedores';
     public $timestamps = false;
+    protected $fillable=['nombre','rut','dv','direccion'];
 
     use SoftDeletes;
 
