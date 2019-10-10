@@ -9,15 +9,16 @@ class mantenedor_bodega extends Model
 {
     protected $table = 'mantenedor_bodegas';
     public $timestamps = false;
+    protected $fillable=['nombre','personal_id'];
     use SoftDeletes;
 
 
     // metodo usado para las relaciones
-    public function responsable()
-    {
+    public function responsable()    {
 
-        //return $this->belongsTo('App\User', 'foreign_key', 'other_key');
         return $this->belongsTo(User::class,'personal_id', 'id');
-
+    }
+    public function compras(){
+        return $this->hasMany(compra_ingreso::class,'mantenedor_bodegas_id');
     }
 }

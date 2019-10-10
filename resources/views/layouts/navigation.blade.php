@@ -17,14 +17,14 @@
                 <div class="logo-element">
                     TLD
                 </div>
-            </li>
+           <!-- <li>
 
                 <a href="{{ url('/') }}"><i class="fa fa-th-large"></i> <span class="nav-label">Main view</span></a>
             </li>
             <li>
 
                 <a href="{{ url('/minor') }}"><i class="fa fa-th-large"></i> <span class="nav-label">Minor view</span> </a>
-            </li>
+            </li>-->
             <li>
 
                 <a href="{{ url('/cliente') }}"><i class="fa fa-group"></i> <span class="nav-label">Clientes</span> </a>
@@ -47,6 +47,10 @@
             <li>
 
                 <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"></i> <span class="nav-label">Productos/Insumos</span> </a>
+            </li>
+
+            <li>
+                <a href="{{ url('/inventarios/compras') }}"><i class="fa fa-shopping-cart"></i> <span class="nav-label"> Compras</span> </a>
             </li>
         </ul>
 

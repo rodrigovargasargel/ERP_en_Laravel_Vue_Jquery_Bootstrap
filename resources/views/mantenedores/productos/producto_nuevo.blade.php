@@ -45,7 +45,7 @@
 
                     <div class="ibox-content">
                         <div class="row">
-                            <div class="col-lg-7">
+                            <div class="col-lg-6">
 
                                 <form name="frmProducto" method="post" action="{{ url('mantenedores/productos_guardar') }}">
                                     {{csrf_field()}}
@@ -129,7 +129,7 @@
                                     </div>
                                     <br>
                                     <div class="form-group">
-                                        <button class="btn btn-primary" type="submit" onclick="frmProducto.submit();this.disabled=true"><i class="fa fa-save"></i> Guardar</button>
+                                        <button class="btn btn-primary pull-right" type="submit" onclick="frmProducto.submit();this.disabled=true"><i class="fa fa-save"></i> Guardar</button>
                                     </div>
                                 </form>
                             </div>
@@ -139,9 +139,9 @@
                         <div>
 
 
-                            <div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+                            <div class="modal inmodal " id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
                                 <div class="modal-dialog">
-                                    <div class="modal-content animated bounceInRight">
+                                    <div class="modal-content animated  bounceInRight">
 
                                         <div class="modal-body">
 
@@ -268,7 +268,7 @@
 
                 },
                 error: function (data) {
-
+                    nombre_tipo==""? nombre_tipo=', No dejes campos en blanco':nombre_tipo=nombre_tipo;
                     swal("ERROR", "NO se ha podido guardar "+nombre_tipo+" - "+data.sql, "error");
 
                 }
@@ -296,7 +296,7 @@
 
                 },
                 error: function (data) {
-
+                    nombre_marca==""? nombre_marca=', No dejes campos en blanco':nombre_marca=nombre_marca;
                     swal("ERROR", "NO se ha podido guardar la marca "+nombre_marca+" - "+data.sql, "error");
 
                 }
@@ -332,7 +332,7 @@
 
                     },
                     error: function (data) {
-
+                        nombre_modelo==""? nombre_modelo=', No dejes campos en blanco':nombre_modelo=nombre_modelo;
                         swal("ERROR", "NO se ha podido guardar "+nombre_modelo+" - "+data.sql, "error");
 
                     }

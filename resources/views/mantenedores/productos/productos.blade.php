@@ -6,7 +6,7 @@
 
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-10">
-            <h2>Teledata ERP</h2>
+            <h2><i class=""></i> Teledata ERP</h2>
             <ol class="breadcrumb">
                 <li>
                     <a href="index.html">Home</a>

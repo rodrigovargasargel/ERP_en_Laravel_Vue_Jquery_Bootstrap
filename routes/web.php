@@ -65,6 +65,10 @@ Route::get('/nueva_marca_producto/{id}', 'productoController@nueva_marca_product
 Route::get('/nuevo_modelo_producto/{id}/{nombre}', 'productoController@nuevo_modelo_producto')->name('nuevo_modelo_producto');
 
 
+Route::get('/inventarios/compras', 'compra_ingresoController@show')->name('/inventarios/compras');
+Route::get('/inventarios/compras_nuevo', 'compra_ingresoController@nuevo')->name('/inventarios/compras_nuevo');
+Route::post('/inventarios/compras_guardar', 'compra_ingresoController@guardar')->name('/inventarios/compras_guardar');
+
 Auth::routes();
 
 Route::get('/home', 'HomeController@index')->name('home');
