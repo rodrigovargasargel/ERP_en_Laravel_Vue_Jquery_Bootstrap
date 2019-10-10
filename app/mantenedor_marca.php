@@ -9,7 +9,7 @@ class mantenedor_marca extends Model
 {
     protected $table = 'mantenedor_marcas';
     protected $fillable = ['nombre'];
-   // public $timestamps = false;
+    // public $timestamps = false;
     use SoftDeletes;
 
 

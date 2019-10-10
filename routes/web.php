@@ -64,6 +64,12 @@ Route::get('/nuevo_tipo_producto/{id}', 'productoController@nuevo_tipo_producto'
 Route::get('/nueva_marca_producto/{id}', 'productoController@nueva_marca_producto')->name('nueva_marca_producto');
 Route::get('/nuevo_modelo_producto/{id}/{nombre}', 'productoController@nuevo_modelo_producto')->name('nuevo_modelo_producto');
 
+Route::get('/mantenedores/marcas', 'mantenedor_marcaController@show')->name('mantenedores/marcas');
+Route::get('/mantenedores/marcas_nuevo', 'mantenedor_marcaController@nuevo')->name('mantenedores/marcas_nuevo');
+Route::post('/mantenedores/marcas_guardar', 'mantenedor_marcaController@guardar')->name('mantenedores/marcas_guardar');
+Route::get('/mantenedores/marcas_editar/{id}', 'mantenedor_marcaController@editar')->name('mantenedores/marcas_editar');
+Route::post('/mantenedores/marcas_modificar', 'mantenedor_marcaController@modificar')->name('mantenedores/marcas_modificar');
+Route::get('/mantenedores/marcas_eliminar/{id}', 'mantenedor_marcaController@eliminar')->name('mantenedores/marcas_eliminar');
 
 Route::get('/inventarios/compras', 'compra_ingresoController@show')->name('/inventarios/compras');
 Route::get('/inventarios/compras_nuevo', 'compra_ingresoController@nuevo')->name('/inventarios/compras_nuevo');
