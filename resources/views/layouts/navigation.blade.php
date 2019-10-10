@@ -50,7 +50,10 @@
             </li>
             <li>
 
-                <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-shopping-bag"></i> <span class="nav-label">Productos/Marcas</span> </a>
+                <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-th-list"></i> <span class="nav-label">Marcas</span> </a>
+            </li>
+            <li>
+                <a href="{{ url('/mantenedores/modelos') }}"><i class="fa fa-share-alt"></i> <span class="nav-label">Modelos</span> </a>
             </li>
         </ul>
 

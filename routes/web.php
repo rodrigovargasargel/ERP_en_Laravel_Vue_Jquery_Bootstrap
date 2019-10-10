@@ -71,6 +71,14 @@ Route::get('/mantenedores/marcas_editar/{id}', 'mantenedor_marcaController@edita
 Route::post('/mantenedores/marcas_modificar', 'mantenedor_marcaController@modificar')->name('mantenedores/marcas_modificar');
 Route::get('/mantenedores/marcas_eliminar/{id}', 'mantenedor_marcaController@eliminar')->name('mantenedores/marcas_eliminar');
 
+
+Route::get('/mantenedores/modelos', 'mantenedor_modelo_marcaController@show')->name('mantenedores/modelos');
+Route::get('/mantenedores/modelos_nuevo', 'mantenedor_modelo_marcaController@nuevo')->name('mantenedores/modelos_nuevo');
+Route::post('/mantenedores/modelos_guardar', 'mantenedor_modelo_marcaController@guardar')->name('mantenedores/modelos_guardar');
+Route::get('/mantenedores/modelos_editar/{id}', 'mantenedor_modelo_marcaController@editar')->name('mantenedores/modelos_editar');
+Route::post('/mantenedores/modelos_modificar', 'mantenedor_modelo_marcaController@modificar')->name('mantenedores/modelos_modificar');
+Route::get('/mantenedores/modelos_eliminar/{id}', 'mantenedor_modelo_marcaController@eliminar')->name('mantenedores/modelos_eliminar');
+
 Auth::routes();
 
 Route::get('/home', 'HomeController@index')->name('home');
