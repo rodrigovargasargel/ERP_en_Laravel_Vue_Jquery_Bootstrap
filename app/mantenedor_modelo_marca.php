@@ -13,7 +13,7 @@ class mantenedor_modelo_marca extends Model
     use SoftDeletes;
 
     public function marca(){
-        return $this->belongsTo(mantenedor_marca::class);
+        return $this->belongsTo(mantenedor_marca::class)->where('deleted_at','!=',null);
     }
     public function productos(){
         return $this->hasMany(producto::class);

@@ -3,7 +3,7 @@
 @section('content')
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-10">
-            <h2>Teledata ERP</h2>
+            <h2><img src="{!! asset('img/logo_ico.png') !!}"> Teledata ERP</h2>
             <ol class="breadcrumb">
                 <li>
                     <a href="">Home</a>
@@ -16,121 +16,151 @@
                 </li>
             </ol>
         </div>
-        <div class="col-lg-2">
 
-        </div>
     </div>
     <div class="wrapper wrapper-content animated fadeInRight">
         <div class="row">
-            <div class="col-lg-7">
+            <div class="col-lg-10">
                 <div class="ibox float-e-margins">
 
-                    <div class="ibox-title">
-                        <h5><i class="fa fa-shopping-cart"> </i>  Nueva Compra <small> Aquí también puedes crear nuevos Tipos de proveedores, CC y Bodegas [+]</small></h5>
+                            <div class="ibox-title">
+                                <h5><i class="fa fa-shopping-cart"> </i>  Nueva Compra <small> Aquí también puedes crear nuevos Tipos de proveedores, CC y Bodegas [+]</small></h5>
 
-                    </div>
-
-                    <div>
-                        @if (count($errors)>0)
-                            <div class="alert alert-danger">
-                                <ul>
-                                    @foreach($errors->all() as $error)
-                                        <li>{{$error}}
-                                        </li>
-                                    @endforeach
-                                </ul>
                             </div>
-                        @endif
-                    </div>
 
+                            <div>
+                                @if (count($errors)>0)
+                                    <div class="alert alert-danger">
+                                        <ul>
+                                            @foreach($errors->all() as $error)
+                                                <li>{{$error}}
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+                            </div>
                     <div class="ibox-content">
+
                         <div class="row">
-                            <div class="col-lg-6">
 
-                                <form name="frmCompra" method="post" action="{{ url('inventarios/compras_guardar') }}">
-                                    {{csrf_field()}}
-                                    <div class="form-group">
-                                        <div class="form-group">
-                                            <label>Numero Doc.</label>
-                                            <input type="text" name="num_doc" id="num_doc" class="form-control" value="{{old('num_doc')}}">
-                                        </div>
-
-                                        <div class="form-group">
-                                            <label>Fecha Emision</label>
-                                            <input type="date" name="fecha_emision" id="fecha_emision" class="form-control" value="{{old('fecha_emision')}}">
-                                        </div>
-
-                                        <div class="form-group">
-                                            <label>Fecha Vencimiento (de la factura)</label>
-                                            <input type="date" name="fecha_venc" id="fecha_venc" class="form-control" value="{{old('fecha_venc')}}">
-                                        </div>
-
-                                        <div class="form-group">
-                                            <label >Proveedor Principal</label>
-                                            <select name="proveedor" class="form-control">
-                                                <option value="">-Seleccione-</option>
-                                                @foreach($proveedores as $proveedor )
-                                                    <option value="{{$proveedor->id}}" {{ old('proveedor') == $proveedor->id ? 'selected' : '' }}>{{$proveedor->nombre}}</option>
-                                                @endforeach
-                                            </select>
-
-                                        </div>
-
-                                        <div class="form-group">
-                                            <label >Centro de Costo</label>
-                                            <select name="costo" id="costo" class="form-control">
-                                                <option value="">-Seleccione-</option>
-                                                @foreach($costos as $costo )
-                                                    <option value="{{$costo->id}}" {{ old('proveedor') == $costo->id ? 'selected' : '' }}>{{$costo->nombre}}</option>
-                                                @endforeach
-                                            </select>
-
-                                        </div>
-                                        <label>Tipo de Documento</label>
-                                        <div class="input-group">
-                                            <select name="tipo_doc" id="tipo_doc" class="form-control">
-                                                <option value="">-Seleccione-</option>
-                                                @foreach($tipos_doc as $tipo )
-                                                    <option value="{{$tipo->id}}" {{ old('tipo_producto') == $tipo->id ? 'selected' : '' }}>{{$tipo->nombre}}</option>
-                                                @endforeach
-                                            </select>
-
-                                            <span class="input-group-btn">
-                                                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">
-                                                <i class="fa fa-plus"></i>
-                                                </button>
-                                            </span>
-                                        </div>
-
-                                    </div>
-                                    <div class="form-group">
-
-                                        <label >Bodega</label>
-                                        <div class="input-group">
-                                            <select name="bodega" id="bodega" class="form-control">
-                                                <option value="">-Seleccione-</option>
-                                                @foreach($bodegas as $bodega )
-                                                    <option value="{{$bodega->id}}" {{ old('bodega') == $bodega->id ? 'selected' : '' }}>{{$bodega->nombre}}</option>
-                                                @endforeach
-                                            </select>
-
-                                            <span class="input-group-btn">
-                                                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal2">
-                                                    <i class="fa fa-plus"></i>
-                                                </button>
-                                            </span>
-                                        </div>
-                                    </div>
+                            <form name="frmCompra" method="post" action="{{ url('inventarios/compras_guardar') }}">
+                                {{csrf_field()}}
 
 
 
-                                    <br>
-                                    <div class="form-group">
-                                        <button class="btn btn-primary pull-right" type="submit" onclick="frmCompra.submit();this.disabled=true"><i class="fa fa-save"></i> Guardar</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
+                                                    <div class="col-lg-6">
+
+
+                                                                <div class="form-group">
+                                                                    <label>Tipo de Documento</label>
+                                                                    <select name="tipo_doc" id="tipo_doc" class="form-control">
+                                                                        <option value="">-Seleccione-</option>
+                                                                        @foreach($tipos_doc as $tipo )
+                                                                            <option value="{{$tipo->id}}" {{ old('tipo_doc') == $tipo->id ? 'selected' : '' }}>{{$tipo->nombre}}</option>
+                                                                        @endforeach
+                                                                    </select>
+
+
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label>Número Documento</label>
+                                                                    <input type="number" name="num_doc" id="num_doc" class="form-control" value="{{old('num_doc')}}">
+                                                                </div>
+
+                                                                <div class="form-group">
+                                                                    <label>Fecha Emision o Fecha de Compra</label>
+                                                                    <input type="date" name="fecha_emision" id="fecha_emision" class="form-control" value="{{old('fecha_emision')}}">
+                                                                </div>
+
+                                                                <div class="form-group">
+                                                                    <label>Fecha Vencimiento (de la factura)</label>
+                                                                    <input type="date" name="fecha_venc" id="fecha_venc" class="form-control" value="{{old('fecha_venc')}}">
+                                                                </div>
+
+                                                                <div class="form-group">
+                                                                    <label>Total Neto ($)</label>
+                                                                    <input type="number" name="total_neto" id="total_neto" class="form-control" value="{{old('total_neto')}}">
+                                                                </div>
+
+
+                                                    </div>
+
+                                                    <div class="col-lg-6">
+
+                                                            <div class="form-group">
+                                                                <label >Proveedor Principal</label>
+                                                                <div class="input-group">
+                                                                    <select name="proveedor" class="form-control">
+                                                                        <option value="">-Seleccione-</option>
+                                                                        @foreach($proveedores as $proveedor )
+                                                                            <option value="{{$proveedor->id}}" {{ old('proveedor') == $proveedor->id ? 'selected' : '' }}>{{$proveedor->nombre}}</option>
+                                                                        @endforeach
+                                                                    </select>
+                                                                    <span class="input-group-btn">
+                                                                                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">
+                                                                                <i class="fa fa-plus"></i>
+                                                                                </button>
+                                                                    </span>
+                                                                </div>
+
+                                                            </div>
+
+                                                            <div class="form-group">
+                                                                <label >Centro de Costo</label>
+                                                                <div class="input-group">
+                                                                    <select name="costo" id="costo" class="form-control">
+                                                                        <option value="">-Seleccione-</option>
+                                                                        @foreach($costos as $costo )
+                                                                            <option value="{{$costo->id}}" {{ old('costo') == $costo->id ? 'selected' : '' }}>{{$costo->nombre}}</option>
+                                                                        @endforeach
+                                                                    </select>
+                                                                    <span class="input-group-btn">
+                                                                                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal2">
+                                                                                    <i class="fa fa-plus"></i>
+                                                                                    </button>
+                                                                    </span>
+                                                                </div>
+
+                                                            </div>
+                                                            <div class="form-group">
+
+                                                                <label >Bodega Destino</label>
+                                                                <div class="input-group">
+                                                                    <select name="bodega" id="bodega" class="form-control">
+                                                                        <option value="">-Seleccione-</option>
+                                                                        @foreach($bodegas as $bodega )
+                                                                            <option value="{{$bodega->id}}" {{ old('bodega') == $bodega->id ? 'selected' : '' }}>{{$bodega->nombre}}</option>
+                                                                        @endforeach
+                                                                    </select>
+
+                                                                    <span class="input-group-btn">
+                                                                            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal3">
+                                                                                <i class="fa fa-plus"></i>
+                                                                            </button>
+                                                                        </span>
+                                                                </div>
+                                                            </div>
+
+
+                                                        <div class="form-group">
+                                                            <label>Observaciones</label>
+                                                            <textarea  cols="10" rows="5" name="obs" id="obs" class="form-control">{{old('obs')}}</textarea>
+                                                        </div>
+                                                        <br>
+                                                        <div class="form-group">
+                                                            <button class="btn btn-primary pull-right" type="submit" onclick="frmCompra.submit();this.disabled=true"><i class="fa fa-save"></i> Guardar</button>
+                                                        </div>
+                                                    </div>
+
+                            </form>
+                         </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
                         <!- ******************************MODALS***************************************************************************************************************************************-->
                         <div>
@@ -191,9 +221,9 @@
                             </div>
                         </div>
                     </div>
-                </div>
+
                 <!-- ****************************** -->
-            </div>
+
         </div>
     </div>
     </div>

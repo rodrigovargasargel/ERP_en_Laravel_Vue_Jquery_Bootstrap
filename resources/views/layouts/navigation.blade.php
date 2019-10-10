@@ -15,7 +15,7 @@
                     </ul>
                 </div>
                 <div class="logo-element">
-                    TLD
+                    <img src="{!! asset('img/logo_ico.png') !!}"></img>
                 </div>
            <!-- <li>
 
