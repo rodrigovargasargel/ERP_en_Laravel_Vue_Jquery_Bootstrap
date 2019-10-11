@@ -15,7 +15,7 @@
                     </ul>
                 </div>
                 <div class="logo-element">
-                    <img src="{!! asset('img/logo_ico.png') !!}"></img>
+                    <img src="{!! asset('img/logo_blanco.png') !!}"></img>
                 </div>
            <!-- <li>
 

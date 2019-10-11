@@ -13,11 +13,13 @@ class mantenedor_marca extends Model
     use SoftDeletes;
 
 
-    public function modelo()
-    {
+    public function modelo()    {
 
         //return $this->belongsTo('App\User', 'foreign_key', 'other_key');
         return $this->hasMany(mantenedor_modelo_marca::class);
 
+    }
+    public function producto(){
+        return $this->hasMany(producto::class,'mantenedor_marca_id');
     }
 }

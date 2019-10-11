@@ -56,9 +56,16 @@ class mantenedor_marcaController extends Controller
     }
 
     public function eliminar($id_marca){
-//        dd($id_marca);
-        $sql=mantenedor_marca::find($id_marca);
-        $sql->delete();
-        return redirect()->route('mantenedores/marcas');
+       //dd($id_marca);
+         $sql=mantenedor_marca::find($id_marca);
+
+         dd($sql->modelo->count());
+
+
+         if (($sql->modelo->count() ==0 && $sql->producto->count() ==0))
+             $sql->delete();
+         else
+             return error;
+              // return redirect()->route('mantenedores/marcas');
     }
 }

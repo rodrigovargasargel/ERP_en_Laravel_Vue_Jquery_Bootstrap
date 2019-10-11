@@ -50,6 +50,6 @@ class compra_ingresoController extends Controller
         $sql->estado_id=1;
         $sql->save();
 
-        return redirect()->route('/inventarios/compras');
+        return redirect()->route('inventarios/compras');
     }
 }

@@ -89,7 +89,7 @@
                                                     <div class="col-lg-6">
 
                                                             <div class="form-group">
-                                                                <label >Proveedor Principal</label>
+                                                                <label >Proveedor </label>
                                                                 <div class="input-group">
                                                                     <select name="proveedor" class="form-control">
                                                                         <option value="">-Seleccione-</option>
