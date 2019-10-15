@@ -54,7 +54,9 @@
                                             {{$modelo->id}}
                                         </td>
                                         <td>
+                                            @if($modelo->marca != null)
                                             {{$modelo->marca->nombre}}
+                                            @endif
                                         </td>
                                         <td>
                                             {{$modelo->nombre}}

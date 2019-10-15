@@ -121,13 +121,14 @@
                     if (isConfirm) {
                         //console.log('holaa: '+ (dis.name));
                         $.get("/mantenedores/marcas_eliminar/"+dis.id+"", function  (response) {
-
-                            exito=response.Success;
+                            console.log(response);
+                            if(response != 'error'){
+                                swal("Eliminado!", "Este registro ha sido eliminado.", "success");
+                                $(dis).closest('tr').remove();
+                            }else{
+                                swal("Error", "Esta marca tiene modelos asociados no se permite eliminar :)", "error");
+                            }
                         });
-
-                        swal("Eliminado!", "Este registro ha sido eliminado.", "success");
-                        $(dis).closest('tr').remove();
-
                     } else {
                         swal("Cancelado", "Este registro aun sigue vigente :)", "error");
                     }
