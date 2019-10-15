@@ -106,7 +106,7 @@
         $('.del').click(function () { //RV Dice: SWAL para eliminar informes
 
             var dis=this;
-
+            alert('borra');
             swal({
                     title: "Estas seguro de eliminar?",
                     text: "no podrás recuperar este registro en el futuro!",

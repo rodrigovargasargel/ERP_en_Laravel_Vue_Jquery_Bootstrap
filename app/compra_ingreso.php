@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class compra_ingreso extends Model
 {
     protected $table = 'compras_ingresos';
+    protected $fillable=['centro_costo_id'];
     // public $timestamps = false;
     use SoftDeletes;
 
@@ -22,6 +23,8 @@ class compra_ingreso extends Model
 
     public function centro_costo(){
         return $this->belongsTo(mantenedor_costo::class,'centro_costo_id');
+
+             //return $this->doesntHave(mantenedor_costo::class);
     }
 
     public function bodega(){
@@ -30,5 +33,9 @@ class compra_ingreso extends Model
 
     public function detalle_compra(){
         return $this->hasMany(compra_ingreso_detalle::class,'compras_ingresos_id');
+    }
+
+    public function estado(){
+        return $this->belongsTo(compras_estado::class,'estado_id');
     }
 }

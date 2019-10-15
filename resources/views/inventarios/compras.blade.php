@@ -6,7 +6,7 @@
 
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-10">
-            <h2><i class=""></i> Teledata ERP</h2>
+            <h2><img src="{!! asset('img/logo_ico.png') !!}"> Teledata ERP</h2>
             <ol class="breadcrumb">
                 <li>
                     <a href="index.html">Home</a>
@@ -49,42 +49,54 @@
                                     <th>Centro Costo</th>
                                     <th>Bodega Destino</th>
                                     <th>Monto Neto</th>
+                                    <th>Estado</th>
                                     <th>Accion(s)</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($consulta as $producto)
+                                @foreach($consulta as $compra)
                                     <tr>
                                         <td>
-                                            {{$producto->id}}
+                                            {{$compra->id}}
                                         </td>
                                         <td>
-                                            {{$producto->numero_documento}}
+                                            {{$compra->numero_documento}}
                                         </td>
                                         <td>
-                                            {{$producto->tipo_documento_id}}
+                                            {{$compra->tipo_documento->nombre}}
                                         </td>
                                         <td>
-                                            {{$producto->fecha_emision}}
+                                            {{$compra->fecha_emision}}
                                         </td>
                                         <td>
-                                            {{$producto->fecha_vencimiento}}
+                                            {{$compra->fecha_vencimiento}}
                                         </td>
                                         <td>
-                                            {{$producto->proveedor->nombre}}
+                                            {{$compra->proveedor->nombre}}
                                         </td>
                                         <td>
-                                            {{$producto->centro_costo_id}}
+                                            @if($compra->centro_costo != null)
+                                            {{$compra->centro_costo->nombre}}
+                                            @endif
                                         </td>
                                         <td>
-                                            {{$producto->mantenedor_bodegas_id}}
+                                            {{$compra->bodega->nombre}}
                                         </td>
                                         <td>
-                                            {{$producto->total_documento}}
+                                            {{$compra->total_documento}}
                                         </td>
                                         <td>
-                                            <a href="{{ url('/inventarios/compras_editar/'.$producto->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
-                                            <a class="del" id="{{$producto->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a>
+                                            @if($compra->estado != null)
+                                            {{$compra->estado->nombre}}
+                                            @endif
+                                        </td>
+                                        <td>
+                                            <a href="{{ url('/inventarios/compras_editar/'.$compra->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
+                                            <a class="del" id="{{$compra->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a> ||
+                                            @if($compra->estado_id ==1)
+                                                <a href="{{ url('/inventarios/compras_detalle_nuevo/'.$compra->id) }}" ><i class="fa fa-fast-forward" title="Editar Registro"></i></a>
+                                            @endif
+
                                         </td>
                                     </tr>
                                 @endforeach

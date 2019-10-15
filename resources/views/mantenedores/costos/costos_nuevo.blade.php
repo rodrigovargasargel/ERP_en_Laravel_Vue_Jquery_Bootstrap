@@ -22,11 +22,11 @@
     </div>
     <div class="wrapper wrapper-content animated fadeInRight">
         <div class="row">
-            <div class="col-lg-7">
+            <div class="col-lg-12">
                 <div class="ibox float-e-margins">
 
                             <div class="ibox-title">
-                                <h5>Crear Nuev Costo <small> </small></h5>
+                                <h5>Crear Nuevo Costo <small> </small></h5>
 
                             </div>
 
@@ -45,7 +45,7 @@
 
                         <div class="ibox-content">
                             <div class="row">
-                               <div class="col-lg-7">
+                               <div class="col-lg-6">
 
                                     <form name="frmBodega" method="post" action="{{ url('mantenedores/costos_guardar') }}">
                                         {{csrf_field()}}
@@ -71,7 +71,7 @@
 
                                         <br>
                                         <div class="form-group">
-                                            <button class="btn btn-primary" type="submit" onclick="frmBodega.submit();this.disabled=true"><i class="fa fa-save"></i> Guardar</button>
+                                            <button class="btn btn-primary pull-right" type="submit" onclick="frmBodega.submit();this.disabled=true"><i class="fa fa-save"></i> Guardar</button>
                                         </div>
                                     </form>
                                </div>

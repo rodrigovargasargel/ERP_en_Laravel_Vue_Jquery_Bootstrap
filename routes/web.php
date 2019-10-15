@@ -81,7 +81,8 @@ Route::get('/mantenedores/modelos_eliminar/{id}', 'mantenedor_modelo_marcaContro
 Route::get('/inventarios/compras', 'compra_ingresoController@show')->name('/inventarios/compras');
 Route::get('/inventarios/compras_nuevo', 'compra_ingresoController@nuevo')->name('/inventarios/compras_nuevo');
 Route::post('/inventarios/compras_guardar', 'compra_ingresoController@guardar')->name('/inventarios/compras_guardar');
-
+Route::get('/inventarios/compras_detalle_nuevo/{id_compra}', 'compra_ingreso_detalleController@nuevo')->name('/inventarios/compras_detalle_nuevo'); //desde el listado para seguir completando >>
+Route::get('/inventarios/compras_guardar/detalle_nuevo/{id_compra}', 'compra_ingreso_detalleController@nuevo')->name('/inventarios/compras_guardar/detalle_nuevo'); //desde el form nuevo
 
 Auth::routes();
 
