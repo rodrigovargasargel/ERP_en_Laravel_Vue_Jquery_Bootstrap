@@ -38,4 +38,8 @@ class compra_ingreso extends Model
     public function estado(){
         return $this->belongsTo(compras_estado::class,'estado_id');
     }
+
+    public function detalle_mac(){
+        return $this->hasMany(compra_detalle_mac::class,'compra_id');
+    }
 }

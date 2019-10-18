@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class producto extends Model
 {
     protected $table = 'productos';
+   // protected $fillable='nombre';
    // public $timestamps = false;
     use SoftDeletes;
 
@@ -22,5 +23,8 @@ class producto extends Model
     }
     public function proveedor(){
         return $this->belongsTo(mantenedor_proveedor::class,'mantenedor_proveedores_id');
+    }
+    public function detalle_mac(){
+        return $this->hasMany(compra_detalle_mac::class,'producto_id');
     }
 }

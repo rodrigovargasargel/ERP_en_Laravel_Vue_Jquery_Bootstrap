@@ -81,8 +81,16 @@ Route::get('/mantenedores/modelos_eliminar/{id}', 'mantenedor_modelo_marcaContro
 Route::get('/inventarios/compras', 'compra_ingresoController@show')->name('/inventarios/compras');
 Route::get('/inventarios/compras_nuevo', 'compra_ingresoController@nuevo')->name('/inventarios/compras_nuevo');
 Route::post('/inventarios/compras_guardar', 'compra_ingresoController@guardar')->name('/inventarios/compras_guardar');
-Route::get('/inventarios/compras_detalle_nuevo/{id_compra}', 'compra_ingreso_detalleController@nuevo')->name('/inventarios/compras_detalle_nuevo'); //desde el listado para seguir completando >>
-Route::get('/inventarios/compras_guardar/detalle_nuevo/{id_compra}', 'compra_ingreso_detalleController@nuevo')->name('/inventarios/compras_guardar/detalle_nuevo'); //desde el form nuevo
+Route::get('/inventarios/compras_guardar/home', 'compra_ingresoController@show')->name('/inventarios/compras_guardar/home');
+Route::get('/inventarios/compras_detalle_nuevo/{id_compra}', 'compra_ingreso_detalleController@nuevo')->name('/inventarios/compras_detalle_nuevo/'); //desde el listado para seguir completando >>
+Route::get('/detalle_nuevo', 'compra_ingreso_detalleController@nuevo2')->name('detalle_nuevo'); //desde el form nuevo
+Route::get('/inventarios/compras_detalle_busca_producto/{codigo}', 'compra_ingreso_detalleController@busca_prducto')->name('/inventarios/compras_detalle_busca_producto');
+Route::post('/inventarios/compras_detalle_nuevo/guardar', 'compra_ingreso_detalleController@guardar')->name('/inventarios/compras_detalle_nuevo/guardar');
+Route::get('/compras_detalle_eliminar/{codigo}', 'compra_ingreso_detalleController@eliminar')->name('/compras_detalle_eliminar');
+Route::get('/inventarios/compras_editar/{id}', 'compra_ingresoController@editar')->name('/inventarios/compras_editar');
+Route::post('/inventarios/compras_modificar', 'compra_ingresoController@modificar')->name('/inventarios/compras_modificar');
+Route::post('/compra_detalle_mac_guardar', 'compra_detalle_macController@guardar')->name('/compra_detalle_mac_guardar');
+
 
 Auth::routes();
 
