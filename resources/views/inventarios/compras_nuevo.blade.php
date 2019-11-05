@@ -142,7 +142,6 @@
                                                                 </div>
                                                             </div>
 
-
                                                         <div class="form-group">
                                                             <label>Observaciones</label>
                                                             <textarea  cols="10" rows="5" name="obs" id="obs" class="form-control">{{old('obs')}}</textarea>

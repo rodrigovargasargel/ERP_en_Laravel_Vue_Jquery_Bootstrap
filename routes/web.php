@@ -59,6 +59,7 @@ Route::get('/mantenedores/productos_nuevo', 'productoController@nuevo')->name('m
 Route::post('/mantenedores/productos_guardar', 'productoController@guardar')->name('mantenedores/productos_guardar');
 Route::get('/mantenedores/productos_editar/{id}', 'productoController@editar')->name('mantenedores/productos_editar');
 Route::post('/mantenedores/productos_modificar', 'productoController@modificar')->name('mantenedores/productos_modificar');
+Route::post('/mantenedores/productos_agregar_archivos', 'productoController@subir_archivos')->name('mantenedores/productos_agregar_archivos');
 Route::get('/cargar_marcas_modelos/{id}', 'productoController@cargar_marcas_modelos')->name('cargar_marcas_modelos');
 Route::get('/nuevo_tipo_producto/{id}', 'productoController@nuevo_tipo_producto')->name('nuevo_tipo_producto');
 Route::get('/nueva_marca_producto/{id}', 'productoController@nueva_marca_producto')->name('nueva_marca_producto');
@@ -90,6 +91,11 @@ Route::get('/compras_detalle_eliminar/{codigo}', 'compra_ingreso_detalleControll
 Route::get('/inventarios/compras_editar/{id}', 'compra_ingresoController@editar')->name('/inventarios/compras_editar');
 Route::post('/inventarios/compras_modificar', 'compra_ingresoController@modificar')->name('/inventarios/compras_modificar');
 Route::post('/compra_detalle_mac_guardar', 'compra_detalle_macController@guardar')->name('/compra_detalle_mac_guardar');
+Route::get('/inventarios/compras_finalizar/{id}', 'compra_ingresoController@finalizar')->name('/inventarios/compras_finalizar');
+Route::post('/inventarios/compras_agregar_archivos', 'compra_ingresoController@subir_archivos')->name('/inventarios/compras_agregar_archivos');
+Route::get('/inventarios/existencias', 'existenciaController@show')->name('/inventarios/existencias');
+Route::get('/inventarios/get_mac/{producto_id}/{bodega_id}', 'existenciaController@get_mac')->name('/inventarios/get_mac');
+Route::get('/inventarios/get_movimientos/{producto_id}/{bodega_id}', 'existenciaController@get_movimientos')->name('/inventarios/get_movimientos');
 
 
 Auth::routes();

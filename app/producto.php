@@ -27,4 +27,7 @@ class producto extends Model
     public function detalle_mac(){
         return $this->hasMany(compra_detalle_mac::class,'producto_id');
     }
+    public function archivos(){
+        return $this->hasMany(producto_archivo::class,'producto_id');
+    }
 }

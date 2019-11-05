@@ -57,46 +57,82 @@
                                 @foreach($consulta as $compra)
                                     <tr>
                                         <td>
-                                            {{$compra->id}}
+                                           <small> {{$compra->id}}</small>
                                         </td>
                                         <td>
-                                            {{$compra->numero_documento}}
+                                            <small>{{$compra->numero_documento}}</small>
                                         </td>
                                         <td>
-                                            {{$compra->tipo_documento->nombre}}
+                                            <small>{{$compra->tipo_documento->nombre}}</small>
                                         </td>
                                         <td>
-                                            {{$compra->fecha_emision}}
+                                            <small>{{$compra->fecha_emision}}</small>
                                         </td>
                                         <td>
-                                            {{$compra->fecha_vencimiento}}
+                                            <small>{{$compra->fecha_vencimiento}}</small>
                                         </td>
                                         <td>
-                                            {{$compra->proveedor->nombre}}
+                                            <small>{{$compra->proveedor->nombre}}</small>
                                         </td>
-                                        <td>
+                                        <td><small>
                                             @if($compra->centro_costo != null)
                                             {{$compra->centro_costo->nombre}}
                                             @endif
+                                            </small>
                                         </td>
                                         <td>
-                                            {{$compra->bodega->nombre}}
+                                            <small>{{$compra->bodega->nombre}}</small>
                                         </td>
                                         <td>
-                                            {{$compra->total_documento}}
+                                            <small>{{ number_format($compra->total_documento,0,',','.')}}</small>
                                         </td>
-                                        <td>
+                                        <td><small>
                                             @if($compra->estado != null)
                                             {{$compra->estado->nombre}}
                                             @endif
+                                            </small>
                                         </td>
-                                        <td>
-                                            <a href="{{ url('/inventarios/compras_editar/'.$compra->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
-                                           <!-- <a class="del" id="{{$compra->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a> ||-->
+                                        <td><small>
                                             @if($compra->estado_id ==1)
+                                            <a href="{{ url('/inventarios/compras_editar/'.$compra->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
+                                             <!-- <a class="del" id="{{$compra->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a> ||-->
+
                                                 <a href="{{ url('/inventarios/compras_detalle_nuevo/'.$compra->id) }}" ><i class="fa fa-fast-forward" title="Editar Registro"></i></a>
+                                            @else
+                                                <a data-toggle="modal" data-target="#myModal2"  data-id="{{$compra->id}}" class="open-Modal2"> <i class="fa fa-upload text-primary " title="Adjuntar Archivo"></i></a>
+
+                                                    @if($compra->archivos->count() !=0)
+                                                        @foreach($compra->archivos as $file)
+
+                                                            <?php
+                                                            $archivo=explode('.',$file->path);
+                                                            // echo $archivo[1];
+                                                            if(($archivo[1]=='png') ||($archivo[1]=='jpg')||($archivo[1]=='jpeg')||($archivo[1]=='gif'))
+                                                            {
+                                                            ?>
+                                                            <a data-toggle="modal" data-target="#myModal"  data-id="{{$file->path}}" class="open-Modal"> <i class="text-warning fa fa-file-image-o "></i></a>
+                                                            <?php
+                                                            }
+                                                            if ($archivo[1]=='pdf')
+                                                            {
+                                                                ?>
+
+
+                                                            <a  target="_blank"  href="{{'/storage/'}}{{$file->path}}" > <i class="text-danger fa fa-file-pdf-o "></i></a>
+                                                            <?php  }
+                                                                if(($archivo[1]=='doc')||($archivo[1]=='docx')||($archivo[1]=='xls')||($archivo[1]=='xlsx'))
+                                                                {
+                                                                ?>
+
+                                                                <a  target="_blank"  href="{{'/storage/'}}{{$file->path}}" > <i class="text-info fa fa-file-archive-o "></i></a>
+                                                                <?php  } ?>
+                                                        @endforeach
+
+                                                    @endif
                                             @endif
 
+
+                                            </small>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -106,6 +142,79 @@
 
                     </div>
                 </div>
+                    <!--  modal -->
+                    <div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content animated bounceInRight">
+                                <!-- <div class="modal-header">
+                                     <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                                     <i class="fa fa-laptop modal-icon"></i>
+                                     <h4 class="modal-title">Modal title</h4>
+                                     <small class="font-bold">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</small>
+                                 </div>-->
+                                <div class="modal-body">
+
+                                    <div class="dropbox">
+                                        <img  id="imageBox"  class="img-responsive img-thumbnail" >
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- modal file -->
+
+                    <div class="modal inmodal" id="myModal2" tabindex="-1" role="dialog" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <form name="form_archivos" id="form_archivos" enctype="multipart/form-data" class="form-horizontal" method="post">
+                                {{csrf_field()}}
+                                <div class="modal-content animated bounceInRight">
+                                    <div class="modal-header">
+                                        <h4 class="modal-title">Subir Archivos Adjuntos a la compra <i class="fa fa-upload"></i></h4>
+                                        <div>
+                                            @if (count($errors)>0)
+                                                <div class="alert alert-danger">
+                                                    <ul>
+                                                        @foreach($errors->all() as $error)
+                                                            <li>{{$error}}
+                                                            </li>
+                                                        @endforeach
+                                                    </ul>
+                                                </div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="modal-body">
+
+                                        <input type="hidden" name="id_report" id="id_report" value="">
+                                        <div class="ibox-content">
+                                            <div class="row">
+
+                                                <div class="col-lg-12">
+                                                    <div class="fileinput fileinput-new " data-provides="fileinput">
+                                                                                             <span class="btn btn-default btn-file "><text class="text-success" >Puede Seleccionar varios a la vez</text>
+                                                                                             <input type="file" class="form-control" id="archivo[]" name="archivo[]" multiple/>
+                                                                                             </span>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+                                        <button type="submit" class="btn btn-success" >Subir Archivo(s)</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
             </div>
         </div>
     </div>
@@ -139,7 +248,7 @@
 
         });
 
-        $('.del').click(function () { //RV Dice: SWAL para eliminar informes
+        $('.del').click(function () { //RV Dice: SWAL para eliminar compras... solo si no estan finalizadas y que no tengan detalles
 
             var dis=this;
 
@@ -168,6 +277,52 @@
                         swal("Cancelado", "Este registro aun sigue vigente :)", "error");
                     }
                 });
+        });
+
+        // abrir modal para ver cargar archivos en compra finalizada.
+        $(document).on("click", ".open-Modal2", function () {
+            var myDNI = $(this).data('id');
+            document.getElementById('id_report').value =  myDNI ;
+        });
+
+        //********************************************************** subir y guardar archivos desde la modal ********************************
+
+        $('#form_archivos').on('submit',function(e) {
+            e.preventDefault(e);
+            var dis=this;
+            // console.log( id_report);
+            console.log(dis);
+            $.ajax({
+
+                url: '/inventarios/compras_agregar_archivos',
+                type: $(dis).attr("method"),
+                dataType: "JSON",
+                data: new FormData(this),
+                processData: false,
+                contentType: false,
+
+                //dataType: 'json',
+                success: function (data) {
+                    //console.log(data);
+                    $('#form_archivos').trigger("reset");
+                    swal("OK", "Registro Guardado", "success");
+                    $('#myModal2').hide(); //cierre de modal
+                    location.reload();
+
+                },
+                error: function (data) {
+                    $('#form_archivos').trigger("reset");
+                    swal("ERROR", "NO seleccionaste ningun archivo!", "error");
+                    $('.modal-backdrop').remove();//eliminamos el backdrop del modal
+
+                }
+            })
+
+        });
+        // abrir modal para ver archivos adjuntos
+        $(document).on("click", ".open-Modal", function () {
+            var myDNI = $(this).data('id');
+            document.getElementById('imageBox').src = '{{'../storage/'}}' + myDNI ;
         });
 
     </script>

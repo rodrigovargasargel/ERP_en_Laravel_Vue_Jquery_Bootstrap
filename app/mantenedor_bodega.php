@@ -21,4 +21,10 @@ class mantenedor_bodega extends Model
     public function compras(){
         return $this->hasMany(compra_ingreso::class,'mantenedor_bodegas_id');
     }
+
+    public function existencias(){
+        return $this->hasMany(existencia::class,'bodega_id');
+    }
+
+
 }

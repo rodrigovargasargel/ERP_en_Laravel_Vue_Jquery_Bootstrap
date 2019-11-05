@@ -48,39 +48,80 @@
                                     <th>Descripcion</th>
                                     <th>Unico</th>
                                     <th>Proveedor</th>
+                                    <th>Foto /Ficha</th>
                                     <th>Accion(s)</th>
                                 </tr>
                                 </thead>
                                 <tbody>
                                 @foreach($consulta as $producto)
                                     <tr>
-                                        <td>
+                                        <td><small>
                                             {{$producto->id}}
+                                            </small>
                                         </td>
-                                        <td>
+                                        <td><small>
                                             {{$producto->codigo_barra}}
+                                            </small>
                                         </td>
-                                        <td>
+                                        <td><small>
                                             {{$producto->tipo_producto->nombre}}
+                                            </small>
                                         </td>
-                                        <td>
+                                        <td><small>
                                             {{$producto->marca->nombre}}
+                                            </small>
                                         </td>
-                                        <td>
+                                        <td><small>
                                             {{$producto->modelo->nombre}}
+                                            </small>
                                         </td>
-                                        <td>
+                                        <td><small>
                                             {{$producto->descripcion}}
+                                            </small>
                                         </td>
-                                        <td>
+                                        <td><small>
                                             {{$producto->unico}}
+                                            </small>
                                         </td>
-                                        <td>
+                                        <td><small>
                                             {{$producto->proveedor->nombre}}
+                                            </small>
                                         </td>
                                         <td>
+                                            @if($producto->archivos->count() !=0)
+                                                @foreach($producto->archivos as $file)
+
+                                                    <?php
+                                                    $archivo=explode('.',$file->path);
+                                                    // echo $archivo[1];
+                                                    if(($archivo[1]=='png') ||($archivo[1]=='jpg')||($archivo[1]=='jpeg')||($archivo[1]=='gif'))
+                                                    {
+                                                    ?>
+                                                    <a data-toggle="modal" data-target="#myModal"  data-id="{{$file->path}}" class="open-Modal"> <i class="text-warning fa fa-file-image-o "></i></a>
+                                                    <?php
+                                                    }
+                                                    if ($archivo[1]=='pdf')
+                                                    {
+                                                    ?>
+
+
+                                                    <a  target="_blank"  href="{{'/storage/'}}{{$file->path}}" > <i class="text-danger fa fa-file-pdf-o "></i></a>
+                                                    <?php  }
+                                                    if(($archivo[1]=='doc')||($archivo[1]=='docx')||($archivo[1]=='xls')||($archivo[1]=='xlsx'))
+                                                    {
+                                                    ?>
+
+                                                    <a  target="_blank"  href="{{'/storage/'}}{{$file->path}}" > <i class="text-info fa fa-file-archive-o "></i></a>
+                                                    <?php  } ?>
+                                                @endforeach
+
+                                            @endif
+                                        </td>
+                                        <td><small>
                                             <a href="{{ url('/mantenedores/productos_editar/'.$producto->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
                                             <a class="del" id="{{$producto->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a>
+                                            || <a data-toggle="modal" data-target="#myModal2"  data-id="{{$producto->id}}" class="open-Modal2"> <i class="fa fa-upload text-primary " title="Adjuntar Imagen o Ficha"></i></a>
+                                            </small>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -88,6 +129,79 @@
                             </table>
                         </div>
 
+                    </div>
+
+                    <!--  modal -->
+                    <div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content animated bounceInRight">
+                                <!-- <div class="modal-header">
+                                     <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                                     <i class="fa fa-laptop modal-icon"></i>
+                                     <h4 class="modal-title">Modal title</h4>
+                                     <small class="font-bold">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</small>
+                                 </div>-->
+                                <div class="modal-body">
+
+                                    <div class="dropbox">
+                                        <img  id="imageBox"  class="img-responsive img-thumbnail" >
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- modal file -->
+
+                    <div class="modal inmodal" id="myModal2" tabindex="-1" role="dialog" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <form name="form_archivos" id="form_archivos" enctype="multipart/form-data" class="form-horizontal" method="post">
+                                {{csrf_field()}}
+                                <div class="modal-content animated bounceInRight">
+                                    <div class="modal-header">
+                                        <h4 class="modal-title">Subir Imagen o Ficha del Producto  <i class="fa fa-upload"></i></h4>
+                                        <div>
+                                            @if (count($errors)>0)
+                                                <div class="alert alert-danger">
+                                                    <ul>
+                                                        @foreach($errors->all() as $error)
+                                                            <li>{{$error}}
+                                                            </li>
+                                                        @endforeach
+                                                    </ul>
+                                                </div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="modal-body">
+
+                                        <input type="hidden" name="id_report" id="id_report" value="">
+                                        <div class="ibox-content">
+                                            <div class="row">
+
+                                                <div class="col-lg-12">
+                                                    <div class="fileinput fileinput-new " data-provides="fileinput">
+                                                                                             <span class="btn btn-default btn-file "><text class="text-success" >Puede Seleccionar varios a la vez</text>
+                                                                                             <input type="file" class="form-control" id="archivo[]" name="archivo[]" multiple/>
+                                                                                             </span>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+                                        <button type="submit" class="btn btn-success" >Subir Archivo(s)</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -153,6 +267,53 @@
                     }
                 });
         });
+
+        // abrir modal para ver cargar archivos en compra finalizada.
+        $(document).on("click", ".open-Modal2", function () {
+            var myDNI = $(this).data('id');
+            document.getElementById('id_report').value =  myDNI ;
+        });
+
+        //********************************************************** subir y guardar archivos desde la modal ********************************
+
+        $('#form_archivos').on('submit',function(e) {
+            e.preventDefault(e);
+            var dis=this;
+            // console.log( id_report);
+            console.log(dis);
+            $.ajax({
+
+                url: '/mantenedores/productos_agregar_archivos',
+                type: $(dis).attr("method"),
+                dataType: "JSON",
+                data: new FormData(this),
+                processData: false,
+                contentType: false,
+
+                //dataType: 'json',
+                success: function (data) {
+                    //console.log(data);
+                    $('#form_archivos').trigger("reset");
+                    swal("OK", "Registro Guardado", "success");
+                    $('#myModal2').hide(); //cierre de modal
+                    location.reload();
+
+                },
+                error: function (data) {
+                    $('#form_archivos').trigger("reset");
+                    swal("ERROR", "NO seleccionaste ningun archivo!", "error");
+                    $('.modal-backdrop').remove();//eliminamos el backdrop del modal
+
+                }
+            })
+
+        });
+        // abrir modal para ver archivos adjuntos
+        $(document).on("click", ".open-Modal", function () {
+            var myDNI = $(this).data('id');
+            document.getElementById('imageBox').src = '{{'../storage/'}}' + myDNI ;
+        });
+
 
     </script>
 @endsection

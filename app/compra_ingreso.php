@@ -23,8 +23,6 @@ class compra_ingreso extends Model
 
     public function centro_costo(){
         return $this->belongsTo(mantenedor_costo::class,'centro_costo_id');
-
-             //return $this->doesntHave(mantenedor_costo::class);
     }
 
     public function bodega(){
@@ -41,5 +39,8 @@ class compra_ingreso extends Model
 
     public function detalle_mac(){
         return $this->hasMany(compra_detalle_mac::class,'compra_id');
+    }
+    public function archivos(){
+        return $this->hasMany(compra_archivo::class, 'compra_id');
     }
 }

@@ -7,6 +7,7 @@ use App\mantenedor_modelo_marca;
 use App\mantenedor_proveedor;
 use App\mantenedor_tipo_producto;
 use App\producto;
+use App\producto_archivo;
 use Illuminate\Http\Request;
 use PHPUnit\Exception;
 
@@ -115,5 +116,35 @@ class productoController extends Controller
         return response()
             ->json(["sql"=>$sql->id]);
 
+    }
+
+    public function  subir_archivos(Request $request)
+    {
+        // dd('hola');
+        $request->validate([
+            //  'archivo'=>'required',
+            'id_report' => 'required',
+        ]);
+
+        $id_report = $request->id_report;
+        $hoy = date('Y-m-d H:i:s');
+        // dd($request->archivo);
+        if (($request->archivo != null) || ($request->archivo != "")) {
+            foreach ($request->archivo as $photo) {
+                $filename = $photo->store('public/archivos');
+                $path = str_replace('public/', '/', $filename);
+                $sql2 = New producto_archivo();
+                $sql2->producto_id = $id_report;
+                $sql2->path = $path;
+                $sql2->save();
+
+            }
+            return response()
+                ->json(["Success" => "True"]);
+
+        } else {
+            return response()
+                ->json(["Success" => "False"]);
+        }
     }
 }

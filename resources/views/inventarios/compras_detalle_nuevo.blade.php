@@ -1,4 +1,4 @@
-@extends('layouts.app')
+ @extends('layouts.app')
 
 @section('content')
     <div class="row wrapper border-bottom white-bg page-heading">
@@ -264,9 +264,9 @@
 
 
                                                                    @if($detalle->producto->unico == 0)
-                                                                   <td > <span  class="badge badge-primary">{{$detalle->cantidad}}</span></td>
+                                                                   <td  > <span  class="badge badge-primary">{{$detalle->cantidad}}</span></td>
                                                                    @else
-                                                                    <td> {{$detalle->cantidad}}</td>
+                                                                    <td > {{$detalle->cantidad}}</td>
                                                                    @endif
 
                                                                <td>{{$detalle->producto->codigo_barra}}</td>
@@ -410,10 +410,10 @@
                                html=html  + '</div>';
                            }
                        }
-                       html=html + '<input type="text" name="compra_id" id="compra_id" value="'+$('#compra_id').val()+'"  >';
-                       html=html + '<input type="text" name="producto_id" id="producto_id" value="'+$('#producto_id').val()+'"   >';
-                       html=html + '<input type="text" name="cantidad" id="cantidad" value="'+$('#cantidad').val()+'"   >';
-                       html=html + '<input type="text" name="precio" id="precio" value="'+$('#precio').val()+'"   >';
+                       html=html + '<input type="hidden" name="compra_id" id="compra_id" value="'+$('#compra_id').val()+'"  >';
+                       html=html + '<input type="hidden" name="producto_id" id="producto_id" value="'+$('#producto_id').val()+'"   >';
+                       html=html + '<input type="hidden" name="cantidad" id="cantidad" value="'+$('#cantidad').val()+'"   >';
+                       html=html + '<input type="hidden" name="precio" id="precio" value="'+$('#precio').val()+'"   >';
 
                        $('#bodymac').html(html);
                        $('#myModal2').modal('show');
@@ -430,7 +430,7 @@
                    }
                    else{
 
-
+                       $('#btn_agregar').attr("disabled", true);
                         $.ajax({
 
                             url: '/inventarios/compras_detalle_nuevo/guardar',
@@ -452,9 +452,13 @@
                                     $('#codigo').val('');
                                     $('#cantidad').val('');
                                     $('#precio').val('');
+                                $('#btn_agregar').attr("disabled", false);
                             },
                             error: function (data) {
-                                swal("ERROR", "NO se ha podido agregar este item!", "error");
+                                console.log(data)
+                                $('#codigo_error').html('<div class="text text-danger">'+data.responseJSON.message+' '+data.responseJSON.errors.codigo+' '+data.responseJSON.errors.cantidad+' '+data.responseJSON.errors.precio+'</div>');
+                                $('#btn_agregar').attr("disabled", false);
+                                //swal("ERROR", data.responseJSON.errors.codigo, "error");
                             }
 
                         })
@@ -498,6 +502,7 @@
                     }
                 });
         });
+
         function delete_item(dis)
         {
             var nuevo_total= parseInt($('#total_sumatoria').attr('data-value')) - parseInt(dis.name);
@@ -533,9 +538,6 @@
         }
 
 
-
-
-
         $(function() {
 
             var l = $( '.ladda-button-demo' ).ladda();
@@ -561,7 +563,32 @@
                // alert(total_factura +' '+ total_sumatoria);
                 if (parseInt(total_factura) === parseInt(total_sumatoria) )
                 {
-                    alert('bakend');
+                    $.ajax({
+
+                        url: '/inventarios/compras_finalizar/'+$('#compra_id').val(),
+                        type: "GET",
+                        dataType: "JSON",
+                        // data:  new FormData(this),
+                        processData: false,
+                        contentType: false,
+                        //dataType: 'json',
+                        success: function (data) {
+                            //alert('exito '+data);
+                            swal("OK!", "Datos Almacenados exitosamente!", "success");
+                            $('#rv_panel').children('.ibox-content').toggleClass('sk-loading');
+                            $('#rv_panel2').children('.ibox-content').toggleClass('sk-loading');
+                            window.location.href="{{ url('/inventarios/compras') }}";
+
+                        },
+                        error: function (data) {
+                            //alert('fail '+data);
+                            swal("Ups!", "Un problema lógico con base de datos NO  ha podido Finalizar esta Compra!", "error");
+                            $('#rv_panel').children('.ibox-content').toggleClass('sk-loading');
+                            $('#rv_panel2').children('.ibox-content').toggleClass('sk-loading');
+
+                        }
+
+                    })
 
                 }
                 else
