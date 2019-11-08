@@ -3,6 +3,10 @@
     Compras
 @endsection
 @section('content')
+    <?php
+    session_start();
+
+    ?>
 
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-10">
@@ -63,7 +67,7 @@
                                             @if($compra->producto->unico==0)
                                                 <a data-toggle="modal" data-target="#myModal"  data-id="{{$compra->producto->id}}" bodega-id="{{$compra->bodega->id}}" class="open-Modal"> <span class="label label-default"> {{$compra->total}}   <i class="fa fa-list-ul"></i></span></a>
                                             @else
-                                                <a class="rv_movimiento" id="{{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}" name="ver_movimiento"   href="#"   data-id="{{$compra->producto->id}}" bodega-id="{{$compra->bodega->id}}" class="open-Modal"> <small>{{$compra->total}}</small></a>
+                                                <a class="rv_movimiento" id="{{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}" name="ver_movimiento"   href="#"   data-id="{{$compra->producto->id}}" bodega-id="{{$compra->bodega->id}}" bodega-nombre="{{$compra->bodega->nombre}}" existencia="{{$compra->total}}" class="open-Modal"> <small>{{$compra->total}}</small></a>
                                             @endif
                                         </td>
 
@@ -87,9 +91,7 @@
                                             <div class="sk-double-bounce2"></div>
                                         </div>
                                                 <div class="modal-body">
-
                                                     <div class="table-responsive" id="mac">
-
                                                     </div>
                                                 </div>
 
@@ -103,30 +105,118 @@
                         </div>
                     </div>
 
+                    <!-- Ajuste Inventario -->
+                <div class="modal inmodal" id="myModal2" tabindex="-1" role="dialog" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content animated bounceInRight">
+
+
+                                    <div class="ibox-content">
+
+                                                <div class="text-danger" id="codigo_error">
+
+                                                </div>
+
+                                        <div class="modal-body">
+                                            <form name="frmAjuste" id="frmAjuste" method="post">
+                                                {{csrf_field()}}
+                                                <h3><i class="text-danger fa fa-wrench xl"> Ajuste Manual de Stock </i> </h3>
+                                                <span id="fnombre"></span>
+                                                <input type="hidden" id="fproducto_id" name="fproducto_id" value="">
+                                                <input type="hidden" id="fbodega_id" name="fbodega_id" value="">
+                                                <input type="hidden" id="fexistencia" name="fexistencia" value="">
+
+                                                <div class="form-group">
+                                                    <label>Nuevo Stock</label>
+                                                    <input type="number" name="stock" id="stock" class="form-control" value="{{old('stock')}}">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Motivo del ajuste (obs)</label>
+                                                    <textarea cols="10" rows="5" name="obs" id="obs" class="form-control">{{old('obs')}}</textarea>
+
+                                                </div>
+                                                <div class="pull-right">
+                                                <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button> ||
+                                                <input class="btn btn-primary " id="btn_guardar" name="btn_guardar" type="submit" value="Guardar">
+                                                </div>
+                                            </form>
+                                        </div>
+
+                                    </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--MODAL 3 traslado inventarios entre bodegas -->
+
+                <div class="modal inmodal" id="myModal3" tabindex="-1" role="dialog" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content animated bounceInRight">
+
+
+                            <div class="ibox-content">
+
+                                <div class="text-danger" id="ftcodigo_error">
+
+                                </div>
+
+                                <div class="modal-body">
+                                    <form name="frmTraslado" id="frmTraslado" method="post">
+                                        {{csrf_field()}}
+                                        <h3><i class="text-warning xl fa fa-exchange"> Traslado Entre Bodegas</i></h3>
+                                        <span id="ftnombre"></span>
+                                        <input type="hidden" id="ftproducto_id" name="ftproducto_id" value="">
+                                        <input type="hidden" id="ftbodega_origen" name="ftbodega_origen" value="">
+                                        <input type="hidden" id="ftexistencia" name="ftexistencia" value="">
+
+                                        <div class="form-group">
+                                            <label>Bodega Destino</label>
+                                            <select name="bodega_destino" id="bodega_destino" class="form-control" >
+                                                <option value="">-Seleccione Bodega</option>
+                                                @foreach($bodegas as $bodega)
+
+                                                    <option value="{{$bodega->id}}">{{$bodega->nombre}}</option>
+
+                                                  @endforeach
+                                            </select>
+
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label>Cantidad a Trasladar</label>
+                                            <input type="number" name="stock" id="stock" class="form-control" value="{{old('stock')}}">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Motivo del Traslado</label>
+                                            <textarea cols="10" rows="5" name="motivo" id="motivo" class="form-control">{{old('obs')}}</textarea>
+
+                                        </div>
+                                        <div class="pull-right">
+                                            <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button> ||
+                                            <input class="btn btn-primary " id="btn_guardar" name="btn_guardar" type="submit" value="Guardar">
+                                        </div>
+                                    </form>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
             </div>
 
             <!-- movimiento historico -->
-            <div class="col-sm-4">
+
+            <div class="col-sm-4" id="historial" style="visibility: hidden;">
                 <div class="ibox ">
                     <div class="ibox-title">
-                        <h5 id="titulo_movimiento" >Movimientos Históricos</h5>
+                        <h5 id="titulo_movimiento" producto_id="" bodega_id="" bodega_nombre="" existencia="" producto_nombre="" >Movimientos Históricos</h5>
+
                         <div class="ibox-tools">
                             <a class="collapse-link">
                                 <i class="fa fa-chevron-up"></i>
                             </a>
-                            <!--<a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                               <i class="fa fa-wrench"></i>
-                           </a>
-                              <ul class="dropdown-menu dropdown-user">
-                                   <li><a href="#">Config option 1</a>
-                                   </li>
-                                   <li><a href="#">Config option 2</a>
-                                   </li>
-                               </ul>
-                            <a class="close-link">
-                                <i class="fa fa-times"></i>
-                            </a>-->
+
                         </div>
                     </div>
 
@@ -142,18 +232,13 @@
                                         </div>
                                     </div>
                                     <div class="col-lg-4">
-
-                                        <button type="button" class="btn btn-primary btn-sm btn-block"><i
-                                                    class="fa fa-exchange"></i> Traslado
-                                        </button>
+                                        <a data-toggle="modal" data-target="#myModal3"  data-id="" bodega-id="" class="open-Modal3 btn btn-primary btn-sm btn-block "><i class="fa fa-exchange"></i> Traslado </a>
                                         <hr>
-                                        <button type="button" class="btn btn-primary btn-sm btn-block"><i
-                                                    class="fa fa-wrench"></i> Ajuste Stock
-                                        </button>
+                                        <a data-toggle="modal" data-target="#myModal2"  data-id="" bodega-id="" class="open-Modal2 btn btn-primary btn-sm btn-block "> <i class="fa fa-wrench"></i> Ajuste Stock</a>
                                     </div>
                                 </div>
-                                <div class="full-height-scroll" >
-                                    <div id="client-details" >
+                                <div class="full-height-scroll">
+                                    <div id="client-details">
 
                                     </div>
                                 </div>
@@ -175,8 +260,16 @@
             var dis=this;
             var producto_id = $(this).data('id');
             var bodega_id=$(this).attr('bodega-id');
+            var bodega_nombre=$(this).attr('bodega-nombre');
+            var existencia=$(this).attr('existencia');
             //console.log('hola'+dis.id);
-            $('#titulo_movimiento').html(dis.id);
+            $('#titulo_movimiento').html(dis.id + ' <br><small>'+bodega_nombre+'</small>');
+            $('#titulo_movimiento').attr('producto_nombre',dis.id);
+            $('#titulo_movimiento').attr('producto_id',producto_id);
+            $('#titulo_movimiento').attr('bodega_id',bodega_id);
+            $('#titulo_movimiento').attr('bodega_nombre',bodega_nombre);
+            $('#titulo_movimiento').attr('existencia',existencia);
+
 
             $.ajax({
 
@@ -195,15 +288,18 @@
                     for (var i=0; i<data.mac.length; i++){
                         var badge="";
                         if (data.mac[i].e_s === 'e')
-                            badge="<span class='badge badge-primary pull-left'><i class='fa fa-sign-in'></i> Entrada</span>";
-                        else
-                            badge="<span class='badge badge-danger pull-left'><i class='fa fa-sign-out'></i> Salida</span>";
+                            badge="<span class='badge badge-primary pull-left'><i class='fa fa-sign-in'></i> Entrada</span> ";
+                        if (data.mac[i].e_s === 's')
+                            badge="<span class='badge badge-success pull-left'><i class='fa fa-sign-out'></i> Salida</span> ";
+                        if (data.mac[i].e_s === 'a')
+                            badge="<span class='badge badge-danger pull-left'><i class='fa fa-wrench'></i> Ajuste</span> ";
                         if (i===0) {
-                            rv_html = '<strong>Movimiento Histórico</strong><ul class="list-group-item"><li class="list-group-item fist-item">'+badge+ '  <span class="pull-right">'+ data.mac[i].fecha+  ' </span> ' +data.mac[i].cantidad+ ' Unid. ' +data.mac[i].tipo_movimiento+ '</li>';
+                            rv_html = '<strong>Movimiento Histórico</strong><ul class="list-group-item"><li class="list-group-item fist-item">'+badge+ '  ' +data.mac[i].cantidad+ ' Unid. ' +data.mac[i].tipo_movimiento+ '<span class="pull-right">'+ data.mac[i].fecha+  '</span></li>';
                         }
 
                         else {
-                            rv_html = rv_html + ' <li class="list-group-item">'+badge+ '  <span class="pull-right ">'+data.mac[i].fecha+' </span>'  +data.mac[i].cantidad+' Unid. ' +data.mac[i].tipo_movimiento+ '</li>';
+                            rv_html = rv_html + ' <li class="list-group-item">'+badge+ ' ' +
+                                ' '  +data.mac[i].cantidad+' Unid. ' +data.mac[i].tipo_movimiento+ '<span class="pull-right ">'+data.mac[i].fecha+' </span></li>';
                         }
 
 
@@ -211,15 +307,13 @@
                     rv_html=rv_html + '</ul>';
 
                     $('#client-details').html(rv_html);
+                    $('#historial').css("visibility", "visible");
 
                 },
                 error: function (data) {
                     //alert('fail '+data);
                     console.log(data)
                     swal("Ups!", "Un problema lógico con base de datos NO se  ha podido cargar las MAC!", "error");
-
-
-
                 }
 
             })
@@ -264,7 +358,6 @@
 
 
             $.ajax({
-
                 url: '/inventarios/get_mac/'+producto_id+'/'+bodega_id,
                 type: "GET",
                 dataType: "JSON",
@@ -283,25 +376,102 @@
                             rv_html='  <strong>MAC disponibles</strong><ul class="list-group clear-list"><li class="list-group-item fist-item"><span>'+parseInt(i+1)+' </span>) '+data.mac[i].mac_serie+'</li>';
                         else
                             rv_html=rv_html + ' <ul class="list-group clear-list"><li class="list-group-item"><span>'+parseInt(i+1)+ '</span>) '+data.mac[i].mac_serie+'</li>';
-
                     }
 
                     $('#mac').html(rv_html);
-
-
                 },
                 error: function (data) {
                     //alert('fail '+data);
                     console.log(data)
                     swal("Ups!", "Un problema lógico con base de datos NO se  ha podido cargar las MAC!", "error");
                     $('#rv_panel').children('.ibox-content').toggleClass('sk-loading');
-
-
                 }
 
             })
 
         });
+
+        // Ajuste stock:  cargando los hidden del form  de la modal para ajuste de stock
+        $(document).on("click", ".open-Modal2", function () {
+            $('#codigo_error').html(''); //limpìo los errores que se hayan mostrado en una ejecucion anterior.
+            $('#fproducto_id').val( $('#titulo_movimiento').attr('producto_id'));
+            $('#fbodega_id').val($('#titulo_movimiento').attr('bodega_id'));
+            $('#fexistencia').val($('#titulo_movimiento').attr('existencia'));
+            $('#fnombre').html('<h3>'+ $('#titulo_movimiento').attr('producto_nombre')+ '<br> Stock ' + $('#titulo_movimiento').attr('existencia') + ' Unidades  en bodega '+$('#titulo_movimiento').attr('bodega_nombre')+'</h3><hr>');
+        });
+
+        //SUBMIT Ajustar Stock *****************************************************************
+
+        $('#frmAjuste').on('submit', function (e) {
+            $('#btn_guardar').attr("disabled", true);
+            e.preventDefault(e);
+           // alert('submit');
+            $.ajax({
+
+                url: '/ajuste_stock',
+                type: "POST",
+                dataType: "JSON",
+                data:  new FormData(this),
+                processData: false,
+                contentType: false,
+
+                success: function (data) {
+                    console.log(data)
+                    swal("Listo!", "El ajuste de Stock ha sido almacenado con éxito! ", "success");
+                    $('#myModal2').modal('hide');
+                    window.location.href="{{ url('/inventarios/existencias') }}";
+
+
+                },
+                error: function (data) {
+                    console.log(data)
+                    $('#codigo_error').html('<div class="text text-danger"><h1>'+data.responseJSON.message+' '+data.responseJSON.errors.stock+' '+data.responseJSON.errors.obs+'</h1></div>');
+                    $('#btn_guardar').attr("disabled", false);
+
+                }
+            })
+        })
+
+        // Traslados: cargando los hidden del form  de la modal para traslados *********************************
+        $(document).on("click", ".open-Modal3", function () {
+            $('#ftcodigo_error').html(''); //limpìo los errores que se hayan mostrado en una ejecucion anterior.
+            $('#ftproducto_id').val( $('#titulo_movimiento').attr('producto_id'));
+            $('#ftbodega_origen').val($('#titulo_movimiento').attr('bodega_id'));
+            $('#ftexistencia').val($('#titulo_movimiento').attr('existencia'));
+            $('#ftnombre').html('<h3>'+ $('#titulo_movimiento').attr('producto_nombre')+ '<br> Stock ' + $('#titulo_movimiento').attr('existencia') + ' Unidades  en bodega '+$('#titulo_movimiento').attr('bodega_nombre')+'</h3><hr>');
+        });
+
+        //SUBMIT Traslado Stock *****************************************************************
+
+        $('#frmTraslado').on('submit', function (e) {
+            $('#btn_guardar').attr("disabled", true);
+            e.preventDefault(e);
+            // alert('submit');
+            $.ajax({
+
+                url: '/traslado_stock',
+                type: "POST",
+                dataType: "JSON",
+                data:  new FormData(this),
+                processData: false,
+                contentType: false,
+
+                success: function (data) {
+                    console.log(data)
+                    swal("Listo!", "El traslado de Stock ha sido registrado con éxito! ", "success");
+                    $('#myModal3').modal('hide');
+                    window.location.href="{{ url('/inventarios/existencias') }}";
+
+
+                },
+                error: function (data) {
+                    console.log(data)
+                    $('#ftcodigo_error').html('<div class="text text-danger"><h1>'+data.responseJSON.message+' '+data.responseJSON.errors.bodega_destino+' '+data.responseJSON.errors.stock+''+data.responseJSON.errors.motivo+'</h1></div>');
+                    $('#btn_guardar').attr("disabled", false);
+
+                }
+            })
+        })
 
     </script>
 @endsection

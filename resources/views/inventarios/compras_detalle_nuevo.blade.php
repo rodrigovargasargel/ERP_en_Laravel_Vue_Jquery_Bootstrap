@@ -573,7 +573,7 @@
                         contentType: false,
                         //dataType: 'json',
                         success: function (data) {
-                            //alert('exito '+data);
+                           // alert('exito '+data.filas_afectadas);
                             swal("OK!", "Datos Almacenados exitosamente!", "success");
                             $('#rv_panel').children('.ibox-content').toggleClass('sk-loading');
                             $('#rv_panel2').children('.ibox-content').toggleClass('sk-loading');

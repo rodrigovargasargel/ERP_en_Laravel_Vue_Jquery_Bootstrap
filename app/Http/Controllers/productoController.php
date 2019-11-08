@@ -33,7 +33,7 @@ class productoController extends Controller
             'tipo_producto'=>'required',
             'marca'=>'required',
             'modelo'=>'required',
-            'codigo_barra'=>'required|numeric',
+            'codigo_barra'=>'required',
             'proveedor'=>'required',
             'unico'=>'required',
         ]);
@@ -68,7 +68,7 @@ class productoController extends Controller
             'tipo_producto'=>'required',
             'marca'=>'required',
             'modelo'=>'required',
-            'codigo_barra'=>'required|numeric',
+            'codigo_barra'=>'required',
             'proveedor'=>'required',
             'unico'=>'required',
         ]);

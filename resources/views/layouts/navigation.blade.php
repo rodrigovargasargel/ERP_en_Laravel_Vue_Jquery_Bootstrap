@@ -6,12 +6,13 @@
                     <a data-toggle="dropdown" class="dropdown-toggle" href="#">
                         <span class="clear">
                             <span class="block m-t-xs">
-                                <strong class="font-bold"><i class="fa fa-user-circle-o"></i> {{--Auth::user()->nombre--}}Daniel San</strong>
+                                <strong class="font-bold"><i class="fa fa-user-circle-o"></i> {{Auth::user()->nombre}}</strong>
                             </span> <span class="text-muted text-xs block"><i class="fa fa-arrow-circle-o-down"></i> <b class="caret"></b></span>
                         </span>
                     </a>
                     <ul class="dropdown-menu animated fadeInRight m-t-xs">
-                        <li><a href="#">Logout</a></li>
+                        <li> <a href="{{ route('logout') }}"> <i class="fa fa-sign-out"></i> Log out</a>
+                        </li>
                     </ul>
                 </div>
                 <div class="logo-element">

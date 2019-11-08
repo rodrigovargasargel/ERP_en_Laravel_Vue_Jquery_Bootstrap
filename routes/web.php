@@ -22,7 +22,7 @@ Route::post('/register', function () {
 Route::get('/main', 'HomeController@index')->name("main");
 Route::get('/minor', 'HomeController@minor')->name("minor");
 
-//Auth::routes();
+Auth::routes();
 
 Route::get('/home', 'HomeController@index')->name('home');
 Route::get('/cliente', 'ClienteController@showClase')->name('cliente');
@@ -96,6 +96,8 @@ Route::post('/inventarios/compras_agregar_archivos', 'compra_ingresoController@s
 Route::get('/inventarios/existencias', 'existenciaController@show')->name('/inventarios/existencias');
 Route::get('/inventarios/get_mac/{producto_id}/{bodega_id}', 'existenciaController@get_mac')->name('/inventarios/get_mac');
 Route::get('/inventarios/get_movimientos/{producto_id}/{bodega_id}', 'existenciaController@get_movimientos')->name('/inventarios/get_movimientos');
+Route::post('/ajuste_stock', 'existenciaController@ajuste_stock')->name('/ajuste_stock');
+Route::post('/traslado_stock', 'existenciaController@traslado_stock')->name('/traslado_stock');
 
 
 Auth::routes();

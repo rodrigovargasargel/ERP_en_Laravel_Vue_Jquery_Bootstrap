@@ -4,14 +4,18 @@ namespace App\Http\Controllers;
 
 use App\compra_detalle_mac;
 use App\existencia_movimiento;
+use App\mantenedor_bodega;
 use Illuminate\Http\Request;
 use App\existencia;
 use Illuminate\Support\Collection as RV_coleccion;
+use Illuminate\Support\Facades\DB;
+
 class existenciaController extends Controller
 {
     public function show(){
 
         $consulta=existencia::with('bodega')->with('producto')->selectRaw("bodega_id, producto_id, sum(cantidad) as total")->groupBy('bodega_id')->groupBy('producto_id')->get();
+        $bodegas=mantenedor_bodega::all();
         if($consulta->count() > 0 ) {
             for($i=0; $i < $consulta->count(); $i++)
             {
@@ -31,7 +35,7 @@ class existenciaController extends Controller
             $coleccion_detalle='No hay Registros';
         }
 
-        return view('inventarios.existencias', ['consulta'=>$coleccion_detalle]);
+        return view('inventarios.existencias', ['consulta'=>$coleccion_detalle,'bodegas'=>$bodegas]);
     }
     public function get_mac($producto_id, $bodega_id){
         $mac=existencia::query()->where('producto_id','=',$producto_id)->where('bodega_id','=',$bodega_id)->get();
@@ -62,6 +66,130 @@ class existenciaController extends Controller
             return response()
                 ->json(['error'=>true]);
         }
+    }
+    public function ajuste_stock(Request $request){
+
+        $request->validate([
+            'stock'=>'required|numeric',
+            'obs'=>'required',
+            'fproducto_id'=>'required',
+            'fbodega_id'=>'required',
+
+        ]);
+        $hoy = date('Y-m-d H:i:s');
+        $existencia=existencia::query()->where('bodega_id','=', $request->fbodega_id)->where('producto_id','=',$request->fproducto_id)->first();
+        $cantidad_old=$existencia->cantidad;
+
+
+        //here we go!!!
+        DB::beginTransaction();
+
+        try {
+
+                    $id_mov = DB::table('existencias_movimientos')->insertGetId(
+                        ['fecha' => $hoy, 'e_s' => 'a','producto_id' => $request->fproducto_id, 'mac_serie' => '0','cantidad' =>  $request->stock, 'bodega_origen_id' => 0,'bodega_destino_id' => $request->fbodega_id, 'num_doc' => 0,'tipo_doc' =>0 , 'tipo_movimiento' => 'Ajuste Inv','responsable' => 0,'obs' => $request->obs]
+                    );
+
+
+                    DB::table('existencias')
+                        ->where('id','=',$existencia->id)
+                        ->update(['cantidad' => $request->stock,  'cantidad_old' => $cantidad_old,'movimiento_id' => $id_mov]);
+
+
+
+            DB::commit();
+            return response()
+                ->json(["Success"=>true, 'fila_afectadas'=>$existencia->id]);
+
+        }
+
+        catch (\Throwable $e) {
+            DB::rollback();
+            //throw $e;
+            return response()
+                ->json(["Success"=>false, 'fila_afectadas'=>$e]);
+        }
+
+
+
+    }
+
+    public function traslado_stock(Request $request){
+
+        $request->validate([
+            'bodega_destino'=>'required|numeric|different:ftbodega_origen',
+            'stock'=>'required|numeric',
+            'motivo'=>'required',
+            'ftproducto_id'=>'required',
+            'ftbodega_origen'=>'required',
+
+        ]);
+        $hoy = date('Y-m-d H:i:s');
+        $existencia=existencia::query()->where('bodega_id','=', $request->ftbodega_origen)->where('producto_id','=',$request->ftproducto_id)->first();
+        $cantidad_old=$existencia->cantidad;
+
+
+        //here we go!!!
+
+        DB::beginTransaction();
+
+        try {
+
+            // RV DICE: primero la salida BODEGA ORIGEN
+            $id_mov = DB::table('existencias_movimientos')->insertGetId(
+                ['fecha' => $hoy, 'e_s' => 's','producto_id' => $request->ftproducto_id, 'mac_serie' => '0','cantidad' =>  $request->stock, 'bodega_origen_id' => $request->bodega_destino,'bodega_destino_id' => $request->ftbodega_origen , 'num_doc' => 0,'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => 0,'obs' => $request->obs]
+            );
+
+
+            $stock=existencia::query()->where('producto_id','=',$request->ftproducto_id)->where('bodega_id','=',$request->ftbodega_origen)->first();
+            if ($stock){
+                $nueva_cantidad=$stock->cantidad- $request->stock;
+                DB::table('existencias')
+                    ->where('id','=',$stock->id)
+                    ->update(['cantidad' => $nueva_cantidad,  'cantidad_old' => $stock->cantidad,'movimiento_id' => $id_mov]);
+            }
+
+            //***************************************************
+
+
+            // RV DICE: AHORA la entrada BODEGA DESTINO
+            $id_mov = DB::table('existencias_movimientos')->insertGetId(
+                ['fecha' => $hoy, 'e_s' => 'e','producto_id' => $request->ftproducto_id, 'mac_serie' => '0','cantidad' =>  $request->stock, 'bodega_origen_id' => $request->ftbodega_origen,'bodega_destino_id' => $request->bodega_destino, 'num_doc' => 0,'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => 0,'obs' => $request->obs]
+            );
+
+
+            $stock=existencia::query()->where('producto_id','=',$request->ftproducto_id)->where('bodega_id','=',$request->bodega_destino)->first();
+            if ($stock){
+                $nueva_cantidad=$stock->cantidad+ $request->stock;
+                DB::table('existencias')
+                    ->where('id','=',$stock->id)
+                    ->update(['cantidad' => $nueva_cantidad,  'cantidad_old' => $stock->cantidad,'movimiento_id' => $id_mov]);
+            }
+            else{
+                //dd( $detalle->cantidad);
+                DB::table('existencias')->insertGetId(
+                    ['bodega_id' => $request->bodega_destino, 'producto_id' => $request->ftproducto_id, 'mac_serie' => 0,'cantidad' =>  $request->stock,  'cantidad_old' => 0,'movimiento_id' => $id_mov]
+                );
+            }
+
+
+
+
+
+            DB::commit();
+            return response()
+                ->json(["Success"=>true, 'fila_afectadas'=>$existencia->id]);
+
+        }
+
+        catch (\Throwable $e) {
+            DB::rollback();
+            //throw $e;
+            return response()
+                ->json(["Success"=>false, 'fila_afectadas'=>$e]);
+        }
+
+
     }
 
 }

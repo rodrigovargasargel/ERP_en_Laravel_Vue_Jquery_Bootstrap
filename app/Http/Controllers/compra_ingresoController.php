@@ -135,10 +135,10 @@ class compra_ingresoController extends Controller
                         //dd($detalle->total_neto);
 
                         $id_mov = DB::table('existencias_movimientos')->insertGetId(
-                            ['fecha' => $hoy, 'e_s' => 'e','producto_id' => $detalle->producto_id, 'mac_serie' => '0','cantidad' =>  $detalle->cantidad, 'bodega_origen_id' => 0,'bodega_destino_id' => $compra->mantenedor_bodegas_id, 'num_doc' => $compra->numero_documento,'tipo_doc' =>0 , 'tipo_movimiento' => 'Compra','responsable' => 0]
+                            ['fecha' => $hoy, 'e_s' => 'e','producto_id' => $detalle->producto_id, 'mac_serie' => '0','cantidad' =>  $detalle->cantidad, 'bodega_origen_id' => 0,'bodega_destino_id' => $compra->mantenedor_bodegas_id, 'num_doc' => $compra->numero_documento,'tipo_doc' =>0 , 'tipo_movimiento' => 'Compra','responsable' => 0,'obs' => 0]
                         );
 
-                        $stock=existencia::query()->where('producto_id','=',$detalle->producto_id)->first();
+                        $stock=existencia::query()->where('producto_id','=',$detalle->producto_id)->where('bodega_id','=',$compra->mantenedor_bodegas_id)->first();
                         if ($stock){
                             $nueva_cantidad=$stock->cantidad+ $detalle->cantidad;
                             DB::table('existencias')
@@ -146,8 +146,9 @@ class compra_ingresoController extends Controller
                                 ->update(['cantidad' => $nueva_cantidad,  'cantidad_old' => $detalle->cantidad,'movimiento_id' => $id_mov]);
                         }
                         else{
+                            //dd( $detalle->cantidad);
                             DB::table('existencias')->insertGetId(
-                                ['bodega_id' => $compra->mantenedor_bodegas_id, 'producto_id' => $detalle->producto_id, 'mac_serie' => 0,'cantidad' =>  $detalle->cantidad,  'cantidad_old' => 0,'movimiento_id' => $id_mac]
+                                ['bodega_id' => $compra->mantenedor_bodegas_id, 'producto_id' => $detalle->producto_id, 'mac_serie' => 0,'cantidad' =>  $detalle->cantidad,  'cantidad_old' => 0,'movimiento_id' => $id_mov]
                             );
                         }
                         //dd($detalle->total_neto);
