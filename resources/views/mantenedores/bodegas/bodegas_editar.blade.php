@@ -96,8 +96,9 @@
                                     <div class="form-data">
                                         <label for="">Principal</label>
                                         <select name="principal" class="form-control">
-                                            <option value="0" {{ $consulta[0]->principal == 0 ? 'selected' : '' }}>NO</option>
-                                            <option value="1" {{ $consulta[0]->principal == 1 ? 'selected' : '' }}>SÍ</option>
+                                            <option value="0" {{ $consulta[0]->principal == 0 ? 'selected' : '' }}>Principal</option>
+                                            <option value="1" {{ $consulta[0]->principal == 1 ? 'selected' : '' }}>Estacion</option>
+                                            <option value="1" {{ $consulta[0]->principal == 2 ? 'selected' : '' }}>Movil (tecnico)</option>
                                         </select>
                                         <!--<input type="text" name="principal" class="form-control" value="{{--$consulta[0]->principal--}}">-->
                                     </div>

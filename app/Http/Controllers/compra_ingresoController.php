@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 class compra_ingresoController extends Controller
 {
     public function show(){
-        $consulta=compra_ingreso::all();
+        $consulta=compra_ingreso::query()->orderBy('id','desc')->get();
        // dd($consulta[0]->centro_costo);
         return view('inventarios.compras',['consulta'=>$consulta]);
     }

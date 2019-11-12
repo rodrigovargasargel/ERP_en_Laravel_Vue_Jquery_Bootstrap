@@ -10,96 +10,111 @@
 | to using a Closure or controller method. Build something great!
 |
 */
-///mantenedores/bodegas_editar/
-Route::get('/', function () {
-    return view('welcome');
-});
 
-Route::post('/register', function () {
-    return view('auth.register');
-});
+Auth::routes();
 
-Route::get('/main', 'HomeController@index')->name("main");
-Route::get('/minor', 'HomeController@minor')->name("minor");
+Route::group(['middleware' => ['auth']], function () {
+
+
+        Route::get('/', function () {
+            return view('welcome');
+        });
+
+        Route::post('/register', function () {
+            return view('auth.register');
+        });
+
+        Route::get('/main', 'HomeController@index')->name("main");
+        Route::get('/minor', 'HomeController@minor')->name("minor");
+
+
+
+        Route::get('/home', 'HomeController@index')->name('home');
+        Route::get('/cliente', 'ClienteController@showClase')->name('cliente');
+        Route::get('/mantenedores/bodegas', 'mantenedor_bodegaController@show')->name('mantenedores/bodegas');
+        Route::get('/mantenedores/bodegas_nuevo', 'mantenedor_bodegaController@nuevo')->name('mantenedores/bodegas_nuevo');
+        Route::post('/mantenedores/bodegas_guardar', 'mantenedor_bodegaController@guardar')->name('mantenedores/bodegas_guardar');
+        Route::get('/mantenedores/bodegas_editar/{id}', 'mantenedor_bodegaController@editar')->name('mantenedores/bodegas_editar');
+        Route::post('/mantenedores/bodegas_modificar', 'mantenedor_bodegaController@modificar')->name('mantenedores/bodegas_modificar');
+        Route::get('/mantenedores/bodegas_eliminar/{id}', 'mantenedor_bodegaController@eliminar')->name('mantenedores/bodegas_eliminar');
+
+        Route::get('/mantenedores/costos', 'mantenedor_costoController@show')->name('mantenedores/costos');
+        Route::get('/mantenedores/costos_nuevo', 'mantenedor_costoController@nuevo')->name('mantenedores/costos_nuevo');
+        Route::post('/mantenedores/costos_guardar', 'mantenedor_costoController@guardar')->name('mantenedores/costos_guardar');
+        Route::get('/mantenedores/costos_editar/{id}', 'mantenedor_costoController@editar')->name('mantenedores/costos_editar');
+        Route::post('/mantenedores/costos_modificar', 'mantenedor_costoController@modificar')->name('mantenedores/costos_modificar');
+        Route::get('/mantenedores/costos_eliminar/{id}', 'mantenedor_costoController@eliminar')->name('mantenedores/costos_eliminar');
+
+        Route::get('/mantenedores/proveedores', 'mantenedor_proveedorController@show')->name('mantenedores/proveedores');
+        Route::get('/mantenedores/proveedores_nuevo', 'mantenedor_proveedorController@nuevo')->name('mantenedores/proveedores_nuevo');
+        Route::post('/mantenedores/proveedores_guardar', 'mantenedor_proveedorController@guardar')->name('mantenedores/proveedores_guardar');
+        Route::get('/mantenedores/proveedores_editar/{id}', 'mantenedor_proveedorController@editar')->name('mantenedores/proveedores_editar/');
+        Route::post('/mantenedores/proveedores_modificar', 'mantenedor_proveedorController@modificar')->name('mantenedores/proveedores_modificar');
+        Route::get('/mantenedores/proveedores_eliminar/{id}', 'mantenedor_proveedorController@eliminar')->name('mantenedores/proveedores_eliminar/');
+
+        Route::get('/mantenedores/sites', 'mantenedor_siteController@show')->name('mantenedores/sites');
+        Route::get('/mantenedores/sites_nuevo', 'mantenedor_siteController@nuevo')->name('mantenedores/sites_nuevo');
+        Route::post('/mantenedores/sites_guardar', 'mantenedor_siteController@guardar')->name('mantenedores/sites_guardar');
+        Route::get('/mantenedores/sites_editar/{id}', 'mantenedor_siteController@editar')->name('mantenedores/sites_editar');
+        Route::post('/mantenedores/sites_modificar', 'mantenedor_siteController@modificar')->name('mantenedores/sites_modificar');
+        Route::get('/mantenedores/sites_eliminar/{id}', 'mantenedor_siteController@eliminar')->name('mantenedores/sites_eliminar');
+
+        Route::get('/mantenedores/productos', 'productoController@show')->name('mantenedores/productos');
+        Route::get('/mantenedores/productos_nuevo', 'productoController@nuevo')->name('mantenedores/productos_nuevo');
+        Route::post('/mantenedores/productos_guardar', 'productoController@guardar')->name('mantenedores/productos_guardar');
+        Route::get('/mantenedores/productos_editar/{id}', 'productoController@editar')->name('mantenedores/productos_editar');
+        Route::post('/mantenedores/productos_modificar', 'productoController@modificar')->name('mantenedores/productos_modificar');
+        Route::post('/mantenedores/productos_agregar_archivos', 'productoController@subir_archivos')->name('mantenedores/productos_agregar_archivos');
+        Route::get('/cargar_marcas_modelos/{id}', 'productoController@cargar_marcas_modelos')->name('cargar_marcas_modelos');
+        Route::get('/nuevo_tipo_producto/{id}', 'productoController@nuevo_tipo_producto')->name('nuevo_tipo_producto');
+        Route::get('/nueva_marca_producto/{id}', 'productoController@nueva_marca_producto')->name('nueva_marca_producto');
+        Route::get('/nuevo_modelo_producto/{id}/{nombre}', 'productoController@nuevo_modelo_producto')->name('nuevo_modelo_producto');
+
+        Route::get('/mantenedores/marcas', 'mantenedor_marcaController@show')->name('mantenedores/marcas');
+        Route::get('/mantenedores/marcas_nuevo', 'mantenedor_marcaController@nuevo')->name('mantenedores/marcas_nuevo');
+        Route::post('/mantenedores/marcas_guardar', 'mantenedor_marcaController@guardar')->name('mantenedores/marcas_guardar');
+        Route::get('/mantenedores/marcas_editar/{id}', 'mantenedor_marcaController@editar')->name('mantenedores/marcas_editar');
+        Route::post('/mantenedores/marcas_modificar', 'mantenedor_marcaController@modificar')->name('mantenedores/marcas_modificar');
+        Route::get('/mantenedores/marcas_eliminar/{id}', 'mantenedor_marcaController@eliminar')->name('mantenedores/marcas_eliminar');
+
+        Route::get('/mantenedores/modelos', 'mantenedor_modelo_marcaController@show')->name('mantenedores/modelos');
+        Route::get('/mantenedores/modelos_nuevo', 'mantenedor_modelo_marcaController@nuevo')->name('mantenedores/modelos_nuevo');
+        Route::post('/mantenedores/modelos_guardar', 'mantenedor_modelo_marcaController@guardar')->name('mantenedores/modelos_guardar');
+        Route::get('/mantenedores/modelos_editar/{id}', 'mantenedor_modelo_marcaController@editar')->name('mantenedores/modelos_editar');
+        Route::post('/mantenedores/modelos_modificar', 'mantenedor_modelo_marcaController@modificar')->name('mantenedores/modelos_modificar');
+        Route::get('/mantenedores/modelos_eliminar/{id}', 'mantenedor_modelo_marcaController@eliminar')->name('mantenedores/modelos_eliminar');
+
+        Route::get('/inventarios/compras', 'compra_ingresoController@show')->name('/inventarios/compras');
+        Route::get('/inventarios/compras_nuevo', 'compra_ingresoController@nuevo')->name('/inventarios/compras_nuevo');
+        Route::post('/inventarios/compras_guardar', 'compra_ingresoController@guardar')->name('/inventarios/compras_guardar');
+        Route::get('/inventarios/compras_guardar/home', 'compra_ingresoController@show')->name('/inventarios/compras_guardar/home');
+        Route::get('/inventarios/compras_detalle_nuevo/{id_compra}', 'compra_ingreso_detalleController@nuevo')->name('/inventarios/compras_detalle_nuevo/'); //desde el listado para seguir completando >>
+        Route::get('/detalle_nuevo', 'compra_ingreso_detalleController@nuevo2')->name('detalle_nuevo'); //desde el form nuevo
+        Route::get('/inventarios/compras_detalle_busca_producto/{codigo}', 'compra_ingreso_detalleController@busca_prducto')->name('/inventarios/compras_detalle_busca_producto');
+        Route::post('/inventarios/compras_detalle_nuevo/guardar', 'compra_ingreso_detalleController@guardar')->name('/inventarios/compras_detalle_nuevo/guardar');
+        Route::get('/compras_detalle_eliminar/{codigo}', 'compra_ingreso_detalleController@eliminar')->name('/compras_detalle_eliminar');
+        Route::get('/inventarios/compras_editar/{id}', 'compra_ingresoController@editar')->name('/inventarios/compras_editar');
+        Route::post('/inventarios/compras_modificar', 'compra_ingresoController@modificar')->name('/inventarios/compras_modificar');
+        Route::post('/compra_detalle_mac_guardar', 'compra_detalle_macController@guardar')->name('/compra_detalle_mac_guardar');
+        Route::get('/inventarios/compras_finalizar/{id}', 'compra_ingresoController@finalizar')->name('/inventarios/compras_finalizar');
+        Route::post('/inventarios/compras_agregar_archivos', 'compra_ingresoController@subir_archivos')->name('/inventarios/compras_agregar_archivos');
+        Route::get('/inventarios/existencias', 'existenciaController@show')->name('/inventarios/existencias');
+        Route::get('/inventarios/get_mac/{producto_id}/{bodega_id}', 'existenciaController@get_mac')->name('/inventarios/get_mac');
+        Route::get('/inventarios/get_movimientos/{producto_id}/{bodega_id}', 'existenciaController@get_movimientos')->name('/inventarios/get_movimientos');
+        Route::post('/ajuste_stock', 'existenciaController@ajuste_stock')->name('/ajuste_stock');
+        Route::post('/traslado_stock', 'existenciaController@traslado_stock')->name('/traslado_stock');
+
+});
 
 Auth::routes();
 
 Route::get('/home', 'HomeController@index')->name('home');
-Route::get('/cliente', 'ClienteController@showClase')->name('cliente');
-Route::get('/mantenedores/bodegas', 'mantenedor_bodegaController@show')->name('mantenedores/bodegas');
-Route::get('/mantenedores/bodegas_nuevo', 'mantenedor_bodegaController@nuevo')->name('mantenedores/bodegas_nuevo');
-Route::post('/mantenedores/bodegas_guardar', 'mantenedor_bodegaController@guardar')->name('mantenedores/bodegas_guardar');
-Route::get('/mantenedores/bodegas_editar/{id}', 'mantenedor_bodegaController@editar')->name('mantenedores/bodegas_editar');
-Route::post('/mantenedores/bodegas_modificar', 'mantenedor_bodegaController@modificar')->name('mantenedores/bodegas_modificar');
-Route::get('/mantenedores/bodegas_eliminar/{id}', 'mantenedor_bodegaController@eliminar')->name('mantenedores/bodegas_eliminar');
 
-Route::get('/mantenedores/costos', 'mantenedor_costoController@show')->name('mantenedores/costos');
-Route::get('/mantenedores/costos_nuevo', 'mantenedor_costoController@nuevo')->name('mantenedores/costos_nuevo');
-Route::post('/mantenedores/costos_guardar', 'mantenedor_costoController@guardar')->name('mantenedores/costos_guardar');
-Route::get('/mantenedores/costos_editar/{id}', 'mantenedor_costoController@editar')->name('mantenedores/costos_editar');
-Route::post('/mantenedores/costos_modificar', 'mantenedor_costoController@modificar')->name('mantenedores/costos_modificar');
-Route::get('/mantenedores/costos_eliminar/{id}', 'mantenedor_costoController@eliminar')->name('mantenedores/costos_eliminar');
+Route::get('/logout', function () {
 
-Route::get('/mantenedores/proveedores', 'mantenedor_proveedorController@show')->name('mantenedores/proveedores');
-Route::get('/mantenedores/proveedores_nuevo', 'mantenedor_proveedorController@nuevo')->name('mantenedores/proveedores_nuevo');
-Route::post('/mantenedores/proveedores_guardar', 'mantenedor_proveedorController@guardar')->name('mantenedores/proveedores_guardar');
-Route::get('/mantenedores/proveedores_editar/{id}', 'mantenedor_proveedorController@editar')->name('mantenedores/proveedores_editar/');
-Route::post('/mantenedores/proveedores_modificar', 'mantenedor_proveedorController@modificar')->name('mantenedores/proveedores_modificar');
-Route::get('/mantenedores/proveedores_eliminar/{id}', 'mantenedor_proveedorController@eliminar')->name('mantenedores/proveedores_eliminar/');
+    Auth::logout();
 
-Route::get('/mantenedores/sites', 'mantenedor_siteController@show')->name('mantenedores/sites');
-Route::get('/mantenedores/sites_nuevo', 'mantenedor_siteController@nuevo')->name('mantenedores/sites_nuevo');
-Route::post('/mantenedores/sites_guardar', 'mantenedor_siteController@guardar')->name('mantenedores/sites_guardar');
-Route::get('/mantenedores/sites_editar/{id}', 'mantenedor_siteController@editar')->name('mantenedores/sites_editar');
-Route::post('/mantenedores/sites_modificar', 'mantenedor_siteController@modificar')->name('mantenedores/sites_modificar');
-Route::get('/mantenedores/sites_eliminar/{id}', 'mantenedor_siteController@eliminar')->name('mantenedores/sites_eliminar');
-
-Route::get('/mantenedores/productos', 'productoController@show')->name('mantenedores/productos');
-Route::get('/mantenedores/productos_nuevo', 'productoController@nuevo')->name('mantenedores/productos_nuevo');
-Route::post('/mantenedores/productos_guardar', 'productoController@guardar')->name('mantenedores/productos_guardar');
-Route::get('/mantenedores/productos_editar/{id}', 'productoController@editar')->name('mantenedores/productos_editar');
-Route::post('/mantenedores/productos_modificar', 'productoController@modificar')->name('mantenedores/productos_modificar');
-Route::post('/mantenedores/productos_agregar_archivos', 'productoController@subir_archivos')->name('mantenedores/productos_agregar_archivos');
-Route::get('/cargar_marcas_modelos/{id}', 'productoController@cargar_marcas_modelos')->name('cargar_marcas_modelos');
-Route::get('/nuevo_tipo_producto/{id}', 'productoController@nuevo_tipo_producto')->name('nuevo_tipo_producto');
-Route::get('/nueva_marca_producto/{id}', 'productoController@nueva_marca_producto')->name('nueva_marca_producto');
-Route::get('/nuevo_modelo_producto/{id}/{nombre}', 'productoController@nuevo_modelo_producto')->name('nuevo_modelo_producto');
-
-Route::get('/mantenedores/marcas', 'mantenedor_marcaController@show')->name('mantenedores/marcas');
-Route::get('/mantenedores/marcas_nuevo', 'mantenedor_marcaController@nuevo')->name('mantenedores/marcas_nuevo');
-Route::post('/mantenedores/marcas_guardar', 'mantenedor_marcaController@guardar')->name('mantenedores/marcas_guardar');
-Route::get('/mantenedores/marcas_editar/{id}', 'mantenedor_marcaController@editar')->name('mantenedores/marcas_editar');
-Route::post('/mantenedores/marcas_modificar', 'mantenedor_marcaController@modificar')->name('mantenedores/marcas_modificar');
-Route::get('/mantenedores/marcas_eliminar/{id}', 'mantenedor_marcaController@eliminar')->name('mantenedores/marcas_eliminar');
-
-Route::get('/mantenedores/modelos', 'mantenedor_modelo_marcaController@show')->name('mantenedores/modelos');
-Route::get('/mantenedores/modelos_nuevo', 'mantenedor_modelo_marcaController@nuevo')->name('mantenedores/modelos_nuevo');
-Route::post('/mantenedores/modelos_guardar', 'mantenedor_modelo_marcaController@guardar')->name('mantenedores/modelos_guardar');
-Route::get('/mantenedores/modelos_editar/{id}', 'mantenedor_modelo_marcaController@editar')->name('mantenedores/modelos_editar');
-Route::post('/mantenedores/modelos_modificar', 'mantenedor_modelo_marcaController@modificar')->name('mantenedores/modelos_modificar');
-Route::get('/mantenedores/modelos_eliminar/{id}', 'mantenedor_modelo_marcaController@eliminar')->name('mantenedores/modelos_eliminar');
-
-Route::get('/inventarios/compras', 'compra_ingresoController@show')->name('/inventarios/compras');
-Route::get('/inventarios/compras_nuevo', 'compra_ingresoController@nuevo')->name('/inventarios/compras_nuevo');
-Route::post('/inventarios/compras_guardar', 'compra_ingresoController@guardar')->name('/inventarios/compras_guardar');
-Route::get('/inventarios/compras_guardar/home', 'compra_ingresoController@show')->name('/inventarios/compras_guardar/home');
-Route::get('/inventarios/compras_detalle_nuevo/{id_compra}', 'compra_ingreso_detalleController@nuevo')->name('/inventarios/compras_detalle_nuevo/'); //desde el listado para seguir completando >>
-Route::get('/detalle_nuevo', 'compra_ingreso_detalleController@nuevo2')->name('detalle_nuevo'); //desde el form nuevo
-Route::get('/inventarios/compras_detalle_busca_producto/{codigo}', 'compra_ingreso_detalleController@busca_prducto')->name('/inventarios/compras_detalle_busca_producto');
-Route::post('/inventarios/compras_detalle_nuevo/guardar', 'compra_ingreso_detalleController@guardar')->name('/inventarios/compras_detalle_nuevo/guardar');
-Route::get('/compras_detalle_eliminar/{codigo}', 'compra_ingreso_detalleController@eliminar')->name('/compras_detalle_eliminar');
-Route::get('/inventarios/compras_editar/{id}', 'compra_ingresoController@editar')->name('/inventarios/compras_editar');
-Route::post('/inventarios/compras_modificar', 'compra_ingresoController@modificar')->name('/inventarios/compras_modificar');
-Route::post('/compra_detalle_mac_guardar', 'compra_detalle_macController@guardar')->name('/compra_detalle_mac_guardar');
-Route::get('/inventarios/compras_finalizar/{id}', 'compra_ingresoController@finalizar')->name('/inventarios/compras_finalizar');
-Route::post('/inventarios/compras_agregar_archivos', 'compra_ingresoController@subir_archivos')->name('/inventarios/compras_agregar_archivos');
-Route::get('/inventarios/existencias', 'existenciaController@show')->name('/inventarios/existencias');
-Route::get('/inventarios/get_mac/{producto_id}/{bodega_id}', 'existenciaController@get_mac')->name('/inventarios/get_mac');
-Route::get('/inventarios/get_movimientos/{producto_id}/{bodega_id}', 'existenciaController@get_movimientos')->name('/inventarios/get_movimientos');
-Route::post('/ajuste_stock', 'existenciaController@ajuste_stock')->name('/ajuste_stock');
-Route::post('/traslado_stock', 'existenciaController@traslado_stock')->name('/traslado_stock');
+    return redirect('login');
+})->name('auth_logout');
 
 
-Auth::routes();
-
-Route::get('/home', 'HomeController@index')->name('home');

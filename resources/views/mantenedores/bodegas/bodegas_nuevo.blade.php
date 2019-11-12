@@ -62,7 +62,7 @@
                                             <input type="text" name="telefono" class="form-control" value="{{old('telefono')}}">
                                         </div>
                                         <div class="form-group">
-                                            <label >Persona Id</label>
+                                            <label >Responsable</label>
                                             <select name="personal_id" class="form-control">
                                                 <option value="">-Seleccione-</option>
                                                 @foreach($responsables as $responsable )
@@ -76,10 +76,11 @@
                                             <input type="text" name="correo" class="form-control" value="{{old('correo')}}">
                                         </div>
                                         <div class="form-group">
-                                            <label for="">Principal</label>
+                                            <label for="">Tipo</label>
                                             <select name="principal" class="form-control">
-                                                <option value="0" {{ old('principal') == 0 ? 'selected' : '' }}>NO</option>
-                                                <option value="1" {{ old('principal') == 1 ? 'selected' : '' }}>SÍ</option>
+                                                <option value="0" {{ old('principal') == 0 ? 'selected' : '' }}>Principal</option>
+                                                <option value="1" {{ old('principal') == 1 ? 'selected' : '' }}>Estacion</option>
+                                                <option value="2" {{ old('principal') == 2 ? 'selected' : '' }}>Movil (tecnico)</option>
                                             </select>
 
                                         </div>

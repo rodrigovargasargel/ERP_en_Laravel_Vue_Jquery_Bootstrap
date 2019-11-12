@@ -183,7 +183,7 @@
                                         </div>
 
                                         <div class="form-group">
-                                            <label>Cantidad a Trasladar</label>
+                                            <label>Cantidad a Trasladar (stock)</label>
                                             <input type="number" name="stock" id="stock" class="form-control" value="{{old('stock')}}">
                                         </div>
                                         <div class="form-group">
@@ -425,6 +425,7 @@
                 },
                 error: function (data) {
                     console.log(data)
+                    swal("Ups!", "Hubo problema lógico con base de datos!", "error");
                     $('#codigo_error').html('<div class="text text-danger"><h1>'+data.responseJSON.message+' '+data.responseJSON.errors.stock+' '+data.responseJSON.errors.obs+'</h1></div>');
                     $('#btn_guardar').attr("disabled", false);
 
@@ -466,6 +467,7 @@
                 },
                 error: function (data) {
                     console.log(data)
+                    swal("Ups!", "Hubo problema lógico con base de datos!", "error");
                     $('#ftcodigo_error').html('<div class="text text-danger"><h1>'+data.responseJSON.message+' '+data.responseJSON.errors.bodega_destino+' '+data.responseJSON.errors.stock+''+data.responseJSON.errors.motivo+'</h1></div>');
                     $('#btn_guardar').attr("disabled", false);
 

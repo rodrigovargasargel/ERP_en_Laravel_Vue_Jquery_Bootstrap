@@ -53,7 +53,7 @@ class existenciaController extends Controller
         }
     }
     public function get_movimientos($producto_id, $bodega_id){
-        $mac=existencia_movimiento::query()->where('producto_id','=',$producto_id)->where('bodega_destino_id','=',$bodega_id)->get();
+        $mac=existencia_movimiento::query()->where('producto_id','=',$producto_id)->where('bodega_destino_id','=',$bodega_id)->orderBy('id','desc')->get();
 
         if ($mac)
         {
@@ -118,10 +118,12 @@ class existenciaController extends Controller
 
         $request->validate([
             'bodega_destino'=>'required|numeric|different:ftbodega_origen',
-            'stock'=>'required|numeric',
+            'stock'=>'required|numeric|lte:ftexistencia',
             'motivo'=>'required',
             'ftproducto_id'=>'required',
             'ftbodega_origen'=>'required',
+            'ftexistencia'=>'required',
+
 
         ]);
         $hoy = date('Y-m-d H:i:s');
