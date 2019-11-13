@@ -48,4 +48,8 @@ class User extends Authenticatable
     public function sites(){
         return $this->hasMany(mantenedor_site::class,'personal_id');
     }
+    public function traslados(){
+        return $this->hasMany(existencias_traslados::class, 'usuario_id');
+    }
+
 }

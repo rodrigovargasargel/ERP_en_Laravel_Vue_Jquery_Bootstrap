@@ -84,6 +84,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/mantenedores/modelos_modificar', 'mantenedor_modelo_marcaController@modificar')->name('mantenedores/modelos_modificar');
         Route::get('/mantenedores/modelos_eliminar/{id}', 'mantenedor_modelo_marcaController@eliminar')->name('mantenedores/modelos_eliminar');
 
+
         Route::get('/inventarios/compras', 'compra_ingresoController@show')->name('/inventarios/compras');
         Route::get('/inventarios/compras_nuevo', 'compra_ingresoController@nuevo')->name('/inventarios/compras_nuevo');
         Route::post('/inventarios/compras_guardar', 'compra_ingresoController@guardar')->name('/inventarios/compras_guardar');
@@ -98,11 +99,16 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/compra_detalle_mac_guardar', 'compra_detalle_macController@guardar')->name('/compra_detalle_mac_guardar');
         Route::get('/inventarios/compras_finalizar/{id}', 'compra_ingresoController@finalizar')->name('/inventarios/compras_finalizar');
         Route::post('/inventarios/compras_agregar_archivos', 'compra_ingresoController@subir_archivos')->name('/inventarios/compras_agregar_archivos');
+
         Route::get('/inventarios/existencias', 'existenciaController@show')->name('/inventarios/existencias');
         Route::get('/inventarios/get_mac/{producto_id}/{bodega_id}', 'existenciaController@get_mac')->name('/inventarios/get_mac');
         Route::get('/inventarios/get_movimientos/{producto_id}/{bodega_id}', 'existenciaController@get_movimientos')->name('/inventarios/get_movimientos');
         Route::post('/ajuste_stock', 'existenciaController@ajuste_stock')->name('/ajuste_stock');
         Route::post('/traslado_stock', 'existenciaController@traslado_stock')->name('/traslado_stock');
+
+        Route::get('/inventarios/traslados', 'existencias_trasladoController@show')->name('/inventarios/traslados');
+        Route::get('/inventarios/traslado_nuevo', 'existencias_trasladoController@nuevo')->name('/inventarios/traslado_nuevo');
+        Route::post('/inventarios/traslado_guardar', 'existencias_trasladoController@guardar')->name('/inventarios/traslado_guardar');
 
 });
 

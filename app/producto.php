@@ -30,4 +30,7 @@ class producto extends Model
     public function archivos(){
         return $this->hasMany(producto_archivo::class,'producto_id');
     }
+    public function traslados(){
+        return $this->hasMany(existencias_traslados::class,'producto_id');
+    }
 }

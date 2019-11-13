@@ -25,6 +25,22 @@ class mantenedor_bodega extends Model
     public function existencias(){
         return $this->hasMany(existencia::class,'bodega_id');
     }
+     public function movimiento_origen(){
+        return $this->hasMany(existencia_movimiento::class,'bodega_origen_id');
+     }
+
+    public function movimiento_destino(){
+        return $this->hasMany(existencia_movimiento::class,'bodega_destino_id');
+    }
+
+    public function traslados_origen(){
+        return $this->hasMany(existencias_traslados::class,'bodega_origen_id');
+    }
+    public function traslados_destino(){
+        return $this->hasMany(existencias_traslados::class,'bodega_destino_id');
+    }
+
+
 
 
 }

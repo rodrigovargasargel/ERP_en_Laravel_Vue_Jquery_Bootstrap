@@ -30,13 +30,13 @@
                 <a href="{{ url('/cliente') }}"><i class="fa fa-group"></i> <span class="nav-label">Clientes</span> </a>
             </li>
             <li>
-                <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-archive"></i> <span class="nav-label">Ubicaciones Bodegas</span> </a>
+                <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-archive"></i> <span class="nav-label"> Bodegas/Ubicaciones</span> </a>
             </li>
             <li>
                 <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"></i> <span class="nav-label">Proveedores</span> </a>
             </li>
             <li>
-                <a href="{{ url('/mantenedores/sites') }}"><i class="fa fa-map-marker"></i> <span class="nav-label">Radio Planning</span> </a>
+                <a href="{{ url('/mantenedores/sites') }}"><i class="fa fa-map-marker"></i> <span class="nav-label">Estaciones R. Planning</span> </a>
                 <a href="{{ url('/mantenedores/costos') }}"><i class="fa fa-dollar"></i> <span class="nav-label">Costos</span> </a>
             </li>
             <li>
@@ -53,6 +53,9 @@
             <li>
             <li>
                 <a href="{{ url('/inventarios/existencias') }}"><i class="fa fa-binoculars"></i> <span class="nav-label"> Existencias/STOCK</span> </a>
+            <li>
+            <li>
+                <a href="{{ url('/inventarios/traslados') }}"><i class="fa fa-exchange"></i> <span class="nav-label"> Existencias/Traslados</span> </a>
             <li>
         </ul>
 

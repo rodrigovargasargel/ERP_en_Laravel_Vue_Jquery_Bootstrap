@@ -426,7 +426,7 @@
                 error: function (data) {
                     console.log(data)
                     swal("Ups!", "Hubo problema lógico con base de datos!", "error");
-                    $('#codigo_error').html('<div class="text text-danger"><h1>'+data.responseJSON.message+' '+data.responseJSON.errors.stock+' '+data.responseJSON.errors.obs+'</h1></div>');
+                    $('#codigo_error').html('<div class="text text-danger"><h1> '+data.responseJSON.errors.stock+' '+data.responseJSON.errors.obs+'</h1></div>');
                     $('#btn_guardar').attr("disabled", false);
 
                 }
@@ -468,7 +468,7 @@
                 error: function (data) {
                     console.log(data)
                     swal("Ups!", "Hubo problema lógico con base de datos!", "error");
-                    $('#ftcodigo_error').html('<div class="text text-danger"><h1>'+data.responseJSON.message+' '+data.responseJSON.errors.bodega_destino+' '+data.responseJSON.errors.stock+''+data.responseJSON.errors.motivo+'</h1></div>');
+                    $('#ftcodigo_error').html('<div class="text text-danger"><h1> '+data.responseJSON.errors.bodega_destino+' '+data.responseJSON.errors.stock+''+data.responseJSON.errors.motivo+'</h1></div>');
                     $('#btn_guardar').attr("disabled", false);
 
                 }

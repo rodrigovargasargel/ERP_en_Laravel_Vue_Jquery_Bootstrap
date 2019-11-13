@@ -456,7 +456,7 @@
                             },
                             error: function (data) {
                                 console.log(data)
-                                $('#codigo_error').html('<div class="text text-danger">'+data.responseJSON.message+' '+data.responseJSON.errors.codigo+' '+data.responseJSON.errors.cantidad+' '+data.responseJSON.errors.precio+'</div>');
+                                $('#codigo_error').html('<div class="text text-danger"> '+data.responseJSON.errors.codigo+' '+data.responseJSON.errors.cantidad+' '+data.responseJSON.errors.precio+'</div>');
                                 $('#btn_agregar').attr("disabled", false);
                                 //swal("ERROR", data.responseJSON.errors.codigo, "error");
                             }
