@@ -2,15 +2,45 @@
 
 namespace App\Http\Controllers;
 
+use App\existencia;
+use App\existencias_traslado_detalle;
 use App\existencias_traslados;
 use App\mantenedor_bodega;
+use App\producto;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Collection as RV_coleccion;
+use Illuminate\Support\Collection as RV_coleccion2;
+use Illuminate\Support\Facades\DB;
 
 class existencias_trasladoController extends Controller
 {
     public function show(){
-        $consulta=existencias_traslados::all();
+        $registro=existencias_traslados::query()->with('detalle')->get();
+        //dd($registro->count());
+        if($registro->count() > 0 ) {
+            for ($i = 0; $i < $registro->count(); $i++) {
+
+                $detalle = collect($registro[$i]->detalle);
+                for($j=0; $j<$detalle->count();$j++){
+                    $producto = collect($registro[$i]->detalle[$j]->producto);
+                    $tipo = collect($registro[$i]->detalle[$j]->producto->tipo_producto);
+                    $marca = collect($registro[$i]->detalle[$j]->producto->marca);
+                    $modelo = collect($registro[$i]->detalle[$j]->producto->modelo);
+                    $consulta = RV_coleccion2::make($registro,$detalle,$producto,$tipo,$marca,$modelo);
+                }
+                //dd($detalle->count());
+                /*;*/
+
+
+            }
+           // dd($consulta);
+        }
+
+        //  $mac=collect($consulta[$i]->producto->detalle_mac);
+        //
+        //return view('inventarios.traslados', ['consulta'=>$consulta]);
+
         return view('inventarios.traslados', ['consulta'=>$consulta]);
     }
 
@@ -32,7 +62,7 @@ class existencias_trasladoController extends Controller
         $hoy = date('Y-m-d H:i:s');
         $request->validate([
             'bodega_origen'=>'required',
-            'bodega_destino'=>'required',
+            'bodega_destino'=>'required|different:bodega_origen',
             'motivo'=>'required',
 
         ]);
@@ -45,8 +75,194 @@ class existencias_trasladoController extends Controller
         $sql->estado = 1;
         $sql->usuario_id = Auth::user()->id;
 
-        $sql->save();
+        if($sql->save()){
+            return response()
+                ->json(["Success"=>true, 'traslado_id'=>$sql->id]);
+        }
+        else{
+            return response()
+                ->json(["Success"=>false, 'traslado_id'=>0]);
+        }
+        return response()
+            ->json(["Success"=>false, 'traslado_id'=>0]);
+      //  return redirect()->route('inventarios/traslados');
+    }
+    public function guardar_detalle(Request $request){
+       // dd($request);
+        $hoy = date('Y-m-d H:i:s');
+        $request->validate([
+            'traslado_id'=>'required',
+            'fdbodega_origen'=>'required',
+            'codigo_producto'=>'required',
+            'cantidad'=>'required',
+            'mac_serie'=>'required',
 
-        return redirect()->route('inventarios/traslados');
+        ]);
+        $existe_producto=producto::query()->where('codigo_barra','=',$request->codigo_producto)->first();
+        if ($existe_producto){
+            $existe_stock=existencia::query()->where('bodega_id','=',$request->fdbodega_origen)->where('producto_id','=', $existe_producto->id)->where('mac_serie','=',$request->mac_serie)->first();
+
+            if($existe_stock){
+                $error=false;
+                $msg= " ";
+                $cantidad_origen=$existe_stock->cantidad;
+
+                if ($cantidad_origen >= $request->cantidad)
+                {
+
+                    $nueva_cantidad_origen= $cantidad_origen -$request->cantidad;
+
+
+                    $sql=new existencias_traslado_detalle;
+                    $sql->existencia_traslado_id=$request->traslado_id;
+                    $sql->producto_id=$existe_producto->id;
+                    $sql->cantidad=$request->cantidad;
+                    $sql->mac_serie=$request->mac_serie;
+
+                    if( $sql->save())     {
+                        $error=false;
+                        $consulta=existencias_traslado_detalle::query()->where('id','=',$sql->id)->with('producto')->first();
+                        $producto = collect($consulta->producto);
+                        $tipo = collect($consulta->producto->tipo_producto);
+                        $marca = collect($consulta->producto->marca);
+                        $modelo = collect($consulta->producto->modelo);
+                        //  $mac=collect($consulta[$i]->producto->detalle_mac);
+                        $registro = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo);
+                    }
+
+                    else{
+                        $error=true;
+                        $msg="Hubo un Error de Conexion, Intente Iniciar Sesion Nuevamente ";
+                        $registro="";
+                    }
+
+                }
+                else{
+                    $error=true;
+                    $msg="El La Cantidad Ingresada Excede al Stock Disponible (".$cantidad_origen." Unidades) ";
+                    $registro="";
+                }
+            }
+            else{
+                $error=true;
+                $msg="El Codigo Ingresado o la Mac no Existe en la Bodega de Origen";
+                $registro="";
+            }
+
+        }
+        else{
+            $error=true;
+            $msg="El Codigo Ingresado no Existe en la Base de Datos";
+            $registro="";
+        }
+
+        return response()
+            ->json(["error"=>$error, 'msg'=>$msg, 'registro'=>$registro]);
+    }
+
+    public function finalizar($traslado_id){
+        $hoy = date('Y-m-d H:i:s');
+        $traslado=existencias_traslados::query()->where('id','=',$traslado_id)->first();
+        $traslado_detalle=existencias_traslado_detalle::query()->where('existencia_traslado_id','=',$traslado_id)->get();
+
+        for($i=0; $i<$traslado_detalle->count();$i++){
+
+            if($traslado_detalle[$i]->mac_serie =='0'){
+
+                        DB::beginTransaction();
+
+                        try {
+                            //********primero la salida de bodega_origen **************
+
+                            $id_mov = DB::table('existencias_movimientos')->insertGetId(
+                                ['fecha' => $hoy, 'e_s' => 's','producto_id' => $traslado_detalle[$i]->producto_id, 'mac_serie' => '0','cantidad' =>  $traslado_detalle[$i]->cantidad, 'bodega_origen_id' => 0,'bodega_destino_id' => $traslado->bodega_origen_id, 'num_doc' => $traslado->id, 'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => Auth::user()->id,'obs' => 0]
+                            );
+
+                            $stock=existencia::query()->where('producto_id','=',$traslado_detalle[$i]->producto_id)->where('bodega_id','=', $traslado->bodega_origen_id)->first();
+                            $nueva_cantidad=$stock->cantidad- $traslado_detalle[$i]->cantidad;
+
+                            DB::table('existencias')
+                                ->where('id','=',$stock->id)
+                                ->update(['cantidad' => $nueva_cantidad,  'cantidad_old' => $stock->cantidad,'movimiento_id' => $id_mov]);
+
+
+                            //******* ahora la entrada ala bodega destino *********************
+
+                            $id_mov = DB::table('existencias_movimientos')->insertGetId(
+                                ['fecha' => $hoy, 'e_s' => 'e','producto_id' => $traslado_detalle[$i]->producto_id, 'mac_serie' => '0','cantidad' =>  $traslado_detalle[$i]->cantidad, 'bodega_origen_id' => 0,'bodega_destino_id' => $traslado->bodega_destino_id, 'num_doc' => $traslado->id, 'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => Auth::user()->id,'obs' => 0]
+                            );
+
+                            $stock=existencia::query()->where('producto_id','=',$traslado_detalle[$i]->producto_id)->where('bodega_id','=', $traslado->bodega_destino_id)->first();
+                                if ($stock)
+                                {
+                                    $nueva_cantidad=$stock->cantidad + $traslado_detalle[$i]->cantidad;
+
+                                    DB::table('existencias')
+                                        ->where('id','=',$stock->id)
+                                        ->update(['cantidad' => $nueva_cantidad,  'cantidad_old' => $stock->cantidad,'movimiento_id' => $id_mov]);
+                                }
+                                else{
+                                    DB::table('existencias')->insertGetId(
+                                        ['bodega_id' => $traslado->bodega_destino_id, 'producto_id' => $traslado_detalle[$i]->producto_id, 'mac_serie' => 0,'cantidad' =>  $traslado_detalle[$i]->cantidad,  'cantidad_old' => 0,'movimiento_id' => $id_mov]
+                                    );
+                                }
+
+
+                            DB::commit();
+
+
+                        }
+
+                        catch (\Throwable $e) {
+                            DB::rollback();
+                            //throw $e;
+                            return response()
+                                ->json(["Success"=>false, 'msg'=>$e]);
+                        }
+
+            }
+            else{
+
+                    DB::beginTransaction();
+
+                    try {
+                    //********primero la salida de bodega_origen **************
+
+
+                        $id_mov1 = DB::table('existencias_movimientos')->insertGetId(
+                            ['fecha' => $hoy, 'e_s' => 's','producto_id' => $traslado_detalle[$i]->producto_id, 'mac_serie' =>  $traslado_detalle[$i]->mac_serie,'cantidad' =>  $traslado_detalle[$i]->cantidad, 'bodega_origen_id' => 0,'bodega_destino_id' => $traslado->bodega_origen_id, 'num_doc' => $traslado->id, 'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => Auth::user()->id,'obs' => 0]
+                        );
+
+                        $id_mov = DB::table('existencias_movimientos')->insertGetId(
+                            ['fecha' => $hoy, 'e_s' => 'e','producto_id' => $traslado_detalle[$i]->producto_id, 'mac_serie' =>  $traslado_detalle[$i]->mac_serie,'cantidad' =>  $traslado_detalle[$i]->cantidad, 'bodega_origen_id' => 0,'bodega_destino_id' => $traslado->bodega_destino_id, 'num_doc' => $traslado->id, 'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => Auth::user()->id,'obs' => 0]
+                        );
+
+                            DB::commit();
+
+                        }
+
+                    catch (\Throwable $e) {
+                        DB::rollback();
+                        //throw $e;
+                        return response()
+                            ->json(["Success"=>false, 'msg'=>$e]);
+                    }
+
+                    $stock=existencia::query()->where('producto_id','=',$traslado_detalle[$i]->producto_id)->where('mac_serie','=', $traslado_detalle[$i]->mac_serie)->first();
+                    $rvsql=existencia::find($stock->id);
+                    $rvsql->bodega_id=$traslado->bodega_destino_id;
+                    $rvsql->cantidad_old=$traslado->bodega_origen_id;
+                    $rvsql->movimiento_id=$id_mov;
+                    $rvsql->save();
+
+            }
+
+        }
+        $sql2=existencias_traslados::find($traslado_id);
+        $sql2->estado=0;
+        $sql2->save();
+        return response()
+            ->json(["Success"=>true, 'msg'=>"Traslado Ejecutado con éxito"]);
+
     }
 }

@@ -109,6 +109,8 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/inventarios/traslados', 'existencias_trasladoController@show')->name('/inventarios/traslados');
         Route::get('/inventarios/traslado_nuevo', 'existencias_trasladoController@nuevo')->name('/inventarios/traslado_nuevo');
         Route::post('/inventarios/traslado_guardar', 'existencias_trasladoController@guardar')->name('/inventarios/traslado_guardar');
+        Route::post('/inventarios/traslado_detalle_guardar', 'existencias_trasladoController@guardar_detalle')->name('/inventarios/traslado_detalle_guardar');
+        Route::get('inventarios/traslado_finalizar/{traslado_id}', 'existencias_trasladoController@finalizar')->name('/inventarios/traslado_finalizar');
 
 });
 

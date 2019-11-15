@@ -393,7 +393,7 @@
             else{
                    if($('#producto_unico').val()==='0')
                    {
-                       alert('Prodcuto con MAC'+ $('#cantidad').val())
+                      // alert('Prodcuto con MAC'+ $('#cantidad').val())
                        var html,i;
                        for(i=0; i < $('#cantidad').val(); i++){
                             //alert(i);

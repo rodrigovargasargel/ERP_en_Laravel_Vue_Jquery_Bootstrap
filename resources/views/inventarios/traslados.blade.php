@@ -36,7 +36,7 @@
 
 
                         <div class="table-responsive">
-                            <table class="table table-striped table-bordered table-hover dataTables-example" >
+                            <table class="footable table table-stripped" data-page-size="8" data-filter=#filter" >
                                 <thead>
                                 <tr>
                                     <th>Id</th>
@@ -46,6 +46,7 @@
                                     <th>Responsable</th>
                                     <th>Observaciones y Comentarios</th>
                                     <th>Accion(s)</th>
+                                    <th data-hide="all"></th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -87,6 +88,11 @@
 
                                             </small>
                                         </td>
+                                        <td>
+                                            @foreach($compra->detalle as $detalle)
+                                                {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}} -{{$detalle->mac_serie}} => {{$detalle->cantidad}} Unidades<br>
+                                                @endforeach
+                                        </td>
                                     </tr>
                                 @endforeach
                                 </tbody>
@@ -100,3 +106,13 @@
     </div>
 
   @endsection
+    @section('mijava')
+        <script>
+            $(document).ready(function() {
+
+                $('.footable').footable();
+
+
+            });
+        </script>
+    @endsection
