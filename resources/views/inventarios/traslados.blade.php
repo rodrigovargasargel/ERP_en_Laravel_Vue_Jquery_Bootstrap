@@ -33,19 +33,20 @@
 
                     </div>
                     <div class="ibox-content">
+                        <input type="text" class="form-control input-sm m-b-xs" id="filter"
+                               placeholder="Search in table">
 
 
-                        <div class="table-responsive">
-                            <table class="footable table table-stripped" data-page-size="8" data-filter=#filter" >
+                            <table class="footable table table-stripped toggle-arrow-tiny" data-page-size="8" data-filter=#filter" >
                                 <thead>
                                 <tr>
-                                    <th>Id</th>
-                                    <th>Fecha</th>
-                                    <th>Bodega Origen</th>
-                                    <th>Bodega Destino</th>
-                                    <th>Responsable</th>
+                                    <th data-toggle="true">Id</th>
+                                    <th >Fecha</th>
+                                    <th >Bodega Origen</th>
+                                    <th >Bodega Destino</th>
+                                    <th >Responsable</th>
                                     <th>Observaciones y Comentarios</th>
-                                    <th>Accion(s)</th>
+                                    <th>Estado</th>
                                     <th data-hide="all"></th>
                                 </tr>
                                 </thead>
@@ -70,34 +71,69 @@
                                         <td>
                                             <small>{{$compra->motivo}}</small>
                                         </td>
-
-
-
-                                        <td><small>
+                                        <td>
+                                            <small>
                                                 @if($compra->estado ==1)
-                                                    <a href="{{ url('/inventarios/compras_editar/'.$compra->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
-                                                <!-- <a class="del" id="{{$compra->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a> ||-->
-
-                                                    <a href="{{ url('/inventarios/compras_detalle_nuevo/'.$compra->id) }}" ><i class="fa fa-fast-forward" title="Editar Registro"></i></a>
+                                                    <!--  <a href="{--{ url('/inventarios/compras_editar/'.$compra->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
+                                                 <a class="del" id="{--{$compra->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a> ||-->
+                                                    <span class="badge badge-danger">Pendiente</span>
+                                                    <a href="{{ url('/inventarios/traslado_continuar/'.$compra->id) }}" ><i class="fa fa-fast-forward" title="Continuar con Traslado"></i></a>
                                                 @else
-                                                    <a data-toggle="modal" data-target="#myModal2"  data-id="{{$compra->id}}" class="open-Modal2"> <i class="fa fa-upload text-primary " title="Adjuntar Archivo"></i></a>
 
-
-                                                @endif
+                                                        <span class="badge badge-success"><i class="fa fa-check"></i> Realizado</span>
+                                                    @endif
 
 
                                             </small>
                                         </td>
+
+
+
                                         <td>
-                                            @foreach($compra->detalle as $detalle)
-                                                {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}} -{{$detalle->mac_serie}} => {{$detalle->cantidad}} Unidades<br>
-                                                @endforeach
+                                           <!-- <ul class="notes">
+                                                <li>
+                                                    <div>
+                                                        @foreach($compra->detalle as $detalle)
+                                                            {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}}, {{$detalle->cantidad}} Unidades, {{$detalle->mac_serie}} </br>
+                                                        @endforeach
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                            -->
+                                            <table class="table able-striped table-bordered table-hover table-condensed">
+                                                            <thead>
+                                                            <tr>
+                                                                <td>&nbsp;</td> <td>&nbsp;</td>
+                                                                <td><small class="text-success"> Producto</small></td>
+                                                                <td><small  class="text-success">Cantidad / Unidades</small></td>
+                                                                <td><small  class="text-success">Mac / Serie</small></td>
+
+                                                            </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                            @foreach($compra->detalle as $detalle)
+                                            <tr>
+                                                <td >&nbsp;</td> <td>&nbsp;</td><td><small class="text-muted">{{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}} </small></td>
+                                                <td><small class="text-muted">{{$detalle->cantidad}} Unidades</small></td><td><small class="text-muted">{{$detalle->mac_serie}}</small></td>
+
+                                            </tr>
+                                                            @endforeach
+                                                </tbody>
+                                            </table>
+
                                         </td>
                                     </tr>
                                 @endforeach
                                 </tbody>
+                                <tfoot>
+                                <tr>
+                                    <td colspan="7">
+                                        <ul class="pagination pull-right"></ul>
+                                    </td>
+                                </tr>
+                                </tfoot>
                             </table>
-                        </div>
+
 
                     </div>
                 </div>
@@ -111,7 +147,7 @@
             $(document).ready(function() {
 
                 $('.footable').footable();
-
+                $('.footable2').footable();
 
             });
         </script>

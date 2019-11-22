@@ -24,9 +24,10 @@
     <link href="{!! asset('css/teledata.css') !!}" rel="stylesheet">
     <link href="{!! asset('css/plugins/dataTables/datatables.min.css') !!}" rel="stylesheet">
 
-    <link href="{!! asset('css/plugins/footable/footable.core.css') !!}" rel="stylesheet"> <!-- tabla con despliegue de detalle se usa en modulo de compras para ver las MAC de los routers q se compran.-->
+    <link href="{!! asset('css/plugins/footable/footable.core.css') !!}" rel="stylesheet"> <!-- tabla con despliegue de detalle se usa en modulo de compras para ver las MAC de los routers q se compran, tambie esta en traslados.-->
     <link href="{!! asset('css/plugins/ladda/ladda-themeless.min.css') !!}" rel="stylesheet"> <!--boton spinner-->
     <link href="{!! asset('css/plugins/toastr/toastr.min.css') !!}" rel="stylesheet"> <!-- spinners-->
+
 
     <link rel="stylesheet" href="{!! asset('css/vendor.css') !!}" />
     <link rel="stylesheet" href="{!! asset('css/app.css') !!}" />
@@ -93,6 +94,9 @@
   <script src="{!! asset('js/plugins/ladda/ladda.min.js') !!}"></script>
   <script src="{!! asset('js/plugins/ladda/ladda.jquery.min.js') !!}"></script>
 
+  <!-- Idle Timer plugin -->
+  <script src="{!! asset('js/plugins/idle-timer/idle-timer.min.js') !!}"></script> <!-- timeout -->
+
   <!-- Custom and plugin javascript -->
   <script src="{!! asset('js/inspinia.js') !!}"></script>
   <script src="{!! asset('js/plugins/pace/pace.min.js') !!}"></script>
@@ -102,6 +106,43 @@
         function formatcurrency(n) {
             return n.toString().replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1.");
         }
+
+        //************ TIMEOUT DE SESION DE USUARIO, 60 MINUTOS, IGUAL QUE config/session.php ..lifetime
+
+        $(document).ready(function () {
+
+            // Set idle time
+            $( document ).idleTimer( 3600000 ); //una hora
+
+        });
+
+        $( document ).on( "idle.idleTimer", function(event, elem, obj){
+            swal({
+                    title: "TIEMPO DE INACTIVIDAD EXCEDIDO",
+                    text: "Ya ha pasado mas de una hora, tendrás que volver al logIn!",
+                    type: "warning",
+                    showCancelButton: false,
+                    confirmButtonColor: "#DD6B55",
+                    confirmButtonText: "OK!",
+                    cancelButtonText: "Ir al LogIn",
+                    closeOnConfirm: false,
+                    closeOnCancel: false },
+                function (isConfirm) {
+                    if (isConfirm) {
+                        window.location.href = "{{ url('logout') }}";
+                    }
+
+
+                });
+
+        });
+
+        /*$( document ).on( "active.idleTimer", function(event, elem, obj, triggerevent){
+            // function you want to fire when the user becomes active again
+            alert('Bravo! te moviste al fin !!!!');
+
+
+        });*/
     </script>
 @yield('mijava')
 @show

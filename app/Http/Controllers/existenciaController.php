@@ -8,6 +8,7 @@ use App\mantenedor_bodega;
 use Illuminate\Http\Request;
 use App\existencia;
 use Illuminate\Support\Collection as RV_coleccion;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class existenciaController extends Controller
@@ -15,7 +16,13 @@ class existenciaController extends Controller
     public function show(){
 
         $consulta=existencia::with('bodega')->with('producto')->selectRaw("bodega_id, producto_id, sum(cantidad) as total")->groupBy('bodega_id')->groupBy('producto_id')->get();
-        $bodegas=mantenedor_bodega::all();
+        if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)){
+
+            $bodegas=mantenedor_bodega::query()->where('principal','!=','3')->get();
+        }
+        else{
+            $bodegas=mantenedor_bodega::query()->where('personal_id','=',Auth::user()->id)->where('principal','!=','3')->get();
+        }
         if($consulta->count() > 0 ) {
             for($i=0; $i < $consulta->count(); $i++)
             {

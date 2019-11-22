@@ -57,6 +57,9 @@
             <li>
                 <a href="{{ url('/inventarios/traslados') }}"><i class="fa fa-exchange"></i> <span class="nav-label"> Existencias/Traslados</span> </a>
             <li>
+            <li>
+                <a href="{{ url('/inventarios/rma') }}"><i class="fa fa-retweet"></i> <span class="nav-label"> Existencias/RMA</span> </a>
+            <li>
         </ul>
 
     </div>
