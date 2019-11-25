@@ -1,5 +1,6 @@
 <?php
-	require_once('../../class/methods_global/methods.php');
+//	require_once('../../class/methods_global/methods.php');
+    require_once('../../methods/Method.php');
 	$query = "SELECT
 		trafico_generado.IdTraficoGenerado as 'Id',
 		trafico_generado.LineaTelefonica as 'Linea Telefonica',
