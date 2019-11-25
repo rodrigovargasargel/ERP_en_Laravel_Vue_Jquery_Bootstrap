@@ -29,7 +29,9 @@ $objPHPExcel->setActiveSheetIndex(0)
 ->setCellValue('J1', 'Región ordinal')
 ->setCellValue('K1', 'Ciudad')
 ->setCellValue('L1', 'Provincia')
-->setCellValue('M1', 'Servicios');
+->setCellValue('M1', 'Servicios')
+->setCellValue('N1', 'Estado servicio')
+->setCellValue('O1', 'Valor UF');
 
 foreach (range(0, 33) as $col) {
         $objPHPExcel->getActiveSheet()->getColumnDimensionByColumn($col)->setAutoSize(true);
@@ -118,17 +120,68 @@ if (count($data) > 0) {
 			->setCellValue('L'.$index, $dato['provincia']);
 
 			$Rut = $dato['rut'];
-			$query = "SELECT Codigo FROM servicios s
+			$query = "SELECT Codigo, Valor, EstatusServicio FROM servicios s
 						WHERE s.Rut = '".$Rut."'  ";
 			$servicios = $run->select($query);
-			foreach ($servicios as $servicio) {
-				$servicio['Codigo'];
-				$objPHPExcel->setActiveSheetIndex(0)
-					->setCellValue('M' . $index, $servicio['Codigo']);
-				$run->cellColor('M' . $index, '7474FF');
-				$index++;
-			}
-			$index ++;
+//            echo count($servicios);
+//            exit;
+			if(count($servicios) >= 1){
+
+                foreach ($servicios as $servicio) {
+                    $EstatusServicio = $servicio['EstatusServicio'];
+                    if ($EstatusServicio == 0){
+                        $run->cellColor('N' . $index, 'FF0000');
+                        $EstatusServicio = 'Término de Contrato';
+                    }
+                    if($EstatusServicio == 1){
+                        $run->cellColor('N' . $index, 'ffffff');
+                        $EstatusServicio = 'Activo';
+                    }
+                    if($EstatusServicio == 2){
+                        $run->cellColor('N' . $index, 'ffff00');
+                        $EstatusServicio = 'Suspendido';
+                    }
+                    if($EstatusServicio == 3){
+                        $run->cellColor('N' . $index, 'de4c8a');
+                        $EstatusServicio = 'Corte comercial';
+                    }
+                    if($EstatusServicio == 4){
+                        $run->cellColor('N' . $index, 'ff8000');
+                        $EstatusServicio = 'Cambio razón social';
+                    }
+                    if($EstatusServicio == 5){
+                        $run->cellColor('N' . $index, '00FF00');
+                        $EstatusServicio = 'Servicio temporal';
+                    }
+                    if($EstatusServicio == ''){
+                        $run->cellColor('N' . $index, '454545');
+                        $EstatusServicio = 'Estado no encontrado';
+                    }
+
+                    $servicio['Codigo'];
+                    $objPHPExcel->setActiveSheetIndex(0)
+                        ->setCellValue('M' . $index, $servicio['Codigo']);
+//
+                    $objPHPExcel->setActiveSheetIndex(0)
+                        ->setCellValue('N' . $index, $EstatusServicio);
+
+                    $objPHPExcel->setActiveSheetIndex(0)
+                        ->setCellValue('O' . $index, $servicio['Valor']);
+
+                    $index++;
+                }
+
+            }else{
+                $objPHPExcel->setActiveSheetIndex(0)
+                    ->setCellValue('M' . $index, 'Sin servicio');
+
+                $objPHPExcel->setActiveSheetIndex(0)
+                    ->setCellValue('N' . $index, 'Sin estado');
+                    $run->cellColor('N' . $index, 'F44611');
+                $index++;
+            }
+//            $index ++;
+
 	}
 
 }else {

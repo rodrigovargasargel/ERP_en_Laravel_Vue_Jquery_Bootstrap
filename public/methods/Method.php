@@ -1,7 +1,9 @@
 <?php
+	/**
+	* Métodos globales
+	*/
 
-
-    include_once('settings_mysql.php');
+	include_once('settings_mysql.php');
 	class Method {
 		private $host;
 		private $user;
