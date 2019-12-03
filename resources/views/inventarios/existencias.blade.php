@@ -67,7 +67,7 @@
                                             @if($compra->producto->unico==0)
                                                 <a data-toggle="modal" data-target="#myModal"  data-id="{{$compra->producto->id}}" bodega-id="{{$compra->bodega->id}}" class="open-Modal"> <span class="label label-default"> {{$compra->total}}   <i class="fa fa-list-ul"></i></span></a>
                                             @else
-                                                <a class="rv_movimiento" id="{{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}" name="ver_movimiento"   href="#"   data-id="{{$compra->producto->id}}" bodega-id="{{$compra->bodega->id}}" bodega-nombre="{{$compra->bodega->nombre}}" existencia="{{$compra->total}}" class="open-Modal"> <small>{{$compra->total}}</small></a>
+                                                <a class="rv_movimiento" id="{{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}" name="ver_movimiento"   href="#"   data-id="{{$compra->producto->id}}" bodega-id="{{$compra->bodega->id}}" bodega-nombre="{{$compra->bodega->nombre}}" existencia="{{$compra->total}}" > <small>{{$compra->total}}</small></a>
                                             @endif
                                         </td>
 
@@ -210,7 +210,7 @@
             <div class="col-sm-4" id="historial" style="visibility: hidden;">
                 <div class="ibox ">
                     <div class="ibox-title">
-                        <h5 id="titulo_movimiento" producto_id="" bodega_id="" bodega_nombre="" existencia="" producto_nombre="" >Movimientos Históricos</h5>
+                        <h5 id="titulo_movimiento" producto_id="" bodega_id="" bodega_nombre="" existencia="" producto_nombre="" >Movimientos Históricos </h5>
 
                         <div class="ibox-tools">
                             <a class="collapse-link">
@@ -224,20 +224,20 @@
                         <div class="tab-content">
                             <div id="contact-1" class="tab-pane active">
                                 <div class="row m-b-lg">
-                                    <div class="col-lg-8 text-center">
+                                    <div class="col-lg-9 text-center">
 
                                         <div class="m-b-sm pull-left">
                                             <img alt="image" class="img-container" src="../storage/{{$consulta[0]->producto->path}}"
                                                  style="width: 130px; padding-top: 0px">
                                         </div>
                                     </div>
-                                    <div class="col-lg-4">
-                                        <a data-toggle="modal" data-target="#myModal3"  data-id="" bodega-id="" class="open-Modal3 btn btn-primary btn-sm btn-block "><i class="fa fa-exchange"></i> Traslado </a>
+                                    <div class="col-lg-3">
+                                        <a id="btn_traslado" data-toggle="modal" data-target="#myModal3"  data-id="" bodega-id="" class="open-Modal3 btn btn-primary btn-sm btn-block " title="Traslado"><i class="fa fa-exchange"></i></a>
                                         <hr>
-                                        <a data-toggle="modal" data-target="#myModal2"  data-id="" bodega-id="" class="open-Modal2 btn btn-primary btn-sm btn-block "> <i class="fa fa-wrench"></i> Ajuste Stock</a>
+                                        <a id="btn_ajuste" data-toggle="modal" data-target="#myModal2"  data-id="" bodega-id="" class="open-Modal2 btn btn-primary btn-sm btn-block " title="Ajuste Stock"> <i class="fa fa-wrench"></i> </a>
                                     </div>
                                 </div>
-                                <div class="full-height-scroll">
+                                <div class="full-height-scroll" style="padding: 1px;">
                                     <div id="client-details">
 
                                     </div>
@@ -254,70 +254,7 @@
 @endsection
 @section('mijava')
     <script>
-        //CARGAR HISTORIAL MOVIMIENTOS
-        $('.rv_movimiento').click(function () {
 
-            var dis=this;
-            var producto_id = $(this).data('id');
-            var bodega_id=$(this).attr('bodega-id');
-            var bodega_nombre=$(this).attr('bodega-nombre');
-            var existencia=$(this).attr('existencia');
-            //console.log('hola'+dis.id);
-            $('#titulo_movimiento').html(dis.id + ' <br><small>'+bodega_nombre+'</small>');
-            $('#titulo_movimiento').attr('producto_nombre',dis.id);
-            $('#titulo_movimiento').attr('producto_id',producto_id);
-            $('#titulo_movimiento').attr('bodega_id',bodega_id);
-            $('#titulo_movimiento').attr('bodega_nombre',bodega_nombre);
-            $('#titulo_movimiento').attr('existencia',existencia);
-
-
-            $.ajax({
-
-                url: '/inventarios/get_movimientos/'+producto_id+'/'+bodega_id,
-                type: "GET",
-                dataType: "JSON",
-                // data:  new FormData(this),
-                processData: false,
-                contentType: false,
-                //dataType: 'json',
-                success: function (data) {
-
-
-                    console.log(data.mac.length);
-                    var rv_html="";
-                    for (var i=0; i<data.mac.length; i++){
-                        var badge="";
-                        if (data.mac[i].e_s === 'e')
-                            badge="<span class='badge badge-primary pull-left'><i class='fa fa-sign-in'></i> Entrada</span> ";
-                        if (data.mac[i].e_s === 's')
-                            badge="<span class='badge badge-success pull-left'><i class='fa fa-sign-out'></i> Salida</span> ";
-                        if (data.mac[i].e_s === 'a')
-                            badge="<span class='badge badge-danger pull-left'><i class='fa fa-wrench'></i> Ajuste</span> ";
-                        if (i===0) {
-                            rv_html = '<strong>Movimiento Histórico</strong><ul class="list-group-item"><li class="list-group-item fist-item">'+badge+ '  ' +data.mac[i].cantidad+ ' Unid. ' +data.mac[i].tipo_movimiento+ '<span class="pull-right">'+ data.mac[i].fecha+  '</span></li>';
-                        }
-
-                        else {
-                            rv_html = rv_html + ' <li class="list-group-item">'+badge+ ' ' +
-                                ' '  +data.mac[i].cantidad+' Unid. ' +data.mac[i].tipo_movimiento+ '<span class="pull-right ">'+data.mac[i].fecha+' </span></li>';
-                        }
-
-
-                    }
-                    rv_html=rv_html + '</ul>';
-
-                    $('#client-details').html(rv_html);
-                    $('#historial').css("visibility", "visible");
-
-                },
-                error: function (data) {
-                    //alert('fail '+data);
-                    console.log(data)
-                    swal("Ups!", "Un problema lógico con base de datos NO se  ha podido cargar las MAC!", "error");
-                }
-
-            })
-        });
 
         //DATATABLE DEL FRONT
         $(document).ready(function(){
@@ -371,11 +308,27 @@
                     $('#rv_panel').children('.ibox-content').toggleClass('sk-loading');
                     //console.log(data.mac.length);
                     var rv_html="";
+
                     for (var i=0; i<data.mac.length; i++){
+                        var mac_serie=data.mac[i].mac_serie;
+                        var mac_serie_con_formato="";
+
+                            for(var x=0; x<mac_serie.length; x++  )
+                            {
+                                mac_serie_con_formato=mac_serie_con_formato+ mac_serie[x];
+                                if ((x%2!=0)&&(x!=(mac_serie.length-1))){
+                                   mac_serie[x]
+                                    mac_serie_con_formato=mac_serie_con_formato+':';
+                                    // la condicion x!=(mac_serie.length-1 es para que no dibuje los dos puntitos al final de la cadena.
+                               }
+                            }
+
                         if (i===0)
-                            rv_html='  <strong>MAC disponibles</strong><ul class="list-group clear-list"><li class="list-group-item fist-item"><span>'+parseInt(i+1)+' </span>) '+data.mac[i].mac_serie+'</li>';
+                            rv_html='  <strong>MAC disponibles</strong><ul class="list-group clear-list"><li class="list-group-item fist-item"><span>'+parseInt(i+1)+' </span>)' +
+                                ' <a class="" onclick="carga_historia(this)" id="'+data.mac[i].mac_serie+'" mac_serie="'+data.mac[i].mac_serie+'" name="ver_movimiento"   href="#"   data-id="'+data.mac[i].producto_id+'" bodega-id="'+data.mac[i].bodega_id+'" bodega-nombre="'+data.mac[i].bodega.nombre+'" existencia="1" class="open-Modal"> <small>' +mac_serie_con_formato+ '</small></a> </li>';
                         else
-                            rv_html=rv_html + ' <ul class="list-group clear-list"><li class="list-group-item"><span>'+parseInt(i+1)+ '</span>) '+data.mac[i].mac_serie+'</li>';
+                            rv_html=rv_html + '<ul class="list-group clear-list"><li class="list-group-item fist-item"><span>'+parseInt(i+1)+' </span>)' +
+                                ' <a class="" onclick="carga_historia(this)" id="'+data.mac[i].mac_serie+'" mac_serie="'+data.mac[i].mac_serie+'" name="ver_movimiento"   href="#"   data-id="'+data.mac[i].producto_id+'" bodega-id="'+data.mac[i].bodega_id+'" bodega-nombre="'+data.mac[i].bodega.nombre+'" existencia="1" class="open-Modal"> <small>' +mac_serie_con_formato+ '</small></a> </li>';
                     }
 
                     $('#mac').html(rv_html);
@@ -474,6 +427,143 @@
                 }
             })
         })
+
+        //CARGAR HISTORIAL MOVIMIENTOS
+        $('.rv_movimiento').click(function () {
+
+            var dis=this;
+            var producto_id = $(this).data('id');
+            var bodega_id=$(this).attr('bodega-id');
+            var bodega_nombre=$(this).attr('bodega-nombre');
+            var existencia=$(this).attr('existencia');
+            //console.log('hola'+dis.id);
+            $('#titulo_movimiento').html(dis.id + ': <strong class="text-success">'+ existencia+'  Unid.</strong> <br><small>'+bodega_nombre+'</small>');
+            $('#titulo_movimiento').attr('producto_nombre',dis.id);
+            $('#titulo_movimiento').attr('producto_id',producto_id);
+            $('#titulo_movimiento').attr('bodega_id',bodega_id);
+            $('#titulo_movimiento').attr('bodega_nombre',bodega_nombre);
+            $('#titulo_movimiento').attr('existencia',existencia);
+            $('#mov_stock').html('holaaa');
+            $('#btn_ajuste').attr('disabled',false);
+            $('#btn_traslado').attr('disabled',false);
+
+
+            $.ajax({
+
+                url: '/inventarios/get_movimientos/'+producto_id+'/'+bodega_id,
+                type: "GET",
+                dataType: "JSON",
+                // data:  new FormData(this),
+                processData: false,
+                contentType: false,
+                //dataType: 'json',
+                success: function (data) {
+
+
+                    console.log(data.mac.length);
+                    var rv_html="";
+                    for (var i=0; i<data.mac.length; i++){
+                        var badge="";
+                        if (data.mac[i].e_s === 'e')
+                            badge="<span class='badge badge-primary pull-left' title='"+data.mac[i].obs+"'><i class='fa fa-mail-forward'></i> Entrada</span> ";
+                        if (data.mac[i].e_s === 's')
+                            badge="<span class='badge badge-success pull-left' title='"+data.mac[i].obs+"'><i class='fa fa-mail-reply'></i> Salida</span> ";
+                        if (data.mac[i].e_s === 'a')
+                            badge="<span class='badge badge-danger pull-left' title='"+data.mac[i].obs+"'><i class='fa fa-wrench'></i> Ajuste</span> ";
+                        if (i===0) {
+                            rv_html = '<strong>Movimiento Histórico</strong><ul class="list-group-item"><li class="list-group-item fist-item">'+badge+ '  ' +data.mac[i].cantidad+ ' Unid. ' +data.mac[i].tipo_movimiento+ '<span class="pull-right">'+ data.mac[i].fecha+  '</span></li>';
+                        }
+
+                        else {
+                            rv_html = rv_html + ' <li class="list-group-item">'+badge+ ' ' +
+                                ' '  +data.mac[i].cantidad+' Unid. ' +data.mac[i].tipo_movimiento+ '<span class="pull-right ">'+data.mac[i].fecha+' </span></li>';
+                        }
+
+
+                    }
+                    rv_html=rv_html + '</ul>';
+
+                    $('#client-details').html(rv_html);
+                    $('#historial').css("visibility", "visible");
+
+                },
+                error: function (data) {
+                    //alert('fail '+data);
+                    console.log(data)
+                    swal("Ups!", "Un problema lógico con base de datos NO se  ha podido cargar las MAC!", "error");
+                }
+
+            })
+        });
+
+        function carga_historia(e) {
+           //alert('hihih');
+            var dis=e;
+            var producto_id = $(e).data('id');
+            //alert('popo' + producto_id);
+            var mac_serie=$(e).attr('mac_serie');
+            var bodega_id=$(e).attr('bodega-id');
+            var bodega_nombre=$(e).attr('bodega-nombre');
+            var existencia=$(e).attr('existencia');
+            //console.log('hola'+dis.id);
+            $('#titulo_movimiento').html(dis.id + ': <strong class="text-success">'+ existencia+'  Unid.</strong> <br><small>'+bodega_nombre+'</small>');
+            $('#titulo_movimiento').attr('producto_nombre',dis.id);
+            $('#titulo_movimiento').attr('producto_id',producto_id);
+            $('#titulo_movimiento').attr('bodega_id',bodega_id);
+            $('#titulo_movimiento').attr('bodega_nombre',bodega_nombre);
+            $('#titulo_movimiento').attr('existencia',existencia);
+            $('#mov_stock').html('holaaa');
+            $('#btn_ajuste').attr('disabled',true);
+            $('#btn_traslado').attr('disabled',true);
+
+
+            $.ajax({
+
+                url: '/inventarios/get_movimientos_mac/'+mac_serie+'/'+bodega_id,
+                type: "GET",
+                dataType: "JSON",
+                // data:  new FormData(this),
+                processData: false,
+                contentType: false,
+                //dataType: 'json',
+                success: function (data) {
+
+
+                    console.log(data.mac.length);
+                    var rv_html="";
+                    for (var i=0; i<data.mac.length; i++){
+                        var badge="";
+                        if (data.mac[i].e_s === 'e')
+                            badge="<span class='badge badge-primary pull-left' title='"+data.mac[i].obs+"'><i class='fa fa-mail-forward'></i> Entrada</span> ";
+                        if (data.mac[i].e_s === 's')
+                            badge="<span class='badge badge-success pull-left'  title='"+data.mac[i].obs+"'><i class='fa fa-mail-reply'></i> Salida</span> ";
+                        if (data.mac[i].e_s === 'a')
+                            badge="<span class='badge badge-danger pull-left'  title='"+data.mac[i].obs+"'><i class='fa fa-wrench'></i> Ajuste</span> ";
+                        if (i===0) {
+                            rv_html = '<strong>Movimiento Histórico</strong><ul class="list-group-item"><li class="list-group-item fist-item">'+badge+ ' <small> ' +data.mac[i].tipo_movimiento+ ' '+data.mac[i].bodega_destino.nombre+'</small><span class="pull-right "><small>'+data.mac[i].fecha+'</small></span></li>';
+                        }
+
+                        else {
+                            rv_html = rv_html + ' <li class="list-group-item">'+badge+ ' <small>'  +data.mac[i].tipo_movimiento+ ' '+data.mac[i].bodega_destino.nombre+'</small><span class="pull-right "><small>'+data.mac[i].fecha+'</small></span></li>';
+                        }
+
+
+                    }
+                    rv_html=rv_html + '</ul>';
+
+                    $('#client-details').html(rv_html);
+                    $('#historial').css("visibility", "visible");
+                    $('#myModal').modal('hide');
+
+                },
+                error: function (data) {
+                    //alert('fail '+data);
+                    console.log(data)
+                    swal("Ups!", "Un problema lógico con base de datos NO se  ha podido cargar las MAC!", "error");
+                }
+
+            })
+        }
 
     </script>
 @endsection

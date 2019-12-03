@@ -45,7 +45,7 @@ class existenciaController extends Controller
         return view('inventarios.existencias', ['consulta'=>$coleccion_detalle,'bodegas'=>$bodegas]);
     }
     public function get_mac($producto_id, $bodega_id){
-        $mac=existencia::query()->where('producto_id','=',$producto_id)->where('bodega_id','=',$bodega_id)->get();
+        $mac=existencia::query()->with('producto')->with('bodega')->where('producto_id','=',$producto_id)->where('bodega_id','=',$bodega_id)->get();
 
         if ($mac)
         {
@@ -61,6 +61,22 @@ class existenciaController extends Controller
     }
     public function get_movimientos($producto_id, $bodega_id){
         $mac=existencia_movimiento::query()->where('producto_id','=',$producto_id)->where('bodega_destino_id','=',$bodega_id)->orderBy('id','desc')->get();
+
+        if ($mac)
+        {
+            // dd($mac);
+            return response()
+                ->json(["mac"=>$mac]);
+
+        }
+        else{
+            return response()
+                ->json(['error'=>true]);
+        }
+    }
+
+    public function get_movimientos_mac($mac_serie,$bodega_id){
+        $mac=existencia_movimiento::query()->with('bodega_destino')->where('mac_serie','=',$mac_serie)->where('bodega_destino_id','=',$bodega_id)->orderBy('id','desc')->get();
 
         if ($mac)
         {

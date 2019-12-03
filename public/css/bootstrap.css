@@ -181,6 +181,9 @@ optgroup {
 }
 table {
   border-spacing: 0;
+  font-weight: normal;
+  font-size: small !important;
+  font-style: normal;
   border-collapse: collapse;
 }
 td,

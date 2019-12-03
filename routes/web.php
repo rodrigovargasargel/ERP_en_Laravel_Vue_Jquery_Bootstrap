@@ -103,6 +103,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/inventarios/existencias', 'existenciaController@show')->name('/inventarios/existencias');
         Route::get('/inventarios/get_mac/{producto_id}/{bodega_id}', 'existenciaController@get_mac')->name('/inventarios/get_mac');
         Route::get('/inventarios/get_movimientos/{producto_id}/{bodega_id}', 'existenciaController@get_movimientos')->name('/inventarios/get_movimientos');
+        Route::get('/inventarios/get_movimientos_mac/{mac_serie}/{bodega_id}', 'existenciaController@get_movimientos_mac')->name('/inventarios/get_movimientos_mac');
         Route::post('/ajuste_stock', 'existenciaController@ajuste_stock')->name('/ajuste_stock');
         Route::post('/traslado_stock', 'existenciaController@traslado_stock')->name('/traslado_stock');
 

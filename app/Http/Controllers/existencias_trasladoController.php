@@ -123,6 +123,7 @@ class existencias_trasladoController extends Controller
             'mac_serie'=>'required',
 
         ]);
+
         $existe_producto=producto::query()->where('codigo_barra','=',$request->codigo_producto)->first();
         if ($existe_producto){
             $existe_stock=existencia::query()->where('bodega_id','=',$request->fdbodega_origen)->where('producto_id','=', $existe_producto->id)->where('mac_serie','=',$request->mac_serie)->first();
@@ -200,7 +201,7 @@ class existencias_trasladoController extends Controller
                             //********primero la salida de bodega_origen **************
 
                             $id_mov = DB::table('existencias_movimientos')->insertGetId(
-                                ['fecha' => $hoy, 'e_s' => 's','producto_id' => $traslado_detalle[$i]->producto_id, 'mac_serie' => '0','cantidad' =>  $traslado_detalle[$i]->cantidad, 'bodega_origen_id' => 0,'bodega_destino_id' => $traslado->bodega_origen_id, 'num_doc' => $traslado->id, 'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => Auth::user()->id,'obs' => 0]
+                                ['fecha' => $hoy, 'e_s' => 's','producto_id' => $traslado_detalle[$i]->producto_id, 'mac_serie' => '0','cantidad' =>  $traslado_detalle[$i]->cantidad, 'bodega_origen_id' => 0,'bodega_destino_id' => $traslado->bodega_origen_id, 'num_doc' => $traslado->id, 'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => Auth::user()->id,'obs' => $traslado->motivo]
                             );
 
                             $stock=existencia::query()->where('producto_id','=',$traslado_detalle[$i]->producto_id)->where('bodega_id','=', $traslado->bodega_origen_id)->first();
@@ -214,7 +215,7 @@ class existencias_trasladoController extends Controller
                             //******* ahora la entrada ala bodega destino *********************
 
                             $id_mov = DB::table('existencias_movimientos')->insertGetId(
-                                ['fecha' => $hoy, 'e_s' => 'e','producto_id' => $traslado_detalle[$i]->producto_id, 'mac_serie' => '0','cantidad' =>  $traslado_detalle[$i]->cantidad, 'bodega_origen_id' => 0,'bodega_destino_id' => $traslado->bodega_destino_id, 'num_doc' => $traslado->id, 'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => Auth::user()->id,'obs' => 0]
+                                ['fecha' => $hoy, 'e_s' => 'e','producto_id' => $traslado_detalle[$i]->producto_id, 'mac_serie' => '0','cantidad' =>  $traslado_detalle[$i]->cantidad, 'bodega_origen_id' => 0,'bodega_destino_id' => $traslado->bodega_destino_id, 'num_doc' => $traslado->id, 'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => Auth::user()->id,'obs' => $traslado->motivo]
                             );
 
                             $stock=existencia::query()->where('producto_id','=',$traslado_detalle[$i]->producto_id)->where('bodega_id','=', $traslado->bodega_destino_id)->first();
@@ -255,11 +256,11 @@ class existencias_trasladoController extends Controller
 
 
                         $id_mov1 = DB::table('existencias_movimientos')->insertGetId(
-                            ['fecha' => $hoy, 'e_s' => 's','producto_id' => $traslado_detalle[$i]->producto_id, 'mac_serie' =>  $traslado_detalle[$i]->mac_serie,'cantidad' =>  $traslado_detalle[$i]->cantidad, 'bodega_origen_id' => 0,'bodega_destino_id' => $traslado->bodega_origen_id, 'num_doc' => $traslado->id, 'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => Auth::user()->id,'obs' => 0]
+                            ['fecha' => $hoy, 'e_s' => 's','producto_id' => $traslado_detalle[$i]->producto_id, 'mac_serie' =>  $traslado_detalle[$i]->mac_serie,'cantidad' =>  $traslado_detalle[$i]->cantidad, 'bodega_origen_id' => 0,'bodega_destino_id' => $traslado->bodega_origen_id, 'num_doc' => $traslado->id, 'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => Auth::user()->id,'obs' => $traslado->motivo]
                         );
 
                         $id_mov = DB::table('existencias_movimientos')->insertGetId(
-                            ['fecha' => $hoy, 'e_s' => 'e','producto_id' => $traslado_detalle[$i]->producto_id, 'mac_serie' =>  $traslado_detalle[$i]->mac_serie,'cantidad' =>  $traslado_detalle[$i]->cantidad, 'bodega_origen_id' => 0,'bodega_destino_id' => $traslado->bodega_destino_id, 'num_doc' => $traslado->id, 'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => Auth::user()->id,'obs' => 0]
+                            ['fecha' => $hoy, 'e_s' => 'e','producto_id' => $traslado_detalle[$i]->producto_id, 'mac_serie' =>  $traslado_detalle[$i]->mac_serie,'cantidad' =>  $traslado_detalle[$i]->cantidad, 'bodega_origen_id' => 0,'bodega_destino_id' => $traslado->bodega_destino_id, 'num_doc' => $traslado->id, 'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => Auth::user()->id,'obs' => $traslado->motivo]
                         );
 
                             DB::commit();

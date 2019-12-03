@@ -57,42 +57,42 @@
                                 @foreach($consulta as $compra)
                                     <tr>
                                         <td>
-                                           <small> {{$compra->id}}</small>
+                                            {{$compra->id}}
                                         </td>
                                         <td>
-                                            <small>{{$compra->numero_documento}}</small>
+                                            {{$compra->numero_documento}}
                                         </td>
                                         <td>
-                                            <small>{{$compra->tipo_documento->nombre}}</small>
+                                            {{$compra->tipo_documento->nombre}}
                                         </td>
                                         <td>
-                                            <small>{{$compra->fecha_emision}}</small>
+                                            {{$compra->fecha_emision}}
                                         </td>
                                         <td>
-                                            <small>{{$compra->fecha_vencimiento}}</small>
+                                            {{$compra->fecha_vencimiento}}
                                         </td>
                                         <td>
-                                            <small>{{$compra->proveedor->nombre}}</small>
+                                            {{$compra->proveedor->nombre}}
                                         </td>
-                                        <td><small>
+                                        <td>
                                             @if($compra->centro_costo != null)
                                             {{$compra->centro_costo->nombre}}
                                             @endif
-                                            </small>
+
                                         </td>
                                         <td>
-                                            <small>{{$compra->bodega->nombre}}</small>
+                                            {{$compra->bodega->nombre}}
                                         </td>
                                         <td>
-                                            <small>{{ number_format($compra->total_documento,0,',','.')}}</small>
+                                            {{ number_format($compra->total_documento,0,',','.')}}
                                         </td>
-                                        <td><small>
+                                        <td>
                                             @if($compra->estado != null)
                                             {{$compra->estado->nombre}}
                                             @endif
-                                            </small>
+
                                         </td>
-                                        <td><small>
+                                        <td>
                                             @if($compra->estado_id ==1)
                                             <a href="{{ url('/inventarios/compras_editar/'.$compra->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
                                              <!-- <a class="del" id="{{$compra->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a> ||-->
@@ -130,9 +130,7 @@
 
                                                     @endif
                                             @endif
-
-
-                                            </small>
+                                            
                                         </td>
                                     </tr>
                                 @endforeach

@@ -7,7 +7,8 @@
     <link rel="shortcut icon" type="image/png" href="{!! asset('img/logo-ico.png') !!}"/>
     <title>TELEDATA ERP - @yield('title') </title>
 
-    <link href="{!! asset('css/bootstrap.min.css') !!}" rel="stylesheet">
+    <link href="{!! asset('css/normaliza_css.css') !!}" rel="stylesheet">
+    <link href="{!! asset('css/bootstrap.css') !!}" rel="stylesheet">
 
     <!--<link href="{--!! asset('css/nifty.min.css') !!}" rel="stylesheet">
     <link href="{--!! asset('css/demo/nifty-demo-icons.min.css') !!}" rel="stylesheet">-->
@@ -35,7 +36,7 @@
     <link href="{!! asset('css/style.css') !!}" rel="stylesheet">
 
 </head>
-<body class="md-skin">
+<body class="md-skin body-small">
 
   <!-- Wrapper-->
     <div id="wrapper">

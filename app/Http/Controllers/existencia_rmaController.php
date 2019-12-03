@@ -190,6 +190,100 @@ class existencia_rmaController extends Controller
         $sql->estado=$request->estado;
 
        if($sql->save()){
+
+           DB::beginTransaction();
+
+
+
+           try {
+
+               if ($request->estado == 2){
+
+                   //********primero la salida de bodega_origen **************
+                   $id_mov1 = DB::table('existencias_movimientos')->insertGetId(
+                       ['fecha' => $hoy, 'e_s' => 's','producto_id' => $sql->producto_id, 'mac_serie' =>  $sql->mac_serie,'cantidad' =>  '1', 'bodega_origen_id' => 0,'bodega_destino_id' => '21', 'num_doc' => $sql->id, 'tipo_doc' =>'RMA' , 'tipo_movimiento' => 'RMA NO RETORNADO','responsable' => Auth::user()->id,'obs' => $request->observaciones2]
+                   );
+
+               }
+               else{
+
+                   //********primero la salida de bodega_origen **************
+                   $id_mov1 = DB::table('existencias_movimientos')->insertGetId(
+                       ['fecha' => $hoy, 'e_s' => 's','producto_id' => $sql->producto_id, 'mac_serie' =>  $sql->mac_serie,'cantidad' =>  '1', 'bodega_origen_id' => 0,'bodega_destino_id' => '21', 'num_doc' => $sql->id, 'tipo_doc' =>'RMA' , 'tipo_movimiento' => 'RMA','responsable' => Auth::user()->id,'obs' => $request->observaciones2]
+                   );
+                   //***** mov. entrada bodega destino  id 21 = bodega RMA
+                   $id_mov = DB::table('existencias_movimientos')->insertGetId(
+                       ['fecha' => $hoy, 'e_s' => 'e','producto_id' => $sql->producto_id, 'mac_serie' =>  $sql->mac_serie,'cantidad' =>  '1', 'bodega_origen_id' => 0,'bodega_destino_id' => '10', 'num_doc' => $sql->id, 'tipo_doc' =>'RMA' , 'tipo_movimiento' => 'RMA','responsable' => Auth::user()->id,'obs' => $request->observaciones2]
+                   );
+
+               }
+
+
+                //*** ahora si es ún porducto con mac ire directo a la tabla stock a modificar el registro
+               if ($request->mac_serie != '0') {
+                   $stock = existencia::query()->where('producto_id', '=', $sql->producto_id)->where('mac_serie', '=', $sql->mac_serie)->first();
+                   //*****si el producto es no retronado x el proveedor (dado de baja), eliminanos el regisdtro de stock
+                   if ($request->estado == 2){
+                       $rvsql = existencia::find($stock->id);
+                       $rvsql->deleted_at=$hoy;
+                       $rvsql->save();
+                   }else{
+                       //***** sino solo lo modificamos y  lo dejo disponible en bodega central
+                       $rvsql = existencia::find($stock->id);
+                       $rvsql->bodega_id = '10';
+                       $rvsql->cantidad_old ='21';
+                       $rvsql->movimiento_id = $id_mov;
+                       $rvsql->save();
+                   }
+
+               }
+               else{
+                   //*************** primero hago la salida de stock
+                   $stock=existencia::query()->where('producto_id','=',$sql->producto_id)->where('bodega_id','=', '21')->first();
+                   if ($stock)
+                   {
+                       $nueva_cantidad=$stock->cantidad - 1;
+
+                       DB::table('existencias')
+                           ->where('id','=',$stock->id)
+                           ->update(['cantidad' => $nueva_cantidad,  'cantidad_old' => $stock->cantidad,'movimiento_id' => $id_mov1]);
+                   }
+                   else{
+                       DB::table('existencias')->insertGetId(
+                           ['bodega_id' => '10', 'producto_id' => $sql->producto_id, 'mac_serie' => 0,'cantidad' =>  '0',  'cantidad_old' => 0,'movimiento_id' => $id_mov1]
+                       );
+                   }
+
+                   if ($request->estado == 1) {
+                       //**********ahora inserto el la entrada stock
+                       $stock = existencia::query()->where('producto_id', '=', $sql->producto_id)->where('bodega_id', '=', '10')->first();
+                       if ($stock) {
+                           $nueva_cantidad = $stock->cantidad + 1;
+
+                           DB::table('existencias')
+                               ->where('id', '=', $stock->id)
+                               ->update(['cantidad' => $nueva_cantidad, 'cantidad_old' => $stock->cantidad, 'movimiento_id' => $id_mov1]);
+                       } else {
+                           DB::table('existencias')->insertGetId(
+                               ['bodega_id' => '10', 'producto_id' => $sql->producto_id, 'mac_serie' => 0, 'cantidad' => '1', 'cantidad_old' => 0, 'movimiento_id' => $id_mov1]
+                           );
+                       }
+                   }
+               }
+
+               DB::commit();
+
+           }
+
+           catch (\Throwable $e) {
+               DB::rollback();
+
+               throw $e;
+               dd($e);
+               return response()
+                   ->json(["error"=>true, 'msg'=>$e, 'registro'=>""]);
+           }
+
            $error=false;
            $msg="El RMA ha sido actualizado con exito";
            $registro="";

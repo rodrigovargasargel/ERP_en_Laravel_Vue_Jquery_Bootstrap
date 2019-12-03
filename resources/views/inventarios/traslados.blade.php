@@ -37,7 +37,7 @@
                                placeholder="Search in table">
 
 
-                            <table class="footable table table-stripped toggle-arrow-tiny" data-page-size="8" data-filter=#filter" >
+                            <table class="footable table table-bordered table-striped data-table toggle-arrow-tiny"  >
                                 <thead>
                                 <tr>
                                     <th data-toggle="true">Id</th>

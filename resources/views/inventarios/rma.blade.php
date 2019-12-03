@@ -56,7 +56,7 @@
                                     <td>{{$registro['id']}}</td>
                                     <td>{{$registro['num_rma']}}</td>
                                     <td>{{$registro['proveedor']['nombre']}}</td>
-                                    <td>{{$registro['producto']['tipo_producto']['nombre']}} {{$registro['producto']['marca']['nombre']}} {{$registro['producto']['modelo']['nombre']}}</td>
+                                    <td>{{$registro['producto']['tipo_producto']['nombre']}} {{$registro['producto']['marca']['nombre']}} {{$registro['producto']['modelo']['nombre']}} ({{$registro['producto']['id']}})</td>
                                     <td>{{$registro['mac_serie']}}</td>
                                     <td>{{$fecha1}}</td>
                                     <td>{{$fecha2}}</td>
