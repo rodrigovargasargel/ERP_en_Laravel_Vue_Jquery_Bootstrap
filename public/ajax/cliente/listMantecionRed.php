@@ -1,6 +1,7 @@
 <?php
-	require_once('../../class/methods_global/methods.php');
-	$query = "SELECT
+//	require_once('../../class/methods_global/methods.php');
+    require_once('../../methods/Method.php');
+    $query = "SELECT
 	mantencion_red.IdMantencionRed as 'Id',
 	mantencion_red.Descripcion,
 	mantencion_red.ComentarioDatosAdicionales as 'Comentario (Dato adicional)'

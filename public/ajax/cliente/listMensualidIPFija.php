@@ -1,5 +1,6 @@
 <?php
-	require_once('../../class/methods_global/methods.php');
+//	require_once('../../class/methods_global/methods.php');
+    require_once('../../methods/Method.php');
 	$query = "SELECT
 	mensualidad_direccion_ip_fija.IdMensualidadDireccionIPFija as 'Id',
 	mensualidad_direccion_ip_fija.DireccionIPFija as 'Direccion de IP Fija',

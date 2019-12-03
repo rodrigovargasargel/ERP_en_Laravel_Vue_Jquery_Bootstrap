@@ -1,17 +1,21 @@
 <?php
+	/**
+	* Métodos globales
+	*/
 
-
-    include_once('settings_mysql.php');
+	include_once('settings_mysql.php');
 	class Method {
 		private $host;
 		private $user;
 		private $password;
 		private $nameDateBase;
+        private $Fecha;
 		function __construct () {
 			$this->host = host;
 			$this->user = user;
 			$this->password = password;
 			$this->nameDateBase = nameDataBase;
+            $this->Fecha = date("YmdHi",time());
 			if (session_status() != PHP_SESSION_ACTIVE){
 				ini_set('session.cookie_lifetime', 60 * 60 * 24 * 100);
 				ini_set('session.gc_maxlifetime', 60 * 60 * 24 * 100);
@@ -643,7 +647,9 @@
 			return $dv;
 		}
 		function respaldarDB(){
-			$result = exec("mysqldump -u ".$this->user." --password=".$this->password." teledata > /var/www/html/Teledata/backups/`date +%Y%m%d%H%M`.sql");
+//		    echo ' host '.$this->host.' user '.$this->user.' passwd '.$this->password.' nameDatabase '.$this->nameDateBase;
+//			$result = exec("mysqldump -h ".$this->host." -u ".$this->user." --password=".$this->password." teledata > /var/www/html/Teledata/backups/`date +%Y%m%d%H%M`.sql");
+            $result = exec("mysqldump  -h ".$this->host." -u ".$this->user." --password=".$this->password." teledata > /opt/bitnami/apache2/htdocs/ERP_SINERGIA/backups/".$this->Fecha.".sql");
 			echo $result;
 		}
 		 // metodo para obtener el total de clientes, documentos, etc de bsale
@@ -802,12 +808,11 @@
 				sean los correctos.</b><br>
 				<b>Es necesario que creen el servicio correspondiente si aplica para el funcionamiento de las facturas mensuales automáticas.</b><br>
 				<b>Verificar que los datos del cliente sean los correctos.</b><br><br>
-				URL Privada para crear servicios: http://172.30.222.76/servicios/?Rut=".$RUT."
-				<br> URL Pública para crear servicio: http://131.0.108.31/servicios/?Rut=".$RUT."
+				Link para crear servicios: http://18.210.52.113:1675/servicios/?Rut=".$RUT."
 				</b><br><br>
 				Saludos.";
 			}
-			if($TipoCorreo == 2){
+			if($TipoCorreo == 2 || $TipoCorreo == 4){
 				$MensajeCorreo = $Data['MensajeCorreo'];
 			}
 
@@ -831,11 +836,19 @@
 			if($TipoCorreo == 3){
 				$Html = $Data['HTML'];
 			}
-			$ToReturn = $Email->SendMail($Html, $Asunto, $correos);
+
+            if($TipoCorreo == 4){
+                $ToReturn = $Email->SendMail($Html, $Asunto, $correos, false , false);
+            }
+			if($TipoCorreo == 2){
+                $ToReturn = $Email->SendMail($Html, $Asunto, $correos, false , true);
+            }else{
+                $ToReturn = $Email->SendMail($Html, $Asunto, $correos);
+            }
             return $ToReturn;
 		}
 		
-		// metodo para platilla de correo
+		// metodo para plantilla de correo
 		function plantillaCorreo($dataClient){
 			$Html = "<!DOCTYPE html>
 			<!--[if IE 8]> <html lang='en' class='ie8'> <![endif]-->
@@ -1171,22 +1184,42 @@
 		}
 
 		// metodo para obtener la ultima vez que se recargo la pagina 
-		public function getTiempoUltimaRecarga($idUsuarioSession){
+		public function getTiempoUltimaRecarga($idUsuarioSession = false){
 			$mysqli = $this->conexion();
 			if ($mysqli) {
 				if($idUsuarioSession){
-					$resultado = $mysqli->query("SELECT tiempoUltimaRecarga FROM usuarios where id = '".$idUsuarioSession."' AND estaLogin = 1 ");
+					$resultado = $mysqli->query("SELECT tiempoUltimaRecarga FROM usuarios where id = '".$idUsuarioSession."'  ");
 					if(count($resultado)){
 						$resultado = $resultado->fetch_array();
 						$fechaAntigua = date('Y-m-d H:i:s',$resultado['tiempoUltimaRecarga']/1000);
 						$fechaAntigua = new DateTime( $fechaAntigua);
 						$fechaActual  = new DateTime("now");
 						$intervalo = $fechaAntigua->diff($fechaActual);
-						$horasTranscurridas = $intervalo->h;				
+						$horasTranscurridas = $intervalo->h;
+                        return json_encode($horasTranscurridas);
 					}
-				}
+				}else{
+                    $resultados = $mysqli->query("SELECT id, tiempoUltimaRecarga FROM usuarios ");
+                    if(count($resultados)){
+                        $resultados = $resultados->fetch_all(MYSQLI_ASSOC);
+//                        echo '<pre>'; print_r($resultados); echo '</pre>';
+//                        exit;
+                        foreach ($resultados as $resultado){
+                            $fechaAntigua = date('Y-m-d H:i:s',$resultado['tiempoUltimaRecarga']/1000);
+                            $fechaAntigua = new DateTime( $fechaAntigua);
+                            $fechaActual  = new DateTime("now");
+                            $intervalo = $fechaAntigua->diff($fechaActual);
+                            $horasTranscurridas = $intervalo->h;
+                            //si paso mas de 1 hora sin interaccion, cambiar estaLogin a 0
+                            if($horasTranscurridas > 0){
+                                $resultado = $mysqli->query("UPDATE usuarios set estaLogin = 0 where id = '".$resultado['id']."' ");
+                            }
+
+                        }
+                    }
+                }
 			}
-			return json_encode($horasTranscurridas);
+
 		}
 	}
  ?>

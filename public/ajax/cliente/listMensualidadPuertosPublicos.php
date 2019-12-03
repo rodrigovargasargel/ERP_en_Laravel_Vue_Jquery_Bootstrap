@@ -1,6 +1,7 @@
 <?php
-	require_once('../../class/methods_global/methods.php');
-	$query = "SELECT
+//	require_once('../../class/methods_global/methods.php');
+    require_once('../../methods/Method.php');
+    $query = "SELECT
 		mensualidad_puertos_publicos.IdMensualidadPuertosPublicos as 'Id',
 		mensualidad_puertos_publicos.PuertoTCPUDP as 'Puerto TCPUDP',
 		mensualidad_puertos_publicos.Descripcion
