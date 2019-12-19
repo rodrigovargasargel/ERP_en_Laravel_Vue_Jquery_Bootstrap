@@ -1,5 +1,5 @@
 <?php
-	require_once('../../class/methods_global/methods.php');
+	require_once('../../class/methods_global/Method.php');
 
 	$Nombre = isset($_POST['Nombre_update']) ? trim($_POST['Nombre_update']) : "";
 	$Giro = isset($_POST['Giro_update']) ? trim($_POST['Giro_update']) : "";

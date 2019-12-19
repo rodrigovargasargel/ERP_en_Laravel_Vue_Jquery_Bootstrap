@@ -13,7 +13,7 @@
 
 Auth::routes();
 
-Route::group(['middleware' => ['auth']], function () {
+//Route::group(['middleware' => ['auth']], function () {
 
 
         Route::get('/', function () {
@@ -30,6 +30,11 @@ Route::group(['middleware' => ['auth']], function () {
 
 
         Route::get('/home', 'HomeController@index')->name('home');
+        Route::get('/get_clientes', 'ClienteController@getClientes')->name('get_clientes');
+        Route::get('/cliente_nuevo', 'ClienteController@createClase')->name('cliente_nuevo');
+        Route::get('/servicio_nuevo', 'ClienteController@serviciosClase')->name('cliente_servicios');
+        Route::get('/cliente/resumen/{id}', 'ClienteController@resumenCliente')->name('cliente_resumen');
+
         Route::get('/cliente', 'ClienteController@showClase')->name('cliente');
         Route::get('/mantenedores/bodegas', 'mantenedor_bodegaController@show')->name('mantenedores/bodegas');
         Route::get('/mantenedores/bodegas_nuevo', 'mantenedor_bodegaController@nuevo')->name('mantenedores/bodegas_nuevo');
@@ -118,7 +123,7 @@ Route::group(['middleware' => ['auth']], function () {
        Route::post('/inventarios/rma_guardar', 'existencia_rmaController@guardar')->name('/inventarios/rma_guardar');
        Route::post('/inventarios/rma_actualizar', 'existencia_rmaController@actualizar')->name('/inventarios/rma_actualizar');
 
-});
+//});
 
 Auth::routes();
 

@@ -1,5 +1,5 @@
 <?php
-	require_once('../../class/methods_global/methods.php');
+	require_once('../../class/methods_global/Method.php');
 	$query = '	SELECT
 					mantenedor_tipo_factura.id,
 					mantenedor_tipo_factura.codigo,

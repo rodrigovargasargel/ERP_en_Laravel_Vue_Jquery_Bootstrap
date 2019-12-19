@@ -1,5 +1,5 @@
 <?php
-	require_once('../../class/methods_global/methods.php');
+	require_once('../../class/methods_global/Method.php');
 	$query = 'SELECT
 	grupo_servicio.IdGrupo,
 	grupo_servicio.Nombre

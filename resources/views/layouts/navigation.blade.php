@@ -6,7 +6,7 @@
                     <a data-toggle="dropdown" class="dropdown-toggle" href="#">
                         <span class="clear">
                             <span class="block m-t-xs">
-                                <strong class="font-bold"><i class="fa fa-user-circle-o"></i> {{Auth::user()->nombre}}</strong>
+                                <strong class="font-bold"><i class="fa fa-user-circle-o"></i> {{@Auth::user()->nombre}}</strong>
                             </span> <span class="text-muted text-xs block"><i class="fa fa-arrow-circle-o-down"></i> <b class="caret"></b></span>
                         </span>
                     </a>
@@ -27,7 +27,18 @@
                 <a href="{{ url('/minor') }}"><i class="fa fa-th-large"></i> <span class="nav-label">Minor view</span> </a>
             </li>-->
             <li>
-                <a href="{{ url('/cliente') }}"><i class="fa fa-group"></i> <span class="nav-label">Clientes</span> </a>
+                <a href="#"><i class="fa fa-group"></i> <span class="nav-label">CLIENTES</span> <span class="fa arrow"></span></a>
+                 <ul class="nav nav-second-level collapse">
+                    <li>
+                        <a href="{{ url('/cliente') }}"><i class="fa fa-eye"></i> <span class="nav-label"> Ver Clientes</span> </a>
+                    </li>
+                    <li>
+                        <a href="{{ url('/cliente_nuevo') }}"><i class="fa fa-group"></i> <span class="nav-label">Crear Cliente</span> </a>
+                    </li>
+                    <li>
+                        <a href="{{ url('/servicio_nuevo') }}"><i class="fa fa-share"></i> <span class="nav-label">Crear Servicio</span> </a>
+                    </li>
+                </ul>
             </li>
             <li>
                 <a href="#"><i class="fa fa-gears"></i> <span class="nav-label">MANTENEDORES</span> <span class="fa arrow"></span></a>

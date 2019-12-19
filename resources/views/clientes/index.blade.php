@@ -112,16 +112,12 @@
 													<div class="row">
 														<div class="col-md-3 form-group">
 															<label>Tipo de Cliente</label>
-															<select name="TipoCliente" class="form-control " data-live-search="true" validate="not_null">
-																<option value="">-Seleccione-</option>
-																@foreach($tipo_cliente as $tipo)
-																	<option value="{{$tipo->id}}">{{$tipo->nombre}}</option>
-																@endforeach
+															<select name="TipoCliente" class="form-control TipoCliente" data-live-search="true" validate="not_null">
 															</select>
 														</div>
 														<div class="col-md-3 form-group">
 															<label>Tipo de Pago</label>
-															<select name="TipoPago" id="TipoPago" class="form-control " data-live-search="true" validate="not_null">
+															<select name="TipoPago" id="TipoPago" class="form-control TipoPago" data-live-search="true" validate="not_null">
 
 															</select>
 														</div>
@@ -146,11 +142,7 @@
 													<div class="row">
 														<div class="col-md-4 form-group">
 															<label>Clase Cliente</label>
-															<select name="ClaseCliente" class="form-control" data-live-search="true" validate="not_null">
-																<option value="">Seleccione...</option>
-																@foreach($clase_cliente as $clase )
-																	<option value="{{$clase->id}}">{{$clase->nombre}}</option>
-																@endforeach
+															<select name="ClaseCliente" class="form-control ClaseCliente" data-live-search="true" validate="not_null">
 															</select>
 														</div>
 														<div class="col-md-4 form-group">
@@ -236,4 +228,8 @@
 
 		</div>
 	</div>
+@endsection
+
+@section('mijava')
+	<script src="{!! asset('js/clientes/controller.js') !!}"></script>
 @endsection

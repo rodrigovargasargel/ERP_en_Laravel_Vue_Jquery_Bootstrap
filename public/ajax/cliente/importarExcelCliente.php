@@ -1,6 +1,6 @@
 <?php 
 	require_once '../../plugins/PHPExcel-1.8/Classes/PHPExcel/IOFactory.php';
-	require_once('../../class/methods_global/methods.php');
+	require_once('../../class/methods_global/Method.php');
 	$run = new Method;
 	
 	$idUsuario = $_SESSION['idUsuario'];

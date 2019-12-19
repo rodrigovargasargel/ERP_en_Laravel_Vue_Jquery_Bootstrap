@@ -2,39 +2,55 @@
 @extends('layouts.app')
 @section('title', 'Clientes')
 @section('content')
-	@include('clientes.modalContactos')
-	@include('clientes.modalVerServicios')
+@include('clientes.modalContactos')
+@include('clientes.modalVerServicios')
 
-	<div id="container" class="effect aside-float aside-bright mainnav-sm">
-		<div class="containerHeader"></div>
-		<div class="boxed">
-			<div id="content-container">
-				<div id="page-title" style="padding-right: 25px;">
-				</div>
-				<br>
-				<ol class="breadcrumb">
-					<li><a href="#">Inicio</a></li>
-					<li class="active">Clientes</li>
-				</ol>
-				<div id="page-content">
-					<div class="row">
-						<div class="col-md-12">
-							<div class="panel ">
-								<!--Panel heading-->
-								<div class="panel-heading">
+<div id="container" class="effect aside-float aside-bright mainnav-sm">
+	<div class="containerHeader"></div>
+	<div class="boxed">
+		<div id="content-container">
+			<div id="page-title" style="padding-right: 25px;">
+			</div>
+			<br>
+			<ol class="breadcrumb">
+				<li><a href="#">Inicio</a></li>
+				<li class="active">Clientes</li>
+			</ol>
+			<div id="page-content">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="panel ">
+							<!--Panel heading-->
+							<div class="panel-heading">
 
-									<h3 class="panel-title">Ver Cliente</h3>
-								</div>
-								<!--Panel body-->
-								<div class="panel-body">
-									<div class="row">
-										<div class="col-md-12">
-											<a href="../ajax/cliente/exportarExcelCliente.php" class="btn btn-primary">Exportar en Excel</a>
-										</div>
+								<h3 class="panel-title">Ver Cliente</h3>
+							</div>
+							<!--Panel body-->
+							<div class="panel-body">
+								<div class="row">
+									<div class="col-md-10">
+										<a href="../ajax/cliente/exportarExcelCliente.php" class="btn btn-primary">Exportar en Excel</a>
 									</div>
-									<br>
-									<br>
-									<div onload="listClientes();" class="listaCliente"></div>
+									<div class="col-md-2">
+										<a href="{{route('cliente_nuevo')}}" class="btn btn-success">Nuevo Cliente</a>
+									</div>
+								</div>
+								<br>
+								<br>
+								<div class="listaCliente">
+									<table class="table table-responsive table-striped" id="laravel_datatable">
+									    <thead>
+									        <tr>
+									            <th>Rut</th>
+									            <th>Nombre</th>
+									            <th>Correo</th>
+									            <th>Telefono</th>
+									            <th>Servicios</th>
+									            <th>Opciones</th>
+									        </tr>
+									    </thead>
+									</table>
+
 								</div>
 							</div>
 						</div>
@@ -42,8 +58,8 @@
 				</div>
 			</div>
 		</div>
-
 	</div>
+</div>
 	<!-- inicio modal editar cliente -->
 	<div class="modal fade" role="dialog" id="editarCliente">
 		<div class="modal-dialog modal-lg" role="document">
@@ -62,7 +78,7 @@
 					<div class="row">
 						<div class="col-md-2 form-group">
 							<label>Estado Cliente</label>
-							<select id="stateCliente" name="stateCliente" class="form-control stateCliente selectpicker" data-live-search="true" validate="not_null">
+							<select name="stateCliente" class="form-control stateCliente" data-live-search="true" validate="not_null">
 								<option class="seleccione" value="">Seleccione...</option>
 							</select>
 						</div>
@@ -238,10 +254,52 @@
 			</div><!-- /.modal-content -->
 		</div><!-- /.modal-dialog -->
 	</div><!-- /.modal -->
-	<script src="{!! asset('js/jquery-2.2.1.min.js') !!}"></script>
-	<script src="{!! asset('js/clientes/controller.js') !!}"></script>
+	<!--  <script src="{!! asset('js/jquery-2.2.1.min.js') !!}"></script>
+	<script src="{!! asset('js/clientes/controller.js') !!}"></script> -->
 
 @endsection
-@section('javita')
+@section('mijava')
+	<script src="{!! asset('js/clientes/controller.js') !!}"></script>
 
+	<script>
+	$(document).ready( function () {
+	    $('#laravel_datatable').DataTable({
+	           processing: true,
+	           serverSide: true,
+	           order: [[1, 'asc']],
+	           ajax: "{{ url('get_clientes') }}",
+	           columns: [
+	                    { data: 'rut', name: 'rut' },
+	                    { data: 'nombre', name: 'nombre' },
+	                    { data: 'correo', name: 'correo' },
+	                    { data: 'telefono', name: 'telefono' },
+	                    { data: 'servicios', name: 'servicios', orderable: false, searchable: false },
+	                    { data: 'action', name: 'action', orderable: false, searchable: false}
+	                 ],
+	           language: {
+                    processing: "Procesando ...",
+                    search: 'Buscar',
+                    lengthMenu: "Mostrar _MENU_ Registros",
+                    info: "Mostrando _START_ a _END_ de _TOTAL_ Registros",
+                    infoEmpty: "Mostrando 0 a 0 de 0 Registros",
+                    infoFiltered: "(filtrada de _MAX_ registros en total)",
+                    infoPostFix: "",
+                    loadingRecords: "...",
+                    zeroRecords: "No se encontraron registros coincidentes",
+                    emptyTable: "No hay datos disponibles en la tabla",
+                    paginate: {
+                        first: "Primero",
+                        previous: "Anterior",
+                        next: "Siguiente",
+                        last: "Ultimo"
+                    },
+                    aria: {
+                        sortAscending: ": habilitado para ordenar la columna en orden ascendente",
+                        sortDescending: ": habilitado para ordenar la columna en orden descendente"
+                    }
+               },
+
+	        });
+	    });
+	</script>
 @endsection

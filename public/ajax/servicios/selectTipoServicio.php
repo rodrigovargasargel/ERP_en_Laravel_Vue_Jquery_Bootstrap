@@ -1,10 +1,11 @@
 <?php
-	require_once('../../class/methods_global/methods.php');
+	require_once('../../class/methods_global/Method.php');
 	$query = 'SELECT
 	mantenedor_servicios.idServicio,
 	mantenedor_servicios.servicio
 	FROM
-	mantenedor_servicios';
+	mantenedor_servicios
+	ORDER BY mantenedor_servicios.servicio';
 	$run = new Method;
 	$data = $run->select($query);
 	if (count($data) > 0) {

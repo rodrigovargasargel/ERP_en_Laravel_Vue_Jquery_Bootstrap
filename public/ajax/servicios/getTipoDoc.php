@@ -1,5 +1,5 @@
 <?php
-    require_once('../../class/methods_global/methods.php');
+    require_once('../../class/methods_global/Method.php');
     header("Content-Type: application/json", true);
 	$query = '  SELECT
                     tipo_cliente

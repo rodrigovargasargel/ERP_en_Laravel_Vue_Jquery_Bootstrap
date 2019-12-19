@@ -35,7 +35,7 @@ foreach (range(0, 33) as $col) {
 }
 
 
-require_once('../../class/methods_global/methods.php');
+require_once('../../class/methods_global/Method.php');
 	$query = '	SELECT
 					p.id,
 					p.rut,

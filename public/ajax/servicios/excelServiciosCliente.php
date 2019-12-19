@@ -42,7 +42,7 @@ foreach (range(0, 33) as $col) {
         $objPHPExcel->getActiveSheet()->getColumnDimensionByColumn($col)->setAutoSize(true);
 }
 
-require_once('../../class/methods_global/methods.php');
+require_once('../../class/methods_global/Method.php');
         $query = "SELECT
                     p.rut,
                     p.dv,

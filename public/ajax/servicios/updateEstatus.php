@@ -2,7 +2,7 @@
     require("../../plugins/PHPMailer-master/class.phpmailer.php");
     require("../../plugins/PHPMailer-master/class.smtp.php");
     include('../../class/email/EmailClass.php');
-    require_once('../../class/methods_global/methods.php');
+    require_once('../../class/methods_global/Method.php');
     include("../../class/facturacion/uf/UfClass.php");
 
     $run = new Method;

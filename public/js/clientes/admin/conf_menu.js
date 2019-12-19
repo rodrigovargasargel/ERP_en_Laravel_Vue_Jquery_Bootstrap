@@ -1,7 +1,7 @@
 $(document).ready(function() {
   $.ajax({
     type: "POST",
-    url: "../includes/admin/getDatatableMenu.php",
+    url: path_base+"/includes/admin/getDatatableMenu.php",
     dataType: "html",
     success: function(data) {
       data = JSON.parse(data);
@@ -41,7 +41,7 @@ $(document).on("change", "input[type=checkbox]", function() {
   if ($(this).is(":checked")) {
     $.ajax({
       type: "POST",
-      url: "../includes/admin/crear_privilegio.php",
+      url: path_base+"/includes/admin/crear_privilegio.php",
       data: "&id=" + $(this).attr("id"),
       success: function(data) {
         console.log("success privilegio");
@@ -53,7 +53,7 @@ $(document).on("change", "input[type=checkbox]", function() {
   } else {
     $.ajax({
       type: "POST",
-      url: "../includes/admin/eliminar_privilegio.php",
+      url: path_base+"/includes/admin/eliminar_privilegio.php",
       data: "&id=" + $(this).attr("id"),
       success: function(data) {
         console.log("success privilegio");
