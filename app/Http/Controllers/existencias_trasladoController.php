@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 class existencias_trasladoController extends Controller
 {
     public function show(){
-        $registro=existencias_traslados::query()->with('detalle')->get();
+        $registro=existencias_traslados::query()->with('detalle')->orderBy('id','desc')->get();
         //dd($registro->count());
         if($registro->count() > 0 ) {
             for ($i = 0; $i < $registro->count(); $i++) {
@@ -54,21 +54,39 @@ class existencias_trasladoController extends Controller
         return view('inventarios.traslado_nuevo', ['bodegas'=>$bodegas, 'bodegas2'=>$bodegas2]);
     }
 
+
+    public function combo($id_tipo){
+
+        $bodegas2=mantenedor_bodega::query()->where('principal','!=','3')->where('principal','!=',$id_tipo)->get();
+        return response()
+            ->json(["Success"=>true, 'bodegas2'=>$bodegas2]);
+    }
+
+
     public function continuar($traslado_id){
         $registro=existencias_traslados::query()->with('detalle')->where('id','=',$traslado_id)->first();
-        //dd($registro->count());
+        //dd($registro);
+        $consulta="";
         if($registro->count() > 0 ) {
 
 
                 $detalle = collect($registro->detalle);
-                for($j=0; $j<$detalle->count();$j++){
-                    $producto = collect($registro->detalle[$j]->producto);
-                    $tipo = collect($registro->detalle[$j]->producto->tipo_producto);
-                    $marca = collect($registro->detalle[$j]->producto->marca);
-                    $modelo = collect($registro->detalle[$j]->producto->modelo);
-                    $consulta = RV_coleccion2::make($registro,$detalle,$producto,$tipo,$marca,$modelo);
+                if($detalle->count() > 0){
+                    for($j=0; $j<$detalle->count();$j++){
+                        $producto = collect($registro->detalle[$j]->producto);
+                        $tipo = collect($registro->detalle[$j]->producto->tipo_producto);
+                        $marca = collect($registro->detalle[$j]->producto->marca);
+                        $modelo = collect($registro->detalle[$j]->producto->modelo);
+                        $consulta = RV_coleccion2::make($registro,$detalle,$producto,$tipo,$marca,$modelo);
+                    }
                 }
-
+                else{
+                    $consulta=RV_coleccion2::make($registro);
+                }
+          //  dd($consulta);
+        }
+        else{
+            return redirect()->route('/inventarios/traslados');
         }
 
         if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)){
@@ -291,4 +309,9 @@ class existencias_trasladoController extends Controller
             ->json(["Success"=>true, 'msg'=>"Traslado Ejecutado con éxito"]);
 
     }
+
+    public function entrega_equipo(){
+        $consulta=
+    }
+
 }

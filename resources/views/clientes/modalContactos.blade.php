@@ -19,6 +19,7 @@
 							<h4>No hay información</h4>
 						</div>
 					</div>
+
 				</div>
 			</div>
 			<div class="modal-footer">

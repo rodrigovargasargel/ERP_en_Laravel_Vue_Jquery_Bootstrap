@@ -3,6 +3,10 @@
     Traslados
 @endsection
 @section('content')
+    <?php
+    use Carbon\Carbon;
+    //$carbon = new \Carbon\Carbon();
+    ?>
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-10">
             <h2><img src="{!! asset('img/logo_ico.png') !!}"> Teledata ERP</h2>
@@ -52,12 +56,16 @@
                                 </thead>
                                 <tbody>
                                 @foreach($consulta as $compra)
+                                <?php
+                                $fecha1=Carbon::parse($compra->fecha);
+                                $fecha1=$fecha1->format('d-m-Y');
+                                ?>
                                     <tr>
                                         <td>
                                             <small> {{$compra->id}}</small>
                                         </td>
                                         <td>
-                                            <small>{{$compra->fecha}}</small>
+                                            <small>{{$fecha1}}</small>
                                         </td>
                                         <td>
                                             <small>{{$compra->bodega_origen->nombre}}</small>
@@ -87,19 +95,8 @@
                                             </small>
                                         </td>
 
-
-
                                         <td>
-                                           <!-- <ul class="notes">
-                                                <li>
-                                                    <div>
-                                                        @foreach($compra->detalle as $detalle)
-                                                            {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}}, {{$detalle->cantidad}} Unidades, {{$detalle->mac_serie}} </br>
-                                                        @endforeach
-                                                    </div>
-                                                </li>
-                                            </ul>
-                                            -->
+
                                             <table class="table able-striped table-bordered table-hover table-condensed">
                                                             <thead>
                                                             <tr>

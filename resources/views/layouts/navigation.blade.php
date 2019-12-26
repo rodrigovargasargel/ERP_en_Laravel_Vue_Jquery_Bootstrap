@@ -73,6 +73,10 @@
                     <li>
                         <a href="{{ url('/inventarios/rma') }}"><i class="fa fa-retweet"></i> <span class="nav-label"> RMA</span> </a>
                     <li>
+
+                    <li>
+                        <a href="{{ url('/inventarios/entrega_equipo') }}"><i class="fa fa-drivers-license"></i> <span class="nav-label"> Entrega de Equipos</span> </a>
+                    <li>
                 </ul>
             </li>
 

@@ -44,9 +44,10 @@
 
                                                 <div class="form-group">
                                                     <label><strong>Bodega Origen</strong></label>
-                                                    <select name="bodega_origen" id="bodega_origen" class="form-control">
+                                                    <select name="bodega_origen" id="bodega_origen" class="form-control" onchange="carga_combo2(this)">
+                                                        <option value="">- Seleccione -</option>
                                                         @foreach($bodegas as $bodega)
-                                                        <option value="{{$bodega->id}}">{{$bodega->nombre}}</option>
+                                                        <option value="{{$bodega->id}}" principal="{{$bodega->principal}}">{{$bodega->nombre}}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -56,10 +57,7 @@
                                                 <div class="form-group">
                                                     <label><strong>Bodega Destino</strong></label>
                                                     <select name="bodega_destino" id="bodega_destino" class="form-control">
-                                                        <option value="">-Seleccione-</option>
-                                                        @foreach($bodegas2 as $bodega2)
-                                                            <option value="{{$bodega2->id}}" {{ old('bodega_destino') == $bodega2->id ? 'selected' : '' }}>{{$bodega2->nombre}}</option>
-                                                        @endforeach
+
                                                     </select>
                                                 </div>
                                          </div>
@@ -359,5 +357,50 @@
             })
 
         })
+
+
+        function carga_combo2(e) {
+           var principal=$('option:selected', e).attr('principal');
+          // alert(principal);
+
+            $.ajax({
+
+                url: '/inventarios/traslado_combo/'+principal,
+                type: "GET",
+                dataType: "JSON",
+                //data:  new FormData(this),
+                processData: false,
+                contentType: false,
+
+                success: function (data) {
+                    console.log(data.bodegas2)
+                    if (data.Success===true){
+
+                        //swal("Listo!", "la bodega is ok ", "success");
+                        $("#bodega_destino").empty();
+                        for(var i=0; i<data.bodegas2.length; i++){
+                            $("#bodega_destino").append("<option value='"+data.bodegas2[i].id+"'>"+data.bodegas2[i].nombre+"</option>")
+                        }
+                      //  window.location.href="{{ url('/inventarios/traslados') }}";
+                    }
+                    else{
+
+                        swal("Ups!", "Hubo problema lógico con base de datos!", "error");
+                    }
+                    // console.log(data.registro.producto.marca.nombre)
+
+
+                    $('#btnAgregar').attr("disabled", false);
+
+                },
+                error: function (data) {
+                    console.log(data)
+                    swal("Ups!", "Hubo problema lógico con base de datos!", "error");
+
+                    $('#btnAgregar').attr("disabled", false);
+
+                }
+            })
+        }
     </script>
 @endsection

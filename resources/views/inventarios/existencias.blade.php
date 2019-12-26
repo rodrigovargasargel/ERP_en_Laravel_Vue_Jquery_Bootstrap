@@ -5,7 +5,7 @@
 @section('content')
     <?php
     session_start();
-
+    use Carbon\Carbon;
     ?>
 
     <div class="row wrapper border-bottom white-bg page-heading">
@@ -350,7 +350,7 @@
             $('#fproducto_id').val( $('#titulo_movimiento').attr('producto_id'));
             $('#fbodega_id').val($('#titulo_movimiento').attr('bodega_id'));
             $('#fexistencia').val($('#titulo_movimiento').attr('existencia'));
-            $('#fnombre').html('<h3>'+ $('#titulo_movimiento').attr('producto_nombre')+ '<br> Stock ' + $('#titulo_movimiento').attr('existencia') + ' Unidades  en bodega '+$('#titulo_movimiento').attr('bodega_nombre')+'</h3><hr>');
+            $('#fnombre').html('<h3>'+ $('#titulo_movimiento').attr('producto_nombre')+ '<br> Stock: <text class="text-success"> ' + $('#titulo_movimiento').attr('existencia') + ' Unidades  </text> en bodega '+$('#titulo_movimiento').attr('bodega_nombre')+'</h3><hr>');
         });
 
         //SUBMIT Ajustar Stock *****************************************************************
@@ -471,12 +471,12 @@
                         if (data.mac[i].e_s === 'a')
                             badge="<span class='badge badge-danger pull-left' title='"+data.mac[i].obs+"'><i class='fa fa-wrench'></i> Ajuste</span> ";
                         if (i===0) {
-                            rv_html = '<strong>Movimiento Histórico</strong><ul class="list-group-item"><li class="list-group-item fist-item">'+badge+ '  ' +data.mac[i].cantidad+ ' Unid. ' +data.mac[i].tipo_movimiento+ '<span class="pull-right">'+ data.mac[i].fecha+  '</span></li>';
+                            rv_html = '<strong>Movimiento Histórico en '+bodega_nombre+'</strong><ul class="list-group-item"><li class="list-group-item fist-item">'+badge+ ' <small> ' +data.mac[i].cantidad+ ' Unid. ' +data.mac[i].tipo_movimiento+ '<span class="pull-right">'+ data.mac[i].fecha.toLocaleString()+  '</small></span></li>';
                         }
 
                         else {
-                            rv_html = rv_html + ' <li class="list-group-item">'+badge+ ' ' +
-                                ' '  +data.mac[i].cantidad+' Unid. ' +data.mac[i].tipo_movimiento+ '<span class="pull-right ">'+data.mac[i].fecha+' </span></li>';
+                            rv_html = rv_html + ' <li class="list-group-item">'+badge+ '  <small>' +
+                                ' '  +data.mac[i].cantidad+' Unid. ' +data.mac[i].tipo_movimiento+ '<span class="pull-right ">'+data.mac[i].fecha+' </small></span></li>';
                         }
 
 

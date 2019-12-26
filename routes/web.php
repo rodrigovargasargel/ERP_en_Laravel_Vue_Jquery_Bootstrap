@@ -109,6 +109,7 @@ Route::group(['middleware' => ['auth']], function () {
 
         Route::get('/inventarios/traslados', 'existencias_trasladoController@show')->name('/inventarios/traslados');
         Route::get('/inventarios/traslado_nuevo', 'existencias_trasladoController@nuevo')->name('/inventarios/traslado_nuevo');
+        Route::get('/inventarios/traslado_combo/{tipo_bodega}', 'existencias_trasladoController@combo')->name('/inventarios/traslado_combo'); //xq no se pueden hacer traslados entre un mismo tipo de bodega
         Route::post('/inventarios/traslado_guardar', 'existencias_trasladoController@guardar')->name('/inventarios/traslado_guardar');
         Route::post('/inventarios/traslado_detalle_guardar', 'existencias_trasladoController@guardar_detalle')->name('/inventarios/traslado_detalle_guardar');
         Route::get('inventarios/traslado_finalizar/{traslado_id}', 'existencias_trasladoController@finalizar')->name('/inventarios/traslado_finalizar');
@@ -117,6 +118,8 @@ Route::group(['middleware' => ['auth']], function () {
        Route::get('/inventarios/rma', 'existencia_rmaController@show')->name('/inventarios/rma');
        Route::post('/inventarios/rma_guardar', 'existencia_rmaController@guardar')->name('/inventarios/rma_guardar');
        Route::post('/inventarios/rma_actualizar', 'existencia_rmaController@actualizar')->name('/inventarios/rma_actualizar');
+
+       Route::get('/inventarios/entrega_equipo', 'existencias_trasladoController@entrega_equipo')->name('/inventarios/entrega_equipo');
 
 });
 
