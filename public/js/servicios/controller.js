@@ -7,7 +7,7 @@ var mapCenter
 
 $(document).ready(function() {
     
-    if (($('#demo-dp-component .input-group.date').size() > 0) || ($('.input-daterange').size() > 0)) {
+    /*if (($('#demo-dp-component .input-group.date').size() > 0) || ($('.input-daterange').size() > 0)) {
         $.fn.datepicker.dates['es'] = {
             days: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"],
             daysShort: ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
@@ -27,11 +27,11 @@ $(document).ready(function() {
             todayHighlight: true,
             language: 'es'
         });
-    }
+    }*/
 
     
 
-    $('select[name="Rut"]').load('../ajax/servicios/selectClientes.php', function() {
+    $('select[name="Rut"]').load(path_base+'/ajax/servicios/selectClientes.php', function() {
         $('select[name="Rut"]').selectpicker('refresh');
         var Parametros = window.location.search.substr(1);
         if (Parametros != "") {
@@ -48,38 +48,38 @@ $(document).ready(function() {
         }
     });
 
-    // $('select[name="TipoFactura"]').load('../ajax/servicios/selectTipoFactura.php', function() {
+    // $('select[name="TipoFactura"]').load(path_base+'/ajax/servicios/selectTipoFactura.php', function() {
     // 	$('select[name="TipoFactura"]').selectpicker('refresh');
     // });
-    $('select[name="TipoServicio"]').load('../ajax/servicios/selectTipoServicio.php', function() {
+    $('select[name="TipoServicio"]').load(path_base+'/ajax/servicios/selectTipoServicio.php', function() {
         $('select[name="TipoServicio"]').selectpicker('refresh');
     });
 
-    $('select[name="Grupo"]').load('../ajax/servicios/listGrupo.php', function() {
+    $('select[name="Grupo"]').load(path_base+'/ajax/servicios/listGrupo.php', function() {
         $('select[name="Grupo"]').val(1000)
         $('select[name="Grupo"]').selectpicker('refresh');
     });
 
-    $('select[name="Region"]').load('../ajax/cliente/getRegiones.php', function(data) {
+    $('select[name="Region"]').load(path_base+'/ajax/cliente/getRegiones.php', function(data) {
         $('select[name="Region"]').selectpicker('refresh');
     });
-    $('.Region_update').load('../ajax/cliente/getRegiones.php', function(data) {
+    $('.Region_update').load(path_base+'/ajax/cliente/getRegiones.php', function(data) {
         $('.Region_update').selectpicker('refresh');
     });
 
-    $('.TipoCliente').load('../ajax/cliente/selectTipoCliente.php', function() {
+    $('.TipoCliente').load(path_base+'/ajax/cliente/selectTipoCliente.php', function() {
         $('.TipoCliente').selectpicker('refresh');
     });
 
-    $('.Giro').load('../ajax/cliente/selectGiros.php', function() {
+    $('.Giro').load(path_base+'/ajax/cliente/selectGiros.php', function() {
         $('.Giro').selectpicker('refresh');
     });
 
-    $('.ClaseCliente').load('../ajax/cliente/selectClaseCliente.php', function() {
+    $('.ClaseCliente').load(path_base+'/ajax/cliente/selectClaseCliente.php', function() {
         $('.ClaseCliente').selectpicker('refresh');
     });
 
-    $('.TipoPago').load('../ajax/cliente/selectTipoPago.php', function () {
+    $('.TipoPago').load(path_base+'/ajax/cliente/selectTipoPago.php', function () {
         $('.TipoPago').selectpicker('refresh');
     });
 
@@ -94,7 +94,7 @@ $(document).ready(function() {
 
     function getServicios() {
         $('.dataServicios').html('<div style="text-align:center; font-size:15px;">Enviando Solicitud...</div><div class="spinner loading"></div>');
-        $.post('../ajax/cliente/dataCliente.php', { rut: $('select[name="Rut"]').selectpicker('val') }, function(data) {
+        $.post(path_base+'/ajax/cliente/dataCliente.php', { rut: $('select[name="Rut"]').selectpicker('val') }, function(data) {
             $('.dataServicios').html('');
             values = $.parseJSON(data);
             $('.dataServicios').html(values[1]);
@@ -149,7 +149,7 @@ $(document).ready(function() {
 
     $('[name="UsuarioPppoeTeorico"]').on('blur', function(event) {
         var camo = this;
-        $.post('../ajax/servicios/UsuarioPppoeTeorico.php', { user: $(this).val() }, function(data) {
+        $.post(path_base+'/ajax/servicios/UsuarioPppoeTeorico.php', { user: $(this).val() }, function(data) {
             if (data == "true") {
                 $(camo).parent('.form-group').addClass('has-error');
                 $(camo).val('');
@@ -226,12 +226,12 @@ $(document).ready(function() {
             Resize(Latitud, Longitud)
         }
 
-        $('.containerTipoServicioFormulario').load('../clientesServicios/viewTipoServicio/' + url, function() {
+        $('.containerTipoServicioFormulario').load(path_base+'/clientesServicios/viewTipoServicio/' + url, function() {
             $('select').selectpicker();
             if (url.trim() == 'arriendoEquipos.php' || url.trim() == 'servicioInternet.php') {
                 $.ajax({
                     type: "POST",
-                    url: "../includes/inventario/egresos/getBodega.php",
+                    url: path_base+"/includes/inventario/egresos/getBodega.php",
                     success: function(response) {
                         $.each(response.array, function(index, array) {
                             $('#origen_id').append('<option value="' + array.id + '" data-content="' + array.nombre + '"></option>');
@@ -357,7 +357,7 @@ $(document).ready(function() {
         }, function(isConfirm) {
             if (isConfirm) {
                 $.ajax({
-                    url: "../ajax/servicios/updateCostoInstalacion.php",
+                    url: path_base+"/ajax/servicios/updateCostoInstalacion.php",
                     type: 'POST',
                     data: "&id=" + servicio_id,
                     success: function(response) {
@@ -395,7 +395,7 @@ $(document).ready(function() {
     $(document).on('click', '.guardarServ', function() {
         BooleanCostoInstalacion = $('#BooleanCostoInstalacion').val();
         Rut = $('#Rut').val()
-        $.postFormValues('../ajax/servicios/insertServicio.php', '.container-form', {}, function(data) {
+        $.postFormValues(path_base+'/ajax/servicios/insertServicio.php', '.container-form', {}, function(data) {
             if (Number(data) > 0) {
                 servicio_id = data
                 if (BooleanCostoInstalacion == 1) {
@@ -407,7 +407,7 @@ $(document).ready(function() {
                         buttonNames: ["Cancelar"],
                         clickFunctionList: [
                             function() {
-                                $.post('../ajax/cliente/eliminarServicio.php', {
+                                $.post(path_base+'/ajax/cliente/eliminarServicio.php', {
                                     id: servicio_id
                                 }, function(data) {
                                     getServicios();
@@ -452,7 +452,7 @@ $(document).ready(function() {
 
         $('#updateServ').attr('disabled', 'disabled');
         Rut = $('#Rut').val()   
-        $.postFormValues('../ajax/servicios/updateServicio.php', '#showServicio', {}, function(data) {
+        $.postFormValues(path_base+'/ajax/servicios/updateServicio.php', '#showServicio', {}, function(data) {
             if (data) {
                 servicio_id = data
                 $('.modal').modal('hide')
@@ -469,9 +469,9 @@ $(document).ready(function() {
 
     $(document).on('click', '.agregarTipoFacturacion', function() {
         $('.agregarTipoFacturacion').attr('disabled', 'disabled');
-        $.postFormValues('../ajax/servicios/insertTipoFacturacion.php', '.containerTipoFactura', {}, function(data) {
+        $.postFormValues(path_base+'/ajax/servicios/insertTipoFacturacion.php', '.containerTipoFactura', {}, function(data) {
             if (Number(data) > 0) {
-                $('select[name="TipoFactura"]').load('../ajax/servicios/selectTipoFactura.php', function() {
+                $('select[name="TipoFactura"]').load(path_base+'/ajax/servicios/selectTipoFactura.php', function() {
                     $('select[name="TipoFactura"]').selectpicker('refresh');
                 });
                 bootbox.alert('<h3 class="text-center">El registro se realizo con éxito.</h3>');
@@ -484,9 +484,9 @@ $(document).ready(function() {
     });
 
     $(document).on('click', '.agregarGrupo', function() {
-        $.postFormValues('../ajax/servicios/insertGrupo.php', '.containerGrupo', {}, function(data) {
+        $.postFormValues(path_base+'/ajax/servicios/insertGrupo.php', '.containerGrupo', {}, function(data) {
             if (Number(data) > 0) {
-                $('select[name="Grupo"]').load('../ajax/servicios/listGrupo.php', function() {
+                $('select[name="Grupo"]').load(path_base+'/ajax/servicios/listGrupo.php', function() {
                     $('select[name="Grupo"]').selectpicker('refresh');
                 });
                 bootbox.alert('<h3 class="text-center">Se registro con éxito.</h3>');
@@ -497,11 +497,11 @@ $(document).ready(function() {
     });
 
     $(document).on('click', '.guardarCliente', function() {
-        $.postFormValues('../ajax/servicios/insertCliente.php', '.container-form2', {}, function(data) {
+        $.postFormValues(path_base+'/ajax/servicios/insertCliente.php', '.container-form2', {}, function(data) {
             if (Number(data) > 0) {
                 $('.modal').modal('hide');
                 bootbox.alert('<h3 class="text-center">El cliente con Rut #' + data + ' se registro con éxito.</h3>');
-                $('select[name="Rut"]').load('../ajax/servicios/selectClientes.php', function() {
+                $('select[name="Rut"]').load(path_base+'/ajax/servicios/selectClientes.php', function() {
                     $('select[name="Rut"]').selectpicker('refresh');
                     getCliente(data)
                 });
@@ -514,7 +514,7 @@ $(document).ready(function() {
     function getTipoDoc(Rut) {
         $.ajax({
             type: "GET",
-            url: "../ajax/servicios/getTipoDoc.php",
+            url: path_base+"/ajax/servicios/getTipoDoc.php",
             dataType: "json",
             data: "Rut=" + Rut,
             success: function(response) {
@@ -563,10 +563,10 @@ $(document).ready(function() {
 
     function ListDatosTecnicos(id) {
         $('.containerListDatosTecnicos').html('<div style="text-align:center; font-size:15px;">Cargando Informacion...</div><div class="spinner loading"></div>');
-        $.post('../ajax/cliente/tipolistModal.php', {
+        $.post(path_base+'/ajax/cliente/tipolistModal.php', {
             id: id
         }, function(data) {
-            $.post('../ajax/cliente/' + data, {
+            $.post(path_base+'/ajax/cliente/' + data, {
                 id: id
             }, function(data) {
                 $('.containerListDatosTecnicos').html(data);
@@ -609,11 +609,11 @@ $(document).ready(function() {
         $('.containerTipoServicio').html('<div style="text-align:center; font-size:15px;">Cargando Informacion...</div><div class="spinner loading"></div>');
         var id = $(this).attr('attr');
 
-        $.post('../ajax/cliente/tipoViewModal.php', {
+        $.post(path_base+'/ajax/cliente/tipoViewModal.php', {
             id: id
         }, function(data) {
 
-            $('.containerTipoServicio').load('../clientesServicios/viewTipoServicio/' + data, function() {
+            $('.containerTipoServicio').load(path_base+'/clientesServicios/viewTipoServicio/' + data, function() {
                 $('[name="idServicio"]').val(id);
                 $('#destino_id').val(id)
                // $('.selectpicker').selectpicker();
@@ -621,7 +621,7 @@ $(document).ready(function() {
 
                     $.ajax({
                         type: "POST",
-                        url: "../includes/inv                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          entario/egresos/getBodega.php",
+                        url: path_base+"/includes/inv                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          entario/egresos/getBodega.php",
                         success: function(response) {
                             $.each(response.array, function(index, array) {
                                 $('#origen_id').append('<option value="' + array.id + '" data-content="' + array.nombre + '"></option>');
@@ -652,7 +652,7 @@ $(document).ready(function() {
 
         $.ajax({
             type: "POST",
-            url: "../includes/tareas/showTarea.php",
+            url: path_base+"/includes/tareas/showTarea.php",
             data: "id=" + ObjectId,
             success: function(response) {
 
@@ -746,7 +746,7 @@ $(document).ready(function() {
             },
             callback: function(result) {
                 if (result == true) {
-                    $.post('../ajax/cliente/eliminarServicio.php', {
+                    $.post(path_base+'/ajax/cliente/eliminarServicio.php', {
                         id: id
                     }, function(data) {
                         getServicios();
@@ -758,7 +758,7 @@ $(document).ready(function() {
 
     $(document).on('click', '.guardarDatosTecnicos', function() {
         var url = $('.container-form-datosTecnicos').attr('attr');
-        $.postFormValues('../ajax/cliente/' + url, '.container-form-datosTecnicos', {}, function(data) {
+        $.postFormValues(path_base+'/ajax/cliente/' + url, '.container-form-datosTecnicos', {}, function(data) {
             if (Number(data) > 0) {
                 var id = $('.containerListDatosTecnicos').attr('idTipoLista');
                 $('.modal').modal('hide')
@@ -791,7 +791,7 @@ $(document).ready(function() {
 
             $.ajax({
                 type: "POST",
-                url: "../includes/inventario/egresos/getProducto.php",
+                url: path_base+"/includes/inventario/egresos/getProducto.php",
                 data: "&origen_tipo=" + origen_tipo + "&origen_id=" + origen_id,
                 success: function(response) {
                     $.each(response.array, function(index, array) {
@@ -814,7 +814,7 @@ $(document).ready(function() {
         input = $(this)
 
         if (rut) {
-            $.post('../ajax/cliente/listCliente.php', { rut: rut }, function (data) {
+            $.post(path_base+'/ajax/cliente/listCliente.php', { rut: rut }, function (data) {
                 data = $.parseJSON(data);
                 if (data.length) {
                     swal({
@@ -835,7 +835,7 @@ $(document).ready(function() {
                         }
                     });
                 } else {
-                    $.post('../ajax/cliente/getDv.php', { rut: rut }, function (data) {
+                    $.post(path_base+'/ajax/cliente/getDv.php', { rut: rut }, function (data) {
                         $('#Dv').val(data)
                     });
                 }
@@ -857,7 +857,7 @@ $(document).ready(function() {
 
         $.ajax({
             type: "POST",
-            url: "../ajax/servicios/showEstatus.php",
+            url: path_base+"/ajax/servicios/showEstatus.php",
             data: "id=" + ObjectId,
             success: function(response) {
                 response = JSON.parse(response)
@@ -946,7 +946,7 @@ $(document).ready(function() {
     $(document).on('click', '#updateEstatus', function() {
         $("#updateEstatus").attr('disabled', 'disabled');
         $('#loader_servicios').html('<div style="text-align:center; font-size:15px;">Enviando Solicitud...</div><div class="spinner loading"></div>');
-        $.postFormValues('../ajax/servicios/updateEstatus.php', '#formEstatus', {}, function(data) {
+        $.postFormValues(path_base+'/ajax/servicios/updateEstatus.php', '#formEstatus', {}, function(data) {
             if (data == 1) {
                 $('.modal').modal('hide');
                 alertas('success', 'Registro Actualizado Exitosamente.');
@@ -996,7 +996,7 @@ $(document).ready(function() {
             },
             callback: function(result) {
                 if (result == true) {
-                    $.post('../ajax/cliente/eliminarArriendoEquipo.php', { id: id }, function(data) {
+                    $.post(path_base+'/ajax/cliente/eliminarArriendoEquipo.php', { id: id }, function(data) {
                         ListDatosTecnicos($('.containerListDatosTecnicos').attr('idTipoLista'));
                     });
                 }
@@ -1020,7 +1020,7 @@ $(document).ready(function() {
             },
             callback: function(result) {
                 if (result == true) {
-                    $.post('../ajax/cliente/eliminarServicioInternet.php', { id: id }, function(data) {
+                    $.post(path_base+'/ajax/cliente/eliminarServicioInternet.php', { id: id }, function(data) {
                         ListDatosTecnicos($('.containerListDatosTecnicos').attr('idTipoLista'));
                     });
                 }
@@ -1044,7 +1044,7 @@ $(document).ready(function() {
             },
             callback: function(result) {
                 if (result == true) {
-                    $.post('../ajax/cliente/eliminarMatencionRed.php', { id: id }, function(data) {
+                    $.post(path_base+'/ajax/cliente/eliminarMatencionRed.php', { id: id }, function(data) {
                         ListDatosTecnicos($('.containerListDatosTecnicos').attr('idTipoLista'));
                     });
                 }
@@ -1068,7 +1068,7 @@ $(document).ready(function() {
             },
             callback: function(result) {
                 if (result == true) {
-                    $.post('../ajax/cliente/eliminarMensualidadPuertoPublico.php', { id: id }, function(data) {
+                    $.post(path_base+'/ajax/cliente/eliminarMensualidadPuertoPublico.php', { id: id }, function(data) {
                         ListDatosTecnicos($('.containerListDatosTecnicos').attr('idTipoLista'));
                     });
                 }
@@ -1092,7 +1092,7 @@ $(document).ready(function() {
             },
             callback: function(result) {
                 if (result == true) {
-                    $.post('../ajax/cliente/eliminarTraficoGenerado.php', { id: id }, function(data) {
+                    $.post(path_base+'/ajax/cliente/eliminarTraficoGenerado.php', { id: id }, function(data) {
                         ListDatosTecnicos($('.containerListDatosTecnicos').attr('idTipoLista'));
                     });
                 }
@@ -1102,7 +1102,7 @@ $(document).ready(function() {
 
     $(document).on('change', 'select[name="Region"]', function() {
         if ($(this).selectpicker('val') != '') {
-            $('select[name="Ciudad"]').load('../ajax/cliente/getCiudades.php', { Region: $(this).selectpicker('val') }, function(data) {
+            $('select[name="Ciudad"]').load(path_base+'/ajax/cliente/getCiudades.php', { Region: $(this).selectpicker('val') }, function(data) {
                 $('select[name="Ciudad"]').selectpicker('refresh');
             });
         }
@@ -1112,18 +1112,18 @@ $(document).ready(function() {
         $('.containerTipoServicio').html('<div style="text-align:center; font-size:15px;">Cargando Informacion...</div><div class="spinner loading"></div>');
         var idServicio = $(this).attr('attr');
         var id = $(this).attr('id');
-        $.post('../ajax/cliente/tipoViewModal.php', { id: idServicio }, function(data) {
+        $.post(path_base+'/ajax/cliente/tipoViewModal.php', { id: idServicio }, function(data) {
             if (data.trim() == 'arriendoEquipos.php') {
                 url = 'getArriendoEquipo.php';
             } else {
                 url = 'getServicioInternet.php'
             }
-            $.post('../ajax/servicios/' + url, { id: id }, function(response) {
+            $.post(path_base+'/ajax/servicios/' + url, { id: id }, function(response) {
                 response = JSON.parse(response)
                 response = response[0]
                 Velocidad = response.Velocidad;
                 Plan = response.Plan;
-                $('.containerTipoServicio').load('../clientesServicios/viewTipoServicio/' + data, { Velocidad, Plan, idServicio }, function() {
+                $('.containerTipoServicio').load(path_base+'/clientesServicios/viewTipoServicio/' + data, { Velocidad, Plan, idServicio }, function() {
                     $('[name="idServicio"]').val(id);
                     $('.productos').remove();
                 });
@@ -1131,7 +1131,7 @@ $(document).ready(function() {
         });
     });
     $(document).on('click', '.actualizarDatosTecnicos', function() {
-        $.postFormValues('../ajax/servicios/updateDatosTecnicos.php', '.container-form-datosTecnicos', {}, function(data) {
+        $.postFormValues(path_base+'/ajax/servicios/updateDatosTecnicos.php', '.container-form-datosTecnicos', {}, function(data) {
             if (Number(data) > 0) {
                 var id = $('.containerListDatosTecnicos').attr('idTipoLista');
                 $('.modal').modal('hide')

@@ -1,17 +1,18 @@
 <?php
 
 $run = new Method;
-
+$_SESSION['idUsuario'] = 134;
+$_SESSION['idNivel'] = 1;
 if (!isset($_SESSION['idUsuario'])) {
 	echo "<script> window.location = '../index.php' </script>";
 }
 $query = 'SELECT nombre, email FROM usuarios WHERE id ='.$_SESSION['idUsuario'];
 $data = $run->select($query);
 
-if (file_exists('../ajax/perfil/img-profile/'.$_SESSION['idUsuario'].'.jpg')) {
-	$img = '<img class="img-circle img-user media-object"  src="../ajax/perfil/img-profile/'.$_SESSION['idUsuario'].'.jpg" class="img-lg img-circle" alt="Profile Picture">';
+if (file_exists('../public/ajax/perfil/img-profile/'.$_SESSION['idUsuario'].'.jpg')) {
+	$img = '<img class="img-circle img-user media-object"  src="../public/ajax/perfil/img-profile/'.$_SESSION['idUsuario'].'.jpg" class="img-lg img-circle" alt="Profile Picture">';
 } else {
-	$img =  '<img class="img-circle img-user media-object" src="../img/av1.png" class="img-lg img-circle" alt="Profile Picture">';
+	$img =  '<img class="img-circle img-user media-object" src="../public/img/av1.png" class="img-lg img-circle" alt="Profile Picture">';
 }
 ?>
 <header id="navbar">

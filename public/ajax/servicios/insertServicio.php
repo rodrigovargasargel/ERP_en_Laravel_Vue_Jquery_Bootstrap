@@ -1,5 +1,5 @@
 <?php
-	require_once('../../class/methods_global/methods.php');
+	require_once('../../class/methods_global/Method.php');
 
 	$run = new Method;
 	$Rut = isset($_POST['Rut']) ? trim($_POST['Rut']) : "";
@@ -39,7 +39,7 @@
 	$UsuarioPppoeTeorico = isset($_POST['UsuarioPppoeTeorico']) ? trim($_POST['UsuarioPppoeTeorico']) : "";
 	$SenalTeorica = isset($_POST['SenalTeorica']) ? trim($_POST['SenalTeorica']) : "";
 	$FechaInstalacion = date("Y-m-d");
-	$idUsuario = $_SESSION['idUsuario'];
+	$idUsuario = 134;//$_SESSION['idUsuario'];
 	$BooleanCostoInstalacion = isset($_POST['BooleanCostoInstalacion']) ? trim($_POST['BooleanCostoInstalacion']) : "";
 	$CostoInstalacion = isset($_POST['CostoInstalacionIva']) ? trim($_POST['CostoInstalacionIva']) : "";
 	$Moneda = isset($_POST['moneda']) ? trim($_POST['moneda']) : "";
@@ -92,7 +92,6 @@
 	}else{
 		$query = "INSERT INTO servicios (Rut, Grupo, TipoFactura, Valor, Descuento, IdServicio, Codigo, Descripcion, IdUsuarioSession, Conexion, EstatusInstalacion, FechaInstalacion, InstaladoPor, Comentario, UsuarioPppoe, Direccion, Latitud, Longitud, Referencia, Contacto, Fono, PosibleEstacion, Equipamiento, SenalTeorica, UsuarioPppoeTeorico, IdUsuarioAsignado, SenalFinal, EstacionFinal, EstatusFacturacion, CostoInstalacion, CostoInstalacionDescuento, FacturarSinInstalacion, FechaComprometidaInstalacion, FechaFacturacion, FechaUltimoCobro, EstatusServicio, tipo_moneda, descuentoTemporal) VALUES ('".$Rut."', '".$Grupo."', '".$TipoFactura."', '".$Valor."', '".$Descuento."', '".$TipoServicio."', '".$Codigo."', '".$Descripcion."', '".$idUsuario."', '".$Conexion."', '0', '".$FechaInstalacion."', '', '', '', '".$Direccion."', '".$Latitud."', '".$Longitud."', '".$Referencia."', '".$Contacto."', '".$Fono."', '".$PosibleEstacion."', '".$Equipamiento."', '".$SenalTeorica."', '".$UsuarioPppoeTeorico."', '0', '', '', '0', '".$CostoInstalacion."', '".$CostoInstalacionDescuento."', '0', '".$FechaComprometidaInstalacion."',NOW(), '".$PrimerDiaDelMes."', '".$EstatusServicio."', '".$Moneda."', '".$DescuentoTemporal."')";
 	}
-
 	// echo $query;
 	echo $id = $run->insert($query);
 	if($id){

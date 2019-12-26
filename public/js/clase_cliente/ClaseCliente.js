@@ -35,7 +35,7 @@ $(document).ready(function(){
 
     $.ajax({
         type: "POST",
-        url: "../includes/clase_cliente/showClase.php",
+        url: path_base+"/includes/clase_cliente/showClase.php",
         success: function(response){
 
             $.each(response.array, function( index, array ) {
@@ -58,7 +58,7 @@ $(document).ready(function(){
 
         $("#guardarClase").attr("disabled", "disabled");
         
-        $.postFormValues('../includes/clase_cliente/storeClase.php', '#storeClase', {}, function(response){
+        $.postFormValues(path_base+'/includes/clase_cliente/storeClase.php', '#storeClase', {}, function(response){
 
             if(response.status == 1){
 
@@ -129,7 +129,7 @@ $(document).ready(function(){
 
         $('#actualizarClase').attr('disabled', 'disabled');
 
-        $.postFormValues('../includes/clase_cliente/updateClase.php', '#updateClase', {}, function(response){
+        $.postFormValues(path_base+'/includes/clase_cliente/updateClase.php', '#updateClase', {}, function(response){
        
             if(response.status == 1){
 
@@ -188,7 +188,7 @@ $(document).ready(function(){
             if (isConfirm) {
     
                 $.ajax({
-                    url: "../includes/clase_cliente/deleteClase.php",
+                    url: path_base+"/includes/clase_cliente/deleteClase.php",
                     type: 'POST',
                     data:"&id="+ObjectId,
                     beforeSend: function( ) {

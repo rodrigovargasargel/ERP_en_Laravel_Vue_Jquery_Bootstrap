@@ -18,7 +18,7 @@
     <link href="{!! asset('plugins/datatables/extensions/Responsive/css/dataTables.responsive.css') !!}" rel="stylesheet">
 
 
-   <!-- <link href="{--!! asset('plugins/bootstrap-select/bootstrap-select.min.css') !!}" rel="stylesheet">-->
+    <link href="{!! asset('plugins/bootstrap-select/bootstrap-select.min.css') !!}" rel="stylesheet">
     <link href="{!! asset('plugins/pace/pace.min.css') !!}" rel="stylesheet">
     <link href="{!! asset('plugins/sweetalert/sweetalert.css') !!}" rel="stylesheet">
     <link href="{!! asset('plugins/magic-check/css/magic-check.min.css') !!}" rel="stylesheet">
@@ -67,13 +67,16 @@
 
 
   <!-- Mainly scripts -->
+  <script type="text/javascript">
+    var path_base = "{{env('MIX_URL')}}";
+  </script>
   <script src="{!! asset('js/jquery-3.1.1.min.js') !!}"></script>
   <script src="{!! asset('js/bootstrap.min.js') !!}"></script>
   <script src="{!! asset('js/plugins/metisMenu/jquery.metisMenu.js') !!}"></script>
   <script src="{!! asset('js/plugins/slimscroll/jquery.slimscroll.min.js') !!}"></script>
 
   <!--<script src="{--!! asset('js/nifty.min.js') !!}"></script>-->
-
+  <script src="{!! asset('plugins/bootstrap-select/bootstrap-select.min.js') !!}"></script>
   <script src="{!! asset('plugins/bootbox/bootbox.min.js') !!}"></script>
   <script src="{!! asset('plugins/datatables/media/js/jquery.dataTables.js') !!}"></script>
   <script src="{!! asset('plugins/datatables/media/js/dataTables.bootstrap.js') !!}"></script>

@@ -1,5 +1,5 @@
 <?php
-require_once('../../class/methods_global/methods.php');
+require_once('../../class/methods_global/Method.php');
 
 if(isset($_POST['IdClienteOculto'])) {
     $run = new Method;

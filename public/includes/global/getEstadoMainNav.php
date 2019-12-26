@@ -1,6 +1,6 @@
 <?php 
 
-include("../../class/methods_global/methods.php");
+include("../../class/methods_global/Method.php");
 
 $Global = new Method();
 if(isset($_POST['idUsuarioSession'])){

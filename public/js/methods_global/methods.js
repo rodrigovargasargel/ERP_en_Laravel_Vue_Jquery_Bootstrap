@@ -30,7 +30,7 @@ function setTiempoUltimaRecarga(){
 	var tiempoActual = myTimer();
 	$.ajax({
 		type: "POST",
-		url: "../includes/global/setTiempoUltimaRecarga.php",
+		url: path_base+"/includes/global/setTiempoUltimaRecarga.php",
 		data: "idUsuarioSession="+idUsuarioSession+"&tiempoUltimaRecarga="+tiempoActual,
 		success: function (response) {
 			var tiempoUsuario = response;
@@ -42,7 +42,7 @@ function setTiempoUltimaRecarga(){
 function getTiempoUltimaRecarga(){
 	$.ajax({
 		type: "POST",
-		url: "../includes/global/getTiempoUltimaRecarga.php",
+		url: path_base+"/includes/global/getTiempoUltimaRecarga.php",
 		data: "idUsuarioSession="+idUsuarioSession,
 		success: function (response) {
 			var tiempoTranscurrido = response;
@@ -71,7 +71,7 @@ $(document).on('change', '#verificarCorreo', function () {
 			$.ajax({
 				type: "POST",
 				dataType: 'json',
-				url: "../includes/global/verificarCorreo.php",
+				url: path_base+"/includes/global/verificarCorreo.php",
 				data:'CorreoVerificador='+CorreoVerificador,
 				beforeSend: function() {
 					alertas('info', 'Consultando '+ CorreoVerificador + ' espere...');
@@ -105,7 +105,7 @@ $(document).on('change', '#verificarCorreo', function () {
 var ValorUF = 0
 $.ajax({
 	type: "POST",
-	url: "../includes/facturacion/uf/getValue.php",
+	url: path_base+"/includes/facturacion/uf/getValue.php",
 	beforeSend: function() {
 		$('.ValorUF').text('Cargando...');
       },
@@ -359,7 +359,7 @@ estado_actual = getEstadoMainNav();
 function getEstadoMainNav(){
 	$.ajax({
 		type: "POST",
-		url: "../includes/global/getEstadoMainNav.php",
+		url: path_base+"/includes/global/getEstadoMainNav.php",
 		data: "idUsuarioSession="+idUsuarioSession,
 		success: function (response) {
 			if(response == 1){
@@ -384,7 +384,7 @@ $(document).on('click', '#togl-menu-btn', function (event) {
 	}
 	$.ajax({
 		type: "POST",
-		url: "../includes/global/setEstadoMainNav.php",
+		url: path_base+"/includes/global/setEstadoMainNav.php",
 		data: "idUsuarioSession="+idUsuarioSession+"&estado_actual="+estado_actual,
 		success: function (response) {	
 		}

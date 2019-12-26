@@ -5,7 +5,7 @@
     </div>
     <div class="col-md-6 form-group">
         <label>Tipo de Contacto</label>
-        <select class="selectpicker form-control" name="TipoContacto" id="TipoContacto"  data-live-search="true" data-container="body">
+        <select class="form-control" name="TipoContacto" id="TipoContacto"  data-live-search="true" data-container="body">
         </select>
     </div>
 
