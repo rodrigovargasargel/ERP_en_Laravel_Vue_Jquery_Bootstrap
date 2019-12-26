@@ -27,7 +27,7 @@
                 <a href="{{ url('/minor') }}"><i class="fa fa-th-large"></i> <span class="nav-label">Minor view</span> </a>
             </li>-->
             <li>
-                <a href="#"><i class="fa fa-group"></i> <span class="nav-label">CLIENTES</span> <span class="fa arrow"></span></a>
+                <a href="#"><i class="fa fa-group"></i> <span class="nav-label">CLIENTES (mimin)</span> <span class="fa arrow"></span></a>
                  <ul class="nav nav-second-level collapse">
                     <li>
                         <a href="{{ url('/cliente') }}"><i class="fa fa-eye"></i> <span class="nav-label"> Ver Clientes</span> </a>
