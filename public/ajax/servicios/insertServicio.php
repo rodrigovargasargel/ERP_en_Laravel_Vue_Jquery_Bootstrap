@@ -111,7 +111,7 @@
 				$query = "INSERT INTO arriendo_equipos_datos (IdServicio, Velocidad, Plan, IdOrigen, IdProducto, TipoDestino) VALUES ('".$id."', '".$Velocidad."', '".$Plan."', '".$IdOrigen."', '".$IdProducto."', '".$TipoDestino."')";
 				$data = $run->insert($query);
 				if($data && $IdProducto){		
-					include("../../class/inventario/egresos/EgresoClass.php");
+					include("../class/EgresoClass.php");
 					$Egreso = new Egreso();
 					$Egreso->storeMovimiento($_POST['producto_id'],$_POST['destino_tipo'],$id);
 				}
@@ -131,7 +131,7 @@
 				$query = "INSERT INTO servicio_internet (IdServicio, Velocidad, Plan, IdOrigen, IdProducto, TipoDestino) VALUES ('".$id."', '".$Velocidad."', '".$Plan."', '".$IdOrigen."', '".$IdProducto."', '".$TipoDestino."')";
 				$data = $run->insert($query);
 				if($data){
-					include("../../class/inventario/egresos/EgresoClass.php");
+					include("../class/EgresoClass.php");
 					$Egreso = new Egreso();
 					$Egreso->storeMovimiento($_POST['producto_id'],$_POST['destino_tipo'],$id);
 				}
