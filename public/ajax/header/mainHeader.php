@@ -1,8 +1,7 @@
 <?php
 
 $run = new Method;
-$_SESSION['idUsuario'] = 134;
-$_SESSION['idNivel'] = 1;
+
 if (!isset($_SESSION['idUsuario'])) {
 	echo "<script> window.location = '../index.php' </script>";
 }

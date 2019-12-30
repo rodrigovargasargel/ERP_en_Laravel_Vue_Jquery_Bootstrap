@@ -16,7 +16,7 @@
 	$run = new Method;
 	$data = $run->insert($query);
 	if($data && $IdProducto){		
-		include("../../class/inventario/egresos/EgresoClass.php");
+		include("../../class/EgresoClass.php");
 		$Egreso = new Egreso();
 		$Egreso->storeMovimiento($_POST['producto_id'],$_POST['destino_tipo'],$_POST['idServicio']);
 	}
