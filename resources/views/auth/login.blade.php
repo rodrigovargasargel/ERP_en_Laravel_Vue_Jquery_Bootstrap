@@ -68,4 +68,11 @@
         </div>
     </div>
 </div>
-
+<script type="text/javascript">
+    var path_base = "{{env('MIX_URL')}}";
+</script>
+<script src="{!! asset('js/jquery-3.1.1.min.js') !!}"></script>
+<script src="{!! asset('plugins/datatables/media/js/jquery.dataTables.js') !!}"></script>
+<script src="{!! asset('plugins/bootbox/bootbox.min.js') !!}"></script>
+<script src="{!! asset('js/methods_global/methods.js') !!}"></script>
+<script src="{!! asset('js/login/login.js') !!}"></script>

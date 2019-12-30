@@ -13,14 +13,14 @@ $(document).ready(function() {
 
     //obtiene total de saldo a favor de un cliente por rut
     function getSaldoFavor() { 
-        $.post('../includes/facturacion/facturas/getSaldoFavor.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
+        $.post(path_base+'/includes/facturacion/facturas/getSaldoFavor.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
             $('.saldoFavor').text('$ ' + formatcurrency(data['totalSaldoFavor']))
         });
     }
 
     //obtiene total de documentos vencidos de un cliente por rut
     function getDocsVencidos() {
-        $.post('../includes/facturacion/facturas/getDocsVencidos.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
+        $.post(path_base+'/includes/facturacion/facturas/getDocsVencidos.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
             $('.getDocsVencidos').text(data['totalDocumentos']);
             if(data['totalDeuda'] > 0){
                 $('.montoAdeudado').css('color','red').text();
@@ -35,7 +35,7 @@ $(document).ready(function() {
         
         $('#ModalDocVencidos').modal('show');
         
-        $.post('../includes/facturacion/facturas/getDocsVencidos.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
+        $.post(path_base+'/includes/facturacion/facturas/getDocsVencidos.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
             data = data['datos'];
             console.log(data);
             TableDocVencidos = $('#TableDocVencidos').DataTable({
@@ -105,7 +105,7 @@ $(document).ready(function() {
     $(document).on('click', '.eye-FinContrato', function() {
         $('#ModalverSercFinContrato').modal('show');
         
-        $.post('../includes/facturacion/facturas/getServiciosFinContrato.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
+        $.post(path_base+'/includes/facturacion/facturas/getServiciosFinContrato.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
             TableSerFinContrato = $('#TableSerFinContrato').DataTable({
                 order: [
                     [0, 'desc']
@@ -160,7 +160,7 @@ $(document).ready(function() {
     $(document).on('click', '.eye-Temporal', function() {
         $('#ModalverSercTemporal').modal('show');
         
-        $.post('../includes/facturacion/facturas/getServiciosTemporales.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
+        $.post(path_base+'/includes/facturacion/facturas/getServiciosTemporales.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
             TableSerTemporal = $('#TableSerTemporal').DataTable({
                 order: [
                     [0, 'desc']
@@ -215,7 +215,7 @@ $(document).ready(function() {
     $(document).on('click', '.eye-cambioRazonSocial', function() {
         $('#ModalverSercCambioRazonSocial').modal('show');
         
-        $.post('../includes/facturacion/facturas/getServiciosCambioRazonSocial.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
+        $.post(path_base+'/includes/facturacion/facturas/getServiciosCambioRazonSocial.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
             TableSerCambioRazonSocial = $('#TableSerCambioRazonSocial').DataTable({
                 order: [
                     [0, 'desc']
@@ -270,7 +270,7 @@ $(document).ready(function() {
     $(document).on('click', '.eye-corteComercial', function() {
         $('#ModalverSercCorteComercial').modal('show');
         
-        $.post('../includes/facturacion/facturas/getServiciosCorteComercial.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
+        $.post(path_base+'/includes/facturacion/facturas/getServiciosCorteComercial.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
             TableSerCorteComercial = $('#TableSerCorteComercial').DataTable({
                 order: [
                     [0, 'desc']
@@ -326,7 +326,7 @@ $(document).ready(function() {
     $(document).on('click', '.eye-suspendidos', function() {
         $('#ModalverSercSuspendidos').modal('show');
         
-        $.post('../includes/facturacion/facturas/getServiciosSuspendidos.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
+        $.post(path_base+'/includes/facturacion/facturas/getServiciosSuspendidos.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
             TableSerSuspendidos = $('#TableSerSuspendidos').DataTable({
                 order: [
                     [0, 'desc']
@@ -381,7 +381,7 @@ $(document).ready(function() {
     $(document).on('click', '.eye-activos', function() {
         $('#ModalverSercActivos').modal('show');
        
-        $.post('../includes/facturacion/facturas/getServiciosActivos.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
+        $.post(path_base+'/includes/facturacion/facturas/getServiciosActivos.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
             TableSerActivos = $('#TableSerActivos').DataTable({
                 order: [
                     [0, 'desc']
@@ -434,7 +434,7 @@ $(document).ready(function() {
     });
 
     function getServicios() {
-        $.post('../includes/facturacion/facturas/getServicios.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
+        $.post(path_base+'/includes/facturacion/facturas/getServicios.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
             console.log(data);
             $('.servicios-activos').html(data[0].activos);
             $('.servicios-suspendidos').html(data[0].suspendido);
@@ -449,7 +449,7 @@ $(document).ready(function() {
     //listar por clientes - rut todos sus documentos emitidos sin servicios para la tabla de ventas extras
     function getFacturasExtras() {
         
-        $.post('../includes/facturacion/facturas/filtrarDocsExtras.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
+        $.post(path_base+'/includes/facturacion/facturas/filtrarDocsExtras.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
             FacturasExtrasTableCliente = $('#FacturasExtrasTableCliente').DataTable({
                 order: [
                     [2, 'asc']
@@ -539,7 +539,7 @@ $(document).ready(function() {
     //listar por clientes - rut todos sus documentos, para la tabla de ultimos docs emitidos
     function getFacturasCliente() {
         
-        $.post('../includes/facturacion/facturas/filtrarFacturas.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
+        $.post(path_base+'/includes/facturacion/facturas/filtrarFacturas.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
             FacturasTableCliente = $('#FacturasTableCliente').DataTable({
                 order: [
                     [2, 'asc']
@@ -634,7 +634,7 @@ $(document).ready(function() {
     }
 
     function getDocPagados() {
-        $.post('../includes/facturacion/facturas/filtrarDocPagados.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
+        $.post(path_base+'/includes/facturacion/facturas/filtrarDocPagados.php', { Rut: $('input[name="rutCliente"]').val() }, function(data) {
             TableDocPagados = $('#TableDocPagados').DataTable({
                 order: [
                     [0, 'desc']

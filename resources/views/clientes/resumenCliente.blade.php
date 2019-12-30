@@ -1,7 +1,8 @@
 @extends('layouts.app')
 @section('title', 'Resumen Cliente')
 @section('content')
-<?php 
+
+<?php
     require_once('../public/class/methods_global/Method.php'); 
 	require_once('../public/ajax/cliente/listaResumenCliente.php');
 ?>

@@ -5,6 +5,8 @@ $run = new Method;
 if (!isset($_SESSION['idUsuario'])) {
 	echo "<script> window.location = '../index.php' </script>";
 }
+$_SESSION['idUsuario'] = @Auth::user()->id;
+$_SESSION['idNivel'] = @Auth::user()->nivel;
 $query = 'SELECT nombre, email FROM usuarios WHERE id ='.$_SESSION['idUsuario'];
 $data = $run->select($query);
 
