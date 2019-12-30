@@ -710,7 +710,12 @@
 
 @section('mijava')
 
-	<script src="{!! asset('js/swalExtend.js') !!}"></script>
 	<script src="{!! asset('js/plugins/datapicker/bootstrap-datepicker.js') !!}"></script>
-	<script src="{!! asset('js/servicios/controller.js') !!}"></script>
-@endsection		
+	
+	<script src="{!! asset('js/methods_global/methods.js?v=678198861') !!}"></script>
+	<script src="{!! asset('js/methods_global/mapa.js?v=347108345') !!}"></script>
+	<script src="{!! asset('js/methods_global/mapaEdit.js?v=216352349') !!}"></script>
+	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD7_zeAQWpASmr8DYdsCq1PsLxLr5Ig0_8" type="text/javascript"></script>
+	<script src="{!! asset('js/servicios/controller.js?v=1606061671') !!}"></script>
+	<script src="{!! asset('js/swalExtend.js') !!}"></script>
+@endsection

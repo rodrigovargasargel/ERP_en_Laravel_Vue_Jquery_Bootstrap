@@ -39,7 +39,7 @@
 	$UsuarioPppoeTeorico = isset($_POST['UsuarioPppoeTeorico']) ? trim($_POST['UsuarioPppoeTeorico']) : "";
 	$SenalTeorica = isset($_POST['SenalTeorica']) ? trim($_POST['SenalTeorica']) : "";
 	$FechaInstalacion = date("Y-m-d");
-	$idUsuario = 134;//$_SESSION['idUsuario'];
+	$idUsuario = $_SESSION['idUsuario'];
 	$BooleanCostoInstalacion = isset($_POST['BooleanCostoInstalacion']) ? trim($_POST['BooleanCostoInstalacion']) : "";
 	$CostoInstalacion = isset($_POST['CostoInstalacionIva']) ? trim($_POST['CostoInstalacionIva']) : "";
 	$Moneda = isset($_POST['moneda']) ? trim($_POST['moneda']) : "";
