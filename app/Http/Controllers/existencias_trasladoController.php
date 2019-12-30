@@ -311,7 +311,7 @@ class existencias_trasladoController extends Controller
     }
 
     public function entrega_equipo(){
-        $consulta=
+        $consulta="";
     }
 
 }
