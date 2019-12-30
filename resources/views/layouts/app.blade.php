@@ -10,7 +10,7 @@
     <link href="{!! asset('css/normaliza_css.css') !!}" rel="stylesheet">
     <link href="{!! asset('css/bootstrap.css') !!}" rel="stylesheet">
 
-    <!--<link href="{--!! asset('css/nifty.min.css') !!}" rel="stylesheet">
+  <!-- <link href="{--!! asset('css/nifty.min.css') !!}" rel="stylesheet">
     <link href="{--!! asset('css/demo/nifty-demo-icons.min.css') !!}" rel="stylesheet">-->
     <link href="{!! asset('plugins/font-awesome/css/font-awesome.min.css') !!}" rel="stylesheet">
     <!--<link href="{--!! asset('css/themes/type-a/theme-dark.min.css') !!}" rel="stylesheet">-->
@@ -75,7 +75,7 @@
   <script src="{!! asset('js/plugins/metisMenu/jquery.metisMenu.js') !!}"></script>
   <script src="{!! asset('js/plugins/slimscroll/jquery.slimscroll.min.js') !!}"></script>
 
-  <!--<script src="{--!! asset('js/nifty.min.js') !!}"></script>-->
+  <script src="{!! asset('js/nifty.min.js') !!}"></script>
   <script src="{!! asset('plugins/bootstrap-select/bootstrap-select.min.js') !!}"></script>
   <script src="{!! asset('plugins/bootbox/bootbox.min.js') !!}"></script>
   <script src="{!! asset('plugins/datatables/media/js/jquery.dataTables.js') !!}"></script>
@@ -83,6 +83,7 @@
 
 
   <script src="{!! asset('js/methods_global/methods.js') !!}"></script>
+
 
   <script src="{!! asset('plugins/jquery-mask/jquery.mask.min.js') !!}"></script>
   <script src="{!! asset('plugins/numbers/jquery.number.js') !!}"></script>
@@ -122,7 +123,7 @@
 
         $( document ).on( "idle.idleTimer", function(event, elem, obj){
             swal({
-                    title: "TIEMPO DE INACTIVIDAD EXCEDIDO",
+                    title: "¡SU SESIÓN HA CADUCADO!",
                     text: "Ya ha pasado mas de una hora, tendrás que volver al logIn!",
                     type: "warning",
                     showCancelButton: false,
