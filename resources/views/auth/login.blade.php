@@ -36,16 +36,16 @@ background: rgba(0,0,0,0.5);
 display: inline-block;
 }
 </style>
-<body>
+<body class="text-center justify-content-center">
 <div class="portada text-center justify-content-center">
-    <div class="wrapper wrapper-content animated fadeInRight" >
+    <div class="loginscreen animated fadeInRight text-center justify-content-center" >
         <div class="row text-center justify-content-center">
             <div class=" text-center col-lg-6 col-lg-offset-2 justify-content-center" style="opacity: 0.6; padding-top: 100px;">
-                <div class="ibox float-e-margins">
+                <div class="ibox float-e-margins text-center justify-content-center">
                     <div class="ibox-title">
                         <span><img  src="{!! asset('img/logoico.PNG') !!}"></span> <h3 style="color: #0a0a0a;"><strong>TELEDATA ERP</strong> </h3>
                     </div>
-                    <div class= "ibox-content"  >
+                    <div class= "ibox-content text-center justify-content-center"  >
                        <!-- <div class="text-center loginscreen animated fadeInDown" >
                             <div class="row justify-content-center">
                                 <div class="col-lg-10" style="padding-top: 100px;">-->
@@ -53,9 +53,9 @@ display: inline-block;
                                 @csrf
 
                                 <div class="form-group row">
-                                    <label for="usuario" class="col-md-4 col-form-label text-md-right">{{ __('usuario') }}</label>
+                                    <label style="color: #0a0a0a;" for="usuario" class="col-md-4 col-form-label text-md-right"><strong>{{ __('usuario') }}</strong></label>
 
-                                    <div class="col-md-6">
+                                    <div class="col-md-8">
                                         <input id="usuario" style="color: #0a0a0a;" type="text" class="form-control @error('usuario') is-invalid @enderror" name="usuario" value="{{ old('usuario') }}" required autocomplete="usuario" autofocus>
                                         @error('usuario')
                                             <span class="invalid-feedback" role="alert">
@@ -67,9 +67,9 @@ display: inline-block;
 
                                 <div class="form-group row">
 
-                                    <label for="password" class="col-md-4 col-form-label text-md-right">{{ __('Password') }}</label>
+                                    <label style="color: #0a0a0a;" for="password" class="col-md-4 col-form-label text-md-right"><strong>{{ __('Password') }}</strong></label>
 
-                                    <div class="col-md-6">
+                                    <div class="col-md-8">
                                         <input id="password"  style="color: #1c00cf; "  type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
 
                                         @error('password')
