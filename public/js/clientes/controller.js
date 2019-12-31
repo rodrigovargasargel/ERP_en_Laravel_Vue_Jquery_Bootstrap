@@ -208,7 +208,7 @@ $(document).ready(function() {
         $.postFormValues(path_base+'/ajax/cliente/insertCliente.php', '.form-cont1', extras, function(data) {
             if (Number(data) > 0) {
                 if (tipo == 'guardarCliente') {
-                    listClientes();
+                    table.ajax.reload();
                     bootbox.alert('<h3 class="text-center">El cliente #' + data + ' se registro con éxito.</h3>');
                     $('#insertCliente')[0].reset();
                     //$('.selectpicker').selectpicker('refresh')
@@ -664,7 +664,7 @@ $(document).ready(function() {
             callback: function(result) {
                 if (result == true) {
                     $.post(path_base+'/ajax/cliente/eliminarCliente.php', { id: id }, function(data) {
-                        listClientes();
+                        table.ajax.reload();
                     });
                 }
             }
@@ -755,7 +755,7 @@ $(document).ready(function() {
         $.postFormValues(path_base+'/ajax/cliente/updateCliente.php', '.container-form-update', {}, function(data) {
             var resp = JSON.parse(data);
             if(resp['status'] == 1){
-                listClientes();
+                table.ajax.reload();
                 $('#editarCliente').modal('hide');
                 bootbox.alert('<h3 class="text-center">'+resp['Message']+'</h3>');
             }else if(resp['status'] == 0){

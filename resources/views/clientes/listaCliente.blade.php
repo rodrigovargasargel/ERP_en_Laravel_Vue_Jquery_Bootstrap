@@ -262,8 +262,9 @@
 	<script src="{!! asset('js/clientes/controller.js') !!}"></script>
 
 	<script>
+	var table = null;
 	$(document).ready( function () {
-	    $('#laravel_datatable').DataTable({
+	    table = $('#laravel_datatable').DataTable({
 	           processing: true,
 	           serverSide: true,
 	           order: [[1, 'asc']],
