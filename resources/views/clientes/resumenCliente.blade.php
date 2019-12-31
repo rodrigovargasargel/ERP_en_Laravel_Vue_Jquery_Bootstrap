@@ -1,7 +1,9 @@
 @extends('layouts.app')
 @section('title', 'Resumen Cliente')
 @section('content')
-<?php 
+
+<?php
+	$id_usuario = @Auth::user()->id;
     require_once('../public/class/methods_global/Method.php'); 
 	require_once('../public/ajax/cliente/listaResumenCliente.php');
 ?>
@@ -62,5 +64,6 @@
 @endsection
 
 @section('mijava')
+	<script src="{!! asset('plugins/moment/moment.js') !!}"></script>
 	<script src="{!! asset('js/resumenCliente/resumenCliente.js') !!}"></script>
 @endsection

@@ -1,5 +1,5 @@
 <?php
-	require_once('../../class/methods_global/methods.php');
+	require_once('../../class/methods_global/Method.php');
 	$run = new Method;
 	$query = 'SELECT clave, id, nivel, estaLogin FROM usuarios WHERE usuario="'.$_POST['usuario'].'"';
 	$data = $run->select($query);
