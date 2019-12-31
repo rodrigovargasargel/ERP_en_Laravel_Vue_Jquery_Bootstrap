@@ -3,7 +3,10 @@
 /public/storage
 /storage/*.key
 /vendor
+
 /storage
+
+
 composer.lock
 /public/class/methods_global/settings_mysql.php
 /public/methods/settings_mysql.php
