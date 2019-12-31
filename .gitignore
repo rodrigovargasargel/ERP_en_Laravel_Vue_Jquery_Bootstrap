@@ -3,6 +3,9 @@
 /public/storage
 /storage/*.key
 /vendor
+composer.lock
+/public/class/methods_global/settings_mysql.php
+/public/methods/settings_mysql.php
 .env
 .env.backup
 .phpunit.result.cache
