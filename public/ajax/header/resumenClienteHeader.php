@@ -1,16 +1,19 @@
 <?php
 $run = new Method;
 
-if (!isset($_SESSION['idUsuario']) ) {
+if (isset($_SESSION['idUsuario']) && is_null($id_usuario)) {
+	$id_usuario = isset($_SESSION['idUsuario']);
+}
+if (!isset($_SESSION['idUsuario']) && is_null($id_usuario) ) {
 	echo "<script> window.location = '../index.php' </script>";
 }
-$query = 'SELECT nombre, email FROM usuarios WHERE id ='.$_SESSION['idUsuario'];
+$query = 'SELECT nombre, email FROM usuarios WHERE id = '.$id_usuario;
 $data = $run->select($query);
 
-if (file_exists('../public/ajax/perfil/img-profile/'.$_SESSION['idUsuario'].'.jpg')) {
-	$img = '<img class="img-circle img-user media-object"  src="../public/ajax/perfil/img-profile/'.$_SESSION['idUsuario'].'.jpg" class="img-lg img-circle" alt="Profile Picture">';
+if (file_exists('../../ajax/perfil/img-profile/'.$id_usuario.'.jpg')) {
+	$img = '<img class="img-circle img-user media-object"  src="../../ajax/perfil/img-profile/'.$id_usuario.'.jpg" class="img-lg img-circle" alt="Profile Picture">';
 } else {
-	$img =  '<img class="img-circle img-user media-object" src="../public/img/av1.png" class="img-lg img-circle" alt="Profile Picture">';
+	$img =  '<img class="img-circle img-user media-object" src="../../img/av1.png" class="img-lg img-circle" alt="Profile Picture">';
 }
 ?>
 <header id="navbar">
@@ -41,7 +44,7 @@ if (file_exists('../public/ajax/perfil/img-profile/'.$_SESSION['idUsuario'].'.jp
 							<?php echo $img; ?>
 						</span>
 						<div id="username" class="username hidden-xs"><?php echo $data[0][0]; ?></div>
-						<input type="hidden" id="IdUsuarioSession" value="<?php echo $_SESSION['idUsuario'] ?>">
+						<input type="hidden" id="IdUsuarioSession" value="<?php echo $id_usuario ?>">
 					</a>
 					<div class="dropdown-menu dropdown-menu-md dropdown-menu-right panel-default">
 						<!-- Dropdown heading  -->

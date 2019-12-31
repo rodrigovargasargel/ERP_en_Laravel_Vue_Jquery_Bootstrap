@@ -21,6 +21,9 @@
 				ini_set('session.gc_maxlifetime', 60 * 60 * 24 * 100);
 				session_start();
 			}
+			if (!isset($_SESSION['idUsuario']) && isset($id_usuario) && (!is_null($id_usuario))) {
+				$_SESSION['idUsuario'] = $id_usuario;
+			}
 		}
 		public function conexion(){
 			$mysqli = new mysqli(host, user, password, nameDataBase);
@@ -609,7 +612,7 @@
 							if (file_exists('../../ajax/perfil/img-profile/'.$rows[$i][0].'.jpg')) {
 								$tabla.= '<tr><td><img class="img-circle" height="50" src="../ajax/perfil/img-profile/'.$rows[$i][0].'.jpg" alt="img-profile"></td>';
 							} else {
-								$tabla.= '<tr><td><img class="img-circle" height="50" src="../img/av1.png" alt="img-profile"></td>';
+								$tabla.= '<tr><td><img class="img-circle" height="50" src="../../img/av1.png" alt="img-profile"></td>';
 							}
 							foreach ($rows[$i] as $clave => $valor) {
 								$tabla.="<td style='line-height: 50px;'>".$valor."</td>";

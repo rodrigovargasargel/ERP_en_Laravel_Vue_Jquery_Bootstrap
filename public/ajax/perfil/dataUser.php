@@ -20,7 +20,7 @@
 	if (file_exists('img-profile/'.$_SESSION['idUsuario'].'.jpg')) {
 		array_push($data, '<img src="../ajax/perfil/img-profile/'.$_SESSION['idUsuario'].'.jpg" class="img-lg img-circle" alt="Profile Picture">');
 	} else {
-		array_push($data, '<img src="../img/av1.png" class="img-lg img-circle" alt="Profile Picture">');
+		array_push($data, '<img src="../../img/av1.png" class="img-lg img-circle" alt="Profile Picture">');
 	}
 
 	echo json_encode($data);

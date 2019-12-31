@@ -5,7 +5,7 @@
         </div> -->
         <div class="panel-body panel-body-cliente">
         <div class="panel-media imgUser">
-            <img class="panel-media-img img-circle img-border-light" src="../img/av1.png" alt="Imagen de perfil">
+            <img class="panel-media-img img-circle img-border-light" src="../../img/av1.png" alt="Imagen de perfil">
         </div>
         <br><br>
             <!-- <h3 class="nameUser">Teledata ERP</h3> -->
