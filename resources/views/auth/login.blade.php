@@ -1,8 +1,12 @@
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="{!! asset('css/bootstrap.min.css') !!}" rel="stylesheet">
+<link rel="stylesheet" href="{!! asset('css/app.css') !!}" />
+<link href="{!! asset('css/animate.css') !!}" rel="stylesheet">
 <link rel="stylesheet" href="{!! asset('css/vendor.css') !!}" />
 <link rel="stylesheet" href="{!! asset('css/app.css') !!}" />
-<link href="{!! asset('css/bootstrap.css') !!}" rel="stylesheet">
-<link href="{!! asset('css/animate.css') !!}" rel="stylesheet">
-<link href="{!! asset('css/style.css') !!}" rel="stylesheet">
 <style>
 @import url(http://fonts.googleapis.com/css?family=Open+Sans);
 
@@ -32,15 +36,20 @@ background: rgba(0,0,0,0.5);
 display: inline-block;
 }
 </style>
-<div class="portada">
-        <div class="middle-box text-center loginscreen animated fadeInDown" >
-            <div class="row justify-content-center">
-                <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header"> <span><img  src="{!! asset('img/logoico.PNG') !!}"></span> <h3>TELEDATA ERP</h3></div>
-
-                        <div >
-                            <form method="POST" action="{{ route('login') }}">
+<body>
+<div class="portada text-center justify-content-center">
+    <div class="wrapper wrapper-content animated fadeInRight" >
+        <div class="row text-center justify-content-center">
+            <div class=" text-center col-lg-6 col-lg-offset-2 justify-content-center" style="opacity: 0.6; padding-top: 100px;">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <span><img  src="{!! asset('img/logoico.PNG') !!}"></span> <h3 style="color: #0a0a0a;"><strong>TELEDATA ERP</strong> </h3>
+                    </div>
+                    <div class= "ibox-content"  >
+                       <!-- <div class="text-center loginscreen animated fadeInDown" >
+                            <div class="row justify-content-center">
+                                <div class="col-lg-10" style="padding-top: 100px;">-->
+                        <form class="form-horizontal" method="POST" action="{{ route('login') }}">
                                 @csrf
 
                                 <div class="form-group row">
@@ -61,7 +70,7 @@ display: inline-block;
                                     <label for="password" class="col-md-4 col-form-label text-md-right">{{ __('Password') }}</label>
 
                                     <div class="col-md-6">
-                                        <input id="password"  style="color: #1c00cf;"  type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
+                                        <input id="password"  style="color: #1c00cf; "  type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
 
                                         @error('password')
                                             <span class="invalid-feedback" role="alert">
@@ -83,9 +92,9 @@ display: inline-block;
                                     </div>
                                 </div>-->
 
-                                <div class="form-group row mb-0">
-                                    <div class="col-md-8 offset-md-4">
-                                        <button type="submit" class="btn btn-primary">
+                                <div class="form-group row mb-0 " >
+                                    <div class="col-md-8 offset-md-4 pull-right">
+                                        <button type="submit" class="btn btn-primary ">
                                             {{ __('Login') }}
                                         </button>
 
@@ -97,12 +106,15 @@ display: inline-block;
                                     </div>
                                 </div>
                             </form>
-                        </div>
                     </div>
+                </div>
+
+
                 </div>
             </div>
         </div>
 </div>
+</body>
 
 <script type="text/javascript">
     var path_base = "{{env('MIX_URL')}}";
