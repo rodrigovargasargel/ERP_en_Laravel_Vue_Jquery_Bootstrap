@@ -311,7 +311,35 @@ class existencias_trasladoController extends Controller
     }
 
     public function entrega_equipo(){
-        $consulta="";
+        if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)){
+
+            $bodegas=mantenedor_bodega::query()->where('principal','!=','3')->get();
+        }
+        else{
+            $bodegas=mantenedor_bodega::query()->where('personal_id','=',Auth::user()->id)->where('principal','!=','3')->get();
+        }
+
+        $bodegas2=mantenedor_bodega::query()->where('principal','!=','3')->get();
+
+        return view('inventarios.entrega_equipos',['bodega_origen'=>$bodegas,'bodega_destino'=>$bodegas2]);
+
     }
+
+    public function carga_inventarios($bodega){
+
+        $stock=existencia::query()->where('bodega_id','=',$bodega)->get();
+        //dd($stock);
+        if ($stock){
+             return response()
+                 ->json(["Success"=>true, 'msg'=>$stock]);
+        }
+        else{
+            return response()
+                ->json(["Success"=>false, 'msg'=>"NO hay equipos en esta bodega"]);
+        }
+
+    }
+
+
 
 }

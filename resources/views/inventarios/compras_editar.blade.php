@@ -98,11 +98,11 @@
                                                     <option value="{{$proveedor->id}}" {{ $consulta->proveedor_id == $proveedor->id ? 'selected' : '' }}>{{$proveedor->nombre}}</option>
                                                 @endforeach
                                             </select>
-                                            <span class="input-group-btn">
+                                          <!--  <span class="input-group-btn">
                                                                                 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">
                                                                                 <i class="fa fa-plus"></i>
                                                                                 </button>
-                                                                    </span>
+                                                                    </span>-->
                                         </div>
 
                                     </div>
@@ -116,11 +116,11 @@
                                                     <option value="{{$costo->id}}" {{ $consulta->centro_costo_id == $costo->id ? 'selected' : '' }}>{{$costo->nombre}}</option>
                                                 @endforeach
                                             </select>
-                                            <span class="input-group-btn">
+                                            <!--<span class="input-group-btn">
                                                                                     <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal2">
                                                                                     <i class="fa fa-plus"></i>
                                                                                     </button>
-                                                                    </span>
+                                                                    </span>-->
                                         </div>
 
                                     </div>
@@ -135,18 +135,18 @@
                                                 @endforeach
                                             </select>
 
-                                            <span class="input-group-btn">
+                                          <!--  <span class="input-group-btn">
                                                                             <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal3">
                                                                                 <i class="fa fa-plus"></i>
                                                                             </button>
-                                                                        </span>
+                                                                        </span>-->
                                         </div>
                                     </div>
 
 
                                     <div class="form-group">
                                         <label>Observaciones</label>
-                                        <textarea  cols="10" rows="5" name="obs" id="obs" class="form-control">{{old('obs')}}</textarea>
+                                        <textarea  cols="10" rows="5" name="obs" id="obs" class="form-control">{{$consulta->detalle}}</textarea>
                                     </div>
                                     <br>
                                     <div class="form-group">

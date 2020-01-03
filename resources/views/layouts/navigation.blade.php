@@ -20,73 +20,73 @@
                 </div>
            <!-- <li>
 
-                <a href="{{ url('/') }}"><i class="fa fa-th-large"></i> <span class="nav-label">Main view</span></a>
+                <a href="{--{ url('/') }}"><i class="fa fa-th-large"></i> <span class="nav-label">Main view</span></a>
             </li>
             <li>
 
-                <a href="{{ url('/minor') }}"><i class="fa fa-th-large"></i> <span class="nav-label">Minor view</span> </a>
+                <a href="{--{ url('/minor') }}"><i class="fa fa-th-large"></i> <span class="nav-label">Minor view</span> </a>
             </li>-->
             <li>
-                <a href="#"><i class="fa fa-group"></i> <span class="nav-label">CLIENTES </span> <span class="fa arrow"></span></a>
+                <a href="#" title="Clientes"><i class="fa fa-group"></i> <span  class="nav-label">CLIENTES </span> <span class="fa arrow"></span></a>
                  <ul class="nav nav-second-level collapse">
                     <li>
-                        <a href="{{ url('/cliente') }}"><i class="fa fa-eye"></i> <span class="nav-label"> Ver Clientes</span> </a>
+                        <a href="{{ url('/cliente') }}" title="Ver Clientes"><i class="fa fa-eye"> Ver Clientes</i> <span class="nav-label"> </span> </a>
                     </li>
                     <li>
-                        <a href="{{ url('/cliente_nuevo') }}"><i class="fa fa-group"></i> <span class="nav-label">Crear Cliente</span> </a>
+                        <a href="{{ url('/cliente_nuevo') }}"><i class="fa fa-group"> Crear Cliente</i> <span class="nav-label"></span> </a>
                     </li>
                     <li>
-                        <a href="{{ url('/servicio_nuevo') }}"><i class="fa fa-share"></i> <span class="nav-label">Crear Servicio</span> </a>
+                        <a href="{{ url('/servicio_nuevo') }}"><i class="fa fa-share"> Crear Servicio</i> <span class="nav-label"></span> </a>
                     </li>
                 </ul>
             </li>
             <li>
-                <a href="#"><i class="fa fa-gears"></i> <span class="nav-label">MANTENEDORES</span> <span class="fa arrow"></span></a>
+                <a href="#" title="Mantenedores"><i class="fa fa-gears"></i> <span class="nav-label">MANTENEDORES</span> <span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level collapse">
                     <li>
-                        <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-archive"></i> <span class="nav-label"> Bodegas/Ubicaciones</span> </a>
+                        <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-archive"> Bodegas</i> <span class="nav-label"></span> </a>
                     </li>
                     <li>
-                        <a href="{{ url('/mantenedores/costos') }}"><i class="fa fa-dollar"></i> <span class="nav-label">Costos</span> </a>
+                        <a href="{{ url('/mantenedores/costos') }}"><i class="fa fa-dollar"> Costos</i> <span class="nav-label"></span> </a>
                     </li>
                     <li>
-                        <a href="{{ url('/mantenedores/sites') }}"><i class="fa fa-map-marker"></i> <span class="nav-label">Estaciones R. Planning</span> </a>
-                    </li>
-
-                    <li>
-                        <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-th-list"></i> <span class="nav-label">Marcas</span> </a>
-                    </li>
-                    <li>
-                        <a href="{{ url('/mantenedores/modelos') }}"><i class="fa fa-share-alt"></i> <span class="nav-label">Modelos</span> </a>
-                    </li>
-                    <li>
-                        <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"></i> <span class="nav-label">Proveedores</span> </a>
+                        <a href="{{ url('/mantenedores/sites') }}"><i class="fa fa-map-marker"> Estaciones</i> <span class="nav-label"> </span> </a>
                     </li>
 
                     <li>
-                        <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"></i> <span class="nav-label">Productos/Insumos</span> </a>
+                        <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-th-list"> Marcas</i> <span class="nav-label"></span> </a>
+                    </li>
+                    <li>
+                        <a href="{{ url('/mantenedores/modelos') }}"><i class="fa fa-share-alt"> Modelos</i> <span class="nav-label"></span> </a>
+                    </li>
+                    <li>
+                        <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"> Proveedores</i> <span class="nav-label"></span> </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"> Equipos</i> <span class="nav-label"></span> </a>
                     </li>
                 </ul>
             </li>
 
             <li>
-                <a href="#"><i class="fa fa-barcode"></i> <span class="nav-label">INVENTARIOS</span> <span class="fa arrow"></span></a>
+                <a href="#" title="Inventarios"><i class="fa fa-barcode"></i> <span class="nav-label">INVENTARIOS</span> <span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level collapse">
                     <li>
-                        <a href="{{ url('/inventarios/compras') }}"><i class="fa fa-shopping-cart"></i> <span class="nav-label"> Compras</span> </a>
+                        <a href="{{ url('/inventarios/compras') }}"><i class="fa fa-shopping-cart"> Compras</i> <span class="nav-label"> </span> </a>
                     <li>
                     <li>
-                        <a href="{{ url('/inventarios/existencias') }}"><i class="fa fa-binoculars"></i> <span class="nav-label"> STOCK</span> </a>
+                        <a href="{{ url('/inventarios/existencias') }}"><i class="fa fa-binoculars"> STOCK</i> <span class="nav-label"> </span> </a>
                     <li>
                     <li>
-                        <a href="{{ url('/inventarios/traslados') }}"><i class="fa fa-exchange"></i> <span class="nav-label"> Traslados</span> </a>
+                        <a href="{{ url('/inventarios/traslados') }}"><i class="fa fa-exchange"> Traslados</i> <span class="nav-label"> </span> </a>
                     <li>
                     <li>
-                        <a href="{{ url('/inventarios/rma') }}"><i class="fa fa-retweet"></i> <span class="nav-label"> RMA</span> </a>
+                        <a href="{{ url('/inventarios/rma') }}"><i class="fa fa-retweet"> RMA</i> <span class="nav-label"> </span> </a>
                     <li>
 
                     <li>
-                        <a href="{{ url('/inventarios/entrega_equipo') }}"><i class="fa fa-drivers-license"></i> <span class="nav-label"> Entrega de Equipos</span> </a>
+                        <a href="{{ url('/inventarios/entrega_equipo') }}"><i class="fa fa-drivers-license"> Entrega de Equipos</i> <span class="nav-label"> </span> </a>
                     <li>
                 </ul>
             </li>
