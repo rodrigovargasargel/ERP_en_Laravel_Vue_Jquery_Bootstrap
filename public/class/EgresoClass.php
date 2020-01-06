@@ -4,12 +4,11 @@
 	$where = substr($str, strrpos($str, '/') + 1);
 
 	if(!isset($run)){
-
 		if($where == 'insertArriendoEquipos.php' || $where == 'insertServicioInternet.php'){
-			include('../methods_global/Method.php');
+			include('../../../class/methods_global/Method.php');
 			$run = new Method;
 		}else{
-			include('../methods_global/Method.php');
+			include('../../../class/methods_global/Method.php');
 			$run = new Method;
 		}
 

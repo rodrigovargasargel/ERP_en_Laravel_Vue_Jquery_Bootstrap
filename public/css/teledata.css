@@ -183,14 +183,14 @@ div.bg-img{
 }
 
 .textMiniPanel {
-    font-size: 14px;
+    font-size: 13px;
     color: #AAB5BC;
-    font-weight: 600;
+    font-weight: 500;
     text-transform: uppercase;
 }
 
 .numberMiniPanel{
-	font-size: 30px;
+	font-size: 20px;
 	font-weight: 400;
 }
 

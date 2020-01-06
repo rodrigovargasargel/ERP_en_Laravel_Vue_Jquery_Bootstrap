@@ -15,7 +15,6 @@
     $run = new Method;
     $tipo = '';
 	$lista = $run->select($query_cliente);
-	
 	$Rut = $lista[0]['rut'];
 	$fecha_actual = date("Y-m-d");
 	

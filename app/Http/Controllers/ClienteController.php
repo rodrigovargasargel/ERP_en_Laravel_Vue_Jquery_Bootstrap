@@ -103,13 +103,13 @@ use Illuminate\Support\Facades\DB;
             echo json_encode($response_array);
         }
 
-        function showClase(){
+        function showClase($id=null){
 
             $clase_cliente= clase_cliente::query()->get();
             $tipo_cliente= mantenedor_tipo_cliente::query()->get();
 
             //return view('clientes.index',['clase_cliente'=>$clase_cliente, 'tipo_cliente'=>$tipo_cliente]);
-            return view('clientes.listaCliente');
+            return view('clientes.listaCliente',['Rut'=>$id]);
            // echo json_encode($response_array);
 
         }
@@ -154,5 +154,34 @@ use Illuminate\Support\Facades\DB;
                 ->rawColumns(['servicios', 'action'])
                 ->make(true);
         }
+
+        public function arriendoEquipos(){
+            $velocidad = isset($_POST['Velocidad']) ? trim($_POST['Velocidad']) : "";
+            $plan = isset($_POST['Plan']) ? trim($_POST['Plan']) : "";
+            return view('clientesServicios.arriendoEquipos', ['Velocidad' => $velocidad, 'Plan' => $plan]);
+        }
+
+        public function traficoGenerado(){ 
+            return view('clientesServicios.traficoGenerado');
+        }
+        public function otroServicio(){ 
+            return view('clientesServicios.otroServicio');
+        }
+        public function servicioInternet(){ 
+            $velocidad = isset($_POST['Velocidad']) ? trim($_POST['Velocidad']) : "";
+            $plan = isset($_POST['Plan']) ? trim($_POST['Plan']) : "";
+            return view('clientesServicios.servicioInternet', ['Velocidad' => $velocidad, 'Plan' => $plan]);
+        }
+        public function mensualidadIPFija(){ 
+            return view('clientesServicios.mensualidadIPFija');
+        }
+        public function mantencionRed(){ 
+            return view('clientesServicios.mantencionRed');
+        }
+        public function mensualidadPuertoPublicos(){ 
+            return view('clientesServicios.mensualidadPuertoPublicos');
+        }
+        
+
     }
 

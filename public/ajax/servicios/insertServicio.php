@@ -39,7 +39,7 @@
 	$UsuarioPppoeTeorico = isset($_POST['UsuarioPppoeTeorico']) ? trim($_POST['UsuarioPppoeTeorico']) : "";
 	$SenalTeorica = isset($_POST['SenalTeorica']) ? trim($_POST['SenalTeorica']) : "";
 	$FechaInstalacion = date("Y-m-d");
-	$idUsuario = $_SESSION['idUsuario'];
+	$idUsuario = isset($_POST['usuario']) ? trim($_POST['usuario']) : $_SESSION['idUsuario'];
 	$BooleanCostoInstalacion = isset($_POST['BooleanCostoInstalacion']) ? trim($_POST['BooleanCostoInstalacion']) : "";
 	$CostoInstalacion = isset($_POST['CostoInstalacionIva']) ? trim($_POST['CostoInstalacionIva']) : "";
 	$Moneda = isset($_POST['moneda']) ? trim($_POST['moneda']) : "";
@@ -111,7 +111,7 @@
 				$query = "INSERT INTO arriendo_equipos_datos (IdServicio, Velocidad, Plan, IdOrigen, IdProducto, TipoDestino) VALUES ('".$id."', '".$Velocidad."', '".$Plan."', '".$IdOrigen."', '".$IdProducto."', '".$TipoDestino."')";
 				$data = $run->insert($query);
 				if($data && $IdProducto){		
-					include("../class/EgresoClass.php");
+					include("../../class/EgresoClass.php");
 					$Egreso = new Egreso();
 					$Egreso->storeMovimiento($_POST['producto_id'],$_POST['destino_tipo'],$id);
 				}
@@ -131,7 +131,7 @@
 				$query = "INSERT INTO servicio_internet (IdServicio, Velocidad, Plan, IdOrigen, IdProducto, TipoDestino) VALUES ('".$id."', '".$Velocidad."', '".$Plan."', '".$IdOrigen."', '".$IdProducto."', '".$TipoDestino."')";
 				$data = $run->insert($query);
 				if($data){
-					include("../class/EgresoClass.php");
+					include("../../class/EgresoClass.php");
 					$Egreso = new Egreso();
 					$Egreso->storeMovimiento($_POST['producto_id'],$_POST['destino_tipo'],$id);
 				}
