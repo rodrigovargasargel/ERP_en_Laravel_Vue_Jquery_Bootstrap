@@ -226,7 +226,7 @@ $(document).ready(function() {
             Resize(Latitud, Longitud)
         }
 
-        $('.containerTipoServicioFormulario').load(path_base+'/cliente/' + url, function() {
+        $('.containerTipoServicioFormulario').load(path_base+'/clientes/' + url, function() {
             $('select').selectpicker();
             if (url.trim() == 'arriendoEquipos' || url.trim() == 'servicioInternet') {
                 $.ajax({
