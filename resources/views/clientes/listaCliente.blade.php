@@ -65,7 +65,7 @@
 		<div class="modal-dialog modal-lg" role="document">
 			<div class="modal-content">
 				<div class="modal-header">
-					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+					<div type="button" class="close closeCliente" data-dismiss="modal" aria-label="Close"><span aria-hidden="true" class="closeCliente" >&times;</span></div>
 					<h4 class="modal-title">Editar Cliente</h4>
 				</div>
 				<div class="modal-body container-form-update">
@@ -259,6 +259,9 @@
 
 @endsection
 @section('mijava')
+	<script src="{!! asset('js/methods_global/mapa.js') !!}"></script>
+	<script src="{!! asset('js/methods_global/mapaEdit.js') !!}"></script>
+	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD7_zeAQWpASmr8DYdsCq1PsLxLr5Ig0_8" type="text/javascript"></script>
 	<script src="{!! asset('js/clientes/controller.js') !!}"></script>
 
 	<script>

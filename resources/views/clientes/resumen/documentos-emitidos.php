@@ -1,7 +1,7 @@
 <div class="col-md-6">
     <div class="panel">
         <div class="panel-body">
-            <h3 style="margin-top: 0">Últimos Documentos Emitidos</h3>
+            <h3 style="margin-top: 0; color:green;">Últimos Documentos Emitidos</h3>
             <div class="row">
                 <div class="col-md-12">
                     <div class="table-responsive">

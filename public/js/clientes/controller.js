@@ -15,7 +15,7 @@ $(document).ready(function() {
     });
 
     $('select[name="Grupo"]').load(path_base+'/ajax/servicios/listGrupo.php', function() {
-
+        $('select[name="Grupo"]').selectpicker('refresh');
     });
 
     $('select[name="TipoContacto"]').load(path_base+'/ajax/cliente/getTipoContactos.php', function () {
@@ -101,7 +101,7 @@ $(document).ready(function() {
     });
 
     $('select[name="TipoFactura"]').load(path_base+'/ajax/servicios/selectTipoFactura.php', function() {
-      //  $('select[name="TipoFactura"]').selectpicker('refresh');
+        $('select[name="TipoFactura"]').selectpicker('refresh');
     });
 
     $('[name="Valor"]').number(true, 2, ',', '.');
@@ -539,7 +539,7 @@ $(document).ready(function() {
 
                     $.ajax({
                         type: "POST",
-                        url: path_base+"/includes/inventario/egresos/getBodega.php",
+                        url: path_base+"/cliente/arriendoEquipos",
                         success: function(response) {
                             $.each(response.array, function(index, array) {
                                 $('#origen_id').append('<option value="' + array.id + '" data-content="' + array.nombre + '"></option>');
@@ -941,7 +941,7 @@ $(document).ready(function() {
                         allowOutsideClick: false
                     }, function(isConfirm) {
                         if (isConfirm) {
-                            window.location = path_base+"/clientes/listaCliente.blade.php?Rut=" + rut;
+                            window.location = path_base+"/cliente/" + rut;
                         } else {
                             $(input).val('')
                         }
@@ -1107,6 +1107,10 @@ $(document).ready(function() {
         }, 1000);
     });
 
+    $(document).on('click', '.closeCliente', function() {
+        $('#editarCliente').modal('hide');
+    });
+    
     $(document).on('click', '.estatusServicio', function() {
 
         $('body').removeClass('loaded');

@@ -181,35 +181,35 @@ $(document).ready(function() {
 
         switch ($(this).val()) {
             case '1':
-                url = "arriendoEquipos.php";
+                url = "arriendoEquipos";
                 $('#otrosServicios').show()
                 break;
             case '2':
-                url = "servicioInternet.php";
+                url = "servicioInternet";
                 $('#otrosServicios').show()
                 break;
             case '3':
-                url = "mensualidadPuertoPublicos.php";
+                url = "mensualidadPuertoPublicos";
                 $('#otrosServicios').hide()
                 $('#otrosServicios').find('input').val('');
                 break;
             case '4':
-                url = "mensualidadIPFija.php";
+                url = "mensualidadIPFija";
                 $('#otrosServicios').hide()
                 $('#otrosServicios').find('input').val('');
                 break;
             case '5':
-                url = "mantencionRed.php";
+                url = "mantencionRed";
                 $('#otrosServicios').hide()
                 $('#otrosServicios').find('input').val('');
                 break;
             case '6':
-                url = "traficoGenerado.php";
+                url = "traficoGenerado";
                 $('#otrosServicios').hide()
                 $('#otrosServicios').find('input').val('');
                 break;
             case '7':
-                url = "otroServicio.php";
+                url = "otroServicio";
                 $('#otrosServicios').hide()
                 $('#otrosServicios').find('input').val('');
                 break;
@@ -226,9 +226,9 @@ $(document).ready(function() {
             Resize(Latitud, Longitud)
         }
 
-        $('.containerTipoServicioFormulario').load(path_base+'/clientesServicios/viewTipoServicio/' + url, function() {
+        $('.containerTipoServicioFormulario').load(path_base+'/clientes/' + url, function() {
             $('select').selectpicker();
-            if (url.trim() == 'arriendoEquipos.php' || url.trim() == 'servicioInternet.php') {
+            if (url.trim() == 'arriendoEquipos' || url.trim() == 'servicioInternet') {
                 $.ajax({
                     type: "POST",
                     url: path_base+"/includes/inventario/egresos/getBodega.php",
