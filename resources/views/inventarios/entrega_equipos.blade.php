@@ -90,7 +90,6 @@
                     if (data.Success===true){
 
 
-
                     }
                     else{
 
@@ -102,8 +101,6 @@
                 error: function (data) {
                     console.log(data)
                     swal("Ups!", "Hubo problema lógico con base de datos!", "error");
-
-
 
                 }
             })
