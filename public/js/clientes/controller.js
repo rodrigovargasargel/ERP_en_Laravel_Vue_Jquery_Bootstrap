@@ -941,7 +941,7 @@ $(document).ready(function() {
                         allowOutsideClick: false
                     }, function(isConfirm) {
                         if (isConfirm) {
-                            window.location = path_base+"/clientes/listaCliente.blade.php?Rut=" + rut;
+                            window.location = path_base+"/cliente/" + rut;
                         } else {
                             $(input).val('')
                         }
@@ -1107,6 +1107,10 @@ $(document).ready(function() {
         }, 1000);
     });
 
+    $(document).on('click', '.closeCliente', function() {
+        $('#editarCliente').modal('hide');
+    });
+    
     $(document).on('click', '.estatusServicio', function() {
 
         $('body').removeClass('loaded');

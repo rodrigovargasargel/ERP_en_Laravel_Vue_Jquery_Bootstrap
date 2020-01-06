@@ -33,7 +33,7 @@
                 <h5 class="info-cliente"><?php echo $lista[0][3]; ?></h5>
             </div>
             <div class="col-md-6">
-            <label class="label-cliente">Teléfono Contacto</label>
+            <label class="label-cliente">Fono Contacto</label>
                 <h5 class="info-cliente"><?php echo $lista[0][4]; ?></h5>
                 <?php
                     $pac = '';

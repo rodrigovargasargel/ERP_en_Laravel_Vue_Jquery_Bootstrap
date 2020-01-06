@@ -34,7 +34,7 @@ Auth::routes();
         Route::get('/cliente_nuevo', 'ClienteController@createClase')->name('cliente_nuevo');
         Route::get('/servicio_nuevo', 'ClienteController@serviciosClase')->name('cliente_servicios');
         Route::get('/cliente/resumen/{id}', 'ClienteController@resumenCliente')->name('cliente_resumen');
-        Route::get('/cliente', 'ClienteController@showClase')->name('cliente');
+        Route::get('/cliente/{id?}', 'ClienteController@showClase')->name('cliente');
 
         Route::get('/cliente/otroServicio', 'ClienteController@otroServicio');
         Route::get('/cliente/mantencionRed', 'ClienteController@mantencionRed');

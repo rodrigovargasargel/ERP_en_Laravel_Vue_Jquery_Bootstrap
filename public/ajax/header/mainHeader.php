@@ -11,43 +11,43 @@ $query = 'SELECT nombre, email FROM usuarios WHERE id ='.$_SESSION['idUsuario'];
 $data = $run->select($query);
 
 if (file_exists('../public/ajax/perfil/img-profile/'.$_SESSION['idUsuario'].'.jpg')) {
-	$img = '<img class="img-circle img-user media-object"  src="../public/ajax/perfil/img-profile/'.$_SESSION['idUsuario'].'.jpg" class="img-lg img-circle" alt="Profile Picture">';
+	$img = '<img style="width:30px; height:30px; class="img-circle img-user media-object"  src="../public/ajax/perfil/img-profile/'.$_SESSION['idUsuario'].'.jpg" class="img-lg img-circle" alt="Profile Picture">';
 } else {
-	$img =  '<img class="img-circle img-user media-object" src="../../img/av1.png" class="img-lg img-circle" alt="Profile Picture">';
+	$img =  '<img style="width:20px; height:20px; class="img-circle img-user media-object" src="../../img/av1.png" class="img-lg img-circle" alt="Profile Pictures">';
 }
 ?>
 <header id="navbar">
 	<div id="navbar-container" class="boxed">
 		<!--Logo-->
-		<div class="navbar-header">
+		<div class="navbar-header col-md-3">
 			<a href="../bienvenida/bienvenida.php" class="navbar-brand">
 				<div class="brand-title">
 					<i style="margin-left: 10px;" class="fa fa-home"></i> ERP | Teledata
 				</div>
 			</a>
 		</div>
-		<div class="navbar-content clearfix">
-			<ul class="nav navbar-top-links pull-left">
+		<div class="navbar-content clearfix col-md-9">
+			<ul class="nav navbar-top-links pull-left col-md-2">
 				<li class="tgl-menu-btn" id="togl-menu-btn">
 					<a class="mainnav-toggle" href="#">
 						<i class="pli-view-list"></i>
 					</a>
 				</li>
 			</ul>
-			<ul class="nav navbar-top-links pull-right">
-				<li style="padding-top:8px;">
-					<label style="color:white">Verificar correo: </label>
-					<input type="email" placeholder="Ingrese correo a verificar" id="verificarCorreo" name="verificarCorreo" class="verificarCorreo">
+			<ul class="nav navbar-top-links pull-right col-md-10">
+				<li style="padding-top:8px;" class="col-md-5">
+					<label class="col-md-5" style="color:green"><small>Verificar correo:</small></label>
+					<input type="email" placeholder="Ingrese correo a verificar" id="verificarCorreo" name="verificarCorreo" class="verificarCorreo col-md-7">
 				</li>
-				<li class="username" style="color:white">
-					UF: <span class="ValorUF">0</span>
+				<li class="username col-md-2" style="color:green; padding-top:12px;">
+					<small> UF:</small><span class="ValorUF"><small>0</small></span>
 				</li>
-				<li id="dropdown-user" class="dropdown">
-					<a href="#" data-toggle="dropdown" class="dropdown-toggle text-right">
-						<span class="pull-right">
+				<li id="dropdown-user col-md-5" class="dropdown pull-right">
+					<a href="#" data-toggle="dropdown" class="dropdown-toggle text-right row" style="padding: 0px 0px; padding-top:10px;">
+						
+						<div id="username" class="username hidden-xs"><?php echo $data[0][0]; ?> <span class="pull-right">
 							<?php echo $img; ?>
-						</span>
-						<div id="username" class="username hidden-xs"><?php echo $data[0][0]; ?></div>
+						</span></div>
 						<input type="hidden" id="IdUsuarioSession" value="<?php echo $_SESSION['idUsuario'] ?>">
 						<input type="hidden" id="IdNivelUsuarioSession" value="<?php echo $_SESSION['idNivel'] ?>">
 					</a>

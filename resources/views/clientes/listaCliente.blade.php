@@ -65,7 +65,7 @@
 		<div class="modal-dialog modal-lg" role="document">
 			<div class="modal-content">
 				<div class="modal-header">
-					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+					<div type="button" class="close closeCliente" data-dismiss="modal" aria-label="Close"><span aria-hidden="true" class="closeCliente" >&times;</span></div>
 					<h4 class="modal-title">Editar Cliente</h4>
 				</div>
 				<div class="modal-body container-form-update">
