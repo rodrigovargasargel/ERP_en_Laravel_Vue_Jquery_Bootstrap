@@ -106,7 +106,7 @@
   <script src="{!! asset('js/inspinia.js') !!}"></script>
   <script src="{!! asset('js/plugins/pace/pace.min.js') !!}"></script>
 
-  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD7_zeAQWpASmr8DYdsCq1PsLxLr5Ig0_8" type="text/javascript"></script>
+
 
 @section('scripts')
     <script>
