@@ -34,8 +34,16 @@ Auth::routes();
         Route::get('/cliente_nuevo', 'ClienteController@createClase')->name('cliente_nuevo');
         Route::get('/servicio_nuevo', 'ClienteController@serviciosClase')->name('cliente_servicios');
         Route::get('/cliente/resumen/{id}', 'ClienteController@resumenCliente')->name('cliente_resumen');
-
         Route::get('/cliente', 'ClienteController@showClase')->name('cliente');
+
+        Route::get('/cliente/otroServicio', 'ClienteController@otroServicio');
+        Route::get('/cliente/mantencionRed', 'ClienteController@mantencionRed');
+        Route::get('/cliente/arriendoEquipos', 'ClienteController@arriendoEquipos');
+        Route::get('/cliente/traficoGenerado', 'ClienteController@traficoGenerado');
+        Route::get('/cliente/servicioInternet', 'ClienteController@servicioInternet');
+        Route::get('/cliente/mensualidadIPFija', 'ClienteController@mensualidadIPFija');
+        Route::get('/cliente/mensualidadPuertoPublicos', 'ClienteController@mensualidadPuertoPublicos');
+
         Route::get('/mantenedores/bodegas', 'mantenedor_bodegaController@show')->name('mantenedores/bodegas');
         Route::get('/mantenedores/bodegas_nuevo', 'mantenedor_bodegaController@nuevo')->name('mantenedores/bodegas_nuevo');
         Route::post('/mantenedores/bodegas_guardar', 'mantenedor_bodegaController@guardar')->name('mantenedores/bodegas_guardar');

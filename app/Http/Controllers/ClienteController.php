@@ -154,5 +154,34 @@ use Illuminate\Support\Facades\DB;
                 ->rawColumns(['servicios', 'action'])
                 ->make(true);
         }
+
+        public function arriendoEquipos(){
+            $velocidad = isset($_POST['Velocidad']) ? trim($_POST['Velocidad']) : "";
+            $plan = isset($_POST['Plan']) ? trim($_POST['Plan']) : "";
+            return view('clientesServicios.arriendoEquipos', ['Velocidad' => $velocidad, 'Plan' => $plan]);
+        }
+
+        public function traficoGenerado(){ 
+            return view('clientesServicios.traficoGenerado');
+        }
+        public function otroServicio(){ 
+            return view('clientesServicios.otroServicio');
+        }
+        public function servicioInternet(){ 
+            $velocidad = isset($_POST['Velocidad']) ? trim($_POST['Velocidad']) : "";
+            $plan = isset($_POST['Plan']) ? trim($_POST['Plan']) : "";
+            return view('clientesServicios.servicioInternet', ['Velocidad' => $velocidad, 'Plan' => $plan]);
+        }
+        public function mensualidadIPFija(){ 
+            return view('clientesServicios.mensualidadIPFija');
+        }
+        public function mantencionRed(){ 
+            return view('clientesServicios.mantencionRed');
+        }
+        public function mensualidadPuertoPublicos(){ 
+            return view('clientesServicios.mensualidadPuertoPublicos');
+        }
+        
+
     }
 

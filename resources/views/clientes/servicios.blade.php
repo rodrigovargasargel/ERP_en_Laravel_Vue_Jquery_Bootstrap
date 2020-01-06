@@ -1,7 +1,11 @@
 @extends('layouts.app')
 @section('title', ' Clientes - Servicios')
 @section('content')
-		
+
+<?php
+	$id_usuario = @Auth::user()->id;
+	require_once('../public/class/methods_global/Method.php'); 
+?>
 <div class="boxed">
 	<div id="content-container">
 		<div id="page-title" style="padding-right: 25px;">
@@ -32,6 +36,7 @@
 											<span class="input-group-btn">
 												<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ModalCliente"><i class="fa fa-plus" aria-hidden="true"></i></button>
 											</span>
+											<input type="hidden" name="usuario" value="<?php echo $id_usuario?>"/>
 										</div>
 									</div>
 									<div class="col-md-12 form-group">
@@ -85,8 +90,8 @@
 											</select>
 										</div>
 									</div>
+									<div class="col-md-12 containerTipoServicioFormulario"></div>
 									<div class="col-md-6 form-group">
-										<div class="containerTipoServicioFormulario"></div>
 										<label class="campo-Valor">Valor</label>
 										<div class="form-group">
 											<input type="text" id="Valor" name="Valor" class="form-control" validate="not_null" data-nombre="Valor">
@@ -295,8 +300,8 @@
 			            <div class="form-group col-md-6">
 			                <label class="campo-cobreServicio">Tipo de Cobro de servicio</label>
 			                <div class="campo-cobreServicio">
-			                    <select id="TipoFactura" name="TipoFactura" class="selectpicker form-control" data-live-search="true">
-			                        <option value="">Seleccione...</option>
+			                    <select id="TipoFactura2" name="TipoFactura" class="selectpicker form-control" data-live-search="true">
+			                        <option value="">Seleccione....</option>
 			                    </select>
 			                </div>
 			            </div>
@@ -712,10 +717,10 @@
 
 	<script src="{!! asset('js/plugins/datapicker/bootstrap-datepicker.js') !!}"></script>
 	
-	<script src="{!! asset('js/methods_global/methods.js?v=678198861') !!}"></script>
-	<script src="{!! asset('js/methods_global/mapa.js?v=347108345') !!}"></script>
-	<script src="{!! asset('js/methods_global/mapaEdit.js?v=216352349') !!}"></script>
+	<script src="{!! asset('js/methods_global/methods.js') !!}"></script>
+	<script src="{!! asset('js/methods_global/mapa.js') !!}"></script>
+	<script src="{!! asset('js/methods_global/mapaEdit.js') !!}"></script>
 	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD7_zeAQWpASmr8DYdsCq1PsLxLr5Ig0_8" type="text/javascript"></script>
-	<script src="{!! asset('js/servicios/controller.js?v=1606061671') !!}"></script>
+	<script src="{!! asset('js/servicios/controller.js') !!}"></script>
 	<script src="{!! asset('js/swalExtend.js') !!}"></script>
 @endsection
