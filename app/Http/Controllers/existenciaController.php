@@ -219,7 +219,88 @@ class existenciaController extends Controller
 
     public function stock_inicial(){
         $bodegas=mantenedor_bodega::query()->where('principal','!=','3')->get();
-        return view('inventarios.stock_inicial',['bodegas'=>$bodegas]);
+        $detalles="No hay Registros"; //para cuando carga por primera vez
+        return view('inventarios.stock_inicial',['bodegas'=>$bodegas, 'detalles'=>$detalles]);
+    }
+
+    public function stok_inicial_guardar(Request $request){
+        $request->validate([
+            'codigo_producto'=>'required',
+            'cantidad'=>'required|integer|between:1,999',
+
+
+        ]);
+
+        $total=$request->precio*$request->cantidad;
+        $sql=new existencia();
+        $sql->bodega_id=$request->bodega;
+        $sql->producto_id=$request->id_producto;
+        $sql->mac_serie="0";
+        $sql->cantidad=$request->cantidad;
+        $sql->estado=$request->estado;
+
+
+        if ($sql->save())
+        {
+            $id_detalle=$sql->id;
+
+            $consulta = existencia::query()->where('id', '=', $id_detalle)->first();
+            $producto=collect($consulta->producto);
+            $tipo = collect($consulta->producto->tipo_producto);
+            $marca = collect($consulta->producto->marca);
+            $modelo = collect($consulta->producto->modelo);
+            $coleccion = RV_coleccion::make($consulta, $producto,$tipo, $marca, $modelo);
+            //dd($coleccion);
+            return response()
+                ->json(["coleccion"=>$coleccion]);
+
+        }
+        else{
+            return response()
+                ->json(['error'=>true]);
+        }
+
+    }
+
+    public function stock_inicial_mac_guardar(Request $request){
+        //  dd($request);
+        $cantidad=$request->cantidad;
+
+
+        for ($i=0; $i< $cantidad; $i++){
+            // dd($request->input('MAC'.$i));
+            $sql=new existencia();
+            $sql->producto_id=$request->producto_id;
+            $sql->bodega_id=$request->bodega_id;
+            $sql->cantidad=1;
+            $sql->estado=0;
+            $sql->mac_serie=$request->input('MAC'.$i);
+            $sql->save();
+        }
+
+        $consulta=existencia::with('producto')->selectRaw("producto_id, sum(cantidad) as total")->where("bodega_id","=",$request->bodega_id)->groupBy('producto_id')->get();
+
+        if($consulta->count() > 0 ) {
+            for($i=0; $i < $consulta->count(); $i++)
+            {
+
+                $producto = collect($consulta[$i]->producto);
+                $tipo = collect($consulta[$i]->producto->tipo_producto);
+                $marca = collect($consulta[$i]->producto->marca);
+                $modelo = collect($consulta[$i]->producto->modelo);
+                //  $mac=collect($consulta[$i]->producto->detalle_mac);
+                $coleccion_detalle = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo);
+
+            }
+            dd($coleccion_detalle);
+
+        }
+        else{
+            $coleccion_detalle='No hay Registros';
+        }
+        return response()
+            ->json(["coleccion"=>$coleccion_detalle]);
+
     }
 
 }

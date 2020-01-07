@@ -386,84 +386,86 @@
         $('#frmComprad').on('submit', function (e) {
             e.preventDefault(e);
             //alert('envio');
-            var total=($('#precio').val()*$('#cantidad').val() + parseInt($('#total_sumatoria').attr('data-value'))) ;
-            //alert(total);
-            if (parseInt(total) > parseInt($('#total_factura').val()))
-                swal("COMETISTE UN ERROR", "NO se puede agregar este ítem porque su monto (o la sumatoria de ítems) sobrepasa el monto neto de la factura! ", "error");
-            else{
-                   if($('#producto_unico').val()==='0')
-                   {
-                      // alert('Prodcuto con MAC'+ $('#cantidad').val())
-                       var html,i;
-                       for(i=0; i < $('#cantidad').val(); i++){
+            if (($('#precio').val() === "")||($('#precio').val() < 0)) {
+                swal("COMETISTE UN ERROR", "NO se puede agregar este ítem porque el precio es incorrecto ", "error");
+            }
+            else {
+
+                var total = ($('#precio').val() * $('#cantidad').val() + parseInt($('#total_sumatoria').attr('data-value')));
+                //alert(total);
+                if (parseInt(total) > parseInt($('#total_factura').val()))
+                    swal("COMETISTE UN ERROR", "NO se puede agregar este ítem porque su monto (o la sumatoria de ítems) sobrepasa el monto neto de la factura! ", "error");
+                else {
+                    if ($('#producto_unico').val() === '0') {
+                        // alert('Prodcuto con MAC'+ $('#cantidad').val())
+                        var html, i;
+                        for (i = 0; i < $('#cantidad').val(); i++) {
                             //alert(i);
-                           if (i===0)
-                           {
-                               html='<div class="form-group">';
-                               html=html + '<div class="col-lg-2">MAC '+ (parseInt(i)+1) + '</div><div class="col-lg-10"> <input type="text" name="MAC'+i+'" id="MAC'+i+'" value="" class="form-control" required ></div>';
-                               html=html  + '</div>';
-                           }
-                           else
-                           {
-                               html=html+'<div class="form-group">';
-                               html=html + '<div class="col-lg-2">MAC '+ (parseInt(i)+1) + '</div><div class="col-lg-10"> <input type="text" name="MAC'+i+'"  id="MAC'+i+'" value="" class="form-control" required ></div>';
-                               html=html  + '</div>';
-                           }
-                       }
-                       html=html + '<input type="hidden" name="compra_id" id="compra_id" value="'+$('#compra_id').val()+'"  >';
-                       html=html + '<input type="hidden" name="producto_id" id="producto_id" value="'+$('#producto_id').val()+'"   >';
-                       html=html + '<input type="hidden" name="cantidad" id="cantidad" value="'+$('#cantidad').val()+'"   >';
-                       html=html + '<input type="hidden" name="precio" id="precio" value="'+$('#precio').val()+'"   >';
+                            if (i === 0) {
+                                html = '<div class="form-group">';
+                                html = html + '<div class="col-lg-2">MAC ' + (parseInt(i) + 1) + '</div><div class="col-lg-10"> <input type="text" name="MAC' + i + '" id="MAC' + i + '" value="" class="form-control" required ></div>';
+                                html = html + '</div>';
+                            }
+                            else {
+                                html = html + '<div class="form-group">';
+                                html = html + '<div class="col-lg-2">MAC ' + (parseInt(i) + 1) + '</div><div class="col-lg-10"> <input type="text" name="MAC' + i + '"  id="MAC' + i + '" value="" class="form-control" required ></div>';
+                                html = html + '</div>';
+                            }
+                        }
+                        html = html + '<input type="hidden" name="compra_id" id="compra_id" value="' + $('#compra_id').val() + '"  >';
+                        html = html + '<input type="hidden" name="producto_id" id="producto_id" value="' + $('#producto_id').val() + '"   >';
+                        html = html + '<input type="hidden" name="cantidad" id="cantidad" value="' + $('#cantidad').val() + '"   >';
+                        html = html + '<input type="hidden" name="precio" id="precio" value="' + $('#precio').val() + '"   >';
 
-                       $('#bodymac').html(html);
-                       $('#myModal2').modal('show');
+                        $('#bodymac').html(html);
+                        $('#myModal2').modal('show');
 
-                       $('#btn_agregar').attr("disabled", true);
-                       $('#codigo').val('');
-                       $('#cantidad').val('');
-                       $('#precio').val('');
+                        $('#btn_agregar').attr("disabled", true);
+                        $('#codigo').val('');
+                        $('#cantidad').val('');
+                        $('#precio').val('');
 
-                       $('#formMac').validate({
-                           rules: {
-                           }
-                       });
-                   }
-                   else{
+                        $('#formMac').validate({
+                            rules: {}
+                        });
+                    }
+                    else {
 
-                       $('#btn_agregar').attr("disabled", true);
+                        $('#btn_agregar').attr("disabled", true);
                         $.ajax({
 
                             url: '/inventarios/compras_detalle_nuevo/guardar',
                             type: "POST",
                             dataType: "JSON",
-                            data:  new FormData(this),
+                            data: new FormData(this),
                             processData: false,
                             contentType: false,
                             //dataType: 'json',
                             success: function (data) {
 
-                                    $("#tabla_detalle").append("<tr><td>"+data.coleccion.cantidad+"</td><td>"+data.coleccion.producto.codigo_barra+"</td><td><small>"+data.coleccion.producto.tipo_producto.nombre+" "+data.coleccion.producto.marca.nombre+" "+data.coleccion.producto.modelo.nombre +"</small></td>" +
-                                        "<td>"+formatcurrency(data.coleccion.precio_neto)+"</td><td>"+formatcurrency(data.coleccion.total_neto)+"<td> <a class='del' name="+data.coleccion.total_neto+" id="+data.coleccion.id+" href='#' onclick='delete_item(this)' ><i class='text-danger fa fa-trash' title='Eliminar Registro'></i></a> </td></td></tr>")
+                                $("#tabla_detalle").append("<tr><td>" + data.coleccion.cantidad + "</td><td>" + data.coleccion.producto.codigo_barra + "</td><td><small>" + data.coleccion.producto.tipo_producto.nombre + " " + data.coleccion.producto.marca.nombre + " " + data.coleccion.producto.modelo.nombre + "</small></td>" +
+                                    "<td>" + formatcurrency(data.coleccion.precio_neto) + "</td><td>" + formatcurrency(data.coleccion.total_neto) + "<td> <a class='del' name=" + data.coleccion.total_neto + " id=" + data.coleccion.id + " href='#' onclick='delete_item(this)' ><i class='text-danger fa fa-trash' title='Eliminar Registro'></i></a> </td></td></tr>")
 
-                                    var suma=parseInt($('#total_sumatoria').attr('data-value'))+parseInt(data.coleccion.total_neto);
-                                    $('#total_sumatoria').attr('data-value',suma);
-                                    $('#total_sumatoria').html('$ '+ formatcurrency(suma));
-                                    $('#btn_agregar').attr("disabled", true);
-                                    $('#codigo').val('');
-                                    $('#cantidad').val('');
-                                    $('#precio').val('');
+                                var suma = parseInt($('#total_sumatoria').attr('data-value')) + parseInt(data.coleccion.total_neto);
+                                $('#total_sumatoria').attr('data-value', suma);
+                                $('#total_sumatoria').html('$ ' + formatcurrency(suma));
+                                $('#btn_agregar').attr("disabled", true);
+                                $('#codigo').val('');
+                                $('#cantidad').val('');
+                                $('#precio').val('');
                                 $('#btn_agregar').attr("disabled", false);
                             },
                             error: function (data) {
                                 console.log(data)
-                                $('#codigo_error').html('<div class="text text-danger"> '+data.responseJSON.errors.codigo+' '+data.responseJSON.errors.cantidad+' '+data.responseJSON.errors.precio+'</div>');
+                                $('#codigo_error').html('<div class="text text-danger"> ' + data.responseJSON.errors.codigo + ' ' + data.responseJSON.errors.cantidad + ' ' + data.responseJSON.errors.precio + '</div>');
                                 $('#btn_agregar').attr("disabled", false);
                                 //swal("ERROR", data.responseJSON.errors.codigo, "error");
                             }
 
                         })
-                   }
-            }
+                    }
+                } //else valida monto total factura
+            } //else valida precio
         })
 
         $('.del').click(function () { //RV Dice: SWAL para eliminar

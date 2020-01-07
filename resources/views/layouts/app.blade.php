@@ -110,9 +110,9 @@
 
 @section('scripts')
     <script>
-        function formatcurrency(n) {
+        /*function formatcurrency(n) {
             return n.toString().replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1.");
-        }
+        }*/
 
         //************ TIMEOUT DE SESION DE USUARIO, 60 MINUTOS, IGUAL QUE config/session.php ..lifetime
 
