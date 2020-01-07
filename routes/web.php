@@ -13,7 +13,7 @@
 
 Auth::routes();
 
-//Route::group(['middleware' => ['auth']], function () {
+Route::group(['middleware' => ['auth']], function () {
 
 
         Route::get('/', function () {
@@ -131,7 +131,7 @@ Auth::routes();
        Route::post('/inventarios/rma_guardar', 'existencia_rmaController@guardar')->name('/inventarios/rma_guardar');
        Route::post('/inventarios/rma_actualizar', 'existencia_rmaController@actualizar')->name('/inventarios/rma_actualizar');
 
-//});
+});
 
 Auth::routes();
 
