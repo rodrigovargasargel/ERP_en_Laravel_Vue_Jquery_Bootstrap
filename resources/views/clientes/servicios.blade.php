@@ -718,13 +718,13 @@
 	<script src="{!! asset('js/plugins/datapicker/bootstrap-datepicker.js') !!}"></script>
 	<script src="{!! asset('js/methods_global/mapa.js?v=1580805263') !!}"></script>
 	<script src="{!! asset('js/methods_global/mapaEdit.js?v=1601188581') !!}"></script>
-	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD7_zeAQWpASmr8DYdsCq1PsLxLr5Ig0_8" type="text/javascript"></script>
+
 	<script src="{!! asset('js/servicios/controller.js?v=2070837879') !!}"></script>
 
 	<script src="{!! asset('js/swalExtend.js') !!}"></script>
 	<script src="{!! asset('js/tareas/Tarea.js') !!}"></script>
 	<script src="{!! asset('js/bienvenida/controller.js') !!}"></script>
-	<!--<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD7_zeAQWpASmr8DYdsCq1PsLxLr5Ig0_8" type="text/javascript"></script>-->
+	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD7_zeAQWpASmr8DYdsCq1PsLxLr5Ig0_8" type="text/javascript"></script>
 
 
 @endsection
