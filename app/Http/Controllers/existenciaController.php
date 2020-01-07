@@ -217,4 +217,9 @@ class existenciaController extends Controller
 
     }
 
+    public function stock_inicial(){
+        $bodegas=mantenedor_bodega::query()->where('principal','!=','3')->get();
+        return view('inventarios.stock_inicial',['bodegas'=>$bodegas]);
+    }
+
 }
