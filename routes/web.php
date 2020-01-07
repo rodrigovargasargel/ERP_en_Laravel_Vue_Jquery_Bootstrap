@@ -131,9 +131,12 @@ Route::group(['middleware' => ['auth']], function () {
        Route::post('/inventarios/rma_actualizar', 'existencia_rmaController@actualizar')->name('/inventarios/rma_actualizar');
 
 
+
        Route::get('/inventarios/entrega_equipo', 'existencias_trasladoController@entrega_equipo')->name('/inventarios/entrega_equipo');
        Route::get('/inventarios/carga_stock/{id_bodega}', 'existencias_trasladoController@carga_inventarios')->name('/inventarios/carga_stock');
        Route::get('/inventarios/stock_inicial', 'existenciaController@stock_inicial')->name('/inventarios/stock_inicial');
+
+
 
 });
 
