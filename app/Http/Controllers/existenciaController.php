@@ -219,8 +219,29 @@ class existenciaController extends Controller
 
     public function stock_inicial(){
         $bodegas=mantenedor_bodega::query()->where('principal','!=','3')->get();
+
+        $consulta=existencia::with('producto')->where("bodega_id","=",$bodegas[0]->id)->orderBy('id','desc')->get();
+
+        if($consulta->count() > 0 ) {
+            for($i=0; $i < $consulta->count(); $i++)
+            {
+
+                $producto = collect($consulta[$i]->producto);
+                $tipo = collect($consulta[$i]->producto->tipo_producto);
+                $marca = collect($consulta[$i]->producto->marca);
+                $modelo = collect($consulta[$i]->producto->modelo);
+                //  $mac=collect($consulta[$i]->producto->detalle_mac);
+                $coleccion_detalle = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo);
+
+            }
+            // dd($coleccion_detalle);
+
+        }
+        else{
+            $coleccion_detalle='No hay Registros';
+        }
         $detalles="No hay Registros"; //para cuando carga por primera vez
-        return view('inventarios.stock_inicial',['bodegas'=>$bodegas, 'detalles'=>$detalles]);
+        return view('inventarios.stock_inicial',['bodegas'=>$bodegas, 'detalles'=>$coleccion_detalle]);
     }
 
     public function stok_inicial_guardar(Request $request){
@@ -278,7 +299,7 @@ class existenciaController extends Controller
             $sql->save();
         }
 
-        $consulta=existencia::with('producto')->selectRaw("producto_id, sum(cantidad) as total")->where("bodega_id","=",$request->bodega_id)->groupBy('producto_id')->get();
+        $consulta=existencia::with('producto')->where("bodega_id","=",$request->bodega_id)->orderBy('id','desc')->get();
 
         if($consulta->count() > 0 ) {
             for($i=0; $i < $consulta->count(); $i++)
@@ -292,7 +313,7 @@ class existenciaController extends Controller
                 $coleccion_detalle = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo);
 
             }
-            dd($coleccion_detalle);
+           // dd($coleccion_detalle);
 
         }
         else{

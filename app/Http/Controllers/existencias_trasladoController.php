@@ -327,16 +327,30 @@ class existencias_trasladoController extends Controller
 
     public function carga_inventarios($bodega){
 
-        $stock=existencia::query()->where('bodega_id','=',$bodega)->get();
+        $consulta=existencia::with('producto')->where("bodega_id","=",$bodega)->orderBy('id','desc')->get();
         //dd($stock);
-        if ($stock){
+        if($consulta->count() > 0 ) {
+
+            for($i=0; $i < $consulta->count(); $i++)
+            {
+
+                $producto = collect($consulta[$i]->producto);
+                $tipo = collect($consulta[$i]->producto->tipo_producto);
+                $marca = collect($consulta[$i]->producto->marca);
+                $modelo = collect($consulta[$i]->producto->modelo);
+                //  $mac=collect($consulta[$i]->producto->detalle_mac);
+                $coleccion_detalle = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo);
+
+            }
              return response()
-                 ->json(["Success"=>true, 'msg'=>$stock]);
+                 ->json(["Success"=>true, 'coleccion'=>$coleccion_detalle]);
         }
         else{
+            $coleccion_detalle='No hay Productos en esta bodega';
             return response()
-                ->json(["Success"=>false, 'msg'=>"NO hay equipos en esta bodega"]);
+                ->json(["Success"=>false, 'coleccion'=>$coleccion_detalle]);
         }
+
 
     }
 

@@ -41,7 +41,7 @@
 
                                     <div class="form-group">
                                         <label class="form-actions">Seleccione Bodega</label>
-                                        <select class="form-control" name="bodega" id="bodega" >
+                                        <select class="form-control" name="bodega" id="bodega" onchange="carga_inventario(this)">
                                             @foreach($bodegas as $bodega)
                                                 <option value="{{$bodega->id}}">{{$bodega->nombre}}</option>
                                             @endforeach
@@ -93,7 +93,7 @@
     <div>
 
         <div class="row">
-            <div class="col-lg-10">
+            <div class="col-lg-6">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
                         <h5><i class="fa fa-list"></i>  Detalle de la Carga <small class="m-l-sm"></small></h5>
@@ -108,18 +108,18 @@
                             <div class="row">
                                 <div class="col-lg-12 table-responsive">
 
-                                    <table class="footable table table-stripped  table-bordered " id="tabla_detalle">
+                                    <table class=" table table-stripped  table-bordered " >
                                         <thead>
                                         <tr>
 
                                             <th data-toggle="true">Cantidad</th>
                                             <th>Codigo</th>
                                             <th>Descripción</th>
-                                            <th>Accion</th>
-                                            <th data-hide="all"></th>
+                                            <th>MAC-Serie</th>
+                                            <!--<th data-hide="all"></th>-->
                                         </tr>
                                         </thead>
-                                        <tbody>
+                                        <tbody id="tabla_detalle">
                                         <?php
                                         $total_detalle=0;
                                         ?>
@@ -131,29 +131,12 @@
                                                     @if($detalle->producto->unico == 0)
                                                         <td  > <span  class="badge badge-primary">{{$detalle->cantidad}}</span></td>
                                                     @else
-                                                        <td > {{$detalle->cantidad}}</td>
+                                                        <td ><span  class="badge badge-success"> {{$detalle->cantidad}}</span></td>
                                                     @endif
 
                                                     <td>{{$detalle->producto->codigo_barra}}</td>
                                                     <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}}</small></td>
-
-
-                                                    <td> <a class="del" id="{{$detalle->id}}"   href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a> </td>
-
-                                                    @if($detalle->producto->unico == 0)
-                                                        <td>
-                                                            <table class="table table-bordered">
-
-                                                                @foreach($detalle->detalle_mac as $detallemac)
-                                                                    <tr>
-                                                                        <td><small>Serie/MAC:</small></td> <td><small>{{$detallemac->mac}}</small></td>
-                                                                    </tr>
-                                                                @endforeach
-
-                                                            </table>
-                                                        </td>
-
-                                                    @endif
+                                                    <td><small>{{$detalle->mac_serie}}</small></td>
 
                                                 </tr>
 
@@ -187,7 +170,7 @@
                         <h4 class="modal-title">Producto Múltiple</h4>
                         <small class="font-bold">Agrega las MAC o Nro de serie de cada producto.</small>
                     </div>
-                    <form id="formMac" role="form" class="form-horizontal" method="post" action="{{ url('stock_inicial_mac_guardar') }}">
+                    <form id="formMac" role="form" class="form-horizontal" method="post" >
                         {{csrf_field()}}
                         <div class="modal-body">
 
@@ -357,20 +340,107 @@
 
 
         }
-        $(function(data) {
 
-            var l = $('.ladda-button-demo').ladda();
-            //Boton con spinner submit de las MAC
 
-            l.click(function () {
-                // Start loading
-                $('#btn_cerrar_modal').attr("disabled", true);
-                $('#formMac').submit();
-                l.ladda('start');
-                console.log(data.coleccion_detalle);
+        $('#formMac').on('submit', function (e) {
+            e.preventDefault(e);
 
-            });
+            $.ajax({
+
+                url: '/inventarios/stock_inicial_mac_guardar',
+                type: "POST",
+                dataType: "JSON",
+                data: new FormData(this),
+                processData: false,
+                contentType: false,
+                //dataType: 'json',
+                success: function (data) {
+                    //console.log(data.coleccion)
+                    $('#tabla_detalle').empty()
+                            var i;
+                    for (i=0;i<=data.coleccion.length-1; i++)
+                    {
+
+                        var mac_serie=data.coleccion[i].mac_serie;
+                        var mac_serie_con_formato="";
+
+                        for(var x=0; x<mac_serie.length; x++  )
+                        {
+                            mac_serie_con_formato=mac_serie_con_formato+ mac_serie[x];
+                            if ((x%2!=0)&&(x!=(mac_serie.length-1))){
+                                mac_serie[x]
+                                mac_serie_con_formato=mac_serie_con_formato+':';
+                                // la condicion x!=(mac_serie.length-1 es para que no dibuje los dos puntitos al final de la cadena.
+                            }
+                        }
+
+                    $("#tabla_detalle").append("<tr><td>" + data.coleccion[i].cantidad + "</td><td>" + data.coleccion[i].producto.codigo_barra + "</td><td><small>" + data.coleccion[i].producto.tipo_producto.nombre + " " + data.coleccion[i].producto.marca.nombre + " " + data.coleccion[i].producto.modelo.nombre + "</small></td>" +
+                        "<td>"+mac_serie_con_formato +"</td></tr>")
+                    $('#btn_cerrar_modal').attr("disabled", true);
+                        $('#myModal2').modal('hide');
+                    }
+                }
+            })
         })
 
+
+        function carga_inventario(e) {
+            var principal=$('option:selected', e).attr('value');
+          //  alert(principal);
+
+
+            $.ajax({
+
+                url: '/inventarios/carga_stock/'+principal,
+                type: "GET",
+                dataType: "JSON",
+                //data:  new FormData(this),
+                processData: false,
+                contentType: false,
+
+                success: function (data) {
+                    //console.log(data.msg)
+                    if (data.Success===true){
+                        $('#tabla_detalle').empty()
+                        var i;
+                        for (i=0;i<=data.coleccion.length-1; i++)
+                        {
+                            var mac_serie=data.coleccion[i].mac_serie;
+                            var mac_serie_con_formato="";
+
+                            for(var x=0; x<mac_serie.length; x++  )
+                            {
+                                mac_serie_con_formato=mac_serie_con_formato+ mac_serie[x];
+                                if ((x%2!=0)&&(x!=(mac_serie.length-1))){
+                                    mac_serie[x]
+                                    mac_serie_con_formato=mac_serie_con_formato+':';
+                                    // la condicion x!=(mac_serie.length-1 es para que no dibuje los dos puntitos al final de la cadena.
+                                }
+                            }
+
+                            $("#tabla_detalle").append("<tr><td>" + data.coleccion[i].cantidad + "</td><td>" + data.coleccion[i].producto.codigo_barra + "</td><td><small>" + data.coleccion[i].producto.tipo_producto.nombre + " " + data.coleccion[i].producto.marca.nombre + " " + data.coleccion[i].producto.modelo.nombre + "</small></td>" +
+                                "<td>"+mac_serie_con_formato +"</td></tr>")
+
+                        }
+
+                    }
+                    else{
+
+                        $('#tabla_detalle').empty()
+                        $("#tabla_detalle").append("<tr><td colspan='4'><h3 class='text-danger' >" + data.coleccion+ "</h3></td>")
+
+                    }
+
+
+                },
+                error: function (data) {
+                    console.log(data)
+                    swal("Ups!", "Hubo problema lógico con base de datos!", "error");
+
+                }
+            })
+        }
     </script>
+
+
     @endsection
