@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\compra_detalle_mac;
 use App\existencia_movimiento;
 use App\mantenedor_bodega;
+use App\producto;
 use Illuminate\Http\Request;
 use App\existencia;
 use Illuminate\Support\Collection as RV_coleccion;
@@ -16,6 +17,7 @@ class existenciaController extends Controller
     public function show(){
 
         $consulta=existencia::with('bodega')->with('producto')->selectRaw("bodega_id, producto_id, sum(cantidad) as total")->groupBy('bodega_id')->groupBy('producto_id')->get();
+        //dd($consulta->count());
         if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)){
 
             $bodegas=mantenedor_bodega::query()->where('principal','!=','3')->get();
@@ -24,6 +26,7 @@ class existenciaController extends Controller
             $bodegas=mantenedor_bodega::query()->where('personal_id','=',Auth::user()->id)->where('principal','!=','3')->get();
         }
         if($consulta->count() > 0 ) {
+
             for($i=0; $i < $consulta->count(); $i++)
             {
                 $bodega = collect($consulta[$i]->bodega);
@@ -321,6 +324,39 @@ class existenciaController extends Controller
         }
         return response()
             ->json(["coleccion"=>$coleccion_detalle]);
+
+    }
+    public function busca_prducto($codigo, $bodega)
+    {
+        // dd($codigo);
+        $consulta = producto::query()->where('codigo_barra', '=', $codigo)->first();
+        if ($consulta != null) {
+
+            $tipo = collect($consulta->tipo_producto);
+            $marca = collect($consulta->marca);
+            $modelo = collect($consulta->modelo);
+            // $nomatch="";
+            $coleccion = RV_coleccion::make($consulta, $tipo, $marca, $modelo);
+            // dd($coleccion);
+            $existe=existencia::query()->where('producto_id','=',$consulta->id)->where('bodega_id','=',$bodega)->first();
+            if ($existe){
+                $mensaje=$existe->cantidad;
+                return response()
+                    ->json(["coleccion"=>$coleccion, "mensaje"=>$mensaje]);
+            }
+            else{
+                $mensaje=0;
+                return response()
+                    ->json(["coleccion"=>$coleccion, "mensaje"=>$mensaje]);
+
+            }
+
+        }
+        else{
+            $nomatch="No Existen Productos con este código";
+            return response()
+                ->json(["nomatch"=>$nomatch]);
+        }
 
     }
 

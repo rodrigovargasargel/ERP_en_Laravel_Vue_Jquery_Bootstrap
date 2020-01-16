@@ -55,6 +55,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
+                                @if($consulta != "No hay registros")
                                 @foreach($consulta as $compra)
                                 <?php
                                 $fecha1=Carbon::parse($compra->fecha);
@@ -121,6 +122,9 @@
                                         </td>
                                     </tr>
                                 @endforeach
+                                    @else
+                                    <tr><td colspan="5">{{$consulta}}</td></tr>
+                                @endif
                                 </tbody>
                                 <tfoot>
                                 <tr>

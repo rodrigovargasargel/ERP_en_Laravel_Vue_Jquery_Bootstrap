@@ -17,7 +17,7 @@ class existencias_trasladoController extends Controller
 {
     public function show(){
         $registro=existencias_traslados::query()->with('detalle')->orderBy('id','desc')->get();
-        //dd($registro->count());
+      //  dd($registro->count());
         if($registro->count() > 0 ) {
             for ($i = 0; $i < $registro->count(); $i++) {
 
@@ -33,6 +33,9 @@ class existencias_trasladoController extends Controller
 
             }
            // dd($consulta);
+        }
+        else{
+            $consulta="No hay registros";
         }
 
 

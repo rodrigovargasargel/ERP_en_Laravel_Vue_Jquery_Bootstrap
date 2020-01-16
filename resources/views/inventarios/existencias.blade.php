@@ -51,29 +51,33 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($consulta as $compra)
-                                    <tr>
+                                @if($consulta != "No hay Registros")
+                                    @foreach($consulta as $compra)
+                                        <tr>
 
-                                        <td>
-                                            <small>{{$compra->producto->codigo_barra}}</small>
-                                        </td>
-                                        <td>
-                                            <small>{{$compra->producto->tipo_producto->nombre}} {{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}</small>
-                                        </td>
-                                        <td>
-                                            <small>{{$compra->bodega->nombre}}</small>
-                                        </td>
-                                        <td>
-                                            @if($compra->producto->unico==0)
-                                                <a data-toggle="modal" data-target="#myModal"  data-id="{{$compra->producto->id}}" bodega-id="{{$compra->bodega->id}}" class="open-Modal"> <span class="label label-default"> {{$compra->total}}   <i class="fa fa-list-ul"></i></span></a>
-                                            @else
-                                                <a class="rv_movimiento" id="{{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}" name="ver_movimiento"   href="#"   data-id="{{$compra->producto->id}}" bodega-id="{{$compra->bodega->id}}" bodega-nombre="{{$compra->bodega->nombre}}" existencia="{{$compra->total}}" > <small>{{$compra->total}}</small></a>
-                                            @endif
-                                        </td>
+                                            <td>
+                                                <small>{{$compra->producto->codigo_barra}}</small>
+                                            </td>
+                                            <td>
+                                                <small>{{$compra->producto->tipo_producto->nombre}} {{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}</small>
+                                            </td>
+                                            <td>
+                                                <small>{{$compra->bodega->nombre}}</small>
+                                            </td>
+                                            <td>
+                                                @if($compra->producto->unico==0)
+                                                    <a data-toggle="modal" data-target="#myModal"  data-id="{{$compra->producto->id}}" bodega-id="{{$compra->bodega->id}}" class="open-Modal"> <span class="label label-default"> {{$compra->total}}   <i class="fa fa-list-ul"></i></span></a>
+                                                @else
+                                                    <a class="rv_movimiento" id="{{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}" name="ver_movimiento"   href="#"   data-id="{{$compra->producto->id}}" bodega-id="{{$compra->bodega->id}}" bodega-nombre="{{$compra->bodega->nombre}}" existencia="{{$compra->total}}" > <small>{{$compra->total}}</small></a>
+                                                @endif
+                                            </td>
 
 
-                                    </tr>
-                                @endforeach
+                                        </tr>
+                                    @endforeach
+                                 @else
+                                    <tr><td colspan="4">{{$consulta}}</td></tr>
+                                @endif
                                 </tbody>
                             </table>
                         </div>
@@ -227,7 +231,7 @@
                                     <div class="col-lg-9 text-center">
 
                                         <div class="m-b-sm pull-left">
-                                            <img alt="image" class="img-container" src="../storage/{{$consulta[0]->producto->path}}"
+                                            <img alt="image" class="img-container" id="imagen_producto" src="">
                                                  style="width: 130px; padding-top: 0px">
                                         </div>
                                     </div>

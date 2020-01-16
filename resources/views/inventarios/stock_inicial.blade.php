@@ -50,7 +50,7 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="form-actions">Ingrese Codigo Producto</label>
+                                        <label class="form-actions" >Ingrese Codigo Producto <span id="mensaje" class="text-danger"></span></label>
                                         <input type="text" name="codigo_producto" id="codigo_producto" class="form-control" value="{{old('codigo')}}" onblur="busca_producto(this.value)">
                                     </div>
 
@@ -125,6 +125,19 @@
                                         ?>
                                         @if($detalles != 'No hay Registros')
                                             @foreach($detalles as $detalle)
+                                                <?php
+                                                $mac_serie=  $detalle->mac_serie;
+                                                $mac_serie_con_formato="";
+                                                        for($i=0;$i<strlen($mac_serie);$i++){
+                                                                $mac_serie_con_formato=$mac_serie_con_formato."".$mac_serie[$i];
+                                                                if (($i%2!=0)&&($i!=(strlen($mac_serie)-1))){
+                                                                    //$detalle->mac_serie[$i];
+                                                                    $mac_serie_con_formato=$mac_serie_con_formato.':';
+                                                                   // la condicion x!=(mac_serie.length-1 es para que no dibuje los dos puntitos al final de la cadena.
+                                                                  }
+                                                        }
+
+                                                        ?>
                                                 <tr>
 
 
@@ -136,7 +149,7 @@
 
                                                     <td>{{$detalle->producto->codigo_barra}}</td>
                                                     <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}}</small></td>
-                                                    <td><small>{{$detalle->mac_serie}}</small></td>
+                                                    <td><small>{{$mac_serie_con_formato}}</small></td>
 
                                                 </tr>
 
@@ -199,21 +212,29 @@
         });
 
         function busca_producto(codigo){
-            //alert('hola '+codigo);
-            $.get("/inventarios/compras_detalle_busca_producto/"+codigo+"", function (response) {
+
+            var id_bodega=$('#bodega').val();
+            //alert('hola '+id_bodega);
+            $.get("/inventarios/busca_producto/"+codigo+"/"+id_bodega+"", function (response) {
 
                 if (response.nomatch === undefined){
                     //console.log(response.nomatch);
-                    $('#codigo_error').html('<div class="text text-success">'+response.coleccion.tipo_producto.nombre+' '+response.coleccion.marca.nombre+' '+response.coleccion.modelo.nombre+'</div>');
+                    $('#mensaje').html('<div class="text text-success">'+response.coleccion.tipo_producto.nombre+' '+response.coleccion.marca.nombre+' '+response.coleccion.modelo.nombre+'</div>');
                     $('#id_producto').val(response.coleccion.id)
                     $('#producto_unico').val(response.coleccion.unico)
                     $('#btn_agregar').attr("disabled", false)
-                    return false;
+
+                    if(response.mensaje != 0){
+                        $('#mensaje').html('<div class="text text-danger">['+response.coleccion.tipo_producto.nombre+' '+response.coleccion.marca.nombre+' '+response.coleccion.modelo.nombre+'] OJO, ya existen '+response.mensaje+' Unidades en esta Bodega </div>');
+                    }
+                    else
+                        return false;
                 }
                 else {
-                    alert(response.nomatch)
-                    $('#codigo_error').html('<div class="text text-danger">'+response.nomatch+'</div>');
+                    //alert(response.nomatch)
+                    $('#mensaje').html('<div class="text text-danger"><strong>'+response.nomatch+'</strong></div>');
                     $('#btn_agregar').attr("disabled", true)
+
                     return false;
                 }
 
@@ -295,6 +316,7 @@
                                 console.log(data)
                                 $('#codigo_error').html('<div class="text text-danger"> ' + data.responseJSON.errors.codigo_producto + ' ' + data.responseJSON.errors.cantidad +  '</div>');
                                 $('#btn_agregar').attr("disabled", false);
+
                                 //swal("ERROR", data.responseJSON.errors.codigo, "error");
                             }
 
@@ -422,12 +444,18 @@
                                 "<td>"+mac_serie_con_formato +"</td></tr>")
 
                         }
+                        $('#codigo_producto').val('');
+                        $('#cantidad').val('');
+                        $('#mensaje').html('');
 
                     }
                     else{
 
                         $('#tabla_detalle').empty()
                         $("#tabla_detalle").append("<tr><td colspan='4'><h3 class='text-danger' >" + data.coleccion+ "</h3></td>")
+                        $('#codigo_producto').val('');
+                        $('#cantidad').val('');
+                        $('#mensaje').html('');
 
                     }
 
@@ -436,6 +464,9 @@
                 error: function (data) {
                     console.log(data)
                     swal("Ups!", "Hubo problema lógico con base de datos!", "error");
+                    $('#codigo_producto').val('');
+                    $('#cantidad').val('');
+                    $('#mensaje').html('');
 
                 }
             })
