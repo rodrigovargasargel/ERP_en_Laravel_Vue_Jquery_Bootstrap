@@ -464,7 +464,7 @@
                 success: function (data) {
 
 
-                    console.log(data.mac.length);
+
                     var rv_html="";
                     for (var i=0; i<data.mac.length; i++){
                         var badge="";
@@ -534,6 +534,11 @@
 
 
                     console.log(data.mac.length);
+                    if (data.patch_foto != "NO")
+                        $('#imagen_producto').attr("src","../storage/"+data.patch_foto);
+                    else
+                        $('#imagen_producto').attr("src","");
+
                     var rv_html="";
                     for (var i=0; i<data.mac.length; i++){
                         var badge="";

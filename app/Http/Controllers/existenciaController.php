@@ -6,6 +6,7 @@ use App\compra_detalle_mac;
 use App\existencia_movimiento;
 use App\mantenedor_bodega;
 use App\producto;
+use App\producto_archivo;
 use Illuminate\Http\Request;
 use App\existencia;
 use Illuminate\Support\Collection as RV_coleccion;
@@ -80,12 +81,19 @@ class existenciaController extends Controller
 
     public function get_movimientos_mac($mac_serie,$bodega_id){
         $mac=existencia_movimiento::query()->with('bodega_destino')->where('mac_serie','=',$mac_serie)->where('bodega_destino_id','=',$bodega_id)->orderBy('id','desc')->get();
-
+       // dd($mac);
         if ($mac)
         {
-            // dd($mac);
+            $id_producto=$mac[0]->producto_id;
+            $patch_foto=producto_archivo::query()->where('producto_id','=',$id_producto)->first();
+            if ($patch_foto){
+                $patch_foto=$patch_foto->path;
+            }else{
+                $patch_foto="NO";
+            }
+            //dd($patch_foto);
             return response()
-                ->json(["mac"=>$mac]);
+                ->json(["mac"=>$mac, "patch_foto"=>$patch_foto]);
 
         }
         else{
