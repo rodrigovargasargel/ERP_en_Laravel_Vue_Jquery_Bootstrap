@@ -6,7 +6,7 @@
                     <a data-toggle="dropdown" class="dropdown-toggle" href="#">
                         <span class="clear">
                             <span class="block m-t-xs">
-                                <strong class="font-bold"><i class="fa fa-user-circle-o"></i> {{@Auth::user()->nombre}} {{@Auth::user()->tipo_usuario}}</strong>
+                                <strong class="font-bold"><i class="fa fa-user-circle-o"></i> {{@Auth::user()->nombre}} </strong>
                             </span> <span class="text-muted text-xs block"><i class="fa fa-arrow-circle-o-down"></i> <b class="caret"></b></span>
                         </span>
                     </a>
@@ -41,35 +41,39 @@
                         </li>
                     </ul>
                 </li>
+            @endif
                 <li>
                     <a href="#" title="Mantenedores"><i class="fa fa-gears"></i> <span class="nav-label">MANTENEDORES</span> <span class="fa arrow"></span></a>
                     <ul class="nav nav-second-level collapse">
-                        <li>
-                            <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-archive"> Bodegas</i> <span class="nav-label"></span> </a>
-                        </li>
-                        <li>
-                            <a href="{{ url('/mantenedores/costos') }}"><i class="fa fa-dollar"> Costos</i> <span class="nav-label"></span> </a>
-                        </li>
-                        <li>
-                            <a href="{{ url('/mantenedores/sites') }}"><i class="fa fa-map-marker"> Estaciones</i> <span class="nav-label"> </span> </a>
-                        </li>
+                        @if (@Auth::user()->tipo_usuario ==1)
+                            <li>
+                                <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-archive"> Bodegas</i> <span class="nav-label"></span> </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('/mantenedores/costos') }}"><i class="fa fa-dollar"> Costos</i> <span class="nav-label"></span> </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('/mantenedores/sites') }}"><i class="fa fa-map-marker"> Estaciones</i> <span class="nav-label"> </span> </a>
+                            </li>
 
-                        <li>
-                            <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-th-list"> Marcas</i> <span class="nav-label"></span> </a>
-                        </li>
-                        <li>
-                            <a href="{{ url('/mantenedores/modelos') }}"><i class="fa fa-share-alt"> Modelos</i> <span class="nav-label"></span> </a>
-                        </li>
-                        <li>
-                            <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"> Proveedores</i> <span class="nav-label"></span> </a>
-                        </li>
 
-                        <li>
-                            <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"> Equipos</i> <span class="nav-label"></span> </a>
-                        </li>
+                            <li>
+                                <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"> Proveedores</i> <span class="nav-label"></span> </a>
+                            </li>
+                        @endif
+                            <li>
+                                <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-th-list"> Marcas</i> <span class="nav-label"></span> </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('/mantenedores/modelos') }}"><i class="fa fa-share-alt"> Modelos</i> <span class="nav-label"></span> </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"> Equipos</i> <span class="nav-label"></span> </a>
+                            </li>
                     </ul>
                 </li>
-            @endif
+
 
             <li>
                 <a href="#" title="Inventarios"><i class="fa fa-barcode"></i> <span class="nav-label">INVENTARIOS</span> <span class="fa arrow"></span></a>
