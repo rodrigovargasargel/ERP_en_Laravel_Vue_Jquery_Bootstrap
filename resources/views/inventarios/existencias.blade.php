@@ -231,7 +231,7 @@
                                     <div class="col-lg-9 text-center">
 
                                         <div class="m-b-sm pull-left">
-                                            <img alt="image" class="img-container" id="imagen_producto" src="">
+                                            <img alt="image" class="img-container" id="imagen_producto" src=""
                                                  style="width: 130px; padding-top: 0px">
                                         </div>
                                     </div>

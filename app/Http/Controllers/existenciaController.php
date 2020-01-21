@@ -113,7 +113,7 @@ class existenciaController extends Controller
         try {
 
                     $id_mov = DB::table('existencias_movimientos')->insertGetId(
-                        ['fecha' => $hoy, 'e_s' => 'a','producto_id' => $request->fproducto_id, 'mac_serie' => '0','cantidad' =>  $request->stock, 'bodega_origen_id' => 0,'bodega_destino_id' => $request->fbodega_id, 'num_doc' => 0,'tipo_doc' =>0 , 'tipo_movimiento' => 'Ajuste Inv','responsable' => 0,'obs' => $request->obs]
+                        ['fecha' => $hoy, 'e_s' => 'a','producto_id' => $request->fproducto_id, 'mac_serie' => '0','cantidad' =>  $request->stock, 'bodega_origen_id' => 0,'bodega_destino_id' => $request->fbodega_id, 'num_doc' => 0,'tipo_doc' =>0 , 'tipo_movimiento' => 'Ajuste Inv','responsable' => @Auth::user()->id,'obs' => $request->obs]
                     );
 
 
@@ -165,7 +165,7 @@ class existenciaController extends Controller
 
             // RV DICE: primero la salida BODEGA ORIGEN
             $id_mov = DB::table('existencias_movimientos')->insertGetId(
-                ['fecha' => $hoy, 'e_s' => 's','producto_id' => $request->ftproducto_id, 'mac_serie' => '0','cantidad' =>  $request->stock, 'bodega_origen_id' => $request->bodega_destino,'bodega_destino_id' => $request->ftbodega_origen , 'num_doc' => 0,'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => 0,'obs' => $request->obs]
+                ['fecha' => $hoy, 'e_s' => 's','producto_id' => $request->ftproducto_id, 'mac_serie' => '0','cantidad' =>  $request->stock, 'bodega_origen_id' => $request->bodega_destino,'bodega_destino_id' => $request->ftbodega_origen , 'num_doc' => 0,'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => @Auth::user()->id,'obs' => $request->obs]
             );
 
 
@@ -182,7 +182,7 @@ class existenciaController extends Controller
 
             // RV DICE: AHORA la entrada BODEGA DESTINO
             $id_mov = DB::table('existencias_movimientos')->insertGetId(
-                ['fecha' => $hoy, 'e_s' => 'e','producto_id' => $request->ftproducto_id, 'mac_serie' => '0','cantidad' =>  $request->stock, 'bodega_origen_id' => $request->ftbodega_origen,'bodega_destino_id' => $request->bodega_destino, 'num_doc' => 0,'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => 0,'obs' => $request->obs]
+                ['fecha' => $hoy, 'e_s' => 'e','producto_id' => $request->ftproducto_id, 'mac_serie' => '0','cantidad' =>  $request->stock, 'bodega_origen_id' => $request->ftbodega_origen,'bodega_destino_id' => $request->bodega_destino, 'num_doc' => 0,'tipo_doc' =>0 , 'tipo_movimiento' => 'Traslado','responsable' => @Auth::user()->id,'obs' => $request->obs]
             );
 
 
@@ -248,6 +248,7 @@ class existenciaController extends Controller
     }
 
     public function stok_inicial_guardar(Request $request){
+        $hoy = date('Y-m-d H:i:s');
         $request->validate([
             'codigo_producto'=>'required',
             'cantidad'=>'required|integer|between:1,999',
@@ -255,7 +256,7 @@ class existenciaController extends Controller
 
         ]);
 
-        $total=$request->precio*$request->cantidad;
+        //$total=$request->precio*$request->cantidad;
         $sql=new existencia();
         $sql->bodega_id=$request->bodega;
         $sql->producto_id=$request->id_producto;
@@ -266,6 +267,22 @@ class existenciaController extends Controller
 
         if ($sql->save())
         {
+
+            // RV DICE: AHORA la entrada en tabla moviiento
+            DB::beginTransaction();
+
+            try {
+                $id_mov = DB::table('existencias_movimientos')->insertGetId(
+                    ['fecha' => $hoy, 'e_s' => 'e', 'producto_id' => $request->id_producto, 'mac_serie' => '0', 'cantidad' => $request->cantidad, 'bodega_origen_id' => $request->bodega, 'bodega_destino_id' => $request->bodega, 'num_doc' => 0, 'tipo_doc' => 0, 'tipo_movimiento' => 'Ajuste', 'responsable' => @Auth::user()->id, 'obs' => 'Ajuste Stock Inicial']
+                );
+                DB::commit();
+            } catch (\Throwable $e) {
+                DB::rollback();
+                //throw $e;
+                return response()
+                    ->json(["error"=>true, 'coleccion'=>$e]);
+            }
+
             $id_detalle=$sql->id;
 
             $consulta = existencia::query()->where('id', '=', $id_detalle)->first();
@@ -287,6 +304,7 @@ class existenciaController extends Controller
     }
 
     public function stock_inicial_mac_guardar(Request $request){
+        $hoy = date('Y-m-d H:i:s');
         //  dd($request);
         $cantidad=$request->cantidad;
 
@@ -300,6 +318,22 @@ class existenciaController extends Controller
             $sql->estado=0;
             $sql->mac_serie=$request->input('MAC'.$i);
             $sql->save();
+
+            // RV DICE: AHORA la entrada en tabla moviiento
+            DB::beginTransaction();
+
+            try {
+                $id_mov = DB::table('existencias_movimientos')->insertGetId(
+                    ['fecha' => $hoy, 'e_s' => 'e', 'producto_id' => $request->producto_id, 'mac_serie' => $request->input('MAC'.$i), 'cantidad' => 1, 'bodega_origen_id' => $request->bodega_id, 'bodega_destino_id' => $request->bodega_id, 'num_doc' => 0, 'tipo_doc' => 0, 'tipo_movimiento' => 'Ajuste', 'responsable' => @Auth::user()->id, 'obs' => 'Ajuste Stock Inicial']
+                );
+                DB::commit();
+            } catch (\Throwable $e) {
+                DB::rollback();
+                //throw $e;
+                return response()
+                    ->json(["error"=>true, 'coleccion'=>$e]);
+            }
+
         }
 
         $consulta=existencia::with('producto')->where("bodega_id","=",$request->bodega_id)->orderBy('id','desc')->get();

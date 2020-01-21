@@ -93,7 +93,7 @@
                     }
                     else{
 
-                        swal("Ups!", "Hubo problema lógico con base de datos!", "error");
+                        swal("Ups!", "Hubo problema lógico con base de datos "  + data.coleccion, "error");
                     }
 
 

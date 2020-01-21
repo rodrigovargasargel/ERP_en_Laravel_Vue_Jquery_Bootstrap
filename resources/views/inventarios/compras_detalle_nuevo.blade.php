@@ -67,7 +67,7 @@
                                         <div class="form-group">
                                             <label>Código ó Codigo de Barra</label>
                                             <div class="input-group">
-                                                <input type="number" name="codigo" id="codigo" class="form-control" value="{{old('codigo')}}" onblur="busca_producto(this.value)">
+                                                <input type="text" name="codigo" id="codigo" class="form-control" value="{{old('codigo')}}" onblur="busca_producto(this.value)">
                                                 <span class="input-group-btn">
                                                     <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">
                                                     <i class="fa fa-search"></i>

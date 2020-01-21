@@ -22,15 +22,21 @@ class existencias_trasladoController extends Controller
             for ($i = 0; $i < $registro->count(); $i++) {
 
                 $detalle = collect($registro[$i]->detalle);
-                for($j=0; $j<$detalle->count();$j++){
-                    $producto = collect($registro[$i]->detalle[$j]->producto);
-                    $tipo = collect($registro[$i]->detalle[$j]->producto->tipo_producto);
-                    $marca = collect($registro[$i]->detalle[$j]->producto->marca);
-                    $modelo = collect($registro[$i]->detalle[$j]->producto->modelo);
-                    $consulta = RV_coleccion2::make($registro,$detalle,$producto,$tipo,$marca,$modelo);
+                if ($detalle->count() >0){
+
+
+                    for($j=0; $j<$detalle->count();$j++){
+                        $producto = collect($registro[$i]->detalle[$j]->producto);
+                        $tipo = collect($registro[$i]->detalle[$j]->producto->tipo_producto);
+                        $marca = collect($registro[$i]->detalle[$j]->producto->marca);
+                        $modelo = collect($registro[$i]->detalle[$j]->producto->modelo);
+                        $consulta = RV_coleccion2::make($registro,$detalle,$producto,$tipo,$marca,$modelo);
+                    }
+
                 }
-
-
+                else{
+                    $consulta=$registro;
+                }
             }
            // dd($consulta);
         }
