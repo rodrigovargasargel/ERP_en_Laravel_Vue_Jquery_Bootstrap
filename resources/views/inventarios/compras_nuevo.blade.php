@@ -47,10 +47,7 @@
                             <form name="frmCompra" method="post" action="{{ url('inventarios/compras_guardar') }}">
                                 {{csrf_field()}}
 
-
-
                                                     <div class="col-lg-6">
-
 
                                                                 <div class="form-group">
                                                                     <label>Tipo de Documento</label>

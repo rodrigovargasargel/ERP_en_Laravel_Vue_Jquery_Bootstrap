@@ -16,7 +16,7 @@ class productoController extends Controller
 {
     public function show()
     {
-        $consulta=producto::all();
+        $consulta=producto::query()->orderBy('id','desc')->get();
        // dd($consulta->proveedor->nombre);
       //  dd($consulta);
         return view('mantenedores.productos.productos', ['consulta'=>$consulta]);

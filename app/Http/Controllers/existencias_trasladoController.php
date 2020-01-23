@@ -320,17 +320,42 @@ class existencias_trasladoController extends Controller
     }
 
     public function entrega_equipo(){
+
+        $coleccion_detalle="";
         if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)){
 
             $bodegas=mantenedor_bodega::query()->where('principal','!=','3')->get();
         }
         else{
             $bodegas=mantenedor_bodega::query()->where('personal_id','=',Auth::user()->id)->where('principal','!=','3')->get();
+
         }
+            //*** CARGA INVENTARIOS ***** //
+                $consulta=existencia::with('producto')->where("bodega_id","=",$bodegas[0]->id)->orderBy('id','desc')->get();
+                //dd($stock);
+                if($consulta->count() > 0 ) {
+
+                    for($i=0; $i < $consulta->count(); $i++)
+                    {
+
+                        $producto = collect($consulta[$i]->producto);
+                        $tipo = collect($consulta[$i]->producto->tipo_producto);
+                        $marca = collect($consulta[$i]->producto->marca);
+                        $modelo = collect($consulta[$i]->producto->modelo);
+                        //  $mac=collect($consulta[$i]->producto->detalle_mac);
+                        $coleccion_detalle = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo);
+
+                    }
+
+                }
+                else{
+
+                    $coleccion_detalle='No hay Productos en esta bodega';
+                }
 
         $bodegas2=mantenedor_bodega::query()->where('principal','!=','3')->get();
 
-        return view('inventarios.entrega_equipos',['bodega_origen'=>$bodegas,'bodega_destino'=>$bodegas2]);
+        return view('inventarios.entrega_equipos',['bodega_origen'=>$bodegas,'bodega_destino'=>$bodegas2, 'existencias'=>$coleccion_detalle]);
 
     }
 

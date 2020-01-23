@@ -125,7 +125,7 @@
 
         $( document ).on( "idle.idleTimer", function(event, elem, obj){
             swal({
-                    title: "¡SU SESIÓN HA CADUCADO!",
+                    title: "¡TU SESIÓN HA CADUCADO!",
                     text: "Ya ha pasado mas de una hora, tendrás que volver al logIn!",
                     type: "warning",
                     showCancelButton: false,
