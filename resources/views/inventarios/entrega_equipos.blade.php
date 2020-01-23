@@ -65,10 +65,10 @@
 
                                                     <label class="form-actions">Equipos para Entrega: </label>
                                                     @if($existencias != 'No hay Productos en esta bodega')
+                                                        <form name="frmEntrega" id="frmEntrega" method="post" class="">
+                                                            <div class="col-lg-12 table-responsive">
 
-                                                        <div class="col-lg-12 table-responsive">
-
-                                                            <table class=" table table-stripped  table-bordered " >
+                                                                <table class=" table table-stripped  table-bordered " >
                                                                 <thead>
                                                                 <tr>
 
@@ -109,7 +109,7 @@
                                                                                 <td ><span  class="badge badge-success"> {{$detalle->cantidad}}</span></td>
                                                                             @endif
                                                                              -->
-                                                                            <td ><input type="checkbox" name="check<?php echo $contador; ?>" id="check<?php echo $contador; ?>"> </td>
+                                                                            <td ><input type="checkbox" class="js-switch_3" name="check<?php echo $contador; ?>" id="check<?php echo $contador; ?>" value="{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}"> </td>
                                                                             <td>{{$detalle->producto->codigo_barra}}</td>
                                                                             <td><small>{{$mac_serie_con_formato}}</small></td>
                                                                             <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}}</small></td>
@@ -128,8 +128,11 @@
                                                                 </tr>
                                                                 </tfoot>
                                                             </table>
-
-                                                        </div>
+                                                                <div class="form-group">
+                                                                    <button class="ladda-button btn btn-primary" data-style="expand-right" >Entregar</button>
+                                                                </div>
+                                                            </div>
+                                                        </form>
                                                 </div>
 
                                                     @endif
@@ -146,6 +149,36 @@
  @endsection
 @section('mijava')
     <script>
+
+        //var elem_3 = document.querySelector('.js-switch_3');
+        //var switchery_3 = new Switchery(elem_3, { color: '#1AB394' });
+
+        var elems = Array.prototype.slice.call(document.querySelectorAll('.js-switch_3'));
+
+        elems.forEach(function(html) {
+            var switchery = new Switchery(html, { color: '#7c8bc7', jackColor: '#1ab394', size:'small' });
+        });
+
+        $(document).ready(function (){
+
+            var l = $( '.ladda-button' ).ladda();
+
+            l.click(function(){
+
+                // Start loading
+                l.ladda( 'start' );
+               // alert('');
+                // Timeout example
+                // Do something in backend and then stop ladda
+                setTimeout(function(){
+                    l.ladda('stop');
+                },12000)
+
+
+            });
+
+        });
+
         function carga_stock(e) {
             var principal=$('option:selected', e).attr('value');
             // alert(principal);
@@ -180,10 +213,17 @@
                                 }
                             }
 
-                            $("#tabla_detalle").append("<tr><td><input type='checkbox' name='check"+i+"' id='chec"+i+"'</td><td>" + data.coleccion[i].producto.codigo_barra + "</td>" +
+                            $("#tabla_detalle").append("<tr><td><input type='checkbox' class='js-switch_3' name='check"+i+"' id='check"+i+"'  value='"+data.coleccion[i].id+"-"+data.coleccion[i].producto_id+"-"+data.coleccion[i].mac_serie+"' ></td>" +
+                                "<td>" + data.coleccion[i].producto.codigo_barra + "</td>" +
                                 "<td>"+mac_serie_con_formato +"</td><td><small>" + data.coleccion[i].producto.tipo_producto.nombre + " " + data.coleccion[i].producto.marca.nombre + " " + data.coleccion[i].producto.modelo.nombre + "</small></td></tr>")
 
                         }
+
+                        var elems = Array.prototype.slice.call(document.querySelectorAll('.js-switch_3'));
+
+                        elems.forEach(function(html) {
+                            var switchery = new Switchery(html, { color: '#7c8bc7', jackColor: '#1ab394', size:'small' });
+                        });
 
                     }
                     else{
@@ -201,5 +241,7 @@
                 }
             })
         }
+
+
     </script>
  @endsection

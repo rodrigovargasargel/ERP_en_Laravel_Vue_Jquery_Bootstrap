@@ -28,12 +28,15 @@
     <link href="{!! asset('css/plugins/footable/footable.core.css') !!}" rel="stylesheet"> <!-- tabla con despliegue de detalle se usa en modulo de compras para ver las MAC de los routers q se compran, tambie esta en traslados.-->
     <link href="{!! asset('css/plugins/ladda/ladda-themeless.min.css') !!}" rel="stylesheet"> <!--boton spinner-->
     <link href="{!! asset('css/plugins/toastr/toastr.min.css') !!}" rel="stylesheet"> <!-- spinners-->
+    <link href="{!! asset('css/plugins/switchery/switchery.css') !!}" rel="stylesheet">
 
 
     <link rel="stylesheet" href="{!! asset('css/vendor.css') !!}" />
     <link rel="stylesheet" href="{!! asset('css/app.css') !!}" />
     <link href="{!! asset('css/animate.css') !!}" rel="stylesheet">
     <link href="{!! asset('css/style.css') !!}" rel="stylesheet">
+
+
 
 </head>
 <body class="md-skin body-small">
@@ -105,6 +108,9 @@
   <!-- Custom and plugin javascript -->
   <script src="{!! asset('js/inspinia.js') !!}"></script>
   <script src="{!! asset('js/plugins/pace/pace.min.js') !!}"></script>
+
+  <!-- switchery -->
+  <script src="{!! asset('js/plugins/switchery/switchery.js') !!}"></script>
 
 
 
