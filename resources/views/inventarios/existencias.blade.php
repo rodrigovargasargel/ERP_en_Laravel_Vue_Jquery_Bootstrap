@@ -66,7 +66,7 @@
                                             </td>
                                             <td>
                                                 @if($compra->producto->unico==0)
-                                                    <a data-toggle="modal" data-target="#myModal"  data-id="{{$compra->producto->id}}" bodega-id="{{$compra->bodega->id}}" class="open-Modal"> <span class="label label-default"> {{$compra->total}}   <i class="fa fa-list-ul"></i></span></a>
+                                                    <a data-toggle="modal" data-target="#myModal" nombre_producto="{{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}"  data-id="{{$compra->producto->id}}" bodega-id="{{$compra->bodega->id}}" class="open-Modal"> <span class="label label-default"> {{$compra->total}}   <i class="fa fa-list-ul"></i></span></a>
                                                 @else
                                                     <a class="rv_movimiento" id="{{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}" name="ver_movimiento"   href="#"   data-id="{{$compra->producto->id}}" bodega-id="{{$compra->bodega->id}}" bodega-nombre="{{$compra->bodega->nombre}}" existencia="{{$compra->total}}" > <small>{{$compra->total}}</small></a>
                                                 @endif
@@ -228,18 +228,18 @@
                         <div class="tab-content">
                             <div id="contact-1" class="tab-pane active">
                                 <div class="row m-b-lg">
-                                    <div class="col-lg-9 text-center">
+                                    <div class=" text-center">
 
                                         <div class="m-b-sm pull-left">
                                             <img alt="image" class="img-container" id="imagen_producto" src=""
                                                  style="width: 130px; padding-top: 0px">
                                         </div>
                                     </div>
-                                    <div class="col-lg-3">
+                                    <!--<div class="col-lg-3">
                                         <a id="btn_traslado" data-toggle="modal" data-target="#myModal3"  data-id="" bodega-id="" class="open-Modal3 btn btn-primary btn-sm btn-block " title="Traslado"><i class="fa fa-exchange"></i></a>
                                         <hr>
                                         <a id="btn_ajuste" data-toggle="modal" data-target="#myModal2"  data-id="" bodega-id="" class="open-Modal2 btn btn-primary btn-sm btn-block " title="Ajuste Stock"> <i class="fa fa-wrench"></i> </a>
-                                    </div>
+                                    </div>-->
                                 </div>
                                 <div class="full-height-scroll" style="padding: 1px;">
                                     <div id="client-details">
@@ -294,6 +294,7 @@
             $('#rv_panel').children('.ibox-content').toggleClass('sk-loading');
             var producto_id = $(this).data('id');
             var bodega_id=$(this).attr('bodega-id');
+            var nombre_producto=$(this).attr('nombre_producto');
             //console.log('bidega: '+bodega);
             var html='hola';
 
@@ -328,11 +329,11 @@
                             }
 
                         if (i===0)
-                            rv_html='  <strong>MAC disponibles</strong><ul class="list-group clear-list"><li class="list-group-item fist-item"><span>'+parseInt(i+1)+' </span>)' +
-                                ' <a class="" onclick="carga_historia(this)" id="'+data.mac[i].mac_serie+'" mac_serie="'+data.mac[i].mac_serie+'" name="ver_movimiento"   href="#"   data-id="'+data.mac[i].producto_id+'" bodega-id="'+data.mac[i].bodega_id+'" bodega-nombre="'+data.mac[i].bodega.nombre+'" existencia="1" class="open-Modal"> <small>' +mac_serie_con_formato+ '</small></a> </li>';
+                            rv_html='  <strong>MAC disponibles de  '+nombre_producto+'</strong><ul class="list-group clear-list"><li class="list-group-item fist-item"><span>'+parseInt(i+1)+' </span>)' +
+                                ' <a class="" onclick="carga_historia(this)" id="'+data.mac[i].mac_serie+'" mac_serie="'+data.mac[i].mac_serie+'" name="ver_movimiento"   href="#" nombre_producto="'+nombre_producto+'"   data-id="'+data.mac[i].producto_id+'" bodega-id="'+data.mac[i].bodega_id+'" bodega-nombre="'+data.mac[i].bodega.nombre+'" existencia="1" class="open-Modal"> <small>' +mac_serie_con_formato+ '</small></a> </li>';
                         else
                             rv_html=rv_html + '<ul class="list-group clear-list"><li class="list-group-item fist-item"><span>'+parseInt(i+1)+' </span>)' +
-                                ' <a class="" onclick="carga_historia(this)" id="'+data.mac[i].mac_serie+'" mac_serie="'+data.mac[i].mac_serie+'" name="ver_movimiento"   href="#"   data-id="'+data.mac[i].producto_id+'" bodega-id="'+data.mac[i].bodega_id+'" bodega-nombre="'+data.mac[i].bodega.nombre+'" existencia="1" class="open-Modal"> <small>' +mac_serie_con_formato+ '</small></a> </li>';
+                                ' <a class="" onclick="carga_historia(this)" id="'+data.mac[i].mac_serie+'" mac_serie="'+data.mac[i].mac_serie+'" name="ver_movimiento"   href="#"  nombre_producto="'+nombre_producto+'"  data-id="'+data.mac[i].producto_id+'" bodega-id="'+data.mac[i].bodega_id+'" bodega-nombre="'+data.mac[i].bodega.nombre+'" existencia="1" class="open-Modal"> <small>' +mac_serie_con_formato+ '</small></a> </li>';
                     }
 
                     $('#mac').html(rv_html);
@@ -503,14 +504,28 @@
         function carga_historia(e) {
            //alert('hihih');
             var dis=e;
+            var rvmac=dis.id;
             var producto_id = $(e).data('id');
+            var mac_serie_con_formato="";
             //alert('popo' + producto_id);
             var mac_serie=$(e).attr('mac_serie');
             var bodega_id=$(e).attr('bodega-id');
             var bodega_nombre=$(e).attr('bodega-nombre');
             var existencia=$(e).attr('existencia');
+            var nombre_producto=$(e).attr('nombre_producto');
+
+            for(var x=0; x<rvmac.length; x++  )
+            {
+                mac_serie_con_formato=mac_serie_con_formato+ rvmac[x];
+                if ((x%2!=0)&&(x!=(rvmac.length-1))){
+                    rvmac[x]
+                    mac_serie_con_formato=mac_serie_con_formato+':';
+                    // la condicion x!=(mac_serie.length-1 es para que no dibuje los dos puntitos al final de la cadena.
+                }
+            }
+
             //console.log('hola'+dis.id);
-            $('#titulo_movimiento').html(dis.id + ': <strong class="text-success">'+ existencia+'  Unid.</strong> <br><small>'+bodega_nombre+'</small>');
+            $('#titulo_movimiento').html('<strong class="text-success">'+ nombre_producto+'  </strong> <br>'+mac_serie_con_formato+'<br><small>Ubicacion: '+bodega_nombre+'</small>');
             $('#titulo_movimiento').attr('producto_nombre',dis.id);
             $('#titulo_movimiento').attr('producto_id',producto_id);
             $('#titulo_movimiento').attr('bodega_id',bodega_id);

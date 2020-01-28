@@ -129,7 +129,7 @@
                                                                 </tfoot>
                                                             </table>
                                                                 <div class="form-group">
-                                                                    <button class="ladda-button btn btn-primary" data-style="expand-right" >Entregar</button>
+                                                                    <button class="ladda-button btn btn-primary" data-style="expand-right" name="btn_entregar" id="btn_entregar" >Entregar</button>
                                                                 </div>
                                                             </div>
                                                         </form>
@@ -225,10 +225,14 @@
                             var switchery = new Switchery(html, { color: '#7c8bc7', jackColor: '#1ab394', size:'small' });
                         });
 
+                        $('#btn_entregar').attr("disabled", false);
+
+
                     }
                     else{
                         $('#tabla_detalle').empty();
                         $('#tabla_detalle').html("<h5 class='text-danger'>"+data.coleccion+"</h5>");
+                        $('#btn_entregar').attr("disabled", true);
 
                     }
 
@@ -237,7 +241,8 @@
                 error: function (data) {
                     console.log(data)
                     swal("Ups!", "Hubo problema lógico con base de datos!", "error");
-
+                    swal(7
+                    )
                 }
             })
         }
