@@ -9,8 +9,8 @@
     ?>
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-10">
-            <h2><img src="{!! asset('img/logo_ico.png') !!}"> Teledata ERP</h2>
-            <ol class="breadcrumb">
+            <h2><img src="{!! asset('img/logo_ico.png') !!}"> Entrega de Equipos</h2>
+            <!--<ol class="breadcrumb">
                 <li>
                     <a href="index.html">Home</a>
                 </li>
@@ -26,7 +26,7 @@
             <div class="head-list" style="padding: 10px;">
 
             </div>
-        </div>
+        </div>-->
     </div>
     <div class="wrapper wrapper-content animated fadeInRight">
         <div class="row">
@@ -72,7 +72,7 @@
                                                                 <thead>
                                                                 <tr>
 
-                                                                    <th data-toggle="true">Sel</th>
+                                                                    <th data-toggle="true">Elije</th>
                                                                     <th>Codigo</th>
                                                                     <th>MAC-Serie</th>
                                                                     <th>Descripción</th>

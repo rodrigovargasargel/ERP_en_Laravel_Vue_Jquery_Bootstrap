@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\compra_detalle_mac;
 use App\existencia_movimiento;
+use App\Http\Requests\carga_stockRequest;
 use App\mantenedor_bodega;
 use App\producto;
 use App\producto_archivo;
@@ -311,10 +312,14 @@ class existenciaController extends Controller
 
     }
 
-    public function stock_inicial_mac_guardar(Request $request){
+    public function stock_inicial_mac_guardar(carga_stockRequest  $request){
+
+
+
+
         $hoy = date('Y-m-d H:i:s');
         //  dd($request);
-        $cantidad=$request->cantidad;
+        $cantidad=$request->cantidad2;
 
 
         for ($i=0; $i< $cantidad; $i++){

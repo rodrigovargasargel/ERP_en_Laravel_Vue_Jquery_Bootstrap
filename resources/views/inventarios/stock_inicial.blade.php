@@ -261,19 +261,19 @@
                             //alert(i);
                             if (i === 0) {
                                 html = '<div class="form-group">';
-                                html = html + '<div class="col-lg-2">MAC ' + (parseInt(i) + 1) + '</div><div class="col-lg-10"> <input type="text" name="MAC' + i + '" id="MAC' + i + '" value="" class="form-control" required ></div>';
+                                html = html + '<div class="col-lg-2" id="label_mac_serie' + i + '">MAC-SERIE ' + (parseInt(i) ) + '</div><div class="col-lg-10"> <input type="text" name="mac_serie' + i + '" id="mac_serie' + i + '" value="" class="form-control" required onblur="busca_repetido(this)" ></div>';
                                 html = html + '</div>';
                             }
                             else {
                                 html = html + '<div class="form-group">';
-                                html = html + '<div class="col-lg-2">MAC ' + (parseInt(i) + 1) + '</div><div class="col-lg-10"> <input type="text" name="MAC' + i + '"  id="MAC' + i + '" value="" class="form-control" required ></div>';
+                                html = html + '<div class="col-lg-2" id="label_mac_serie' + i + '">MAC-SERIE ' + (parseInt(i) ) + '</div><div class="col-lg-10"> <input type="text" name="mac_serie' + i + '"  id="mac_serie' + i + '" value="" class="form-control" required onblur="busca_repetido(this)" ></div>';
                                 html = html + '</div>';
                             }
                         }
 
                         html = html + '<input type="hidden" name="producto_id" id="producto_id" value="' + $('#id_producto').val() + '"   >';
                         html = html + '<input type="hidden" name="bodega_id" id="bodega_id" value="' + $('#bodega').val() + '"   >';
-                        html = html + '<input type="hidden" name="cantidad" id="cantidad" value="' + $('#cantidad').val() + '"   >';
+                        html = html + '<input type="hidden" name="cantidad2" id="cantidad2" value="' + $('#cantidad').val() + '"   >';
 
 
                         $('#bodymac').html(html);
@@ -401,6 +401,34 @@
                     $('#btn_cerrar_modal').attr("disabled", true);
                         $('#myModal2').modal('hide');
                     }
+                },
+                error: function (data) {
+                    var msg="";
+                 //   console.log(data.responseJSON.errors.key);
+                    var length=0;
+                    Object.keys(data.responseJSON.errors).forEach(function(key) {
+                        //var myJSON = JSON.stringify(data.responseJSON.errors);
+                        var keys = Object.keys(data.responseJSON.errors);
+                        var campo=keys[length];
+                        $('#'+campo).css('border-color','#ff0000');
+                        $('#label_'+campo).html("<label class='text-danger'>"+data.responseJSON.errors[key]+"</label>");
+                        console.log(keys[length]);
+                       // alert(myJSON + '-'+keys[0]);
+                      //  console.log(data.responseJSON.errors);
+                        msg=msg+ data.responseJSON.errors[key];
+                        //$('#mac_serie'+length).css('border-color','#909');
+                        //alert($('#mac_serie'+key).val());
+                        length++;
+                    });
+                    //alert(length);
+
+
+                    var i;
+                   // alert(data.responseJSON);
+                  //  for (i=0;i<=data.message.errors.length;i++)
+                   swal("Cometiste un Error!", msg, "error");
+
+
                 }
             })
         })
@@ -463,13 +491,40 @@
                 },
                 error: function (data) {
                     console.log(data)
-                    swal("Ups!", "Hubo problema lógico con base de datos!", "error");
+                    swal("Ups!", "Hubo un problema en la Base de Datos", "error");
                     $('#codigo_producto').val('');
                     $('#cantidad').val('');
                     $('#mensaje').html('');
 
                 }
             })
+        }
+        function busca_repetido(r) {
+            $("#btn_mac").attr("disabled", false);
+            $('#'+r.id).css('border-color','#ffffff');
+           var i;
+           var cant=$("#cantidad2").val();
+           if($('#'+r.id).val() !="")
+           {
+           // alert(r);
+            //alert(cant);
+                for(i=0; i<cant;i++){
+                    if (r.value===$('#mac_serie'+i).val()){
+                        if (r.name !=$('#mac_serie'+i).attr('name'))
+                        {
+                        //$('#mac_serie'+i).css('border-color','#ff0000');
+                        $('#'+r.id).css('border-color','#ff0000');
+                        $("#btn_mac").attr("disabled", true);
+                        swal("Cometiste un Error!", 'La MAC-SEIRE ingresada está repetida', "error");
+                        }
+                        else{
+                          //  $("#btn_mac").attr("disabled", false);
+                          //  $('#'+r.id).css('border-color','#ffffff');
+                        }
+                    }
+                }
+           }
+
         }
     </script>
 
