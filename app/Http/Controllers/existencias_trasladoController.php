@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Cliente;
 use App\existencia;
 use App\existencias_traslado_detalle;
 use App\existencias_traslados;
 use App\mantenedor_bodega;
+use App\personaempresa;
 use App\producto;
+use App\servicio;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Collection as RV_coleccion;
@@ -321,15 +324,20 @@ class existencias_trasladoController extends Controller
 
     public function entrega_equipo(){
 
+
+
         $coleccion_detalle="";
         if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)){
 
-            $bodegas=mantenedor_bodega::query()->where('principal','!=','3')->get();
+            $bodegas=mantenedor_bodega::query()->where('principal','!=','3')->where('principal','!=','4')->get(); // 4 = cliente, 3 = rma y transicion
         }
         else{
-            $bodegas=mantenedor_bodega::query()->where('personal_id','=',Auth::user()->id)->where('principal','!=','3')->get();
+            // 4 = cliente, 3 = rma y transicion
+            $bodegas=mantenedor_bodega::query()->where('personal_id','=',Auth::user()->id)->where('principal','!=','3')->where('principal','!=','4')->get();
 
         }
+        $cliente=Cliente::query()->orderBy('nombre','asc')->get();
+        //dd($cliente);
             //*** CARGA INVENTARIOS ***** //
                 $consulta=existencia::with('producto')->where("bodega_id","=",$bodegas[0]->id)->orderBy('id','desc')->get();
                 //dd($stock);
@@ -352,10 +360,10 @@ class existencias_trasladoController extends Controller
 
                     $coleccion_detalle='No hay Productos en esta bodega';
                 }
+        // 0 = central, 3 = rma y transicion, 2 = tecnico
+        $bodegas2=mantenedor_bodega::query()->where('principal','!=','3')->where('principal','!=','0')->where('principal','!=','2')->get();
 
-        $bodegas2=mantenedor_bodega::query()->where('principal','!=','3')->get();
-
-        return view('inventarios.entrega_equipos',['bodega_origen'=>$bodegas,'bodega_destino'=>$bodegas2, 'existencias'=>$coleccion_detalle]);
+        return view('inventarios.entrega_equipos',['bodega_origen'=>$bodegas,'bodega_destino'=>$bodegas2, 'existencias'=>$coleccion_detalle, 'clientes'=>$cliente]);
 
     }
 
@@ -384,6 +392,134 @@ class existencias_trasladoController extends Controller
             return response()
                 ->json(["Success"=>false, 'coleccion'=>$coleccion_detalle]);
         }
+
+
+    }
+    public function cargar_servicios($id_cliente){
+        $servicios=servicio::query()->where('Rut',$id_cliente)->get();
+       // dd($servicios);
+        return response()
+            ->json(["servicios"=>$servicios]);
+    }
+
+    public function entrega_equipos_guardar(Request $request){
+        $hoy = date('Y-m-d H:i:s');
+        $msg="";
+        $request->validate([
+            'bodega_destino'=>'required',
+            'observaciones'=>'required',
+            'equipos_para_entrega'=>'required|integer|gt:0',
+
+
+        ]);
+
+      //  dd($request);
+
+            DB::beginTransaction();
+
+                $id_traslado= DB::table('existencias_traslados')->insertGetId(
+                    ['fecha'=>$hoy,'bodega_origen_id' => $request->bodega_origen,'bodega_destino_id' => $request->bodega_destino, 'motivo' => $request->observaciones, 'usuario_id' =>Auth::user()->id,'estado' =>  0,  'created_at' => $hoy]
+                );
+
+
+                foreach($request->check as $selected) {
+                    $nueva_cantidad_origen=0;
+                    $nueva_cantidad_destino=0;
+
+                    $rv_check = explode("-", $selected);
+                    $msg = $msg . " *  " . $rv_check[2];
+                    if ($rv_check[2]!='0')
+                        $cantidad=1;
+                    else
+                        {
+                        $puntero=$rv_check[0].'-'.$rv_check[1].'-0';
+                        $campo="cantidad".$puntero;
+                        $cantidad=$request->$campo;
+                         //dd($cantidad);
+                        }
+
+                            $existe_stock=existencia::query()->where('bodega_id','=', $request->bodega_origen)->where('producto_id','=',$rv_check[1])->where('mac_serie','=','0')->first();
+                            if ($existe_stock)
+                                {
+                                 $bandera_existe='si';
+                                 if($request->servicio != null)
+                                 $existe_stock_destino=existencia::query()->where('bodega_id','=', $request->bodega_destino)->where('producto_id','=',$rv_check[1])->where('mac_serie','=','0')->where('servicio_id','=',$request->servicio)->first();
+                                 else
+                                 $existe_stock_destino=existencia::query()->where('bodega_id','=', $request->bodega_destino)->where('producto_id','=',$rv_check[1])->where('mac_serie','=','0')->first();
+                                    if($existe_stock_destino)
+                                        $bandera_existe_destino='si';
+                                    else
+                                        $bandera_existe_destino='no';
+                                 // dd($existe_stock->cantidad);
+                                }
+                            else{
+                                $bandera_existe='no';
+                               // dd($existe_stock);
+                            }
+
+
+                    try {
+                        //********primero la salida de bodega_origen **************
+
+                        $id_mov1 = DB::table('existencias_movimientos')->insertGetId(
+                            ['fecha' => $hoy, 'e_s' => 's', 'producto_id' => $rv_check[1], 'mac_serie' => $rv_check[2], 'cantidad' => $cantidad, 'bodega_origen_id' => 0, 'bodega_destino_id' => $request->bodega_origen, 'num_doc' => $rv_check[0], 'tipo_doc' => 0, 'tipo_movimiento' => ' Entrega Equipo ', 'responsable' => Auth::user()->id, 'obs' => $request->observaciones]
+                        );
+
+                        //********segundo la entrada de bodega_destino **************
+
+                        $id_mov = DB::table('existencias_movimientos')->insertGetId(
+                            ['fecha' => $hoy, 'e_s' => 'e', 'producto_id' => $rv_check[1], 'mac_serie' => $rv_check[2], 'cantidad' => $cantidad, 'bodega_origen_id' => 0, 'bodega_destino_id' => $request->bodega_destino, 'num_doc' => $rv_check[0], 'tipo_doc' => 0, 'tipo_movimiento' => ' Entrega Equipo ', 'responsable' => Auth::user()->id, 'obs' => $request->observaciones]
+                        );
+
+                        //*************luego, si no tiene stock,es porque  es un producto con mac, por lo tanto su stock siempre sera 1 y con ese caso (la mayoria) solo hago un update en el registro del producto
+                            if ($bandera_existe=='no'){
+
+                                DB::table('existencias')
+                                    ->where('id', '=', $rv_check[0])
+                                    ->update(['bodega_id' => $request->bodega_destino, 'servicio_id' => $request->servicio, 'movimiento_id' => $id_mov]);
+                            }
+                            else{ //si se trata de un producto sin mac
+                                $nueva_cantidad_origen=$existe_stock->cantidad - $cantidad;
+                                DB::table('existencias')
+                                    ->where('id', '=', $rv_check[0])
+                                    ->update(['cantidad' => $nueva_cantidad_origen, 'cantidad_old'=>$existe_stock->cantidad, 'movimiento_id' => $id_mov1]);
+
+                                    if($bandera_existe_destino=='si'){
+                                        $nueva_cantidad_destino=$existe_stock_destino->cantidad+$cantidad;
+
+                                        DB::table('existencias')
+                                            ->where('id', '=', $existe_stock_destino->id)
+                                            ->update(['cantidad' => $nueva_cantidad_destino,'cantidad_old'=>$existe_stock_destino->cantidad,  'movimiento_id' => $id_mov]);
+
+                                    }
+                                    else{
+                                        DB::table('existencias')->insertGetId(
+                                            ['bodega_id' => $request->bodega_destino, 'producto_id' => $rv_check[1], 'mac_serie' => 0,'cantidad' =>  $cantidad,  'cantidad_old' => 0,'movimiento_id' => $id_mov, 'servicio_id'=>$request->servicio]
+                                        );
+                                    }
+
+
+                            }
+
+
+
+                        DB::table('existencias_traslado_detalle')->insertGetId(
+                            ['existencia_traslado_id'=>$id_traslado,'producto_id' => $rv_check[1],'cantidad' => $cantidad, 'mac_serie' => $rv_check[2], 'created_at' =>$hoy ]
+                        );
+
+
+                    } catch (\Throwable $e) {
+                        DB::rollback();
+                        //throw $e;
+                        return response()
+                            ->json(["Success" => false, 'msg' => $e]);
+                    }
+                }
+
+            DB::commit();
+
+            return response()
+                ->json(["Success" => true, 'msg' => 'Registro almacenado Exitosamente.']);
 
 
     }
