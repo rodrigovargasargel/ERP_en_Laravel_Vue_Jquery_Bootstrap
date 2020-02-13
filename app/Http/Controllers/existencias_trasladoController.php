@@ -402,7 +402,7 @@ class existencias_trasladoController extends Controller
             ->json(["servicios"=>$servicios]);
     }
 
-    public function entrega_equipos_guardar(Request $request){
+    public function entrega_equipos_guardar( Request $request){
         $hoy = date('Y-m-d H:i:s');
         $msg="";
         $request->validate([
