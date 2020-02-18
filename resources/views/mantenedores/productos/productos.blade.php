@@ -213,8 +213,10 @@
         var exito
         $(document).ready(function(){
             $('.dataTables-example').DataTable({
-                pageLength: 25,
+                pageLength: 100,
                 responsive: true,
+                "ordering": false,
+               // "order": [[ 1, "desc" ]],
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [
 

@@ -3,6 +3,10 @@
     Compras
 @endsection
 @section('content')
+    <?php
+    use Carbon\Carbon;
+    //$carbon = new \Carbon\Carbon();
+    ?>
 
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-10">
@@ -21,7 +25,7 @@
         </div>
         <div class="col-lg-2">
             <div class="head-list" style="padding: 10px;">
-                <a href="{{ url('/inventarios/compras_nuevo') }}" class="btn btn-info pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
+                <a href="{{ url('/inventarios/compras_nuevo') }}" class="btn btn-primary pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
             </div>
         </div>
     </div>
@@ -46,7 +50,7 @@
                                     <th>Fecha Compra</th>
                                     <th>Fecha Venc.</th>
                                     <th>Proveedor</th>
-                                    <th>Centro Costo</th>
+                                    <!--<th>Centro Costo</th>-->
                                     <th>Bodega Destino</th>
                                     <th>Monto Neto</th>
                                     <th>Estado</th>
@@ -56,6 +60,12 @@
                                 <tbody>
                                 @foreach($consulta as $compra)
                                     <tr>
+                                        <?php
+                                        $fecha1=Carbon::parse($compra->fecha_emision);
+                                        $fecha1=$fecha1->format('d-m-Y');
+                                        $fecha2=Carbon::parse($compra->fecha_vencimiento);
+                                        $fecha2=$fecha2->format('d-m-Y');
+                                        ?>
                                         <td>
                                             {{$compra->id}}
                                         </td>
@@ -66,20 +76,20 @@
                                             {{$compra->tipo_documento->nombre}}
                                         </td>
                                         <td>
-                                            {{$compra->fecha_emision}}
+                                            {{$fecha1}} <!--emision-->
                                         </td>
                                         <td>
-                                            {{$compra->fecha_vencimiento}}
+                                            {{$fecha2}} <!--vencimiento-->
                                         </td>
                                         <td>
                                             {{$compra->proveedor->nombre}}
                                         </td>
-                                        <td>
+                                      <!--  <td>
                                             @if($compra->centro_costo != null)
-                                            {{$compra->centro_costo->nombre}}
+                                            {{--$compra->centro_costo->nombre--}}
                                             @endif
 
-                                        </td>
+                                        </td>-->
                                         <td>
                                             {{$compra->bodega->nombre}}
                                         </td>
@@ -87,8 +97,27 @@
                                             {{ number_format($compra->total_documento,0,',','.')}}
                                         </td>
                                         <td>
-                                            @if($compra->estado != null)
-                                            {{$compra->estado->nombre}}
+                                            @if($compra->estado_id != null)
+                                                <?php
+                                                    $badge="";
+                                                switch ($compra->estado_id){
+                                                    case 1:
+                                                        $badge ='<label class="badge badge-danger">'.$compra->estado->nombre.'</label>';
+                                                        break;
+                                                    case 2:
+                                                        $badge ='<label class="badge badge-info">'.$compra->estado->nombre.'</label>';
+                                                        break;
+                                                    case 3:
+                                                        $badge ='<label class="badge badge-warning">'.$compra->estado->nombre.'</label>';
+                                                        break;
+                                                    case 4:
+                                                        $badge ='<label class="badge badge-success">'.$compra->estado->nombre.'</label>';
+                                                        break;
+                                                }
+
+                                                echo $badge;
+                                                ?>
+
                                             @endif
 
                                         </td>
@@ -144,12 +173,7 @@
                     <div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
                         <div class="modal-dialog">
                             <div class="modal-content animated bounceInRight">
-                                <!-- <div class="modal-header">
-                                     <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
-                                     <i class="fa fa-laptop modal-icon"></i>
-                                     <h4 class="modal-title">Modal title</h4>
-                                     <small class="font-bold">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</small>
-                                 </div>-->
+
                                 <div class="modal-body">
 
                                     <div class="dropbox">

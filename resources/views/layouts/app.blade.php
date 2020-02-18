@@ -10,7 +10,7 @@
     <link href="{!! asset('css/normaliza_css.css') !!}" rel="stylesheet">
     <link href="{!! asset('css/bootstrap.css') !!}" rel="stylesheet">
 
-    <!--<link href="{--!! asset('css/nifty.min.css') !!}" rel="stylesheet">
+  <!-- <link href="{--!! asset('css/nifty.min.css') !!}" rel="stylesheet">
     <link href="{--!! asset('css/demo/nifty-demo-icons.min.css') !!}" rel="stylesheet">-->
     <link href="{!! asset('plugins/font-awesome/css/font-awesome.min.css') !!}" rel="stylesheet">
     <!--<link href="{--!! asset('css/themes/type-a/theme-dark.min.css') !!}" rel="stylesheet">-->
@@ -28,12 +28,15 @@
     <link href="{!! asset('css/plugins/footable/footable.core.css') !!}" rel="stylesheet"> <!-- tabla con despliegue de detalle se usa en modulo de compras para ver las MAC de los routers q se compran, tambie esta en traslados.-->
     <link href="{!! asset('css/plugins/ladda/ladda-themeless.min.css') !!}" rel="stylesheet"> <!--boton spinner-->
     <link href="{!! asset('css/plugins/toastr/toastr.min.css') !!}" rel="stylesheet"> <!-- spinners-->
+    <link href="{!! asset('css/plugins/switchery/switchery.css') !!}" rel="stylesheet">
 
 
     <link rel="stylesheet" href="{!! asset('css/vendor.css') !!}" />
     <link rel="stylesheet" href="{!! asset('css/app.css') !!}" />
     <link href="{!! asset('css/animate.css') !!}" rel="stylesheet">
     <link href="{!! asset('css/style.css') !!}" rel="stylesheet">
+
+
 
 </head>
 <body class="md-skin body-small">
@@ -75,7 +78,7 @@
   <script src="{!! asset('js/plugins/metisMenu/jquery.metisMenu.js') !!}"></script>
   <script src="{!! asset('js/plugins/slimscroll/jquery.slimscroll.min.js') !!}"></script>
 
-  <!--<script src="{--!! asset('js/nifty.min.js') !!}"></script>-->
+  <script src="{!! asset('js/nifty.min.js') !!}"></script>
   <script src="{!! asset('plugins/bootstrap-select/bootstrap-select.min.js') !!}"></script>
   <script src="{!! asset('plugins/bootbox/bootbox.min.js') !!}"></script>
   <script src="{!! asset('plugins/datatables/media/js/jquery.dataTables.js') !!}"></script>
@@ -83,6 +86,7 @@
 
 
   <script src="{!! asset('js/methods_global/methods.js') !!}"></script>
+
 
   <script src="{!! asset('plugins/jquery-mask/jquery.mask.min.js') !!}"></script>
   <script src="{!! asset('plugins/numbers/jquery.number.js') !!}"></script>
@@ -105,11 +109,16 @@
   <script src="{!! asset('js/inspinia.js') !!}"></script>
   <script src="{!! asset('js/plugins/pace/pace.min.js') !!}"></script>
 
+  <!-- switchery -->
+  <script src="{!! asset('js/plugins/switchery/switchery.js') !!}"></script>
+
+
+
 @section('scripts')
     <script>
-        function formatcurrency(n) {
+        /*function formatcurrency(n) {
             return n.toString().replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1.");
-        }
+        }*/
 
         //************ TIMEOUT DE SESION DE USUARIO, 60 MINUTOS, IGUAL QUE config/session.php ..lifetime
 
@@ -122,7 +131,7 @@
 
         $( document ).on( "idle.idleTimer", function(event, elem, obj){
             swal({
-                    title: "TIEMPO DE INACTIVIDAD EXCEDIDO",
+                    title: "¡TU SESIÓN HA CADUCADO!",
                     text: "Ya ha pasado mas de una hora, tendrás que volver al logIn!",
                     type: "warning",
                     showCancelButton: false,
