@@ -27,8 +27,6 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/main', 'HomeController@index')->name("main");
         Route::get('/minor', 'HomeController@minor')->name("minor");
 
-
-
         Route::get('/home', 'HomeController@index')->name('home');
         Route::get('/get_clientes', 'ClienteController@getClientes')->name('get_clientes');
         Route::get('/cliente_nuevo', 'ClienteController@createClase')->name('cliente_nuevo');
