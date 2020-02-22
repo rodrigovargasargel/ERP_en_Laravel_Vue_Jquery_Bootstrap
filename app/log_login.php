@@ -4,9 +4,8 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Cliente extends Model
+class log_login extends Model
 {
-    protected $table = 'personaempresa';
+    protected $table = 'log_login';
     public $timestamps = false;
-
 }

@@ -2,15 +2,54 @@
 
 namespace App\Http\Controllers;
 
-use App\clase_cliente;
-use App\mantenedor_tipo_cliente;
-use App\methods;
 use DataTables;
+use App\Models\Cliente;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+
+use App\clase_cliente;              //eliminar esto
+use App\mantenedor_tipo_cliente;    //eliminar esto
+use App\methods;                    //eliminar esto
+
     //header('Content-type: application/json');
 
     class ClienteController extends Controller
     {
+        /*** Display a listing of the resource.
+         *
+         *  @return \Illuminate\Http\Response
+         */
+        public function index(){
+            $clientes = Cliente::OrderBy('nombre')->get();
+            return view('clientes.index',['clientes'=>$clientes]);
+        }
+
+
+
+
+
+
+        public function getClientes()
+        {
+            $clientes = DB::table('personaempresa')->select('id', DB::raw("CONCAT(rut, '-', dv) AS rut"), 'nombre', 'correo', 'telefono',DB::raw('(SELECT COUNT(s.id) FROM servicios s WHERE s.Rut = personaempresa.Rut) AS servicios'))->get();
+            return DataTables::of($clientes)->editColumn('servicios', function ($clientes) {
+                    return $clientes->servicios.' <i class="fa fa-eye verServiciosCliente" attr="'.$clientes->rut.'" data-nombre="'.$clientes->nombre.'" aria-hidden="true" title="Ver Servicios"></i> ';
+                            
+                })
+                ->addColumn('action', function ($clientes) { //<i class="glyphicon glyphicon-zoom-in"><i class="glyphicon glyphicon-edit">
+                    return ' <a class="fa fa-pencil-square-o update-personaempresa" attr="'.$clientes->id.'" id="update" aria-hidden="true" title="Editar"></a> &nbsp;
+                            <a class="fa fa-eye update-personaempresa" id="view-'.$clientes->id.'" attr="'.$clientes->id.'" aria-hidden="true" title="Visualizar"></a> &nbsp;
+                            <a class="fa fa-phone abre-modal-contactos" id="contactos-'.$clientes->id.'" attr="'.$clientes->id.'" data-nombre="'.$clientes->nombre.'" aria-hidden="true" title="Contactos"></a> &nbsp;
+                            <a class="fa fa-book dashboard" id="dashboard-'.$clientes->id.'" attr="'.$clientes->id.'" data-dashboard="'.$clientes->nombre.'" aria-hidden="true" title="Resumen Cliente" href="'.route('cliente_resumen',$clientes->id).'"></a>';
+                            
+                })
+                ->rawColumns(['servicios', 'action'])
+                ->make(true);
+        }
+
+
+
+        //Código antiguo 
 
     	public function storeClase($Nombre, $LimiteFacturas){
 
@@ -117,7 +156,7 @@ use Illuminate\Support\Facades\DB;
         function createClase(){
 
             //return view('clientes.index',['clase_cliente'=>$clase_cliente, 'tipo_cliente'=>$tipo_cliente]);
-            return view('clientes.index');
+            return view('clientes.create');
            // echo json_encode($response_array);
 
         }
@@ -137,23 +176,7 @@ use Illuminate\Support\Facades\DB;
 
         /*SELECT id AS 'Id', CONCAT(rut, '-', dv) AS 'Rut', nombre AS 'Nombre', correo AS 'Correo', telefono AS 'Teléfono', ( SELECT COUNT(id) FROM servicios WHERE Rut = personaempresa.Rut ) AS Servicios FROM personaempresa ORDER BY nombre*/
 
-        public function getClientes()
-        {
-            $clientes = DB::table('personaempresa')->select('id', DB::raw("CONCAT(rut, '-', dv) AS rut"), 'nombre', 'correo', 'telefono',DB::raw('(SELECT COUNT(s.id) FROM servicios s WHERE s.Rut = personaempresa.Rut) AS servicios'))->get();
-            return DataTables::of($clientes)->editColumn('servicios', function ($clientes) {
-                    return $clientes->servicios.' <i class="fa fa-eye verServiciosCliente" attr="'.$clientes->rut.'" data-nombre="'.$clientes->nombre.'" aria-hidden="true" title="Ver Servicios"></i> ';
-                            
-                })
-                ->addColumn('action', function ($clientes) { //<i class="glyphicon glyphicon-zoom-in"><i class="glyphicon glyphicon-edit">
-                    return ' <a class="fa fa-pencil-square-o update-personaempresa" attr="'.$clientes->id.'" id="update" aria-hidden="true" title="Editar"></a> &nbsp;
-                            <a class="fa fa-eye update-personaempresa" id="view-'.$clientes->id.'" attr="'.$clientes->id.'" aria-hidden="true" title="Visualizar"></a> &nbsp;
-                            <a class="fa fa-phone abre-modal-contactos" id="contactos-'.$clientes->id.'" attr="'.$clientes->id.'" data-nombre="'.$clientes->nombre.'" aria-hidden="true" title="Contactos"></a> &nbsp;
-                            <a class="fa fa-book dashboard" id="dashboard-'.$clientes->id.'" attr="'.$clientes->id.'" data-dashboard="'.$clientes->nombre.'" aria-hidden="true" title="Resumen Cliente" href="'.route('cliente_resumen',$clientes->id).'"></a>';
-                            
-                })
-                ->rawColumns(['servicios', 'action'])
-                ->make(true);
-        }
+       
 
         public function arriendoEquipos(){
             $velocidad = isset($_POST['Velocidad']) ? trim($_POST['Velocidad']) : "";

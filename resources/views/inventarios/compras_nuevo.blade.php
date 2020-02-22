@@ -24,7 +24,7 @@
                 <div class="ibox float-e-margins">
 
                             <div class="ibox-title">
-                                <h5><i class="fa fa-shopping-cart"> </i>  Nueva Compra <small> Aquí también puedes crear nuevos Tipos de proveedores, CC y Bodegas [+]</small></h5>
+                                <h5><i class="fa fa-shopping-cart"> </i>  Nueva Compra <!--<small> Aquí también puedes crear nuevos Tipos de proveedores, CC y Bodegas [+]</small>--></h5>
 
                             </div>
 
@@ -47,10 +47,7 @@
                             <form name="frmCompra" method="post" action="{{ url('inventarios/compras_guardar') }}">
                                 {{csrf_field()}}
 
-
-
                                                     <div class="col-lg-6">
-
 
                                                                 <div class="form-group">
                                                                     <label>Tipo de Documento</label>
@@ -98,9 +95,9 @@
                                                                         @endforeach
                                                                     </select>
                                                                     <span class="input-group-btn">
-                                                                                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">
+                                                                                <!--<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">
                                                                                 <i class="fa fa-plus"></i>
-                                                                                </button>
+                                                                                </button>-->
                                                                     </span>
                                                                 </div>
 
@@ -116,9 +113,9 @@
                                                                         @endforeach
                                                                     </select>
                                                                     <span class="input-group-btn">
-                                                                                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal2">
+                                                                                  <!--  <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal2">
                                                                                     <i class="fa fa-plus"></i>
-                                                                                    </button>
+                                                                                    </button>-->
                                                                     </span>
                                                                 </div>
 
@@ -134,11 +131,11 @@
                                                                         @endforeach
                                                                     </select>
 
-                                                                    <span class="input-group-btn">
+                                                                    <!--<span class="input-group-btn">
                                                                             <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal3">
                                                                                 <i class="fa fa-plus"></i>
                                                                             </button>
-                                                                        </span>
+                                                                        </span>-->
                                                                 </div>
                                                             </div>
 

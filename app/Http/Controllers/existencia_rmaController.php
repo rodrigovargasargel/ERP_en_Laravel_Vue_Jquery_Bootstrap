@@ -76,16 +76,16 @@ class existencia_rmaController extends Controller
                             $id_mov1 = DB::table('existencias_movimientos')->insertGetId(
                                 ['fecha' => $hoy, 'e_s' => 's','producto_id' => $existe_producto->id, 'mac_serie' =>  $request->mac_serie,'cantidad' =>  '1', 'bodega_origen_id' => 0,'bodega_destino_id' => '10', 'num_doc' => $sql->id, 'tipo_doc' =>'RMA' , 'tipo_movimiento' => 'RMA','responsable' => Auth::user()->id,'obs' => $request->observaciones]
                             );
-                            //***** mov. entrada bodega destino  id 21 = bodega RMA
+                            //***** mov. entrada bodega destino  id 14 = bodega RMA
                             $id_mov = DB::table('existencias_movimientos')->insertGetId(
-                                ['fecha' => $hoy, 'e_s' => 'e','producto_id' => $existe_producto->id, 'mac_serie' =>  $request->mac_serie,'cantidad' =>  '1', 'bodega_origen_id' => 0,'bodega_destino_id' => '21', 'num_doc' => $sql->id, 'tipo_doc' =>'RMA' , 'tipo_movimiento' => 'RMA','responsable' => Auth::user()->id,'obs' => $request->observaciones]
+                                ['fecha' => $hoy, 'e_s' => 'e','producto_id' => $existe_producto->id, 'mac_serie' =>  $request->mac_serie,'cantidad' =>  '1', 'bodega_origen_id' => 0,'bodega_destino_id' => '14', 'num_doc' => $sql->id, 'tipo_doc' =>'RMA' , 'tipo_movimiento' => 'RMA','responsable' => Auth::user()->id,'obs' => $request->observaciones]
                             );
 
 
                                 if ($request->mac_serie != '0') {
                                     $stock = existencia::query()->where('producto_id', '=', $existe_producto->id)->where('mac_serie', '=', $request->mac_serie)->first();
                                     $rvsql = existencia::find($stock->id);
-                                    $rvsql->bodega_id = '21';
+                                    $rvsql->bodega_id = '14';
                                     $rvsql->cantidad_old ='10';
                                     $rvsql->movimiento_id = $id_mov;
                                     $rvsql->save();
@@ -108,7 +108,7 @@ class existencia_rmaController extends Controller
                                     }
 
                                     //**********ahora inserto el la entrada stock
-                                    $stock=existencia::query()->where('producto_id','=',$existe_producto->id)->where('bodega_id','=', '21')->first();
+                                    $stock=existencia::query()->where('producto_id','=',$existe_producto->id)->where('bodega_id','=', '14')->first();
                                     if ($stock)
                                     {
                                         $nueva_cantidad=$stock->cantidad + 1;
@@ -119,7 +119,7 @@ class existencia_rmaController extends Controller
                                     }
                                     else{
                                         DB::table('existencias')->insertGetId(
-                                            ['bodega_id' => '21', 'producto_id' => $existe_producto->id, 'mac_serie' => 0,'cantidad' =>  '1',  'cantidad_old' => 0,'movimiento_id' => $id_mov]
+                                            ['bodega_id' => '14', 'producto_id' => $existe_producto->id, 'mac_serie' => 0,'cantidad' =>  '1',  'cantidad_old' => 0,'movimiento_id' => $id_mov]
                                         );
                                     }
                                 }
@@ -201,7 +201,7 @@ class existencia_rmaController extends Controller
 
                    //********primero la salida de bodega_origen **************
                    $id_mov1 = DB::table('existencias_movimientos')->insertGetId(
-                       ['fecha' => $hoy, 'e_s' => 's','producto_id' => $sql->producto_id, 'mac_serie' =>  $sql->mac_serie,'cantidad' =>  '1', 'bodega_origen_id' => 0,'bodega_destino_id' => '21', 'num_doc' => $sql->id, 'tipo_doc' =>'RMA' , 'tipo_movimiento' => 'RMA NO RETORNADO','responsable' => Auth::user()->id,'obs' => $request->observaciones2]
+                       ['fecha' => $hoy, 'e_s' => 's','producto_id' => $sql->producto_id, 'mac_serie' =>  $sql->mac_serie,'cantidad' =>  '1', 'bodega_origen_id' => 0,'bodega_destino_id' => '14', 'num_doc' => $sql->id, 'tipo_doc' =>'RMA' , 'tipo_movimiento' => 'RMA NO RETORNADO','responsable' => Auth::user()->id,'obs' => $request->observaciones2]
                    );
 
                }
@@ -209,9 +209,9 @@ class existencia_rmaController extends Controller
 
                    //********primero la salida de bodega_origen **************
                    $id_mov1 = DB::table('existencias_movimientos')->insertGetId(
-                       ['fecha' => $hoy, 'e_s' => 's','producto_id' => $sql->producto_id, 'mac_serie' =>  $sql->mac_serie,'cantidad' =>  '1', 'bodega_origen_id' => 0,'bodega_destino_id' => '21', 'num_doc' => $sql->id, 'tipo_doc' =>'RMA' , 'tipo_movimiento' => 'RMA','responsable' => Auth::user()->id,'obs' => $request->observaciones2]
+                       ['fecha' => $hoy, 'e_s' => 's','producto_id' => $sql->producto_id, 'mac_serie' =>  $sql->mac_serie,'cantidad' =>  '1', 'bodega_origen_id' => 0,'bodega_destino_id' => '14', 'num_doc' => $sql->id, 'tipo_doc' =>'RMA' , 'tipo_movimiento' => 'RMA','responsable' => Auth::user()->id,'obs' => $request->observaciones2]
                    );
-                   //***** mov. entrada bodega destino  id 21 = bodega RMA
+                   //***** mov. entrada bodega destino  id 14 = bodega RMA
                    $id_mov = DB::table('existencias_movimientos')->insertGetId(
                        ['fecha' => $hoy, 'e_s' => 'e','producto_id' => $sql->producto_id, 'mac_serie' =>  $sql->mac_serie,'cantidad' =>  '1', 'bodega_origen_id' => 0,'bodega_destino_id' => '10', 'num_doc' => $sql->id, 'tipo_doc' =>'RMA' , 'tipo_movimiento' => 'RMA','responsable' => Auth::user()->id,'obs' => $request->observaciones2]
                    );
@@ -231,7 +231,7 @@ class existencia_rmaController extends Controller
                        //***** sino solo lo modificamos y  lo dejo disponible en bodega central
                        $rvsql = existencia::find($stock->id);
                        $rvsql->bodega_id = '10';
-                       $rvsql->cantidad_old ='21';
+                       $rvsql->cantidad_old ='14';
                        $rvsql->movimiento_id = $id_mov;
                        $rvsql->save();
                    }
@@ -239,7 +239,7 @@ class existencia_rmaController extends Controller
                }
                else{
                    //*************** primero hago la salida de stock
-                   $stock=existencia::query()->where('producto_id','=',$sql->producto_id)->where('bodega_id','=', '21')->first();
+                   $stock=existencia::query()->where('producto_id','=',$sql->producto_id)->where('bodega_id','=', '14')->first();
                    if ($stock)
                    {
                        $nueva_cantidad=$stock->cantidad - 1;

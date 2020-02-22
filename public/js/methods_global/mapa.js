@@ -6,7 +6,7 @@ $(document).ready(function() {
         center = new google.maps.LatLng(-41.3214705, -73.0138898);
 
         mapOptions = {
-            zoom: 14,
+            zoom: 12,
             center: center,
             mapTypeId: google.maps.MapTypeId.ROADMAP
         };
