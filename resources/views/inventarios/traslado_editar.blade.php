@@ -90,7 +90,9 @@
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
                         <h5><i class="fa fa-list-ul"></i> Detalle</h5>
+                        @if($contador_detalle == '1')
                         <button type="button" class="btn btn-warning pull-right" name="btnFinalizar" id="btnFinalizar" ><i class="fa fa-check"></i> Finalizar Proceso</button>
+                        @endif
                     </div>
                     <div class="ibox-content">
                         <div class="row">
@@ -147,7 +149,7 @@
 
                                     <div class="form-group">
                                         <label>Codigo Producto</label>
-                                        <input type="text" name="codigo_producto" id="codigo_producto" class="form-control" onblur="busca_producto(this.value)">
+                                        <input type="text" name="codigo_producto" id="codigo_producto" class="form-control" onkeypress="valida_enter(event)" onblur="busca_producto(this.value)">
                                     </div>
                                     <div class="form-group" id="div_mac" style="visibility: hidden">
                                         <label>Mac/Serie</label>
@@ -179,6 +181,18 @@
 @endsection
 @section('mijava')
     <script>
+
+        function valida_enter(e){
+
+            if (e.keyCode === 13) {
+                var form = e.target.form;
+                var index = Array.prototype.indexOf.call(form, e.target);
+                form.elements[index + 1].focus();
+                e.preventDefault();
+
+                return false;
+            }
+        }
         document.onkeydown=function(evt){
 
             var keyCode = evt.keyCode;

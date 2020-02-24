@@ -329,8 +329,81 @@
 
             $('.footable').footable();
             $('.footable2').footable();
+            $( "#codigo" ).focus();
+
 
         });
+
+        $("#codigo").keypress(function(event){
+            var keycode = (event.keyCode ? event.keyCode : event.which);
+           // console.log(keycode)
+            if(keycode == '13'){
+               // alert('13')
+                $('#cantidad').focus();
+                event.preventDefault();
+                return false;
+            }
+        });
+
+        $("#cantidad").keypress(function(event){
+            var keycode = (event.keyCode ? event.keyCode : event.which);
+            // console.log(keycode)
+            if(keycode == '13'){
+                // alert('13')
+                $('#precio').focus();
+                event.preventDefault();
+                return false;
+            }
+        });
+
+        function valida_enter(e){
+
+            if (e.keyCode === 13) {
+                var form = e.target.form;
+                var index = Array.prototype.indexOf.call(form, e.target);
+                form.elements[index + 1].focus();
+                e.preventDefault();
+
+                return false;
+            }
+        }
+
+        function busca_repetido(r) {
+            $("#btn_mac").attr("disabled", false);
+            $('#'+r.id).css('border-color','#ffffff');
+            var i;
+            var rvmac=$('#'+r.id).val();
+            var cant=$("#cantidad2").val();
+            if($('#'+r.id).val() !="")
+            {
+                 console.log(rvmac);
+                console.log(cant);
+                for(i=0; i<cant;i++){
+                    if (r.value===$('#MAC'+i).val()){
+                        if (r.name !=$('#MAC'+i).attr('name'))
+                        {
+                            //$('#mac_serie'+i).css('border-color','#ff0000');
+                            $('#'+r.id).css('border-color','#ff0000');
+                            $("#btn_mac").attr("disabled", true);
+                            $('#'+r.id).focus();
+                            swal("Cometiste un Error!", 'La MAC-SEIRE ingresada está repetida', "error");
+                        }
+                        else{
+                            //  $("#btn_mac").attr("disabled", false);
+                            //  $('#'+r.id).css('border-color','#ffffff');
+                        }
+                    }
+                }
+            }
+
+        }
+
+       /* document.onkeydown=function(evt){
+            var keyCode = evt.keyCode;
+            if(keyCode == 13)  {
+                return false;
+            }
+        }*/
 
         function busca_producto(codigo){
             //alert('hola '+codigo);
@@ -375,12 +448,7 @@
         })*/
 
 
-        document.onkeydown=function(evt){
-            var keyCode = evt.keyCode;
-            if(keyCode == 13)  {
-                    return false;
-            }
-        }
+
 
 
         $('#frmComprad').on('submit', function (e) {
@@ -403,18 +471,18 @@
                             //alert(i);
                             if (i === 0) {
                                 html = '<div class="form-group">';
-                                html = html + '<div class="col-lg-2">MAC ' + (parseInt(i) + 1) + '</div><div class="col-lg-10"> <input type="text" name="MAC' + i + '" id="MAC' + i + '" value="" class="form-control" required ></div>';
+                                html = html + '<div class="col-lg-2">MAC ' + (parseInt(i) + 1) + '</div><div class="col-lg-10"> <input type="text" name="MAC' + i + '" id="MAC' + i + '" value="" class="form-control" onload="this.focus()" onkeypress="return  valida_enter(event)" onblur="busca_repetido(this)" required ></div>';
                                 html = html + '</div>';
                             }
                             else {
                                 html = html + '<div class="form-group">';
-                                html = html + '<div class="col-lg-2">MAC ' + (parseInt(i) + 1) + '</div><div class="col-lg-10"> <input type="text" name="MAC' + i + '"  id="MAC' + i + '" value="" class="form-control" required ></div>';
+                                html = html + '<div class="col-lg-2">MAC ' + (parseInt(i) + 1) + '</div><div class="col-lg-10"> <input type="text" name="MAC' + i + '"  id="MAC' + i + '" value="" class="form-control" onkeypress="return  valida_enter(event)" onblur="busca_repetido(this)" required ></div>';
                                 html = html + '</div>';
                             }
                         }
                         html = html + '<input type="hidden" name="compra_id" id="compra_id" value="' + $('#compra_id').val() + '"  >';
                         html = html + '<input type="hidden" name="producto_id" id="producto_id" value="' + $('#producto_id').val() + '"   >';
-                        html = html + '<input type="hidden" name="cantidad" id="cantidad" value="' + $('#cantidad').val() + '"   >';
+                        html = html + '<input type="hidden" name="cantidad2" id="cantidad2" value="' + $('#cantidad').val() + '"   >';
                         html = html + '<input type="hidden" name="precio" id="precio" value="' + $('#precio').val() + '"   >';
 
                         $('#bodymac').html(html);

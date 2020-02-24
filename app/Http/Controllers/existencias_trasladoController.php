@@ -56,12 +56,14 @@ class existencias_trasladoController extends Controller
         if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)){
 
             $bodegas=mantenedor_bodega::query()->where('principal','!=','3')->get();
+            $bodegas2=mantenedor_bodega::query()->where('principal','!=','0')->get();
         }
         else{
             $bodegas=mantenedor_bodega::query()->where('personal_id','=',Auth::user()->id)->where('principal','!=','3')->get();
+            $bodegas2=mantenedor_bodega::query()->where('principal','!=','3')->get();
         }
 
-        $bodegas2=mantenedor_bodega::query()->where('principal','!=','3')->get();
+
 
         return view('inventarios.traslado_nuevo', ['bodegas'=>$bodegas, 'bodegas2'=>$bodegas2]);
     }
@@ -69,7 +71,7 @@ class existencias_trasladoController extends Controller
 
     public function combo($id_tipo){
 
-        $bodegas2=mantenedor_bodega::query()->where('principal','!=','3')->where('principal','!=',$id_tipo)->get();
+        $bodegas2=mantenedor_bodega::query()->where('principal','!=','4')->where('principal','!=',$id_tipo)->get();
         return response()
             ->json(["Success"=>true, 'bodegas2'=>$bodegas2]);
     }
@@ -84,6 +86,7 @@ class existencias_trasladoController extends Controller
 
                 $detalle = collect($registro->detalle);
                 if($detalle->count() > 0){
+                    $contador_detalle=1;
                     for($j=0; $j<$detalle->count();$j++){
                         $producto = collect($registro->detalle[$j]->producto);
                         $tipo = collect($registro->detalle[$j]->producto->tipo_producto);
@@ -93,6 +96,7 @@ class existencias_trasladoController extends Controller
                     }
                 }
                 else{
+                    $contador_detalle=0;
                     $consulta=RV_coleccion2::make($registro);
                 }
           //  dd($consulta);
@@ -104,14 +108,16 @@ class existencias_trasladoController extends Controller
         if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)){
 
             $bodegas=mantenedor_bodega::query()->where('principal','!=','3')->get();
+            $bodegas2=mantenedor_bodega::query()->where('principal','!=','0')->where('principal','!=','4')->get();
         }
         else{
             $bodegas=mantenedor_bodega::query()->where('personal_id','=',Auth::user()->id)->where('principal','!=','3')->get();
+            $bodegas2=mantenedor_bodega::query()->where('principal','!=','3')->get();
         }
 
-        $bodegas2=mantenedor_bodega::query()->where('principal','!=','3')->get();
 
-        return view('inventarios.traslado_editar', ['consulta'=>$consulta,'bodegas'=>$bodegas, 'bodegas2'=>$bodegas2]);
+
+        return view('inventarios.traslado_editar', ['consulta'=>$consulta,'bodegas'=>$bodegas, 'bodegas2'=>$bodegas2, 'contador_detalle'=>$contador_detalle]);
     }
 
     public function guardar(Request $request){
@@ -351,6 +357,7 @@ class existencias_trasladoController extends Controller
                         $marca = collect($consulta[$i]->producto->marca);
                         $modelo = collect($consulta[$i]->producto->modelo);
                         //  $mac=collect($consulta[$i]->producto->detalle_mac);
+
                         $coleccion_detalle = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo);
 
                     }

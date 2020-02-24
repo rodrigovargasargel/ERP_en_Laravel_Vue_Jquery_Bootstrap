@@ -22,10 +22,10 @@ class productoController extends Controller
         return view('mantenedores.productos.productos', ['consulta'=>$consulta]);
     }
     public function nuevo(){
-        $tipos=mantenedor_tipo_producto::all();
-        $marcas=mantenedor_marca::all();
-        $modelos=mantenedor_modelo_marca::all();
-        $proveedores=mantenedor_proveedor::all();
+        $tipos=mantenedor_tipo_producto::query()->orderBy('nombre','asc')->get();
+        $marcas=mantenedor_marca::query()->orderBy('nombre','asc')->get();
+        $modelos=mantenedor_modelo_marca::query()->orderBy('nombre','asc')->get();
+        $proveedores=mantenedor_proveedor::query()->orderBy('nombre','asc')->get();
         return view('mantenedores.productos.producto_nuevo',['tipos'=>$tipos,'marcas'=>$marcas,'modelos'=>$modelos,'proveedores'=>$proveedores]);
     }
     public function guardar(Request $request){

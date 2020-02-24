@@ -204,6 +204,27 @@
 @endsection
 @section("mijava")
     <script>
+        $('#codigo_producto').keypress(function(event){
+            var keycode = (event.keyCode ? event.keyCode : event.which);
+            if(keycode == '13'){
+                $('#cantidad').focus();
+                return false;
+            }
+        });
+
+        function valida_enter(e){
+
+            if (e.keyCode === 13) {
+                var form = e.target.form;
+                var index = Array.prototype.indexOf.call(form, e.target);
+                form.elements[index + 1].focus();
+                e.preventDefault();
+
+                return false;
+            }
+        }
+
+
         $(document).ready(function() {
 
             $('.footable').footable();
@@ -261,12 +282,12 @@
                             //alert(i);
                             if (i === 0) {
                                 html = '<div class="form-group">';
-                                html = html + '<div class="col-lg-2" id="label_mac_serie' + i + '">MAC-SERIE ' + (parseInt(i) ) + '</div><div class="col-lg-10"> <input type="text" name="mac_serie' + i + '" id="mac_serie' + i + '" value="" class="form-control" required onblur="busca_repetido(this)" ></div>';
+                                html = html + '<div class="col-lg-2" id="label_mac_serie' + i + '">MAC-SERIE ' + (parseInt(i) ) + '</div><div class="col-lg-10"> <input type="text" name="mac_serie' + i + '" id="mac_serie' + i + '" value="" onkeypress="return  valida_enter(event)" class="form-control" required onblur="busca_repetido(this)" ></div>';
                                 html = html + '</div>';
                             }
                             else {
                                 html = html + '<div class="form-group">';
-                                html = html + '<div class="col-lg-2" id="label_mac_serie' + i + '">MAC-SERIE ' + (parseInt(i) ) + '</div><div class="col-lg-10"> <input type="text" name="mac_serie' + i + '"  id="mac_serie' + i + '" value="" class="form-control" required onblur="busca_repetido(this)" ></div>';
+                                html = html + '<div class="col-lg-2" id="label_mac_serie' + i + '">MAC-SERIE ' + (parseInt(i) ) + '</div><div class="col-lg-10"> <input type="text" name="mac_serie' + i + '"  id="mac_serie' + i + '" value="" onkeypress="return  valida_enter(event)" class="form-control" required onblur="busca_repetido(this)" ></div>';
                                 html = html + '</div>';
                             }
                         }
