@@ -142,6 +142,9 @@ Route::group(['middleware' => ['auth']], function () {
        Route::post('/inventarios/stock_inicial_mac_guardar', 'existenciaController@stock_inicial_mac_guardar')->name('/inventarios/stock_inicial_mac_guardar');
        Route::get('/inventarios/busca_producto/{codigo}/{bodega}', 'existenciaController@busca_prducto')->name('/inventarios/busca_producto');
 
+       Route::get('/facturacion/nota_de_venta', 'nota_de_ventaController@show')->name('/facturacion/nota_de_venta');
+       Route::get('/facturacion/nota_de_venta_nuevo', 'nota_de_ventaController@nuevo')->name('/facturacion/nota_de_venta_nuevo');
+
 
 
 });

@@ -1,0 +1,364 @@
+@extends('layouts.app')
+@section('title')
+    Nota de Venta
+@endsection
+@section('content')
+    <?php
+
+    use Carbon\Carbon;
+
+   // $fecha1=Carbon::parse(date('Y-m-d'));
+   // $fecha1=$fecha1->format('d-m-Y');
+    $fecha1=date('Y-m-d');
+    //$carbon = new \Carbon\Carbon();
+    ?>
+
+
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-lg-10">
+            <h2><img src="{!! asset('img/logo_ico.png') !!}"> Teledata ERP</h2>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+                <li>
+                    <a>Facturacion</a>
+                </li>
+                <li class="active">
+                    <strong>Nueva Nota de Venta</strong>
+                    {{$uf}}
+                </li>
+            </ol>
+        </div>
+        <div class="col-lg-2">
+
+        </div>
+    </div>
+    <div class="wrapper wrapper-content animated fadeInRight">
+        <div class="row">
+            <div class="col-lg-12">
+
+
+                    <form name="frmBodega" method="post" action="{{ url('mantenedores/bodegas_guardar') }}">
+                        {{csrf_field()}}
+                        <div class="ibox float-e-margins">
+                            <div class="ibox-content">
+                                <div class="row">
+
+                                            <div class="col-lg-6">
+                                                 <div class="form-group">
+                                                    <label>Cliente: </label>
+                                                     <input type="hidden" name="uf" id="uf" value="{{$uf}}">
+                                                     <select class="selectpicker form-control" name="cliente" id="cliente" data-live-search="true" onchange="carga_servivio(this)" >
+                                                        <option value="">-Digite y Seleccione-</option>
+                                                        @foreach($clientes as $cliente)
+                                                            <option value="{{$cliente->id}}" rut="{{$cliente->rut}}">{{$cliente->nombre}} - {{$cliente->rut}}</option>
+                                                            @endforeach
+                                                    </select>
+                                                 </div>
+
+                                                <div class="form-group">
+                                                    <label>Numero OC</label>
+                                                    <input type="number" name="oc" id="oc" class="form-control" value="{{old('oc')}}">
+                                                </div>
+
+                                                <div class="form-group"><label class=" control-label">Numero HES</label>
+                                                    <div>
+                                                        <select class="form-control" name="cont_hes" id="cont_hes">
+                                                            <option value="0">0</option>
+                                                            <option value="1">1</option>
+                                                            <option value="2">2</option>
+                                                            <option value="3">3</option>
+                                                            <option value="4">4</option>
+                                                            <option value="5">5</option>
+                                                            <option value="6">6</option>
+                                                            <option value="7">7</option>
+                                                            <option value="8">8</option>
+                                                            <option value="9">9</option>
+
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group">
+                                                    <label>Fecha Emision Nota de Venta </label>
+                                                    <input type="date" name="fecha_emision" id="fecha_emision" class="form-control" value="{{$fecha1}}">
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label>Fecha OC </label>
+                                                    <input type="date" name="fecha_oc" id="fecha_oc" class="form-control" value="{{$fecha1}}">
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label>Forma de Pago: </label>
+                                                    <select  name="tipo_pago_bsale" id="tipo_pago_bsale" class="form-control" >
+
+                                                        @foreach($tipo_pago_bsale as $tipo)
+                                                            <option value="{{$tipo->id}}" >{{$tipo->nombre}}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ibox float-e-margins">
+                            <div class="ibox-title">
+
+                                <h5><i class="glyphicon glyphicon-list-alt"> </i>  Detalle <small> </small></h5>
+
+                                <div class="ibox-tools" >
+                                                <span class="input-group-btn">
+                                                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">
+                                                        <i class="fa fa-podcast"> Agregar Servicios</i>
+                                                    </button>
+                                                </span>
+                                </div>
+
+                            </div>
+                                <div class="ibox-content">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped table-hover">
+                                                    <thead>
+                                                        <th>Código</th>
+                                                        <th>Descripcion</th>
+                                                        <th>Valor</th>
+                                                        <th>Cantidad</th>
+                                                        <th>Descuento</th>
+                                                        <th>SubMonto</th>
+                                                        <th>Monto</th>
+                                                    </thead>
+                                                    <tbody id="tabla_detalle">
+
+                                                    </tbody>
+                                                    <tfoot>
+                                                        <tr><td align="right"  colspan="6"><strong>Neto:</strong></td><td align="right"><strong><span id="neto"></span></strong></td></tr>
+                                                        <tr><td align="right"  colspan="6"><strong>Iva 19%:</strong></td><td align="right"><strong><span  id="iva"></span></strong></td></tr>
+                                                        <tr><td  align="right" colspan="6"><strong>Total:</strong></td><td align="right"> <strong><span id="total"></span></strong></td></tr>
+                                                    </tfoot>
+                                                </table>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                        </div>
+                        <!- ******************************MODALS***************************************************************************************************************************************-->
+                        <div>
+
+
+                            <div class="modal inmodal " id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content animated  bounceInRight">
+                                        <div class="modal-header">
+                                            <h3>Agregar Servicios a la Nota de Venta</h3>
+                                        </div>
+                                        <div class="panel-bordered-primary">
+
+                                            <div class="form-group"><label class="col-sm-2 control-label"></label>
+                                                <div class="col-sm-10">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-hover table-bordered table-striped table-hover">
+                                                            <thead>
+                                                            <th>Seleccione</th>
+                                                            <th>Codigo</th>
+                                                            <th>Descripcion</th>
+                                                            <th>Valor UF</th>
+                                                            <th>% Descuento</th>
+
+                                                            </thead>
+                                                            <tbody id="tabla_servicios">
+
+                                                            </tbody>
+                                                        </table>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
+                                           <!-- <button type="button" name="btn_tipo" id="btn_tipo" class="btn btn-primary"><i class="fa fa-save"></i> Agregar</button>-->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+@section('mijava')
+    <script>
+        var impuesto=0.19;
+        var neto=0;
+        var iva=0;
+        var total=0;
+        var monto_descuento=0;
+        $(document).ready(function(){
+
+            $('#neto').html(neto);
+            $('#iva').html(iva);
+            $('#total').html(total);
+
+        });
+
+
+
+        function carga_servivio(e) {
+            limpia_detalle();
+            var id_;
+            var rut;
+            id_=e.value;
+            rut=$('option:selected', e).attr('rut');
+
+            // alert('cambio cliente'+id_  + "RUT: "+rut)
+            $.ajax({
+
+                url: '/inventarios/cargar_servicios/'+rut,
+                //type: $(dis).attr("method"),
+                dataType: "JSON",
+                //data: new FormData(this),
+                processData: false,
+                contentType: false,
+
+                //dataType: 'json',
+                success: function (data) {
+                    console.log('servicios: '+data.servicios.length);
+
+                    for(var i=0; i<data.servicios.length; i++){
+                        // console.log('servicios2: '+data.servicios);
+                        $("#tabla_servicios").append("<tr><td><input type='checkbox' class='js-switch_3' name='check[]' id='check-" + data.servicios[i].Id + "-" + data.servicios[i].Codigo + "' precio='"+ data.servicios[i].Valor + "' onchange='check_servicio(this)'  ></td><td>" + data.servicios[i].Codigo + " </td><td>" + data.servicios[i].Descripcion + "</td><td>"+ data.servicios[i].Valor + "</td><td><input type='number' size='5' value='0' name='descuento[]'  id='descuento-" + data.servicios[i].Id + "' > </td></tr>");
+                        $("#tabla_servicios").append(" ");
+                    }
+
+                    var elems = Array.prototype.slice.call(document.querySelectorAll('.js-switch_3'));
+
+                    elems.forEach(function(html) {
+                        var switchery = new Switchery(html, { color: '#7c8bc7', jackColor: '#1ab394', size:'small' });
+                    });
+
+                    $('#btn_entregar').attr("disabled", false);
+
+                },
+                error: function (data) {
+
+                    swal("ERROR", "NO seleccionaste ningún cliente", "error");
+
+
+                }
+            })
+        }
+
+
+        function check_servicio(e){
+            var checkid=$(e).attr('id');
+            var value=$(e).val();
+            var uf = $('#uf').val();
+            var preciouf=$(e).attr('precio');
+            var preciopesos=(parseFloat(preciouf) * parseFloat(uf));
+
+            var registro=checkid.split('-');
+            var descuento=$('#descuento-'+registro[1]).val();
+             //****************************aqui seteo la global monto_descuento as interger
+            //var factdescuento=1/descuento;
+               if (descuento > 0)
+               {
+                   var montodescuento=((preciopesos*descuento)/100);
+                   monto_descuento=montodescuento;
+               }
+
+               else
+                   var montodescuento=0;
+            var submonto=preciopesos-montodescuento;
+            if (descuento >=0 && descuento<=100)
+                    {
+                    //var cantidad=$(e).attr('cantidad');
+                    //alert(cantidad);
+                    console.log('Check: '+value);
+                    console.log('id: '+checkid);
+                    console.log('precio: '+preciouf+ 'precio pesos: '+preciopesos);
+                    console.log('descuento: '+registro[1]);
+                    var valor;
+                    var i;
+                    /*
+
+                     <th>Código</th>
+                     <th>Descripcion</th>
+                     <th>Valor</th>
+                     <th>Cantidad</th>
+                     <th>Descuento</th>
+                     <th>SubMonto</th>
+                     <th>Monto</th>
+                     */
+
+
+                    if (e.checked == true) {
+                        $('#descuento-'+registro[1]).attr("readonly","readonly");
+                        neto=neto+submonto;
+                        iva=neto*impuesto;
+                        total=parseFloat(neto)+parseFloat(iva);
+
+                        $('#neto').html(new Intl.NumberFormat("de-DE").format(neto));
+                        $('#iva').html(new Intl.NumberFormat("de-DE").format(iva));
+                        $('#total').html(new Intl.NumberFormat("de-DE").format(total));
+
+                        $("#tabla_detalle").append("<tr id='tr-"+registro[1]+"'><td>"+registro[2]+"-"+registro[3]+"</td><td>"+checkid+"</td><td>"+preciouf+"</td><td>"+1+"</td><td>"+descuento+"</td><td>"+preciouf+"</td><td id='td-"+registro[1]+"' >"+new Intl.NumberFormat("de-DE").format(submonto)+"</td></tr>")
+
+                    }
+                    else{
+                        // alert('deseleccionado');
+                        $('#descuento-'+registro[1]).removeAttr("readonly");
+                        var montodescuento= monto_descuento;
+
+                        console.log('desc:'+preciopesos);
+                        neto=neto-submonto;
+                        iva=neto*impuesto;
+                        total=parseFloat(neto)+parseFloat(iva);
+                       //console.log('neto:'+neto)
+                        $('#neto').html(new Intl.NumberFormat("de-DE").format(neto));
+                        $('#iva').html(new Intl.NumberFormat("de-DE").format(iva));
+                        $('#total').html(new Intl.NumberFormat("de-DE").format(total));
+                        $('#tr-'+registro[1]).closest('tr').remove();
+                    }
+                    }
+            else{
+
+                if (e.checked == true)
+                    $(e).prop("checked", false);
+                else
+                    $(e).prop("checked", true);
+
+                swal("ERROR", "El Descuento debe ser un valor entre 0 y 100", "error");
+            }
+
+
+        }
+
+        function limpia_detalle(){
+            $('#tabla_servicios').empty();
+            $('#tabla_detalle').empty();
+            neto=0;
+            iva=0;
+            total=0;
+            monto_descuento=0;
+            $('#neto').html('');
+            $('#iva').html('');
+            $('#total').html('');
+        }
+    </script>
+@endsection
+

@@ -1,0 +1,26 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class nota_de_venta extends Model
+{
+    protected $table = 'nota_venta';
+
+    public function nota_venta_detalle(){
+       return  $this->hasMany(nota_venta_detalle::class, 'nota_venta_id');
+    }
+
+    public function responsable(){
+        return  $this->belongsTo(User::class, 'solicitado_por');
+    }
+
+    public function cliente(){
+        return  $this->belongsTo(Cliente::class, 'rut','rut');
+    }
+
+    public function factura(){
+        return  $this->belongsTo(factura::class, 'factura_id');
+    }
+}

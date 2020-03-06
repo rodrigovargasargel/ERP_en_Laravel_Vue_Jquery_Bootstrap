@@ -85,7 +85,7 @@
   <script src="{!! asset('plugins/datatables/media/js/dataTables.bootstrap.js') !!}"></script>
 
 
-  <script src="{!! asset('js/methods_global/methods.js') !!}"></script>
+  <!--<script src="{!! asset('js/methods_global/methods.js') !!}"></script>-->
 
 
   <script src="{!! asset('plugins/jquery-mask/jquery.mask.min.js') !!}"></script>
@@ -111,6 +111,8 @@
 
   <!-- switchery -->
   <script src="{!! asset('js/plugins/switchery/switchery.js') !!}"></script>
+
+  <script src="{!! asset('js/plugins/select2/select2.full.min.js') !!}"></script>
 
 
 
@@ -146,6 +148,7 @@
                     }
 
 
+
                 });
 
         });
@@ -158,6 +161,7 @@
         });*/
     </script>
 @yield('mijava')
+
 @show
 
 </body>

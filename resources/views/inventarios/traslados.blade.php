@@ -37,11 +37,9 @@
 
                     </div>
                     <div class="ibox-content">
-                        <input type="text" class="form-control input-sm m-b-xs" id="filter"
-                               placeholder="Search in table">
-
-
-                            <table class="footable table table-bordered table-striped data-table toggle-arrow-tiny"  >
+                        <input type="text" class="form-control input-sm m-b-xs" id="filter" placeholder="Search in table">
+                            <div class="table-responsive">
+                                 <table class="footable table table-bordered table-striped data-table toggle-arrow-tiny"  >
                                 <thead>
                                 <tr>
                                     <th data-toggle="true">Id</th>
@@ -134,7 +132,7 @@
                                 </tr>
                                 </tfoot>
                             </table>
-
+                            </div>
 
                     </div>
                 </div>
