@@ -195,10 +195,7 @@
 
 @section('mijava')
 	<script type="text/javascript">
-		$(document).on('change', '#region', function() {
-	        loadCiudades();
-	    });
-
+		
 	    function loadCiudades() {
 	        Region = $('#region').val();
 	        if (Number(Region) > 0) {
@@ -208,6 +205,10 @@
 	            $('select[name="ciudad"]').empty();
 	        }
 	    }
+
+	    $(document).on('change', '#region', function() {
+	        loadCiudades();
+	    });
 
 	    function loadContactos() {
 	        rut = $('#rut').val();
@@ -267,9 +268,12 @@
     });
 
     $('body').on('click', '#grabarContacto', function() {
-    	let url = {{ url('contactos') }}
-    	if ($(this).attr("tipo").val() == "modifica") {
-    		url = {{ url('contactos') }}+"/"+$('#IdContactoOculto').val()+"/edit";
+    	let url = "{{ url('contactos') }}"
+    	if ($(this).attr("tipo") == "modifica") {
+    		url = "{{ url('contactos') }}"+"/"+$('#IdContactoOculto').val()+"/edit";
+    		$('#Method').val("PUT")
+    	} else {
+    		$('#Method').val("POST")
     	}
 
         $.postFormValues("{{ url('contactos') }}", '#insertContactos', {}, function(response) {
