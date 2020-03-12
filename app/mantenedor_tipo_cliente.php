@@ -9,4 +9,9 @@ class mantenedor_tipo_cliente extends Model
 {
     protected $table = 'mantenedor_tipo_cliente';
     public $timestamps = false;
+
+
+    public function clientes(){
+        return $this->hasMany(\App\Models\Cliente::class, 'tipo_cliente' );
+    }
 }

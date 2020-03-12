@@ -6,7 +6,7 @@
 	define("host","localhost");
 	// define("host","172.30.222.76");
 	define("user","root");
-	define("password","");
+	define("password","77775");
 	// define("password","ks1qnl.,2236");
-	define("nameDataBase","teledata");
+	define("nameDataBase","teledata2020");
  ?>

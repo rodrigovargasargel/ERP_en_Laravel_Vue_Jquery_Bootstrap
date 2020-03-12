@@ -25,8 +25,25 @@ Route::group(['middleware' => ['auth']], function () {
         });
 
 // RUTAS PARA CLIENTES
-        Route::resource('clientes', 'ClientesController');
+
+        Route::resources([
+            'clientes'      => 'ClienteController',
+            'giros'         => 'GiroController',
+            'contactos'     => 'ContactoController'
+        ]);
+
         Route::get('/get_clientes', 'ClienteController@getClientes')->name('get_clientes');
+        Route::get('/clientes/servicios/{cliente}', 'ClienteServicioController@servicios');
+        Route::get('/clientes/ciudad/{region}', 'ClienteController@getCiudades');
+        Route::get('/clientes/existe/{rut}', 'ClienteController@buscaCliente');
+        Route::get('/clientes/resumen/{cliente}', 'ClienteController@resumen')->name('clientes_resumen');;
+
+        Route::get('/clientes/docs_extras/{cliente}', 'ClienteServicioController@filtrarDocsExtras');
+        Route::get('/clientes/docs_pagados/{cliente}', 'ClienteServicioController@filtrarDocPagados');
+        Route::get('/clientes/docs_emitidos/{cliente}', 'ClienteServicioController@filtrarFacturas');
+
+        Route::get('/contactos/lista/{cliente}', 'ContactoController@getContactos');
+        Route::get('/contactos/select/{cliente}', 'ContactoController@selectContactos');
 
 
 

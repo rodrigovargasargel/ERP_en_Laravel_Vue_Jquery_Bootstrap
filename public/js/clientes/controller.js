@@ -109,15 +109,7 @@ $(document).ready(function() {
     $('[name="CostoInstalacion"]').number(true, 2, ',', '.');
     $('[name="CostoInstalacionDescuento"]').number(true, 0, '.', '');
 
-    function loadModalContactos(){
-        var valor = -1;
-        var url = path_base+'/ajax/cliente/listContactos.php';
-        var contenedor = '.dataContactos';
-        var contenedorTable = '.dataContactos > .tabeData';
-        var contenedorTableCampos = '.dataContactos > .tabeData tr th';
-        getDataTables(url, valor, contenedor, contenedorTableCampos, contenedorTable);
-    }
-    loadModalContactos();
+
     /*listClientes();
     function listClientes(){
         //alert('Lista Clientes')
@@ -266,34 +258,7 @@ $(document).ready(function() {
         window.open("../clientes/resumenCliente.php?cliente=" + valor, '_blank')
     });*/
 
-    //agregar y ver contactos del modulo /clientes/listaCliente.blade.php
-    $(document).on('click', '.abre-modal-contactos', function() {
-        
-        $('#modalContactos').modal('show');
-        //id del cliente
-        var valor = $(this).attr('attr');
-        var nombre_cliente = $(this).attr('data-nombre');
-        $('.modal-title-contacto').html(nombre_cliente);
-        $('#IdClienteOculto').val(valor);
-        var url = path_base+'/ajax/cliente/listContactos.php';
-        var contenedor = '.dataContactos';
-        var contenedorTable = '.dataContactos > .tabeData';
-        var contenedorTableCampos = '.dataContactos > .tabeData tr th';
-        
-        getDataTables(url, valor, contenedor, contenedorTableCampos, contenedorTable );
-        
-    });
-
-    // al cerrar modal
-    $('#modalContactos').on('hidden.bs.modal', function () {
-        // $('#IdContactoOculto').val('');
-        $('.modal-title-accion').html('Agregar Contacto');
-        $('#guardarContacto').html('Guardar');
-        $('.form-group').removeClass('has-error');
-        $('#insertContactos')[0].reset();
-      //  $('.selectpicker').selectpicker('refresh')
-        $('#IdContactoOculto').val('');
-    });
+    
 
     $(document).on('click', '.guardarContacto', function() {
 
@@ -455,23 +420,7 @@ $(document).ready(function() {
         });
     });
 
-    //ver servicios del modulo /clientes/listaCliente.blade.php
-    $(document).on('click', '.verServiciosCliente', function() {
-        $('#modalVerServicios').modal('show');
-        // parametros para armar la data table
-        var id = $(this).attr('attr');
-        $("#servicio_rut_dv").val(id);
-        var nombre_cliente = $(this).attr('data-nombre'); 
-        $("#servicio_nombre_cliente").val(nombre_cliente);
-        $('.modal-title-servicio').html(nombre_cliente);
-        var url = path_base+'/ajax/cliente/dataServicios.php';
-        var contenedor = '.dataServicios';
-        var contenedorTable = '.dataServicios > .tabeData';
-        var contenedorTableCampos = '.dataServicios > .tabeData tr th';
-
-        getDataTables(url, id, contenedor, contenedorTableCampos, contenedorTable );
-        
-    });
+   
 
     // funcion para obtener datos con datatable
     function getDataTables(url, id, contenedor, contenedorTableCampos, contenedorTable ){

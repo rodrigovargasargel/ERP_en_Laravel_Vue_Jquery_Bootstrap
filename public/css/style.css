@@ -1216,6 +1216,70 @@ button.dim:active:before {
 .onoffswitch-checkbox:disabled + .onoffswitch-label .onoffswitch-switch {
   border-color: #919191;
 }
+/* bscallout  agregado x danielillo*/
+.view-show > tbody > tr > td{
+  padding-top: 03px;
+  padding-bottom: 03px;
+}
+.callout-primary > .view-show > tbody > tr > .odd{
+  color: #428bca;
+  font-weight: bold;
+}
+.callout-success > .view-show > tbody > tr > .odd{
+  color: #5cb85c;
+  font-weight: bold;
+}
+.callout-warning > .view-show > tbody > tr > .odd{
+  color: #f0ad4e;
+  font-weight: bold;
+}
+
+.callout {
+  padding: 20px;
+  margin: 20px 0;
+  border: 1px solid #eee;
+  border-left-width: 5px;
+  border-radius: 3px;
+  h4 {
+    margin-top: 0;
+    margin-bottom: 5px;
+  }
+  p:last-child {
+    margin-bottom: 0;
+  }
+  code {
+    border-radius: 3px;
+  }
+  & + .bs-callout {
+    margin-top: -5px;
+  }
+}
+@each $name,$color in (default,#777),(primary,#428bca),(success,#5cb85c),(danger,#d9534f),(warning,#f0ad4e),(info,#5bc0de), (bdc,#29527a) {
+  .callout-#{$name} {
+    border-left-color: $color;
+    h4 {
+      color: $color;
+    }
+  }
+}
+.callout-success {
+    border-left-color: #5cb85c;
+}
+.callout-success h4 {
+    color: #5cb85c;
+}
+.callout-primary {
+    border-left-color: #428bca;
+}
+.callout-primary h4 {
+    color: #428bca;
+}
+.callout-warning {
+    border-left-color: #f0ad4e;
+}
+.callout-warning h4 {
+    color: #f0ad4e;
+}
 /* CHOSEN PLUGIN */
 .chosen-container-single .chosen-single {
   background: #ffffff;

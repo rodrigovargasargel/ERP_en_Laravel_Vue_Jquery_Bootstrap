@@ -31,10 +31,10 @@
                     <a href="#" title="Clientes"><i class="fa fa-group"></i> <span  class="nav-label">CLIENTES </span> <span class="fa arrow"></span></a>
                      <ul class="nav nav-second-level collapse">
                         <li>
-                            <a href="{{ url('/cliente') }}" title="Ver Clientes"><i class="fa fa-eye"> Ver Clientes</i> <span class="nav-label"> </span> </a>
+                            <a href="{{ url('/clientes') }}" title="Ver Clientes"><i class="fa fa-eye"> Ver Clientes</i> <span class="nav-label"> </span> </a>
                         </li>
                         <li>
-                            <a href="{{ url('/cliente_nuevo') }}"><i class="fa fa-group"> Crear Cliente</i> <span class="nav-label"></span> </a>
+                            <a href="{{ route('clientes.create') }}"><i class="fa fa-group"> Crear Cliente</i> <span class="nav-label"></span> </a>
                         </li>
                         <li>
                             <a href="{{ url('/servicio_nuevo') }}"><i class="fa fa-share"> Crear Servicio</i> <span class="nav-label"></span> </a>
