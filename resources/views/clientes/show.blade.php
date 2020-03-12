@@ -32,7 +32,7 @@
 						</div>
 					</div>
 				</div>
-
+				<!--
 				<hr>
 				<div class="row">
 					<div class="panel">
@@ -53,7 +53,7 @@
 							</div>
 						</div>
 					</div>
-				</div>
+				</div> -->
 			</div>
 		</div>
 	</div>
@@ -66,7 +66,7 @@
     $(document).ready( function () {
         var id = $('#id-c').val();
         var url = "{{ url('contactos/lista') }}/"+id;
-        tabla2 = $('#tabla_ver_contactos').DataTable({
+        /*tabla2 = $('#tabla_ver_contactos').DataTable({
         	destroy: true,
         	paging: false,
     		searching: false,
@@ -82,7 +82,7 @@
 	                    { data: 'action', name: 'action', orderable: false, searchable: false}
 	                 ],
 	        language: {url: 'json/lenguaje_tata_table.json'},
-	    });
+	    });*/
     });
 	</script>
 @endsection
