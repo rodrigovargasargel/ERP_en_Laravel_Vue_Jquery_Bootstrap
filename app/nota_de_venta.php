@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\Cliente;
 use Illuminate\Database\Eloquent\Model;
 
 class nota_de_venta extends Model

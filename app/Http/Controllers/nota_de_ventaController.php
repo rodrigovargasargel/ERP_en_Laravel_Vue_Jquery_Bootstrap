@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Cliente;
+//use App\Cliente;
 use App\mantenedor_tipo_pago_bsale;
+use App\Models\Cliente;
 use App\nota_de_venta;
 use Illuminate\Http\Request;
 use uf;
