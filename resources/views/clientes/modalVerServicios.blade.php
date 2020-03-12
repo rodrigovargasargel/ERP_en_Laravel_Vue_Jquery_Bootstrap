@@ -8,11 +8,22 @@
 			</div>
 			<div class="modal-body">
 				<div class="row">
-					<div class="panel">
-						<!--Panel body-->
+					<div class="panel"><!--Panel body-->						
 						<div class="panel-body">	
 							<div class="dataServicios">
-								<h4>No hay información</h4>
+								<table class="table table-responsive table-striped" id="tabla_ver_servicios">
+								    <thead>
+								        <tr>
+								            <th>Código de Servicios</th>
+								            <th>Conexión</th>
+								            <th>Valor</th>
+								            <th>Fecha Instalación</th>
+								            <th>Estado</th>
+								            <th>Tipo de Servicio</th>
+								            <th>Opciones</th>
+								        </tr>
+								    </thead>
+								</table>
 							</div>
 						</div>
 					</div>
@@ -24,3 +35,9 @@
 		</div>
 	</div>
 </div>
+
+<script type="text/javascript">
+	
+	
+
+</script>

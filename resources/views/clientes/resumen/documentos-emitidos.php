@@ -1,4 +1,4 @@
-<div class="col-md-6">
+<div class="row">
     <div class="panel">
         <div class="panel-body">
             <h3 style="margin-top: 0; color:green;">Últimos Documentos Emitidos</h3>
@@ -23,7 +23,7 @@
                     </div>
                 </div>
             </div>
-            <input type="hidden" name="rutCliente" value="<?php echo $Rut; ?>">
+            <input type="hidden" name="rutCliente" value="<?php echo $cliente->rut; ?>">
         </div>
     </div>
 </div>

@@ -9,17 +9,28 @@
 			<div class="modal-body">
 				<div class="row">
 					@include('clientes.formContactos')
-
 				</div>
 				<hr>
-				<div class="panel">
-					<!-- Panel body -->
-					<div class="panel-body">
-						<div class="dataContactos">
-							<h4>No hay información</h4>
+				<div class="row">
+					<div class="panel">
+						<!-- Panel body -->
+						<div class="panel-body">
+							<div class="data_contactos">
+								<table class="table table-responsive table-striped" id="tabla_ver_contactos">
+								    <thead>
+								        <tr>
+								        	<th>Id</th>
+								            <th>Nombre</th>
+								            <th>Tipo</th>
+								            <th>Correo</th>
+								            <th>Teléfono</th>
+								            <th>Opciones</th>
+								        </tr>
+								    </thead>
+								</table>
+							</div>
 						</div>
 					</div>
-
 				</div>
 			</div>
 			<div class="modal-footer">

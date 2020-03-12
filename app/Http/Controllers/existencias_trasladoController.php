@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Cliente;
+use App\Models\Cliente;
 use App\existencia;
 use App\existencias_traslado_detalle;
 use App\existencias_traslados;

@@ -13,17 +13,15 @@
   <!-- <link href="{--!! asset('css/nifty.min.css') !!}" rel="stylesheet">
     <link href="{--!! asset('css/demo/nifty-demo-icons.min.css') !!}" rel="stylesheet">-->
     <link href="{!! asset('plugins/font-awesome/css/font-awesome.min.css') !!}" rel="stylesheet">
-    <!--<link href="{--!! asset('css/themes/type-a/theme-dark.min.css') !!}" rel="stylesheet">-->
-    <link href="{!! asset('plugins/datatables/media/css/dataTables.bootstrap.css') !!}" rel="stylesheet">
-    <link href="{!! asset('plugins/datatables/extensions/Responsive/css/dataTables.responsive.css') !!}" rel="stylesheet">
-
+    <!--<link href="{--!! asset('css/themes/type-a/theme-dark.min.css') !!}" rel="stylesheet">
+    <link href="{!! asset('plugins/datatables/media/css/dataTables.bootstrap.css') !!}" rel="stylesheet">-->
+    <link href="{!! asset('plugins/datatables/datatables.min.css') !!}" rel="stylesheet">
 
     <link href="{!! asset('plugins/bootstrap-select/bootstrap-select.min.css') !!}" rel="stylesheet">
     <link href="{!! asset('plugins/pace/pace.min.css') !!}" rel="stylesheet">
     <link href="{!! asset('plugins/sweetalert/sweetalert.css') !!}" rel="stylesheet">
     <link href="{!! asset('plugins/magic-check/css/magic-check.min.css') !!}" rel="stylesheet">
     <link href="{!! asset('css/teledata.css') !!}" rel="stylesheet">
-    <link href="{!! asset('css/plugins/dataTables/datatables.min.css') !!}" rel="stylesheet">
 
     <link href="{!! asset('css/plugins/footable/footable.core.css') !!}" rel="stylesheet"> <!-- tabla con despliegue de detalle se usa en modulo de compras para ver las MAC de los routers q se compran, tambie esta en traslados.-->
     <link href="{!! asset('css/plugins/ladda/ladda-themeless.min.css') !!}" rel="stylesheet"> <!--boton spinner-->
@@ -81,8 +79,8 @@
   <script src="{!! asset('js/nifty.min.js') !!}"></script>
   <script src="{!! asset('plugins/bootstrap-select/bootstrap-select.min.js') !!}"></script>
   <script src="{!! asset('plugins/bootbox/bootbox.min.js') !!}"></script>
-  <script src="{!! asset('plugins/datatables/media/js/jquery.dataTables.js') !!}"></script>
-  <script src="{!! asset('plugins/datatables/media/js/dataTables.bootstrap.js') !!}"></script>
+  <!--<script src="{!! asset('plugins/datatables/media/js/jquery.dataTables.js') !!}"></script>-->
+  <script src="{!! asset('plugins/datatables/datatables.min.js') !!}"></script>
 
 
   <!--<script src="{!! asset('js/methods_global/methods.js') !!}"></script>-->
@@ -93,7 +91,6 @@
   <!--<script src="{--!! asset('/plugins/pace/pace.min.js') !!}"></script>-->
   <script src="{!! asset('plugins/sweetalert/sweetalert.min.js') !!}"></script>
 
-  <script src="{!! asset('js/plugins/dataTables/datatables.min.js') !!}"></script>
   <script src="{!! asset('js/plugins/footable/footable.all.min.js') !!}"></script> <!-- Tabla con despliegue de detalles-->
   <script src="{!! asset('js/plugins/validate/jquery.validate.min.js') !!}"></script> <!-- Validador de form directo-->
 
