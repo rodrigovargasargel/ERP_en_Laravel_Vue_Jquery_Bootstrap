@@ -111,10 +111,15 @@
 
                                 <h5><i class="glyphicon glyphicon-list-alt"> </i>  Detalle <small> </small></h5>
 
-                                <div class="ibox-tools" >
-                                                <span class="input-group-btn">
-                                                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">
-                                                        <i class="fa fa-podcast"> Agregar Servicios</i>
+                                <div class="ibox-tools"  >
+                                                <span class="">
+                                                    <button type="button" title="Agregar Servicios" class="btn btn-primary" data-toggle="modal" data-target="#myModal">
+                                                        <i class="fa fa-podcast"> </i>
+                                                    </button>
+                                                </span>
+                                                <span class="">
+                                                     <button type="button" title="Agregar Item" class="btn btn-primary" data-toggle="modal" data-target="#myModal2">
+                                                        <i class="glyphicon glyphicon-list-alt"> </i>
                                                     </button>
                                                 </span>
                                 </div>
@@ -187,6 +192,59 @@
                                         <div class="modal-footer">
                                             <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
                                            <!-- <button type="button" name="btn_tipo" id="btn_tipo" class="btn btn-primary"><i class="fa fa-save"></i> Agregar</button>-->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ***********************MODAL 2 AGREGAR ITEMS **********************************-->
+                            <div class="modal inmodal " id="myModal2" tabindex="-1" role="dialog" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content animated  bounceInRight">
+                                        <div class="modal-header">
+                                            <h3>Agregar Item a la Nota de Venta</h3>
+                                        </div>
+                                        <div class="row">
+                                            <div class="modal-body">
+                                               <div class="col-lg-10" id="form_items" >
+                                                                    <div class="form-group">
+                                                                        <label id="lb_descripcion">Descripcion</label>
+                                                                        <input type="text" name="descripcion" id="descripcion" class="form-control" value="{{old('descripcion')}}">
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label id="lb_precio">Precio</label>
+                                                                        <input type="number" name="precio" id="precio" class="form-control" value="{{old('precio')}}" onkeyup="calcula_subtotal()">
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label id="lb_cantidad">Cantidad</label>
+                                                                        <input type="number" name="cantidad" id="cantidad" class="form-control" value="1">
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label>Descuento %</label>
+                                                                        <input type="number" name="descuento_item" id="descuento_item" class="form-control" value="0" min="1" max="100">
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label>Moneda</label>
+
+                                                                        <select class="form-control" name="moneda_item" id="moneda_item">
+                                                                            <option value="1">Pesos</option>
+                                                                            <option value="2">UF</option>
+                                                                        </select>
+
+                                                                    </div>
+                                                                    <div class="form-group">
+                                                                        <label>Sub Total</label>
+                                                                        <input type="text" name="sub_total_item" id="sub_total_item" class="form-control" value="{{old('sub_total_item')}}" readonly>
+                                                                    </div>
+                                               </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class=" modal-footer">
+                                                <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
+                                                 <button type="button" name="btn_agregar_item" id="btn_agregar_item" class="btn btn-primary"><i class="fa fa-plus-circle"></i> Agregar</button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -294,16 +352,6 @@
                     console.log('descuento: '+registro[1]);
                     var valor;
                     var i;
-                    /*
-
-                     <th>Código</th>
-                     <th>Descripcion</th>
-                     <th>Valor</th>
-                     <th>Cantidad</th>
-                     <th>Descuento</th>
-                     <th>SubMonto</th>
-                     <th>Monto</th>
-                     */
 
 
                     if (e.checked == true) {
@@ -348,6 +396,65 @@
 
         }
 
+        //**************************** agregar item ****************************************
+
+        $('#btn_agregar_item').on('click', function (e) {
+            //alert('iTEM')
+            if ($('#descripcion').val()!=""){
+                $('#descripcion').css('border-color','#000000');
+
+                if ($('#precio').val()!=""){
+                    $('#precio').css('border-color','#000000');
+                    if ($('#cantidad').val()!=""){
+                        $('#cantidad').css('border-color','#000000');
+
+                        if (($('#cantidad').val()<=100)&&($('#cantidad').val()>=1)) {
+                            $('#cantidad').css('border-color','#000000');
+
+                               if ($('#descuento').val()=="")
+                                   $('#descuento').val(0)
+
+                            var subtotal_item=$('#sub_total_item').val();
+                            var subtotal_item2 = subtotal_item.replace(".", "", "gi");
+                            neto=neto+ parseInt(subtotal_item2);
+                            iva=neto*impuesto;
+                            total=parseFloat(neto)+parseFloat(iva);
+
+                            $('#neto').html(new Intl.NumberFormat("de-DE").format(neto));
+                            $('#iva').html(new Intl.NumberFormat("de-DE").format(iva));
+                            $('#total').html(new Intl.NumberFormat("de-DE").format(total));
+
+                            $("#tabla_detalle").append("<tr id='tr-"+$('#descripcion').val()+"'><td>&nbsp;</td><td>"+$('#descripcion').val()+"</td><td>"+$('#precio').val()+"</td><td>"+$('#cantidad').val()+"</td><td>"+$('#descuento').val()+"</td><td>"+0+"</td><td id='' >"+subtotal_item+"</td><td><a href='' onclick='elimina_item(this)'><i class='fa fa-trash'></i></a></td></tr>")
+
+
+                        }
+                        else {
+                            alert($('#cantidad').val());
+                            $('#lb_cantidad').html('<strong class="text-danger">El Campo Cantidad debe ser un valor entre 1 y 99 </strong>');
+                            $('#cantidad').css('border-color','#ff0000');
+                        }
+
+
+                    }
+                    else {
+                        $('#lb_cantidad').html('<strong class="text-danger">El Campo Cantidad es obligatorio</strong>');
+                        $('#cantidad').css('border-color','#ff0000');
+                    }
+
+
+                }
+                else {
+                    $('#lb_precio').html('<strong class="text-danger">El Campo Precio es obligatorio</strong>');
+                    $('#precio').css('border-color','#ff0000');
+                }
+
+            }
+            else {
+                $('#lb_descripcion').html('<strong class="text-danger">El Campo Descripción es obligatorio</strong>');
+                $('#descripcion').css('border-color','#ff0000');
+            }
+        })
+
         function limpia_detalle(){
             $('#tabla_servicios').empty();
             $('#tabla_detalle').empty();
@@ -359,6 +466,126 @@
             $('#iva').html('');
             $('#total').html('');
         }
+
+        function calcula_subtotal() {
+            var desc
+            var descuento
+            // primero pregunto si el  campo descuento tiene algun valor
+            if (($('#descuento_item').val() <= 100) && ($('#descuento_item').val() >= 0)){
+                desc=$('#descuento_item').val()*0.01;
+
+            }
+            else{
+                desc=0;
+            }
+          // ahora pregunto si el combo moneda esta seteado en pesos o UF
+            var subtotal;
+            if ($('#moneda_item').val()==='1'){
+                subtotal=$('#precio').val()*$('#cantidad').val();
+                descuento=subtotal*desc;
+                subtotal=subtotal-descuento;
+                $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+            }
+            else{
+                subtotal=$('#precio').val()*$('#uf').val()*$('#cantidad').val();
+                descuento=subtotal*desc;
+                subtotal=subtotal-descuento;
+                $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+            }
+        }  //fin de la funcion calcula_subtotal
+
+
+        //***** cambio moneda UF/Pesos ********************************
+
+        $('#moneda_item').on('change', function (e) {
+
+            var desc
+            var descuento
+            // primero pregunto si el  campo descuento tiene algun valor
+            if (($('#descuento_item').val() <= 100) && ($('#descuento_item').val() >= 0)){
+                desc=$('#descuento_item').val()*0.01;
+
+            }
+            else{
+                desc=0;
+            }
+
+           // ahora hago el calculo...
+
+            if ($('#moneda_item').val()==='1'){
+                subtotal=$('#precio').val()*$('#cantidad').val();
+                descuento=subtotal*desc;
+                subtotal=subtotal-descuento;
+                $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+            }
+            else{
+                subtotal=$('#precio').val()*$('#uf').val()*$('#cantidad').val();
+                descuento=subtotal*desc;
+                subtotal=subtotal-descuento;
+                $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+            }
+
+        })
+
+        $('#descuento_item').on('keyup', function (e) {
+            if (($('#descuento_item').val() <= 100) && ($('#descuento_item').val() >= 0))
+            {
+                var desc=$('#descuento_item').val()*0.01;
+                var descuento=$('#precio').val()*$('#cantidad').val()*desc;
+                var subtotal;
+                if ($('#moneda_item').val()==='1'){
+                    subtotal=($('#precio').val()*$('#cantidad').val())-descuento;
+                    $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+                }
+                else{
+                    subtotal=($('#precio').val()*$('#uf').val()*$('#cantidad').val());
+                    descuento=subtotal*desc;
+                    subtotal=subtotal-descuento;
+                    $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+                }
+            }
+            else{
+                swal("COMETISTE UN ERROR", "El Descuento debe ser un valor entre 0 y 100", "error");
+            }
+
+        })
+
+        $('#cantidad').on('keyup', function (e) {
+            var desc
+            var descuento
+            // primero pregunto si el  campo descuento tiene algun valor
+            if (($('#descuento_item').val() <= 100) && ($('#descuento_item').val() >= 0)){
+                desc=$('#descuento_item').val()*0.01;
+
+            }
+            else{
+                desc=0;
+            }
+            if (($('#cantidad').val() <= 100) && ($('#cantidad').val() >= 0)) {
+                 desc = $('#descuento_item').val() * 0.01;
+                 descuento = $('#precio').val()*$('#cantidad').val() * desc;
+                var subtotal;
+                if (($('#cantidad').val()===0)||($('#cantidad').val()==""))
+                    descuento=0;
+                if ($('#moneda_item').val() === '1') {
+                    subtotal = ($('#precio').val() * $('#cantidad').val()) - descuento;
+                    $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+                }
+                else {
+                    subtotal = ($('#precio').val() * $('#uf').val() * $('#cantidad').val());
+                    descuento = subtotal * desc;
+                    subtotal = subtotal - descuento;
+                    $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+                }
+
+            }
+            else{
+                swal("COMETISTE UN ERROR", "La cantidad ingresada no es valida para este item", "error");
+            }
+
+        })
+
+
     </script>
 @endsection
 
