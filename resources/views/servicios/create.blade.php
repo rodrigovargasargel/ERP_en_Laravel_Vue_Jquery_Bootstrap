@@ -2,10 +2,6 @@
 @section('title', ' Clientes - Servicios')
 @section('content')
 
-<?php
-	$id_usuario = @Auth::user()->id;
-	require_once('../public/class/methods_global/Method.php'); 
-?>
 <div class="boxed">
 	<div id="content-container">
 		<div id="page-title" style="padding-right: 25px;">
@@ -31,12 +27,17 @@
 										<label class="campo-cliente">Cliente</label>
 										<div class="input-group campo-cliente">
 											<select id="Rut" name="Rut" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Cliente">
-												<option value="">Seleccione...</option>
+
+												<option value="">-- Seleccione --</option>
+													@foreach ($select_clientes as $key => $row )
+	                                                    <option value="{{$key}}" {{ old('Rut') == $key ? 'selected' : '' }}>{{$row}}</option>
+														}
+	                                                @endforeach
 											</select>
 											<span class="input-group-btn">
 												<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ModalCliente"><i class="fa fa-plus" aria-hidden="true"></i></button>
 											</span>
-											<input type="hidden" name="usuario" value="<?php echo $id_usuario?>"/>
+											<input type="hidden" name="usuario" value="{{Auth::user()->id}}"/>
 										</div>
 									</div>
 									<div class="col-md-12 form-group">
@@ -44,9 +45,9 @@
 										<div class="input-group compo-grupo">
 											<select name="Grupo" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Grupo"> 
 												<option value="">Seleccione...</option>
-												<option value="1">Grupo 1</option>
-												<option value="2">Grupo 2</option>
-												<option value="3">Grupo 3</option>
+												@foreach ($grupos as $row )
+                                                    <option value="{{$row->IdGrupo}}" {{ old('Grupo') == $row->IdGrupo ? 'selected' : '' }}>{{$row->Nombre}}</option>
+                                                @endforeach
 											</select>
 											<span class="input-group-btn">
 												<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#grupo"><i class="fa fa-plus" aria-hidden="true"></i></button>
@@ -59,6 +60,9 @@
 										<div class="input-group campo-cobreServicio">
 											<select id="TipoFactura" name="TipoFactura" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Tipo de Cobro">
 												<option value="">Seleccione...</option>
+												@foreach ($tipo_cobro as $row )
+                                                    <option value="{{$row->id}}" {{ old('TipoFactura') == $row->id ? 'selected' : '' }}>{{$row->descripcion}}</option>
+                                                @endforeach
 											</select>
 											<span class="input-group-btn">
 												<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ModalTipoFacturacion"><i class="fa fa-plus" aria-hidden="true"></i></button>
@@ -87,6 +91,10 @@
 											<label>Tipo de Servicio</label>
 											<select name="TipoServicio" id="TipoServicio" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Servicio">
 												<option value="">Seleccione...</option>
+												@foreach ($tipo_servicio as $key => $row )
+                                                    <option value="{{$key}}" {{ old('TipoServicio') == $key ? 'selected' : '' }}>{{$row}}</option>
+													}
+                                                @endforeach
 											</select>
 										</div>
 									</div>
@@ -720,9 +728,9 @@
 	<script src="{!! asset('js/methods_global/mapa.js?v=1389884346') !!}"></script>
 	<script src="{!! asset('js/methods_global/mapaEdit.js?v=1247385395') !!}"></script>
 	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD7_zeAQWpASmr8DYdsCq1PsLxLr5Ig0_8" type="text/javascript"></script>
-	<script src="{!! asset('js/servicios/controller.js?v=19080736') !!}"></script>
+<!-- 	<script src="{!! asset('js/servicios/controller.js?v=19080736') !!}"></script>
 
-<!-- 
+
 	<script src="{!! asset('js/methods_global/mapa.js?v=1580805263') !!}"></script>
 	<script src="{!! asset('js/methods_global/mapaEdit.js?v=1601188581') !!}"></script>
 	<script async defer
