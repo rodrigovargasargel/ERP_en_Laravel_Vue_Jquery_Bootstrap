@@ -42,7 +42,7 @@ class ClienteController extends Controller
             })
             ->addColumn('action', function ($clientes) { //<i class="glyphicon glyphicon-zoom-in"><i class="glyphicon glyphicon-edit">
                 return ' <a class="fa fa-pencil-square-o" attr="'.$clientes->id.'" href="'.route('clientes.edit',$clientes->id).'" aria-hidden="true" title="Editar"></a> &nbsp;
-                        <a class="fa fa-eye view-cliente" id-ver="'.$clientes->id.'" href="'.route('clientes.show',$clientes->id).'" attr="'.$clientes->id.'" aria-hidden="true" title="Visualizar"></a> &nbsp;
+                        <a class="fa fa-eye view-cliente" id-cli="'.$clientes->id.'" cliente="'.$clientes->nombre.'" rut="'.$clientes->rut.'" aria-hidden="true" title="Visualizar"></a> &nbsp;
                         <a class="fa fa-phone abrir-modal-contactos" id="'.$clientes->id.'" rut="'.$clientes->rut.'" nombre="'.$clientes->nombre.'" aria-hidden="true" title="Contactos"></a> &nbsp;
                         <a class="fa fa-book dashboard" id-dash="'.$clientes->id.'" attr="'.$clientes->id.'" data-dashboard="'.$clientes->nombre.'" aria-hidden="true" title="Resumen Cliente" href="'.route('clientes_resumen',$clientes->id).'"></a>';
                         
@@ -183,8 +183,11 @@ class ClienteController extends Controller
 
     public function show(Cliente $cliente)
     {
+
         $contactos = Contacto::where('rut', $cliente->rut)->orderBy('contacto')->get();
-        return view('clientes.show', ['cliente'=>$cliente, 'contactos'=>$contactos]);
+        $cliente->push((['tipoClientes'=>$cliente->tipoClientes->nombre,'tipoPagos'=>$cliente->tipoPagos->nombre,'claseClientes'=>$cliente->claseClientes->nombre,'regiones'=>$cliente->regiones->nombre,'ciudades'=>$cliente->ciudades->nombre ]));
+        return response()->json($cliente);
+        //return view('clientes.show', ['cliente'=>$cliente, 'contactos'=>$contactos]);
     }
 
     public function resumen(Cliente $cliente){

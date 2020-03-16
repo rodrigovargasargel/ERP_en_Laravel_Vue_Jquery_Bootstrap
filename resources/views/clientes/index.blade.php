@@ -2,6 +2,7 @@
 @extends('layouts.app')
 @section('title', 'Clientes')
 @section('content')
+@include('clientes.show')
 @include('clientes.modalContactos')
 @include('clientes.modalVerServicios')
 
@@ -278,6 +279,29 @@
 
 	        });
 	    });
+
+	$(document).on('click', '.view-cliente', function() {
+        $('#modalCliente').modal('show');
+        $('.titulado').html($(this).attr('cliente')+" RUT: "+$(this).attr('rut'));
+        var id = $(this).attr('id-cli');
+
+        $.get("{{ url('/clientes') }}/"+id, function(data) {
+        	$('.alias').html(data.alias)
+        	$('.tipoCliente').html(data.tipo_clientes.nombre)
+        	$('.tipoPago').html(data.tipo_pagos.nombre)
+        	$('.pac').html(data.posee_pac == 1 ? "SI" : "NO")
+        	$('.prefactura').html(data.posee_prefactura == 1 ? "SI" : "NO" )
+        	$('.claseCLiente').html(data.clase_clientes.nombre)
+        	$('.giro').html(data.giro)
+        	$('.region').html(data.regiones.nombre)
+        	$('.ciudad').html(data.ciudades.nombre)
+        	$('.direccion').html(data.direccion)
+        	$('.contacto').html(data.contacto)
+        	$('.telefono').html(data.telefono)
+        	$('.correo').html(data.correo)
+        	$('.comentario').html(data.comentario)
+        });
+    });
 
 	//ver los contactos del cliente
     $(document).on('click', '.abrir-modal-contactos', function() {

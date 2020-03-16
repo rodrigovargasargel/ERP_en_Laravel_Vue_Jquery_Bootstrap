@@ -21,7 +21,7 @@ class Cliente extends Model
         return $this->belongsTo(MantenedorTipoPagoBsale::class, 'tipo_pago_bsale_id');
     }
 
-    public function claseCLientes(){
+    public function claseClientes(){
         return $this->belongsTo(\App\clase_cliente::class, 'clase_cliente');
     }
 
