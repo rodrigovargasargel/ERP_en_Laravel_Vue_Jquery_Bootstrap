@@ -22,6 +22,6 @@ class nota_de_venta extends Model
     }
 
     public function factura(){
-        return  $this->belongsTo(factura::class, 'factura_id');
+        return  $this->belongsTo(factura::class, 'factura_id','Id');
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 //use App\Cliente;
+use App\factura;
 use App\mantenedor_tipo_pago_bsale;
 use App\Models\Cliente;
 use App\nota_de_venta;
@@ -12,9 +13,11 @@ use uf;
 class nota_de_ventaController extends Controller
 {
     public function show(){
+       // $facturas=factura::query()->with('nota_venta')->orderBy('id','desc')->get();
+      //  dd($facturas[0]);
         $consulta=nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('factura')->orderBy('id', 'desc')->get();
 
-        //dd($consulta[42]);
+      //  dd($consulta[0]);
         return view('facturacion.nota_de_venta',['consulta'=>$consulta] );
 
     }

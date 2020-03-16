@@ -88,7 +88,7 @@
                                                 <!--  <a href="{--{ url('/inventarios/compras_editar/'.$compra->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
                                                  <a class="del" id="{--{$compra->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a> ||-->
                                                    @if($compra->factura != null)
-                                                        {{$compra->factura_id}}
+                                                      <a href="{{$compra->factura->UrlPdfBsale}}" target="_blank"><i class="fa fa-file-pdf-o"> {{$compra->factura->NumeroDocumento}}</i></a>
                                                     @else
                                                        no hay factura asociada
                                                     @endif
