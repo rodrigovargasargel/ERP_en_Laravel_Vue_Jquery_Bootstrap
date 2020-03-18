@@ -64,7 +64,7 @@
 
                                                 <div class="form-group"><label class=" control-label">Numero HES</label>
                                                     <div>
-                                                        <select class="form-control" name="cont_hes" id="cont_hes">
+                                                        <select class="form-control" name="cont_hes" id="cont_hes" onchange="levanta_hes()">
                                                             <option value="0">0</option>
                                                             <option value="1">1</option>
                                                             <option value="2">2</option>
@@ -249,6 +249,42 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <!-- ***********************MODAL 3  AGREGAR HES **********************************-->
+                            <div class="modal inmodal " id="myModal3" tabindex="-1" role="dialog" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content animated  bounceInRight">
+                                        <div class="modal-header">
+                                            <h3>Agregar HES a la Nota de Venta</h3>
+                                        </div>
+                                        <div class="panel-bordered-primary">
+
+                                            <div class="form-group"><label class="col-sm-2 control-label"></label>
+                                                <div class="col-sm-10">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-hover table-bordered table-striped table-hover">
+                                                            <thead>
+                                                            <th>Numero HES</th>
+                                                            <th>FECHA HES</th>
+
+
+                                                            </thead>
+                                                            <tbody id="tabla_hes">
+
+                                                            </tbody>
+                                                        </table>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
+                                            <!-- <button type="button" name="btn_tipo" id="btn_tipo" class="btn btn-primary"><i class="fa fa-save"></i> Agregar</button>-->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                     </form>
@@ -320,6 +356,7 @@
                 }
             })
         }
+
 
 
         function check_servicio(e){
@@ -585,7 +622,18 @@
 
         })
 
+        function levanta_hes(){
+            var contador=$('select[id=cont_hes]').val();
+            $('#tabla_hes').empty();
+            for(var i=0; i<contador; i++){
+                // console.log('servicios2: '+data.servicios);
+                $("#tabla_hes").append("<tr><td><input type='number' class='form-control' name='hes[]' id='hes-" + contador +  "'   ></td><td><input type='date'   name='fecha_hes[]'  id='fecha_hes-" + contador + "' > </td></tr>");
+                //$("#tabla_servicios").append(" ");
+            }
 
+            $('#myModal3').modal('toggle');
+
+        }
     </script>
 @endsection
 
