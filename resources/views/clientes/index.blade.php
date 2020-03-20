@@ -321,27 +321,31 @@
         $('.modal-title-servicio').html(nombre_cliente);
         var url = "{{ url('clientes/servicios') }}/"+id;
         tablita = $('#tabla_ver_servicios').DataTable({
-        	destroy: true,
-        	paging: false,
-    		searching: false,
-	        processing: true,
-	        serverSide: false,
-	        order: [[1, 'asc']],
-	        ajax: url,
-	        columns: [
-	                    { data: 'Codigo', name: 'Codigo' },
-	                    { data: 'Conexion', name: 'Conexion' },
-	                    { data: 'Valor', name: 'Valor' },
-	                    { data: 'Fecha', name: 'Fecha' },
-	                    { data: 'Estatus', name: 'Estatus' },
-	                    { data: 'Tipo', name: 'Tipo' },	                    
-	                    { data: 'action', name: 'action', orderable: false, searchable: false}
+        	"autoWidth": false,
+        	"destroy": true,
+        	"paging": true,
+    		"searching": true,
+	        "processing": true,
+	        "serverSide": false,
+	        "order": [[1, 'asc']],
+	        "dom": '<"html5buttons"B>lTfgitp',
+	        "ajax": url,
+	        "columns": [
+	                    { data: 'Codigo', name: 'Codigo', width: '14% !important' },
+	                    { data: 'Conexion', name: 'Conexion', width: '8% !important'},
+	                    { data: 'Valor', name: 'Valor', width: '8% !important'},
+	                    { data: 'Grupo', name: 'Grupo', width: '8% !important'},
+	                    { data: 'Fecha', name: 'Fecha', width: '10% !important'},
+	                    { data: 'Estado', name: 'Estado', width: '6% !important'},
+	                    { data: 'Tipo', name: 'Tipo', width: '24% !important'},
+	                    { data: 'Velocidad', name: 'Velocidad', width: '6% !important'},
+	                    { data: 'Plan', name: 'Plan', width: '6% !important'},
+	                    { data: 'action', name: 'action', orderable: false, searchable: false, width: '10% !important'}
 	                 ],
-	        language: {url: 'json/lenguaje_tata_table.json'},
+	        "language": {url: 'json/lenguaje_tata_table.json'},
 	    });
     });
 
-    
     $(document).on('click', '.edit-contacto', function() {
     	let contacto = $(this).attr('contacto');
     	let correo = $(this).attr('correo');

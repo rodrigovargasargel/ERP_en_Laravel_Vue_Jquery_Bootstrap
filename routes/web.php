@@ -13,7 +13,7 @@
 
 Auth::routes();
 
-Route::group(['middleware' => ['auth']], function () {
+//Route::group(['middleware' => ['auth']], function () {
 
 
         Route::get('/', function () {
@@ -167,7 +167,7 @@ Route::group(['middleware' => ['auth']], function () {
 
 
 
-});
+//});
 
 Auth::routes();
 

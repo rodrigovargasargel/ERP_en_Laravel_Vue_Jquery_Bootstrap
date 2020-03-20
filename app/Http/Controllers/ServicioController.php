@@ -22,7 +22,7 @@ class ServicioController extends Controller
 
     public function create(){
         $clientes = Cliente::with('tipoClientes')->orderBy('nombre')->get();
-        $select_clientes = $clientes->where('tipoClientes.id','!=', 3)->pluck('nombre','rut')->all();
+        $select_clientes = $clientes->where('tipoClientes.id','!=', 3)->pluck('nombre','rut','id')->all();
         $grupos = GrupoServicio::orderBy('Nombre')->get();
         $tipo_cobro = TipoFactura::orderBy('descripcion')->get();
         $tipo_servicio = TipoServicio::orderBy('servicio')->get()->pluck('servicio','IdServicio')->all();
