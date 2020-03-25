@@ -5,8 +5,8 @@
 	date_default_timezone_set('Chile/Continental');
 	define("host","localhost");
 	// define("host","172.30.222.76");
-	define("user","root");
-	define("password","77775");
+	define("user","teledata");
+	define("password","Teledata2020");
 	// define("password","ks1qnl.,2236");
-	define("nameDataBase","teledata2020");
+	define("nameDataBase","teledata");
  ?>
