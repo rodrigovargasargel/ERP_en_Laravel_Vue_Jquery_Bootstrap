@@ -49,9 +49,22 @@
                                         </select>
                                     </div>
 
-                                    <div class="form-group">
+                                    <div class="form-group input-group">
                                         <label class="form-actions" >Ingrese Codigo Producto <span id="mensaje" class="text-danger"></span></label>
-                                        <input type="text" name="codigo_producto" id="codigo_producto" class="form-control" value="{{old('codigo')}}" onblur="busca_producto(this.value)">
+                                        <select class="selectpicker form-control" name="codigo_producto" id="codigo_producto" data-live-search="true" onchange="busca_producto(this.value)" >
+                                            <option value="">-Digite y Seleccione-</option>
+                                            @foreach($productos as $producto)
+                                                <option value="{{$producto->codigo_barra}}" descripcion="{{$producto->descripcion}}">{{$producto->codigo_barra}} - {{$producto->marca->nombre}}- {{$producto->modelo->nombre}}</option>
+                                            @endforeach
+                                        </select>
+
+                                        <!--<input type="text" name="codigo_producto" id="codigo_producto" class="form-control" value="{{old('codigo')}}" onblur="busca_producto(this.value)">-->
+                                        <span class="input-group-btn">
+                                                <a type="button" class="btn btn-primary"  href="{{ url('/mantenedores/productos_nuevo') }}" onclick="window.open(this.href, 'mywin',
+'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;">
+                                                <i class="fa fa-plus"></i>
+                                                </a>
+                                            </span>
                                     </div>
 
                                     <div class="form-group">
@@ -64,6 +77,7 @@
                                         <select class="form-control" name="estado" id="estado" >
                                             <option value="0">Reserva</option>
                                             <option value="1">En Uso</option>
+
                                         </select>
                                     </div>
 
@@ -303,6 +317,7 @@
                         $('#btn_agregar').attr("disabled", true);
                         $('#codigo_producto').val('');
                         $('#cantidad').val('');
+                        $('#btn_mac').attr("disabled", false);
 
 
                         $('#formMac').validate({
@@ -387,6 +402,7 @@
 
         $('#formMac').on('submit', function (e) {
             e.preventDefault(e);
+            $('#btn_mac').attr("disabled", true);
 
             $.ajax({
 

@@ -231,7 +231,7 @@ class existenciaController extends Controller
 
     public function stock_inicial(){
         $bodegas=mantenedor_bodega::query()->where('principal','!=','3')->get();
-
+        $productos=producto::query()->with('marca')->with('modelo')->get();
         $consulta=existencia::with('producto')->where("bodega_id","=",$bodegas[0]->id)->orderBy('id','desc')->get();
 
         if($consulta->count() > 0 ) {
@@ -253,7 +253,7 @@ class existenciaController extends Controller
             $coleccion_detalle='No hay Registros';
         }
         $detalles="No hay Registros"; //para cuando carga por primera vez
-        return view('inventarios.stock_inicial',['bodegas'=>$bodegas, 'detalles'=>$coleccion_detalle]);
+        return view('inventarios.stock_inicial',['bodegas'=>$bodegas, 'detalles'=>$coleccion_detalle,'productos'=>$productos]);
     }
 
     public function stok_inicial_guardar(Request $request){
@@ -312,13 +312,10 @@ class existenciaController extends Controller
 
     }
 
-    public function stock_inicial_mac_guardar(carga_stockRequest  $request){
-
-
-
+    public function stock_inicial_mac_guardar(Request  $request){
 
         $hoy = date('Y-m-d H:i:s');
-        //  dd($request);
+        // dd($request);
         $cantidad=$request->cantidad2;
 
 
@@ -329,7 +326,7 @@ class existenciaController extends Controller
             $sql->bodega_id=$request->bodega_id;
             $sql->cantidad=1;
             $sql->estado=0;
-            $sql->mac_serie=$request->input('MAC'.$i);
+            $sql->mac_serie=$request->input('mac_serie'.$i);
             $sql->save();
 
             // RV DICE: AHORA la entrada en tabla moviiento
@@ -337,7 +334,7 @@ class existenciaController extends Controller
 
             try {
                 $id_mov = DB::table('existencias_movimientos')->insertGetId(
-                    ['fecha' => $hoy, 'e_s' => 'e', 'producto_id' => $request->producto_id, 'mac_serie' => $request->input('MAC'.$i), 'cantidad' => 1, 'bodega_origen_id' => $request->bodega_id, 'bodega_destino_id' => $request->bodega_id, 'num_doc' => 0, 'tipo_doc' => 0, 'tipo_movimiento' => 'Ajuste', 'responsable' => @Auth::user()->id, 'obs' => 'Ajuste Stock Inicial']
+                    ['fecha' => $hoy, 'e_s' => 'e', 'producto_id' => $request->producto_id, 'mac_serie' => $request->input('mac_serie'.$i), 'cantidad' => 1, 'bodega_origen_id' => $request->bodega_id, 'bodega_destino_id' => $request->bodega_id, 'num_doc' => 0, 'tipo_doc' => 0, 'tipo_movimiento' => 'Ajuste', 'responsable' => @Auth::user()->id, 'obs' => 'Ajuste Stock Inicial']
                 );
                 DB::commit();
             } catch (\Throwable $e) {
