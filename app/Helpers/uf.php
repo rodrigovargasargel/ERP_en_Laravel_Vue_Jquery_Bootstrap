@@ -1,4 +1,5 @@
 <?php
+namespace App\Helpers;
 class Uf {
 
     public function getValue($FechaFacturacion = false) {

@@ -8,7 +8,10 @@ use App\mantenedor_tipo_pago_bsale;
 use App\Models\Cliente;
 use App\nota_de_venta;
 use Illuminate\Http\Request;
-use Uf;
+use Illuminate\Support\Facades\App;
+
+use App\Helpers\uf;
+
 
 
 class nota_de_ventaController extends Controller
@@ -25,8 +28,9 @@ class nota_de_ventaController extends Controller
 
     public function nuevo()
     {
-       $miuf= new Uf;
-       $uf=$miuf->getValue();
+        $ufi = new Uf;
+       $uf= $ufi->getValue();
+       //$uf=$ufi->getValue();
        //$uf=28493;
         $clientes=Cliente::query()->orderBy('nombre','asc')->get();
        $tipo_pago_bsale=mantenedor_tipo_pago_bsale::query()->where('activo','=',1)->get();
