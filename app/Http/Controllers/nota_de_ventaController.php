@@ -8,7 +8,8 @@ use App\mantenedor_tipo_pago_bsale;
 use App\Models\Cliente;
 use App\nota_de_venta;
 use Illuminate\Http\Request;
-use uf;
+use Uf;
+
 
 class nota_de_ventaController extends Controller
 {
