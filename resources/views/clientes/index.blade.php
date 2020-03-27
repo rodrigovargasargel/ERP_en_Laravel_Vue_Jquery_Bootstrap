@@ -2,6 +2,7 @@
 @extends('layouts.app')
 @section('title', 'Clientes')
 @section('content')
+@include('clientes.show')
 @include('clientes.modalContactos')
 @include('clientes.modalVerServicios')
 
@@ -22,20 +23,13 @@
 						<div class="panel ">
 							<!--Panel heading-->
 							<div class="panel-heading">
-
-								<h3 class="panel-title">Ver Cliente</h3>
+								<span class="col-md-8"><h3 class="panel-title">Ver Cliente</h3></span>
+								<span class="col-md-4">
+									<a href="{{route('clientes.create')}}" class="btn btn-success">Nuevo Cliente</a>
+								</span>
 							</div>
 							<!--Panel body-->
 							<div class="panel-body">
-								<div class="row">
-									<div class="col-md-10">
-										<a href="../ajax/cliente/exportarExcelCliente.php" class="btn btn-primary">Exportar en Excel</a>
-									</div>
-									<div class="col-md-2">
-										<a href="{{route('clientes.create')}}" class="btn btn-success">Nuevo Cliente</a>
-									</div>
-								</div>
-								<br>
 								<br>
 								<div class="listaCliente">
 									<table class="table table-responsive table-striped" id="laravel_datatable">
@@ -258,13 +252,25 @@
 
 @endsection
 @section('mijava')
+	<script src="{!! asset('plugins/datatables/dataTables.buttons.min.js') !!}"></script>
+	<script src="{!! asset('plugins/datatables/buttons.flash.min.js') !!}"></script>
+	<script src="{!! asset('plugins/datatables/jszip.min.js') !!}"></script>
+	<script src="{!! asset('plugins/datatables/pdfmake.min.js') !!}"></script>
+	<script src="{!! asset('plugins/datatables/vfs_fonts.js') !!}"></script>
+	<script src="{!! asset('plugins/datatables/buttons.html5.min.js') !!}"></script>
+	<script src="{!! asset('plugins/datatables/buttons.print.min.js') !!}"></script>
+	
+
 	<script>
 	var table = null;
 	$(document).ready( function () {
 	    table = $('#laravel_datatable').DataTable({
 	           processing: true,
-	           serverSide: true,
+	           serverSide: false,
 	           order: [[1, 'asc']],
+	           dom: 'Bfrtip',
+		       buttons: [{ "extend": 'excel', "text":'<span class="glyphicon glyphicon-list-alt btn btn-primary"> Excel </span>',"className": 'btn btn-primary-xs' }, 
+		       		{ "extend": 'pdf', "text":'<span class="glyphicon glyphicon-save-file btn btn-warning"> PDF </span>',"className": 'btn btn-warning-xs' }],
 	           ajax: "{{ url('get_clientes') }}",
 	           columns: [
 	                    { data: 'rut', name: 'rut' },
@@ -278,6 +284,29 @@
 
 	        });
 	    });
+
+	$(document).on('click', '.view-cliente', function() {
+        $('#modalCliente').modal('show');
+        $('.titulado').html($(this).attr('cliente')+" RUT: "+$(this).attr('rut'));
+        var id = $(this).attr('id-cli');
+
+        $.get("{{ url('/clientes') }}/"+id, function(data) {
+        	$('.alias').html(data.alias)
+        	$('.tipoCliente').html(data.tipo_clientes.nombre)
+        	$('.tipoPago').html(data.tipo_pagos.nombre)
+        	$('.pac').html(data.posee_pac == 1 ? "SI" : "NO")
+        	$('.prefactura').html(data.posee_prefactura == 1 ? "SI" : "NO" )
+        	$('.claseCLiente').html(data.clase_clientes.nombre)
+        	$('.giro').html(data.giro)
+        	$('.region').html(data.regiones.nombre)
+        	$('.ciudad').html(data.ciudades.nombre)
+        	$('.direccion').html(data.direccion)
+        	$('.contacto').html(data.contacto)
+        	$('.telefono').html(data.telefono)
+        	$('.correo').html(data.correo)
+        	$('.comentario').html(data.comentario)
+        });
+    });
 
 	//ver los contactos del cliente
     $(document).on('click', '.abrir-modal-contactos', function() {

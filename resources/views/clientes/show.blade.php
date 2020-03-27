@@ -1,88 +1,95 @@
-
-@extends('layouts.app')
-@section('title', 'Cliente')
-@section('content')
-
-<div id="container" class="effect aside-float aside-bright mainnav-sm">
-	<div class="containerHeader"></div>
-	<div class="boxed">
-		<div id="content-container">
-			<div id="page-title" style="padding-right: 25px;">
+<div class="modal fade" role="dialog" id="modalCliente">
+	<div class="modal-dialog modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+				<h4 class="active">Información de Cliente</h4>
 			</div>
-			<br>
-			<ol class="breadcrumb">
-				<li><a href="#">Inicio</a></li>
-				<li class="active">Información de Clientes</li>
-			</ol>
-			<div id="page-content">
+			<div class="modal-body">
 				<div class="row">
 					<div class="panel">
 						<!--Panel heading-->
 						<div class="panel-heading">
-							<h1 class="text-center">Cliente: <small> {{$cliente->nombre}}   RUT: {{ $cliente->rut }}-{{ $cliente->dv }}</small></h1>
-							<input type="hidden" id="id-c" value="{{$cliente->id}}" class="form-control">
+							<h1 class="text-center">Cliente: <small> <span class="titulado"> </span> </small></h1>
 						</div>
 						<hr>
 
 						<div class="callout callout-primary col-md-5">
-							@include('clientes.resumen.info-comercial')
+							<h4 class="text-center">Información Comercial</h4>
+								<table class="view-show" width="100%">
+									<tbody>
+										<tr>
+											<td width="42%" class="text-right odd"> Alias : &nbsp;</td>
+											<td width="58%" class="alias"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Tipo de Cliente : &nbsp;</td>
+											<td class="tipoCliente"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Tipo de Pago : &nbsp;</td>
+											<td class="tipoPago"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Posee PAC : &nbsp;</td>
+											<td class="pac"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Posee Prefactura : &nbsp;</td>
+											<td class="prefactura"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Clase de Cliente : &nbsp;</td>
+											<td class="claseCLiente"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Giro : &nbsp;</td>
+											<td class="giro"></td>
+										</tr>
+									</tbody>
+								</table>
 						</div>
 						<div class="callout callout-success col-md-6">
-							@include('clientes.resumen.info-contacto')
+							<h4 class="text-center">Información de Contacto</h4>
+								<table class="view-show">
+									<tbody>
+										<tr>
+											<td width="42%" class="text-right odd"> Región : &nbsp;</td>
+											<td width="58%" class="region"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Ciudad : &nbsp;</td>
+											<td class="ciudad"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Dirección Comerc.: &nbsp;</td>
+											<td class="direccion"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Contacto : &nbsp;</td>
+											<td class="contacto"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Teléfono : &nbsp;</td>
+											<td class="telefono"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Correo : &nbsp;</td>
+											<td class="correo"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Notas : &nbsp;</td>
+											<td class="comentario"></td>
+										</tr>
+									</tbody>
+								</table>
 						</div>
 					</div>
 				</div>
-				<!--
-				<hr>
-				<div class="row">
-					<div class="panel">
-						<div class="panel-body">
-							<div class="data_contactos">
-								<h4 class="text-center">Contactos del cliente</h4>
-								<table class="table table-responsive table-striped" id="tabla_ver_contactos">
-								    <thead>
-								        <tr>
-								            <th>Nombre</th>
-								            <th>Tipo</th>
-								            <th>Correo</th>
-								            <th>Teléfono</th>
-								            <th>Opciones</th>
-								        </tr>
-								    </thead>
-								</table>
-							</div>
-						</div>
-					</div>
-				</div> -->
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
 			</div>
 		</div>
 	</div>
 </div>
-@endsection
-@section('mijava')
-
-	<script>
-		//ver los contactos del cliente
-    $(document).ready( function () {
-        var id = $('#id-c').val();
-        var url = "{{ url('contactos/lista') }}/"+id;
-        /*tabla2 = $('#tabla_ver_contactos').DataTable({
-        	destroy: true,
-        	paging: false,
-    		searching: false,
-	        processing: true,
-	        serverSide: false,
-	        order: [[1, 'asc']],
-	        ajax: url,
-	        columns: [
-	                    { data: 'contacto', name: 'contacto' },
-	                    { data: 'tipo_contacto', name: 'tipo_contacto' },
-	                    { data: 'correo', name: 'correo' },
-	                    { data: 'telefono', name: 'telefono' },
-	                    { data: 'action', name: 'action', orderable: false, searchable: false}
-	                 ],
-	        language: {url: 'json/lenguaje_tata_table.json'},
-	    });*/
-    });
-	</script>
-@endsection

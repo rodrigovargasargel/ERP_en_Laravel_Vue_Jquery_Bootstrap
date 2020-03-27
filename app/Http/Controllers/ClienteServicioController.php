@@ -14,7 +14,7 @@ class ClienteServicioController extends Controller
 {
 
 
-	public function servicios(Cliente $cliente, $id)
+	public function servicios(Cliente $cliente)
 	{
 		if (!isset($cliente->rut)) 
             $cliente->rut = (int) $id;

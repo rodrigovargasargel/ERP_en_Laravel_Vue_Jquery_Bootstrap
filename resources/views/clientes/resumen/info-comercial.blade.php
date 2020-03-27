@@ -23,7 +23,7 @@
 		</tr>
 		<tr>
 			<td class="text-right odd"> Clase de Cliente : &nbsp;</td>
-			<td> {{ @$cliente->claseCLientes->nombre }} </td>
+			<td> {{ @$cliente->claseClientes->nombre }} </td>
 		</tr>
 		<tr>
 			<td class="text-right odd"> Giro : &nbsp;</td>
