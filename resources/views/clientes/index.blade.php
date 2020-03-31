@@ -41,7 +41,7 @@
 					<div class="ibox-content">
 
 								<div class="listaCliente ">
-									<table class="table table-responsive table-striped table-bordered table-hover" id="laravel_datatable">
+									<table class="table table-responsive table-striped table-bordered table-hover" id="laravel_datatable" style="width:100%">
 									    <thead>
 									        <tr>
 									            <th>Rut</th>
