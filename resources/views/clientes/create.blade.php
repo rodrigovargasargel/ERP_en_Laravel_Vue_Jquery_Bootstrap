@@ -157,11 +157,11 @@
 												</div>
 												<div class="col-md-4 form-group">
 													<label>Teléfono</label>
-													<input name="telefono" class="form-control" value="{{old('telefono')}}" >
+													<input name="telefono" id="telefono" class="form-control" value="{{old('telefono')}}" >
 												</div>
 												<div class="col-md-4 form-group">
 													<label>Correo</label>
-													<input name="correo" class="form-control" value="{{old('correo')}}" validate="email">
+													<input name="correo" id="correo" class="form-control" value="{{old('correo')}}" validate="email">
 												</div>
 											</div>
 											<div class="row">
@@ -256,33 +256,62 @@
 	    });
 
     $('body').on('click', '#grabarGiro', function() {
-        $.postFormValues("{{ url('giros') }}", '#insertGiro', {}, function(response) {
-            if (response != 'error') {
-                $('#agregarGiro').modal('hide');
-                bootbox.alert('Registro Guardado Exitosamente');
-                $("#Giro").append(response);
-            } else {
-                bootbox.alert('No se guardó el Giro, favor revisar información');
+		var csrf_token = "{{ csrf_token() }}";
+    	let url = "{{ url('giros') }}"
+        var form = {
+        	nombre: $('#el_giro').val(),
+            _token: csrf_token
+        };
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: form,
+            success: function(response) {
+                if (response != 'error') {
+	            	$('#agregarGiro').modal('hide');
+                	$("#Giro").append(response);
+                	bootbox.alert('Registro Guardado Exitosamente');
+	            } else {
+	                bootbox.alert('No se guardó el Giro, favor revisar información');
+	            }
             }
         });
     });
 
     $('body').on('click', '#grabarContacto', function() {
     	let url = "{{ url('contactos') }}"
+    	let metodo = 'POST'
     	if ($(this).attr("tipo") == "modifica") {
     		url = "{{ url('contactos') }}"+"/"+$('#IdContactoOculto').val()+"/edit";
-    		$('#Method').val("PUT")
+    		$('#Method').val("PUT");
+    		metodo = 'PUT';
     	} else {
     		$('#Method').val("POST")
     	}
 
-        $.postFormValues("{{ url('contactos') }}", '#insertContactos', {}, function(response) {
-            if (response != 'error') {
-            	loadContactos();
-                $('#modalContactos').modal('hide');
-                bootbox.alert('Registro Guardado Exitosamente');
-            } else {
-                bootbox.alert('No se guardó el contacto, favor revisar información');
+    	var csrf_token = "{{ csrf_token() }}";
+        var form = {
+        	rut: $('#IdClienteOculto').val(),
+            contacto: $('#NombreContacto').val(),
+            tipo_contacto: $('#TipoContacto').val(),
+            correo: $('#email').val(),
+            telefono: $('#fono').val(),
+            _token: csrf_token
+        };
+        $('#telefono').val($('#fono').val());
+        $('#correo').val($('#email').val());
+        $.ajax({
+            url: url,
+            type: metodo,
+            data: form,
+            success: function(response) {
+                if (response != 'error') {
+	            	loadContactos();
+	                $('#modalContactos').modal('hide');
+	                bootbox.alert('Registro Guardado Exitosamente');
+	            } else {
+	                bootbox.alert('No se guardó el contacto, favor revisar información');
+	            }
             }
         });
     });

@@ -51,7 +51,16 @@ class User extends Authenticatable
     public function traslados(){
         return $this->hasMany(existencias_traslados::class, 'usuario_id');
     }
+
     public function nota_venta(){
         return $this->hasMany(nota_de_venta::class, 'solicitado_por');
     }
+
+
+    public function getAuthPassword()
+    {
+        return $this->clave;
+    }
+
+
 }
