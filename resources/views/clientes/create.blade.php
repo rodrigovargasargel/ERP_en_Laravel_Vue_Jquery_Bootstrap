@@ -316,7 +316,28 @@
         });
     });
 
-
+    $(document).on('submit', '.delete-contacto', function(e){
+        var form = this;
+        e.preventDefault();
+        swal({ 
+                title: "¿Seguro que deseas eliminar el contacto?", 
+                text: "No podrás deshacer este paso...", 
+                type: "warning", 
+                showCancelButton: true,
+                cancelButtonText: "Cancelar", 
+                cancelButtonColor: "#339933",
+                confirmButtonColor: "#DD6B55", 
+                confirmButtonText: "Continuar!", 
+                closeOnConfirm: false
+            },
+            function(isConfirm){
+                if(isConfirm){
+                    form.submit();
+                }
+            }
+        );
+    });
+    
     $('.TipoCliente').on('change', function() {
         if ($(this).val() == "1") {
             $('#Giro').val('SIN GIRO, PERSONA NATURAL');

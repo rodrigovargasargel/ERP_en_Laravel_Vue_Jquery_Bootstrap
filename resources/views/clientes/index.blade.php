@@ -295,9 +295,33 @@
 	           language: {url: 'json/lenguaje_tata_table.json'},
 
 	        });
-	    });
 
-	$(document).on('click', '.view-cliente', function() {
+
+	});
+
+	$(document).on('submit', '.delete-contacto', function(e){
+        var form = this;
+        e.preventDefault();
+        swal({ 
+                title: "¿Seguro que deseas eliminar el contacto?", 
+                text: "No podrás deshacer este paso...", 
+                type: "warning", 
+                showCancelButton: true,
+                cancelButtonText: "Cancelar", 
+                cancelButtonColor: "#339933",
+                confirmButtonColor: "#DD6B55", 
+                confirmButtonText: "Continuar!", 
+                closeOnConfirm: false
+            },
+            function(isConfirm){
+                if(isConfirm){
+                    form.submit();
+                }
+            }
+        );
+    });
+
+	$(document).on('click', '.view-cliente', function(){
         $('#modalCliente').modal('show');
         $('.titulado').html($(this).attr('cliente')+" RUT: "+$(this).attr('rut'));
         var id = $(this).attr('id-cli');
@@ -341,6 +365,7 @@
 	        order: [[1, 'asc']],
 	        ajax: url,
 	        columns: [
+	        			{ data: 'id', name: 'id' },
 	                    { data: 'contacto', name: 'contacto' },
 	                    { data: 'tipo_contacto', name: 'tipo_contacto' },
 	                    { data: 'correo', name: 'correo' },
@@ -391,7 +416,7 @@
     	let contacto = $(this).attr('contacto');
     	let correo = $(this).attr('correo');
     	let fono = $(this).attr('fono');
-    	let id = $(this).attr('id');
+    	let id = $(this).attr('cid');
     	let tc = $(this).attr('tc');
 
     	$("#NombreContacto").val(contacto);
@@ -406,23 +431,42 @@
     $('body').on('click', '#grabarContacto', function() {
     	let url = "{{ url('contactos') }}"
     	let msge = ' Guardado';
+    	let metodo = 'POST';
     	$('#Method').val("POST");
     	if ($(this).attr("tipo") == "modifica") {
     		url = "{{ url('contactos') }}"+"/"+$('#IdContactoOculto').val();
-    		msge = 'Modificado';
     		$('#Method').val("PUT");
+    		metodo = 'PUT';
+    		msge = 'Modificado';
     	}
-    	console.log(url);
-        $.postFormValues(url, '#insertContactos', {}, function(response) {
-            if (response != 'error') {
-                $('#modalContactos').modal('hide');
-                bootbox.alert('Registro '+msge+' Exitosamente');
-            } else {
-                bootbox.alert('No se guardó el contacto, favor revisar información');
+
+    	var csrf_token = "{{ csrf_token() }}";
+        var form = {
+        	_method: metodo,
+        	rut: $('#IdClienteOculto').val(),
+            contacto: $('#NombreContacto').val(),
+            tipo_contacto: $('#TipoContacto').val(),
+            correo: $('#email').val(),
+            telefono: $('#fono').val(),
+            _token: csrf_token
+        };
+        
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: form,
+            success: function(response) {
+                if (response != 'error') {
+	                $('#modalContactos').modal('hide');
+	                bootbox.alert('Registro '+msge+' Exitosamente');
+	            } else {
+	                bootbox.alert('No se guardó el contacto, favor revisar información');
+	            }
             }
         });
     });
 
+    
     $(document).on('click', '.estatusServicio', function() {
 
         $('body').removeClass('loaded');
