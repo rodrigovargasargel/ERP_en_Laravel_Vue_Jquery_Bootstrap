@@ -25,8 +25,8 @@
                     <a>Facturacion</a>
                 </li>
                 <li class="active">
-                    <strong>Nueva Nota de Venta</strong>
-                    {{$uf}}
+                    <strong>Nueva Nota de Venta </strong>
+                    ->Valor Uf Hoy: <text class="text-info fa-1x">{{$uf}}</text>
                 </li>
             </ol>
         </div>
@@ -39,7 +39,7 @@
             <div class="col-lg-12">
 
 
-                    <form name="frmBodega" method="post" action="{{ url('mantenedores/bodegas_guardar') }}">
+                    <form name="frmNota_venta" method="post" action="{{ url('mantenedores/bodegas_guardar') }}">
                         {{csrf_field()}}
                         <div class="ibox float-e-margins">
                             <div class="ibox-content">
@@ -52,17 +52,19 @@
                                                      <select class="selectpicker form-control" name="cliente" id="cliente" data-live-search="true" onchange="carga_servivio(this)" >
                                                         <option value="">-Digite y Seleccione-</option>
                                                         @foreach($clientes as $cliente)
-                                                            <option value="{{$cliente->id}}" rut="{{$cliente->rut}}">{{$cliente->nombre}} - {{$cliente->rut}}</option>
+                                                            <option value="{{$cliente->rut}}" rut="{{$cliente->rut}}">{{$cliente->nombre}} - {{$cliente->rut}}</option>
                                                             @endforeach
                                                     </select>
+
                                                  </div>
 
                                                 <div class="form-group">
                                                     <label>Numero OC</label>
+
                                                     <input type="number" name="oc" id="oc" class="form-control" value="{{old('oc')}}">
                                                 </div>
 
-                                                <div class="form-group"><label class=" control-label">Numero HES</label>
+                                                <div class="form-group"><label class=" control-label">Cuántos HES?</label>
                                                     <div>
                                                         <select class="form-control" name="cont_hes" id="cont_hes" onchange="levanta_hes()">
                                                             <option value="0">0</option>
@@ -78,6 +80,7 @@
 
                                                         </select>
                                                     </div>
+                                                    <label class="text-success" id="label_hes"> </label>
                                                 </div>
                                             </div>
                                             <div class="col-lg-6">
@@ -135,8 +138,8 @@
                                                         <th>Descripcion</th>
                                                         <th>Valor</th>
                                                         <th>Cantidad</th>
-                                                        <th>Descuento</th>
                                                         <th>SubMonto</th>
+                                                        <th>Descuento</th>
                                                         <th>Monto</th>
                                                     </thead>
                                                     <tbody id="tabla_detalle">
@@ -153,7 +156,9 @@
                                         </div>
 
                                     </div>
-
+                                    <div style="padding-bottom: 20px;">
+                                    <a href="#" onclick="guardar_nota()" id="btn_guardar" name="btn_guardar" class="btn btn-active-dark btn-success pull-right"><i class="fa fa-save"></i> Guardar</a>
+                                    </div>
                                 </div>
                         </div>
                         <!- ******************************MODALS***************************************************************************************************************************************-->
@@ -279,8 +284,8 @@
                                             </div>
                                         </div>
                                         <div class="modal-footer">
-                                            <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
-                                            <!-- <button type="button" name="btn_tipo" id="btn_tipo" class="btn btn-primary"><i class="fa fa-save"></i> Agregar</button>-->
+                                            <button type="button" class="btn btn-white" onclick="cancela_hes()" >Cerrar</button>
+                                             <button type="button" name="btn_tipo" id="btn_tipo" class="btn btn-primary" onclick="guarda_hes()"><i class="fa fa-save"></i> Agregar</button>
                                         </div>
                                     </div>
                                 </div>
@@ -297,11 +302,18 @@
 @endsection
 @section('mijava')
     <script>
+        var contador_item=0;
         var impuesto=0.19;
         var neto=0;
         var iva=0;
         var total=0;
         var monto_descuento=0;
+        var detalle=[];
+        var hes=[];
+        var fruits = ["Banana", "Orange", "Apple", "Mango"];
+        fruits.push("Kiwi");
+        var frutas = [{"secas":"arroz","rojas":"cerezas","verdes":"manzanas"},{"secas":"arroz","rojas":"cerezas","verdes":"manzanas"}];
+        //frutas.push("Kiwi");
         $(document).ready(function(){
 
             $('#neto').html(neto);
@@ -335,7 +347,7 @@
 
                     for(var i=0; i<data.servicios.length; i++){
                         // console.log('servicios2: '+data.servicios);
-                        $("#tabla_servicios").append("<tr><td><input type='checkbox' class='js-switch_3' name='check[]' id='check-" + data.servicios[i].Id + "-" + data.servicios[i].Codigo + "' precio='"+ data.servicios[i].Valor + "' onchange='check_servicio(this)'  ></td><td>" + data.servicios[i].Codigo + " </td><td>" + data.servicios[i].Descripcion + "</td><td>"+ data.servicios[i].Valor + "</td><td><input type='number' size='5' value='0' name='descuento[]'  id='descuento-" + data.servicios[i].Id + "' > </td></tr>");
+                        $("#tabla_servicios").append("<tr><td><input type='checkbox' class='js-switch_3' name='check[]'  contador='' id='check-" + data.servicios[i].Id + "-" + data.servicios[i].Codigo + "' precio='"+ data.servicios[i].Valor + "' onchange='check_servicio(this)'  ></td><td>" + data.servicios[i].Codigo + " </td><td>" + data.servicios[i].Descripcion + "</td><td>"+ data.servicios[i].Valor + "</td><td><input type='number' size='5' value='0' name='descuento[]'  id='descuento-" + data.servicios[i].Id + "' > </td></tr>");
                         $("#tabla_servicios").append(" ");
                     }
 
@@ -361,23 +373,25 @@
 
         function check_servicio(e){
             var checkid=$(e).attr('id');
+            var contador_check_item=$(e).attr('contador');
             var value=$(e).val();
             var uf = $('#uf').val();
             var preciouf=$(e).attr('precio');
             var preciopesos=(parseFloat(preciouf) * parseFloat(uf));
-
+            var montodescuento=0;
             var registro=checkid.split('-');
             var descuento=$('#descuento-'+registro[1]).val();
+            console.log('contador check item: '+contador_check_item);
              //****************************aqui seteo la global monto_descuento as interger
             //var factdescuento=1/descuento;
                if (descuento > 0)
                {
-                   var montodescuento=((preciopesos*descuento)/100);
+                    montodescuento=((preciopesos*descuento)/100);
                    monto_descuento=montodescuento;
                }
 
                else
-                   var montodescuento=0;
+                    montodescuento=0;
             var submonto=preciopesos-montodescuento;
             if (descuento >=0 && descuento<=100)
                     {
@@ -397,15 +411,23 @@
                         iva=neto*impuesto;
                         total=parseFloat(neto)+parseFloat(iva);
 
+                        var submonto2=preciouf*$('#uf').val();
+                        var iva_item=submonto*impuesto; //submonto=preciopesos-montodescuento; esta declarado un poco mas arriba
+                        var subtotal_item=submonto+iva_item;
+
                         $('#neto').html(new Intl.NumberFormat("de-DE").format(neto));
                         $('#iva').html(new Intl.NumberFormat("de-DE").format(iva));
                         $('#total').html(new Intl.NumberFormat("de-DE").format(total));
 
-                        $("#tabla_detalle").append("<tr id='tr-"+registro[1]+"'><td>"+registro[2]+"-"+registro[3]+"</td><td>"+checkid+"</td><td>"+preciouf+"</td><td>"+1+"</td><td>"+descuento+"</td><td>"+preciouf+"</td><td id='td-"+registro[1]+"' >"+new Intl.NumberFormat("de-DE").format(submonto)+"</td></tr>")
-
+                        $("#tabla_detalle").append("<tr id='tr-"+registro[1]+"'><td>"+registro[2]+"-"+registro[3]+"</td><td>"+checkid+"</td><td>"+preciouf+"</td><td>"+1+"</td><td>"+submonto2+"</td><td>"+montodescuento+"</td><td id='td-"+registro[1]+"' >"+new Intl.NumberFormat("de-DE").format(submonto)+"</td></tr>")
+                        //detalle.push({"codigo":registro[2]+"-"+registro[3],"descripcion":checkid, "precio":preciouf});
+                        detalle.push({"contador":registro[1],"codigo":registro[2]+"-"+registro[3],"descripcion":registro[2]+"-"+registro[3], "precio":preciopesos, "cantidad":1,"descuento":monto_descuento,"subtotal":submonto, "iva":iva_item,"total":subtotal_item});
+                        $(e).attr('contador',contador_item);
+                        contador_item=contador_item+1;
                     }
                     else{
                         // alert('deseleccionado');
+                        //contador_item=contador_item-1;
                         $('#descuento-'+registro[1]).removeAttr("readonly");
                         var montodescuento= monto_descuento;
 
@@ -418,6 +440,7 @@
                         $('#iva').html(new Intl.NumberFormat("de-DE").format(iva));
                         $('#total').html(new Intl.NumberFormat("de-DE").format(total));
                         $('#tr-'+registro[1]).closest('tr').remove();
+                        delete detalle[contador_check_item];
                     }
                     }
             else{
@@ -456,14 +479,20 @@
                             neto=neto+ parseInt(subtotal_item2);
                             iva=neto*impuesto;
                             total=parseFloat(neto)+parseFloat(iva);
+                            var submonto=($('#precio').val()*$('#cantidad').val());
+                            var desc=$('#descuento_item').val()*0.01;
+                            var descuento=submonto*desc;
+                            var submonto2=submonto-descuento;
+                            var iva_item=submonto2*impuesto;
+                            var total_item=submonto2+iva_item;
 
                             $('#neto').html(new Intl.NumberFormat("de-DE").format(neto));
                             $('#iva').html(new Intl.NumberFormat("de-DE").format(iva));
                             $('#total').html(new Intl.NumberFormat("de-DE").format(total));
 
-                            $("#tabla_detalle").append("<tr id='tr-"+$('#descripcion').val()+"'><td>&nbsp;</td><td>"+$('#descripcion').val()+"</td><td>"+$('#precio').val()+"</td><td>"+$('#cantidad').val()+"</td><td>"+$('#descuento').val()+"</td><td>"+0+"</td><td id='' >"+subtotal_item+"</td><td><a href='' onclick='elimina_item(this)'><i class='fa fa-trash'></i></a></td></tr>")
-
-
+                            $("#tabla_detalle").append("<tr id='tr-"+$('#descripcion').val()+"'><td>&nbsp;</td><td>"+$('#descripcion').val()+"</td><td>"+$('#precio').val()+"</td><td>"+$('#cantidad').val()+"</td><td>"+submonto+"</td><td>"+descuento+"</td><td >"+subtotal_item+"</td><td><a href='#' id='"+contador_item+"'  name='"+subtotal_item+"' onclick='elimina_item(this)'><i class='fa fa-trash'></i></a></td></tr>")
+                            detalle.push({"contador":contador_item,"codigo":$('#descripcion').val(),"descripcion":$('#descripcion').val(), "precio":$('#precio').val(), "cantidad":$('#cantidad').val(),"descuento":descuento,"subtotal":submonto2, "iva":iva_item,"total":subtotal_item});
+                            contador_item=contador_item+1;
                         }
                         else {
                             alert($('#cantidad').val());
@@ -499,9 +528,11 @@
             iva=0;
             total=0;
             monto_descuento=0;
+            contador_item=0;
             $('#neto').html('');
             $('#iva').html('');
             $('#total').html('');
+            detalle=[];
         }
 
         function calcula_subtotal() {
@@ -623,17 +654,111 @@
         })
 
         function levanta_hes(){
+            hes=[];
             var contador=$('select[id=cont_hes]').val();
             $('#tabla_hes').empty();
             for(var i=0; i<contador; i++){
                 // console.log('servicios2: '+data.servicios);
-                $("#tabla_hes").append("<tr><td><input type='number' class='form-control' name='hes[]' id='hes-" + contador +  "'   ></td><td><input type='date'   name='fecha_hes[]'  id='fecha_hes-" + contador + "' > </td></tr>");
+                $("#tabla_hes").append("<tr><td><input type='number' class='form-control' name='num_hes-" + i +  "' id='num_hes-" + i +  "'   ></td><td><input type='date'   name='fecha_hes-" + i +  "'  id='fecha_hes-" + i + "' > </td></tr>");
                 //$("#tabla_servicios").append(" ");
             }
 
             $('#myModal3').modal('toggle');
 
         }
+
+        function guarda_hes(){
+            var cont_hes=$('select[id=cont_hes]').val();
+            var str_hes="Hes";
+            var bandera_hes=0;
+            for (var i=0;i<cont_hes;i++){
+                if (($('#num_hes-'+i).val()=="")|| ($('#fecha_hes-'+i).val()==""))
+                    bandera_hes=1;
+            }
+            if (bandera_hes===0)
+            {
+                for (var i=0;i<cont_hes;i++){
+                    hes.push({"num_hes":$('#num_hes-'+i).val(),"fecha_hes":$('#fecha_hes-'+i).val()})
+                    str_hes=str_hes + " - " + $('#num_hes-'+i).val();
+                }
+                $('#label_hes').html(str_hes);
+                $('#myModal3').modal('toggle');
+            }
+            else{
+                swal('Cometiste un Error','No dejes campos en blanco!', 'error');
+            }
+        }
+        function cancela_hes(){
+            hes=[];
+            $('#cont_hes').val('0').prop('selected', true);
+            $('#myModal3').modal('toggle');
+        }
+
+        function elimina_item(dis){
+           var id=dis.id;
+           var monto=dis.name
+            var subtotal_neto = monto.replace(".", "", "gi");
+            neto=neto-subtotal_neto;
+            iva=neto*impuesto;
+            total=parseFloat(neto)+parseFloat(iva);
+
+            $('#neto').html(new Intl.NumberFormat("de-DE").format(neto));
+            $('#iva').html(new Intl.NumberFormat("de-DE").format(iva));
+            $('#total').html(new Intl.NumberFormat("de-DE").format(total));
+            $(dis).closest('tr').remove();
+            delete detalle[id];
+        }
+
+    function guardar_nota(){
+
+            $('#btn_guardar').attr("disabled", true);
+            var formulario = {"cabecera":[
+                {"cliente":$('select[id=cliente]').val(),"fecha_emision":$('#fecha_emision').val(),"numero_oc":$('#oc').val(),"fecha_oc":$('#fecha_oc').val(),"cont_hes":$('select[id=cont_hes]').val(),"tipo_pago_bsale":$('select[id=tipo_pago_bsale]').val()}],
+                "detalle":[{detalle}],
+                "pie":[{"neto":neto,"iva":iva,"total":total}],
+                "hes":[{hes}],
+                "csrfToken":[$('meta[name="csrf-token"]').attr('content')]
+            };
+
+            console.log(detalle);
+            console.log(formulario);
+
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
+        $.ajax({
+            url: '/facturacion/nota_de_venta_guardar',
+            type: 'post',
+            dataType: 'json',
+            contentType: 'application/json',
+
+            success: function (data) {
+                if (data.Success===true){
+
+                    swal('Ok',data.msg,'success');
+                    window.location.href="{{ url('/facturacion/nota_de_venta') }}";
+
+                }else{
+
+                    swal('Error',' NO se pudo guardar la nota de venta: '+data.msg +' - '+ data.success ,'error');
+                    $('#btn_guardar').attr("disabled", true);
+                }
+
+            },
+            error: function (data) {
+                swal('Error',data.msg,'error');
+                $('#btn_guardar').attr("disabled", true);
+
+            },
+            data: JSON.stringify(formulario)
+        });
+
+        }
+
     </script>
+
 @endsection
 

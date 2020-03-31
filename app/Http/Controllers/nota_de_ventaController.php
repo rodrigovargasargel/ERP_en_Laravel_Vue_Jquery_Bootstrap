@@ -11,30 +11,93 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 
 use App\Helpers\uf;
-
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 
 class nota_de_ventaController extends Controller
 {
-    public function show(){
-       // $facturas=factura::query()->with('nota_venta')->orderBy('id','desc')->get();
-      //  dd($facturas[0]);
-        $consulta=nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('factura')->orderBy('id', 'desc')->get();
+    public function show()
+    {
+        // $facturas=factura::query()->with('nota_venta')->orderBy('id','desc')->get();
+        //  dd($facturas[0]);
+        $consulta = nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('factura')->orderBy('id', 'desc')->get();
 
-      //  dd($consulta[0]);
-        return view('facturacion.nota_de_venta',['consulta'=>$consulta] );
+        //  dd($consulta[0]);
+        return view('facturacion.nota_de_venta', ['consulta' => $consulta]);
 
     }
 
     public function nuevo()
     {
         $ufi = new Uf;
-       $uf= $ufi->getValue();
-       //$uf=$ufi->getValue();
-       //$uf=28493;
-        $clientes=Cliente::query()->orderBy('nombre','asc')->get();
-       $tipo_pago_bsale=mantenedor_tipo_pago_bsale::query()->where('activo','=',1)->get();
-        return view('facturacion.nota_de_venta_nuevo',['clientes'=>$clientes,'tipo_pago_bsale'=>$tipo_pago_bsale,'uf'=>$uf] );
+        $uf = $ufi->getValue();
+        //$uf=$ufi->getValue();
+        //$uf=28493;
+        $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
+        $tipo_pago_bsale = mantenedor_tipo_pago_bsale::query()->where('activo', '=', 1)->get();
+        return view('facturacion.nota_de_venta_nuevo', ['clientes' => $clientes, 'tipo_pago_bsale' => $tipo_pago_bsale, 'uf' => $uf]);
 
     }
+
+    public function guardar(Request $request)
+    {
+        $hoy = date('Y-m-d H:i:s');
+        $cont_hes= $request->cabecera[0]['cont_hes'];
+       // dd($request->hes);
+       // dd($request->detalle[0]['detalle'][0]['descripcion']); esta wea de array de detalles me quedo asi cuando lo armo en el front
+        $contador_detalle=count($request->detalle[0]['detalle']);
+
+
+        DB::beginTransaction();
+
+        try {
+            //********primero la cabecita **************
+
+            $id_nota = DB::table('nota_venta')->insertGetId(
+                ['rut' => $request->cabecera[0]['cliente'], 'fecha' => $request->cabecera[0]['fecha_emision'], 'numero_oc' => $request->cabecera[0]['numero_oc'], 'fecha_oc' => $request->cabecera[0]['fecha_oc'], 'solicitado_por' => Auth::user()->id, 'estatus_facturacion' => 0, 'factura_id' => null, 'numero_hes' => $request->cabecera[0]['cont_hes'], 'fecha_hes' => null, 'tipo_pago_bsale'=>$request->cabecera[0]['tipo_pago_bsale'],'neto'=>$request->pie[0]['neto'],'iva'=>$request->pie[0]['iva'],'total'=>$request->pie[0]['total'],'created_at'=>$hoy]
+            );
+
+            //******* ahora el cuerpo *********************
+
+            if ($id_nota) {
+
+                for ($i = 0; $i < $contador_detalle; $i++) {
+                    if (isset($request->detalle[0]['detalle'][$i]['descripcion'])) {
+                        DB::table('nota_venta_detalle')->insertGetId(
+
+                            ['nota_venta_id' => $id_nota, 'concepto' => $request->detalle[0]['detalle'][$i]['descripcion'], 'cantidad' => $request->detalle[0]['detalle'][$i]['cantidad'], 'precio' => $request->detalle[0]['detalle'][$i]['precio'], 'descuento' => $request->detalle[0]['detalle'][$i]['descuento'], 'subtotal' => $request->detalle[0]['detalle'][$i]['subtotal'], 'iva' => $request->detalle[0]['detalle'][$i]['iva'], 'total' => $request->detalle[0]['detalle'][$i]['total']]
+                        );
+                    }
+                }
+
+                //ahora inserto los hes
+                for ($i = 0; $i < $cont_hes; $i++) {
+                   // $num_hes = $request->hes[0]['hes'][$i]['num_hes'];
+                   // dd($num_hes);
+                    if (isset($request->hes[0]['hes'][$i]['num_hes'])) {
+                        DB::table('nota_venta_hes')->insertGetId(
+
+                            ['nota_venta_id' => $id_nota, 'num_hes' => $request->hes[0]['hes'][$i]['num_hes'], 'fecha_hes' => $request->hes[0]['hes'][$i]['fecha_hes']]
+                        );
+                    }
+                }
+                DB::commit();
+            }
+
+
+        } catch (\Throwable $e) {
+            DB::rollback();
+            //throw $e;
+            return response()
+                ->json(["Success" => false, 'msg' => $e->getMessage()]);
+        }
+
+        return response()
+            ->json(["Success"=>true, 'msg'=>"Nota de Venta Guardada con exito"]);
+
+
+
+    }
+
 }

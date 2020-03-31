@@ -167,6 +167,7 @@ Route::group(['middleware' => ['auth']], function () {
 
        Route::get('/facturacion/nota_de_venta', 'nota_de_ventaController@show')->name('/facturacion/nota_de_venta');
        Route::get('/facturacion/nota_de_venta_nuevo', 'nota_de_ventaController@nuevo')->name('/facturacion/nota_de_venta_nuevo');
+       Route::post('/facturacion/nota_de_venta_guardar', 'nota_de_ventaController@guardar')->name('/facturacion/nota_de_venta_guardar');
 
 
 

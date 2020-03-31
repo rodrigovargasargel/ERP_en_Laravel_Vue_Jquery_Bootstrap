@@ -39,19 +39,19 @@
 
                     </div>
                     <div class="ibox-content">
-                        <div class="ibox-content">
-                         <input type="text" class="form-control input-sm m-b-xs" id="filter"    placeholder="Search in table">
-                         <table class="footable table table-bordered table-striped data-table toggle-arrow-tiny"  >
+
+                         <table class="table  table-bordered table-striped dataTables-example "  >
                             <thead>
                             <tr>
-                                <th data-toggle="true">Id</th>
+                                <th>Id</th>
                                 <th>Fecha</th>
                                 <th>Cliente</th>
+                                <th>Monto</th>
                                 <th>Numero_oc</th>
                                 <th>Responsable</th>
                                 <th>Numero_hes</th>
-                                <th>Estado</th>
-                                <th data-hide="all"></th>
+                                <th>Nro. Doumento</th>
+
                             </tr>
                             </thead>
                             <tbody>
@@ -72,6 +72,9 @@
                                             <small>{{$compra->cliente->nombre}}</small>
                                         </td>
                                         <td>
+                                            <small>{{number_format($compra->nota_venta_detalle->sum('total'),0,',','.')}}</small>
+                                        </td>
+                                        <td>
                                             <small>{{$compra->numero_oc}}</small>
                                         </td>
                                         <td>
@@ -79,7 +82,7 @@
                                         </td>
 
                                         <td>
-                                            <small>{{$compra->numero_hes}}</small>
+                                            <small>{{$compra->numero_hes}}  </small>
                                         </td>
 
                                         <td>
@@ -101,56 +104,15 @@
                                             </small>
                                         </td>
 
-                                        <td>
-
-                                            <table class="table able-striped table-bordered table-hover table-condensed">
-                                                <thead>
-                                                <tr>
-                                                    <td>&nbsp;</td> <td>&nbsp;</td>
-                                                    <td><small class="text-success"> Concepto</small></td>
-                                                    <td><small  class="text-success">Cantidad / Unidades</small></td>
-                                                    <td><small  class="text-success">Precio</small></td>
-                                                    <td><small  class="text-success">Descuento</small></td>
-                                                    <td><small  class="text-success">Total</small></td>
-
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <?php
-                                                $suma_total=0;
-                                                ?>
-                                                @foreach($compra->nota_venta_detalle as $detalle)
-                                                    <tr>
-                                                        <td >&nbsp;</td> <td>&nbsp;</td><td><small class="text-muted">{{$detalle->concepto}} </small></td>
-                                                        <td><small class="text-muted">{{$detalle->cantidad}} Unidades</small></td><td><small class="text-muted">{{number_format($detalle->precio,0,',','.')}}</small></td>
-                                                        <td><small class="text-muted">{{number_format($detalle->descuento,0,',','.')}}</small></td>
-                                                        <td><small class="text-muted">{{number_format($detalle->total,0,',','.')}}</small></td>
-                                                        <?php
-                                                        $suma_total=($suma_total+$detalle->total);
-                                                        ?>
-
-                                                    </tr>
-                                                @endforeach
-                                                <tr><td colspan="6" ><strong class="pull-right">TOTAL: </strong></td><td><strong>{{number_format($suma_total,0,',','.')}}</strong></td></tr>
-                                                </tbody>
-                                            </table>
-
-                                        </td>
                                     </tr>
                                 @endforeach
                             @else
                                 <tr><td colspan="5">{{$consulta}}</td></tr>
                             @endif
                             </tbody>
-                            <tfoot>
-                            <tr>
-                                <td colspan="7">
-                                    <ul class="pagination pull-right"></ul>
-                                </td>
-                            </tr>
-                            </tfoot>
+
                         </table>
-                        </div>
+
 
                     </div>
                 </div>
@@ -162,10 +124,28 @@
     <script>
         $(document).ready(function() {
 
-            $('.footable').footable();
-            $('.footable2').footable();
+           // $('.footable').footable();
+           // $('.footable2').footable();
+
+            $('.dataTables-example').DataTable({
+                pageLength: 50,
+                order: [[ 0, "desc" ]],
+                responsive: true,
+                dom: '<"html5buttons"B>lTfgitp',
+                buttons: [
+
+                    {extend: 'excel', title: 'Notas de Venta de Teledata'},
+                    {extend: 'pdf', title: 'Notas de Venta de Teledata'},
+
+
+                ]
+
+            });
 
         });
+
+
+
     </script>
     @endsection
 

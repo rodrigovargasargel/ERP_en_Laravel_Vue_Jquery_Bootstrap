@@ -41,10 +41,10 @@ class ClienteController extends Controller
                         
             })
             ->addColumn('action', function ($clientes) { //<i class="glyphicon glyphicon-zoom-in"><i class="glyphicon glyphicon-edit">
-                return ' <a class="fa fa-pencil-square-o" attr="'.$clientes->id.'" href="'.route('clientes.edit',$clientes->id).'" aria-hidden="true" title="Editar"></a> &nbsp;
-                        <a class="fa fa-eye view-cliente" id-cli="'.$clientes->id.'" cliente="'.$clientes->nombre.'" rut="'.$clientes->rut.'" aria-hidden="true" title="Visualizar"></a> &nbsp;
-                        <a class="fa fa-phone abrir-modal-contactos" id="'.$clientes->id.'" rut="'.$clientes->rut.'" nombre="'.$clientes->nombre.'" aria-hidden="true" title="Contactos"></a> &nbsp;
-                        <a class="fa fa-book dashboard" id-dash="'.$clientes->id.'" attr="'.$clientes->id.'" data-dashboard="'.$clientes->nombre.'" aria-hidden="true" title="Resumen Cliente" href="'.route('clientes_resumen',$clientes->id).'"></a>';
+                return ' <a class="text-info fa fa-pencil-square-o" attr="'.$clientes->id.'" href="'.route('clientes.edit',$clientes->id).'" aria-hidden="true" title="Editar"></a> &nbsp;
+                        <a class="text-info fa fa-eye view-cliente" id-cli="'.$clientes->id.'" cliente="'.$clientes->nombre.'" rut="'.$clientes->rut.'" aria-hidden="true" title="Visualizar"></a> &nbsp;
+                        <a class="text-info fa fa-phone abrir-modal-contactos" id="'.$clientes->id.'" rut="'.$clientes->rut.'" nombre="'.$clientes->nombre.'" aria-hidden="true" title="Contactos"></a> &nbsp;
+                        <a class="text-info fa fa-book dashboard" id-dash="'.$clientes->id.'" attr="'.$clientes->id.'" data-dashboard="'.$clientes->nombre.'" aria-hidden="true" title="Resumen Cliente" href="'.route('clientes_resumen',$clientes->id).'"></a>';
                         
             })
             ->rawColumns(['servicios', 'action'])
