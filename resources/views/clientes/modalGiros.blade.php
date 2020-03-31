@@ -11,7 +11,7 @@
 						{{csrf_field()}}
 						<div class="col-md-12 form-group">
 						<label>Giro</label>
-							<input name="nombre" class="form-control" validate="not_null">
+							<input name="nombre" id="el_giro" class="form-control" validate="not_null">
 						</div>
 					</div>
 				</form>

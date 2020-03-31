@@ -52,4 +52,9 @@ class User extends Authenticatable
         return $this->hasMany(existencias_traslados::class, 'usuario_id');
     }
 
+    public function getAuthPassword()
+    {
+        return $this->clave;
+    }
+
 }

@@ -6,33 +6,42 @@
 @include('clientes.modalContactos')
 @include('clientes.modalVerServicios')
 
-<div id="container" class="effect aside-float aside-bright mainnav-sm">
-	<div class="containerHeader"></div>
-	<div class="boxed">
-		<div id="content-container">
-			<div id="page-title" style="padding-right: 25px;">
-			</div>
-			<br>
-			<ol class="breadcrumb">
-				<li><a href="#">Inicio</a></li>
-				<li class="active">Clientes</li>
-			</ol>
-			<div id="page-content">
-				<div class="row">
-					<div class="col-md-12">
-						<div class="panel ">
-							<!--Panel heading-->
-							<div class="panel-heading">
-								<span class="col-md-8"><h3 class="panel-title">Ver Cliente</h3></span>
-								<span class="col-md-4">
-									<a href="{{route('clientes.create')}}" class="btn btn-success">Nuevo Cliente</a>
-								</span>
-							</div>
-							<!--Panel body-->
-							<div class="panel-body">
-								<br>
-								<div class="listaCliente">
-									<table class="table table-responsive table-striped" id="laravel_datatable">
+<div class="row wrapper border-bottom white-bg page-heading">
+	<div class="col-lg-10">
+		<h2><img src="{!! asset('img/logo_ico.png') !!}"> Teledata ERP</h2>
+		<ol class="breadcrumb">
+			<li>
+				<a href="index.html">Home</a>
+			</li>
+			<li>
+				<a>Clientes</a>
+			</li>
+
+		</ol>
+	</div>
+	<div class="col-lg-2">
+		<div class="head-list" style="padding: 10px;">
+			<a href="{{route('clientes.create')}}" class="btn btn-info pull-right"><i class="fa fa-plus"></i> Nuevo Cliente</a>
+
+		</div>
+	</div>
+</div>
+
+<div id="container" class="wrapper wrapper-content animated fadeInRight">
+
+	<div class="row">
+		<div id="col-lg-12">
+
+
+				<div class="ibox float-e-margins">
+					<div class="ibox-title">
+						<h5><i class="glyphicon glyphicon-list-alt"></i> Clientes Registrados en el ERP</h5>
+
+					</div>
+					<div class="ibox-content">
+
+								<div class="listaCliente ">
+									<table class="table table-responsive table-striped table-bordered table-hover" id="laravel_datatable">
 									    <thead>
 									        <tr>
 									            <th>Rut</th>
@@ -45,11 +54,9 @@
 									    </thead>
 									</table>
 								</div>
-							</div>
-						</div>
 					</div>
 				</div>
-			</div>
+
 		</div>
 	</div>
 </div>
@@ -252,26 +259,31 @@
 
 @endsection
 @section('mijava')
-	<script src="{!! asset('plugins/datatables/dataTables.buttons.min.js') !!}"></script>
-	<script src="{!! asset('plugins/datatables/buttons.flash.min.js') !!}"></script>
+	<!--<script src="{--!! asset('plugins/datatables/dataTables.buttons.min.js') !!}"></script>
+	<script src="{--!! asset('plugins/datatables/buttons.html5.min.js') !!}"></script>
+	<script src="{--!! asset('plugins/datatables/buttons.print.min.js') !!}"></script>
+	<script src="{--!! asset('plugins/datatables/buttons.flash.min.js') !!}"></script>-->
 	<script src="{!! asset('plugins/datatables/jszip.min.js') !!}"></script>
 	<script src="{!! asset('plugins/datatables/pdfmake.min.js') !!}"></script>
 	<script src="{!! asset('plugins/datatables/vfs_fonts.js') !!}"></script>
-	<script src="{!! asset('plugins/datatables/buttons.html5.min.js') !!}"></script>
-	<script src="{!! asset('plugins/datatables/buttons.print.min.js') !!}"></script>
-	
+
 
 	<script>
 	var table = null;
 	$(document).ready( function () {
 	    table = $('#laravel_datatable').DataTable({
-	           processing: true,
-	           serverSide: false,
-	           order: [[1, 'asc']],
-	           dom: 'Bfrtip',
-		       buttons: [{ "extend": 'excel', "text":'<span class="glyphicon glyphicon-list-alt btn btn-primary"> Excel </span>',"className": 'btn btn-primary-xs' }, 
-		       		{ "extend": 'pdf', "text":'<span class="glyphicon glyphicon-save-file btn btn-warning"> PDF </span>',"className": 'btn btn-warning-xs' }],
-	           ajax: "{{ url('get_clientes') }}",
+            pageLength: 50,
+            order: [[ 1, "asc" ]],
+            responsive: true,
+            dom: '<"html5buttons"B>lTfgitp',
+            buttons: [
+
+                {extend: 'excel', title: 'Clientes  de Teledata'},
+                {extend: 'pdf', title: 'Clientes de Teledata'},
+
+
+            ],
+			ajax: "{{ url('get_clientes') }}",
 	           columns: [
 	                    { data: 'rut', name: 'rut' },
 	                    { data: 'nombre', name: 'nombre' },

@@ -14,8 +14,8 @@
     <link href="{--!! asset('css/demo/nifty-demo-icons.min.css') !!}" rel="stylesheet">-->
     <link href="{!! asset('plugins/font-awesome/css/font-awesome.min.css') !!}" rel="stylesheet">
     <!--<link href="{--!! asset('css/themes/type-a/theme-dark.min.css') !!}" rel="stylesheet">
-    <link href="{!! asset('plugins/datatables/media/css/dataTables.bootstrap.css') !!}" rel="stylesheet">-->
-    <link href="{!! asset('plugins/datatables/datatables.min.css') !!}" rel="stylesheet">
+    <link href="{--!! asset('plugins/datatables/media/css/dataTables.bootstrap.css') !!}" rel="stylesheet">-->
+    <link href="{!! asset('css/plugins/datatables/datatables.min.css') !!}" rel="stylesheet">
 
     <link href="{!! asset('plugins/bootstrap-select/bootstrap-select.min.css') !!}" rel="stylesheet">
     <link href="{!! asset('plugins/pace/pace.min.css') !!}" rel="stylesheet">
@@ -79,11 +79,11 @@
   <script src="{!! asset('js/nifty.min.js') !!}"></script>
   <script src="{!! asset('plugins/bootstrap-select/bootstrap-select.min.js') !!}"></script>
   <script src="{!! asset('plugins/bootbox/bootbox.min.js') !!}"></script>
-  <!--<script src="{!! asset('plugins/datatables/media/js/jquery.dataTables.js') !!}"></script>-->
-  <script src="{!! asset('plugins/datatables/datatables.min.js') !!}"></script>
+  <!--<script src="{--!! asset('plugins/datatables/media/js/jquery.dataTables.js') !!}"></script>-->
+  <script src="{!! asset('js/plugins/datatables/datatables.min.js') !!}"></script>
 
 
-  <script src="{!! asset('js/methods_global/methods.js') !!}"></script>
+  <!--<script src="{!! asset('js/methods_global/methods.js') !!}"></script>-->
 
 
   <script src="{!! asset('plugins/jquery-mask/jquery.mask.min.js') !!}"></script>
@@ -108,6 +108,8 @@
 
   <!-- switchery -->
   <script src="{!! asset('js/plugins/switchery/switchery.js') !!}"></script>
+
+  <script src="{!! asset('js/plugins/select2/select2.full.min.js') !!}"></script>
 
 
 
@@ -143,6 +145,7 @@
                     }
 
 
+
                 });
 
         });
@@ -155,6 +158,7 @@
         });*/
     </script>
 @yield('mijava')
+
 @show
 
 </body>

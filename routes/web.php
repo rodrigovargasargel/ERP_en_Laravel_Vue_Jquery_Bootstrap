@@ -44,6 +44,7 @@ Auth::routes();
         Route::get('/clientes/docs_emitidos/{cliente}', 'ClienteServicioController@filtrarFacturas');
 
         Route::get('/contactos/lista/{cliente}', 'ContactoController@getContactos');
+        Route::get('/contactos/lista2/{cliente}', 'ContactoController@getContactos2');
         Route::get('/contactos/select/{cliente}', 'ContactoController@selectContactos');
 
 

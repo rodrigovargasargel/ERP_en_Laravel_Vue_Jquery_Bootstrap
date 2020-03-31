@@ -164,11 +164,11 @@
 												</div>
 												<div class="col-md-4 form-group">
 													<label>Teléfono</label>
-													<input name="telefono" class="form-control" value="{{ $cliente->telefono }}" >
+													<input name="telefono" id="telefono" class="form-control" value="{{ $cliente->telefono }}" >
 												</div>
 												<div class="col-md-4 form-group">
 													<label>Correo</label>
-													<input name="correo" class="form-control" value="{{ $cliente->correo }}" validate="email">
+													<input name="correo" id="correo" class="form-control" value="{{ $cliente->correo }}" validate="email">
 												</div>
 											</div>
 											<div class="row">
@@ -186,9 +186,7 @@
 												</div>
 											</div>
 										</form>
-										
 									</div>
-
 								</div>
 							</div>
 						</div>
@@ -228,13 +226,24 @@
 
 
 	    $('body').on('click', '#grabarGiro', function() {
-	        $.postFormValues("{{ url('giros') }}", '#insertGiro', {}, function(response) {
-	            console.log(response);
-	            if (response != 'error') {
-	                $('#agregarGiro').modal('hide');
-	                $("#Giro").append(response);
-	            } else {
-	                bootbox.alert('No se guardó el Giro, favor revisar información');
+	    	var csrf_token = "{{ csrf_token() }}";
+	    	let url = "{{ url('giros') }}"
+	        var form = {
+	        	nombre: $('#el_giro').val(),
+	            _token: csrf_token
+	        };
+	        $.ajax({
+	            url: url,
+	            type: 'POST',
+	            data: form,
+	            success: function(response) {
+	                if (response != 'error') {
+		            	$('#agregarGiro').modal('hide');
+	                	$("#Giro").append(response);
+	                	bootbox.alert('Registro Guardado Exitosamente');
+		            } else {
+		                bootbox.alert('No se guardó el Giro, favor revisar información');
+		            }
 	            }
 	        });
 	    });
@@ -244,7 +253,7 @@
 	    	let contacto = $(this).attr('contacto');
 	    	let correo = $(this).attr('correo');
 	    	let fono = $(this).attr('fono');
-	    	let id = $(this).attr('id');
+	    	let id = $(this).attr('cid');
 	    	let tc = $(this).attr('tc');
 
 	    	$("#NombreContacto").val(contacto);
@@ -257,22 +266,45 @@
 	    });
 
 	    $('body').on('click', '#grabarContacto', function() {
+
 	    	let url = "{{ url('contactos') }}"
 	    	let msge = ' Guardado';
+	    	let metodo = 'POST';
 	    	$('#Method').val("POST");
 	    	if ($(this).attr("tipo") == "modifica") {
 	    		url = "{{ url('contactos') }}"+"/"+$('#IdContactoOculto').val();
-	    		msge = 'Modificado';
 	    		$('#Method').val("PUT");
+	    		metodo = 'PUT';
+	    		msge = 'Modificado';
 	    	}
-	    	console.log(url);
-	        $.postFormValues(url, '#insertContactos', {}, function(response) {
-	            if (response != 'error') {
-	            	loadContactos();
-	                $('#modalContactos').modal('hide');
-	                bootbox.alert('Registro '+msge+' Exitosamente');
-	            } else {
-	                bootbox.alert('No se guardó el contacto, favor revisar información');
+
+	    	var csrf_token = "{{ csrf_token() }}";
+	        var form = {
+	        	_method: metodo,
+	        	rut: $('#IdClienteOculto').val(),
+	            contacto: $('#NombreContacto').val(),
+	            tipo_contacto: $('#TipoContacto').val(),
+	            correo: $('#email').val(),
+	            telefono: $('#fono').val(),
+	            _token: csrf_token
+	        };
+	        
+	        $.ajax({
+	            url: url,
+	            type: 'POST',
+	            data: form,
+	            success: function(response) {
+	                if (response != 'error') {
+		            	loadContactos();
+		            	$('#telefono').val($('#fono').val());
+				        $('#correo').val($('#email').val());
+				        $("contacto").val($('#NombreContacto').val());
+				        $('#contacto').change();
+		                $('#modalContactos').modal('hide');
+		                bootbox.alert('Registro '+msge+' Exitosamente');
+		            } else {
+		                bootbox.alert('No se guardó el contacto, favor revisar información');
+		            }
 	            }
 	        });
 	    });
@@ -288,7 +320,20 @@
 	        $('#IdContactoOculto').val(null);
 	        $("#grabarContacto").attr("tipo", "graba");
 	        $('.modal-title-contacto').html(cliente);
+
 	        var url = "{{ url('/contactos/lista') }}/"+id;
+	        /*$.ajax({
+	            url: url,
+	            type: 'GET',
+	            success: function(response) {
+	                if (response != 'error') {
+		                $('#detalle-tabla').html(response);
+		                console.log(response);
+		            } else {
+		                $('#detalle-tabla').html("no se pudo cargar contactos");
+		            }
+	            }
+	        });*/
 
 	        tabla2 = $('#tabla_ver_contactos').DataTable({
 	        	destroy: true,
@@ -308,7 +353,6 @@
 		                 ],
 		        language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 		    });
-		    $('#modalContactos').modal('show');
 	    });
 
 	    $('.TipoCliente').on('change', function() {
