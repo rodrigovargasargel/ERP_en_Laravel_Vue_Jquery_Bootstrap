@@ -1,4 +1,4 @@
-<div class="modal fade" role="dialog" id="modalContactos">
+<div class="modal" role="dialog" id="modalContactos">
 	<div class="modal-dialog modal-lg" role="document">
 		<div class="modal-content">
 			<div class="modal-header">
@@ -27,6 +27,9 @@
 								            <th>Opciones</th>
 								        </tr>
 								    </thead>
+								    <tbody id='detalle-tabla'>
+								    	
+								    </tbody>
 								</table>
 							</div>
 						</div>
