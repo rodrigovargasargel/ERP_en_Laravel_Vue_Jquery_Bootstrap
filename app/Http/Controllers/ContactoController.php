@@ -38,26 +38,26 @@ class ContactoController extends Controller
         return json_encode("OK");
     }
 
-    public function getContactos(Cliente $cliente)
+    public function getContactos(Request $request, Cliente $cliente)
     {
         $contactos = Contacto::where('rut',$cliente->rut)->get();
         return DataTables::of($contactos)->editColumn('tipo_contacto', function ($contactos) {
                 return @$contactos->tipos_contacto->nombre;})
-            ->addColumn('action', function ($contactos) use($cliente) {
-                return ' <a class="fa fa-pencil-square-o edit-contacto" cid="'.$contactos->id.'" contacto="'.$contactos->contacto.'" tc="'.$contactos->tipo_contacto.'" correo="'.$contactos->correo.'" fono="'.$contactos->telefono.'" aria-hidden="true" title="Editar"></a>
-                        <a class="fa fa-trash-o delete-contacto" e-id="'.$contactos->id.'" cliente="'.$cliente->nombre.'" aria-hidden="true" title="Eliminar"></a>';
+            ->addColumn('action', function ($contactos) use($cliente, $request) {
+                return '<div class="col-md-5"> <a class="glyphicon glyphicon-edit edit-contacto" cid="'.$contactos->id.'" contacto="'.$contactos->contacto.'" tc="'.$contactos->tipo_contacto.'" correo="'.$contactos->correo.'" fono="'.$contactos->telefono.'" aria-hidden="true" title="Editar"></a> </div>
+                    <div class="col-md-7"><form method="POST" action="'.route('contactos.destroy',$contactos->id).'" accept-charset="UTF-8" class="delete-contacto">
+                        <input name="_method" type="hidden" value="DELETE">
+                        <input name="_token" type="hidden" value="'.$request->session()->token().'">
+                        <button type="submit" class="btn btn-danger btn-xs" title="Eliminar"><i class="glyphicon glyphicon-trash"></i></button>
+                    </form></div> ';
             })->rawColumns(['tipo_contacto', 'action'])
                 ->make(true);
     }
 
-    public function getContactos2(Cliente $cliente)
+    public function destroy(Request $request, Contacto $contacto)
     {
-        $contactos = Contacto::where('rut',$cliente->rut)->get();
-        $retorno = '';
-        foreach ($contactos as $value) {
-            $retorno .= '<tr><td>'.$value->id.'</td><td>'.$value->contacto.'</td><td>'.@$value->tipos_contacto->nombre.'</td><td>'.$value->correo.'</td><td>'.$value->telefono.'</td><td><a class="fa fa-pencil-square-o edit-contacto" cid="'.$value->id.'" contacto="'.$value->contacto.'" tc="'.$value->tipo_contacto.'" correo="'.$value->correo.'" fono="'.$value->telefono.'" aria-hidden="true" title="Editar"></a><a class="fa fa-trash-o delete-contacto" e-id="'.$value->id.'" cliente="'.$cliente->nombre.'" aria-hidden="true" title="Eliminar"></a></td></tr>';
-        }
-        return $retorno;
+        Contacto::destroy($contacto->id);
+        return redirect()->route('clientes.index')->with('success', 'Contacto eliminado correctamente.');
     }
 
     public function selectContactos($cliente)
