@@ -14,7 +14,7 @@ class compra_detalle_macController extends Controller
 {
     public function guardar(Request $request){
       //  dd($request);
-        $cantidad=$request->cantidad;
+        $cantidad=$request->cantidad2;
         $total=$request->precio*$cantidad;
 
         $detalle=new compra_ingreso_detalle;

@@ -82,7 +82,13 @@
                                         </td>
 
                                         <td>
-                                            <small>{{$compra->numero_hes}}  </small>
+                                            <small>{{$compra->numero_hes}} : </small>
+                                            @if ($compra->numero_hes > 0)
+                                                @foreach($compra->hes as $hes)
+                                                    {{$hes->num_hes}} -
+                                                    @endforeach
+
+                                                @endif
                                         </td>
 
                                         <td>

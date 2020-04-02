@@ -21,7 +21,7 @@ class nota_de_ventaController extends Controller
     {
         // $facturas=factura::query()->with('nota_venta')->orderBy('id','desc')->get();
         //  dd($facturas[0]);
-        $consulta = nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('factura')->orderBy('id', 'desc')->get();
+        $consulta = nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('hes')->with('factura')->orderBy('id', 'desc')->get();
 
         //  dd($consulta[0]);
         return view('facturacion.nota_de_venta', ['consulta' => $consulta]);
