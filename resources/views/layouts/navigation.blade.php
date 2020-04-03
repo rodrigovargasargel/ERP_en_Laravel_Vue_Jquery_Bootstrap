@@ -43,7 +43,7 @@
                 </li>
             @endif
             <li>
-                @if (@Auth::user()->tipo_usuario ==1)
+                @if (@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
                     <a href="#" title="Facturacion"><i class="fa fa-dollar"></i> <span class="nav-label">FACTURACION</span><span class="fa arrow"></span> </a>
                     <ul class="nav nav-second-level collapse">
 
@@ -69,7 +69,7 @@
             <li>
                 <a href="#" title="Inventarios"><i class="fa fa-barcode"></i> <span class="nav-label">INVENTARIOS</span> <span class="fa arrow"></span></a>
                 <ul class="nav nav-second-level collapse">
-                    @if ((@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==2))
+                    @if ((@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==0))
                         <li>
                             <a href="{{ url('/inventarios/compras') }}"><i class="fa fa-shopping-cart"> Compras</i> <span class="nav-label"> </span> </a>
                         <li>
