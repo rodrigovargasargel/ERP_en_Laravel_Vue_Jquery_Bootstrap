@@ -63,6 +63,11 @@
                                     $fecha1=Carbon::parse($compra->fecha);
                                     $fecha1=$fecha1->format('d-m-Y');
                                     $neto=round( $compra->neto, 0, PHP_ROUND_HALF_UP);
+                                    if ($neto==0)
+                                        $neto=$compra->detalle->sum('precio');
+                                    $total=$compra->total;
+                                    if ($total==0)
+                                        $total=$compra->detalle->sum('total');
                                     ?>
                                     <tr>
                                         <td>
@@ -78,7 +83,7 @@
                                             <small>{{number_format($neto,0,',','.')}}</small>
                                         </td>
                                         <td>
-                                            <small>{{number_format($compra->total,0,',','.')}}</small>
+                                            <small>{{number_format($total,0,',','.')}}</small>
                                         </td>
                                         <td>
                                             <small>{{$compra->numero_oc}}</small>

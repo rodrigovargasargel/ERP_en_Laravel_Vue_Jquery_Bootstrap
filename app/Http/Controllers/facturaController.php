@@ -48,7 +48,7 @@ class facturaController extends Controller
                     $sql=new factura();
                     $sql->Rut=$Cliente['rut'];;
                     $sql->Grupo=$Grupo;
-                    $sql->TipoFactura=$Tipo; //en el ERP sntiguo este llega como parametro, no se en que se diferencia con  TipoDocumento
+                    $sql->TipoFactura=$Tipo; //en el ERP antiguo este llega como parametro, no se en que se diferencia con  TipoDocumento
                     $sql->EstatusFacturacion=1;
                     $sql->DocumentoIdBsale=$DocumentoId;
                     $sql->NumeroDocumento=$NumeroDocumento;
