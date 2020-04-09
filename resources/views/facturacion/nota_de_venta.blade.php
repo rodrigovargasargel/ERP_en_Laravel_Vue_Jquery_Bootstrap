@@ -43,14 +43,16 @@
                          <table class="table  table-bordered table-striped dataTables-example "  >
                             <thead>
                             <tr>
+
                                 <th>Id</th>
                                 <th>Fecha</th>
                                 <th>Cliente</th>
-                                <th>Monto</th>
+                                <th>Neto</th>
+                                <th>Total</th>
                                 <th>Numero_oc</th>
                                 <th>Responsable</th>
                                 <th>Numero_hes</th>
-                                <th>Nro. Doumento</th>
+                                <th>Acciones</th>
 
                             </tr>
                             </thead>
@@ -60,6 +62,7 @@
                                     <?php
                                     $fecha1=Carbon::parse($compra->fecha);
                                     $fecha1=$fecha1->format('d-m-Y');
+                                    $neto=round( $compra->neto, 0, PHP_ROUND_HALF_UP);
                                     ?>
                                     <tr>
                                         <td>
@@ -72,7 +75,10 @@
                                             <small>{{$compra->cliente->nombre}}</small>
                                         </td>
                                         <td>
-                                            <small>{{number_format($compra->nota_venta_detalle->sum('total'),0,',','.')}}</small>
+                                            <small>{{number_format($neto,0,',','.')}}</small>
+                                        </td>
+                                        <td>
+                                            <small>{{number_format($compra->total,0,',','.')}}</small>
                                         </td>
                                         <td>
                                             <small>{{$compra->numero_oc}}</small>
@@ -97,13 +103,13 @@
                                                 <!--  <a href="{--{ url('/inventarios/compras_editar/'.$compra->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
                                                  <a class="del" id="{--{$compra->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a> ||-->
                                                    @if($compra->factura != null)
-                                                      <a href="{{$compra->factura->UrlPdfBsale}}" target="_blank"><i class="fa fa-file-pdf-o"> {{$compra->factura->NumeroDocumento}}</i></a>
+                                                      <a href="{{$compra->factura->UrlPdfBsale}}" title="ver documento" target="_blank"><i class="fa fa-file-pdf-o"> {{$compra->factura->NumeroDocumento}}</i></a>
                                                     @else
                                                        no hay factura asociada
                                                     @endif
                                                 @else
-
-                                                    <span class="badge badge-success"><i class="fa fa-check"></i> Realizado</span>
+                                                    <a href="#" class="badge badge-default"  title="Vista Previa" onclick="genera_factura_previa({{$compra->id}})"><i class="fa fa-eye"></i></a> ||
+                                                    <a href="#" class="badge badge-info"  title="Emitir Factura" onclick="genera_factura({{$compra->id}})"><i class="fa fa-dollar"></i></a>
                                                 @endif
 
 
@@ -128,6 +134,7 @@
 @endsection
 @section('mijava')
     <script>
+
         $(document).ready(function() {
 
            // $('.footable').footable();
@@ -149,6 +156,47 @@
             });
 
         });
+
+        function genera_factura(id) {
+          //  alert(id);
+            var rvid=id;
+
+            swal({
+                    title: "Estas seguro de Facturar?",
+                    text: "se generará un documento en Bsale y en SII!",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: ".bg-success",
+                    confirmButtonText: "Sí, Generar Documento!",
+                    cancelButtonText: "No, me arrepentí!",
+                    closeOnConfirm: false,
+                    closeOnCancel: false },
+                function (isConfirm) {
+                    if (isConfirm) {
+                        //console.log('holaa: '+ (dis.name));
+                        $.get("/facturacion/facturar_nota_venta/"+rvid+"/1", function (response) {
+                            // console.log(response.success)
+                            swal("Exito!", "se ha generado el documento exitosamente.", "success");
+                            window.location.href="{{ url('/facturacion/nota_de_venta') }}";
+                        });
+
+
+                    } else {
+                        swal("Cancelado", "Se conserva estado de nota de venta", "error");
+                    }
+                });
+        }
+        function genera_factura_previa(id){
+            var rvid=id;
+            swal('Espere','Se va a generar una vista previa del documento','warning')
+            $.get("/facturacion/facturar_nota_venta/"+rvid+"/2", function (response) {
+               //  console.log(response.url);
+               // console.log(response.arr);
+                var win = window.open(response.url, '_blank');
+                win.focus();
+                // $(dis).closest('tr').remove();
+            });
+        }
 
 
 

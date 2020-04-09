@@ -2,11 +2,13 @@
 
 namespace App;
 
+use App\Models\Cliente;
 use Illuminate\Database\Eloquent\Model;
 
 class factura extends Model
 {
     protected $table = 'facturas';
+    public $timestamps = false;
 
     protected $fillable = [
         'Rut', 'Grupo', 'TipoFactura', 'EstatusFacturacion','DocumentoIdBsale', 'NumeroDocumento', 'UrlPdfBsale', 'informedSiiBsale','responseMsgSiiBsale', 'FechaFacturacion', 'HoraFacturacion', 'TipoDocumento','FechaVencimiento', 'IVA', 'NumeroOC', 'FechaOC','Referencia',
@@ -14,5 +16,13 @@ class factura extends Model
 
     public function nota_venta(){
         return  $this->hasOne('App\nota_de_venta', 'factura_id','Id');
+    }
+
+    public function detalle(){
+        return  $this->hasMany(factura_detalle::class, 'FacturaId');
+    }
+
+    public function cliente(){
+        return  $this->belongsTo(Cliente::class, 'Rut','rut');
     }
 }

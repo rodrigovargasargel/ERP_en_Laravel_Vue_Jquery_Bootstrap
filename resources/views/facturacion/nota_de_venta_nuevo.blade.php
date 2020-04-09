@@ -219,6 +219,7 @@
                                                                     <div class="form-group">
                                                                         <label id="lb_precio">Precio</label>
                                                                         <input type="number" name="precio" id="precio" class="form-control" value="{{old('precio')}}" onkeyup="calcula_subtotal()">
+                                                                        <input type="hidden" name="precio_pesos" id="precio_pesos" class="form-control" >
                                                                     </div>
                                                                     <div class="form-group">
                                                                         <label id="lb_cantidad">Cantidad</label>
@@ -307,12 +308,13 @@
         var neto=0;
         var iva=0;
         var total=0;
+        var fdescuento=0;
         var monto_descuento=0;
         var detalle=[];
         var hes=[];
         var fruits = ["Banana", "Orange", "Apple", "Mango"];
-        fruits.push("Kiwi");
-        var frutas = [{"secas":"arroz","rojas":"cerezas","verdes":"manzanas"},{"secas":"arroz","rojas":"cerezas","verdes":"manzanas"}];
+        // fruits.push("Kiwi");
+        //var frutas = [{"secas":"arroz","rojas":"cerezas","verdes":"manzanas"},{"secas":"arroz","rojas":"cerezas","verdes":"manzanas"}];
         //frutas.push("Kiwi");
         $(document).ready(function(){
 
@@ -347,7 +349,7 @@
 
                     for(var i=0; i<data.servicios.length; i++){
                         // console.log('servicios2: '+data.servicios);
-                        $("#tabla_servicios").append("<tr><td><input type='checkbox' class='js-switch_3' name='check[]'  contador='' id='check-" + data.servicios[i].Id + "-" + data.servicios[i].Codigo + "' precio='"+ data.servicios[i].Valor + "' onchange='check_servicio(this)'  ></td><td>" + data.servicios[i].Codigo + " </td><td>" + data.servicios[i].Descripcion + "</td><td>"+ data.servicios[i].Valor + "</td><td><input type='number' size='5' value='0' name='descuento[]'  id='descuento-" + data.servicios[i].Id + "' > </td></tr>");
+                        $("#tabla_servicios").append("<tr><td><input type='checkbox' class='js-switch_3' name='check[]'  contador='' id='check-" + data.servicios[i].Id + "-" + data.servicios[i].Codigo + "-"+ data.servicios[i].mantenedor_servicios.servicio+ "' precio='"+ data.servicios[i].Valor + "' onchange='check_servicio(this)'  ></td><td>" + data.servicios[i].Codigo + " </td><td>" + data.servicios[i].mantenedor_servicios.servicio + "</td><td>"+ data.servicios[i].Valor + "</td><td><input type='number' size='5' value='0' name='descuento[]'  id='descuento-" + data.servicios[i].Id + "' > </td></tr>");
                         $("#tabla_servicios").append(" ");
                     }
 
@@ -381,6 +383,7 @@
             var montodescuento=0;
             var registro=checkid.split('-');
             var descuento=$('#descuento-'+registro[1]).val();
+            var concepto=registro[4] //el descriptor del servicio
             console.log('contador check item: '+contador_check_item);
              //****************************aqui seteo la global monto_descuento as interger
             //var factdescuento=1/descuento;
@@ -388,6 +391,7 @@
                {
                     montodescuento=((preciopesos*descuento)/100);
                    monto_descuento=montodescuento;
+                   fdescuento=descuento;
                }
 
                else
@@ -407,7 +411,7 @@
 
                     if (e.checked == true) {
                         $('#descuento-'+registro[1]).attr("readonly","readonly");
-                        neto=neto+submonto;
+                        neto=neto+Math.round(submonto);
                         iva=neto*impuesto;
                         total=parseFloat(neto)+parseFloat(iva);
 
@@ -419,9 +423,9 @@
                         $('#iva').html(new Intl.NumberFormat("de-DE").format(iva));
                         $('#total').html(new Intl.NumberFormat("de-DE").format(total));
 
-                        $("#tabla_detalle").append("<tr id='tr-"+registro[1]+"'><td>"+registro[2]+"-"+registro[3]+"</td><td>"+checkid+"</td><td>"+preciouf+"</td><td>"+1+"</td><td>"+submonto2+"</td><td>"+montodescuento+"</td><td id='td-"+registro[1]+"' >"+new Intl.NumberFormat("de-DE").format(submonto)+"</td></tr>")
+                        $("#tabla_detalle").append("<tr id='tr-"+registro[1]+"'><td>"+registro[2]+"-"+registro[3]+"</td><td>"+concepto+"</td><td>"+preciouf+"</td><td>"+1+"</td><td>"+submonto2+"</td><td>"+montodescuento+"</td><td id='td-"+registro[1]+"' >"+new Intl.NumberFormat("de-DE").format(submonto)+"</td></tr>")
                         //detalle.push({"codigo":registro[2]+"-"+registro[3],"descripcion":checkid, "precio":preciouf});
-                        detalle.push({"contador":registro[1],"codigo":registro[2]+"-"+registro[3],"descripcion":registro[2]+"-"+registro[3], "precio":preciopesos, "cantidad":1,"descuento":monto_descuento,"subtotal":submonto, "iva":iva_item,"total":subtotal_item});
+                        detalle.push({"contador":registro[1],"codigo":registro[2]+"-"+registro[3],"descripcion":concepto, "valor":preciopesos, "precio":preciopesos, "cantidad":1,"fdescuento":descuento,"descuento":monto_descuento,"subtotal":submonto, "iva":iva_item,"total":subtotal_item});
                         $(e).attr('contador',contador_item);
                         contador_item=contador_item+1;
                     }
@@ -432,7 +436,9 @@
                         var montodescuento= monto_descuento;
 
                         console.log('desc:'+preciopesos);
-                        neto=neto-submonto;
+                        neto=neto-Math.round(submonto);
+                        if (neto<0)
+                            neto=0;
                         iva=neto*impuesto;
                         total=parseFloat(neto)+parseFloat(iva);
                        //console.log('neto:'+neto)
@@ -450,7 +456,7 @@
                 else
                     $(e).prop("checked", true);
 
-                swal("ERROR", "El Descuento debe ser un valor entre 0 y 100", "error");
+                swal("ERROR", "El Descuento debe ser un valor entre 0 y 100%", "error");
             }
 
 
@@ -474,15 +480,39 @@
                                if ($('#descuento').val()=="")
                                    $('#descuento').val(0)
 
-                            var subtotal_item=$('#sub_total_item').val();
-                            var subtotal_item2 = subtotal_item.replace(".", "", "gi");
-                            neto=neto+ parseInt(subtotal_item2);
+
+                            if ($('#moneda_item').val()==='1') {
+                                var submonto = ($('#precio').val() * $('#cantidad').val());
+                                var valor_unitario=$('#precio').val();
+                                var subtotal_item=$('#sub_total_item').val();
+                               // var redondeo=Math.round(subtotal_item);
+                                var subtotal_item2 = subtotal_item.replace(".", "", "gi");
+                                var subtotal_item2 = subtotal_item2.replace(",", ".", "gi"); //formato necesario para que entre en la bd
+                            }
+                            else{
+
+                                var submonto = ($('#precio_pesos').val() * $('#cantidad').val());
+                                var valor_unitario=$('#precio_pesos').val();
+                               //var subtotal_item=$('#sub_total_item').val();
+
+                                var subtotal_item=parseFloat($('#sub_total_item').val());
+                              //  var redondeo=Math.round(subtotal_item);
+                                var subtotal_item2 = parseFloat(subtotal_item);
+                                //var subtotal_item2 = subtotal_item.replace(".", "", "gi");
+                            }
+
+
+                            console.log('total_anterior_ '+total);
+                            neto=neto+parseFloat(subtotal_item2);
                             iva=neto*impuesto;
                             total=parseFloat(neto)+parseFloat(iva);
-                            var submonto=($('#precio').val()*$('#cantidad').val());
+                            console.log('subt_item= '+subtotal_item+ '-'+subtotal_item2+ ' neto: '+neto+' iva:'+iva+' total: '+total);
+
                             var desc=$('#descuento_item').val()*0.01;
                             var descuento=submonto*desc;
+                            descuento=Math.round(descuento);
                             var submonto2=submonto-descuento;
+                            submonto2=Math.round(submonto2);
                             var iva_item=submonto2*impuesto;
                             var total_item=submonto2+iva_item;
 
@@ -490,9 +520,11 @@
                             $('#iva').html(new Intl.NumberFormat("de-DE").format(iva));
                             $('#total').html(new Intl.NumberFormat("de-DE").format(total));
 
-                            $("#tabla_detalle").append("<tr id='tr-"+$('#descripcion').val()+"'><td>&nbsp;</td><td>"+$('#descripcion').val()+"</td><td>"+$('#precio').val()+"</td><td>"+$('#cantidad').val()+"</td><td>"+submonto+"</td><td>"+descuento+"</td><td >"+subtotal_item+"</td><td><a href='#' id='"+contador_item+"'  name='"+subtotal_item+"' onclick='elimina_item(this)'><i class='fa fa-trash'></i></a></td></tr>")
-                            detalle.push({"contador":contador_item,"codigo":$('#descripcion').val(),"descripcion":$('#descripcion').val(), "precio":$('#precio').val(), "cantidad":$('#cantidad').val(),"descuento":descuento,"subtotal":submonto2, "iva":iva_item,"total":subtotal_item});
+                            $("#tabla_detalle").append("<tr id='tr-"+$('#descripcion').val()+"'><td>&nbsp;</td><td>"+$('#descripcion').val()+"</td><td>"+$('#precio').val()+"</td><td>"+$('#cantidad').val()+"</td><td>"+submonto+"</td><td>"+descuento+"</td><td >"+subtotal_item2+"</td><td><a href='#' id='"+contador_item+"'  name='"+subtotal_item2+"' onclick='elimina_item(this)'><i class='fa fa-trash'></i></a></td></tr>")
+                            detalle.push({"contador":contador_item,"codigo":$('#descripcion').val(),"descripcion":$('#descripcion').val(), "valor":valor_unitario, "precio":$('#precio').val(), "cantidad":$('#cantidad').val(),"fdescuento":$('#descuento_item').val(),"descuento":descuento,"subtotal":submonto2, "iva":iva_item,"total":subtotal_item2});
                             contador_item=contador_item+1;
+
+                            $('#myModal2').modal('toggle');
                         }
                         else {
                             alert($('#cantidad').val());
@@ -524,6 +556,7 @@
         function limpia_detalle(){
             $('#tabla_servicios').empty();
             $('#tabla_detalle').empty();
+            $('#precio_pesos').val();
             neto=0;
             iva=0;
             total=0;
@@ -552,13 +585,14 @@
                 subtotal=$('#precio').val()*$('#cantidad').val();
                 descuento=subtotal*desc;
                 subtotal=subtotal-descuento;
-                $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+                $('#sub_total_item').val(subtotal);
             }
             else{
                 subtotal=$('#precio').val()*$('#uf').val()*$('#cantidad').val();
+                $('#precio_pesos').val($('#precio').val()*$('#uf').val());
                 descuento=subtotal*desc;
                 subtotal=subtotal-descuento;
-                $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+                $('#sub_total_item').val(subtotal);
             }
         }  //fin de la funcion calcula_subtotal
 
@@ -584,13 +618,14 @@
                 subtotal=$('#precio').val()*$('#cantidad').val();
                 descuento=subtotal*desc;
                 subtotal=subtotal-descuento;
-                $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+                $('#sub_total_item').val(subtotal);
             }
             else{
                 subtotal=$('#precio').val()*$('#uf').val()*$('#cantidad').val();
+                $('#precio_pesos').val($('#precio').val()*$('#uf').val()); //un precio 2 para guardar el valor en pesos en la bd y no en UF
                 descuento=subtotal*desc;
                 subtotal=subtotal-descuento;
-                $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+                $('#sub_total_item').val(subtotal);
             }
 
         })
@@ -603,13 +638,13 @@
                 var subtotal;
                 if ($('#moneda_item').val()==='1'){
                     subtotal=($('#precio').val()*$('#cantidad').val())-descuento;
-                    $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+                    $('#sub_total_item').val(subtotal);
                 }
                 else{
                     subtotal=($('#precio').val()*$('#uf').val()*$('#cantidad').val());
                     descuento=subtotal*desc;
                     subtotal=subtotal-descuento;
-                    $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+                    $('#sub_total_item').val(subtotal);
                 }
             }
             else{
@@ -637,13 +672,13 @@
                     descuento=0;
                 if ($('#moneda_item').val() === '1') {
                     subtotal = ($('#precio').val() * $('#cantidad').val()) - descuento;
-                    $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+                    $('#sub_total_item').val(subtotal);
                 }
                 else {
                     subtotal = ($('#precio').val() * $('#uf').val() * $('#cantidad').val());
                     descuento = subtotal * desc;
                     subtotal = subtotal - descuento;
-                    $('#sub_total_item').val(new Intl.NumberFormat("de-DE").format(subtotal));
+                    $('#sub_total_item').val(subtotal);
                 }
 
             }
@@ -668,6 +703,7 @@
         }
 
         function guarda_hes(){
+
             var cont_hes=$('select[id=cont_hes]').val();
             var str_hes="Hes";
             var bandera_hes=0;
@@ -710,52 +746,56 @@
         }
 
     function guardar_nota(){
-
-            $('#btn_guardar').attr("disabled", true);
-            var formulario = {"cabecera":[
-                {"cliente":$('select[id=cliente]').val(),"fecha_emision":$('#fecha_emision').val(),"numero_oc":$('#oc').val(),"fecha_oc":$('#fecha_oc').val(),"cont_hes":$('select[id=cont_hes]').val(),"tipo_pago_bsale":$('select[id=tipo_pago_bsale]').val()}],
-                "detalle":[{detalle}],
-                "pie":[{"neto":neto,"iva":iva,"total":total}],
-                "hes":[{hes}],
-                "csrfToken":[$('meta[name="csrf-token"]').attr('content')]
-            };
-
-            console.log(detalle);
-            console.log(formulario);
-
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-
-        $.ajax({
-            url: '/facturacion/nota_de_venta_guardar',
-            type: 'post',
-            dataType: 'json',
-            contentType: 'application/json',
-
-            success: function (data) {
-                if (data.Success===true){
-
-                    swal('Ok',data.msg,'success');
-                    window.location.href="{{ url('/facturacion/nota_de_venta') }}";
-
-                }else{
-
-                    swal('Error',' NO se pudo guardar la nota de venta: '+data.msg +' - '+ data.success ,'error');
+            if ($('select[id=cliente]').val() != "")
+                {
+                    console.log('netoo: '+neto);
                     $('#btn_guardar').attr("disabled", true);
-                }
+                    var formulario = {"cabecera":[
+                        {"cliente":$('select[id=cliente]').val(),"fecha_emision":$('#fecha_emision').val(),"numero_oc":$('#oc').val(),"fecha_oc":$('#fecha_oc').val(),"cont_hes":$('select[id=cont_hes]').val(),"tipo_pago_bsale":$('select[id=tipo_pago_bsale]').val()}],
+                        "detalle":[{detalle}],
+                        "pie":[{"neto":neto,"iva":iva,"total":total}],
+                        "hes":[{hes}],
+                        "csrfToken":[$('meta[name="csrf-token"]').attr('content')]
+                    };
 
-            },
-            error: function (data) {
-                swal('Error',data.msg,'error');
-                $('#btn_guardar').attr("disabled", true);
+                    console.log(detalle);
+                    console.log(formulario);
 
-            },
-            data: JSON.stringify(formulario)
-        });
+                $.ajaxSetup({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    }
+                });
 
+                $.ajax({
+                    url: '/facturacion/nota_de_venta_guardar',
+                    type: 'post',
+                    dataType: 'json',
+                    contentType: 'application/json',
+
+                    success: function (data) {
+                        if (data.Success===true){
+
+                            swal('Ok',data.msg,'success');
+                            window.location.href="{{ url('/facturacion/nota_de_venta') }}";
+
+                        }else{
+
+                            swal('Error',' NO se pudo guardar la nota de venta: '+data.msg +' - '+ data.success ,'error');
+                            $('#btn_guardar').attr("disabled", true);
+                        }
+
+                    },
+                    error: function (data) {
+                        swal('Error',data.msg,'error');
+                        $('#btn_guardar').attr("disabled", true);
+
+                    },
+                    data: JSON.stringify(formulario)
+                });
+            }
+            else
+                swal('Cometiste un Error!','No seleccionaste un cliente','error');
         }
 
     </script>

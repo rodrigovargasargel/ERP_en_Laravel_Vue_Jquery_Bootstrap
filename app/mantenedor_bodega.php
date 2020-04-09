@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class mantenedor_bodega extends Model
 {
     protected $table = 'mantenedor_bodegas';
-    public $timestamps = false;
+
     protected $fillable=['nombre','personal_id'];
     use SoftDeletes;
 

@@ -32,5 +32,12 @@ class Cliente extends Model
     public function ciudades(){
         return $this->belongsTo(Ciudad::class, 'ciudad');
     }
+    public function notaVenta(){
+        return $this->hasMany(\App\nota_de_venta::class, 'rut', 'rut');
+    }
+
+    public function factura(){
+        return $this->hasMany(\App\factura::class, 'Rut', 'rut');
+    }
 
 }

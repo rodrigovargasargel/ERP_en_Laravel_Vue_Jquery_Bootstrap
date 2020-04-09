@@ -403,7 +403,7 @@ class existencias_trasladoController extends Controller
 
     }
     public function cargar_servicios($id_cliente){
-        $servicios=servicio::query()->where('Rut',$id_cliente)->get();
+        $servicios=servicio::query()->with('mantenedor_servicios')->where('Rut',$id_cliente)->get();
        // dd($servicios);
         return response()
             ->json(["servicios"=>$servicios]);

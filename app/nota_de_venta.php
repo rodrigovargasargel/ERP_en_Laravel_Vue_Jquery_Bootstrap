@@ -27,4 +27,8 @@ class nota_de_venta extends Model
     public function  hes(){
         return $this->hasMany(nota_venta_hes::class, 'nota_venta_id');
     }
+
+    public function detalle(){
+        return $this->hasMany(nota_venta_detalle::class, 'nota_venta_id');
+    }
 }
