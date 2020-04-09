@@ -103,7 +103,8 @@
                                                 <!--  <a href="{--{ url('/inventarios/compras_editar/'.$compra->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
                                                  <a class="del" id="{--{$compra->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a> ||-->
                                                    @if($compra->factura != null)
-                                                      <a href="{{$compra->factura->UrlPdfBsale}}" title="ver documento" target="_blank"><i class="fa fa-file-pdf-o"> {{$compra->factura->NumeroDocumento}}</i></a>
+                                                      <a href="{{$compra->factura->UrlPdfBsale}}" title="ver documento" target="_blank"><i class="fa fa-file-pdf-o"> {{$compra->factura->NumeroDocumento}}</i></a> ||
+                                                    <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{$compra->factura->Id}})" class="badge badge-success" ><i class="fa fa-send-o"></i></a>
                                                     @else
                                                        no hay factura asociada
                                                     @endif
@@ -166,7 +167,7 @@
                     text: "se generará un documento en Bsale y en SII!",
                     type: "warning",
                     showCancelButton: true,
-                    confirmButtonColor: ".bg-success",
+                    confirmButtonColor: "#5cb85c",
                     confirmButtonText: "Sí, Generar Documento!",
                     cancelButtonText: "No, me arrepentí!",
                     closeOnConfirm: false,
@@ -196,6 +197,36 @@
                 win.focus();
                 // $(dis).closest('tr').remove();
             });
+        }
+
+        function enviar_documento(id_factura) {
+
+            var rvid=id_factura;
+
+            swal({
+                    title: "Estas seguro de Enviar?",
+                    text: "Se Enviará un e-mail al cliente",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#5cb85c",
+                    confirmButtonText: "Sí, Enviar Documento!",
+                    cancelButtonText: "No, me arrepentí!",
+                    closeOnConfirm: false,
+                    closeOnCancel: false },
+                function (isConfirm) {
+                    if (isConfirm) {
+                        //console.log('holaa: '+ (dis.name));
+                       // $.get("/facturacion/facturar_nota_venta/"+rvid+"/1", function (response) {
+                            // console.log(response.success)
+                            swal("Exito!", "se ha enviado el documento exitosamente.", "success");
+
+                       // });
+
+
+                    } else {
+                        swal("Cancelado", "Se conserva estado de nota de venta", "error");
+                    }
+                });
         }
 
 

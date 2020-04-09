@@ -24,7 +24,7 @@ class facturaController extends Controller
         $ufi = new Uf;
         $UF = $ufi->getValue();
         $Detalles=$nota_venta;
-        $FacturaBsale = $this->sendFacturaBsale($Cliente,$Detalles,$UF,$Tipo,2);
+        $FacturaBsale = $this->sendFacturaBsale($Cliente,$Detalles,$UF,$Tipo,$modo);
         //dd($FacturaBsale);
         if($FacturaBsale['status'] == 1){
 
@@ -133,7 +133,7 @@ class facturaController extends Controller
 
     public function sendFacturaBsale($Cliente,$Detalles,$UF,$Tipo,$TipoToken){
         // si se quiere enviar datos de prueba a la api usar el token 2 para pruebas
-        $TipoToken = 2;
+        $TipoToken = $TipoToken;
        // $run = new Method;
         $token=variables_globales::query()->first();
         if($TipoToken == 1){
