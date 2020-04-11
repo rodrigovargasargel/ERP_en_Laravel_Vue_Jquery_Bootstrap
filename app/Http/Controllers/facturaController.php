@@ -76,7 +76,7 @@ class facturaController extends Controller
                             $sql_detalle = new factura_detalle();
                             $sql_detalle->FacturaId=$sql->id;
                             $sql_detalle->Concepto=$Detalle["concepto"];
-                            if(($Detalle["valor"]==null) || ($Detalle["valor"]==""))
+                            if(($Detalle["valor"]==null) || ($Detalle["valor"]=="")) // este if es necesario xq aun emiten notas desde el erp antiguo, y desde ahi valor es mulo y poner el valor en el precio (11/4/2020)
                                 $sql_detalle->Valor=$Detalle["precio"];
                             else
                                 $sql_detalle->Valor=$Detalle["valor"];
