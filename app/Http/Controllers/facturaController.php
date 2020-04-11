@@ -76,7 +76,10 @@ class facturaController extends Controller
                             $sql_detalle = new factura_detalle();
                             $sql_detalle->FacturaId=$sql->id;
                             $sql_detalle->Concepto=$Detalle["concepto"];
-                            $sql_detalle->Valor=$Detalle["valor"];
+                            if(($Detalle["valor"]==null) || ($Detalle["valor"]==""))
+                                $sql_detalle->Valor=$Detalle["precio"];
+                            else
+                                $sql_detalle->Valor=$Detalle["valor"];
                             $sql_detalle->Descuento=$Detalle["fdescuento"];
                             $sql_detalle->Cantidad=$Detalle['cantidad'];
                             $sql_detalle->Total=$Detalle['total'];
