@@ -151,46 +151,7 @@ class facturaController extends Controller
         }
 
         $clientId = null;
-        /*
-        if($Cliente['cliente_id_bsale']){
-            $clientId = $Cliente['cliente_id_bsale'];
-        }else{
 
-            //CONSULTA AL CLIENTE
-
-            $url = 'https://api.bsale.cl/v1/clients.json?code='.$Cliente['rut'].'-'.$Cliente['dv'];
-
-            // Inicia cURL
-            $session = curl_init($url);
-
-            // Indica a cURL que retorne data
-            curl_setopt($session, CURLOPT_RETURNTRANSFER, true);
-            // Activa SSL
-            // curl_setopt($handle, CURLOPT_SSL_VERIFYHOST, true);
-
-            // Configura cabeceras
-            $headers = array(
-                'access_token: ' . $access_token,
-                'Accept: application/json',
-                'Content-Type: application/json'
-            );
-            curl_setopt($session, CURLOPT_HTTPHEADER, $headers);
-
-            // Ejecuta cURL
-            $response = curl_exec($session);
-
-            // Cierra la sesión cURL
-            curl_close($session);
-
-            //Esto es sólo para poder visualizar lo que se está retornando
-            $client = json_decode($response, true);
-
-            //SI EL CLIENTE NO EXISTE EN LA API, SE CREA CON LA DATA DE TELEDATA
-
-            if($client['count']){
-                $clientId = $client['items'][0]['id'];
-            }else{
-            */
         if($Cliente['provincia']){
             $Provincia = $Cliente['provincia'];
         }else{
@@ -256,6 +217,8 @@ class facturaController extends Controller
             $Cantidad = $Detalle['cantidad'];
             $Descuento = $Detalle['fdescuento'];
             $Valor = $Detalle["valor"];
+            if (($Valor==null)||($Valor=="")) // en caso de que hayan creado nota venta desde el erp antiguo,yo ahora el en precio pongo valorUnit * Q
+                $Valor=$Detalle["precio"];
 
 
 
