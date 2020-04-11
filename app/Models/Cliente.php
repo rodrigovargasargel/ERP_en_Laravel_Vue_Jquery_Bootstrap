@@ -40,4 +40,8 @@ class Cliente extends Model
         return $this->hasMany(\App\factura::class, 'Rut', 'rut');
     }
 
+    public function contacto(){
+        return $this->hasMany(Contacto::class, 'rut', 'rut');
+    }
+
 }

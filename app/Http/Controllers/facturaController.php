@@ -130,6 +130,13 @@ class facturaController extends Controller
 
     }
 
+    public function enviar_documento($id_factura){
+        $factura=factura::query()->with('detalle')->with('cliente')->with('cliente_contacto')->where('Id',$id_factura)->first();
+
+        dd($factura->cliente_contacto);
+
+    }
+
 
     public function sendFacturaBsale($Cliente,$Detalles,$UF,$Tipo,$TipoToken){
         // si se quiere enviar datos de prueba a la api usar el token 2 para pruebas

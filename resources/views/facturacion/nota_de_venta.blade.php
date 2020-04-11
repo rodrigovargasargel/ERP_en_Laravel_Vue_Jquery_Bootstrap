@@ -109,13 +109,13 @@
                                                  <a class="del" id="{--{$compra->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a> ||-->
                                                    @if($compra->factura != null)
                                                       <a href="{{$compra->factura->UrlPdfBsale}}" title="ver documento" target="_blank"><i class="fa fa-file-pdf-o"> {{$compra->factura->NumeroDocumento}}</i></a> ||
-                                                    <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{$compra->factura->Id}})" class="badge badge-success" ><i class="fa fa-send-o"></i></a>
+                                                    <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{$compra->factura->Id}})" class="badge badge-success" > <i class="fa fa-send-o"></i></a>
                                                     @else
                                                        no hay factura asociada
                                                     @endif
                                                 @else
                                                     <a href="#" class="badge badge-default"  title="Vista Previa" onclick="genera_factura_previa({{$compra->id}})"><i class="fa fa-eye"></i></a> ||
-                                                    <a href="#" class="badge badge-info"  title="Emitir Factura" onclick="genera_factura({{$compra->id}})"><i class="fa fa-dollar"></i></a>
+                                                    <a href="#" class="badge badge-primary  "  title="Emitir Factura" onclick="genera_factura({{$compra->id}})"><i class="fa fa-dollar"> <i class="fa fa-money"></i></i></a>
                                                 @endif
 
 
@@ -221,11 +221,11 @@
                 function (isConfirm) {
                     if (isConfirm) {
                         //console.log('holaa: '+ (dis.name));
-                       // $.get("/facturacion/facturar_nota_venta/"+rvid+"/1", function (response) {
+                        $.get("/facturacion/enviar_documento/"+rvid+"", function (response) {
                             // console.log(response.success)
                             swal("Exito!", "se ha enviado el documento exitosamente.", "success");
 
-                       // });
+                        });
 
 
                     } else {

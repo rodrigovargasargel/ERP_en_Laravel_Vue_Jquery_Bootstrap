@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Models\Cliente;
+use App\Models\Contacto;
 use Illuminate\Database\Eloquent\Model;
 
 class factura extends Model
@@ -25,4 +26,9 @@ class factura extends Model
     public function cliente(){
         return  $this->belongsTo(Cliente::class, 'Rut','rut');
     }
+    public function cliente_contacto(){
+        return  $this->belongsTo(Contacto::class, 'Rut','rut');
+    }
+
+
 }
