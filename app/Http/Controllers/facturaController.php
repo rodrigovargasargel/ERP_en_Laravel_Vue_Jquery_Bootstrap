@@ -152,7 +152,7 @@ class facturaController extends Controller
         $Asunto = $TipoDocumento . ' #' . $factura->NumeroDocumento . ' Teledata';
         $espacios2 = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
         $espacios = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
-        $Html =
+
 
         $Html=" ESTIMADO(A) ".$factura->cliente->nombre.",<br>";
                            $Html .= "La ".$TipoDocumento." #".$factura->NumeroDocumento." se genero con exito y ha sido adjuntada en este correo.
@@ -174,7 +174,7 @@ class facturaController extends Controller
         Saludos.";
 
 
-        Mail::to('rvargas@teledata.cl')->send(new TestAmazonSes($Html));
+        Mail::to('rvargas@teledata.cl')->send(new TestAmazonSes($factura,$TipoDocumento));
        // Mail::to("rvargas@teledata.cl")->send(new DemoEmail($objDemo));
        // dd($factura->cliente_contacto);
 

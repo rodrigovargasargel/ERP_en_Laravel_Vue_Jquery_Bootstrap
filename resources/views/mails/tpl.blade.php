@@ -310,8 +310,10 @@
                             <table role="presentation" border="0" cellpadding="0" cellspacing="0">
                                 <tr>
                                     <td>
-                                        <p>Hi there,</p>
-                                        <p>{{$email_content}}</p><!-- $ content entre llaves-->
+                                        <p>Estimado(a),</p>
+                                        <p>{{$factura->cliente->nombre}}</p><!-- $ content entre llaves-->
+                                        <p>{{$TipoDocumento}}</p>
+                                        <a href="{{$factura->UrlPdfBsale}}">Descargue acá</a>
                                     </td>
                                 </tr>
                             </table>
