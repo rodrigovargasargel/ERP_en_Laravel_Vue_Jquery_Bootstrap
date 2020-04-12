@@ -310,10 +310,24 @@
                             <table role="presentation" border="0" cellpadding="0" cellspacing="0">
                                 <tr>
                                     <td>
-                                        <p>Estimado(a),</p>
-                                        <p>{{$email_content->cliente->nombre}}</p><!-- $ content entre llaves-->
+                                        <p>ESTIMADO(A) {{$email_content->cliente->nombre}}</p>
+                                        La {{$email_content->$TipoDocumento }} # {{$email_content->$factura->NumeroDocumento}} se genero con exito y ha sido adjuntada en este correo.
+                                        <br><br>
+                                        Puede visualizar o descargar el documento haciendo click en el boton DESCARGUE EL DOCUMENTO AQUÍ<br>
+                                        <br>
+                                        <a href="{{$email_content->UrlPdfBsale}}" class='btn btn-primary btn-lg' role='button'>DESCARGUE EL DOCUMENTO AQUÍ</a>
+                                        </b><br><br>";
 
-                                        <a href="{{$email_content->UrlPdfBsale}}">Descargue acá {{$email_content->TipoDocumento}}</a>
+
+                                        <b>Para transferencia o depósitos, los datos de nuestra cuenta son:</b><br><br>
+                                        RAZÓN SOCIAL:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>TELEDATA CHILE SPA.</b><br>
+                                        RUT: {{$email_content->espacios}}<b>76.722.248-3</b><br>
+                                        BANCO:{{$email_content->espacios2}}<b>BANCO DE CHILE</b><br>
+                                        TIPO DE CUENTA:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>CUENTA CORRIENTE</b><br>
+                                        NUMERO DE CUENTA:&nbsp;<b>268-04500-03</b><br>
+                                        CORREO:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b><a href='mailto:pagos@teledata.cl'>pagos@teledata.cl</a></b><br><br>
+                                        Este e-mail fue generado por un sistema automático, por favor no responder. Para dudas o consultas escribir a <b><a href='mailto:pagos@teledata.cl'>pagos@teledata.cl</a></b><br><br>
+
                                     </td>
                                 </tr>
                             </table>
@@ -329,13 +343,13 @@
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0">
                         <tr>
                             <td class="content-block">
-                                <span class="apple-link">Company Inc, 3 Abbey Road, San Francisco CA 94102</span>
-                                <br> Don't like these emails? <a href="http://i.imgur.com/CScmqnj.gif">Unsubscribe</a>.
+                                <span class="apple-link">Teledata, Terrplen 675, Puerto Varas, Los lagos Chile</span>
+
                             </td>
                         </tr>
                         <tr>
                             <td class="content-block powered-by">
-                                Powered by <a href="http://htmlemail.io">HTMLemail</a>.
+                                Powered by Amazon SES.
                             </td>
                         </tr>
                     </table>
