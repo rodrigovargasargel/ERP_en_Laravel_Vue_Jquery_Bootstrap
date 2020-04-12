@@ -147,7 +147,7 @@ class facturaController extends Controller
         $objDemo->demo_two = 'Demo Two Value';
         $objDemo->sender = 'SenderUserName';
         $objDemo->receiver = 'ReceiverUserName';*/
-        $content="Hola este es un mail bkn tu factura es: "+$id_factura;
+        $content="Hola este es un mail bkn tu factura es: ".$id_factura;
         Mail::to('rvargas@teledata.cl')->send(new TestAmazonSes($content));
        // Mail::to("rvargas@teledata.cl")->send(new DemoEmail($objDemo));
        // dd($factura->cliente_contacto);
