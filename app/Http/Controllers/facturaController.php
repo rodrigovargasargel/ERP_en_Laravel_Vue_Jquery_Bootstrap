@@ -148,6 +148,7 @@ class facturaController extends Controller
         }else{
             $TipoDocumento = 'Factura';
         }
+        $factura["TipoDocumento"]=$TipoDocumento;
 
         $Asunto = $TipoDocumento . ' #' . $factura->NumeroDocumento . ' Teledata';
         $espacios2 = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';

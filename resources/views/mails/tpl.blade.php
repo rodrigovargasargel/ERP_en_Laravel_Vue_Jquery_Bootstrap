@@ -313,7 +313,7 @@
                                         <p>Estimado(a),</p>
                                         <p>{{$email_content->cliente->nombre}}</p><!-- $ content entre llaves-->
 
-                                        <a href="{{$email_content->UrlPdfBsale}}">Descargue acá</a>
+                                        <a href="{{$email_content->UrlPdfBsale}}">Descargue acá {{$email_content->TipoDocumento}}</a>
                                     </td>
                                 </tr>
                             </table>
