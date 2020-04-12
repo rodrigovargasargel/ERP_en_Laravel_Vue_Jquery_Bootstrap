@@ -312,7 +312,7 @@
                             <table role="presentation" border="0" cellpadding="0" cellspacing="0">
                                 <tr>
                                     <td>
-                                        <p>ESTIMADO(A) {{$email_content->cliente->nombre}}</p>
+                                        <p>Estimdo Cliente  {{$email_content->cliente->nombre}}</p>
                                         La {{$email_content->TipoDocumento }} # {{$email_content->NumeroDocumento}} se generó con éxito y ha sido adjuntada en este correo.
                                         <br><br>
                                         Puede visualizar o descargar el documento haciendo click en el boton DESCARGUE EL DOCUMENTO AQUÍ<br>
