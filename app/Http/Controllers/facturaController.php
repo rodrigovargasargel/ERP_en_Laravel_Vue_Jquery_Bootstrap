@@ -174,7 +174,7 @@ class facturaController extends Controller
         Saludos.";
 
 
-        Mail::to('rvargas@teledata.cl')->send(new TestAmazonSes($factura,$TipoDocumento));
+        Mail::to('rvargas@teledata.cl')->send(new TestAmazonSes($factura));
        // Mail::to("rvargas@teledata.cl")->send(new DemoEmail($objDemo));
        // dd($factura->cliente_contacto);
 

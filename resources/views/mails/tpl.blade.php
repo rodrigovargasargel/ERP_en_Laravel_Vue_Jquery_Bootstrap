@@ -311,9 +311,9 @@
                                 <tr>
                                     <td>
                                         <p>Estimado(a),</p>
-                                        <p>{{$factura->cliente->nombre}}</p><!-- $ content entre llaves-->
-                                        <p>{{$TipoDocumento}}</p>
-                                        <a href="{{$factura->UrlPdfBsale}}">Descargue acá</a>
+                                        <p>{{$email_content->cliente->nombre}}</p><!-- $ content entre llaves-->
+
+                                        <a href="{{$email_content->UrlPdfBsale}}">Descargue acá</a>
                                     </td>
                                 </tr>
                             </table>
