@@ -142,13 +142,39 @@ class facturaController extends Controller
     public function enviar_documento($id_factura){
         $factura=factura::query()->with('detalle')->with('cliente')->with('cliente_contacto')->where('Id',$id_factura)->first();
 
-        /*$objDemo = new stdClass();
-        $objDemo->demo_one = 'Demo One Value';
-        $objDemo->demo_two = 'Demo Two Value';
-        $objDemo->sender = 'SenderUserName';
-        $objDemo->receiver = 'ReceiverUserName';*/
-        $content="Hola este es un mail bkn tu factura es: ".$id_factura;
-        Mail::to('rvargas@teledata.cl')->send(new TestAmazonSes($content));
+
+        if($factura->TipoDocumento == 1){
+            $TipoDocumento = 'Boleta';
+        }else{
+            $TipoDocumento = 'Factura';
+        }
+
+        $Asunto .= $TipoDocumento . ' #' . $factura->NumeroDocumento . ' Teledata';
+        $espacios2 = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+        $espacios = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+        $Html =
+
+        $Html=" ESTIMADO(A) ".$factura->cliente->nombre.",<br>";
+                           $Html .= "La ".$TipoDocumento." #".$factura->NumeroDocumento." se genero con exito y ha sido adjuntada en este correo.
+        <br><br>
+        Puede visualizar o descargar el documento haciendo click en el boton DESCARGUE EL DOCUMENTO AQUÍ<br>
+                            <br>
+                            <a href=".$factura->UrlPdfBsale." class='btn btn-primary btn-lg' role='button'>DESCARGUE EL DOCUMENTO AQUÍ</a>
+                            </b><br><br>";
+
+
+                        $Html .= "<b>Para transferencia o depósitos, los datos de nuestra cuenta son:</b><br><br>
+        RAZÓN SOCIAL:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>TELEDATA CHILE SPA.</b><br>
+        RUT:".$espacios."<b>76.722.248-3</b><br>
+        BANCO:".$espacios2."<b>BANCO DE CHILE</b><br>
+        TIPO DE CUENTA:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>CUENTA CORRIENTE</b><br>
+        NUMERO DE CUENTA:&nbsp;<b>268-04500-03</b><br>
+        CORREO:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b><a href='mailto:pagos@teledata.cl'>pagos@teledata.cl</a></b><br><br>
+        Este e-mail fue generado por un sistema automático, por favor no responder. Para dudas o consultas escribir a <b><a href='mailto:pagos@teledata.cl'>pagos@teledata.cl</a></b><br><br>
+        Saludos.";
+
+
+        Mail::to('rvargas@teledata.cl')->send(new TestAmazonSes($Html));
        // Mail::to("rvargas@teledata.cl")->send(new DemoEmail($objDemo));
        // dd($factura->cliente_contacto);
 
