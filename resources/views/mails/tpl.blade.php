@@ -311,7 +311,7 @@
                                 <tr>
                                     <td>
                                         <p>ESTIMADO(A) {{$email_content->cliente->nombre}}</p>
-                                        La {{$email_content->$TipoDocumento }} # {{$email_content->$factura->NumeroDocumento}} se genero con exito y ha sido adjuntada en este correo.
+                                        La {{$email_content->TipoDocumento }} # {{$email_content->factura->NumeroDocumento}} se genero con exito y ha sido adjuntada en este correo.
                                         <br><br>
                                         Puede visualizar o descargar el documento haciendo click en el boton DESCARGUE EL DOCUMENTO AQUÍ<br>
                                         <br>
