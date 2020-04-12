@@ -311,7 +311,7 @@
                                 <tr>
                                     <td>
                                         <p>Hi there,</p>
-                                        <p>{{$content}}</p><!-- $ content entre llaves-->
+                                        <p>{{$email_content}}</p><!-- $ content entre llaves-->
                                     </td>
                                 </tr>
                             </table>
