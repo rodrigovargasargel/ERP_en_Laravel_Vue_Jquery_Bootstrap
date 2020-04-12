@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\factura;
 use App\factura_detalle;
+use App\Mail\TestAmazonSes;
 use App\nota_de_venta;
 use App\variables_globales;
 use Carbon\Carbon;
@@ -12,6 +13,11 @@ use Faker\Provider\DateTime;
 use Illuminate\Http\Request;
 use App\Helpers\uf;
 use Illuminate\Support\Facades\Auth;
+
+use App\Mail\DemoEmail;
+use Illuminate\Support\Facades\Mail;
+use stdClass;
+
 
 class facturaController extends Controller
 {
@@ -136,7 +142,14 @@ class facturaController extends Controller
     public function enviar_documento($id_factura){
         $factura=factura::query()->with('detalle')->with('cliente')->with('cliente_contacto')->where('Id',$id_factura)->first();
 
-        dd($factura->cliente_contacto);
+        /*$objDemo = new stdClass();
+        $objDemo->demo_one = 'Demo One Value';
+        $objDemo->demo_two = 'Demo Two Value';
+        $objDemo->sender = 'SenderUserName';
+        $objDemo->receiver = 'ReceiverUserName';*/
+        Mail::to('rvargas@teledata.cl')->send(new TestAmazonSes('funciona'));
+       // Mail::to("rvargas@teledata.cl")->send(new DemoEmail($objDemo));
+       // dd($factura->cliente_contacto);
 
     }
 
