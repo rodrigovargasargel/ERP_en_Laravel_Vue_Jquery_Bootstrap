@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Contacto_Factibilidad extends Model
+{
+    protected $table = 'contacto_factibilidades';
+    public $timestamps = true;
+
+    protected $fillable = ['rut','dv','nombre','email','telefono','mensaje','ubicacion','latitud','longitud','distancia',
+    'ip','tipo_formulario_id','estados_id','planes_id','mantenedor_site_id','mantenedor_tipo_cliente_id'];
+
+    public function tipo_formulario()
+    {
+        return $this->belongsTo(Tipo_Formulario::class,'tipo_formulario_id');
+    }
+
+    public function estado()
+    {
+        return $this->belongsTo(Estado::class,'estados_id');
+    }
+
+    public function plan()
+    {
+        return $this->belongsTo(Plan::class,'planes_id');
+    }
+
+    public function torre()
+    {
+        return $this->belongsTo(App\mantenedor_site::class,'mantenedor_site_id');
+    }
+
+    public function tipo_cliente()
+    {
+        return $this->belongsTo(App\mantenedor_tipo_cliente::class,'mantenedor_tipo_cliente_id');
+    }
+}
