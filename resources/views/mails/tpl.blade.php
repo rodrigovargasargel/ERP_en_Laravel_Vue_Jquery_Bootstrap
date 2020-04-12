@@ -298,11 +298,12 @@
 <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="body">
     <tr>
         <td>&nbsp;</td>
-        <td class="container">
-            <div class="content">
+        <hr class="container">
+            < class="content">
                 <div class="logo-element">
                     <img src="{!! asset('img/isologo120.jpg') !!}"></img>
                 </div>
+            <hr style="background-color: #5cb85c; border: 2px;">
                 <!-- START CENTERED WHITE CONTAINER -->
                 <table role="presentation" class="main">
 
@@ -312,7 +313,7 @@
                             <table role="presentation" border="0" cellpadding="0" cellspacing="0">
                                 <tr>
                                     <td>
-                                        <p>Estimdo Cliente  {{$email_content->cliente->nombre}}</p>
+                                        <p>Estimado Cliente  {{$email_content->cliente->nombre}}</p>
                                         La {{$email_content->TipoDocumento }} # {{$email_content->NumeroDocumento}} se generó con éxito y ha sido adjuntada en este correo.
                                         <br><br>
                                         Puede visualizar o descargar el documento haciendo click en el boton DESCARGUE EL DOCUMENTO AQUÍ<br>
@@ -323,8 +324,8 @@
 
                                         <b>Para transferencia o depósitos, los datos de nuestra cuenta son:</b><br><br>
                                         RAZÓN SOCIAL:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>TELEDATA CHILE SPA.</b><br>
-                                        RUT:                     <b>76.722.248-3</b><br>
-                                        BANCO:                   <b>BANCO DE CHILE</b><br>
+                                        RUT:              &nbsp; <b>76.722.248-3</b><br>
+                                        BANCO:             &nbsp;      <b>BANCO DE CHILE</b><br>
                                         TIPO DE CUENTA:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>CUENTA CORRIENTE</b><br>
                                         NUMERO DE CUENTA:&nbsp;       <b>268-04500-03</b><br>
                                         CORREO:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b><a href='mailto:pagos@teledata.cl'>pagos@teledata.cl</a></b><br><br><p></p>
