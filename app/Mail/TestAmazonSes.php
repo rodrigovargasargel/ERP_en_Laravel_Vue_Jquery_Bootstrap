@@ -29,6 +29,7 @@ class TestAmazonSes extends Mailable
      */
     public function build()
     {
-        return $this->from('dangel@teledata.cl')->view('mails.tpl');
+        $content=$this->email_content;
+        return $this->from('dangel@teledata.cl')->view('mails.tpl', $content);
     }
 }
