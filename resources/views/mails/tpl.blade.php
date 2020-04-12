@@ -294,7 +294,7 @@
     </style>
 </head>
 <body class="">
-<span class="preheader">This is preheader text. Some clients will show this text as a preview.</span>
+
 <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="body">
     <tr>
         <td>&nbsp;</td>
@@ -323,10 +323,10 @@
 
                                         <b>Para transferencia o depósitos, los datos de nuestra cuenta son:</b><br><br>
                                         RAZÓN SOCIAL:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>TELEDATA CHILE SPA.</b><br>
-                                        RUT: 76.722.248-3</b><br>
-                                        BANCO: BANCO DE CHILE</b><br>
-                                        TIPO DE CUENTA:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>CUENTA CORRIENTE</b><br>
-                                        NUMERO DE CUENTA:&nbsp;<b>268-04500-03</b><br>
+                                        RUT:                     <b>76.722.248-3</b><br>
+                                        BANCO:                   <b>BANCO DE CHILE</b><br>
+                                        TIPO DE CUENTA:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>CUENTA CORRIENTE</b><br>
+                                        NUMERO DE CUENTA:&nbsp;       <b>268-04500-03</b><br>
                                         CORREO:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b><a href='mailto:pagos@teledata.cl'>pagos@teledata.cl</a></b><br><br><p></p>
                                         Este e-mail fue generado por un sistema automático, por favor no responder. Para dudas o consultas escribir a <b><a href='mailto:pagos@teledata.cl'>pagos@teledata.cl</a></b><br><br>
 
@@ -345,7 +345,7 @@
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0">
                         <tr>
                             <td class="content-block">
-                                <span class="apple-link">Teledata, Terrplen 675, Puerto Varas, Los lagos Chile</span>
+                                <span class="apple-link">Teledata Chile Spa, Terrplen 675, Puerto Varas, Los lagos Chile</span>
 
                             </td>
                         </tr>
