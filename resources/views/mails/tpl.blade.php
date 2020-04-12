@@ -311,18 +311,18 @@
                                 <tr>
                                     <td>
                                         <p>ESTIMADO(A) {{$email_content->cliente->nombre}}</p>
-                                        La {{$email_content->TipoDocumento }} # {{$email_content->factura->NumeroDocumento}} se genero con exito y ha sido adjuntada en este correo.
+                                        La {{$email_content->factura->TipoDocumento }} # {{$email_content->factura->NumeroDocumento}} se genero con exito y ha sido adjuntada en este correo.
                                         <br><br>
                                         Puede visualizar o descargar el documento haciendo click en el boton DESCARGUE EL DOCUMENTO AQUÍ<br>
                                         <br>
-                                        <a href="{{$email_content->UrlPdfBsale}}" class='btn btn-primary btn-lg' role='button'>DESCARGUE EL DOCUMENTO AQUÍ</a>
+                                        <a href="{{$email_content->factura->UrlPdfBsale}}" class='btn btn-primary btn-lg' role='button'>DESCARGUE EL DOCUMENTO AQUÍ</a>
                                         </b><br><br>";
 
 
                                         <b>Para transferencia o depósitos, los datos de nuestra cuenta son:</b><br><br>
                                         RAZÓN SOCIAL:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>TELEDATA CHILE SPA.</b><br>
-                                        RUT: {{$email_content->espacios}}<b>76.722.248-3</b><br>
-                                        BANCO:{{$email_content->espacios2}}<b>BANCO DE CHILE</b><br>
+                                        RUT: {{$email_content->factura->espacios}}<b>76.722.248-3</b><br>
+                                        BANCO:{{$email_content->factura->espacios2}}<b>BANCO DE CHILE</b><br>
                                         TIPO DE CUENTA:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>CUENTA CORRIENTE</b><br>
                                         NUMERO DE CUENTA:&nbsp;<b>268-04500-03</b><br>
                                         CORREO:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b><a href='mailto:pagos@teledata.cl'>pagos@teledata.cl</a></b><br><br>
