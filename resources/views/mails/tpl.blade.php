@@ -301,7 +301,7 @@
         <td class="container">
             <div class="content">
                 <div class="logo-element">
-                    <img src="{!! asset('img/logo_blanco.png') !!}"></img>
+                    <img src="{!! asset('img/isologo120.jpg') !!}"></img>
                 </div>
                 <!-- START CENTERED WHITE CONTAINER -->
                 <table role="presentation" class="main">
