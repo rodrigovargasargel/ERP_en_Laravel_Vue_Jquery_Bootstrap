@@ -298,12 +298,12 @@
 <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="body">
     <tr>
         <td>&nbsp;</td>
-        <hr class="container">
-            < class="content">
+        <td class="container">
+            <div class="content">
                 <div class="logo-element">
                     <img src="{!! asset('img/isologo120.jpg') !!}"></img>
                 </div>
-            <hr style="background-color: #5cb85c; border: 2px;">
+                <hr style="background-color: #5cb85c; border: 2px;">
                 <!-- START CENTERED WHITE CONTAINER -->
                 <table role="presentation" class="main">
 
