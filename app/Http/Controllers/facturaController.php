@@ -161,11 +161,11 @@ class facturaController extends Controller
         else
             $correo_destino1='teledatadte@teledata.cl,varas.argel@gmail.com,'.$usermail;
 
-        if (($factura->cliente->correo=="")||($factura->cliente->correo==null))
+      /*  if (($factura->cliente->correo=="")||($factura->cliente->correo==null))
             $correo_destino=$correo_destino . ',fpezzuto@teledata.cl';
         else
             $correo_destino=$correo_destino . ','.$factura->cliente->correo;
-
+*/
         Mail::to($correo_destino1)->send(new TestAmazonSes($factura));
        // Mail::to("rvargas@teledata.cl")->send(new DemoEmail($objDemo));
        // dd($factura->cliente_contacto);
