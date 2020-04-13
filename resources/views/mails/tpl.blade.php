@@ -303,7 +303,7 @@
                 <div class="logo-element">
                     <img src="{!! asset('img/isologo120.jpg') !!}"></img>
                 </div>
-                <hr style="background-color: #5cb85c; border: 2px;">
+
                 <!-- START CENTERED WHITE CONTAINER -->
                 <table role="presentation" class="main">
 
