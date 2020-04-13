@@ -157,16 +157,16 @@ class facturaController extends Controller
         $factura["espacios2"]=$espacios2;
         $usermail=Auth::user()->email;
         if (($usermail=="")||($usermail==null))
-            $correo_destino1='teledatadte@teledata.cl,varas.argel@gmail.com';
+            $correo_destino2='teledatadte@teledata.cl';
         else
-            $correo_destino1='teledatadte@teledata.cl,varas.argel@gmail.com,'.$usermail;
+            $correo_destino2=$usermail;
 
-      /*  if (($factura->cliente->correo=="")||($factura->cliente->correo==null))
-            $correo_destino=$correo_destino . ',fpezzuto@teledata.cl';
+        if (($factura->cliente->correo=="")||($factura->cliente->correo==null))
+            $correo_destino='fpezzuto@teledata.cl';
         else
-            $correo_destino=$correo_destino . ','.$factura->cliente->correo;
-*/
-        Mail::to($correo_destino1)->send(new TestAmazonSes($factura));
+            $correo_destino='varas.argel@gmail.com'; //. ','.$factura->cliente->correo;
+
+        Mail::to($correo_destino)->cc("teledatadte@teledata.cl")->bcc($correo_destino2)->send(new TestAmazonSes($factura));
        // Mail::to("rvargas@teledata.cl")->send(new DemoEmail($objDemo));
        // dd($factura->cliente_contacto);
 
