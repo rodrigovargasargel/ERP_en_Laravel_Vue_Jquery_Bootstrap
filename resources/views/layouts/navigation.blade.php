@@ -6,7 +6,7 @@
                     <a data-toggle="dropdown" class="dropdown-toggle" href="#">
                         <span class="clear">
                             <span class="block m-t-xs">
-                                <strong class="font-bold"><i class="fa fa-user-circle-o"></i> {{@Auth::user()->nombre}} </strong>
+                                <strong class="font-bold"><i class="fa fa-user-circle-o"></i> {{@Auth::user()->nombre}} {{@Auth::user()->email}}</strong>
                             </span> <span class="text-muted text-xs block"><i class="fa fa-arrow-circle-o-down"></i> <b class="caret"></b></span>
                         </span>
                     </a>
