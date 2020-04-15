@@ -32,8 +32,12 @@ Route::group(['middleware' => ['auth']], function () {
             'contactos'     => 'ContactoController',
             'servicios'     => 'ServicioController'
         ]);
-
+        
+        /**============================ RUTAS FERMIN ============================== */
         Route::resource('contacto_factibilidad', 'Contacto_FactibilidadController');
+        Route::resource('estados','EstadoController');
+        /**============================ RUTAS FERMIN ============================== */
+
 
         Route::get('/get_clientes', 'ClienteController@getClientes')->name('get_clientes');
         Route::get('/clientes/servicios/{cliente}', 'ClienteServicioController@servicios');

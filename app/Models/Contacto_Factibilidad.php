@@ -12,6 +12,8 @@ class Contacto_Factibilidad extends Model
     protected $fillable = ['rut','dv','nombre','email','telefono','mensaje','ubicacion','latitud','longitud','distancia',
     'ip','tipo_formulario_id','estados_id','planes_id','mantenedor_site_id','mantenedor_tipo_cliente_id'];
 
+    protected $appends = ['rut_completo'];
+
     public function tipo_formulario()
     {
         return $this->belongsTo(Tipo_Formulario::class,'tipo_formulario_id');
@@ -35,5 +37,13 @@ class Contacto_Factibilidad extends Model
     public function tipo_cliente()
     {
         return $this->belongsTo(App\mantenedor_tipo_cliente::class,'mantenedor_tipo_cliente_id');
+    }
+
+    public function getRutCompletoAttribute(){
+        $valor = "";
+        if($this->rut && $this->dv){
+            $valor = $this->rut . '-' . $this->dv;
+        }
+        return $valor;
     }
 }

@@ -35,7 +35,7 @@
     <link href="{!! asset('css/style.css') !!}" rel="stylesheet">
 
 
-
+    @yield('scriptshead')
 </head>
 <body class="md-skin body-small">
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Contacto_Factibilidad;
 
 class Contacto_FactibilidadController extends Controller
 {
@@ -13,7 +14,10 @@ class Contacto_FactibilidadController extends Controller
      */
     public function index()
     {
-        //
+        $factibilidades = Contacto_Factibilidad::with(['estado'])->get();
+        return response()->json([
+            'data'=>$factibilidades->toArray()
+        ], 200);
     }
 
     /**
