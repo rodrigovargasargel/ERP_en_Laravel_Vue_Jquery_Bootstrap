@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\factura;
 use App\factura_detalle;
+use App\Mail\TestAmazonSes;
 use App\nota_de_venta;
 use App\variables_globales;
 use Carbon\Carbon;
@@ -12,6 +13,11 @@ use Faker\Provider\DateTime;
 use Illuminate\Http\Request;
 use App\Helpers\uf;
 use Illuminate\Support\Facades\Auth;
+
+use App\Mail\DemoEmail;
+use Illuminate\Support\Facades\Mail;
+use stdClass;
+
 
 class facturaController extends Controller
 {
@@ -74,6 +80,7 @@ class facturaController extends Controller
                     if ($sql->save()){
                         foreach($Detalles->detalle as $Detalle) {
                             $sql_detalle = new factura_detalle();
+                            $total_con_iva=($Detalle['total']*0.19);
                             $sql_detalle->FacturaId=$sql->id;
                             $sql_detalle->Concepto=$Detalle["concepto"];
                             if(($Detalle["valor"]==null) || ($Detalle["valor"]=="")) // este if es necesario xq aun emiten notas desde el erp antiguo, y desde ahi valor es mulo y poner el valor en el precio (11/4/2020)
@@ -82,7 +89,7 @@ class facturaController extends Controller
                                 $sql_detalle->Valor=$Detalle["valor"];
                             $sql_detalle->Descuento=$Detalle["fdescuento"];
                             $sql_detalle->Cantidad=$Detalle['cantidad'];
-                            $sql_detalle->Total=$Detalle['total'];
+                            $sql_detalle->Total=$total_con_iva;
                             $sql_detalle->IdServicio;
                             $sql_detalle->Codigo=null;
                             $sql_detalle->documentDetailIdBsale=null;
@@ -136,7 +143,33 @@ class facturaController extends Controller
     public function enviar_documento($id_factura){
         $factura=factura::query()->with('detalle')->with('cliente')->with('cliente_contacto')->where('Id',$id_factura)->first();
 
-        dd($factura->cliente_contacto);
+
+        if($factura->TipoDocumento == 1){
+            $TipoDocumento = 'Boleta';
+        }else{
+            $TipoDocumento = 'Factura';
+        }
+        $factura["TipoDocumento"]=$TipoDocumento;
+
+        $Asunto = $TipoDocumento . ' #' . $factura->NumeroDocumento . ' Teledata';
+        $espacios2 = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+        $espacios = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+        $factura["espacios"]=$espacios;
+        $factura["espacios2"]=$espacios2;
+        $usermail=Auth::user()->email;
+        if (($usermail=="")||($usermail==null))
+            $correo_destino2='teledatadte@teledata.cl';
+        else
+            $correo_destino2=$usermail;
+
+        if (($factura->cliente->correo=="")||($factura->cliente->correo==null))
+            $correo_destino='fpezzuto@teledata.cl';
+        else
+            $correo_destino=$factura->cliente->correo; //. ','.$factura->cliente->correo;
+
+        Mail::to($correo_destino)->cc("teledatadte@teledata.cl")->bcc($correo_destino2)->send(new TestAmazonSes($factura));
+       // Mail::to("rvargas@teledata.cl")->send(new DemoEmail($objDemo));
+       // dd($factura->cliente_contacto);
 
     }
 
