@@ -19,5 +19,10 @@ class mantenedor_site extends Model
         return $this->belongsTo(User::class,'personal_id', 'id');
 
     }
+
+    public function contacto_factibilidades()
+    {
+        return $this->hasMany(App\Models\Contacto_Factibilidad::class, 'mantenedor_site_id', 'id');
+    }
 }
 

@@ -30,12 +30,12 @@
 
 
     <link rel="stylesheet" href="{!! asset('css/vendor.css') !!}" />
-    <link rel="stylesheet" href="{!! asset('css/app.css') !!}" />
+    {{-- <link rel="stylesheet" href="{!! asset('css/app.css') !!}" /> --}}
     <link href="{!! asset('css/animate.css') !!}" rel="stylesheet">
     <link href="{!! asset('css/style.css') !!}" rel="stylesheet">
 
 
-
+    @yield('scriptshead')
 </head>
 <body class="md-skin body-small">
 

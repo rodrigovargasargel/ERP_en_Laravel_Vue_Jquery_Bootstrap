@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link href="{!! asset('css/bootstrap.min.css') !!}" rel="stylesheet">
-<link rel="stylesheet" href="{!! asset('css/app.css') !!}" />
+{{-- <link rel="stylesheet" href="{!! asset('css/app.css') !!}" /> --}}
 <link href="{!! asset('css/animate.css') !!}" rel="stylesheet">
 <link rel="stylesheet" href="{!! asset('css/vendor.css') !!}" />
-<link rel="stylesheet" href="{!! asset('css/app.css') !!}" />
+{{-- <link rel="stylesheet" href="{!! asset('css/app.css') !!}" /> --}}
 <style>
 @import url(http://fonts.googleapis.com/css?family=Open+Sans);
 

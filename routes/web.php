@@ -32,6 +32,12 @@ Route::group(['middleware' => ['auth']], function () {
             'contactos'     => 'ContactoController',
             'servicios'     => 'ServicioController'
         ]);
+        
+        /**============================ RUTAS FERMIN ============================== */
+        Route::resource('contacto_factibilidad', 'Contacto_FactibilidadController');
+        Route::resource('estados','EstadoController');
+        /**============================ RUTAS FERMIN ============================== */
+
 
         Route::get('/get_clientes', 'ClienteController@getClientes')->name('get_clientes');
         Route::get('/clientes/servicios/{cliente}', 'ClienteServicioController@servicios');
@@ -171,6 +177,10 @@ Route::group(['middleware' => ['auth']], function () {
        Route::post('/facturacion/nota_de_venta_guardar', 'nota_de_ventaController@guardar')->name('/facturacion/nota_de_venta_guardar');
        Route::get('/facturacion/facturar_nota_venta/{id_nota_venta}/{modo}', 'facturaController@facturar_nota_venta')->name('/facturacion/facturar_nota_venta');
        Route::get('/facturacion/enviar_documento/{id_factura}', 'facturaController@enviar_documento')->name('/facturacion/enviar_documento');
+
+       /**=========== Rutas Fermin ============ */
+       Route::get('/factibilidades', 'Contacto_FactibilidadController@vista')->name('/factibilidades');
+       /**=========== Rutas Fermin ============ */
 
 
 });
