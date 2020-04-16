@@ -50,17 +50,7 @@
                             <li>
                                 <a href="{{ url('/facturacion/nota_de_venta') }}"><i class="glyphicon glyphicon-list-alt"> </i>Nota de Venta <span class="nav-label"></span> </a>
                             </li>
-                            <!--<li>
-                                <a href="{{ url('/mantenedores/costos') }}"><i class="fa fa-dollar"> Costos</i> <span class="nav-label"></span> </a>
-                            </li>
-                            <li>
-                                <a href="{{ url('/mantenedores/sites') }}"><i class="fa fa-map-marker"> Estaciones</i> <span class="nav-label"> </span> </a>
-                            </li>
 
-
-                            <li>
-                                <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"> Proveedores</i> <span class="nav-label"></span> </a>
-                            </li>-->
 
 
                     </ul>
@@ -124,6 +114,21 @@
                             </li>
                     </ul>
                 </li>
+
+            <li>
+                @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
+                    <a href="#" title="Factibilidades"><i class="fa fa-signal"></i> <span class="nav-label">Factibilidades</span><span class="fa arrow"></span> </a>
+                    <ul class="nav nav-second-level collapse">
+
+                        <li>
+                            <a href="{{ url('factibilidades') }}"><i class="glyphicon glyphicon-list-alt"> </i>Ver Listado  <span class="nav-label"></span> </a>
+                        </li>
+
+
+
+                    </ul>
+                @endif
+            </li>
         </ul>
 
     </div>

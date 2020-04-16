@@ -4,10 +4,14 @@ namespace App;
 
 use App\Models\Cliente;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
 
 class nota_de_venta extends Model
 {
     protected $table = 'nota_venta';
+
+    use SoftDeletes;
 
     public function nota_venta_detalle(){
        return  $this->hasMany(nota_venta_detalle::class, 'nota_venta_id');

@@ -64,7 +64,7 @@
                         <option v-for="opc in estados" :key="opc.id" :value="opc.id">{{opc.estado}}</option>
                     </select>
 
-                    <button v-if="cab.tipo == 'guardar'" class="btn btn-success" @click="guardar(item)">guardar</button>
+                    <button v-if="cab.tipo == 'guardar'" class="btn btn-primary" @click="guardar(item)">guardare</button>
                 </md-table-cell>
             </md-table-row>
 
