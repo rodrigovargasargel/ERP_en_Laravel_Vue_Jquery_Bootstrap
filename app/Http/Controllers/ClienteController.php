@@ -302,7 +302,8 @@ class ClienteController extends Controller
                 $TotalFactura = round($TotalFactura,0);
                 $saldo_doc = $TotalFactura - $documento->Pagado;
                 $saldo_favor = $documento->Pagado - $TotalFactura;
-                if($saldo_doc < 0){
+
+                if(($saldo_doc < 0)||($saldo_doc == 1)){
                     $saldo_doc = 0;
                 }
                 if($saldo_favor < 0){
