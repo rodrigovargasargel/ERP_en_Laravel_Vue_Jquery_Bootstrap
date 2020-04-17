@@ -277,11 +277,8 @@
             responsive: true,
             dom: '<"html5buttons"B>lTfgitp',
             buttons: [
-
                 {extend: 'excel', title: 'Clientes  de Teledata'},
                 {extend: 'pdf', title: 'Clientes de Teledata'},
-
-
             ],
 			ajax: "{{ url('get_clientes') }}",
 	           columns: [
@@ -295,8 +292,6 @@
 	           language: {url: 'json/lenguaje_tata_table.json'},
 
 	        });
-
-
 	});
 
 	$(document).on('submit', '.delete-contacto', function(e){

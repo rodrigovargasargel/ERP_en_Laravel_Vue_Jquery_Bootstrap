@@ -1,0 +1,115 @@
+<div class="modal fade" role="dialog" id="modalServicio">
+	<div class="modal-dialog modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+				<h4 class="active">Servicio</h4>
+			</div>
+			<div class="modal-body">
+				<div class="row">
+					<div class="panel">
+						<!--Panel heading-->
+						<div class="panel-heading">
+							<h3 class="text-center"><span class="titulito">  </span></h3>
+						</div>
+						<hr>
+
+						<div class="callout callout-primary col-md-5">
+							<h4 class="text-center">Información Comercial</h4>
+								<table class="view-show" width="100%">
+									<tbody>
+										<tr>
+											<td class="text-right odd"> Grupo : &nbsp;</td>
+											<td class="Grupo"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Tipo de Cobro : &nbsp;</td>
+											<td class="TipoFactura"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Valor: &nbsp;</td>
+											<td class="Valor"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Contacto Cliente: &nbsp;</td>
+											<td class="Contacto"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Fono Contacto : &nbsp;</td>
+											<td class="Fono"></td>
+										</tr>
+									</tbody>
+								</table>
+						</div>
+						<div class="callout callout-success col-md-6">
+							<h4 class="text-center">Información Técnica</h4>
+								<table class="view-show">
+									<tbody>
+										<tr>
+											<td width="42%" class="text-right odd"> Alias de Conexión : &nbsp;</td>
+											<td class="IdServicio" width="58%"></td>
+										</tr>
+										<tr>
+											<td width="42%" class="text-right odd"> Linea Telefónica : &nbsp;</td>
+											<td class="IdServicio" width="58%"></td>
+										</tr>
+										<tr>
+											<td width="42%" class="text-right odd"> Nombre Servicio : &nbsp;</td>
+											<td class="IdServicio" width="58%"></td>
+										</tr>
+										<tr>
+											<td width="42%" class="text-right odd"> Dirección IP Fija : &nbsp;</td>
+											<td class="IdServicio" width="58%"></td>
+										</tr>
+										<tr>
+											<td width="42%" class="text-right odd"> Puerto TCP/UDP : &nbsp;</td>
+											<td class="IdServicio" width="58%"></td>
+										</tr>
+										<tr>
+											<td width="42%" class="text-right odd"> Descripción : &nbsp;</td>
+											<td class="Descripcion" width="58%"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Plan : &nbsp;</td>
+											<td class="IdServicio" ></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Dirección (de la antena) : &nbsp;</td>
+											<td class="Direccion"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Coordenadas : &nbsp;</td>
+											<td class="Latitud"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Fecha Comprometida : &nbsp;</td>
+											<td class="FechaComprometidaInstalacion"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Estacion Referencia : &nbsp;</td>
+											<td class="PosibleEstacion"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Posible Usuario PPPoE : &nbsp;</td>
+											<td class="UsuarioPppoe"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Equipamiento : &nbsp;</td>
+											<td class="Equipamiento"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Señal Teorica : &nbsp;</td>
+											<td class="SenalTeorica"></td>
+										</tr>
+									</tbody>
+								</table>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+			</div>
+		</div>
+	</div>
+</div>

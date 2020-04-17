@@ -31,15 +31,28 @@
 						</div>
 						<!--Panel body-->
 						<div class="panel-body container-form">
+							 <div class="row">
+                                @if (count($errors)>0)
+                                    <div class="alert alert-danger">
+                                        <ul>
+                                            @foreach($errors->all() as $error)
+                                                <li>{{$error}}
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+                            </div>
 							<div class="row">
-								<form id="formServicio">
+								<form id="formServicio" name="frmServicio" method="POST" action="{{ route('servicios.store') }}">
+									@csrf
 									<div class="col-md-12 form-group">
 										<label class="campo-cliente">Cliente</label>
 										<div class="input-group campo-cliente">
 											<select id="Rut" name="Rut" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Cliente">
 												<option value="">-- Seleccione --</option>
 													@foreach ($select_clientes as $row )
-	                                                    <option class="text" iid="{{$row['id']}}" value="{{$row['rut']}}" {{ old('Rut') == $row['rut'] ? 'selected' : '' }}>{{$row['rut']." - ".$row['nombre']}}</option>
+	                                                    <option class="text" nombre="{{$row['nombre']}}" iid="{{$row['id']}}" tipo="{{$row['tipo_cliente']}}" value="{{$row['rut']}}" fono="{{$row['telefono']}}" contacto="{{$row['contacto']}}" {{ old('Rut') == $row['rut'] ? 'selected' : '' }}>{{$row['rut']." - ".$row['nombre']." - ".$row['tipoClientes']['nombre']}}</option>
 														}
 	                                                @endforeach
 											</select>
@@ -79,80 +92,65 @@
 									</div>
 
 									<div id="divFechaActivacionTMP" style="display:none;">
-										<div class="col-md-12 form-group">
+										<div class="col-md-12 form-group callout callout-warning">
 											<label>Duración del servicio</label>
 											<div class="form-group">
 												<div id="date-range">
-													<div class="input-daterange input-group" id="datepicker">
-														<input type="text" class="form-control" id="FechaInicioDesactivacionTMP" name="FechaInicioDesactivacionTMP" data-nombre="Fecha de Activación"/>
+													<div class="input-daterange input-group">
+														<input type="text" class="form-control datepicker" id="FechaInicioDesactivacionTMP" name="FechaInicioDesactivacionTMP" data-nombre="Fecha de Activación"/>
 														<span class="input-group-addon">a</span>
-														<input type="text" class="form-control" id="FechaFinalDesactivacionTMP" name="FechaFinalDesactivacionTMP" data-nombre="Fecha de Activación"/>
+														<input type="text" class="form-control datepicker" id="FechaFinalDesactivacionTMP" name="FechaFinalDesactivacionTMP" data-nombre="Fecha de Activación"/>
 													</div>
 												</div>
 											</div>
 										</div>
 									</div>
 
-
-									<div class="col-md-12 form-group">
+									<div class="col-md-7 form-group">
 										<div class="campo-servicio">
 											<label>Tipo de Servicio</label>
-											<select name="TipoServicio" id="TipoServicio" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Servicio">
+											<select name="IdServicio" id="TipoServicio" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Servicio">
 												<option value="">Seleccione...</option>
 												@foreach ($tipo_servicio as $key => $row )
-                                                    <option value="{{$key}}" {{ old('TipoServicio') == $key ? 'selected' : '' }}>{{$row}}</option>
-													}
+                                                    <option value="{{$key}}" {{ old('IdServicio') == $key ? 'selected' : '' }}>{{$row}}</option>
                                                 @endforeach
 											</select>
 										</div>
 									</div>
-									<div class="col-md-12 containerTipoServicioFormulario"></div>
-									<div class="col-md-6 form-group">
+
+									<div class="col-md-5 form-group">
 										<label class="campo-Valor">Valor</label>
 										<div class="form-group">
-											<input type="text" id="Valor" name="Valor" class="form-control" validate="not_null" data-nombre="Valor">
+											<input type="text" id="Valor" name="Valor" class="form-control" validate="not_null" data-nombre="Valor" value="{{old('Valor')}}">
 										</div>
 									</div>
-									<div class="col-md-6 form-group">
-										<label>Descuento %</label>
-										<div class="input-group">
-											<input type="text" name="Descuento" id="Descuento" class="form-control" placeholder="Ingrese el descuento en %" min="0" max="100" step="1" value="0">
-											<span class="input-group-addon" id="DescuentoPesos">%</span>
-										</div>
-									</div>
-									<div class="col-md-12 form-group">
-										<div class="text-center" style="padding-left:20px;padding-right:20px">
-											<label class="control-label h5" for="selectDescuento">Descuento temporal</label>
-										</div>
-										<select class="selectpicker form-control" name="selectDescuento" id="selectDescuento" data-live-search="true" data-container="body" validate="not_null" data-nombre="selectDescuento">
-											<option value="1">Si</option>
-											<option value="0">No</option>
-										</select>
-									</div>
-										
-									<div id="otrosServicios" style="display:none">
+									<div class="col-md-12 containerTipoServicioFormulario"></div>
+
+									
+
+									<div id="otrosServicios" class="col-md-12 callout callout-success" {{ ((old('IdServicio') != null) && ((old('IdServicio') == "1") || (old('IdServicio') == "2"))) ? '' : 'style=display:none' }} >
 										<div class="col-md-12 form-group">
-											<label class="campo-Conexiones">Conexiones</label>
+											<label class="campo-Conexiones">Alias del Servicio o Conexión </label>
 											<div class="form-group">
-												<input type="text" name="Alias" class="form-control campo-Conexiones">
+												<input type="text" name="Conexion" class="form-control campo-Conexiones" value="{{old('Alias')}}">
 											</div>
 										</div>
 										<div class="col-md-12 form-group">
-											<label class="campo-direccion">Dirección</label>
-											<textarea name="Direccion" class="form-control campo-direccion" rows="3"></textarea>
+											<label class="campo-direccion">Dirección (de la antena)</label>
+											<textarea name="Direccion" class="form-control campo-direccion" rows="3"> {{old('Direccion')}}</textarea>
 											<br class="campo-direccion">
 										</div>
 
 										<div class="col-md-6 campo-cordenadas">
 											<div class="form-group">
 												<label class="control-label" for="Latitud">Coordenadas</label>
-												<input id="Latitud" name="Latitud" type="text" placeholder="Ingrese la latitud" class="form-control input-sm coordenadas" value="-41.3214705">
+												<input id="Latitud" name="Latitud" type="text" placeholder="Ingrese la latitud" class="form-control input-sm coordenadas" value="{{ (null !== old('Latitud')) ? old('Latitud') : '-41.3214705' }}">
 											</div>
 										</div>
 										<div class="col-md-6 campo-cordenadas">
 											<div class="form-group">
 												<label class="control-label" for="name">&nbsp;</label>
-												<input id="Longitud" name="Longitud" type="text" placeholder="Ingrese la longitud" class="form-control input-sm coordenadas" value="-73.0138898">
+												<input id="Longitud" name="Longitud" type="text" placeholder="Ingrese la longitud" class="form-control input-sm coordenadas" value="{{ (null !== old('Latitud')) ? old('Latitud') : '-73.0138898' }}">
 											</div>
 										</div>
 
@@ -161,58 +159,56 @@
 										</div>
 
 										<div class="col-md-12 form-group">
-											<label class="campo-referencia">Referencia</label>
-											<div class="form-group campo-referencia">
-												<input type="text" name="Referencia" class="form-control">
-											</div>
-											<!--<br class="campo-referencia"> -->
-										</div>
-										<div class="col-md-12 form-group">
 											<label class="campo-contacto">Contacto</label>
 											<div class="form-group campo-contacto">
-												<input type="text" name="Contacto" class="form-control">
+												<input type="text" name="Contacto" id="cli-cont" class="form-control" value="{{old('Contacto')}}">
 											</div>
 											<!--<br class="campo-contacto"> -->
 										</div>
 										<div class="col-md-12 form-group">
 											<label class="campo-telefonoContacto">Fono Contacto</label>
 											<div class="form-group campo-telefonoContacto">
-												<input type="text" name="Fono" class="form-control">
+												<input type="text" name="Fono" id="cli-fono" class="form-control" value="{{old('Fono')}}">
 											</div>
 											<!--<br class="campo-telefonoContacto"> -->
 										</div>
 										<div class="col-md-12 form-group">
 											<label>Fecha Comprometida de Instalación</label>
 											<div class="form-group campo-FechaComprometidaInstalacion">
-												<input name="FechaComprometidaInstalacion" class="form-control date">
+												<input name="FechaComprometidaInstalacion" class="form-control datepicker" value="{{old('FechaComprometidaInstalacion')}}">
 											</div>
 											<!--<br class="campo-FechaComprometidaInstalacion">-->
 										</div>
 										<div class="col-md-12 form-group">
 											<label class="campo-estacionReferencia">Estaciones de Referencia</label>
 											<div class="form-group campo-estacionReferencia">
-												<input type="text" name="PosibleEstacion" class="form-control">
+												<select name="PosibleEstacion" id="PosibleEstacion" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Posible Estacion">
+				                                    <option class="seleccione" value="">Seleccione...</option>
+				                                        @foreach ($estaciones as $row )
+				                                            <option value="{{$row->nombre}}" {{ old('PosibleEstacion') == $row->nombre ? 'selected' : '' }}>{{$row->nombre}}</option>
+				                                        @endforeach
+				                                </select>
 											</div>
 											<!--<br class="campo-estacionReferencia">-->
 										</div>
 										<div class="col-md-12 form-group">
 											<label class="campo-usuarioPPPoE">Posible Usuario PPPoE</label>
 											<div class="form-group campo-usuarioPPPoE">
-												<input type="text" name="UsuarioPppoeTeorico" class="form-control">
+												<input type="text" name="UsuarioPppoeTeorico" id="cli-ppoe" class="form-control text-right" value="{{old('UsuarioPppoeTeorico')}}">
 											</div>
 											<!--<br class="campo-usuarioPPPoE">-->
 										</div>
 										<div class="col-md-12 form-group">
 											<label class="campo-equipamiento">Equipamiento</label>
 											<div class="form-group campo-equipamiento">
-												<input type="text" name="Equipamiento" class="form-control">
+												<input type="text" name="Equipamiento" class="form-control" value="{{old('Equipamiento')}}">
 											</div>
 											<!--<br class="campo-equipamiento">-->
 										</div>
 										<div class="col-md-12 form-group">
 											<label class="campo-señalTeorica">Señal Teorica</label>
 											<div class="form-group campo-señalTeorica">
-												<input type="text" name="SenalTeorica" class="form-control">
+												<input type="text" name="SenalTeorica" class="form-control" value="{{old('SenalTeorica')}}">
 											</div>
 										</div>
 									</div>
@@ -221,43 +217,36 @@
 										<label class="campo-señalTeorica">Facturación Costo de instalación / Habilitación</label>
 										<div class="form-group campo-señalTeorica">
 											<select id="BooleanCostoInstalacion" name="BooleanCostoInstalacion" class="form-control selectpicker">
-												<option value="1">Si</option>
-												<option value="0">No</option>
+												<option value="1" {{ old('BooleanCostoInstalacion') == "1" ? 'selected' : '' }}>Si</option>
+												<option value="0" {{ old('BooleanCostoInstalacion') == "0" ? 'selected' : '' }}>No</option>
 											</select>
 										</div>
 									</div>
 
 									<div id="divCostoInstalacion">
-										<div class="col-md-12 form-group">
+										<div class="col-md-7 form-group">
 											<label class="campo-CostoInstalacion">Costo de instalación / Habilitación</label>
 											<div class="input-group">
-												<input type="text" id="CostoInstalacion" name="CostoInstalacion" class="form-control number" validate="not_null" data-nombre="Costo de Instalacion">
-												<input type="hidden" id="CostoInstalacionIva" name="CostoInstalacionIva" class="form-control number">
+												<input type="text" id="CostoInstalacion" name="CostoInstalacion" class="form-control number" validate="not_null" data-nombre="Costo de Instalacion" value="{{old('CostoInstalacion')}}">
+												<input type="hidden" id="CostoInstalacionIva" name="CostoInstalacionIva" class="form-control number" value="{{old('CostoInstalacionIva')}}">
 												<span class="input-group-addon" id="CostoInstalacionPesos">0</span>
 											</div>
 										</div>
 										
-										<div class="form-group col-md-6">
+										<div class="form-group col-md-5">
 											<label class="control-label" for="moneda"><stong>Moneda</stong></label>
-											<select class="selectpicker form-control" name="moneda" id="moneda" data-live-search="true" data-container="body" validate="not_null" data-nombre="Moneda">
-												<option value="1">Pesos</option>
-												<option value="2">UF</option>
+											<select class="selectpicker form-control" name="tipo_moneda" id="moneda" data-live-search="true" data-container="body" validate="not_null" data-nombre="Moneda">
+												<option value="1" {{ old('tipo_moneda') == "1" ? 'selected' : '' }}>Pesos</option>
+												<option value="2" {{ old('tipo_moneda') == "1" ? 'selected' : '' }}>UF</option>
 											</select>
-										</div>
-										<div class="form-group col-md-6">
-											<label>Descuento Instalación</label>
-											<div class="input-group">
-												<input type="text" name="CostoInstalacionDescuento" class="form-control" min="0" max="100" step="1">
-												<span class="input-group-addon">%</span>
-											</div>
 										</div>
 									</div>
 
 									<div class="col-md-12 form-group">
-										<label> Descripción</label>
-										<textarea name="Descripcion" class="form-control" rows="4" placeholder="Descripción del Servicio | Adjunto en el Doc enviado al sii"></textarea>
+										<label> Descripción del Servicio | Adjunto en el Doc enviado al SII</label>
+										<textarea name="Descripcion" class="form-control" rows="3" placeholder="Descripción del Servicio | Adjunto en el Doc enviado al sii">{{old('Descripcion')}}</textarea>
 										<br>
-										<button type="button" class="btn btn-primary guardarServ">Guardar</button>
+										<button type="submit" class="btn btn-primary guardarServ">Guardar</button>
 									</div>
 								</form>
 							</div>
@@ -281,11 +270,11 @@
 	</div>
 </div>
 
-<div id="modalEstatus" class="modal fade" tabindex="-1" role="dialog" id="load">
+<div id="modalEstatus" class="modal fade" tabindex="-1" role="dialog">
 	<div class="modal-dialog" role="document">
 		<div class="modal-content">
 			<div class="modal-header bg-gris-oscuro p-t-10 p-b-10">
-				<h4 class="modal-title c-negro">Código: <span class="Codigo"></span> <button type="button" data-dismiss="modal" class="close c-negro f-25" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
+				<h4 class="modal-title c-negro">Código: <span class="Codigo"></span> <button type="button" data-dismiss="modal" class="close c-negro f-25" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
 			</div>
 			<div class="modal-body">
 			<div id="loader_servicios"></div>
@@ -299,15 +288,11 @@
 				            <div class="form-group">
 				                <label class="compo-grupo">Estado del Servicio</label>
 				                <div class="compo-grupo">
-				                    <select id="Activo" name="Activo" class="form-control selectpicker" data-live-search="true">
-				                        <option value="">Seleccione...</option>
-				                        <option value="1">Activo</option>
-				                        <option value="2">Suspendido</option>
-				                        <option value="3">Corte Comercial</option>
-				                        <option value="4">Cambio razón social</option>
-				                        <option value="5">Activo temporal</option>
-				                        <option value="0">Término de contrato</option>
-				                        
+				                    <select id="Activo" name="EstatusServicio" class="form-control selectpicker" data-live-search="true">
+				                    	<option value="">Seleccione...</option>
+				                    	@foreach ($estados as $row )
+                                            <option value="{{$row->id}}" {{ old('EstatusServicio') == $row->id ? 'selected' : '' }}>{{$row->nombre}}</option>
+                                        @endforeach				                        
 				                    </select>
 				                </div>
 				                <br>
@@ -315,10 +300,10 @@
 				                    <label for="FechaInicioDesactivacion">Fecha de suspensión</label>
 				                    <div class="form-group">
 				                        <div id="date-range">
-				                            <div class="input-daterange input-group" id="datepicker">
-				                                <input type="text" class="form-control" id="FechaInicioDesactivacion" name="FechaInicioDesactivacion" data-nombre="Fecha de Activación"/>
+				                            <div class="input-daterange input-group">
+				                                <input type="text" class="form-control datepicker" id="FechaInicioDesactivacion" name="FechaInicioDesactivacion" data-nombre="Fecha de Activación"/>
 				                                <span class="input-group-addon">a</span>
-				                                <input type="text" class="form-control" id="FechaFinalDesactivacion" name="FechaFinalDesactivacion" data-nombre="Fecha de Activación"/>
+				                                <input type="text" class="form-control datepicker" id="FechaFinalDesactivacion" name="FechaFinalDesactivacion" data-nombre="Fecha de Activación"/>
 				                            </div>
 				                        </div>
 				                    </div>
@@ -327,9 +312,9 @@
 				                <div id="divFechaSuspension" style="display:none">
 				                    <label for="FechaInicioSuspension">Ingrese fecha de suspensión para cobrar proporcional</label>
 				                    <div class="form-group">
-				                            <div class="input-daterange " id="datepicker">
-				                                <input type="text" class="form-control" id="FechaInicioSuspension" name="FechaInicioSuspension" data-nombre="Fecha de suspensión"/>
-				                            </div>
+			                            <div class="input-daterange" >
+			                                <input type="text" class="form-control datepicker" id="FechaInicioSuspension" name="FechaInicioSuspension" data-nombre="Fecha de suspensión"/>
+			                            </div>
 				                    </div>
 				                </div>
 
@@ -556,6 +541,8 @@
 
 
 
+
+
 @endsection
 
 @section('mijava')
@@ -564,7 +551,7 @@
 
 	<script src="{!! asset('js/methods_global/mapa.js?v=1389884346') !!}"></script>
 	<script src="{!! asset('js/methods_global/mapaEdit.js?v=1247385395') !!}"></script>
-	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD7_zeAQWpASmr8DYdsCq1PsLxLr5Ig0_8" type="text/javascript"></script>
+	<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD7_zeAQWpASmr8DYdsCq1PsLxLr5Ig0_8&callback=initMap"></script>
 	<!-- <script src="{!! asset('js/servicios/controller.js?v=19080736') !!}"></script>
 
 
@@ -577,10 +564,23 @@
 -->
 	<script src="{!! asset('js/swalExtend.js') !!}"></script>
 <script type="text/javascript">
+
+	$(document).ready(function() {
+        var id_serv = {{old('IdServicio')}}
+        console.log(id_serv);
+        if (id_serv > 0) {
+        	$('#TipoServicio').trigger('change');
+        	$('#Rut').trigger('change');
+        }
+    });
+
 	//ver los contactos del cliente
     $(document).on('change', '#Rut', function() {
         // parametros para armar la data table
         var id = $('option:selected', this).attr('iid');
+        var tipo = $('option:selected', this).attr('tipo');
+        var rut = $('option:selected', this).val();
+        var nombre = $('option:selected', this).attr('nombre');
         var url = "{{ url('/clientes/servicios') }}/"+id;
         tablita = $('#tabla_ver_servicios').DataTable({
         	"autoWidth": false,
@@ -607,11 +607,181 @@
 	                    { data: 'Plan', name: 'Plan', width: '6% !important'},
 	                    { data: 'action', name: 'action', orderable: false, searchable: false, width: '10% !important'}
 	                 ],
-	        "language": {url: 'json/lenguaje_tata_table.json'},
+	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 	    });
+
+	    $('#getTipoDoc').val(tipo);
+        setTimeout(() => { $('#getTipoDoc').selectpicker('refresh'); }, 1000);
+        $("#servicio_rut_dv").val(rut);
+        $("#servicio_nombre_cliente").val(nombre);
+        $('#TipoFactura').load( "{{ url('/tipo_factura/select') }}/"+tipo , function(data) { $('#TipoFactura').selectpicker('refresh'); });
     });
 
 
+    $('#BooleanCostoInstalacion').change(function(event) {
+    	$('#CostoInstalacion').val("0");
+    	if ($(this).val() == "1") {
+    		$('#divCostoInstalacion').show();
+    	} else {
+    		$('#divCostoInstalacion').hide('slow');
+    	}
+    	setTimeout(() => { $('#BooleanCostoInstalacion').selectpicker('refresh'); }, 1000);
+    });
+
+
+    $('#TipoServicio').change(function(event) {
+
+        Latitud = $('#Latitud').val()
+        Longitud = $('#Longitud').val()
+        $('.tipo-serv').hide();
+        
+        switch ($(this).val()) {
+            case '1': 	//Arriendo de Equipos de Datos
+                url = "arriendoEquipos";
+                //$('#arriendoEquipos').show();
+                $('#otrosServicios').show();
+                $('#cli-cont').val($('#Rut option:selected').attr('contacto'));
+                $('#cli-fono').val($('#Rut option:selected').attr('fono'));
+                $('#cli-ppoe').val('@teledata');
+                $('#BooleanCostoInstalacion').val('1');
+                $('#BooleanCostoInstalacion').trigger('change');
+                break;
+            case '2': 	//Servicio de Internet
+                url = "servicioInternet";
+                //$('#servicioInternet').show();
+                $('#otrosServicios').show();
+                $('#cli-cont').val($('#Rut option:selected').attr('contacto'));
+                $('#cli-fono').val($('#Rut option:selected').attr('fono'));
+                $('#cli-ppoe').val('@teledata');
+                $('#BooleanCostoInstalacion').val('1');
+                $('#BooleanCostoInstalacion').trigger('change');
+                break;
+            case '3':  	//Servicio de Puertos Públicos
+                url = "mensualidadPuertoPublicos";
+                //$('#mensualidadPuertoPublicos').show();
+                $('#BooleanCostoInstalacion').val('0');
+                $('#BooleanCostoInstalacion').trigger('change');
+                $('#otrosServicios').hide();
+                $('#otrosServicios').find('input').val('');
+                break;
+            case '4': 	//Servicio de IP Pública
+                url = "mensualidadIPFija";
+                //$('#mensualidadIPFija').show();
+                $('#BooleanCostoInstalacion').val('0');
+                $('#BooleanCostoInstalacion').trigger('change');
+                $('#otrosServicios').hide();
+                $('#otrosServicios').find('input').val('');
+                break;
+            case '5': 	//Servicio de Mantención de Red
+                url = "mantencionRed";
+                //$('#mantencionRed').show();
+                $('#BooleanCostoInstalacion').val('0');
+                $('#BooleanCostoInstalacion').trigger('change');
+                $('#otrosServicios').hide();
+                $('#otrosServicios').find('input').val('');
+                break;
+            case '6':  	//Arriendo de equipos de Telefonía IP
+                url = "traficoGenerado";
+                //$('#traficoGenerado').show();
+                $('#BooleanCostoInstalacion').val('0');
+                $('#BooleanCostoInstalacion').trigger('change');
+                $('#otrosServicios').hide();
+                $('#otrosServicios').find('input').val('');
+                break;
+            case '7': 	//Otros Servicios
+                url = "otroServicio";
+               // $('#otroServicio').show();
+                $('#BooleanCostoInstalacion').val('1');
+                $('#BooleanCostoInstalacion').trigger('change');
+                $('#otrosServicios').hide();
+                $('#otrosServicios').find('input').val('');
+                break;
+            default:
+                url = "404.html";
+                $('#otrosServicios').hide();
+                $('#otrosServicios').find('input').val('');
+        }
+
+        $('#Latitud').val(Latitud)
+        $('#Longitud').val(Longitud)
+        
+        /*if (Latitud && Longitud) {
+            Resize(Latitud, Longitud)
+        }*/
+
+        var url2 = "{{ url('/servicios/tipo_servicio') }}/"+url;
+        $.get(url2, function(data){
+            $('.containerTipoServicioFormulario').empty().append(data);
+        });
+
+        $('.containerTipoServicioFormulario').load("{{ url('clientes') }}/"+url, function() {
+            $('select').selectpicker();
+            if (url.trim() == 'arriendoEquipos' || url.trim() == 'servicioInternet') {
+                $.ajax({
+                    type: "GET",
+                    url: "{{ url('/mantenedores/bodegas_principales') }}",
+                    success: function(response) {
+                        $.each(response.array, function(index, array) {
+                            $('#origen_id').append('<option value="' + array.id + '" data-content="' + array.nombre + '"></option>');
+                        });
+                    }
+                });
+                setTimeout(function() {
+                    $('.selectpicker').selectpicker('refresh');
+                }, 1000);
+            }
+        });
+
+    });
+
+	$('#cli-ppoe').on('blur', function(event) {
+        var camo = this;
+        var form = {
+        	ppoe: $(this).val(),
+            _token: "{{ csrf_token() }}"
+        };
+        $.ajax({
+            type: "POST",
+            data: form,
+            url: "{{ url('/servicios/ppoe') }}",
+            success: function(response) {
+                if (response == "true") {
+	                $(camo).parent('.form-group').addClass('has-error');
+	                $(camo).val('@teledata');
+	                bootbox.alert('<h3 class="text-center">El usuario Pppoe ya esta registrado.</h3>');
+	            } else {
+	            	$(camo).parent('.form-group').addClass('has-success');
+	            }
+            }
+        });
+    });
+
+    //para cuando seleccione tipo de fac temporal
+    $('#TipoFactura').change(function(event) {
+        var tipodocumento = $(this).val();
+        if (tipodocumento == 25 || tipodocumento == 26) {    
+            $('#divFechaActivacionTMP').show();
+            $('input[name="FechaInicioDesactivacionTMP"]').attr('validate', 'not_null');
+            $('input[name="FechaFinalDesactivacionTMP"]').attr('validate', 'not_null');
+        } else {
+            $('#divFechaActivacionTMP').hide();
+            $('input[name="FechaInicioDesactivacionTMP"]').val('');
+            $('input[name="FechaFinalDesactivacionTMP"]').val('');
+            $('input[name="FechaInicioDesactivacionTMP"]').removeAttr('validate');
+            $('input[name="FechaFinalDesactivacionTMP"]').removeAttr('validate');
+        }
+    });
+
+    $('body').on('focus', ".datepicker", function() {
+        $('.datepicker').datepicker({
+            format: "dd-mm-yyyy",
+            weekStart: 1,
+            todayBtn: "linked",
+            autoclose: true,
+            todayHighlight: true,
+            language: 'es'
+        });
+    });
 
 </script>
 @endsection
