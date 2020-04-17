@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\factura;
 use App\factura_detalle;
 use App\Mail\TestAmazonSes;
+use App\morosidades;
 use App\nota_de_venta;
 use App\variables_globales;
 use Carbon\Carbon;
@@ -78,9 +79,12 @@ class facturaController extends Controller
                     $sql->FechaHES=$Detalles['fecha_hes'];
 
                     if ($sql->save()){
+
                         foreach($Detalles->detalle as $Detalle) {
+
                             $sql_detalle = new factura_detalle();
-                            $total_con_iva=($Detalle['total']*0.19);
+                            $iva=($Detalle['total']*0.19);
+                            $total_con_iva=$Detalle['total']+$iva;
                             $sql_detalle->FacturaId=$sql->id;
                             $sql_detalle->Concepto=$Detalle["concepto"];
                             if(($Detalle["valor"]==null) || ($Detalle["valor"]=="")) // este if es necesario xq aun emiten notas desde el erp antiguo, y desde ahi valor es mulo y poner el valor en el precio (11/4/2020)
@@ -397,5 +401,10 @@ class facturaController extends Controller
         }
         // print_r($FacturaBsale); exit;
         return $FacturaBsale;
+    }
+
+    public function morosidades(){
+        $morosidades= morosidades::query()->where('Deuda','>',1)->get();
+        dd($morosidades);
     }
 }
