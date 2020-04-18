@@ -224,6 +224,18 @@
 	        }
 	    }
 
+	    function changeCity(city) {
+	    	$('#ciudad').val(city);
+	    	$('#ciudad').change();
+	    }
+
+	    $( document ).ready(function() {
+	    	const city = "{{ old('ciudad') }}";
+		    if ((city != null) && (city != "")) {
+		    	$('#region').trigger("change");
+		    	setTimeout('changeCity('+city+')', 2000);
+        	}
+		});
 
 	    $('body').on('click', '#grabarGiro', function() {
 	    	var csrf_token = "{{ csrf_token() }}";
