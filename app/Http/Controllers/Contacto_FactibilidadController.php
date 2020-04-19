@@ -14,7 +14,9 @@ class Contacto_FactibilidadController extends Controller
      */
     public function index()
     {
-        $factibilidades = Contacto_Factibilidad::with(['estado'])->get();
+        $factibilidades = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente'])
+        ->orderBy('id','desc')
+        ->get();
         return response()->json([
             'data'=>$factibilidades->toArray()
         ], 200);
@@ -49,7 +51,10 @@ class Contacto_FactibilidadController extends Controller
      */
     public function show($id)
     {
-        //
+        $factibilidad = Contacto_Factibilidad::with(['comentarios','comentarios.usuario'])->find($id);
+        return response()->json([
+            'data'=>$factibilidad->toArray()
+        ], 200);
     }
 
     /**
@@ -111,5 +116,10 @@ class Contacto_FactibilidadController extends Controller
      */
     public function vista(){
         return view('factibilidad.factibilidad');
+    }
+
+    /**Muestra el detalle de una factibilidad */
+    public function ver($id){
+        return view('factibilidad.detalle',compact('id'));
     }
 }

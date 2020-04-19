@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
+use App\mantenedor_tipo_cliente;
 class Mantenedor_Tipo_ClienteController extends Controller
 {
     /**
@@ -13,7 +13,10 @@ class Mantenedor_Tipo_ClienteController extends Controller
      */
     public function index()
     {
-        //
+        $tipo_clientes = mantenedor_tipo_cliente::all();
+        return response()->json([
+            'data'=>$tipo_clientes->toArray()
+        ], 200);
     }
 
     /**

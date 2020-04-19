@@ -10,6 +10,11 @@ window.Vue = require('vue');
 
 import axios from 'axios'
 import VueAxios from 'vue-axios'
+
+// moment
+import moment from 'moment'
+
+Vue.prototype.moment = moment
  
 Vue.use(VueAxios, axios)
 
@@ -39,10 +44,12 @@ Vue.component('example-component', require('./components/ExampleComponent.vue').
  */
 
  import Tabla_Factibilidad from './components/Tabla_Factibilidad.vue';
+ import Detalle_Factibilidad from './components/Detalle_Factibilidad.vue';
 
 const app = new Vue({
     el: '#app',
     components:{
-        'tabla-factibilidad':Tabla_Factibilidad
+        'tabla-factibilidad':Tabla_Factibilidad,
+        'detalle-factibilidad':Detalle_Factibilidad
     }
 });
