@@ -75,10 +75,14 @@
                         <option v-for="opc in estados" :key="opc.id" :value="opc.id">{{opc.estado}}</option>
                     </select>
 
+<<<<<<< HEAD
                    
                     <md-button v-if="cab.tipo == 'guardar'" @click="guardar(item)" class="md-icon-button md-primary">
                         <md-icon>save</md-icon>
                     </md-button>
+=======
+                    <button v-if="cab.tipo == 'guardar'" class="btn btn-primary" @click="guardar(item)">guardare</button>
+>>>>>>> master
                 </md-table-cell>
             </md-table-row>
 

@@ -115,7 +115,8 @@
                                                     @endif
                                                 @else
                                                     <a href="#" class="badge badge-default"  title="Vista Previa" onclick="genera_factura_previa({{$compra->id}})"><i class="fa fa-eye"></i></a> ||
-                                                    <a href="#" class="badge badge-primary  "  title="Emitir Factura" onclick="genera_factura({{$compra->id}})"><i class="fa fa-dollar"> <i class="fa fa-money"></i></i></a>
+                                                    <a href="#" class="badge badge-primary  "  title="Emitir Factura" onclick="genera_factura({{$compra->id}})"><i class="fa fa-dollar"></i></a> ||
+                                                    <a href="#" class="badge badge-mint text-danger  "  title="Eliminar Nota Venta" onclick="elimina_nv({{$compra->id}})"><i class="fa fa-trash"> </i></a>
                                                 @endif
 
 
@@ -232,6 +233,46 @@
                         swal("Cancelado", "Se conserva estado de nota de venta", "error");
                     }
                 });
+        }
+
+        function elimina_nv(id_nv){
+
+            var rvid=id_nv;
+
+            swal({
+                    title: "¿Eliminar?",
+                    text: "Se Borrará el registro de Nota de Venta",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#5cb85c",
+                    confirmButtonText: "Sí, Eliminar!",
+                    cancelButtonText: "No, me arrepentí!",
+                    closeOnConfirm: false,
+                    closeOnCancel: false },
+                function (isConfirm) {
+                    if (isConfirm) {
+                        //alert(rvid);
+                        //console.log('holaa: '+ (dis.name));
+                       $.get("/facturacion/eliminar_nv/"+rvid+"", function (response) {
+                            // console.log(response.success)
+                           if (response.Success===true){
+                               swal("Eliminado!", "se ha borrado el el registro.", "success");
+                               window.location.href="{{ url('/facturacion/nota_de_venta') }}";
+
+                           }
+                           else{
+                               swal("Error!", "No se ha podiro eliminar el registro.", "error");
+                           }
+
+
+                        });
+
+
+                    } else {
+                        swal("Cancelado", "Se conserva estado de nota de venta", "error");
+                    }
+                });
+
         }
 
 

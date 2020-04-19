@@ -30,5 +30,15 @@ class factura extends Model
         return  $this->belongsTo(Contacto::class, 'Rut','rut');
     }
 
+    public function pagos(){
+        return  $this->hasMany(factura_pago::class, 'FacturaId');
+    }
+
+    public function devoluciones(){
+        return  $this->hasMany(devoluciones::class, 'FacturaId');
+    }
+
+
+
 
 }

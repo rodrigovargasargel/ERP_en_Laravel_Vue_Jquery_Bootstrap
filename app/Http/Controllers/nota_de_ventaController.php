@@ -100,4 +100,24 @@ class nota_de_ventaController extends Controller
 
     }
 
+    public function eliminar_nv($id_nv){
+        $hoy = date('Y-m-d H:i:s');
+        $sql=nota_de_venta::find($id_nv);
+        $sql->deleted_at=$hoy;
+        $sql->updated_user=Auth::user()->id;
+        if($sql->save()){
+            return response()
+                ->json(["Success"=>true]);
+        }
+        else{
+            return response()
+                ->json(["Success"=>false]);
+
+        }
+
+
+
+
+    }
+
 }

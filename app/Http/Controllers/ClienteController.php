@@ -286,10 +286,12 @@ class ClienteController extends Controller
                 $FechaFacturacion = \DateTime::createFromFormat('Y-m-d',$documento->FechaFacturacion)->format('d-m-Y');
                 $fechaVencimiento = \DateTime::createFromFormat('Y-m-d',$documento->FechaVencimiento)->format('d-m-Y');
                 $TotalFactura = 0;
-                $query = "SELECT Total, (Descuento + IFNULL((SELECT SUM(Porcentaje) FROM descuentos_aplicados WHERE IdDetalle = facturas_detalle.Id),0)) as Descuento FROM facturas_detalle WHERE FacturaId = '".$Id."'";
+                $query = "SELECT *, (Descuento + IFNULL((SELECT SUM(Porcentaje) FROM descuentos_aplicados WHERE IdDetalle = facturas_detalle.Id),0)) as Descuento FROM facturas_detalle WHERE FacturaId = '".$Id."'";
                 $detalles = DB::select($query);
                 foreach($detalles as $detalle){
-                    $Total = $detalle->Total;
+                    $iva=($detalle->Valor*$detalle->Cantidad*0.19);
+                    $Total=($detalle->Valor*$detalle->Cantidad)+$iva;
+                    //$Total = $detalle->Total;
                     $Descuento = floatval($detalle->Descuento) / 100;
                     $Descuento = 0;
                     $Descuento = $Total * $Descuento;
@@ -300,7 +302,8 @@ class ClienteController extends Controller
                 $TotalFactura = round($TotalFactura,0);
                 $saldo_doc = $TotalFactura - $documento->Pagado;
                 $saldo_favor = $documento->Pagado - $TotalFactura;
-                if($saldo_doc < 0){
+
+                if(($saldo_doc < 0)||($saldo_doc == 1)){
                     $saldo_doc = 0;
                 }
                 if($saldo_favor < 0){
