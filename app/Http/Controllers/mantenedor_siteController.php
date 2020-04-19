@@ -8,6 +8,13 @@ use App\mantenedor_site;
 
 class mantenedor_siteController extends Controller
 {
+    public function index(){
+        $mantenedor_sites = mantenedor_site::all();
+        return response()->json([
+            'data'=> $mantenedor_sites->toArray()
+        ], 200);
+    }
+
     public function show(){
         $consulta=mantenedor_site::query()->get();
         return view('mantenedores.sites.sites',['consulta'=>$consulta]);

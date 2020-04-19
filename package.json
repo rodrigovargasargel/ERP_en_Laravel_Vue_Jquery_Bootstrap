@@ -27,6 +27,7 @@
         "bootstrap-select": "^1.13.12",
         "vue-axios": "^2.1.5",
         "vue-material": "^1.0.0-beta-11",
+        "vue-material-design-icons": "^4.5.0",
         "vuetify": "^2.2.21"
     }
 }

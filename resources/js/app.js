@@ -16,7 +16,7 @@ Vue.use(VueAxios, axios)
 import VueMaterial from 'vue-material'
 // import 'vue-material/dist/vue-material.min.css'
 // import 'vue-material/dist/theme/default.css'
-
+import 'vue-material-design-icons/styles.css';
 Vue.use(VueMaterial)
 
 /**
