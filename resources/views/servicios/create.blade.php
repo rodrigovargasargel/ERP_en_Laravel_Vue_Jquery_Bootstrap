@@ -118,12 +118,17 @@
 										</div>
 									</div>
 
-									<div class="col-md-5 form-group">
+									<div class="col-md-4 form-group">
 										<label class="campo-Valor">Valor</label>
 										<div class="form-group">
-											<input type="text" id="Valor" name="Valor" class="form-control" validate="not_null" data-nombre="Valor" value="{{old('Valor')}}">
+											<input type="number" id="Valor" name="Valor" class="form-control" validate="not_null" data-nombre="Valor" value="{{old('Valor')}}" min="0.0" max="1000.0" step="0.2">
 										</div>
 									</div>
+									<div class="col-md-1 form-group">
+										<label class="campo-Valor">....</label>
+										<p><b>UF</b></p>
+									</div>
+
 									<div class="col-md-12 containerTipoServicioFormulario"></div>
 
 									
