@@ -5,6 +5,7 @@ namespace App;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\Comentario;
 
 class User extends Authenticatable
 {
@@ -56,6 +57,10 @@ class User extends Authenticatable
         return $this->hasMany(nota_de_venta::class, 'solicitado_por');
     }
 
+    public function comentarios()
+    {
+        return $this->hasMany(Comentario::class, 'usuarios_id', 'id');
+    }
 
     public function getAuthPassword()
     {

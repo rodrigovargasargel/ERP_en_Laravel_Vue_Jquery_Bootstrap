@@ -14,7 +14,9 @@ class Contacto_FactibilidadController extends Controller
      */
     public function index()
     {
-        $factibilidades = Contacto_Factibilidad::with(['estado'])->get();
+        $factibilidades = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente'])
+        ->orderBy('id','desc')
+        ->get();
         return response()->json([
             'data'=>$factibilidades->toArray()
         ], 200);
@@ -49,7 +51,10 @@ class Contacto_FactibilidadController extends Controller
      */
     public function show($id)
     {
-        //
+        $factibilidad = Contacto_Factibilidad::with(['comentarios','comentarios.usuario'])->find($id);
+        return response()->json([
+            'data'=>$factibilidad->toArray()
+        ], 200);
     }
 
     /**
@@ -72,7 +77,27 @@ class Contacto_FactibilidadController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $input = $request->all();
+        $contacto = Contacto_Factibilidad::find($id);
+        $contacto->nombre = $input['nombre'];
+        $contacto->rut = $input['rut'];
+        $contacto->dv = $input['dv'];
+        $contacto->email = $input['email'];
+        $contacto->telefono = $input['telefono'];
+        $contacto->latitud = $input['latitud'];
+        $contacto->longitud = $input['longitud'];
+        $contacto->distancia = $input['distancia'];
+        $contacto->mensaje = $input['mensaje'];
+        $contacto->estados_id = $input['estados_id'];
+        $contacto->planes_id = $input['planes_id'];
+        $contacto->mantenedor_site_id = $input['mantenedor_site_id'];
+        $contacto->mantenedor_tipo_cliente_id = $input['mantenedor_tipo_cliente_id'];
+        $contacto->save();
+
+        return response()->json([
+            'data'=>$contacto->toArray(),
+            'mensaje'=>'Actualización Realizada'
+        ], 200);
     }
 
     /**
@@ -91,5 +116,10 @@ class Contacto_FactibilidadController extends Controller
      */
     public function vista(){
         return view('factibilidad.factibilidad');
+    }
+
+    /**Muestra el detalle de una factibilidad */
+    public function ver($id){
+        return view('factibilidad.detalle',compact('id'));
     }
 }

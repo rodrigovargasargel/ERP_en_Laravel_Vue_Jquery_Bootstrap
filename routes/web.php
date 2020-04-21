@@ -36,6 +36,9 @@ Route::group(['middleware' => ['auth']], function () {
         /**============================ RUTAS FERMIN ============================== */
         Route::resource('contacto_factibilidad', 'Contacto_FactibilidadController');
         Route::resource('estados','EstadoController');
+        Route::resource('planes','PlanController');
+        Route::resource('tipo_clientes','Mantenedor_Tipo_ClienteController');
+        Route::resource('comentarios','ComentarioController');
         /**============================ RUTAS FERMIN ============================== */
 
 
@@ -181,7 +184,9 @@ Route::group(['middleware' => ['auth']], function () {
        Route::get('/facturacion/morosidades', 'facturaController@morosidades')->name('/facturacion/morosidades');
 
        /**=========== Rutas Fermin ============ */
-       Route::get('/factibilidades', 'Contacto_FactibilidadController@vista')->name('/factibilidades');
+       Route::get('/factibilidades', 'Contacto_FactibilidadController@vista')->name('factibilidades');
+       Route::get('/factibilidades/{id}', 'Contacto_FactibilidadController@ver')->name('factibilidades.ver');
+       Route::get('/torres','mantenedor_siteController@index')->name('/torres');
        /**=========== Rutas Fermin ============ */
 
 

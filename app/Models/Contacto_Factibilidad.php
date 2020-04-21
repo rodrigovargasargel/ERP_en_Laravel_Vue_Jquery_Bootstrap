@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\mantenedor_site;
+use App\mantenedor_tipo_cliente;
 
 class Contacto_Factibilidad extends Model
 {
@@ -12,7 +14,7 @@ class Contacto_Factibilidad extends Model
     protected $fillable = ['rut','dv','nombre','email','telefono','mensaje','ubicacion','latitud','longitud','distancia',
     'ip','tipo_formulario_id','estados_id','planes_id','mantenedor_site_id','mantenedor_tipo_cliente_id'];
 
-    protected $appends = ['rut_completo'];
+    protected $appends = ['rut_completo','nombre_estado'];
 
     public function tipo_formulario()
     {
@@ -31,18 +33,31 @@ class Contacto_Factibilidad extends Model
 
     public function torre()
     {
-        return $this->belongsTo(App\mantenedor_site::class,'mantenedor_site_id');
+        return $this->belongsTo(mantenedor_site::class,'mantenedor_site_id');
     }
 
     public function tipo_cliente()
     {
-        return $this->belongsTo(App\mantenedor_tipo_cliente::class,'mantenedor_tipo_cliente_id');
+        return $this->belongsTo(mantenedor_tipo_cliente::class,'mantenedor_tipo_cliente_id');
+    }
+
+    public function comentarios()
+    {
+        return $this->hasMany(Comentario::class, 'contacto_factibilidades_id', 'id');
     }
 
     public function getRutCompletoAttribute(){
         $valor = "";
         if($this->rut && $this->dv){
             $valor = $this->rut . '-' . $this->dv;
+        }
+        return $valor;
+    }
+
+    public function getNombreEstadoAttribute(){
+        $valor = "";
+        if($this->estados_id){
+            $valor = $this->estado->estado;
         }
         return $valor;
     }

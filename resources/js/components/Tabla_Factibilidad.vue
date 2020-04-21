@@ -1,41 +1,99 @@
 <template>
     <div>
-        
-        <!-- <div class="ibox float-e-margins">
-                    <div class="ibox-title">
-                        <h5>Lista de Factibilidades</h5>
+        <md-card>
+      <md-card-header>
+        <div class="md-title">Factibilidades</div>
+      </md-card-header>
 
-                    </div>
-        <div class="ibox-content">
-            <div class="table-responsive">
+      <md-card-content>
+          <div class="md-layout">
+            <div class="md-layout-item"><md-switch @click="edicion = !edicion" v-model="edicion" class="md-primary">Edición</md-switch></div>
+            <div class="md-layout-item"></div>
+            <div class="md-layout-item">
+                <input placeholder="Buscar..." v-model="search" @input="searchOnTable" class="form-control"/>
+            </div>
+        </div>
+      </md-card-content>
+
+      <!-- <md-card-actions>
+        <md-button>Action</md-button>
+        <md-button>Action</md-button>
+      </md-card-actions> -->
+    </md-card>
+        
+            <div class="container-tabla">
                 <table class="">
                 <thead>
                     <tr>
-                        <th class="text-center" v-for="cabecera in cabeceras" :key="cabecera.titulo">{{cabecera.titulo}}</th>
+                        <th :class="`text-center ${cabecera.ancho}`" v-for="cabecera in columnas" :key="cabecera.titulo">{{cabecera.titulo}}</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="item in factibilidades" :key="item.id">
-                        <td v-for="cabecera in cabeceras" :key="cabecera.titulo">
-                            
-                           
-                                <md-field v-if="cabecera.input == 'texto'">
-                                <md-input v-model="item[cabecera.path]"></md-input>
-                                </md-field>
+                    <tr v-for="item in searched" :key="item.id">
+                        <td v-for="cabecera in columnas" :key="cabecera.titulo" class="text-center">
+                            <span v-if="!edicion">
+                                <span v-if="cabecera.tipo != 'ver'">
+                                {{valor_path(item,cabecera.path)}}
+                                </span>
+                                <md-button v-if="cabecera.tipo == 'ver'" @click="ver(item)" class="md-icon-button md-primary">
+                                    <md-icon>visibility</md-icon>
+                                </md-button>
+                            </span>
+                                
+                            <span v-if="edicion">
+                                <input type="text" class="form-control" v-if="cabecera.input=='texto'" v-model="item[cabecera.key]">
+                    
+                                <select v-if="cabecera.input=='select'" class="form-control" v-model="item[cabecera.key]">
+                                    <option value="">{{`Sin ${cabecera.titulo}`}}</option>
+                                    <option v-for="opc in cabecera.opciones" :key="opc.id" :value="opc.id">{{opc[cabecera.path_opcion]}}</option>
+                                </select>
 
-                            <md-autocomplete v-if="cabecera.input == 'select'"
-                                v-model="item[cabecera.path]"
-                                :md-options="employees"
-                                md-dense>
-                            </md-autocomplete>
+                    
+                                
+
+                                <span v-if="cabecera.tipo == 'comentario'">
+                                    <div class="input-container">
+                                        <input class="input-field form-control" type="text" v-model="item[cabecera.tipo]">
+                                        <!-- <i class="fa fa-comment icon" @click="guardarComentario(item)"></i> -->
+                                        <button class="btn icon" @click="guardarComentario(item)">
+                                            <!-- <i class="fa fa-comment"></i> -->
+                                            <i class="md-icon md-icon-font">send</i>
+                                        </button>
+                                    </div>
+                                    <!-- <div class="md-layout">
+                                        <div class="md-layout-item">
+                                            <input type="text" class="form-control" v-model="item[cabecera.tipo]">
+                                        </div>
+                                        <div class="md-layout-item">
+                                            <md-button @click="guardarComentario(item)" class="md-icon-button md-primary">
+                                                <md-icon>send</md-icon>
+                                            </md-button>
+                                        </div>
+                                    </div> -->
+                                </span>
+
+                                <md-button v-if="cabecera.tipo == 'guardar'" @click="guardar(item)" class="md-icon-button md-primary">
+                                    <md-icon>save</md-icon>
+                                </md-button>
+
+                                <md-button v-if="cabecera.tipo == 'ver'" @click="ver(item)" class="md-icon-button md-primary">
+                                    <md-icon>visibility</md-icon>
+                                </md-button>
+
+                            </span>
                         </td>
                     </tr>
                 </tbody>
                 </table>
             </div>
-        </div>
-        </div> -->
-        <md-table v-model="searched" md-sort="name" md-sort-order="asc" md-card md-fixed-header>
+        
+        
+
+
+
+
+        
+        <!-- <md-table v-model="searched" md-sort="name" md-sort-order="asc" md-card md-fixed-header>
 
             <md-table-toolbar>
                 <div class="md-toolbar-section-start">
@@ -43,36 +101,40 @@
                 </div>
 
                 <md-field md-clearable class="md-toolbar-section-end">
-                <md-input placeholder="Search by name..." v-model="search" @input="searchOnTable" />
+                <md-input placeholder="" v-model="search" @input="searchOnTable" />
                 </md-field>
             </md-table-toolbar>
 
             <md-table-empty-state
                 md-label="Sin Resultados"
-                :md-description="`No user found for this '${search}' query. Try a different search term or create a new user.`">
-                <!-- <md-button class="md-primary md-raised" @click="newUser">Create New User</md-button> -->
+                :md-description="`Se esta cargando la información`">
             </md-table-empty-state>
 
+            
+            
             <md-table-row slot="md-table-row" slot-scope="{ item }">
-                <md-table-cell v-for="cab in cabeceras" :key="cab.titulo" :md-label="cab.titulo" :md-sort-by="cab.key" md-numeric>
-                    <!-- <md-field v-if="cab.input == 'texto'">
-                        <md-input v-model="item[cab.path]"></md-input>
-                    </md-field> -->
+                <md-table-cell v-for="cab in cabeceras" :key="cab.titulo" :md-label="cab.titulo" :md-sort-by="cab.key">
+                    
+                    
+                    
                     <input type="text" v-if="cab.input=='texto'" v-model="item[cab.key]">
-                    <!-- {{item[cab.path]}} -->
+                   
                     <select v-if="cab.input=='select'" v-model="item[cab.key]">
                         <option v-for="opc in estados" :key="opc.id" :value="opc.id">{{opc.estado}}</option>
                     </select>
 
-                    <button v-if="cab.tipo == 'guardar'" class="btn btn-primary" @click="guardar(item)">guardare</button>
+                   
+                    <md-button v-if="cab.tipo == 'guardar'" @click="guardar(item)" class="md-icon-button md-primary">
+                        <md-icon>save</md-icon>
+                    </md-button>
                 </md-table-cell>
             </md-table-row>
 
-        </md-table>
+        </md-table> -->
     </div>
-    <!-- <md-switch v-model="boolean" class="md-primary">Boolean</md-switch> -->
 </template>
 <script>
+import MenuIcon from 'vue-material-design-icons/Menu.vue';
 const toLower = text => {
     return text.toString().toLowerCase()
   }
@@ -80,7 +142,8 @@ const toLower = text => {
   const buscar = (items, term) => {
     if (term) {
       return items.filter(
-          item => toLower(item.nombre).includes(toLower(term)) || toLower(item.rut_completo).includes(toLower(term))
+          item => toLower(item.nombre).includes(toLower(term)) || toLower(item.email).includes(toLower(term)) || toLower(item.distancia?item.distancia:"").includes(toLower(term)) || toLower(item.ubicacion?item.ubicacion:"").includes(toLower(term)) || toLower(item.rut_completo).includes(toLower(term)) || toLower(item.estado?item.estado.estado:"").includes(toLower(term))
+          || toLower(item.torre?item.torre.nombre:"").includes(toLower(term)) || toLower(item.plan?item.plan.nombre:"").includes(toLower(term))
         )
     }
 
@@ -90,18 +153,29 @@ export default {
     
     data:()=>({
         cabeceras:[
-            {titulo:'Nombre',tipo:'columna',path:'nombre',input:'texto',key:'nombre'},
-            {titulo:'Rut',tipo:'columna',path:'rut_completo',input:'texto',key:'rut_completo'},
-            {titulo:'Email',tipo:'columna',path:'email',input:'select',key:'email'},
-            {titulo:'Teléfono',tipo:'columna',path:'telefono',input:'texto',key:'telefono'},
-            {titulo:'Mensaje',tipo:'columna',path:'mensaje',input:'texto',key:'mensaje'},
-            {titulo:'Estado',tipo:'columna',path:'estados_id',input:'select',key:'estados_id'},
-            {titulo:'Guardar',tipo:'guardar'}
+            {titulo:'Nombre',tipo:'columna',path:'nombre',input:'texto',key:'nombre',ancho:'mediano'},
+            {titulo:'Rut',tipo:'columna',path:'rut_completo',input:'texto',key:'rut_completo',ancho:'mediano'},
+            {titulo:'Tipo Cliente',tipo:'columna',path:'tipo_cliente.nombre',input:'select',key:'mantenedor_tipo_cliente_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
+            {titulo:'Email',tipo:'columna',path:'email',input:'texto',key:'email',ancho:'mediano'},
+            {titulo:'Teléfono',tipo:'columna',path:'telefono',input:'texto',key:'telefono',ancho:'mediano'},
+            {titulo:'Mensaje',tipo:'columna',path:'mensaje',input:'texto',key:'mensaje',ancho:'mediano'},
+            {titulo:'Ubicación',tipo:'columna',path:'ubicacion',input:'texto',key:'ubicacion',ancho:'mediano'},
+            {titulo:'Latitud',tipo:'columna',path:'latitud',input:'texto',key:'latitud',ancho:'mediano'},
+            {titulo:'Longitud',tipo:'columna',path:'longitud',input:'texto',key:'longitud',ancho:'mediano'},
+            {titulo:'Distancia',tipo:'columna',path:'distancia',input:'texto',key:'distancia',ancho:'mediano'},
+            {titulo:'Torre',tipo:'columna',path:'torre.nombre',input:'select',key:'mantenedor_site_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
+            {titulo:'Estado',tipo:'columna',path:'estado.estado',input:'select',key:'estados_id',opciones:[],path_opcion:'estado',ancho:'mediano'},
+            {titulo:'Plan',tipo:'columna',path:'plan.nombre',input:'select',key:'planes_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
+            {titulo: 'Comentario',tipo:'comentario',ancho:'grande'},
+            {titulo:'Guardar',tipo:'guardar',ancho:'chico'},
+            {titulo:'Ver',tipo:'ver',ancho:'chico'}
         ],
         factibilidades:[],
         estados:[],
+        planes:[],
         search:'',
         searched:[],
+        edicion:false,
         select:[
             {id:'1',valor:'uno'},
             {id:'2',valor:'dos'},
@@ -109,17 +183,49 @@ export default {
         ]
     }),
     mounted(){
+        this.cargarTipoClientes();
         this.cargarEstados();
+        this.cargarTorres();
+        this.cargarPlanes();
         this.cargarFactibilidades();
     },
     methods:{
         searchOnTable () {
             this.searched = buscar(this.factibilidades, this.search)
+            console.log('searched',this.searched);
+        },
+        async cargarTipoClientes(){
+            await this.axios.get('/tipo_clientes').then((res)=>{
+                this.tipo_clientes = res.data.data;
+                this.cabeceras[2].opciones = this.tipo_clientes;
+                console.log('tipo_clientes',this.tipo_clientes);
+            }).catch((error)=>{
+                console.log('error',error);
+            })
         },
         async cargarEstados(){
             await this.axios.get('/estados').then((res)=>{
                 this.estados = res.data.data;
+                this.cabeceras[11].opciones = this.estados;
                 console.log('estados',this.estados);
+            }).catch((error)=>{
+                console.log('error',error);
+            });
+        },
+        async cargarTorres(){
+            await this.axios.get('/torres').then((res)=>{
+                this.torres = res.data.data;
+                this.cabeceras[10].opciones = this.torres;
+                console.log('torres',this.torres);
+            }).catch((error)=>{
+                console.log('error',error);
+            });
+        },
+        async cargarPlanes(){
+            await this.axios.get('/planes').then((res)=>{
+                this.planes = res.data.data;
+                this.cabeceras[12].opciones = this.planes;
+                console.log('planes',this.planes);
             }).catch((error)=>{
                 console.log('error',error);
             });
@@ -136,59 +242,204 @@ export default {
             })
         },
 
-        guardar(item){
+        async guardar(item){
             console.log('guardando item',item);
+            let body = {};
+            // let keys = Object.keys(item);
+            // keys.forEach(k => {
+            //     body[k]=item[k];
+            // });
+            await this.axios.put(`/contacto_factibilidad/${item.id}`,item).then((res)=>{
+                console.log('item actualizado');
+            }).catch((error)=>{
+                console.log('error',error);
+            });
+            // console.log('keys',keys);
+            // console.log('body',body);
+            console.log('body_2',item);
         },
 
-        valor_key(item,path){
+        async guardarComentario(item){
+            console.log('guardando comentario',item);
+            let body = {
+                comentario:item.comentario,
+                contacto_factibilidades_id:item.id
+            }
+            if(item.comentario){
+                this.axios.post('/comentarios',body).then((res)=>{
+                    console.log('comentario agregado',res.data);
+                }).catch((error)=>{
+                    console.log('error',error);
+                })
+                console.log('body comentario',body);
+            }
+        },
 
-            let value = item;
-            let stack = path.split('.');
-            let history = [];
-            let peek;
+        async ver(item){
+            console.log('ver',item);
+            window.location.href = `/factibilidades/${item.id}`;
+        },
 
-            while (value[stack[0]]) {
-                if (peek) {
-                    history.push(peek);
+        valor_path(item,path){
+            if(path){
+                let value = item;
+                let stack = path.split('.');
+                let history = [];
+                let peek;
+
+                while (value[stack[0]]) {
+                    if (peek) {
+                        history.push(peek);
+                    }
+                    peek = stack.shift();
+                    value = value[peek];
                 }
-                peek = stack.shift();
-                value = value[peek];
-            }
 
-            if (stack.length > 0) {
-                history.push(peek);
-                value = "";
-            }
+                if (stack.length > 0) {
+                    history.push(peek);
+                    value = "";
+                }
 
-            return value;
-            return valor;
+                return value;
+            }
+            return "";
+            
         }
+    },
+    computed: {
+        columnas(){
+            let columnas = [];
+            if(this.edicion){
+                return this.cabeceras;
+            }else{
+                this.cabeceras.forEach(cab => {
+                    if(cab.tipo != 'guardar' && cab.tipo != 'comentario'){
+                        columnas.push(cab);
+                    }
+                });
+                return columnas;
+            }
+        }
+    },
+    components:{
+        MenuIcon
     }
 }
 </script>
-<style lang="scss" scoped>
-//   table {
-//   border-collapse: collapse;
-//   width: 100%;
-// }
+<style>
+.md-table-cell-container{
+    padding: 6px 6px;
+}
+.md-theme-default a:not(.md-button) {
+    color: #fff;
+    color: var(--md-theme-default-primary-on-background, #fff);
+}
+th {
+  background: white;
+  position: sticky;
+  padding: 0.5em 0.4em;
+  top: 0;
+  z-index:6;
+  /* min-width: 150px; */
+  height:40px;
+  /* border: 1px solid #000; */
+  box-shadow: 0 2px 2px 0px rgba(56, 55, 55, 0.4);
+}
 
-// table, th, td {
-//   border: 1px solid black;
-// }
-// td{
-//     height: 40px;
-//     max-height: 40px;
-//     padding-left: 5px;
-//     padding-right: 5px;
-//     padding-bottom: 5px;
-// }
-// .md-field{
-//     margin: 0px;
-// }
-// th{
-//     padding: 0px 0px;
-//     min-width: 100px;
-//     max-width: 100px;
-//     height: 40px;
-// }
+/**anchos de columna */
+.chico{
+    min-width: 60px;
+}
+.mediano{
+    min-width: 150px;
+}
+.grande{
+    min-width: 250px;
+}
+/**anchos de columna */
+
+
+td{
+    padding: 0.4em;
+    height: 51.4px;
+}
+
+tr:nth-child(even) {
+  /* background-color: #f2f2f2; */
+  border-top:1px solid #F5F5F5;
+  border-bottom: 1px solid #F5F5F5;
+}
+
+.container-tabla{
+    overflow-x:auto;
+    max-height:420px;
+    margin-top:1em;
+    border:1px solid #B0BEC5;
+}
+  /* table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+table, th, td {
+  border: 1px solid black;
+}
+td{
+    height: 40px;
+    max-height: 40px;
+    padding-left: 5px;
+    padding-right: 5px;
+    padding-bottom: 5px;
+}
+.md-field{
+    margin: 0px;
+}
+th{
+    padding: 0px 0px;
+    min-width: 100px;
+    max-width: 100px;
+    height: 40px;
+} */
+
+/**estilos de tabla */
+
+
+a:hover, a:focus {
+    text-decoration: none;
+}
+.nav-header a {
+    color: #DFE4ED;
+}
+a {
+    cursor: pointer;
+    text-decoration:none;
+    background-color: transparent;
+}
+
+/* input con icono */
+.input-container {
+  display: -ms-flexbox; /* IE10 */
+  display: flex;
+  width: 100%;
+  /* margin-bottom: 15px; */
+}
+
+.icon {
+  padding: 10px;
+  background: dodgerblue;
+  color: white;
+  min-width: 50px;
+  text-align: center;
+}
+
+.input-field {
+  width: 100%;
+  padding: 10px;
+  outline: none;
+}
+
+.btn{
+        padding: 4px 4px;
+}
+
 </style>
