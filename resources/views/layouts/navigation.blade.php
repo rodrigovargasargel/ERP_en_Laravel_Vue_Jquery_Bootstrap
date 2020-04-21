@@ -50,6 +50,10 @@
                             <li>
                                 <a href="{{ url('/facturacion/nota_de_venta') }}"><i class="glyphicon glyphicon-list-alt"> </i>Nota de Venta <span class="nav-label"></span> </a>
                             </li>
+                        <li>
+                            <a href="{{ url('/facturacion/morosidades') }}"><i class="fa fa-money"> </i>Morosidades <span class="nav-label"></span> </a>
+                        </li>
+
 
 
 
