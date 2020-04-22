@@ -93,10 +93,15 @@
                                         </td>
 
                                         <td>
-                                            <small>{{$compra->numero_hes}} : </small>
+
                                             @if ($compra->numero_hes > 0)
-                                                @foreach($compra->hes as $hes)
-                                                    {{$hes->num_hes}} -
+                                                @foreach($compra->hes as  $index => $hes)
+                                                    @if ($index == 0)
+                                                    {{$hes->num_hes}}
+                                                    @else
+                                                    -{{$hes->num_hes}}
+                                                    @endif
+                                                    {{++$index}}
                                                     @endforeach
 
                                                 @endif

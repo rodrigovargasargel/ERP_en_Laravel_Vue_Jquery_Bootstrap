@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\factura;
 use App\factura_detalle;
 use App\Mail\TestAmazonSes;
+use App\Models\Cliente;
 use App\morosidades;
 use App\nota_de_venta;
 use App\variables_globales;
@@ -27,11 +28,13 @@ class facturaController extends Controller
         $hoy = date('Y-m-d H:i:s');
         $nota_venta=nota_de_venta::query()->with('cliente')->with('detalle')->with('hes')->where('id','=',$id)->first();
         $Cliente=$nota_venta->cliente;
+        $getRegCity=Cliente::query()->with('regiones')->with('ciudades')->where('id','=',$Cliente->id)->first();
+
         $Tipo=$Cliente['tipo_cliente'];
         $ufi = new Uf;
         $UF = $ufi->getValue();
         $Detalles=$nota_venta;
-        $FacturaBsale = $this->sendFacturaBsale($Cliente,$Detalles,$UF,$Tipo,$modo);
+        $FacturaBsale = $this->sendFacturaBsale($Cliente,$Detalles,$UF,$Tipo,$modo,$getRegCity);
         //dd($FacturaBsale);
         if($FacturaBsale['status'] == 1){
 
@@ -178,7 +181,7 @@ class facturaController extends Controller
     }
 
 
-    public function sendFacturaBsale($Cliente,$Detalles,$UF,$Tipo,$TipoToken){
+    public function sendFacturaBsale($Cliente,$Detalles,$UF,$Tipo,$TipoToken,$getRegCity){
         // si se quiere enviar datos de prueba a la api usar el token 2 para pruebas
         $TipoToken = $TipoToken;
        // $run = new Method;
@@ -192,14 +195,14 @@ class facturaController extends Controller
 
         $clientId = null;
 
-        if($Cliente['provincia']){
-            $Provincia = $Cliente['provincia'];
+        if($getRegCity['regiones']){
+            $Provincia = $getRegCity['regiones']['nombre'];
         }else{
             $Provincia = 'Llanquihue';
         }
 
-        if($Cliente['ciudad']){
-            $Ciudad = $Cliente['ciudad'];
+        if($getRegCity['ciudades']){
+            $Ciudad = $getRegCity['ciudades']['nombre'];
         }else{
             $Ciudad = 'Puerto Varas';
         }
@@ -278,7 +281,7 @@ class facturaController extends Controller
         }
 
         $payments = array();
-        $payment = array("paymentTypeId" => $Cliente['tipo_pago_bsale_id'], "amount" => $Total, "recordDate" => time());
+        $payment = array("paymentTypeId" => $Detalle['tipo_pago_bsale'], "amount" => $Total, "recordDate" => time());
         array_push($payments,$payment);
 
         $references = array();
@@ -321,15 +324,15 @@ class facturaController extends Controller
         // osea que si se esta facturando hoy, y el tipo de pago es 20 días, la fecha de vencimiento va a ser el 5 de diciembre
         //Eso solo se trabaja si el primer explode es un numero, sino es un numero, la fecha de vencimiento es el día de hoy
         // Eso es para los tipo de pago efectivo, débito, etc
-        $tipo_pago = $Cliente['tipo_pago'];
+        $tipo_pago = $Detalle['tipo_pago_bsale'];
         $Explode = explode(' ',$tipo_pago);
         // ctype_digit — Chequear posibles caracteres numéricos
-        if(ctype_digit($Explode[0])){
-            $expirationDate = time() + (intval($Explode[0]) * 24 * 60 * 60);
-        }else{
+       // if(ctype_digit($Explode[0])){
+            $expirationDate = time() + (20 * 24 * 60 * 60);
+      //  }else{
             //daria el dia actual
-            $expirationDate = time();
-        }
+           // $expirationDate = time();
+      //  }
 
         // $expirationDate = 1543186789; //2018/11/25
 
