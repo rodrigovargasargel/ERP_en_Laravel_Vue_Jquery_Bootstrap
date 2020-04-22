@@ -5,18 +5,18 @@
 @section('content')
     <?php
 
-    use Carbon\Carbon;
-
-   // $fecha1=Carbon::parse(date('Y-m-d'));
-   // $fecha1=$fecha1->format('d-m-Y');
+    $mañana        = mktime(0, 0, 0, date("m")  , date("d")+1, date("Y"));
+    $mes_anterior  = mktime(0, 0, 0, date("m")-1, date("d"),   date("Y"));
+    $año_siguiente = mktime(0, 0, 0, date("m"),   date("d"),   date("Y")+1);
+    $endDate= date('Y-m-d',mktime(0, 0, 0, date("Y") ,   date("m"),   date("d")+20)); // 20 dias.
     $fecha1=date('Y-m-d');
-    //$carbon = new \Carbon\Carbon();
+
     ?>
 
 
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-10">
-            <h2><img src="{!! asset('img/logo_ico.png') !!}"> Teledata ERP</h2>
+            <h2><img src="{!! asset('img/logo_ico.png') !!}"> Teledata ERP {{$endDate}}</h2>
             <ol class="breadcrumb">
                 <li>
                     <a href="index.html">Home</a>
@@ -85,8 +85,9 @@
                                             </div>
                                             <div class="col-lg-6">
                                                 <div class="form-group">
-                                                    <label>Fecha Emision Nota de Venta </label>
+                                                    <label>Fecha Nota Venta </label>
                                                     <input type="date" name="fecha_emision" id="fecha_emision" class="form-control" value="{{$fecha1}}">
+                                                    <!--<input type="date" name="fecha_venc" id="fecha_venc" class="form-control" value="{{$endDate}}">-->
                                                 </div>
 
                                                 <div class="form-group">

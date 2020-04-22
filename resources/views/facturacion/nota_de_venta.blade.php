@@ -38,7 +38,7 @@
                         <h5><i class="glyphicon glyphicon-list-alt"></i>  Notas de Ventas Ingresadas</h5>
 
                     </div>
-                    <div class="ibox-content">
+                    <div class="ibox-content table-responsive">
 
                          <table class="table  table-bordered table-striped dataTables-example "  >
                             <thead>
@@ -99,9 +99,9 @@
                                                     @if ($index == 0)
                                                     {{$hes->num_hes}}
                                                     @else
-                                                    -{{$hes->num_hes}}
+                                                    - {{$hes->num_hes}}
                                                     @endif
-                                                    {{++$index}}
+
                                                     @endforeach
 
                                                 @endif
