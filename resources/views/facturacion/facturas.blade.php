@@ -147,7 +147,7 @@
                                         <td>
                                             @if($factura->EstatusFacturacion!=2)
                                             <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{$factura->Id}})" class="badge badge-success" > <i class="fa fa-send-o"></i></a>
-                                            <a href="#" class="badge badge-mint text-danger  "  title="Generar Nota de Credito" onclick="elimina_nv({{$factura->Id}})"><i class="fa fa-warning"> </i></a>
+                                            <a href="#" class="badge badge-mint text-danger  "  title="Generar Nota de Credito" onclick=""><i class="fa fa-warning"> </i></a>
                                             @endif
                                         </td>
 
