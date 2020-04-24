@@ -39,6 +39,17 @@
                     <tr v-for="(item, index) in searched" :key="item.id">
                         <td v-for="cabecera in cabeceras" :key="cabecera.titulo" class="text-center">
 
+                            <!-- campos no modificables -->
+                            <span v-if="cabecera.tipo == 'no_modificable'">
+                                <span v-if="cabecera.input == 'texto'">
+                                    {{valor_path(item,cabecera.path)}}
+                                </span>
+                                <span v-if="cabecera.input == 'fecha'">
+                                    {{formatearFecha(item[cabecera.path])}}
+                                </span>
+                            </span>
+                            <!-- campos no modificables -->
+
                             <span v-if="cabecera.tipo == 'comentario'">
                                     <!-- <div class="input-container">
                                         <input class="input-field form-control" type="text" v-model="item[cabecera.tipo]">
@@ -52,42 +63,54 @@
                                     
                             </span>
 
+                            <!-- campos modo sin edicion -->
                             <span v-if="!item.edicion">
-                                <span v-if="cabecera.tipo != 'ver'">
-                                {{valor_path(item,cabecera.path)}}
+
+                                <span v-if="cabecera.tipo != 'no_modificable'">
+                                    <span v-if="cabecera.tipo != 'ver'">
+                                    {{valor_path(item,cabecera.path)}}
+                                    </span>
+                                    <md-button v-if="cabecera.tipo == 'ver'" @click="ver(item)" class="md-icon-button md-primary">
+                                        <md-icon>visibility</md-icon>
+                                    </md-button>
+
+                                    <md-switch v-if="cabecera.tipo == 'editar'" v-model="item.edicion" class="md-primary"></md-switch>
                                 </span>
-                                <md-button v-if="cabecera.tipo == 'ver'" @click="ver(item)" class="md-icon-button md-primary">
-                                    <md-icon>visibility</md-icon>
-                                </md-button>
-
-                                <md-switch v-if="cabecera.tipo == 'editar'" v-model="item.edicion" class="md-primary"></md-switch>
 
                             </span>
-                                
+                            <!-- campos modo sin edicion -->
+
+                            <!-- campos modo edicion -->
                             <span v-if="item.edicion">
-                                <input type="text" class="form-control" v-if="cabecera.input=='texto'" v-model="item[cabecera.key]">
 
-                                <select v-if="cabecera.input=='select'" class="form-control" v-model="item[cabecera.key]">
-                                    <option value="">{{`Sin ${cabecera.titulo}`}}</option>
-                                    <option v-for="opc in cabecera.opciones" :key="opc.id" :value="opc.id">{{opc[cabecera.path_opcion]}}</option>
-                                </select>
+                                <span v-if="cabecera.tipo != 'no_modificable'">
+                                    <input v-if="cabecera.input=='texto'" type="text" class="form-control" v-model="item[cabecera.key]">
 
-                    
+                                    <select v-if="cabecera.input=='select'" class="form-control" v-model="item[cabecera.key]">
+                                        <option value="">{{`Sin ${cabecera.titulo}`}}</option>
+                                        <option v-for="opc in cabecera.opciones" :key="opc.id" :value="opc.id">{{opc[cabecera.path_opcion]}}</option>
+                                    </select>
+
+                        
+                                    
+
+                                    
+
+                                    <md-switch v-if="cabecera.tipo == 'editar'" v-model="item.edicion" class="md-primary"></md-switch>
+
+                                    <md-button v-if="cabecera.tipo == 'guardar'" @click="guardar(item,index)" class="md-icon-button md-primary">
+                                        <md-icon>save</md-icon>
+                                    </md-button>
+
+                                    <md-button v-if="cabecera.tipo == 'ver'" @click="ver(item)" class="md-icon-button md-primary">
+                                        <md-icon>visibility</md-icon>
+                                    </md-button>
+                                </span>
                                 
-
-                                
-
-                                <md-switch v-if="cabecera.tipo == 'editar'" v-model="item.edicion" class="md-primary"></md-switch>
-
-                                <md-button v-if="cabecera.tipo == 'guardar'" @click="guardar(item,index)" class="md-icon-button md-primary">
-                                    <md-icon>save</md-icon>
-                                </md-button>
-
-                                <md-button v-if="cabecera.tipo == 'ver'" @click="ver(item)" class="md-icon-button md-primary">
-                                    <md-icon>visibility</md-icon>
-                                </md-button>
 
                             </span>
+                            <!-- campos modo edicion -->
+
                         </td>
                     </tr>
                 </tbody>
@@ -161,9 +184,10 @@ export default {
     
     data:()=>({
         cabeceras:[
+            {titulo:'N°',tipo:'no_modificable',path:'id',input:'texto',key:'id',ancho:'chico'},
+            {titulo:'Fecha',tipo:'no_modificable',path:'created_at',input:'fecha',key:'created_at',ancho:'mediano'},
             {titulo:'Nombre',tipo:'columna',path:'nombre',input:'texto',key:'nombre',ancho:'mediano'},
             {titulo:'Rut',tipo:'columna',path:'rut_completo',input:'texto',key:'rut_completo',ancho:'mediano'},
-            {titulo:'Tipo Cliente',tipo:'columna',path:'tipo_cliente.nombre',input:'select',key:'mantenedor_tipo_cliente_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
             {titulo:'Email',tipo:'columna',path:'email',input:'texto',key:'email',ancho:'mediano'},
             {titulo:'Teléfono',tipo:'columna',path:'telefono',input:'texto',key:'telefono',ancho:'mediano'},
             {titulo:'Mensaje',tipo:'columna',path:'mensaje',input:'texto',key:'mensaje',ancho:'muy_grande'},
@@ -171,6 +195,7 @@ export default {
             {titulo:'Latitud',tipo:'columna',path:'latitud',input:'texto',key:'latitud',ancho:'mediano'},
             {titulo:'Longitud',tipo:'columna',path:'longitud',input:'texto',key:'longitud',ancho:'mediano'},
             {titulo:'Distancia',tipo:'columna',path:'distancia',input:'texto',key:'distancia',ancho:'mediano'},
+            {titulo:'Tipo Cliente',tipo:'columna',path:'tipo_cliente.nombre',input:'select',key:'mantenedor_tipo_cliente_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
             {titulo:'Torre',tipo:'columna',path:'torre.nombre',input:'select',key:'mantenedor_site_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
             {titulo:'Estado',tipo:'columna',path:'estado.estado',input:'select',key:'estados_id',opciones:[],path_opcion:'estado',ancho:'mediano'},
             {titulo:'Plan',tipo:'columna',path:'plan.nombre',input:'select',key:'planes_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
@@ -208,7 +233,7 @@ export default {
         async cargarTipoClientes(){
             await this.axios.get('/tipo_clientes').then((res)=>{
                 this.tipo_clientes = res.data.data;
-                this.cabeceras[2].opciones = this.tipo_clientes;
+                this.cabeceras[11].opciones = this.tipo_clientes;
                 console.log('tipo_clientes',this.tipo_clientes);
             }).catch((error)=>{
                 console.log('error',error);
@@ -217,7 +242,7 @@ export default {
         async cargarEstados(){
             await this.axios.get('/estados').then((res)=>{
                 this.estados = res.data.data;
-                this.cabeceras[11].opciones = this.estados;
+                this.cabeceras[13].opciones = this.estados;
                 console.log('estados',this.estados);
             }).catch((error)=>{
                 console.log('error',error);
@@ -226,7 +251,7 @@ export default {
         async cargarTorres(){
             await this.axios.get('/torres').then((res)=>{
                 this.torres = res.data.data;
-                this.cabeceras[10].opciones = this.torres;
+                this.cabeceras[12].opciones = this.torres;
                 console.log('torres',this.torres);
             }).catch((error)=>{
                 console.log('error',error);
@@ -235,7 +260,7 @@ export default {
         async cargarPlanes(){
             await this.axios.get('/planes').then((res)=>{
                 this.planes = res.data.data;
-                this.cabeceras[12].opciones = this.planes;
+                this.cabeceras[14].opciones = this.planes;
                 console.log('planes',this.planes);
             }).catch((error)=>{
                 console.log('error',error);
@@ -267,6 +292,11 @@ export default {
 
         async guardar(item,index){
             console.log('guardando item',item);
+            if(item.rut_completo.includes('-')){
+                let dividir = item.rut_completo.split('-');
+                item.rut = dividir[0];
+                item.dv = dividir[1];
+            }
             this.progreso_2 = true;
             let body = {};
             // let keys = Object.keys(item);
@@ -341,6 +371,10 @@ export default {
             }
             return "";
             
+        },
+
+        formatearFecha(fecha){
+            return this.moment(fecha).format('DD/MM/YYYY HH:mm');
         }
     },
     computed: {
