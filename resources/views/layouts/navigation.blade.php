@@ -37,7 +37,10 @@
                             <a href="{{ route('clientes.create') }}"><i class="fa fa-group"> Crear Cliente</i> <span class="nav-label"></span> </a>
                         </li>
                         <li>
-                            <a href="{{ url('/servicio_nuevo') }}"><i class="fa fa-share"> Crear Servicio</i> <span class="nav-label"></span> </a>
+                            <a href="{{ route('servicios.create') }}"><i class="fa fa-share"> Crear Servicio</i> <span class="nav-label"></span> </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('servicios.index') }}"><i class="fa fa-eye"> Ver Servicios</i> <span class="nav-label"></span> </a>
                         </li>
                     </ul>
                 </li>
@@ -102,6 +105,14 @@
                                 <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"> Proveedores</i> <span class="nav-label"></span> </a>
                             </li>
                         @endif
+
+                            <li>
+                                <a href="{{ url('/correos/create') }}"><i class="fa fa-envelope"> Envío de Correos</i> <span class="nav-label"></span> </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('/planes.') }}"><i class="fa fa-dropbox"> Planes</i> <span class="nav-label"></span> </a>
+                            </li>
+
                             <li>
                                 <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-th-list"> Marcas</i> <span class="nav-label"></span> </a>
                             </li>

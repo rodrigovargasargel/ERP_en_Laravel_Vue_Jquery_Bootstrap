@@ -57,6 +57,14 @@ class User extends Authenticatable
     }
 
 
+
+    public function asignado_servicio(){
+        return $this->hasMany(\App\Models\Servicio::class, 'IdUsuarioAsignado');
+    }
+    public function instalador_servicio(){
+        return $this->hasMany(\App\Models\Servicio::class, 'InstaladoPor');
+    }
+
     public function getAuthPassword()
     {
         return $this->clave;

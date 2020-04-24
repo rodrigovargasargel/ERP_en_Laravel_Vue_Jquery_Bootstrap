@@ -98,4 +98,10 @@ class mantenedor_bodegaController extends Controller
         //return redirect()->route('mantenedores/bodegas');
 
     }
+
+    public function bodegasPrincipales(){   //REVISAR SI LAS BODEGAS PRINCIPALES SON LAS 0 O LAS 1
+        $pricipales = mantenedor_bodega::where('principal',0)->all();
+        return $this->sendResponse($pricipales->toArray(), 'success');
+    }
+
 }

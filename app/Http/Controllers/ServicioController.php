@@ -3,32 +3,422 @@
 namespace App\Http\Controllers;
 
 use DataTables;
+
+use App\mantenedor_bodega;
+use App\producto;
+use App\Models\Plan;
 use App\Models\Cliente;
 use App\Models\Servicio;
+use App\mantenedor_site;   // Estaciones
 use App\Models\TipoFactura;
 use App\Models\TipoServicio;
 use App\Models\GrupoServicio;
+use App\Models\EstadoServicio;
+use App\Models\ServicioInternet;
+use App\Models\ArriendoEquiposDato;
+use App\Models\PuertoPublico;
+use App\Models\MantencionRed;
+use App\Models\TraficoGenerado;
+use App\Models\DireccionIPFija;
+
+use App\User;
+use App\Models\MotivoCorreo;
+use  App\Mail\EmailServicio;
+use App\Mail\EmailEstadoServicio;
+use App\Rules\TipoServicioRule;
+use Illuminate\Support\Facades\Mail;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class ServicioController extends Controller
 {
 
-
 	public function index(){
-        $servicios = Servicio::OrderBy('FechaInstalacion')->get();
-        return view('servicios.index',['servicios'=>$servicios]);
+        $servicios = Servicio::with('clientes')->OrderByDesc('Id')->get();
+        $tecnicos = User::select('id', 'nombre')->where('nivel', 3)->get();
+        $estaciones = mantenedor_site::select('id', 'nombre')->get();
+        $estados = EstadoServicio::orderBy('nombre')->get();
+        $pendientes = Servicio::where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
+        return view('servicios.index',['servicios'=>$servicios, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados, 'pendientes'=>$pendientes]);
+    }
+
+    public function show(Servicio $servicio){
+    
+        $servicio->Grupo = @$servicio->servicios->Nombre;
+        $servicio->Valor = $servicio->Valor." UF";
+        $servicio->EstatusServicio = @$servicio->estado_servicios->nombre;
+        $servicio->TipoFactura = @$servicio->tipo_facturas->descripcion;
+        $servicio->InstaladoPor = @$servicio->tecnico_instalador->nombre;
+        $servicio->Latitud = @$servicio->Latitud. " & " .@$servicio->Longitud;
+        if ($servicio->IdServicio == 3) {
+            $servicio->tipo_moneda = @$servicio->puerto_publico->PuertoTCPUDP;    
+        } elseif ($servicio->IdServicio == 4) {
+            $servicio->tipo_moneda = @$servicio->ip_fija->DireccionIPFija;
+        } elseif ($servicio->IdServicio == 5) {
+            $servicio->tipo_moneda = @$servicio->mantencion_red->Descripcion;
+        } elseif ($servicio->IdServicio == 6) {
+            $servicio->tipo_moneda = @$servicio->trafico_generado->LineaTelefonica;
+        } elseif ($servicio->IdServicio == 1) {
+            $servicio->tipo_moneda =  @$servicio->arriendo_equipos->planes->nombre;
+        } elseif ($servicio->IdServicio == 2) {
+            $servicio->tipo_moneda = @$servicio->servicio_internet->planes->nombre;
+        }
+        $servicio->IdServicio = @$servicio->tipo_servicios->servicio;
+
+        return \Response::json($servicio);
     }
 
     public function create(){
         $clientes = Cliente::with('tipoClientes')->orderBy('nombre')->get();
-        $select_clientes = $clientes->where('tipoClientes.id','!=', 3)->pluck('nombre','rut')->all();
+        $select_clientes = $clientes->where('tipoClientes.id','!=', 3)->map(function($cliente){
+                                return $cliente->only(['id', 'rut', 'nombre', 'telefono', 'contacto', 'tipo_cliente', 'tipoClientes']);
+                            });
+
         $grupos = GrupoServicio::orderBy('Nombre')->get();
+        $estados = EstadoServicio::orderBy('nombre')->get();
         $tipo_cobro = TipoFactura::orderBy('descripcion')->get();
+        $estaciones = mantenedor_site::select('id', 'nombre')->get();
         $tipo_servicio = TipoServicio::orderBy('servicio')->get()->pluck('servicio','IdServicio')->all();
+        $pendientes = Servicio::where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
 
 
-        return view('servicios.create', ['select_clientes'=>$select_clientes, 'grupos'=>$grupos, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio]);
+        return view('servicios.create', ['select_clientes'=>$select_clientes, 'grupos'=>$grupos, 'estados'=>$estados, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones, 'pendientes'=>$pendientes]);
     }
+
+    public function store(Request $request){
+        $request->validate([
+            'Rut'=>'required',
+            'Grupo'=>'required',
+            'TipoFactura'=>'required',
+            'IdServicio'=>'required',
+            'Valor'=>'required|numeric',
+            'IdServicio' => ['required', new TipoServicioRule($request->all())]
+        ]);
+
+        //'Rut', 'Grupo', 'TipoFactura', 'Valor', 'Descuento', 'IdServicio', 'Codigo', 'Descripcion', 'EstatusInstalacion', 'FechaInstalacion', 'InstaladoPor', 'Comentario', 'UsuarioPppoe', 'Conexion', 'IdUsuarioSession', 'Direccion', 'Latitud', 'Longitud', 'Referencia', 'Contacto', 'Fono', 'FechaComprometidaInstalacion', 'PosibleEstacion', 'Equipamiento', 'SenalTeorica','IdUsuarioAsignado','SenalFinal', 'EstacionFinal', 'EstatusFacturacion', 'CostoInstalacion', 'FacturarSinInstalacion', 'CostoInstalacionDescuento', 'UsuarioPppoeTeorico', 'FechaFacturacion', 'FechaInicioDesactivacion', 'FechaFinalDesactivacion', 'FechaUltimoCobro', 'NombreServicioExtra', 'EstatusServicio', 'tipo_moneda', 'create_at', 'update_at', 'CostoInstalacionBackup', 'descuentoTemporal'
+        //dd($request->all());
+        $dv = Cliente::where('Rut', $request->Rut)->first();
+        $ultimo = Servicio::where('Rut', $request->Rut)->orderByDesc('Id')->first();
+        $Correlativo = "01";
+        $fechita = date('Y-m-d');
+        if (isset($ultimo->Id)) {
+            $Correlativo = intval(substr($ultimo->Id, -2));
+            $Correlativo++;
+            if ($Correlativo < 9){
+                $Correlativo = "0".$Correlativo; 
+            }
+        }
+
+        $codigo = TipoFactura::where('id', $request->TipoFactura)->first();
+        $codigo = $codigo->codigo;
+        $request->request->add(['Codigo' => $dv->rut."-".$dv->dv.$codigo.$Correlativo]);
+        $request->request->add(['EstatusInstalacion' => 0]);
+        $request->request->add(['EstatusFacturacion' => 0]);
+        $request->request->add(['IdUsuarioSession' => Auth::user()->id]);
+        $request->request->add(['CostoInstalacionDescuento' => 0]);
+        $request->request->add(['descuentoTemporal' => 0]);
+        $request->request->add(['FacturarSinInstalacion' => 0]);
+        $request->request->add(['FechaFacturacion' => $fechita]);
+        $request->request->add(['FechaUltimoCobro' => $fechita]);
+        $request->request->add(['FechaComprometidaInstalacion' => $fechita]);
+        !isset($request->Descuento) ? $request->request->add(['Descuento' => 0]) : $codigo = $codigo;
+
+        if ($request->TipoFactura == 25 || $request->TipoFactura == 26){
+            //Servicio temporal mensual
+            $request->request->add(['EstatusServicio' => 5]);
+            if (isset($request->FechaInicioDesactivacion)){
+                $request->FechaInicioDesactivacion = \DateTime::createFromFormat('d-m-Y', $request->FechaInicioDesactivacionTMP)->format('Y-m-d');
+                $request->FechaFinalDesactivacion = \DateTime::createFromFormat('d-m-Y', $request->FechaFinalDesactivacionTMP)->format('Y-m-d');
+            } else {
+                $request->request->add(['FechaInicioDesactivacion' => \DateTime::createFromFormat('d-m-Y', $request->FechaInicioDesactivacionTMP)->format('Y-m-d')]);
+                $request->request->add(['FechaFinalDesactivacion' => \DateTime::createFromFormat('d-m-Y', $request->FechaFinalDesactivacionTMP)->format('Y-m-d')]);
+            }
+        } else {
+            //Servicio activo normal
+            $request->request->add(['EstatusServicio' => 8]);
+            $request->FechaInicioDesactivacion = "NULL";
+            $request->FechaFinalDesactivacion = "NULL";
+        }
+        //dd($request->all());
+        $model = Servicio::create($request->all());
+        $servicios_id = $model->id;
+
+        switch ($request->IdServicio) {
+            case 1:
+                $plan = Plan::find($request->planes_id);
+                ArriendoEquiposDato::create([
+                    'IdServicio' => $servicios_id,
+                    'planes_id' => $request->planes_id,
+                    'Velocidad' => $plan->velocidad_subida."x".$plan->velocidad_bajada,
+                    'Plan' => $plan->nombre,
+                    'IdOrigen' => 0,
+                    'IdProducto' => 0,
+                    'TipoDestino' => 0
+                ]);
+                break;
+            case 2:
+                $plan = Plan::find($request->planes_id);
+                ServicioInternet::create([
+                    'IdServicio' => $servicios_id,
+                    'planes_id' => $request->planes_id,
+                    'Velocidad' => $plan->velocidad_subida."x".$plan->velocidad_bajada,
+                    'Plan' => $plan->nombre,
+                    'IdOrigen' => 0,
+                    'IdProducto' => 0,
+                    'TipoDestino' => 0
+                ]);
+                break;
+            case 3:
+                $model2 = new PuertoPublico;
+                isset($request->descripcion) ? $model2->Descripcion = $request->descripcion : $model2->Descripcion = null;
+                isset($request->puerto) ? $model2->PuertoTCPUDP = $request->puerto : $model2->PuertoTCPUDP = null;
+                $model2->IdServicio = $servicios_id;
+                $model2->save();
+                break;
+            case 4:
+                $model2 = new DireccionIPFija;
+                isset($request->descripcion) ? $model2->Descripcion = $request->descripcion : $model2->Descripcion = null;
+                isset($request->ip) ? $model2->DireccionIPFija = $request->ip : $model2->DireccionIPFija = null;
+                $model2->IdServicio = $servicios_id;
+                $model2->save();
+                break;
+            case 5:
+                $model2 = new MantencionRed;
+                isset($request->descripcion) ? $model2->Descripcion = $request->descripcion : $model2->Descripcion = null;
+                $model2->IdServicio = $servicios_id;
+                $model2->save();
+                break;
+            case 6:
+                $model2 = new TraficoGenerado;
+                isset($request->descripcion) ? $model2->Descripcion = $request->descripcion : $model2->Descripcion = null;
+                isset($request->linea) ? $model2->LineaTelefonica = $request->linea : $model2->LineaTelefonica = null;
+                $model2->IdServicio = $servicios_id;
+                $model2->save();
+                break;
+        }
+
+        $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'crea-servicio')->first();
+        $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
+         
+        $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
+        Mail::to('teledata.erp@gmail.com')
+        ->cc($usuarios)
+        ->send(new EmailServicio($model, 1));
+
+        // Checkea si hubo alguna falla en el envío de correo
+        if (Mail::failures()) {
+            return $this->sendError('No se pudo enviar e-mail de creación de servicio',null,500);
+        }
+
+        return redirect()->route('servicios.index')->with('success', 'Cliente creado correctamente.');
+    }
+
+
+
+
+    public function update(Request $request, Servicio $servicio)
+    {
+        $msge = array();
+        $msge['estado'] = "NOP";
+        if ($request->has('IdUsuarioAsignado')) {
+           // \DB::connection()->enableQueryLog();
+            $servicio->IdUsuarioAsignado = $request->IdUsuarioAsignado;
+            $servicio->save();
+            //$queries = \DB::getQueryLog();
+           // dd($queries);
+            $msge['estado'] = "OK";
+            $msge['cliente'] = @$servicio->tecnico_asignado->nombre;
+            if (isset($servicio->tecnico_asignado->email ) && ($servicio->tecnico_asignado->email != "") ) {
+                if ($servicio->IdServicio == 3) {
+                    $servicio = Servicio::with('puerto_publico')->find($servicio->Id);
+                } elseif ($servicio->IdServicio == 4) {
+                    $servicio = Servicio::with('ip_fija')->find($servicio->Id);
+                } elseif ($servicio->IdServicio == 5) {
+                    $servicio = Servicio::with('mantencion_red')->find($servicio->Id);
+                } elseif ($servicio->IdServicio == 6) {
+                    $servicio = Servicio::with('trafico_generado')->find($servicio->Id);
+                }
+                Mail::to('teledata.erp@gmail.com')
+                ->cc($servicio->tecnico_asignado->email)
+                ->send(new EmailServicio($servicio, 2 ));
+
+                if (Mail::failures()) {
+                    $msge['email']  = " No se pudo enviar e-mail al técnico asignado";
+                } else {
+                    $msge['email']  = " ( ".$servicio->tecnico_asignado->email. " )";
+                }
+
+            }
+        } elseif ($request->has('cambioEstado')) {
+
+            $servicio->EstatusServicio = $request->cambioEstado;
+            $servicio->save();
+
+            $msge['estado'] = "OK";
+            $msge['email'] = "ninguno";
+            if (isset($request->correo ) && ($request->correo == "1") ) {
+
+                $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'tecnicos')->first();
+                $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
+                $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
+                    Mail::to('teledata.erp@gmail.com')
+                    ->cc($usuarios)
+                ->send(new EmailEstadoServicio($servicio, 1 ));
+
+                if (Mail::failures()) {
+                    $msge['email']  = " No se pudo enviar e-mail ";
+                } else {
+                    $msge['email']  = " ( ".$usuarios->implode('email', ', '). " )";
+                }
+            }
+        } elseif ($request->has('actualizaFecha')) {
+
+            $request->validate([
+                'FechaInstalacion'=>'date',
+                'InstaladoPor'=>'required',
+                'EstatusServicio'=>'required',
+                'Comentario'=>'required',
+            ]);
+            $request->FechaInstalacion = \DateTime::createFromFormat('d-m-Y', $request->FechaInstalacion)->format('Y-m-d');
+            $servicio->FechaInstalacion = $request->FechaInstalacion;
+            if ($request->actualizaFecha == 1) 
+                $servicio->FechaUltimoCobro = $request->FechaInstalacion;
+            if (($servicio->IdServicio == 1) || ($servicio->IdServicio == 2)) {
+                $servicio->InstaladoPor  = $request->InstaladoPor;
+                $servicio->UsuarioPppoe  = $request->UsuarioPppoe;
+                $servicio->SenalFinal    = $request->SenalFinal;
+                $servicio->EstacionFinal = $request->EstacionFinal;
+            }
+            $servicio->EstatusServicio = $request->EstatusServicio;
+            $servicio->Comentario = @$request->Comentario;
+            $servicio->save();
+            
+            if ($servicio->IdServicio == 3) {
+                $model = PuertoPublico::where('IdServicio', $servicio->Id)->first();
+                if (isset($model->IdServicio)) {
+                    $model->PuertoTCPUDP = $request->puerto;
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                } else {
+                    $model = new PuertoPublico;
+                    $model->IdServicio = $servicio->Id;
+                    $model->PuertoTCPUDP = $request->puerto;
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                }
+            } elseif ($servicio->IdServicio == 4) {
+                $model = DireccionIPFija::where('IdServicio', $servicio->Id)->first();
+                if (isset($model->IdServicio)) {
+                    $model->DireccionIPFija = $request->ip;
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                } else {
+                    $model = new DireccionIPFija;
+                    $model->IdServicio = $servicio->Id;
+                    $model->DireccionIPFija = $request->ip;
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                }
+            } elseif ($servicio->IdServicio == 5) {
+                $model = MantencionRed::where('IdServicio', $servicio->Id)->first();
+                if (isset($model->IdServicio)) {
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                } else {
+                    $model = new MantencionRed;
+                    $model->IdServicio = $servicio->Id;
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                }
+            } elseif ($servicio->IdServicio == 6) {
+                $model = TraficoGenerado::where('IdServicio', $servicio->Id)->first();
+                if (isset($model->IdServicio)) {
+                    $model->LineaTelefonica = $request->linea;
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                } else {
+                    $model = new TraficoGenerado;
+                    $model->IdServicio = $servicio->Id;
+                    $model->LineaTelefonica = $request->linea;
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                }
+            }
+
+            $msge['estado'] = "OK";
+            $msge['codigo'] = $servicio->Codigo;
+            $msge['email']  = " NO SE ENVIÓ CORREO, YA QUE SIGUE PENDIENTE DE INSTALACIÓN";
+
+            if ($servicio->EstatusServicio != 8) {
+                if ($servicio->IdServicio == 3) {
+                    $servicio = Servicio::with('puerto_publico')->find($servicio->Id);
+                } elseif ($servicio->IdServicio == 4) {
+                    $servicio = Servicio::with('ip_fija')->find($servicio->Id);
+                } elseif ($servicio->IdServicio == 5) {
+                    $servicio = Servicio::with('mantencion_red')->find($servicio->Id);
+                } elseif ($servicio->IdServicio == 6) {
+                    $servicio = Servicio::with('trafico_generado')->find($servicio->Id);
+                }
+                $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'activa-servicio')->first();
+                $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
+                $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
+                Mail::to('teledata.erp@gmail.com')
+                ->cc($usuarios)
+                ->send(new EmailServicio($servicio, 3));
+
+                if (Mail::failures()) {
+                    $msge['email']  = " No se pudo enviar e-mail a usuarios ";
+                } else {
+                    $msge['email']  = " ( ".$usuarios->implode('email', ', '). " )";
+                }
+            }
+        }
+
+        return json_encode($msge);
+    }
+
+
+    public function selectTipoCobro($tipo)
+    {
+        $tipos = TipoFactura::with('tipos_facturacion')->where('tipo_documento', $tipo)->get();
+        $list = '<option value=""> No se encontró tipo doc cliente ... </option>';
+        if ($tipos->count() > 0) {
+            $list = '<option value=""> Seleccione ... </option>';
+            foreach ($tipos as $row) {
+                $list .= '<option value="'.$row->id.'">'.$row->codigo.' - '.$row->descripcion.' - '.$row->tipos_facturacion->nombre.'</option>';
+            }
+        }
+        return ($list);
+    }
+
+
+    public function tipoServicio($tipo)
+    {
+        $productos = producto::with('tipo_producto', 'marca', 'modelo')->get();
+        $bodegas = mantenedor_bodega::where('principal', 0)->get();
+        $planes = Plan::orderBy('nombre')->get();
+        $productos = $productos->sortBy('modelo.nombre')->sortBy('marca.nombre')->all();
+        $prods = collect([]);
+        foreach ($productos  as $key => $value) {
+            $prods->push(['id'=>$value->id, 'nombre'=>$value->marca->nombre." ".$value->modelo->nombre ]);
+        }
+        if (\Request::ajax()) {
+            return \Response::json(\View::make('clientesServicios.'.$tipo,['planes' => $planes,'bodegas' => $bodegas,'productos' => $prods])->render());
+        }
+    }
+
+    public function usuarioPppoe(Request $request)
+    {
+        $user = $request->ppoe;
+        $ppoe = Servicio::where('UsuarioPppoeTeorico', $user)->first();
+        if (isset($ppoe->Id)) {
+            return "true";
+        } else {
+            return "false";
+        }
+    }
+
 
 }

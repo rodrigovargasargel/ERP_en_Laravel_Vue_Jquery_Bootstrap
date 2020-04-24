@@ -7,27 +7,7 @@
 				<h4><span class="modal-title-servicio"></span></h4>
 			</div>
 			<div class="modal-body">
-				<div class="row">
-					<div class="panel"><!--Panel body-->						
-						<div class="panel-body">	
-							<div class="dataServicios">
-								<table class="table table-responsive table-striped" id="tabla_ver_servicios">
-								    <thead>
-								        <tr>
-								            <th>Código de Servicios</th>
-								            <th>Conexión</th>
-								            <th>Valor</th>
-								            <th>Fecha Instalación</th>
-								            <th>Estado</th>
-								            <th>Tipo de Servicio</th>
-								            <th>Opciones</th>
-								        </tr>
-								    </thead>
-								</table>
-							</div>
-						</div>
-					</div>
-				</div>
+				@include('clientesServicios.tablaServicios');
 			</div>
 			<div class="modal-footer">
 				<button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>

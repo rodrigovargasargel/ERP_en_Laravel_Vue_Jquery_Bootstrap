@@ -11,6 +11,8 @@
                 <div class="compo-grupo">
                     <select id="Activo" name="Activo" class="form-control" data-live-search="true">
                         <option value="">Seleccione...</option>
+                        <option value="8">Pendiente Instalación</option>
+                        <option value="9">Sin Factibilidad</option>
                         <option value="1">Activo</option>
                         <option value="2">Suspendido</option>
                         <option value="3">Corte Comercial</option>

@@ -7,19 +7,20 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Plan extends Model
 {
-    use SoftDeletes;
 
     protected $table = 'planes';
-    public $timestamps = true;
+    
+    protected $fillable = ['nombre', 'velocidad_subida', 'velocidad_bajada', 'valor_referencia', 'tipo_moneda'];
+    
+    use SoftDeletes;
 
-    protected $dates = [
-        'deleted_at',
-    ];
 
-    protected $fillable = ['nombre','velocidad_subida','velocidad_bajada','valor_referencia','tipo_moneda','activo'];
+    public function arriendos(){   // 1
+        return $this->hasOne(ArriendoEquiposDato::class, 'planes_id');
+    }
 
-    public function contacto_factibilidades()
-    {
-        return $this->hasMany(Contacto_Factibilidad::class, 'planes_id', 'id');
+    public function servicio_internet(){  // 2
+        return $this->hasOne(ServicioInternet::class, 'planes_id');
     }
 }
+
