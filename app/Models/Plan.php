@@ -14,12 +14,11 @@ class Plan extends Model
     use SoftDeletes;
 
 
-    /*public function responsable()    {
+    public function arriendos(){   // 1
+        return $this->hasOne(ArriendoEquiposDato::class, 'planes_id');
+    }
 
-        return $this->belongsTo(User::class,'personal_id', 'id');
+    public function servicio_internet(){  // 2
+        return $this->hasOne(ServicioInternet::class, 'planes_id');
     }
-    public function compras(){
-        return $this->hasMany(compra_ingreso::class,'mantenedor_bodegas_id');
-    }
-    */
 }

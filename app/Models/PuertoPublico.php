@@ -12,4 +12,8 @@ class PuertoPublico extends Model
 
     protected $fillable = ['IdServicio','PuertoTCPUDP','Descripcion'];
 
+    public function servicios(){
+        return $this->hasOne(Servicio::class, 'IdServicio', 'Id');
+    }
+
 }

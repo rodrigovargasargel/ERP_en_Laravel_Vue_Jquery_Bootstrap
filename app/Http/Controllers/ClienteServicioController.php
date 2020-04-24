@@ -21,6 +21,7 @@ class ClienteServicioController extends Controller
                         servicios.Codigo AS 'Codigo',
                         servicios.Conexion AS 'Conexion',
                         servicios.Valor,
+                        servicios.IdServicio,
                         COALESCE ( grupo_servicio.Nombre, servicios.Grupo ) AS Grupo,
                         DATE_FORMAT(servicios.FechaInstalacion, '%d-%m-%Y')  AS 'Fecha',
                         DATE_FORMAT(servicios.FechaInicioDesactivacion, '%d-%m-%Y')  AS 'FIniD',
@@ -67,10 +68,9 @@ class ClienteServicioController extends Controller
             	if ($filtro->count() > 0) {
             		$eliminar = '<i class="fa fa-times eliminarServicio" attr="'.$services->Id.'" aria-hidden="true" title="eliminar"></i>';
             	}
-                return ' <i class="fa fa-power-off estatusServicio" attr="'.$services->Id.'"  data-toggle="modal" finid="'.$services->FIniD.'" ffind="'.$services->FFinD.'" estado="'.$services->Estado.'" data-target="#modalEstatus" aria-hidden="true" title="Activar/Desactivar"></i>
-							<i class="fa fa-plus listDatosTecnicos" attr="'.$services->Id.'"  data-toggle="modal" data-target="#verServicios" aria-hidden="true" title="Ver datos técnicos"></i>
-							<i class="fa fa-pencil-square-o mostrarDatosTecnicos" attr="'.$services->Id.'"  data-toggle="modal" data-target="#modalEditar" aria-hidden="true" title="Editar"></i>'.$eliminar;
-                        
+                return ' <i class="fa fa-power-off estado-servicio" attr="'.$services->Id.'"  data-toggle="modal" finid="'.$services->FIniD.'" ffind="'.$services->FFinD.'" estado="'.$services->Estado.'" data-target="#modalEstatus" aria-hidden="true" title="Activar/Desactivar"></i> |
+							<i class="fa fa-eye ver-servicio" attr="'.$services->Id.'" id-serv="'.$services->IdServicio.'" cod="'.$services->Codigo.'" data-toggle="modal" data-target="#verServicios" aria-hidden="true" title="Ver servicio"></i>';
+
             })
             ->rawColumns(['servicios', 'action'])
             ->make(true);

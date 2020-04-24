@@ -5,7 +5,7 @@
 @section('content')
 
     <div class="row wrapper border-bottom white-bg page-heading">
-        <div class="col-lg-10">
+        <div class="col-lg-3">
             <h2>Teledata ERP</h2>
             <ol class="breadcrumb">
                 <li>
@@ -16,6 +16,22 @@
                 </li>
             </ol>
         </div>
+
+        <div class="col-lg-7 img-thumbnail">
+            <ul> <b> @php count($pendientes) @endphp Servicios pendientes de Activación: </b>
+            @php $hoy = date('Y-m-d'); @endphp
+            @foreach ($pendientes as $row)
+                @if ( $row->FechaComprometidaInstalacion < $hoy )
+                    <li class="text-danger"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} -- {{ $row->Codigo }}
+                @elseif ( $row->FechaComprometidaInstalacion == $hoy )
+                    <li class="text-warning"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} -- {{ $row->Codigo }}
+                @else
+                    <li class="text-success"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} -- {{ $row->Codigo }}
+                @endif                    
+            @endforeach 
+            </ul>
+        </div>
+
         <div class="col-lg-2">
             <div class="head-list" style="padding: 10px;">
                 <a href="{{ route('servicios.create') }}" class="btn btn-info pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
@@ -37,14 +53,14 @@
                             <table class="table table-striped table-bordered table-hover dataTables-example" >
                                 <thead>
                                 <tr>
-                                    <th>Id</th>
-                                    <th>Cliente</th>
-                                    <th>Código</th>
-                                    <th>Direccion</th>
-                                    <th>Detalle</th>
-                                    <th>Compromiso Instalación</th>
-                                    <th>Estado</th>
-                                    <th>Accion(s)</th>
+                                    <th style="width:5% !important">Id</th>
+                                    <th style="width:25% !important">Cliente</th>
+                                    <th style="width:13% !important">Código</th>
+                                    <th style="width:15% !important">Direccion</th>
+                                    <th style="width:15% !important">Detalle</th>
+                                    <th style="width:9% !important">Compromiso Instalación</th>
+                                    <th style="width:8% !important">Estado</th>
+                                    <th style="width:10% !important">Accion(s)</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -69,27 +85,27 @@
                                             {{ $row->FechaComprometidaInstalacion }}
                                         </td>
                                         <td>
-                                            {{ $row->estado_servicios->nombre }}
+                                            {{ @$row->estado_servicios->nombre }}
                                         </td>
                                         <td>
                                           @if ($row->EstatusServicio == 8)    
-                                            <a class="btn-primary fa fa-gear asignar-tecnico" title="Asignar a un Técnico"
+                                            <a class="btn-primary fa fa-user-plus fa-lg asignar-tecnico" title="Asignar a un Técnico"
                                                 cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" tec="{{$row->IdUsuarioAsignado}}" serv="{{$row->Id}}"
                                                 ></a>
-                                            <span><bold>||</bold></span>
+                                            <span><bold> | </bold></span>
                                           @endif
                                             
                                           @if ($row->EstatusServicio == 8)
-                                            <a class="btn-success fa fa-check activar" title="Activar"
+                                            <a class="btn-success fa fa-check fa-lg activar" title="Activar" id-serv="{{$row->IdServicio}}" tipo="{{$row->tipo_servicios->servicio}}"
                                                 cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" ip="{{$row->InstaladoPor}}"
                                                 fi="{{is_null($row->FechaInstalacion) ? '' : @\DateTime::createFromFormat('Y-m-d', $row->FechaInstalacion)->format('d-m-Y')}}" 
                                                 ppt="{{$row->UsuarioPppoeTeorico}}" upp="{{$row->UsuarioPppoe}}" st="{{$row->SenalTeorica}}" sf="{{$row->SenalFinal}}"
-                                                pe="{{$row->PosibleEstacion}}" ef="{{$row->EstacionFinal}}" est="{{$row->EstatusServicio}}" com="{{$row->Comentario}}"
+                                                pe="{{$row->PosibleEstacion}}" ef="{{$row->EstacionFinal}}" est="{{$row->EstatusServicio}}" com="{{$row->Comentario}}" des="{{$row->Comentario}}" lin="{{@$row->trafico_generado->LineaTelefonica}}" pto="{{@$row->puerto_publico->PuertoTCPUDP}}" ipf="{{@$row->ip_fija->DireccionIPFija}}"
                                                 ></a>
-                                            <span><bold>||</bold></span>                                            
+                                            <span><bold> | </bold></span>                                            
 
                                           @endif
-                                            <a class="fa fa-eye ver-servicio" title="Ver detalle" cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}"></a>
+                                            <a class="fa fa-eye fa-lg ver-servicio" title="Ver detalle" cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" id-serv="{{$row->IdServicio}}"></a>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -112,6 +128,7 @@
                 responsive: true,
                 order: [[ 0, "desc" ]],
                 dom: '<"html5buttons"B>lTfgitp',
+                autoWidth: false,
                 buttons: [
 
                     {extend: 'excel', title: 'Servicios'},
@@ -142,6 +159,7 @@
         });
 
         $('body').on('click', '#grabarTecnico', function() {
+            document.getElementById("grabarTecnico").disabled=true;
             let id = $('.id-serv').val();
             let url = "{{ url('/servicios') }}/"+id
             let csrf_token = "{{ csrf_token() }}";
@@ -160,7 +178,7 @@
                     if (( data.estado != null) && (data.estado == "OK")) {
                         $('#agregarTecnico').modal('hide');
                         bootbox.alert('Tecnico ( '+ data.cliente +' ) asignado correctamente . E-mail enviado a ' + data.email);
-                        location.reload();
+                        setTimeout('location.reload()', 5000);
                     } else {
                         bootbox.alert('Ha ocurrido un error :-(  No se asignó el Técnico');
                     }
@@ -178,26 +196,24 @@
 
         //Activar servicio
         $(document).on('click', '.activar', function() {
+            var arr_ids = ['Id','FechaInstalacion','InstaladoPor','UsuarioPppoeTeorico','UsuarioPppoe','SenalTeorica','SenalFinal','PosibleEstacion','EstacionFinal','Estatus','Comentario','descripcion','linea','puerto','ip'];
+            var arr_values = ['serv','fi','ip','ppt','upp','st','sf','pe','ef','est','com','des','lin','pto','ipf']
+
             $('#modalTarea').modal('show');
-            $('#Id').val($(this).attr('serv'));
-            $('.Codigo').html("Código servicio: " + $(this).attr('cod') + "<br> Cliente: " + $(this).attr('cli'));
-            $('#FechaInstalacion').val($(this).attr('fi'));
-            $('#InstaladoPor').val($(this).attr('ip')).change();
-            $('#UsuarioPppoeTeorico').val($(this).attr('ppt'));
-            if ($(this).attr('upp') != "") {
-                $('#UsuarioPppoe').val($(this).attr('upp'));
-            } else {
-                $('#UsuarioPppoe').val("@teledata");
+            $('.Codigo').html("Código servicio: " + $(this).attr('cod') + "<br> Cliente: " + $(this).attr('cli')+ "<br> Servicio: " + $(this).attr('tipo') );
+            for (var i = 0; i < 15; i++) {
+                $('#'+arr_ids[i]).val($(this).attr(arr_values[i]));
+                if ((i == 2) || (i == 8) || (i == 9)) {
+                    $('#'+arr_ids[i]).change();
+                }
             }
-            $('#SenalTeorica').val($(this).attr('st'));
-            $('#SenalFinal').val($(this).attr('sf'));
-            $('#PosibleEstacion').val($(this).attr('pe'));
-            $('#EstacionFinal').val($(this).attr('ef')).change();
-            $('#Estatus').val($(this).attr('est')).change();
-            $('#Comentario').val($(this).attr('com'));
+            let tipoServ = $(this).attr('id-serv');
+            $('.tipos').hide();
+            $('.serv-'+tipoServ).show();
         });
 
         $('body').on('click', '#guardarTarea', function() {
+            document.getElementById("guardarTarea").disabled=true;
             let id = $('#Id').val();
             let url = "{{ url('/servicios') }}/"+id
             let csrf_token = "{{ csrf_token() }}";
@@ -211,9 +227,13 @@
                 SenalFinal: $('#SenalFinal').val(),
                 EstacionFinal: $('#EstacionFinal').val(),
                 EstatusServicio: $('#Estatus').val(),
-                Comentario: $('#Comentario').val()
+                Comentario:  $('#Comentario').val(),
+                puerto: $('#puerto').val(),     //3
+                ip: $('#ip').val(),         //4
+                linea: $('#linea').val(),       //6
+                descripcion: $('#descripcion').val()
             };
-            
+
             $.ajax({
                 url: url,
                 type: 'PATCH',
@@ -223,7 +243,7 @@
                     if (( data.estado != null) && (data.estado == "OK")) {
                         $('#modalTarea').modal('hide');
                         bootbox.alert('Servicio ( '+ data.codigo +' ) actualizado correctamente . E-mail enviado a ' + data.email);
-                        location.reload();
+                        setTimeout('location.reload()', 5000);
                     } else {
                         bootbox.alert('Ha ocurrido un error :-( '+ data.errors );
                     }
@@ -244,14 +264,17 @@
         $(document).on('click', '.ver-servicio', function() {
             $('#modalServicio').modal('show');
             let id = $(this).attr('serv');
+            let tipoServ = $(this).attr('id-serv');
             $('.titulito').html("Código servicio: " + $(this).attr('cod') + "<br> Cliente: " + $(this).attr('cli'));
-            let url = "{{ url('/servicios') }}/"+id
+            let url = "{{ url('/servicios') }}/"+id;
+
             $.ajax({
                 url: url,
                 type: 'GET',
                 success: function(data) {
                     Object.keys(data).forEach(key => $('.'+key).html(data[key]))
-                    Object.keys(data).forEach(key => console.log(key, data[key]))
+                    $('.tipos').hide();
+                    $('.serv-'+tipoServ).show();
                 },
                 error:function (jqXHR, exception) {
                     bootbox.alert('Error al traer los datos' );
@@ -270,6 +293,13 @@
                 language: 'es'
             });
         });
+
+        $('body').on('change', "#IdUsuarioAsignado", function() {
+            document.getElementById("grabarTecnico").disabled=false;
+        });
+
+        
+
 
     </script>
 

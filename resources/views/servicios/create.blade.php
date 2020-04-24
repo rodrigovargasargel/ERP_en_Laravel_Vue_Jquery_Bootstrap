@@ -6,6 +6,7 @@
 <style type="text/css"> 
 	.filter-option{ font-size: 12px !important;}
 	#tabla_ver_servicios_length, #tabla_ver_servicios_info, .margencito {margin-left: 200px !important;}
+	.bordecito{border-color:green; border-style:solid; border-width:1px}
 </style>
 
 <?php
@@ -14,16 +15,37 @@
 ?>
 <div class="boxed">
 	<div id="content-container">
-		<div id="page-title" style="padding-right: 25px;">
-		</div>
-		<br>
-		<ol class="breadcrumb">
-			<li><a href="#">Inicio</a></li>
-			<li class="active">Servicios</li>
-		</ol>
+		<div class="col-lg-4">
+            <h2>Teledata ERP</h2>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+                <li>
+                    <a>Servicios</a>
+                </li>
+                <li class="active">
+                    <strong>Crear</strong>
+                </li>
+            </ol>
+        </div>
+        <div class="col-lg-7 img-thumbnail">
+            <ul> <b> @php count($pendientes) @endphp Servicios pendientes de Activación: </b>
+            @php $hoy = date('Y-m-d'); @endphp
+            @foreach ($pendientes as $row)
+                @if ( $row->FechaComprometidaInstalacion < $hoy )
+                    <li class="text-danger"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} -- {{ $row->Codigo }}
+                @elseif ( $row->FechaComprometidaInstalacion == $hoy )
+                    <li class="text-warning"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} -- {{ $row->Codigo }}
+                @else
+                    <li class="text-success"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} -- {{ $row->Codigo }}
+                @endif                    
+            @endforeach 
+            </ul>
+        </div>
 		<div id="page-content">
 			<div class="row">
-				<div class="col-md-5">
+				<div class="col-md-5 bordecito">
 					<div class="panel ">
 						<!--Panel heading-->
 						<div class="panel-heading">
@@ -109,7 +131,7 @@
 									<div class="col-md-7 form-group">
 										<div class="campo-servicio">
 											<label>Tipo de Servicio</label>
-											<select name="IdServicio" id="TipoServicio" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Servicio">
+											<select name="IdServicio" id="TipoServicio" class="form-control selectpicker" id-serv="{{old('IdServicio')}}" data-live-search="true" validate="not_null" data-nombre="Servicio">
 												<option value="">Seleccione...</option>
 												@foreach ($tipo_servicio as $key => $row )
                                                     <option value="{{$key}}" {{ old('IdServicio') == $key ? 'selected' : '' }}>{{$row}}</option>
@@ -258,7 +280,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-md-7 table-responsive">
+				<div class="col-md-7 table-responsive bordecito">
 					<h3 class="panel-title margencito">Servicios registrados</h3>
 					
 					<div class="col-md-12">
@@ -294,7 +316,6 @@
 				                <label class="compo-grupo">Estado del Servicio</label>
 				                <div class="compo-grupo">
 				                    <select id="Activo" name="EstatusServicio" class="form-control selectpicker" data-live-search="true">
-				                    	<option value="">Seleccione...</option>
 				                    	@foreach ($estados as $row )
                                             <option value="{{$row->id}}" {{ old('EstatusServicio') == $row->id ? 'selected' : '' }}>{{$row->nombre}}</option>
                                         @endforeach				                        
@@ -346,7 +367,7 @@
 		</div><!-- /.modal-content -->
 	</div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
-<div class="modal fade" tabindex="-1" role="dialog" id="verServicios" aria-labelledby="verServicios">
+<!--<div class="modal fade" tabindex="-1" role="dialog" id="verServicios" aria-labelledby="verServicios">
 	<div class="modal-dialog modal-lg" role="document">
 		<div class="modal-content">
 			<div class="modal-header">
@@ -357,7 +378,7 @@
 			</div>
 		</div>
 	</div>
-</div>
+</div>-->
 <div class="modal fade" id="agregarDatosTecnicos">
 	<div class="modal-dialog" role="document">
 		<div class="modal-content">
@@ -543,7 +564,7 @@
 		</div>
 	</div>
 </div>
-
+@include('servicios.show')
 
 
 
@@ -571,9 +592,8 @@
 <script type="text/javascript">
 
 	$(document).ready(function() {
-        var id_serv = {{old('IdServicio')}}
-        console.log(id_serv);
-        if (id_serv > 0) {
+        var id_serv = $('#IdServicio').attr('id-serv');
+        if ((id_serv !== null) && (id_serv > 0)) {
         	$('#TipoServicio').trigger('change');
         	$('#Rut').trigger('change');
         }
@@ -788,6 +808,66 @@
         });
     });
 
+
+    $('body').on('click', '#updateEstatus', function() {
+        document.getElementById("updateEstatus").disabled=true;
+        let id = $('.estado-servicio').attr("attr");
+        let url = "{{ url('/servicios') }}/"+id
+        let csrf_token = "{{ csrf_token() }}";
+        var form = {
+            _method: "PATCH",
+            _token: csrf_token,
+            cambioEstado: $('#Activo').val(),
+            correo: $('#selectEnviaCorreo').val()
+        };
+
+        $.ajax({
+            url: url,
+            type: 'PATCH',
+            data: form,
+            success: function(response) {
+                var data = JSON.parse(response)
+                if (( data.estado != null) && (data.estado == "OK")) {
+                    $('#modalEstatus').modal('hide');
+                    bootbox.alert('Estado cambiado correctamente . E-mail enviado a ' + data.email);
+                    setTimeout('location.reload()', 3000);
+                } else {
+                    bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
+                }
+            },
+            error:function (jqXHR, exception) {
+                let errores = "";
+                obj = jqXHR.responseJSON.errors;
+                Object.keys(obj).forEach(function(key) {
+                  errores += obj[key];
+                })
+                bootbox.alert('Ha ocurrido un error :-( '+ errores );
+            }
+        });
+    });
+
+
+    // Ver servicio
+    $(document).on('click', '.ver-servicio', function() {
+        $('#modalServicio').modal('show');
+        let id = $(this).attr('attr');
+        let tipoServ = $(this).attr('id-serv');
+        $('.titulito').html("Código servicio: " + $(this).attr('cod') + "<br> Cliente: " + $(this).attr('cli'));
+        let url = "{{ url('/servicios') }}/"+id;
+
+        $.ajax({
+            url: url,
+            type: 'GET',
+            success: function(data) {
+                Object.keys(data).forEach(key => $('.'+key).html(data[key]))
+                $('.tipos').hide();
+                $('.serv-'+tipoServ).show();
+            },
+            error:function (jqXHR, exception) {
+                bootbox.alert('Error al traer los datos' );
+            }
+        });
+    });
 </script>
 @endsection
 

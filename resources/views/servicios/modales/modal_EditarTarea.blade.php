@@ -41,47 +41,74 @@
                             </div>
                         </div>
                         <div class="clearfix m-b-10"></div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="control-label" for="UsuarioPppoeTeorico">Posible Usuario PPPoE</label>
-                                <input id="UsuarioPppoeTeorico" name="UsuarioPppoeTeorico" type="text" class="form-control input-sm" disabled>
+                        <div class="row callout callout-success">
+                            <div class="col-md-6 tipos serv-1 serv-2" >
+                                <div class="form-group">
+                                    <label class="control-label" for="UsuarioPppoeTeorico">Posible Usuario PPPoE</label>
+                                    <input id="UsuarioPppoeTeorico" name="UsuarioPppoeTeorico" type="text" class="form-control input-sm" disabled>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="control-label" for="UsuarioPppoe">Usuario PPPoE Final</label>
-                                <input id="UsuarioPppoe" name="UsuarioPppoe" type="text" placeholder="Ingrese el Usuario PPPoE" class="form-control input-sm text-right" validate="not_null" data-nombre="Usuario PPPoE">
+                            <div class="col-md-6 tipos serv-1 serv-2">
+                                <div class="form-group">
+                                    <label class="control-label" for="UsuarioPppoe">Usuario PPPoE Final</label>
+                                    <input id="UsuarioPppoe" name="UsuarioPppoe" type="text" placeholder="Ingrese el Usuario PPPoE" class="form-control input-sm text-right" validate="not_null" data-nombre="Usuario PPPoE">
+                                </div>
                             </div>
-                        </div>
-                        <div class="clearfix m-b-10"></div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="control-label" for="SenalTeorica">Señal Teorica</label>
-                                <input id="SenalTeorica" name="SenalTeorica" type="text" class="form-control input-sm" disabled>
+                            <div class="clearfix m-b-10"></div>                         
+                            <div class="col-md-6 tipos serv-1 serv-2">
+                                <div class="form-group">
+                                    <label class="control-label" for="SenalTeorica">Señal Teorica</label>
+                                    <input id="SenalTeorica" name="SenalTeorica" type="text" class="form-control input-sm" disabled>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="control-label" for="SenalFinal">Señal Final</label>
-                                <input id="SenalFinal" name="SenalFinal" type="text" placeholder="Ingrese la Señal Final" class="form-control input-sm" validate="not_null" data-nombre="Señal Final">
+                            <div class="col-md-6 tipos serv-1 serv-2">
+                                <div class="form-group">
+                                    <label class="control-label" for="SenalFinal">Señal Final</label>
+                                    <input id="SenalFinal" name="SenalFinal" type="text" placeholder="Ingrese la Señal Final" class="form-control input-sm" validate="not_null" data-nombre="Señal Final">
+                                </div>
                             </div>
-                        </div>
-                        <div class="clearfix m-b-10"></div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="control-label" for="PosibleEstacion">Estaciones de Referencia</label>
-                                <input id="PosibleEstacion" name="PosibleEstacion" type="text" class="form-control input-sm" disabled>
+                            <div class="clearfix m-b-10"></div>
+                            <div class="col-md-6 tipos serv-1 serv-2">
+                                <div class="form-group">
+                                    <label class="control-label" for="PosibleEstacion">Estaciones de Referencia</label>
+                                    <input id="PosibleEstacion" name="PosibleEstacion" type="text" class="form-control input-sm" disabled>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="control-label" for="EstacionFinal">Estación Final</label>
-                                <select name="EstacionFinal" id="EstacionFinal" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Estación Final">
-                                    <option class="seleccione" value="">Seleccione...</option>
-                                        @foreach ($estaciones as $row )
-                                            <option value="{{$row->nombre}}" {{ old('EstacionFinal') == $row->nombre ? 'selected' : '' }}>{{$row->nombre}}</option>
-                                        @endforeach
-                                </select>
+                            <div class="col-md-6 tipos serv-1 serv-2">
+                                <div class="form-group">
+                                    <label class="control-label" for="EstacionFinal">Estación Final</label>
+                                    <select name="EstacionFinal" id="EstacionFinal" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Estación Final">
+                                        <option class="seleccione" value="">Seleccione...</option>
+                                            @foreach ($estaciones as $row )
+                                                <option value="{{$row->nombre}}" {{ old('EstacionFinal') == $row->nombre ? 'selected' : '' }}>{{$row->nombre}}</option>
+                                            @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="clearfix m-b-10"></div>
+                            <div class="col-md-6 tipos serv-3">
+                                <div class="form-group">
+                                    <label class="control-label" for="puerto">Puerto TCP/UDP</label>
+                                    <input id="puerto" name="puerto" type="text" class="form-control input-sm">
+                                </div>
+                            </div>
+                            <div class="col-md-6 tipos serv-4">
+                                <div class="form-group">
+                                    <label class="control-label" for="ip">Dirección IP Fija</label>
+                                    <input id="ip" name="ip" type="text" class="form-control input-sm">
+                                </div>
+                            </div>
+                            <div class="col-md-6 tipos serv-6">
+                                <div class="form-group">
+                                    <label class="control-label" for="linea">Linea Telefónica</label>
+                                    <input id="linea" name="linea" type="text" class="form-control input-sm">
+                                </div>
+                            </div>
+                            <div class="col-md-12 tipos serv-3 serv-4 serv-5 serv-6">
+                                <div class="form-group">
+                                    <label class="control-label" for="descripcion">Descripción</label>
+                                    <input id="descripcion" name="descripcion" type="text" placeholder="Ingrese del servicio" class="form-control input-sm" validate="not_null" data-nombre="descripcion">
+                                </div>
                             </div>
                         </div>
                         <div class="clearfix m-b-10"></div>

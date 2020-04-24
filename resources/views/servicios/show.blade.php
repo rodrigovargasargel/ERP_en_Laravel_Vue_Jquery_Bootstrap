@@ -38,6 +38,14 @@
 											<td class="text-right odd"> Fono Contacto : &nbsp;</td>
 											<td class="Fono"></td>
 										</tr>
+										<tr>
+											<td class="text-right odd"> Tipo de Servicio : &nbsp;</td>
+											<td class="IdServicio" width="58%"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Estado Servicio : &nbsp;</td>
+											<td class="EstatusServicio" width="58%"></td>
+										</tr>
 									</tbody>
 								</table>
 						</div>
@@ -45,62 +53,67 @@
 							<h4 class="text-center">Información Técnica</h4>
 								<table class="view-show">
 									<tbody>
-										<tr>
+										<tr class="tipos serv-1 serv-2">
 											<td width="42%" class="text-right odd"> Alias de Conexión : &nbsp;</td>
-											<td class="IdServicio" width="58%"></td>
+											<td class="Conexion" width="58%"></td>
 										</tr>
-										<tr>
+										<tr class="tipos serv-6">
 											<td width="42%" class="text-right odd"> Linea Telefónica : &nbsp;</td>
-											<td class="IdServicio" width="58%"></td>
+											<td class="tipo_moneda" width="58%"></td>
 										</tr>
-										<tr>
+										<tr class="tipos serv-7">
 											<td width="42%" class="text-right odd"> Nombre Servicio : &nbsp;</td>
-											<td class="IdServicio" width="58%"></td>
+											<td class="NombreServicioExtra" width="58%"></td>
 										</tr>
-										<tr>
+										<tr class="tipos serv-4">
 											<td width="42%" class="text-right odd"> Dirección IP Fija : &nbsp;</td>
-											<td class="IdServicio" width="58%"></td>
+											<td class="tipo_moneda" width="58%"></td>
+										</tr>
+										<tr class="tipos serv-3">
+											<td width="42%" class="text-right odd"> Puerto TCP/UDP : &nbsp;</td>
+											<td class="tipo_moneda" width="58%"></td>
+										</tr>
+										<tr class="tipos serv-1 serv-2">
+											<td class="text-right odd"> Plan : &nbsp;</td>
+											<td class="tipo_moneda" ></td>
+										</tr>
+										<tr class="tipos serv-1 serv-2">
+											<td class="text-right odd"> Dirección (de la antena) : &nbsp;</td>
+											<td class="Direccion"></td>
+										</tr>
+										<tr class="tipos serv-1 serv-2">
+											<td class="text-right odd"> Coordenadas : &nbsp;</td>
+											<td class="Latitud"></td>
 										</tr>
 										<tr>
-											<td width="42%" class="text-right odd"> Puerto TCP/UDP : &nbsp;</td>
-											<td class="IdServicio" width="58%"></td>
+											<td class="text-right odd "> Fecha Comprometida : &nbsp;</td>
+											<td class="FechaComprometidaInstalacion"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Fecha Instalacion : &nbsp;</td>
+											<td class="FechaInstalacion"></td>
+										</tr>
+										<tr class="tipos serv-1 serv-2">
+											<td class="text-right odd"> Estacion Final : &nbsp;</td>
+											<td class="EstacionFinal"></td>
+										</tr>
+										<tr class="tipos serv-1 serv-2">
+											<td class="text-right odd"> Usuario PPPoE Final : &nbsp;</td>
+											<td class="UsuarioPppoe"></td>
+										</tr>
+										<tr class="tipos serv-1 serv-2">
+											<td class="text-right odd"> Equipamiento : &nbsp;</td>
+											<td class="Equipamiento"></td>
+										</tr>
+										<tr class="tipos serv-1 serv-2">
+											<td class="text-right odd"> Señal Final : &nbsp;</td>
+											<td class="SenalFinal"></td>
 										</tr>
 										<tr>
 											<td width="42%" class="text-right odd"> Descripción : &nbsp;</td>
 											<td class="Descripcion" width="58%"></td>
 										</tr>
-										<tr>
-											<td class="text-right odd"> Plan : &nbsp;</td>
-											<td class="IdServicio" ></td>
-										</tr>
-										<tr>
-											<td class="text-right odd"> Dirección (de la antena) : &nbsp;</td>
-											<td class="Direccion"></td>
-										</tr>
-										<tr>
-											<td class="text-right odd"> Coordenadas : &nbsp;</td>
-											<td class="Latitud"></td>
-										</tr>
-										<tr>
-											<td class="text-right odd"> Fecha Comprometida : &nbsp;</td>
-											<td class="FechaComprometidaInstalacion"></td>
-										</tr>
-										<tr>
-											<td class="text-right odd"> Estacion Referencia : &nbsp;</td>
-											<td class="PosibleEstacion"></td>
-										</tr>
-										<tr>
-											<td class="text-right odd"> Posible Usuario PPPoE : &nbsp;</td>
-											<td class="UsuarioPppoe"></td>
-										</tr>
-										<tr>
-											<td class="text-right odd"> Equipamiento : &nbsp;</td>
-											<td class="Equipamiento"></td>
-										</tr>
-										<tr>
-											<td class="text-right odd"> Señal Teorica : &nbsp;</td>
-											<td class="SenalTeorica"></td>
-										</tr>
+										
 									</tbody>
 								</table>
 						</div>

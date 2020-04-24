@@ -24,6 +24,7 @@ use App\Models\DireccionIPFija;
 use App\User;
 use App\Models\MotivoCorreo;
 use  App\Mail\EmailServicio;
+use App\Mail\EmailEstadoServicio;
 use App\Rules\TipoServicioRule;
 use Illuminate\Support\Facades\Mail;
 
@@ -39,11 +40,33 @@ class ServicioController extends Controller
         $tecnicos = User::select('id', 'nombre')->where('nivel', 3)->get();
         $estaciones = mantenedor_site::select('id', 'nombre')->get();
         $estados = EstadoServicio::orderBy('nombre')->get();
-        return view('servicios.index',['servicios'=>$servicios, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados]);
+        $pendientes = Servicio::where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
+        return view('servicios.index',['servicios'=>$servicios, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados, 'pendientes'=>$pendientes]);
     }
 
     public function show(Servicio $servicio){
     
+        $servicio->Grupo = @$servicio->servicios->Nombre;
+        $servicio->Valor = $servicio->Valor." UF";
+        $servicio->EstatusServicio = @$servicio->estado_servicios->nombre;
+        $servicio->TipoFactura = @$servicio->tipo_facturas->descripcion;
+        $servicio->InstaladoPor = @$servicio->tecnico_instalador->nombre;
+        $servicio->Latitud = @$servicio->Latitud. " & " .@$servicio->Longitud;
+        if ($servicio->IdServicio == 3) {
+            $servicio->tipo_moneda = @$servicio->puerto_publico->PuertoTCPUDP;    
+        } elseif ($servicio->IdServicio == 4) {
+            $servicio->tipo_moneda = @$servicio->ip_fija->DireccionIPFija;
+        } elseif ($servicio->IdServicio == 5) {
+            $servicio->tipo_moneda = @$servicio->mantencion_red->Descripcion;
+        } elseif ($servicio->IdServicio == 6) {
+            $servicio->tipo_moneda = @$servicio->trafico_generado->LineaTelefonica;
+        } elseif ($servicio->IdServicio == 1) {
+            $servicio->tipo_moneda =  @$servicio->arriendo_equipos->planes->nombre;
+        } elseif ($servicio->IdServicio == 2) {
+            $servicio->tipo_moneda = @$servicio->servicio_internet->planes->nombre;
+        }
+        $servicio->IdServicio = @$servicio->tipo_servicios->servicio;
+
         return \Response::json($servicio);
     }
 
@@ -58,10 +81,10 @@ class ServicioController extends Controller
         $tipo_cobro = TipoFactura::orderBy('descripcion')->get();
         $estaciones = mantenedor_site::select('id', 'nombre')->get();
         $tipo_servicio = TipoServicio::orderBy('servicio')->get()->pluck('servicio','IdServicio')->all();
-        
+        $pendientes = Servicio::where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
 
 
-        return view('servicios.create', ['select_clientes'=>$select_clientes, 'grupos'=>$grupos, 'estados'=>$estados, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones]);
+        return view('servicios.create', ['select_clientes'=>$select_clientes, 'grupos'=>$grupos, 'estados'=>$estados, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones, 'pendientes'=>$pendientes]);
     }
 
     public function store(Request $request){
@@ -193,17 +216,30 @@ class ServicioController extends Controller
     }
 
 
+
+
     public function update(Request $request, Servicio $servicio)
     {
         $msge = array();
         $msge['estado'] = "NOP";
         if ($request->has('IdUsuarioAsignado')) {
+           // \DB::connection()->enableQueryLog();
             $servicio->IdUsuarioAsignado = $request->IdUsuarioAsignado;
             $servicio->save();
+            //$queries = \DB::getQueryLog();
+           // dd($queries);
             $msge['estado'] = "OK";
             $msge['cliente'] = @$servicio->tecnico_asignado->nombre;
             if (isset($servicio->tecnico_asignado->email ) && ($servicio->tecnico_asignado->email != "") ) {
-                
+                if ($servicio->IdServicio == 3) {
+                    $servicio = Servicio::with('puerto_publico')->find($servicio->Id);
+                } elseif ($servicio->IdServicio == 4) {
+                    $servicio = Servicio::with('ip_fija')->find($servicio->Id);
+                } elseif ($servicio->IdServicio == 5) {
+                    $servicio = Servicio::with('mantencion_red')->find($servicio->Id);
+                } elseif ($servicio->IdServicio == 6) {
+                    $servicio = Servicio::with('trafico_generado')->find($servicio->Id);
+                }
                 Mail::to('teledata.erp@gmail.com')
                 ->cc($servicio->tecnico_asignado->email)
                 ->send(new EmailServicio($servicio, 2 ));
@@ -215,6 +251,28 @@ class ServicioController extends Controller
                 }
 
             }
+        } elseif ($request->has('cambioEstado')) {
+
+            $servicio->EstatusServicio = $request->cambioEstado;
+            $servicio->save();
+
+            $msge['estado'] = "OK";
+            $msge['email'] = "ninguno";
+            if (isset($request->correo ) && ($request->correo == "1") ) {
+
+                $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'tecnicos')->first();
+                $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
+                $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
+                    Mail::to('teledata.erp@gmail.com')
+                    ->cc($usuarios)
+                ->send(new EmailEstadoServicio($servicio, 1 ));
+
+                if (Mail::failures()) {
+                    $msge['email']  = " No se pudo enviar e-mail ";
+                } else {
+                    $msge['email']  = " ( ".$usuarios->implode('email', ', '). " )";
+                }
+            }
         } elseif ($request->has('actualizaFecha')) {
 
             $request->validate([
@@ -223,40 +281,100 @@ class ServicioController extends Controller
                 'EstatusServicio'=>'required',
                 'Comentario'=>'required',
             ]);
-                $request->FechaInstalacion = \DateTime::createFromFormat('d-m-Y', $request->FechaInstalacion)->format('Y-m-d');
-                $servicio->FechaInstalacion = $request->FechaInstalacion;
-                if ($request->actualizaFecha == 1) 
-                    $servicio->FechaUltimoCobro = $request->FechaInstalacion;
-                $servicio->InstaladoPor = $request->InstaladoPor;
-                $servicio->UsuarioPppoe = $request->UsuarioPppoe;
-                $servicio->SenalFinal = $request->SenalFinal;
+            $request->FechaInstalacion = \DateTime::createFromFormat('d-m-Y', $request->FechaInstalacion)->format('Y-m-d');
+            $servicio->FechaInstalacion = $request->FechaInstalacion;
+            if ($request->actualizaFecha == 1) 
+                $servicio->FechaUltimoCobro = $request->FechaInstalacion;
+            if (($servicio->IdServicio == 1) || ($servicio->IdServicio == 2)) {
+                $servicio->InstaladoPor  = $request->InstaladoPor;
+                $servicio->UsuarioPppoe  = $request->UsuarioPppoe;
+                $servicio->SenalFinal    = $request->SenalFinal;
                 $servicio->EstacionFinal = $request->EstacionFinal;
-                $servicio->EstatusServicio = $request->EstatusServicio;
-                $servicio->Comentario = @$request->Comentario;
-                $servicio->save();
-                $msge['estado'] = "OK";
-                $msge['codigo'] = $servicio->Codigo;
-                $msge['email']  = " NO SE ENVIÓ CORREO, YA QUE SIGUE PENDIENTE DE INSTALACIÓN";
-
-                if ($servicio->EstatusServicio != 8) {
-
-                    $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'activa-servicio')->first();
-                    $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
-                    $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
-                    Mail::to('teledata.erp@gmail.com')
-                    ->cc($usuarios)
-                    ->send(new EmailServicio($servicio, 3));
-
-                    if (Mail::failures()) {
-                        $msge['email']  = " No se pudo enviar e-mail a usuarios ";
-                    } else {
-                        $msge['email']  = " ( ".$usuarios->implode('email', ', '). " )";
-                    }
-                }
+            }
+            $servicio->EstatusServicio = $request->EstatusServicio;
+            $servicio->Comentario = @$request->Comentario;
+            $servicio->save();
             
+            if ($servicio->IdServicio == 3) {
+                $model = PuertoPublico::where('IdServicio', $servicio->Id)->first();
+                if (isset($model->IdServicio)) {
+                    $model->PuertoTCPUDP = $request->puerto;
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                } else {
+                    $model = new PuertoPublico;
+                    $model->IdServicio = $servicio->Id;
+                    $model->PuertoTCPUDP = $request->puerto;
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                }
+            } elseif ($servicio->IdServicio == 4) {
+                $model = DireccionIPFija::where('IdServicio', $servicio->Id)->first();
+                if (isset($model->IdServicio)) {
+                    $model->DireccionIPFija = $request->ip;
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                } else {
+                    $model = new DireccionIPFija;
+                    $model->IdServicio = $servicio->Id;
+                    $model->DireccionIPFija = $request->ip;
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                }
+            } elseif ($servicio->IdServicio == 5) {
+                $model = MantencionRed::where('IdServicio', $servicio->Id)->first();
+                if (isset($model->IdServicio)) {
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                } else {
+                    $model = new MantencionRed;
+                    $model->IdServicio = $servicio->Id;
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                }
+            } elseif ($servicio->IdServicio == 6) {
+                $model = TraficoGenerado::where('IdServicio', $servicio->Id)->first();
+                if (isset($model->IdServicio)) {
+                    $model->LineaTelefonica = $request->linea;
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                } else {
+                    $model = new TraficoGenerado;
+                    $model->IdServicio = $servicio->Id;
+                    $model->LineaTelefonica = $request->linea;
+                    $model->Descripcion = $request->descripcion;
+                    $model->save();
+                }
+            }
 
+            $msge['estado'] = "OK";
+            $msge['codigo'] = $servicio->Codigo;
+            $msge['email']  = " NO SE ENVIÓ CORREO, YA QUE SIGUE PENDIENTE DE INSTALACIÓN";
+
+            if ($servicio->EstatusServicio != 8) {
+                if ($servicio->IdServicio == 3) {
+                    $servicio = Servicio::with('puerto_publico')->find($servicio->Id);
+                } elseif ($servicio->IdServicio == 4) {
+                    $servicio = Servicio::with('ip_fija')->find($servicio->Id);
+                } elseif ($servicio->IdServicio == 5) {
+                    $servicio = Servicio::with('mantencion_red')->find($servicio->Id);
+                } elseif ($servicio->IdServicio == 6) {
+                    $servicio = Servicio::with('trafico_generado')->find($servicio->Id);
+                }
+                $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'activa-servicio')->first();
+                $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
+                $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
+                Mail::to('teledata.erp@gmail.com')
+                ->cc($usuarios)
+                ->send(new EmailServicio($servicio, 3));
+
+                if (Mail::failures()) {
+                    $msge['email']  = " No se pudo enviar e-mail a usuarios ";
+                } else {
+                    $msge['email']  = " ( ".$usuarios->implode('email', ', '). " )";
+                }
+            }
         }
-
 
         return json_encode($msge);
     }
