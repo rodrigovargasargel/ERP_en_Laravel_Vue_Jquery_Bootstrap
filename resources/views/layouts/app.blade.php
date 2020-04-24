@@ -52,7 +52,16 @@
             @include('layouts.topnavbar')
 
             <!-- Main view  -->
-            @yield('content')
+            <div class="ibox" id="ibox1">
+
+                <div class="ibox-content">
+                    <div class="sk-spinner sk-spinner-double-bounce">
+                        <div class="sk-double-bounce1"></div>
+                        <div class="sk-double-bounce2"></div>
+                    </div>
+                     @yield('content')
+                </div>
+            </div>
 
 
             <!-- Footer -->
@@ -70,6 +79,10 @@
   <!-- Mainly scripts -->
   <script type="text/javascript">
     var path_base = "{{env('MIX_URL')}}";
+    var center
+    var mapOptions
+    var map
+    var mapCenter
   </script>
   <script src="{!! asset('js/jquery-3.1.1.min.js') !!}"></script>
   <script src="{!! asset('js/bootstrap.min.js') !!}"></script>
@@ -156,6 +169,17 @@
 
 
         });*/
+
+        $(function(){
+
+            $('#toggleSpinners').on('click', function(){
+
+                $('#ibox1').children('.ibox-content').toggleClass('sk-loading');
+                $('#ibox2').children('.ibox-content').toggleClass('sk-loading');
+
+            })
+
+        })
     </script>
 @yield('mijava')
 

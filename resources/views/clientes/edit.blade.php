@@ -310,7 +310,7 @@
 		            	loadContactos();
 		            	$('#telefono').val($('#fono').val());
 				        $('#correo').val($('#email').val());
-				        $("contacto").val($('#NombreContacto').val());
+				        $("#contacto").val($('#NombreContacto').val());
 				        $('#contacto').change();
 		                $('#modalContactos').modal('hide');
 		                bootbox.alert('Registro '+msge+' Exitosamente');

@@ -13,7 +13,7 @@ class TipoFacturacion extends Model
     protected $fillable = ['nombre']; 
 
     public function tipos_factura(){
-        return $this->hasMany(TipoFactura::class, 'id', 'tipo_facturacion');
+        return $this->hasMany(TipoFactura::class, 'tipo_facturacion');
     }
 
     

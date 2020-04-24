@@ -13,6 +13,9 @@ class Cliente extends Model
         'rut', 'dv', 'nombre', 'giro', 'direccion', 'correo', 'contacto', 'comentario', 'telefono', 'region', 'ciudad', 'alias', 'tipo_cliente', 'id_usuario_sistema', 'clase_cliente', 'cliente_id_bsale', 'tipo_pago_bsale_id', 'posee_pac', 'state', 'fecha_creacion', 'fecha_actualizacion', 'href', 'firstName', 'lastName', 'hasCredit', 'maxCredit', 'city', 'companyOrPerson', 'accumulatePoints', 'points', 'pointsUpdated', 'sendDte', 'isForeigner', 'posee_prefactura'
     ];
 
+    public function servicios(){
+        return $this->hasMany(Servicio::class, 'rut', 'Rut');
+    }
     public function tipoClientes(){
         return $this->belongsTo(\App\mantenedor_tipo_cliente::class, 'tipo_cliente');
     }

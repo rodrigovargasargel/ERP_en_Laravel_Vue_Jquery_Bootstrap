@@ -23,6 +23,7 @@
                 },
                 "buttons": {
                     "copy": "Copiar",
+                    "print": "Imprimir",
                     "colvis": "Visibilidad"
                 }
 }
