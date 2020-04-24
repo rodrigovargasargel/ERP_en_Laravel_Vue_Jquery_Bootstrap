@@ -30,14 +30,15 @@ Route::group(['middleware' => ['auth']], function () {
             'clientes'      => 'ClienteController',
             'giros'         => 'GiroController',
             'contactos'     => 'ContactoController',
-            'servicios'     => 'ServicioController'
+            'servicios'     => 'ServicioController',
+            'planes'        => 'PlanController'
         ]);
 
         Route::get('/get_clientes', 'ClienteController@getClientes')->name('get_clientes');
         Route::get('/clientes/servicios/{cliente}', 'ClienteServicioController@servicios');
         Route::get('/clientes/ciudad/{region}', 'ClienteController@getCiudades');
         Route::get('/clientes/existe/{rut}', 'ClienteController@buscaCliente');
-        Route::get('/clientes/resumen/{cliente}', 'ClienteController@resumen')->name('clientes_resumen');;
+        Route::get('/clientes/resumen/{cliente}', 'ClienteController@resumen')->name('clientes_resumen');
 
         Route::get('/clientes/docs_extras/{cliente}', 'ClienteServicioController@filtrarDocsExtras');
         Route::get('/clientes/docs_pagados/{cliente}', 'ClienteServicioController@filtrarDocPagados');
@@ -46,24 +47,17 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/contactos/lista/{cliente}', 'ContactoController@getContactos');
         Route::get('/contactos/lista2/{cliente}', 'ContactoController@getContactos2');
         Route::get('/contactos/select/{cliente}', 'ContactoController@selectContactos');
+        Route::get('/tipo_factura/select/{tipo}', 'ServicioController@selectTipoCobro');
 
-
+        Route::get('/servicios/tipo_servicio/{tipo}', 'ServicioController@tipoServicio');
+        Route::post('/servicios/ppoe', 'ServicioController@usuarioPppoe');
 
         Route::get('/main', 'HomeController@index')->name("main");
         Route::get('/minor', 'HomeController@minor')->name("minor");
 
         Route::get('/home', 'HomeController@index')->name('home');
-        Route::get('/cliente_nuevo', 'ClienteController@createClase')->name('cliente_nuevo');
-        Route::get('/servicio_nuevo', 'ClienteController@serviciosClase')->name('cliente_servicios');
-        Route::get('/cliente/resumen/{id}', 'ClienteController@resumenCliente')->name('cliente_resumen');
 
-        Route::get('/clientes/otroServicio', 'ClienteController@otroServicio');
-        Route::get('/clientes/mantencionRed', 'ClienteController@mantencionRed');
-        Route::get('/clientes/arriendoEquipos', 'ClienteController@arriendoEquipos');
-        Route::get('/clientes/traficoGenerado', 'ClienteController@traficoGenerado');
-        Route::get('/clientes/servicioInternet', 'ClienteController@servicioInternet');
-        Route::get('/clientes/mensualidadIPFija', 'ClienteController@mensualidadIPFija');
-        Route::get('/clientes/mensualidadPuertoPublicos', 'ClienteController@mensualidadPuertoPublicos');
+        
         Route::get('/cliente/{id?}', 'ClienteController@showClase')->name('cliente');
         
         Route::get('/mantenedores/bodegas', 'mantenedor_bodegaController@show')->name('mantenedores/bodegas');
@@ -72,6 +66,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/mantenedores/bodegas_editar/{id}', 'mantenedor_bodegaController@editar')->name('mantenedores/bodegas_editar');
         Route::post('/mantenedores/bodegas_modificar', 'mantenedor_bodegaController@modificar')->name('mantenedores/bodegas_modificar');
         Route::get('/mantenedores/bodegas_eliminar/{id}', 'mantenedor_bodegaController@eliminar')->name('mantenedores/bodegas_eliminar');
+        Route::get('/mantenedores/bodegas_principales', 'mantenedor_bodegaController@bodegasPrincipales');
 
         Route::get('/mantenedores/costos', 'mantenedor_costoController@show')->name('mantenedores/costos');
         Route::get('/mantenedores/costos_nuevo', 'mantenedor_costoController@nuevo')->name('mantenedores/costos_nuevo');
@@ -169,8 +164,6 @@ Route::group(['middleware' => ['auth']], function () {
 
 
 });
-
-Route::get('/home', 'HomeController@index')->name('home');
 
 Route::get('/logout', function () {
 
