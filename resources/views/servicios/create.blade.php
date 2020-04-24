@@ -7,6 +7,7 @@
 	.filter-option{ font-size: 12px !important;}
 	#tabla_ver_servicios_length, #tabla_ver_servicios_info, .margencito {margin-left: 200px !important;}
 	.bordecito{border-color:green; border-style:solid; border-width:1px}
+	.img-thumbnail{background-color: #eafaf1 }
 </style>
 
 <?php
@@ -30,7 +31,7 @@
             </ol>
         </div>
         <div class="col-lg-7 img-thumbnail">
-            <ul> <b> @php count($pendientes) @endphp Servicios pendientes de Activación: </b>
+            <ul> <b> @php echo count($pendientes); @endphp Servicios pendientes de Activación: </b>
             @php $hoy = date('Y-m-d'); @endphp
             @foreach ($pendientes as $row)
                 @if ( $row->FechaComprometidaInstalacion < $hoy )
@@ -765,6 +766,9 @@
         	ppoe: $(this).val(),
             _token: "{{ csrf_token() }}"
         };
+                	console.log($(this).val());
+                	console.log("hola");
+
         $.ajax({
             type: "POST",
             data: form,
@@ -852,7 +856,7 @@
         $('#modalServicio').modal('show');
         let id = $(this).attr('attr');
         let tipoServ = $(this).attr('id-serv');
-        $('.titulito').html("Código servicio: " + $(this).attr('cod') + "<br> Cliente: " + $(this).attr('cli'));
+        $('.titulito').html("Código servicio: " + $(this).attr('cod'));
         let url = "{{ url('/servicios') }}/"+id;
 
         $.ajax({

@@ -147,10 +147,10 @@ class ServicioController extends Controller
 
         switch ($request->IdServicio) {
             case 1:
-                $plan = Plan::find('id', $model->planes_id)->get();
+                $plan = Plan::find($request->planes_id);
                 ArriendoEquiposDato::create([
                     'IdServicio' => $servicios_id,
-                    'planes_id' => $model->planes_id,
+                    'planes_id' => $request->planes_id,
                     'Velocidad' => $plan->velocidad_subida."x".$plan->velocidad_bajada,
                     'Plan' => $plan->nombre,
                     'IdOrigen' => 0,
@@ -159,10 +159,10 @@ class ServicioController extends Controller
                 ]);
                 break;
             case 2:
-                $plan = Plan::find('id', $model->planes_id)->get();
+                $plan = Plan::find($request->planes_id);
                 ServicioInternet::create([
                     'IdServicio' => $servicios_id,
-                    'planes_id' => $model->planes_id,
+                    'planes_id' => $request->planes_id,
                     'Velocidad' => $plan->velocidad_subida."x".$plan->velocidad_bajada,
                     'Plan' => $plan->nombre,
                     'IdOrigen' => 0,
