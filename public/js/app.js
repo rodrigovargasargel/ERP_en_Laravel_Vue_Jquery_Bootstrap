@@ -2469,6 +2469,29 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 var toLower = function toLower(text) {
@@ -2489,6 +2512,20 @@ var buscar = function buscar(items, term) {
   data: function data() {
     return {
       cabeceras: [{
+        titulo: 'N°',
+        tipo: 'no_modificable',
+        path: 'id',
+        input: 'texto',
+        key: 'id',
+        ancho: 'chico'
+      }, {
+        titulo: 'Fecha',
+        tipo: 'no_modificable',
+        path: 'created_at',
+        input: 'fecha',
+        key: 'created_at',
+        ancho: 'mediano'
+      }, {
         titulo: 'Nombre',
         tipo: 'columna',
         path: 'nombre',
@@ -2501,15 +2538,6 @@ var buscar = function buscar(items, term) {
         path: 'rut_completo',
         input: 'texto',
         key: 'rut_completo',
-        ancho: 'mediano'
-      }, {
-        titulo: 'Tipo Cliente',
-        tipo: 'columna',
-        path: 'tipo_cliente.nombre',
-        input: 'select',
-        key: 'mantenedor_tipo_cliente_id',
-        opciones: [],
-        path_opcion: 'nombre',
         ancho: 'mediano'
       }, {
         titulo: 'Email',
@@ -2559,6 +2587,15 @@ var buscar = function buscar(items, term) {
         path: 'distancia',
         input: 'texto',
         key: 'distancia',
+        ancho: 'mediano'
+      }, {
+        titulo: 'Tipo Cliente',
+        tipo: 'columna',
+        path: 'tipo_cliente.nombre',
+        input: 'select',
+        key: 'mantenedor_tipo_cliente_id',
+        opciones: [],
+        path_opcion: 'nombre',
         ancho: 'mediano'
       }, {
         titulo: 'Torre',
@@ -2646,7 +2683,7 @@ var buscar = function buscar(items, term) {
                 _context.next = 2;
                 return this.axios.get('/tipo_clientes').then(function (res) {
                   _this.tipo_clientes = res.data.data;
-                  _this.cabeceras[2].opciones = _this.tipo_clientes;
+                  _this.cabeceras[11].opciones = _this.tipo_clientes;
                   console.log('tipo_clientes', _this.tipo_clientes);
                 })["catch"](function (error) {
                   console.log('error', error);
@@ -2679,7 +2716,7 @@ var buscar = function buscar(items, term) {
                 _context2.next = 2;
                 return this.axios.get('/estados').then(function (res) {
                   _this2.estados = res.data.data;
-                  _this2.cabeceras[11].opciones = _this2.estados;
+                  _this2.cabeceras[13].opciones = _this2.estados;
                   console.log('estados', _this2.estados);
                 })["catch"](function (error) {
                   console.log('error', error);
@@ -2712,7 +2749,7 @@ var buscar = function buscar(items, term) {
                 _context3.next = 2;
                 return this.axios.get('/torres').then(function (res) {
                   _this3.torres = res.data.data;
-                  _this3.cabeceras[10].opciones = _this3.torres;
+                  _this3.cabeceras[12].opciones = _this3.torres;
                   console.log('torres', _this3.torres);
                 })["catch"](function (error) {
                   console.log('error', error);
@@ -2745,7 +2782,7 @@ var buscar = function buscar(items, term) {
                 _context4.next = 2;
                 return this.axios.get('/planes').then(function (res) {
                   _this4.planes = res.data.data;
-                  _this4.cabeceras[12].opciones = _this4.planes;
+                  _this4.cabeceras[14].opciones = _this4.planes;
                   console.log('planes', _this4.planes);
                 })["catch"](function (error) {
                   console.log('error', error);
@@ -2858,19 +2895,26 @@ var buscar = function buscar(items, term) {
       _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee8(item, index) {
         var _this6 = this;
 
-        var body;
+        var dividir, body;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee8$(_context8) {
           while (1) {
             switch (_context8.prev = _context8.next) {
               case 0:
                 console.log('guardando item', item);
+
+                if (item.rut_completo.includes('-')) {
+                  dividir = item.rut_completo.split('-');
+                  item.rut = dividir[0];
+                  item.dv = dividir[1];
+                }
+
                 this.progreso_2 = true;
                 body = {}; // let keys = Object.keys(item);
                 // keys.forEach(k => {
                 //     body[k]=item[k];
                 // });
 
-                _context8.next = 5;
+                _context8.next = 6;
                 return this.axios.put("/contacto_factibilidad/".concat(item.id), item).then(function (res) {
                   console.log('item actualizado', res);
                   var actualizado = res.data.data; //actualizar el item del array de objetos para que quede reactivo
@@ -2884,12 +2928,12 @@ var buscar = function buscar(items, term) {
                   _this6.progreso_2 = false;
                 });
 
-              case 5:
+              case 6:
                 // console.log('keys',keys);
                 // console.log('body',body);
                 console.log('body_2', item);
 
-              case 6:
+              case 7:
               case "end":
                 return _context8.stop();
             }
@@ -2951,6 +2995,9 @@ var buscar = function buscar(items, term) {
       }
 
       return "";
+    },
+    formatearFecha: function formatearFecha(fecha) {
+      return this.moment(fecha).format('DD/MM/YYYY HH:mm');
     }
   },
   computed: {
@@ -57894,6 +57941,36 @@ var render = function() {
                         "td",
                         { key: cabecera.titulo, staticClass: "text-center" },
                         [
+                          cabecera.tipo == "no_modificable"
+                            ? _c("span", [
+                                cabecera.input == "texto"
+                                  ? _c("span", [
+                                      _vm._v(
+                                        "\n                                " +
+                                          _vm._s(
+                                            _vm.valor_path(item, cabecera.path)
+                                          ) +
+                                          "\n                            "
+                                      )
+                                    ])
+                                  : _vm._e(),
+                                _vm._v(" "),
+                                cabecera.input == "fecha"
+                                  ? _c("span", [
+                                      _vm._v(
+                                        "\n                                " +
+                                          _vm._s(
+                                            _vm.formatearFecha(
+                                              item[cabecera.path]
+                                            )
+                                          ) +
+                                          "\n                            "
+                                      )
+                                    ])
+                                  : _vm._e()
+                              ])
+                            : _vm._e(),
+                          _vm._v(" "),
                           cabecera.tipo == "comentario"
                             ? _c(
                                 "span",
@@ -57927,212 +58004,243 @@ var render = function() {
                             : _vm._e(),
                           _vm._v(" "),
                           !item.edicion
-                            ? _c(
-                                "span",
-                                [
-                                  cabecera.tipo != "ver"
-                                    ? _c("span", [
-                                        _vm._v(
-                                          "\n                            " +
-                                            _vm._s(
-                                              _vm.valor_path(
-                                                item,
-                                                cabecera.path
+                            ? _c("span", [
+                                cabecera.tipo != "no_modificable"
+                                  ? _c(
+                                      "span",
+                                      [
+                                        cabecera.tipo != "ver"
+                                          ? _c("span", [
+                                              _vm._v(
+                                                "\n                                " +
+                                                  _vm._s(
+                                                    _vm.valor_path(
+                                                      item,
+                                                      cabecera.path
+                                                    )
+                                                  ) +
+                                                  "\n                                "
                                               )
-                                            ) +
-                                            "\n                            "
-                                        )
-                                      ])
-                                    : _vm._e(),
-                                  _vm._v(" "),
-                                  cabecera.tipo == "ver"
-                                    ? _c(
-                                        "md-button",
-                                        {
-                                          staticClass:
-                                            "md-icon-button md-primary",
-                                          on: {
-                                            click: function($event) {
-                                              return _vm.ver(item)
-                                            }
-                                          }
-                                        },
-                                        [_c("md-icon", [_vm._v("visibility")])],
-                                        1
-                                      )
-                                    : _vm._e(),
-                                  _vm._v(" "),
-                                  cabecera.tipo == "editar"
-                                    ? _c("md-switch", {
-                                        staticClass: "md-primary",
-                                        model: {
-                                          value: item.edicion,
-                                          callback: function($$v) {
-                                            _vm.$set(item, "edicion", $$v)
-                                          },
-                                          expression: "item.edicion"
-                                        }
-                                      })
-                                    : _vm._e()
-                                ],
-                                1
-                              )
+                                            ])
+                                          : _vm._e(),
+                                        _vm._v(" "),
+                                        cabecera.tipo == "ver"
+                                          ? _c(
+                                              "md-button",
+                                              {
+                                                staticClass:
+                                                  "md-icon-button md-primary",
+                                                on: {
+                                                  click: function($event) {
+                                                    return _vm.ver(item)
+                                                  }
+                                                }
+                                              },
+                                              [
+                                                _c("md-icon", [
+                                                  _vm._v("visibility")
+                                                ])
+                                              ],
+                                              1
+                                            )
+                                          : _vm._e(),
+                                        _vm._v(" "),
+                                        cabecera.tipo == "editar"
+                                          ? _c("md-switch", {
+                                              staticClass: "md-primary",
+                                              model: {
+                                                value: item.edicion,
+                                                callback: function($$v) {
+                                                  _vm.$set(item, "edicion", $$v)
+                                                },
+                                                expression: "item.edicion"
+                                              }
+                                            })
+                                          : _vm._e()
+                                      ],
+                                      1
+                                    )
+                                  : _vm._e()
+                              ])
                             : _vm._e(),
                           _vm._v(" "),
                           item.edicion
-                            ? _c(
-                                "span",
-                                [
-                                  cabecera.input == "texto"
-                                    ? _c("input", {
-                                        directives: [
-                                          {
-                                            name: "model",
-                                            rawName: "v-model",
-                                            value: item[cabecera.key],
-                                            expression: "item[cabecera.key]"
-                                          }
-                                        ],
-                                        staticClass: "form-control",
-                                        attrs: { type: "text" },
-                                        domProps: { value: item[cabecera.key] },
-                                        on: {
-                                          input: function($event) {
-                                            if ($event.target.composing) {
-                                              return
-                                            }
-                                            _vm.$set(
-                                              item,
-                                              cabecera.key,
-                                              $event.target.value
-                                            )
-                                          }
-                                        }
-                                      })
-                                    : _vm._e(),
-                                  _vm._v(" "),
-                                  cabecera.input == "select"
-                                    ? _c(
-                                        "select",
-                                        {
-                                          directives: [
-                                            {
-                                              name: "model",
-                                              rawName: "v-model",
-                                              value: item[cabecera.key],
-                                              expression: "item[cabecera.key]"
-                                            }
-                                          ],
-                                          staticClass: "form-control",
-                                          on: {
-                                            change: function($event) {
-                                              var $$selectedVal = Array.prototype.filter
-                                                .call(
-                                                  $event.target.options,
-                                                  function(o) {
-                                                    return o.selected
+                            ? _c("span", [
+                                cabecera.tipo != "no_modificable"
+                                  ? _c(
+                                      "span",
+                                      [
+                                        cabecera.input == "texto"
+                                          ? _c("input", {
+                                              directives: [
+                                                {
+                                                  name: "model",
+                                                  rawName: "v-model",
+                                                  value: item[cabecera.key],
+                                                  expression:
+                                                    "item[cabecera.key]"
+                                                }
+                                              ],
+                                              staticClass: "form-control",
+                                              attrs: { type: "text" },
+                                              domProps: {
+                                                value: item[cabecera.key]
+                                              },
+                                              on: {
+                                                input: function($event) {
+                                                  if ($event.target.composing) {
+                                                    return
                                                   }
-                                                )
-                                                .map(function(o) {
-                                                  var val =
-                                                    "_value" in o
-                                                      ? o._value
-                                                      : o.value
-                                                  return val
-                                                })
-                                              _vm.$set(
-                                                item,
-                                                cabecera.key,
-                                                $event.target.multiple
-                                                  ? $$selectedVal
-                                                  : $$selectedVal[0]
-                                              )
-                                            }
-                                          }
-                                        },
-                                        [
-                                          _c(
-                                            "option",
-                                            { attrs: { value: "" } },
-                                            [
-                                              _vm._v(
-                                                _vm._s("Sin " + cabecera.titulo)
-                                              )
-                                            ]
-                                          ),
-                                          _vm._v(" "),
-                                          _vm._l(cabecera.opciones, function(
-                                            opc
-                                          ) {
-                                            return _c(
-                                              "option",
+                                                  _vm.$set(
+                                                    item,
+                                                    cabecera.key,
+                                                    $event.target.value
+                                                  )
+                                                }
+                                              }
+                                            })
+                                          : _vm._e(),
+                                        _vm._v(" "),
+                                        cabecera.input == "select"
+                                          ? _c(
+                                              "select",
                                               {
-                                                key: opc.id,
-                                                domProps: { value: opc.id }
+                                                directives: [
+                                                  {
+                                                    name: "model",
+                                                    rawName: "v-model",
+                                                    value: item[cabecera.key],
+                                                    expression:
+                                                      "item[cabecera.key]"
+                                                  }
+                                                ],
+                                                staticClass: "form-control",
+                                                on: {
+                                                  change: function($event) {
+                                                    var $$selectedVal = Array.prototype.filter
+                                                      .call(
+                                                        $event.target.options,
+                                                        function(o) {
+                                                          return o.selected
+                                                        }
+                                                      )
+                                                      .map(function(o) {
+                                                        var val =
+                                                          "_value" in o
+                                                            ? o._value
+                                                            : o.value
+                                                        return val
+                                                      })
+                                                    _vm.$set(
+                                                      item,
+                                                      cabecera.key,
+                                                      $event.target.multiple
+                                                        ? $$selectedVal
+                                                        : $$selectedVal[0]
+                                                    )
+                                                  }
+                                                }
                                               },
                                               [
-                                                _vm._v(
-                                                  _vm._s(
-                                                    opc[cabecera.path_opcion]
-                                                  )
+                                                _c(
+                                                  "option",
+                                                  { attrs: { value: "" } },
+                                                  [
+                                                    _vm._v(
+                                                      _vm._s(
+                                                        "Sin " + cabecera.titulo
+                                                      )
+                                                    )
+                                                  ]
+                                                ),
+                                                _vm._v(" "),
+                                                _vm._l(
+                                                  cabecera.opciones,
+                                                  function(opc) {
+                                                    return _c(
+                                                      "option",
+                                                      {
+                                                        key: opc.id,
+                                                        domProps: {
+                                                          value: opc.id
+                                                        }
+                                                      },
+                                                      [
+                                                        _vm._v(
+                                                          _vm._s(
+                                                            opc[
+                                                              cabecera
+                                                                .path_opcion
+                                                            ]
+                                                          )
+                                                        )
+                                                      ]
+                                                    )
+                                                  }
                                                 )
-                                              ]
+                                              ],
+                                              2
                                             )
-                                          })
-                                        ],
-                                        2
-                                      )
-                                    : _vm._e(),
-                                  _vm._v(" "),
-                                  cabecera.tipo == "editar"
-                                    ? _c("md-switch", {
-                                        staticClass: "md-primary",
-                                        model: {
-                                          value: item.edicion,
-                                          callback: function($$v) {
-                                            _vm.$set(item, "edicion", $$v)
-                                          },
-                                          expression: "item.edicion"
-                                        }
-                                      })
-                                    : _vm._e(),
-                                  _vm._v(" "),
-                                  cabecera.tipo == "guardar"
-                                    ? _c(
-                                        "md-button",
-                                        {
-                                          staticClass:
-                                            "md-icon-button md-primary",
-                                          on: {
-                                            click: function($event) {
-                                              return _vm.guardar(item, index)
-                                            }
-                                          }
-                                        },
-                                        [_c("md-icon", [_vm._v("save")])],
-                                        1
-                                      )
-                                    : _vm._e(),
-                                  _vm._v(" "),
-                                  cabecera.tipo == "ver"
-                                    ? _c(
-                                        "md-button",
-                                        {
-                                          staticClass:
-                                            "md-icon-button md-primary",
-                                          on: {
-                                            click: function($event) {
-                                              return _vm.ver(item)
-                                            }
-                                          }
-                                        },
-                                        [_c("md-icon", [_vm._v("visibility")])],
-                                        1
-                                      )
-                                    : _vm._e()
-                                ],
-                                1
-                              )
+                                          : _vm._e(),
+                                        _vm._v(" "),
+                                        cabecera.tipo == "editar"
+                                          ? _c("md-switch", {
+                                              staticClass: "md-primary",
+                                              model: {
+                                                value: item.edicion,
+                                                callback: function($$v) {
+                                                  _vm.$set(item, "edicion", $$v)
+                                                },
+                                                expression: "item.edicion"
+                                              }
+                                            })
+                                          : _vm._e(),
+                                        _vm._v(" "),
+                                        cabecera.tipo == "guardar"
+                                          ? _c(
+                                              "md-button",
+                                              {
+                                                staticClass:
+                                                  "md-icon-button md-primary",
+                                                on: {
+                                                  click: function($event) {
+                                                    return _vm.guardar(
+                                                      item,
+                                                      index
+                                                    )
+                                                  }
+                                                }
+                                              },
+                                              [_c("md-icon", [_vm._v("save")])],
+                                              1
+                                            )
+                                          : _vm._e(),
+                                        _vm._v(" "),
+                                        cabecera.tipo == "ver"
+                                          ? _c(
+                                              "md-button",
+                                              {
+                                                staticClass:
+                                                  "md-icon-button md-primary",
+                                                on: {
+                                                  click: function($event) {
+                                                    return _vm.ver(item)
+                                                  }
+                                                }
+                                              },
+                                              [
+                                                _c("md-icon", [
+                                                  _vm._v("visibility")
+                                                ])
+                                              ],
+                                              1
+                                            )
+                                          : _vm._e()
+                                      ],
+                                      1
+                                    )
+                                  : _vm._e()
+                              ])
                             : _vm._e()
                         ]
                       )
