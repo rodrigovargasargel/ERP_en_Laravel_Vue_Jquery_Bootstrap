@@ -74,13 +74,13 @@
                                         //var_dump($factura->detalle);
 
                                         $neto=$factura->detalle->sum('Valor');
-                                        $cantidad=$factura->detalle->sum('Cantidad');
-                                        $monto=$cantidad*$neto;
-                                        $iva=$monto*0.19;
-                                        $total=$monto+$iva;
-                                        $total=round( $total, 0, PHP_ROUND_HALF_UP);
-                                        $neto=round( $neto, 0, PHP_ROUND_HALF_UP);
-                                        //$total=$factura->detalle->sum('Total');
+                                        //$cantidad=$factura->detalle->sum('Cantidad');
+                                        //$monto=$cantidad*$neto;
+                                        //$iva=$monto*0.19;
+                                        //$total=$monto+$iva;
+                                        //$total=round( $total, 0, PHP_ROUND_HALF_UP);
+                                        //$neto=round( $neto, 0, PHP_ROUND_HALF_UP);
+                                        $total=$factura->detalle->sum('Total');
                                         $pagos=$factura->pagos->sum('Monto');
                                     }
 
