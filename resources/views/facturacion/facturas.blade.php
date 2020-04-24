@@ -74,7 +74,7 @@
                                         //var_dump($factura->detalle);
 
                                         $neto=$factura->detalle->sum('Valor');
-                                        //$cantidad=$factura->detalle->sum('Cantidad');
+                                       // $cantidad=$factura->detalle->sum('Cantidad');
                                         //$monto=$cantidad*$neto;
                                         //$iva=$monto*0.19;
                                         //$total=$monto+$iva;
@@ -93,6 +93,7 @@
                                     if ($factura->pagos != null){
                                         $pagos=$factura->pagos->sum('Monto');
                                         $saldo=$total-$pagos;
+                                        $saldo=round( $saldo, 0, PHP_ROUND_HALF_UP);
                                     }
                                     else{
                                         $pagos=0;
@@ -142,7 +143,7 @@
                                                 @endif
                                         </td>
                                         <td class="{{$estilo}}">
-                                            @if($pagos > 0)
+                                            @if($saldo != 0)
                                             <small>{{number_format($saldo,0,',','.')}} </small>
                                                 @else
                                                 <small>{{$saldo}} </small>
