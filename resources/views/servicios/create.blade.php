@@ -852,7 +852,7 @@
         $('#modalServicio').modal('show');
         let id = $(this).attr('attr');
         let tipoServ = $(this).attr('id-serv');
-        $('.titulito').html("Código servicio: " + $(this).attr('cod') + "<br> Cliente: " + $(this).attr('cli'));
+        $('.titulito').html("Código servicio: " + $(this).attr('cod'));
         let url = "{{ url('/servicios') }}/"+id;
 
         $.ajax({
