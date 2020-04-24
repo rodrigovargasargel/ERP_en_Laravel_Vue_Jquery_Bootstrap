@@ -453,24 +453,18 @@ class ClienteController extends Controller
 
     /*SELECT id AS 'Id', CONCAT(rut, '-', dv) AS 'Rut', nombre AS 'Nombre', correo AS 'Correo', telefono AS 'Teléfono', ( SELECT COUNT(id) FROM servicios WHERE Rut = personaempresa.Rut ) AS Servicios FROM personaempresa ORDER BY nombre*/
 
-   
-
     public function arriendoEquipos(){
         $velocidad = isset($_POST['Velocidad']) ? trim($_POST['Velocidad']) : "";
         $plan = isset($_POST['Plan']) ? trim($_POST['Plan']) : "";
         return view('clientesServicios.arriendoEquipos', ['Velocidad' => $velocidad, 'Plan' => $plan]);
     }
-
-    public function traficoGenerado(){ 
-        return view('clientesServicios.traficoGenerado');
-    }
-    public function otroServicio(){ 
-        return view('clientesServicios.otroServicio');
-    }
     public function servicioInternet(){ 
         $velocidad = isset($_POST['Velocidad']) ? trim($_POST['Velocidad']) : "";
         $plan = isset($_POST['Plan']) ? trim($_POST['Plan']) : "";
         return view('clientesServicios.servicioInternet', ['Velocidad' => $velocidad, 'Plan' => $plan]);
+    }
+    public function mensualidadPuertoPublicos(){ 
+        return view('clientesServicios.mensualidadPuertoPublicos');
     }
     public function mensualidadIPFija(){ 
         return view('clientesServicios.mensualidadIPFija');
@@ -478,8 +472,11 @@ class ClienteController extends Controller
     public function mantencionRed(){ 
         return view('clientesServicios.mantencionRed');
     }
-    public function mensualidadPuertoPublicos(){ 
-        return view('clientesServicios.mensualidadPuertoPublicos');
+    public function traficoGenerado(){ 
+        return view('clientesServicios.traficoGenerado');
+    }
+    public function otroServicio(){
+        return view('clientesServicios.otroServicio');
     }
     
 

@@ -13,32 +13,38 @@ use Illuminate\Support\Facades\DB;
 class ClienteServicioController extends Controller
 {
 
-
 	public function servicios(Cliente $cliente)
 	{
-		
+		if (!isset($cliente->rut)) 
+            $cliente->rut = (int) $id;
 		$services = DB::select(	"SELECT servicios.Id AS Id,
                         servicios.Codigo AS 'Codigo',
                         servicios.Conexion AS 'Conexion',
                         servicios.Valor,
+                        servicios.IdServicio,
+                        COALESCE ( grupo_servicio.Nombre, servicios.Grupo ) AS Grupo,
                         DATE_FORMAT(servicios.FechaInstalacion, '%d-%m-%Y')  AS 'Fecha',
                         DATE_FORMAT(servicios.FechaInicioDesactivacion, '%d-%m-%Y')  AS 'FIniD',
                         DATE_FORMAT(servicios.FechaFinalDesactivacion, '%d-%m-%Y')  AS 'FFinD',
                         -- COALESCE ( grupo_servicio.Nombre, servicios.Grupo ) AS Grupo,
                         -- ( CASE WHEN FechaFinalDesactivacion IS NULL THEN 'Activo' WHEN FechaFinalDesactivacion = '2999-01-31' THEN 'Cortado' ELSE 'Suspendido' END ) AS Estatus,
-                        EstatusServicio AS Estado,
-                        ( CASE WHEN servicios.EstatusServicio = '1' THEN 'Activo' 
+                        ( CASE WHEN servicios.EstatusServicio = '1' THEN 'Activo'
                            WHEN servicios.EstatusServicio = '2' THEN 'Suspendido' 
                            WHEN servicios.EstatusServicio = '3' THEN 'Corte  comercial'
                            WHEN servicios.EstatusServicio = '4' THEN 'Cambio razón social'
                            WHEN servicios.EstatusServicio = '5' THEN 'Servicio temporal'
-                           ELSE 'Término de contrato' END ) AS Estatus,
-                        ( CASE servicios.IdServicio WHEN 7 THEN servicios.NombreServicioExtra ELSE mantenedor_servicios.servicio END ) AS 'Tipo' 
+                           WHEN servicios.EstatusServicio = '8' THEN 'Pendiente Instalar'
+                           WHEN servicios.EstatusServicio = '9' THEN 'Sin Factibilidad'
+                           ELSE 'Término de contrato' END ) AS Estado,
+                        ( CASE servicios.IdServicio WHEN 7 THEN servicios.NombreServicioExtra ELSE mantenedor_servicios.servicio END ) AS 'Tipo',
+                        ( CASE servicios.IdServicio WHEN 1 THEN arriendo_equipos_datos.Velocidad ELSE '' END ) AS 'Velocidad',
+                        ( CASE servicios.IdServicio WHEN 1 THEN arriendo_equipos_datos.Plan ELSE '' END ) AS 'Plan'
                     FROM servicios
                         LEFT JOIN mantenedor_tipo_factura ON mantenedor_tipo_factura.id = servicios.TipoFactura
                         LEFT JOIN mantenedor_tipo_facturacion ON mantenedor_tipo_facturacion.id = mantenedor_tipo_factura.tipo_facturacion
                         LEFT JOIN mantenedor_servicios ON servicios.IdServicio = mantenedor_servicios.IdServicio
-                        LEFT JOIN grupo_servicio ON grupo_servicio.IdGrupo = servicios.Grupo 
+                        LEFT JOIN grupo_servicio ON grupo_servicio.IdGrupo = servicios.Grupo
+                        LEFT JOIN arriendo_equipos_datos ON arriendo_equipos_datos.IdServicio = servicios.Id
                     WHERE
                         servicios.Rut = ?", [$cliente->rut]);
 
@@ -62,10 +68,9 @@ class ClienteServicioController extends Controller
             	if ($filtro->count() > 0) {
             		$eliminar = '<i class="fa fa-times eliminarServicio" attr="'.$services->Id.'" aria-hidden="true" title="eliminar"></i>';
             	}
-                return ' <i class="fa fa-power-off estatusServicio" attr="'.$services->Id.'"  data-toggle="modal" finid="'.$services->FIniD.'" ffind="'.$services->FFinD.'" estado="'.$services->Estado.'" data-target="#modalEstatus" aria-hidden="true" title="Activar/Desactivar"></i>
-							<i class="fa fa-plus listDatosTecnicos" attr="'.$services->Id.'"  data-toggle="modal" data-target="#verServicios" aria-hidden="true" title="Ver datos técnicos"></i>
-							<i class="fa fa-pencil-square-o mostrarDatosTecnicos" attr="'.$services->Id.'"  data-toggle="modal" data-target="#modalEditar" aria-hidden="true" title="Editar"></i>'.$eliminar;
-                        
+                return ' <i class="fa fa-power-off estado-servicio" attr="'.$services->Id.'"  data-toggle="modal" finid="'.$services->FIniD.'" ffind="'.$services->FFinD.'" estado="'.$services->Estado.'" data-target="#modalEstatus" aria-hidden="true" title="Activar/Desactivar"></i> |
+							<i class="fa fa-eye ver-servicio" attr="'.$services->Id.'" id-serv="'.$services->IdServicio.'" cod="'.$services->Codigo.'" data-toggle="modal" data-target="#verServicios" aria-hidden="true" title="Ver servicio"></i>';
+
             })
             ->rawColumns(['servicios', 'action'])
             ->make(true);
