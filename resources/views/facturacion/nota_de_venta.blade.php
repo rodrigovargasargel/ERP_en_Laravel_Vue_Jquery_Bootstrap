@@ -17,7 +17,7 @@
                     <a href="index.html">Home</a>
                 </li>
                 <li>
-                    <a><span class="badge badge-success">F </span>Facturacion</a>
+                    <a>Facturacion</a>
                 </li>
                 <li class="active">
                     <strong>Nota de Ventas</strong>

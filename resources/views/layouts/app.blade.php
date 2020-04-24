@@ -55,7 +55,7 @@
             <div class="ibox" id="ibox1">
 
                 <div class="ibox-content">
-                    <div class="sk-spinner sk-spinner-wave">
+                    <div class="sk-spinner sk-spinner-wave sk-loading">
                         <div class="sk-rect1"></div>
                         <div class="sk-rect2"></div>
                         <div class="sk-rect3"></div>
@@ -142,6 +142,20 @@
             // Set idle time
             $( document ).idleTimer( 3600000 ); //una hora
 
+            $('#toggleSpinners').on('click', function(){
+
+                $('#ibox1').children('.ibox-content').toggleClass('sk-loading');
+
+
+            })
+
+            $('#toggleSpinners2').on('click', function(){
+
+                $('#ibox1').children('.ibox-content').toggleClass('sk-loading');
+
+
+            })
+
         });
 
         $( document ).on( "idle.idleTimer", function(event, elem, obj){
@@ -175,12 +189,7 @@
 
         $(function(){
 
-            $('#toggleSpinners').on('click', function(){
 
-                $('#ibox1').children('.ibox-content').toggleClass('sk-loading');
-                $('#ibox2').children('.ibox-content').toggleClass('sk-loading');
-
-            })
 
         })
     </script>
