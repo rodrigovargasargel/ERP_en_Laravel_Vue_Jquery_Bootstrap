@@ -14,7 +14,7 @@ class Contacto_FactibilidadController extends Controller
      */
     public function index()
     {
-        $factibilidades = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente'])
+        $factibilidades = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','comentarios','comentarios.usuario'])
         ->orderBy('id','desc')
         ->get();
         return response()->json([
@@ -51,7 +51,7 @@ class Contacto_FactibilidadController extends Controller
      */
     public function show($id)
     {
-        $factibilidad = Contacto_Factibilidad::with(['comentarios','comentarios.usuario'])->find($id);
+        $factibilidad = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','comentarios','comentarios.usuario'])->find($id);
         return response()->json([
             'data'=>$factibilidad->toArray()
         ], 200);
@@ -93,9 +93,9 @@ class Contacto_FactibilidadController extends Controller
         $contacto->mantenedor_site_id = $input['mantenedor_site_id'];
         $contacto->mantenedor_tipo_cliente_id = $input['mantenedor_tipo_cliente_id'];
         $contacto->save();
-
+        $actualizado = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','comentarios','comentarios.usuario'])->find($id);
         return response()->json([
-            'data'=>$contacto->toArray(),
+            'data'=>$actualizado->toArray(),
             'mensaje'=>'Actualización Realizada'
         ], 200);
     }
