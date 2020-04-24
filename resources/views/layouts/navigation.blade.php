@@ -46,17 +46,15 @@
                 @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
                     <a href="#" title="Facturacion"><i class="fa fa-dollar"></i> <span class="nav-label">FACTURACION</span><span class="fa arrow"></span> </a>
                     <ul class="nav nav-second-level collapse">
-
                             <li>
                                 <a href="{{ url('/facturacion/nota_de_venta') }}"><i class="glyphicon glyphicon-list-alt"> </i>Nota de Venta <span class="nav-label"></span> </a>
                             </li>
                         <li>
-                           <!-- <a href="{{ url('/facturacion/morosidades') }}"><i class="fa fa-money"> </i>Morosidades <span class="nav-label"></span> </a>-->
+                            <a href="{{ url('/facturacion/facturas') }}"><i class="fa fa-money"> </i>Documentos Emitidos <span class="nav-label"></span> </a>
                         </li>
-
-
-
-
+                       <!-- <li>
+                           <a href="{{ url('/facturacion/morosidades') }}"><i class="fa fa-money"> </i>Morosidades <span class="nav-label"></span> </a>
+                        </li> -->
                     </ul>
                 @endif
             </li>
@@ -123,13 +121,9 @@
                 @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
                     <a href="#" title="Factibilidades"><i class="fa fa-signal"></i> <span class="nav-label">Factibilidades</span><span class="fa arrow"></span> </a>
                     <ul class="nav nav-second-level collapse">
-
                         <li>
-                            <!--<a href="{{ url('factibilidades') }}"><i class="glyphicon glyphicon-list-alt"> </i>Ver Listado  <span class="nav-label"></span> </a>-->
+                           <a href="{{ url('factibilidades') }}"><i class="glyphicon glyphicon-list-alt"> </i>Ver Listado  <span class="nav-label"></span> </a>
                         </li>
-
-
-
                     </ul>
                 @endif
             </li>

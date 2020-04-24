@@ -24,6 +24,15 @@ use stdClass;
 class facturaController extends Controller
 {
 
+    public function show(){
+        $date = Carbon::now();
+        $endDate = $date->subdays(120); //resto 61 dias a la fecha actual
+        $sesenta_dias_antes=$endDate->toDateString();
+        $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('FechaFacturacion','>=',$sesenta_dias_antes)->where('EstatusFacturacion','!=',0)->orderBy('Id','Desc')->get();
+       // dd($facturas);
+        return view('facturacion.facturas',['facturas'=>$facturas]);
+
+    }
     public function facturar_nota_venta($id,$modo){
         $hoy = date('Y-m-d H:i:s');
         $nota_venta=nota_de_venta::query()->with('cliente')->with('detalle')->with('hes')->where('id','=',$id)->first();

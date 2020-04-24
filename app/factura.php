@@ -20,7 +20,7 @@ class factura extends Model
     }
 
     public function detalle(){
-        return  $this->hasMany(factura_detalle::class, 'FacturaId');
+        return  $this->hasMany(factura_detalle::class, 'FacturaId', 'Id');
     }
 
     public function cliente(){
@@ -31,11 +31,11 @@ class factura extends Model
     }
 
     public function pagos(){
-        return  $this->hasMany(factura_pago::class, 'FacturaId');
+        return  $this->hasMany(factura_pago::class, 'FacturaId', 'Id');
     }
 
     public function devoluciones(){
-        return  $this->hasMany(devoluciones::class, 'FacturaId');
+        return  $this->hasOne(devoluciones::class, 'FacturaId', 'Id');
     }
 
 

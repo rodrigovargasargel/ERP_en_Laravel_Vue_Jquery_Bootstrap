@@ -182,6 +182,7 @@ Route::group(['middleware' => ['auth']], function () {
        Route::get('/facturacion/enviar_documento/{id_factura}', 'facturaController@enviar_documento')->name('/facturacion/enviar_documento');
        Route::get('/facturacion/eliminar_nv/{id_factura}', 'nota_de_ventaController@eliminar_nv')->name('/facturacion/eliminar_nv');
        Route::get('/facturacion/morosidades', 'facturaController@morosidades')->name('/facturacion/morosidades');
+       Route::get('/facturacion/facturas', 'facturaController@show')->name('/facturacion/facturas');
 
        /**=========== Rutas Fermin ============ */
        Route::get('/factibilidades', 'Contacto_FactibilidadController@vista')->name('factibilidades');
