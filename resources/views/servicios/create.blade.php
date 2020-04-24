@@ -7,6 +7,7 @@
 	.filter-option{ font-size: 12px !important;}
 	#tabla_ver_servicios_length, #tabla_ver_servicios_info, .margencito {margin-left: 200px !important;}
 	.bordecito{border-color:green; border-style:solid; border-width:1px}
+	.img-thumbnail{background-color: #eafaf1 }
 </style>
 
 <?php

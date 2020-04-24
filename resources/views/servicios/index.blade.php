@@ -3,7 +3,9 @@
     Servicios
 @endsection
 @section('content')
-
+    <style type="text/css"> 
+        .img-thumbnail{background-color: #eafaf1 }
+    </style>
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-3">
             <h2>Teledata ERP</h2>
