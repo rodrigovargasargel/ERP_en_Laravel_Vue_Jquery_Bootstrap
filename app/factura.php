@@ -38,6 +38,10 @@ class factura extends Model
         return  $this->hasOne(devoluciones::class, 'FacturaId', 'Id');
     }
 
+    public function tipo(){
+        return  $this->belongsTo(mantenedor_tipo_cliente::class, 'TipoFactura', 'id');
+    }
+
 
 
 

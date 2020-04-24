@@ -46,6 +46,7 @@
 
                                 <th>Id</th>
                                 <th>Fecha</th>
+                                <th>Tipo Documento</th>
                                 <th>Cliente</th>
                                 <th>Neto</th>
                                 <th>Total</th>
@@ -71,8 +72,15 @@
 
                                     if ($factura->detalle != null){
                                         //var_dump($factura->detalle);
+
                                         $neto=$factura->detalle->sum('Valor');
-                                        $total=$factura->detalle->sum('Total');
+                                        $cantidad=$factura->detalle->sum('Cantidad');
+                                        $monto=$cantidad*$neto;
+                                        $iva=$monto*0.19;
+                                        $total=$monto+$iva;
+                                        $total=round( $total, 0, PHP_ROUND_HALF_UP);
+                                        $neto=round( $neto, 0, PHP_ROUND_HALF_UP);
+                                        //$total=$factura->detalle->sum('Total');
                                         $pagos=$factura->pagos->sum('Monto');
                                     }
 
@@ -111,6 +119,9 @@
                                         </td>
                                         <td class="{{$estilo}}">
                                             <small>{{$fecha1}}</small>
+                                        </td>
+                                        <td class="{{$estilo}}">
+                                            <small>{{$factura->tipo->nombre}}</small>
                                         </td>
                                         <td class="{{$estilo}}">
                                             <small>{{$factura->cliente->nombre}}</small>
