@@ -36,6 +36,9 @@ Vue.use(VueMaterial)
 // files.keys().map(key => Vue.component(key.split('/').pop().split('.')[0], files(key).default))
 
 Vue.component('example-component', require('./components/ExampleComponent.vue').default);
+Vue.component('modal-comentario', require('./components/ModalComentario.vue').default);
+
+
 
 /**
  * Next, we will create a fresh Vue application instance and attach it to
@@ -45,6 +48,7 @@ Vue.component('example-component', require('./components/ExampleComponent.vue').
 
  import Tabla_Factibilidad from './components/Tabla_Factibilidad.vue';
  import Detalle_Factibilidad from './components/Detalle_Factibilidad.vue';
+
 
 const app = new Vue({
     el: '#app',

@@ -7,7 +7,9 @@
 
       <md-card-content>
           <div class="md-layout">
-            <div class="md-layout-item"><md-switch @click="edicion = !edicion" v-model="edicion" class="md-primary">Edición</md-switch></div>
+            <div class="md-layout-item">
+                <!-- <md-switch @click="edicion = !edicion" v-model="edicion" class="md-primary">Edición</md-switch> -->
+            </div>
             <div class="md-layout-item"></div>
             <div class="md-layout-item">
                 <input placeholder="Buscar..." v-model="search" @input="searchOnTable" class="form-control"/>
@@ -20,29 +22,51 @@
         <md-button>Action</md-button>
       </md-card-actions> -->
     </md-card>
+    
         
-            <div class="container-tabla">
+    <md-progress-bar md-mode="indeterminate" v-if="progreso_1"></md-progress-bar>
+    <md-progress-bar md-mode="indeterminate" v-if="progreso_2"></md-progress-bar>
+
+
+            <div class="container-tabla" v-if="!progreso_1">
                 <table class="">
                 <thead>
                     <tr>
-                        <th :class="`text-center ${cabecera.ancho}`" v-for="cabecera in columnas" :key="cabecera.titulo">{{cabecera.titulo}}</th>
+                        <th :class="`text-center ${cabecera.ancho}`" v-for="cabecera in cabeceras" :key="cabecera.titulo">{{cabecera.titulo}}</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="item in searched" :key="item.id">
-                        <td v-for="cabecera in columnas" :key="cabecera.titulo" class="text-center">
-                            <span v-if="!edicion">
+                    <tr v-for="(item, index) in searched" :key="item.id">
+                        <td v-for="cabecera in cabeceras" :key="cabecera.titulo" class="text-center">
+
+                            <span v-if="cabecera.tipo == 'comentario'">
+                                    <!-- <div class="input-container">
+                                        <input class="input-field form-control" type="text" v-model="item[cabecera.tipo]">
+                                        <button class="btn icon" @click="guardarComentario(item)">
+                                            <i class="md-icon md-icon-font">send</i>
+                                        </button>
+                                    </div> -->
+                                    <md-button @click="abrirComentarios(item,index,true)" class="md-icon-button" v-bind:class="[{ 'md-primary': item.comentarios.length > 0 }]">
+                                        <md-icon>speaker_notes</md-icon>
+                                    </md-button>
+                                    
+                            </span>
+
+                            <span v-if="!item.edicion">
                                 <span v-if="cabecera.tipo != 'ver'">
                                 {{valor_path(item,cabecera.path)}}
                                 </span>
                                 <md-button v-if="cabecera.tipo == 'ver'" @click="ver(item)" class="md-icon-button md-primary">
                                     <md-icon>visibility</md-icon>
                                 </md-button>
+
+                                <md-switch v-if="cabecera.tipo == 'editar'" v-model="item.edicion" class="md-primary"></md-switch>
+
                             </span>
                                 
-                            <span v-if="edicion">
+                            <span v-if="item.edicion">
                                 <input type="text" class="form-control" v-if="cabecera.input=='texto'" v-model="item[cabecera.key]">
-                    
+
                                 <select v-if="cabecera.input=='select'" class="form-control" v-model="item[cabecera.key]">
                                     <option value="">{{`Sin ${cabecera.titulo}`}}</option>
                                     <option v-for="opc in cabecera.opciones" :key="opc.id" :value="opc.id">{{opc[cabecera.path_opcion]}}</option>
@@ -51,28 +75,11 @@
                     
                                 
 
-                                <span v-if="cabecera.tipo == 'comentario'">
-                                    <div class="input-container">
-                                        <input class="input-field form-control" type="text" v-model="item[cabecera.tipo]">
-                                        <!-- <i class="fa fa-comment icon" @click="guardarComentario(item)"></i> -->
-                                        <button class="btn icon" @click="guardarComentario(item)">
-                                            <!-- <i class="fa fa-comment"></i> -->
-                                            <i class="md-icon md-icon-font">send</i>
-                                        </button>
-                                    </div>
-                                    <!-- <div class="md-layout">
-                                        <div class="md-layout-item">
-                                            <input type="text" class="form-control" v-model="item[cabecera.tipo]">
-                                        </div>
-                                        <div class="md-layout-item">
-                                            <md-button @click="guardarComentario(item)" class="md-icon-button md-primary">
-                                                <md-icon>send</md-icon>
-                                            </md-button>
-                                        </div>
-                                    </div> -->
-                                </span>
+                                
 
-                                <md-button v-if="cabecera.tipo == 'guardar'" @click="guardar(item)" class="md-icon-button md-primary">
+                                <md-switch v-if="cabecera.tipo == 'editar'" v-model="item.edicion" class="md-primary"></md-switch>
+
+                                <md-button v-if="cabecera.tipo == 'guardar'" @click="guardar(item,index)" class="md-icon-button md-primary">
                                     <md-icon>save</md-icon>
                                 </md-button>
 
@@ -87,8 +94,7 @@
                 </table>
             </div>
         
-        
-
+            
 
 
 
@@ -131,6 +137,8 @@
             </md-table-row>
 
         </md-table> -->
+
+        <modal-comentario @actualizar_item="actualizar_item($event)"></modal-comentario>
     </div>
 </template>
 <script>
@@ -158,7 +166,7 @@ export default {
             {titulo:'Tipo Cliente',tipo:'columna',path:'tipo_cliente.nombre',input:'select',key:'mantenedor_tipo_cliente_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
             {titulo:'Email',tipo:'columna',path:'email',input:'texto',key:'email',ancho:'mediano'},
             {titulo:'Teléfono',tipo:'columna',path:'telefono',input:'texto',key:'telefono',ancho:'mediano'},
-            {titulo:'Mensaje',tipo:'columna',path:'mensaje',input:'texto',key:'mensaje',ancho:'mediano'},
+            {titulo:'Mensaje',tipo:'columna',path:'mensaje',input:'texto',key:'mensaje',ancho:'muy_grande'},
             {titulo:'Ubicación',tipo:'columna',path:'ubicacion',input:'texto',key:'ubicacion',ancho:'mediano'},
             {titulo:'Latitud',tipo:'columna',path:'latitud',input:'texto',key:'latitud',ancho:'mediano'},
             {titulo:'Longitud',tipo:'columna',path:'longitud',input:'texto',key:'longitud',ancho:'mediano'},
@@ -166,9 +174,10 @@ export default {
             {titulo:'Torre',tipo:'columna',path:'torre.nombre',input:'select',key:'mantenedor_site_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
             {titulo:'Estado',tipo:'columna',path:'estado.estado',input:'select',key:'estados_id',opciones:[],path_opcion:'estado',ancho:'mediano'},
             {titulo:'Plan',tipo:'columna',path:'plan.nombre',input:'select',key:'planes_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
-            {titulo: 'Comentario',tipo:'comentario',ancho:'grande'},
+            {titulo: 'Comentario',tipo:'comentario',ancho:'chico'},
+            {titulo: 'Editar',tipo:'editar',ancho:'chico'},
             {titulo:'Guardar',tipo:'guardar',ancho:'chico'},
-            {titulo:'Ver',tipo:'ver',ancho:'chico'}
+            // {titulo:'Ver',tipo:'ver',ancho:'chico'}
         ],
         factibilidades:[],
         estados:[],
@@ -176,6 +185,8 @@ export default {
         search:'',
         searched:[],
         edicion:false,
+        progreso_1:true,
+        progreso_2:false,
         select:[
             {id:'1',valor:'uno'},
             {id:'2',valor:'dos'},
@@ -231,54 +242,80 @@ export default {
             });
         },
         async cargarFactibilidades(){
-            await this.axios.get('/contacto_factibilidad').then((res)=>{
+            await this.axios.get('/contacto_factibilidad').then(async(res)=>{
                 this.factibilidades = res.data.data;
+                
                 //formula a usar para los select
                 // this.factibilidades[0]['email'] = 1;
                 this.searched = this.factibilidades;
-                console.log('factibilidades',this.factibilidades);
+                this.progreso_1 = false;
+                // this.searched.forEach(item => {
+                // vue set se puede usar para agregar un nuevo key y valor a un objeto
+                //     Vue.set(item, 'edicion', false)
+                // });
+                console.log('factibilidades searched',this.searched);
             }).catch((error)=>{
                 console.log('error',error);
+                this.progreso_1 = false;
             })
         },
 
-        async guardar(item){
+        async actualizar_item(datos){
+            console.log('actualizar item',datos);
+            Vue.set(this.searched, datos.index,datos.item);
+        },
+
+        async guardar(item,index){
             console.log('guardando item',item);
+            this.progreso_2 = true;
             let body = {};
             // let keys = Object.keys(item);
             // keys.forEach(k => {
             //     body[k]=item[k];
             // });
             await this.axios.put(`/contacto_factibilidad/${item.id}`,item).then((res)=>{
-                console.log('item actualizado');
+                console.log('item actualizado',res);
+                let actualizado = res.data.data;
+
+                //actualizar el item del array de objetos para que quede reactivo
+                Vue.set(this.searched, index,actualizado);
+                // this.searched.$set(index, actualizado);
+                // this.searched[index]=res.data.data;
+                this.progreso_2 = false;
             }).catch((error)=>{
                 console.log('error',error);
+                this.progreso_2 = false;
             });
             // console.log('keys',keys);
             // console.log('body',body);
             console.log('body_2',item);
         },
 
-        async guardarComentario(item){
-            console.log('guardando comentario',item);
-            let body = {
-                comentario:item.comentario,
-                contacto_factibilidades_id:item.id
-            }
-            if(item.comentario){
-                this.axios.post('/comentarios',body).then((res)=>{
-                    console.log('comentario agregado',res.data);
-                }).catch((error)=>{
-                    console.log('error',error);
-                })
-                console.log('body comentario',body);
-            }
+        abrirComentarios(item,index,modo_edicion){
+            console.log('abrir_comentarios');
+            this.$emit('mostrar_comentarios',item,index,modo_edicion);
         },
 
-        async ver(item){
-            console.log('ver',item);
-            window.location.href = `/factibilidades/${item.id}`;
-        },
+        // async guardarComentario(item){
+        //     console.log('guardando comentario',item);
+        //     let body = {
+        //         comentario:item.comentario,
+        //         contacto_factibilidades_id:item.id
+        //     }
+        //     if(item.comentario){
+        //         this.axios.post('/comentarios',body).then((res)=>{
+        //             console.log('comentario agregado',res.data);
+        //         }).catch((error)=>{
+        //             console.log('error',error);
+        //         })
+        //         console.log('body comentario',body);
+        //     }
+        // },
+
+        // async ver(item){
+        //     console.log('ver',item);
+        //     window.location.href = `/factibilidades/${item.id}`;
+        // },
 
         valor_path(item,path){
             if(path){
@@ -335,7 +372,7 @@ export default {
     color: var(--md-theme-default-primary-on-background, #fff);
 }
 th {
-  background: white;
+  background: #fff;
   position: sticky;
   padding: 0.5em 0.4em;
   top: 0;
@@ -356,12 +393,16 @@ th {
 .grande{
     min-width: 250px;
 }
+.muy_grande{
+    min-width: 300px;
+}
 /**anchos de columna */
 
 
 td{
     padding: 0.4em;
     height: 51.4px;
+    background: #fff;
 }
 
 tr:nth-child(even) {
