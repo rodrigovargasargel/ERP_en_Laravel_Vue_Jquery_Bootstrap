@@ -20,7 +20,7 @@
         </div>
 
         <div class="col-lg-7 img-thumbnail">
-            <ul> <b> @php count($pendientes) @endphp Servicios pendientes de Activación: </b>
+            <ul> <b> @php echo count($pendientes); @endphp Servicios pendientes de Activación: </b>
             @php $hoy = date('Y-m-d'); @endphp
             @foreach ($pendientes as $row)
                 @if ( $row->FechaComprometidaInstalacion < $hoy )

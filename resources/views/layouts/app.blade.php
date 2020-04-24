@@ -70,6 +70,10 @@
   <!-- Mainly scripts -->
   <script type="text/javascript">
     var path_base = "{{env('MIX_URL')}}";
+    var center
+    var mapOptions
+    var map
+    var mapCenter
   </script>
   <script src="{!! asset('js/jquery-3.1.1.min.js') !!}"></script>
   <script src="{!! asset('js/bootstrap.min.js') !!}"></script>

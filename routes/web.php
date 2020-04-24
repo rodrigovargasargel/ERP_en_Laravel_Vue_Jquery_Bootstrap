@@ -31,7 +31,8 @@ Route::group(['middleware' => ['auth']], function () {
             'giros'         => 'GiroController',
             'contactos'     => 'ContactoController',
             'servicios'     => 'ServicioController',
-            'planes'        => 'PlanController'
+            'planes'        => 'PlanController',
+            'correos'       => 'MotivoCorreoController'
         ]);
 
         Route::get('/get_clientes', 'ClienteController@getClientes')->name('get_clientes');

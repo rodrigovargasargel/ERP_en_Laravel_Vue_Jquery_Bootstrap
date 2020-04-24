@@ -66,7 +66,10 @@
                         @endif
 
                             <li>
-                                <a href="{{ url('/planes') }}"><i class="fa fa-dropbox"> Planes</i> <span class="nav-label"></span> </a>
+                                <a href="{{ url('/correos/create') }}"><i class="fa fa-envelope"> Envío de Correos</i> <span class="nav-label"></span> </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('/planes.') }}"><i class="fa fa-dropbox"> Planes</i> <span class="nav-label"></span> </a>
                             </li>
 
                             <li>
