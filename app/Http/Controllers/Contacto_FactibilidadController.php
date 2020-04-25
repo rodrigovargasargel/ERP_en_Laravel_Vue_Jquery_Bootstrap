@@ -14,7 +14,7 @@ class Contacto_FactibilidadController extends Controller
      */
     public function index()
     {
-        $factibilidades = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','comentarios','comentarios.usuario'])
+        $factibilidades = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','tipo_formulario','comentarios','comentarios.usuario'])
         ->orderBy('id','desc')
         ->get();
         return response()->json([
@@ -51,7 +51,7 @@ class Contacto_FactibilidadController extends Controller
      */
     public function show($id)
     {
-        $factibilidad = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','comentarios','comentarios.usuario'])->find($id);
+        $factibilidad = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','tipo_formulario','comentarios','comentarios.usuario'])->find($id);
         return response()->json([
             'data'=>$factibilidad->toArray()
         ], 200);

@@ -29,16 +29,16 @@
 
 
             <div class="container-tabla" v-if="!progreso_1">
-                <table class="">
+                <table class="" id="tabla_solicitudes">
                 <thead>
                     <tr>
                         <th :class="`text-center ${cabecera.ancho}`" v-for="cabecera in cabeceras" :key="cabecera.titulo">{{cabecera.titulo}}</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="(item, index) in searched" :key="item.id">
+                    <tr v-for="(item, index) in searched" :key="item.id" tabindex="0" v-bind:class="[{ 'instalado': item.estados_id == 4 },{'cerrado_negativo':item.estados_id == 7},
+                    {'instalacion_pendiente':item.estados_id == 5}]">
                         <td v-for="cabecera in cabeceras" :key="cabecera.titulo" class="text-center">
-
                             <!-- campos no modificables -->
                             <span v-if="cabecera.tipo == 'no_modificable'">
                                 <span v-if="cabecera.input == 'texto'">
@@ -46,6 +46,9 @@
                                 </span>
                                 <span v-if="cabecera.input == 'fecha'">
                                     {{formatearFecha(item[cabecera.path])}}
+                                </span>
+                                <span v-if="item.tipo_formulario_id == 1 && cabecera.key == 'tipo_formulario_id'" class="badge badge-success">
+                                    F
                                 </span>
                             </span>
                             <!-- campos no modificables -->
@@ -58,7 +61,7 @@
                                         </button>
                                     </div> -->
                                     <md-button @click="abrirComentarios(item,index,true)" class="md-icon-button" v-bind:class="[{ 'md-primary': item.comentarios.length > 0 }]">
-                                        <md-icon>speaker_notes</md-icon>
+                                        <md-icon v-bind:class="[{ 'iconoblanco': item.estados_id == 7 }]">speaker_notes</md-icon>
                                     </md-button>
                                     
                             </span>
@@ -99,7 +102,7 @@
                                     <md-switch v-if="cabecera.tipo == 'editar'" v-model="item.edicion" class="md-primary"></md-switch>
 
                                     <md-button v-if="cabecera.tipo == 'guardar'" @click="guardar(item,index)" class="md-icon-button md-primary">
-                                        <md-icon>save</md-icon>
+                                        <md-icon v-bind:class="[{ 'iconoblanco': item.estados_id == 7 }]">save</md-icon>
                                     </md-button>
 
                                     <md-button v-if="cabecera.tipo == 'ver'" @click="ver(item)" class="md-icon-button md-primary">
@@ -184,6 +187,7 @@ export default {
     
     data:()=>({
         cabeceras:[
+            {titulo:'F',tipo:'no_modificable',key:'tipo_formulario_id',ancho:'chico'},
             {titulo:'N°',tipo:'no_modificable',path:'id',input:'texto',key:'id',ancho:'chico'},
             {titulo:'Fecha',tipo:'no_modificable',path:'created_at',input:'fecha',key:'created_at',ancho:'mediano'},
             {titulo:'Nombre',tipo:'columna',path:'nombre',input:'texto',key:'nombre',ancho:'mediano'},
@@ -233,7 +237,7 @@ export default {
         async cargarTipoClientes(){
             await this.axios.get('/tipo_clientes').then((res)=>{
                 this.tipo_clientes = res.data.data;
-                this.cabeceras[11].opciones = this.tipo_clientes;
+                this.cabeceras[12].opciones = this.tipo_clientes;
                 console.log('tipo_clientes',this.tipo_clientes);
             }).catch((error)=>{
                 console.log('error',error);
@@ -242,7 +246,7 @@ export default {
         async cargarEstados(){
             await this.axios.get('/estados').then((res)=>{
                 this.estados = res.data.data;
-                this.cabeceras[13].opciones = this.estados;
+                this.cabeceras[14].opciones = this.estados;
                 console.log('estados',this.estados);
             }).catch((error)=>{
                 console.log('error',error);
@@ -251,7 +255,7 @@ export default {
         async cargarTorres(){
             await this.axios.get('/torres').then((res)=>{
                 this.torres = res.data.data;
-                this.cabeceras[12].opciones = this.torres;
+                this.cabeceras[13].opciones = this.torres;
                 console.log('torres',this.torres);
             }).catch((error)=>{
                 console.log('error',error);
@@ -260,7 +264,7 @@ export default {
         async cargarPlanes(){
             await this.axios.get('/planes').then((res)=>{
                 this.planes = res.data.data;
-                this.cabeceras[14].opciones = this.planes;
+                this.cabeceras[15].opciones = this.planes;
                 console.log('planes',this.planes);
             }).catch((error)=>{
                 console.log('error',error);
@@ -436,13 +440,14 @@ th {
 td{
     padding: 0.4em;
     height: 51.4px;
-    background: #fff;
+    /* background: #fff; */
 }
 
 tr:nth-child(even) {
   /* background-color: #f2f2f2; */
-  border-top:1px solid #F5F5F5;
-  border-bottom: 1px solid #F5F5F5;
+  border-top:1px solid #dbdbdb;
+  border-bottom: 1px solid #dbdbdb;
+  /* background-color: #f2f2f2; */
 }
 
 .container-tabla{
@@ -515,6 +520,32 @@ a {
 
 .btn{
         padding: 4px 4px;
+}
+
+/**estilo de focus en fila */
+#tabla_solicitudes tbody tr:focus {
+  /* background-color: red; */
+  border: 1px solid #81D4FA;
+}
+
+/**se coloco porque al aplicar clase con color blanco no se veian las letras */
+.form-control{
+    color: #555 !important;
+}
+
+/**colores de acuerdo al estado de una solicitud */
+.instalado{
+    background-color: #C8E6C9 !important;
+}
+.instalacion_pendiente{
+    background-color: #FFCC80 !important;
+}
+.cerrado_negativo{
+    background-color: #757575 !important;
+    color: #f2f2f2;
+}
+.iconoblanco {
+    color: #fff !important;
 }
 
 </style>
