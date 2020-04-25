@@ -3,7 +3,7 @@
 		<h3>Mantención de Red</h3>
 	</div>
 	<div class="col-md-12 form-group" rows="5">
-		<label>Descripción</label>
+		<label>* Descripción</label>
 		<textarea name="descripcion" class="form-control"> {{old('descripcion')}}</textarea>
 		<input name="id_servicio" type="hidden" value="{{old('id_servicio')}}">
 	</div>

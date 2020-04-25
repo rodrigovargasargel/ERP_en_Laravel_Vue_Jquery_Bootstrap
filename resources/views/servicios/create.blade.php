@@ -70,7 +70,7 @@
 								<form id="formServicio" name="frmServicio" method="POST" action="{{ route('servicios.store') }}">
 									@csrf
 									<div class="col-md-12 form-group">
-										<label class="campo-cliente">Cliente</label>
+										<label class="campo-cliente">*Cliente</label>
 										<div class="input-group campo-cliente">
 											<select id="Rut" name="Rut" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Cliente">
 												<option value="">-- Seleccione --</option>
@@ -86,7 +86,7 @@
 										</div>
 									</div>
 									<div class="col-md-12 form-group">
-										<label class="compo-grupo">Grupo</label>
+										<label class="compo-grupo">*Grupo</label>
 										<div class="input-group compo-grupo">
 											<select name="Grupo" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Grupo"> 
 												@foreach ($grupos as $row )
@@ -100,7 +100,7 @@
 									</div>
 									<div class="col-md-12 form-group">
 										<!-- aqui -->
-										<label class="campo-cobreServicio">Tipo de Cobro de servicio</label>
+										<label class="campo-cobreServicio">*Tipo de Cobro de servicio</label>
 										<div class="input-group campo-cobreServicio">
 											<select id="TipoFactura" name="TipoFactura" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Tipo de Cobro">
 												<option value="">Seleccione...</option>
@@ -131,7 +131,7 @@
 
 									<div class="col-md-7 form-group">
 										<div class="campo-servicio">
-											<label>Tipo de Servicio</label>
+											<label>*Tipo de Servicio</label>
 											<select name="IdServicio" id="TipoServicio" class="form-control selectpicker" id-serv="{{old('IdServicio')}}" data-live-search="true" validate="not_null" data-nombre="Servicio">
 												<option value="">Seleccione...</option>
 												@foreach ($tipo_servicio as $key => $row )
@@ -142,7 +142,7 @@
 									</div>
 
 									<div class="col-md-4 form-group">
-										<label class="campo-Valor">Valor</label>
+										<label class="campo-Valor">*Valor</label>
 										<div class="form-group">
 											<input type="number" id="Valor" name="Valor" class="form-control" validate="not_null" data-nombre="Valor" value="{{old('Valor')}}" min="0.0" max="1000.0" step="0.2">
 										</div>
@@ -171,7 +171,7 @@
 
 										<div class="col-md-6 campo-cordenadas">
 											<div class="form-group">
-												<label class="control-label" for="Latitud">Coordenadas</label>
+												<label class="control-label" for="Latitud">*Coordenadas</label>
 												<input id="Latitud" name="Latitud" type="text" placeholder="Ingrese la latitud" class="form-control input-sm coordenadas" value="{{ (null !== old('Latitud')) ? old('Latitud') : '-41.3214705' }}">
 											</div>
 										</div>
@@ -187,28 +187,28 @@
 										</div>
 
 										<div class="col-md-12 form-group">
-											<label class="campo-contacto">Contacto</label>
+											<label class="campo-contacto">*Contacto</label>
 											<div class="form-group campo-contacto">
 												<input type="text" name="Contacto" id="cli-cont" class="form-control" value="{{old('Contacto')}}">
 											</div>
 											<!--<br class="campo-contacto"> -->
 										</div>
 										<div class="col-md-12 form-group">
-											<label class="campo-telefonoContacto">Fono Contacto</label>
+											<label class="campo-telefonoContacto">*Fono Contacto</label>
 											<div class="form-group campo-telefonoContacto">
 												<input type="text" name="Fono" id="cli-fono" class="form-control" value="{{old('Fono')}}">
 											</div>
 											<!--<br class="campo-telefonoContacto"> -->
 										</div>
 										<div class="col-md-12 form-group">
-											<label>Fecha Comprometida de Instalación</label>
+											<label>*Fecha Comprometida de Instalación</label>
 											<div class="form-group campo-FechaComprometidaInstalacion">
 												<input name="FechaComprometidaInstalacion" class="form-control datepicker" value="{{old('FechaComprometidaInstalacion')}}">
 											</div>
 											<!--<br class="campo-FechaComprometidaInstalacion">-->
 										</div>
 										<div class="col-md-12 form-group">
-											<label class="campo-estacionReferencia">Estaciones de Referencia</label>
+											<label class="campo-estacionReferencia">*Estaciones de Referencia</label>
 											<div class="form-group campo-estacionReferencia">
 												<select name="PosibleEstacion" id="PosibleEstacion" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Posible Estacion">
 				                                    <option class="seleccione" value="">Seleccione...</option>
@@ -220,21 +220,21 @@
 											<!--<br class="campo-estacionReferencia">-->
 										</div>
 										<div class="col-md-12 form-group">
-											<label class="campo-usuarioPPPoE">Posible Usuario PPPoE</label>
+											<label class="campo-usuarioPPPoE">*Posible Usuario PPPoE</label>
 											<div class="form-group campo-usuarioPPPoE">
 												<input type="text" name="UsuarioPppoeTeorico" id="cli-ppoe" class="form-control text-right" value="{{old('UsuarioPppoeTeorico')}}">
 											</div>
 											<!--<br class="campo-usuarioPPPoE">-->
 										</div>
 										<div class="col-md-12 form-group">
-											<label class="campo-equipamiento">Equipamiento</label>
+											<label class="campo-equipamiento">*Equipamiento</label>
 											<div class="form-group campo-equipamiento">
 												<input type="text" name="Equipamiento" class="form-control" value="{{old('Equipamiento')}}">
 											</div>
 											<!--<br class="campo-equipamiento">-->
 										</div>
 										<div class="col-md-12 form-group">
-											<label class="campo-señalTeorica">Señal Teorica</label>
+											<label class="campo-señalTeorica">*Señal Teorica</label>
 											<div class="form-group campo-señalTeorica">
 												<input type="text" name="SenalTeorica" class="form-control" value="{{old('SenalTeorica')}}">
 											</div>
@@ -242,7 +242,7 @@
 									</div>
 
 									<div class="col-md-12 form-group">
-										<label class="campo-señalTeorica">Facturación Costo de instalación / Habilitación</label>
+										<label class="campo-señalTeorica">*Facturación Costo de instalación / Habilitación</label>
 										<div class="form-group campo-señalTeorica">
 											<select id="BooleanCostoInstalacion" name="BooleanCostoInstalacion" class="form-control selectpicker">
 												<option value="1" {{ old('BooleanCostoInstalacion') == "1" ? 'selected' : '' }}>Si</option>
@@ -739,25 +739,6 @@
         $.get(url2, function(data){
             $('.containerTipoServicioFormulario').empty().append(data);
         });
-
-        $('.containerTipoServicioFormulario').load("{{ url('clientes') }}/"+url, function() {
-            $('select').selectpicker();
-            if (url.trim() == 'arriendoEquipos' || url.trim() == 'servicioInternet') {
-                $.ajax({
-                    type: "GET",
-                    url: "{{ url('/mantenedores/bodegas_principales') }}",
-                    success: function(response) {
-                        $.each(response.array, function(index, array) {
-                            $('#origen_id').append('<option value="' + array.id + '" data-content="' + array.nombre + '"></option>');
-                        });
-                    }
-                });
-                setTimeout(function() {
-                    $('.selectpicker').selectpicker('refresh');
-                }, 1000);
-            }
-        });
-
     });
 
 	$('#cli-ppoe').on('blur', function(event) {
