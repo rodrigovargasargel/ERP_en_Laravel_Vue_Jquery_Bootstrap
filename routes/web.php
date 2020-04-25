@@ -39,6 +39,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::resource('planes','PlanController');
         Route::resource('tipo_clientes','Mantenedor_Tipo_ClienteController');
         Route::resource('comentarios','ComentarioController');
+        Route::resource('usuarios','Usuario_Controller');
         /**============================ RUTAS FERMIN ============================== */
 
 

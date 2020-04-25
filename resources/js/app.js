@@ -10,14 +10,17 @@ window.Vue = require('vue');
 
 import axios from 'axios'
 import VueAxios from 'vue-axios'
+Vue.use(VueAxios, axios)
+
 
 // moment
 import moment from 'moment'
-
 Vue.prototype.moment = moment
- 
-Vue.use(VueAxios, axios)
 
+//vue-multiselect
+import Multiselect from 'vue-multiselect'
+Vue.component('multiselect', Multiselect)
+ 
 import VueMaterial from 'vue-material'
 // import 'vue-material/dist/vue-material.min.css'
 // import 'vue-material/dist/theme/default.css'

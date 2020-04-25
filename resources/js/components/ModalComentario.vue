@@ -39,6 +39,10 @@
                     <md-card-content>
                         {{item.comentario}}
                     </md-card-content>
+                    
+                    <!-- <md-card-content>
+                        <md-chip v-for="item in 5" :key="item" class="md-accent chip-verde">@Mauricio</md-chip>
+                    </md-card-content> -->
 
                     <!-- <md-card-actions>
                         
@@ -62,13 +66,19 @@
                 </div>
             </div> -->
             <div class="input-container">
-                                        <input class="input-field form-control" type="text" v-model="nuevo_comentario">
+                                        <input class="input-field form-control" type="text" v-model="nuevo_comentario" id="comentario">
                                         <button class="btn icon padding-4" @click="agregarComentario">
                                             <i class="md-icon md-icon-font">speaker_notes</i>
                                         </button>
             </div>
+            <multiselect v-model="seleccionados" :options="usuarios" :multiple="true" :close-on-select="false" :clear-on-select="false" :preserve-search="true" placeholder="Enviar correo a..." label="usuario" track-by="usuario" :preselect-first="false" :show-labels="false">
+                <!-- <template slot="selection" slot-scope="{ values, search, isOpen }"><span class="multiselect__single" v-if="values.length &amp;&amp; !isOpen">{{ values.length }} options selected</span></template> -->
+         </multiselect>
           </div>
+          
           <!-- panel de nuevo comentario -->
+
+          <!-- <div class="searchable"></div> -->
 
       </div>
       <div class="modal-footer">
@@ -88,26 +98,32 @@ export default {
         index:null,
         modo_edicion:null,
         progreso:false,
+        usuarios:[],
+        seleccionados:[],
         image_src: '/img/av1.png',
     }),
     beforeDestroy() {
         Event.$off('mostrar_comentarios');
     },
     mounted(){
-        this.$parent.$on('mostrar_comentarios',(item,index,modo_edicion)=>{
+        this.$parent.$on('mostrar_comentarios',async(item,index,modo_edicion)=>{
             this.item = item;
             this.index = index;
             this.modo_edicion = modo_edicion;
+            await this.cargarUsuarios();
             $('#modal').modal('show');
             $('#panel_comentarios').animate({scrollTop: 100000 + $('#panel_comentarios').height()});
             // $('#panel_comentarios').animate({scrollBottom: 100000 + $('#panel_comentarios').height()});
 
         });
+
+        
     },
     methods: {
         async agregarComentario(){
             
             if(this.nuevo_comentario){
+                console.log('usuarios correo',this.seleccionados);
                 this.progreso = true;
                 let body = {
                     comentario:this.nuevo_comentario,
@@ -142,6 +158,18 @@ export default {
                 // console.log('body comentario',body);
             }
         },
+
+        async cargarUsuarios(){
+            await this.axios.get(`/usuarios`).then(async(res)=>{
+                this.usuarios = res.data.data;
+                await this.usuarios.forEach(u => {
+                    u.usuario = `@${u.usuario}`;
+                });
+                console.log('usuarios',this.usuarios);
+            }).catch((error)=>{
+                console.log('error',error);
+            });
+        },
         async cargarDatos(){
             let url = `/contacto_factibilidad/${this.item.id}`;
             let item = null;
@@ -155,12 +183,54 @@ export default {
             console.log('antes?');
         },
 
+        async buscarUsuario(){
+            // console.log('valor input:',this.nuevo_comentario);
+            let usuarios = [];
+            let palabras = [];
+            if(this.nuevo_comentario){
+                palabras = this.nuevo_comentario.split(' ');
+                await palabras.forEach(p => {
+                    if(p.includes('@')){
+                        usuarios.push(p);
+                    }
+                });
+            }
+
+            var regex = /@\w+/;
+            if (this.nuevo_comentario){
+                // var source = $('.searchable').text();
+                var words = this.nuevo_comentario.split(' ');
+                var output = '';
+                $.each(words, function(idx, word) {
+                    if (regex.test(word.toLowerCase())) {
+                        output += '<span class="highlight">' + word + '</span> ';
+                    } else {
+                        output += word + ' ';   
+                    }
+                });
+
+                console.log(output);
+
+                $('.searchable').html(output);
+            }
+
+
+
+
+
+
+
+
+            console.log('usuarios',usuarios);
+        },
+
         limpiar(){
             this.nuevo_comentario = '';
         }
     },
 }
 </script>
+<style src="vue-multiselect/dist/vue-multiselect.min.css"></style>
 <style>
 /* .md-overlay{
     z-index: 7;
@@ -230,5 +300,15 @@ export default {
 .btn-blue:hover{
     background: #01579B;
     color: white;
+}
+
+.highlight{
+    font-weight: 900;
+    color: tomato;
+}
+
+.chip-verde{
+background-color: #41b883 !important;
+color: #fff !important;
 }
 </style>
