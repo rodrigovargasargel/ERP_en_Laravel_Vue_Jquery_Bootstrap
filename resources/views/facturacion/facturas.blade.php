@@ -40,7 +40,7 @@
                     </div>
                     <div class="ibox-content table-responsive">
 
-                        <table class="table  table-bordered table-striped dataTables-example "  >
+                        <table class="table  table-bordered table-striped dataTables-example "  id="dataTables-example" >
                             <thead>
                             <tr>
 
@@ -137,7 +137,7 @@
 
                                         <td class="{{$estilo}}">
                                             @if($pagos > 0)
-                                               <a href="#" title="Ver Pagos" onclick="modal_pagos()" id="{{$index}}"> <small><i class="fa fa-eye"></i> {{number_format($pagos,0,',','.')}} </small></a>
+                                               <a href="#" title="Ver Pagos"  data-toggle="modal" data-target="#myModal2" onclick="modal_pagos(this)" id="{{$index}}"> <small><i class="fa fa-eye"></i> {{number_format($pagos,0,',','.')}} </small></a>
                                                 @else
                                                 <small>{{$pagos}} </small>
                                                 @endif
@@ -186,10 +186,44 @@
                                 @endforeach
 
                             </tbody>
+                            <tfoot>
+                            <tr><td colspan="4"></td><td id="tot_neto"></td><td id="tot_tot"></td><td id="tot_pago"></td><td id="tot_saldo"></td><td></td><td></td></tr>
+                            </tfoot>
 
                         </table>
 
 
+                        <div class="modal inmodal" id="myModal2" tabindex="-1" role="dialog" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content animated flipInY">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                                        <h4 class="modal-title">PAGOS</h4>
+                                        <small class="font-bold" id="lbl_cliente"></small>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-responsive table-bordered ">
+                                                <th><tr>
+                                                    <td>ID</td>
+                                                    <td>Fecha Pago</td>
+                                                        <td>Fecha Doc</td>
+                                                        <td>Num Doc</td>
+
+                                                    <td>Monto</td>
+                                                    </tr>
+                                                </th>
+                                                <tbody id="tabla_pagos"></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+                                        <!--<button type="button" class="btn btn-primary">Save changes</button>-->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -198,28 +232,94 @@
 @endsection
 @section('mijava')
     <script>
+        function modal_pagos(e){
+            // MAGIA: atrapo collection desde blade que viene del bakend
+            var tempArray = <?php echo json_encode($facturas); ?>;
+            var fecha1= tempArray[e.id].pagos[[0]].FechaPago;
+            var FechaPago=new Date(fecha1).toLocaleDateString();//doy vuelta las fecha pago
+            var fecha2=tempArray[e.id].FechaFacturacion;
+            var FechaFacturacion=new Date(fecha2).toLocaleDateString();//doy vuelta las fecha fact
 
+            /*
+            console.log("1) "+  new Date().toDateString());
+            console.log("2) "+  new Date().toISOString());
+            console.log("3) "+  new Date().toJSON());
+            console.log("4) "+  new Date().toLocaleDateString());
+            console.log("4) "+  new Date(fecha1).toLocaleDateString());
+            console.log("5) "+  new Date().toLocaleString());
+            console.log("6) "+  new Date().toLocaleTimeString());
+            console.log("7) "+  new Date().toString());
+            console.log("8) "+  new Date().toISOString().slice(0,10));
+            */
+            $("#tabla_pagos").empty();
+            $("#tabla_pagos").append('<tr><td>'+tempArray[e.id].pagos[[0]].Id+'</td><td>'+FechaPago+'</td><td>'+FechaFacturacion+'</td><td>'+tempArray[e.id].NumeroDocumento+'</td><td>'+new Intl.NumberFormat("de-DE").format(tempArray[e.id].pagos[[0]].Monto)+'</td></tr>')
+            $("#lbl_cliente").html('CLIENTE '+tempArray[e.id].cliente.nombre)
+            // console.log ('chauuu '+tempArray[e.id].pagos[[e.id]].User);
+
+        }
         $(document).ready(function() {
 
             // $('.footable').footable();
             // $('.footable2').footable();
 
             $('.dataTables-example').DataTable({
+
                 pageLength: 50,
-                order: [[ 0, "desc" ]],
+                order: [[0, "desc"]],
                 responsive: true,
                 dom: '<"html5buttons"B>lTfgitp',
+                sum: 5,
                 buttons: [
 
                     {extend: 'excel', title: 'Notas de Venta de Teledata'},
                     {extend: 'pdf', title: 'Notas de Venta de Teledata'},
 
 
-                ]
+                ],
+
 
             });
 
-        });
+            var tot_neto = 0;
+            var tot_tot = 0;
+            var tot_pago = 0;
+            var tot_saldo = 0;
+
+            $('#dataTables-example').DataTable().rows().data().each(function (el, index) {
+                //Asumiendo que es la columna 5 de cada fila la que quieres agregar a la sumatoria
+                var dato = el[4].replace('<small>', '');
+                var dato2 = dato.replace('</small>', '');
+                var num = dato2.replace('.', '');
+                tot_neto += parseInt(num);
+
+                var dato3 = el[5].replace('<small>', '');
+                var dato4 = dato3.replace('</small>', '');
+                var num2 = dato4.replace('.', '');
+                tot_tot += parseInt(num2);
+
+                dato = el[6].replace('<small>', '');
+                dato2 = dato.replace('</small>', '');
+                var datoo = dato2.replace('<a href="#" title="Ver Pagos" onclick="modal_pagos()" id="148"> <i class="fa fa-eye"></i> ', '');
+                var datooo = datoo.replace('</a>', '')
+                num = datooo.replace('.', '');
+                //console.log('jajaja: ' + num);
+                tot_pago += parseInt(num);
+
+                dato = el[7].replace('<small>', '');
+                dato2 = dato.replace('</small>', '');
+                num = dato2.replace('.', '');
+                tot_saldo += parseInt(num);
+
+            });
+            /*console.log("holaa: "+tot_tot);
+             $('#tot_neto').html(tot_neto);
+             $('#tot_tot').html(tot_tot);
+             $('#tot_pago').html(tot_pago);
+             $('#tot_saldo').html(tot_saldo);*/
+
+        })
+
+
 
         function genera_factura(id) {
             //  alert(id);

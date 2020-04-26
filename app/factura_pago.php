@@ -13,4 +13,18 @@ class factura_pago extends Model
 
         return $this->belongsTo(factura::class,'FacturaId', 'Id');
     }
+
+    public function getIdUsuarioSessionAttribute($value)
+    {
+        $usuario= User::where('id', $value)->first();
+        return $usuario->nombre;
+
+    }
+
+    public function usuario(){
+        return $this->belongsTo(User::class,'IdUsuarioSession', 'id');
+
+}
+
+
 }
