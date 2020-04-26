@@ -2157,6 +2157,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -2168,7 +2172,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       modo_edicion: null,
       progreso: false,
       usuarios: [],
-      seleccionados: [],
+      comentarios: [],
+      destinatarios: [],
       image_src: '/img/av1.png'
     };
   },
@@ -2183,24 +2188,26 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     function () {
       var _ref = _asyncToGenerator(
       /*#__PURE__*/
-      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee(item, index, modo_edicion) {
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee(item, index, modo_edicion, usuarios) {
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
+                _this.comentarios = [];
                 _this.item = item;
                 _this.index = index;
                 _this.modo_edicion = modo_edicion;
-                _context.next = 5;
-                return _this.cargarUsuarios();
+                _this.usuarios = usuarios;
+                _context.next = 7;
+                return _this.cargarComentarios();
 
-              case 5:
+              case 7:
                 $('#modal').modal('show');
                 $('#panel_comentarios').animate({
                   scrollTop: 100000 + $('#panel_comentarios').height()
                 }); // $('#panel_comentarios').animate({scrollBottom: 100000 + $('#panel_comentarios').height()});
 
-              case 7:
+              case 9:
               case "end":
                 return _context.stop();
             }
@@ -2208,57 +2215,110 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee);
       }));
 
-      return function (_x, _x2, _x3) {
+      return function (_x, _x2, _x3, _x4) {
         return _ref.apply(this, arguments);
       };
     }());
   },
   methods: {
+    destinatarios_id: function () {
+      var _destinatarios_id = _asyncToGenerator(
+      /*#__PURE__*/
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var destinatarios;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                destinatarios = [];
+                _context2.next = 3;
+                return this.destinatarios.forEach(function (d) {
+                  destinatarios.push({
+                    id: d.id
+                  });
+                });
+
+              case 3:
+                return _context2.abrupt("return", destinatarios);
+
+              case 4:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, this);
+      }));
+
+      function destinatarios_id() {
+        return _destinatarios_id.apply(this, arguments);
+      }
+
+      return destinatarios_id;
+    }(),
     agregarComentario: function () {
       var _agregarComentario = _asyncToGenerator(
       /*#__PURE__*/
-      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
         var _this2 = this;
 
         var body;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
           while (1) {
-            switch (_context3.prev = _context3.next) {
+            switch (_context4.prev = _context4.next) {
               case 0:
                 if (!this.nuevo_comentario) {
-                  _context3.next = 6;
+                  _context4.next = 11;
                   break;
                 }
 
-                console.log('usuarios correo', this.seleccionados);
+                console.log('usuarios correo', this.destinatarios);
                 this.progreso = true;
                 body = {
                   comentario: this.nuevo_comentario,
                   contacto_factibilidades_id: this.item.id
                 };
-                _context3.next = 6;
+
+                if (!(this.destinatarios.length > 0)) {
+                  _context4.next = 8;
+                  break;
+                }
+
+                _context4.next = 7;
+                return this.destinatarios_id();
+
+              case 7:
+                body['destinatarios'] = _context4.sent;
+
+              case 8:
+                console.log('body', body);
+                _context4.next = 11;
                 return this.axios.post('/comentarios', body).then(
                 /*#__PURE__*/
                 function () {
                   var _ref2 = _asyncToGenerator(
                   /*#__PURE__*/
-                  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2(res) {
+                  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3(res) {
                     var i, datos;
-                    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+                    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
                       while (1) {
-                        switch (_context2.prev = _context2.next) {
+                        switch (_context3.prev = _context3.next) {
                           case 0:
-                            console.log('comentario agregado', res.data);
-                            _context2.next = 3;
+                            console.log('comentario agregado', res.data.data);
+
+                            _this2.comentarios.push(res.data.data);
+
+                            _context3.next = 4;
                             return _this2.cargarDatos();
 
-                          case 3:
-                            i = _context2.sent;
-                            console.log('valor i', i, $(document).height(), document);
-                            _this2.item = i; //subir scroll al principio del div
+                          case 4:
+                            i = _context3.sent;
+                            // console.log('valor i',i,$(document).height(),document);
+                            // this.item = i;
+                            // await this.cargarComentarios();
+                            // this.comentarios = this.item.comentarios;
+                            //subir scroll al principio del div
                             // $('#panel_comentarios').scrollTop(0,800, {queue:true});
                             //bajar scroll al final del div
-
                             $('#panel_comentarios').animate({
                               scrollTop: 100000 + $('#panel_comentarios').height()
                             });
@@ -2272,15 +2332,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
                             _this2.$emit('actualizar_item', datos);
 
-                          case 11:
+                          case 10:
                           case "end":
-                            return _context2.stop();
+                            return _context3.stop();
                         }
                       }
-                    }, _callee2);
+                    }, _callee3);
                   }));
 
-                  return function (_x4) {
+                  return function (_x5) {
                     return _ref2.apply(this, arguments);
                   };
                 }())["catch"](function (error) {
@@ -2288,12 +2348,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _this2.progreso = false;
                 });
 
-              case 6:
+              case 11:
               case "end":
-                return _context3.stop();
+                return _context4.stop();
             }
           }
-        }, _callee3, this);
+        }, _callee4, this);
       }));
 
       function agregarComentario() {
@@ -2302,77 +2362,18 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
       return agregarComentario;
     }(),
-    cargarUsuarios: function () {
-      var _cargarUsuarios = _asyncToGenerator(
+    cargarDatos: function () {
+      var _cargarDatos = _asyncToGenerator(
       /*#__PURE__*/
       _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
-        var _this3 = this;
-
+        var url, item;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
           while (1) {
             switch (_context5.prev = _context5.next) {
               case 0:
-                _context5.next = 2;
-                return this.axios.get("/usuarios").then(
-                /*#__PURE__*/
-                function () {
-                  var _ref3 = _asyncToGenerator(
-                  /*#__PURE__*/
-                  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4(res) {
-                    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
-                      while (1) {
-                        switch (_context4.prev = _context4.next) {
-                          case 0:
-                            _this3.usuarios = res.data.data;
-                            _context4.next = 3;
-                            return _this3.usuarios.forEach(function (u) {
-                              u.usuario = "@".concat(u.usuario);
-                            });
-
-                          case 3:
-                            console.log('usuarios', _this3.usuarios);
-
-                          case 4:
-                          case "end":
-                            return _context4.stop();
-                        }
-                      }
-                    }, _callee4);
-                  }));
-
-                  return function (_x5) {
-                    return _ref3.apply(this, arguments);
-                  };
-                }())["catch"](function (error) {
-                  console.log('error', error);
-                });
-
-              case 2:
-              case "end":
-                return _context5.stop();
-            }
-          }
-        }, _callee5, this);
-      }));
-
-      function cargarUsuarios() {
-        return _cargarUsuarios.apply(this, arguments);
-      }
-
-      return cargarUsuarios;
-    }(),
-    cargarDatos: function () {
-      var _cargarDatos = _asyncToGenerator(
-      /*#__PURE__*/
-      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
-        var url, item;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
-          while (1) {
-            switch (_context6.prev = _context6.next) {
-              case 0:
                 url = "/contacto_factibilidad/".concat(this.item.id);
                 item = null;
-                _context6.next = 4;
+                _context5.next = 4;
                 return this.axios.get(url).then(function (res) {
                   console.log('registro actualizado comentario', res.data.data);
                   item = res.data.data;
@@ -2381,14 +2382,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 });
 
               case 4:
-                return _context6.abrupt("return", item);
+                return _context5.abrupt("return", item);
 
               case 6:
               case "end":
-                return _context6.stop();
+                return _context5.stop();
             }
           }
-        }, _callee6, this);
+        }, _callee5, this);
       }));
 
       function cargarDatos() {
@@ -2396,6 +2397,44 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }
 
       return cargarDatos;
+    }(),
+    cargarComentarios: function () {
+      var _cargarComentarios = _asyncToGenerator(
+      /*#__PURE__*/
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
+        var _this3 = this;
+
+        var url;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
+          while (1) {
+            switch (_context6.prev = _context6.next) {
+              case 0:
+                this.progreso = true;
+                url = "/contacto_factibilidades/".concat(this.item.id, "/comentarios");
+                this.axios.get(url).then(function (res) {
+                  _this3.comentarios = res.data.data;
+                  _this3.progreso = false;
+                  $('#panel_comentarios').animate({
+                    scrollTop: 100000 + $('#panel_comentarios').height()
+                  });
+                })["catch"](function (error) {
+                  console.log('error', error);
+                  _this3.progreso = false;
+                });
+
+              case 3:
+              case "end":
+                return _context6.stop();
+            }
+          }
+        }, _callee6, this);
+      }));
+
+      function cargarComentarios() {
+        return _cargarComentarios.apply(this, arguments);
+      }
+
+      return cargarComentarios;
     }(),
     buscarUsuario: function () {
       var _buscarUsuario = _asyncToGenerator(
@@ -2459,6 +2498,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }(),
     limpiar: function limpiar() {
       this.nuevo_comentario = '';
+      this.destinatarios = [];
     }
   }
 });
@@ -2483,6 +2523,19 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -2806,6 +2859,7 @@ var buscar = function buscar(items, term) {
       factibilidades: [],
       estados: [],
       planes: [],
+      usuarios: [],
       search: '',
       searched: [],
       edicion: false,
@@ -2828,6 +2882,7 @@ var buscar = function buscar(items, term) {
     this.cargarEstados();
     this.cargarTorres();
     this.cargarPlanes();
+    this.cargarUsuarios();
     this.cargarFactibilidades();
   },
   methods: {
@@ -3114,8 +3169,67 @@ var buscar = function buscar(items, term) {
     }(),
     abrirComentarios: function abrirComentarios(item, index, modo_edicion) {
       console.log('abrir_comentarios');
-      this.$emit('mostrar_comentarios', item, index, modo_edicion);
+      this.$emit('mostrar_comentarios', item, index, modo_edicion, this.usuarios);
     },
+    cargarUsuarios: function () {
+      var _cargarUsuarios = _asyncToGenerator(
+      /*#__PURE__*/
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee10() {
+        var _this7 = this;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee10$(_context10) {
+          while (1) {
+            switch (_context10.prev = _context10.next) {
+              case 0:
+                _context10.next = 2;
+                return this.axios.get("/usuarios").then(
+                /*#__PURE__*/
+                function () {
+                  var _ref2 = _asyncToGenerator(
+                  /*#__PURE__*/
+                  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee9(res) {
+                    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee9$(_context9) {
+                      while (1) {
+                        switch (_context9.prev = _context9.next) {
+                          case 0:
+                            _this7.usuarios = res.data.data;
+                            _context9.next = 3;
+                            return _this7.usuarios.forEach(function (u) {
+                              u.usuario = "@".concat(u.usuario);
+                            });
+
+                          case 3:
+                            console.log('usuarios', _this7.usuarios);
+
+                          case 4:
+                          case "end":
+                            return _context9.stop();
+                        }
+                      }
+                    }, _callee9);
+                  }));
+
+                  return function (_x5) {
+                    return _ref2.apply(this, arguments);
+                  };
+                }())["catch"](function (error) {
+                  console.log('error', error);
+                });
+
+              case 2:
+              case "end":
+                return _context10.stop();
+            }
+          }
+        }, _callee10, this);
+      }));
+
+      function cargarUsuarios() {
+        return _cargarUsuarios.apply(this, arguments);
+      }
+
+      return cargarUsuarios;
+    }(),
     // async guardarComentario(item){
     //     console.log('guardando comentario',item);
     //     let body = {
@@ -7683,7 +7797,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* .md-overlay{\r\n    z-index: 7;\r\n}\r\n.md-dialog{\r\n    width:800px;\r\n} */\n.nuevo_comentario{\r\n    width: 100%;\r\n    border: 1px solid #F5F5F5;\r\n    padding: 0.5em;\n}\n.panel_comentarios{\r\n    width: 100%; \r\n    height: 380px;\r\n    overflow: auto;\r\n    /* overflow-y: scroll; */\r\n    padding-left:1em;\r\n    padding-right:1em;\r\n    border: 1px solid #F5F5F5;\n}\n.center{\r\n    text-align: center;\n}\n.modal-dialog{\r\n    width:80%;\n}\n.input-container { /* IE10 */\r\n  display: flex;\r\n  width: 100%;\r\n  /* margin-bottom: 15px; */\n}\n.icon {\r\n  padding: 10px;\r\n  background: #4CAF50;\r\n  color: white;\r\n  min-width: 50px;\r\n  text-align: center;\n}\n.input-field {\r\n  width: 100%;\r\n  padding: 10px;\r\n  outline: none;\n}\n.padding-4{\r\n    padding: 4px 4px;\n}\r\n/* .btn{\r\n        padding: 4px 4px;\r\n} */\n.btn:hover{\r\n  background: #3e8141;\r\n  color: white;\n}\n.btn-blue{\r\n    background: #0277BD;\r\n    color: white;\n}\n.btn-blue:hover{\r\n    background: #01579B;\r\n    color: white;\n}\n.highlight{\r\n    font-weight: 900;\r\n    color: tomato;\n}\n.chip-verde{\r\nbackground-color: #41b883 !important;\r\ncolor: #fff !important;\n}\r\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* .md-overlay{\r\n    z-index: 7;\r\n}\r\n.md-dialog{\r\n    width:800px;\r\n} */\n.nuevo_comentario{\r\n    width: 100%;\r\n    border: 1px solid #F5F5F5;\r\n    padding: 0.5em;\n}\n.panel_comentarios{\r\n    width: 100%; \r\n    height: 380px;\r\n    overflow: auto;\r\n    /* overflow-y: scroll; */\r\n    padding-left:1em;\r\n    padding-right:1em;\r\n    border: 1px solid #F5F5F5;\n}\n.center{\r\n    text-align: center;\n}\n.modal-dialog{\r\n    width:80%;\n}\n.input-container { /* IE10 */\r\n  display: flex;\r\n  width: 100%;\r\n  /* margin-bottom: 15px; */\n}\n.icon {\r\n  padding: 10px;\r\n  background: #4CAF50;\r\n  color: white;\r\n  min-width: 50px;\r\n  text-align: center;\n}\n.input-field {\r\n  width: 100%;\r\n  padding: 10px;\r\n  outline: none;\n}\n.padding-4{\r\n    padding: 4px 4px;\n}\r\n/* .btn{\r\n        padding: 4px 4px;\r\n} */\n.btn:hover{\r\n  background: #3e8141;\r\n  color: white;\n}\n.btn-blue{\r\n    background: #0277BD;\r\n    color: white;\n}\n.btn-blue:hover{\r\n    background: #01579B;\r\n    color: white;\n}\n.highlight{\r\n    font-weight: 900;\r\n    color: tomato;\n}\n.chip-verde{\r\nbackground-color: #41b883 !important;\r\ncolor: #fff !important;\n}\r\n", ""]);
 
 // exports
 
@@ -7702,7 +7816,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.md-table-cell-container{\r\n    padding: 6px 6px;\n}\n.md-theme-default a:not(.md-button) {\r\n    color: #fff;\r\n    color: var(--md-theme-default-primary-on-background, #fff);\n}\nth {\r\n  background: #fff;\r\n  position: -webkit-sticky;\r\n  position: sticky;\r\n  padding: 0.5em 0.4em;\r\n  top: 0;\r\n  z-index:6;\r\n  /* min-width: 150px; */\r\n  height:40px;\r\n  /* border: 1px solid #000; */\r\n  box-shadow: 0 2px 2px 0px rgba(56, 55, 55, 0.4);\n}\r\n\r\n/**anchos de columna */\n.chico{\r\n    min-width: 60px;\n}\n.mediano{\r\n    min-width: 150px;\n}\n.grande{\r\n    min-width: 250px;\n}\n.muy_grande{\r\n    min-width: 300px;\n}\r\n/**anchos de columna */\ntd{\r\n    padding: 0.4em;\r\n    height: 51.4px;\r\n    /* background: #fff; */\n}\ntr:nth-child(even) {\r\n  /* background-color: #f2f2f2; */\r\n  border-top:1px solid #dbdbdb;\r\n  border-bottom: 1px solid #dbdbdb;\r\n  /* background-color: #f2f2f2; */\n}\n.container-tabla{\r\n    overflow-x:auto;\r\n    max-height:420px;\r\n    margin-top:1em;\r\n    border:1px solid #B0BEC5;\n}\r\n  /* table {\r\n  border-collapse: collapse;\r\n  width: 100%;\r\n}\r\n\r\ntable, th, td {\r\n  border: 1px solid black;\r\n}\r\ntd{\r\n    height: 40px;\r\n    max-height: 40px;\r\n    padding-left: 5px;\r\n    padding-right: 5px;\r\n    padding-bottom: 5px;\r\n}\r\n.md-field{\r\n    margin: 0px;\r\n}\r\nth{\r\n    padding: 0px 0px;\r\n    min-width: 100px;\r\n    max-width: 100px;\r\n    height: 40px;\r\n} */\r\n\r\n/**estilos de tabla */\na:hover, a:focus {\r\n    text-decoration: none;\n}\n.nav-header a {\r\n    color: #DFE4ED;\n}\na {\r\n    cursor: pointer;\r\n    text-decoration:none;\r\n    background-color: transparent;\n}\r\n\r\n/* input con icono */\n.input-container { /* IE10 */\r\n  display: flex;\r\n  width: 100%;\r\n  /* margin-bottom: 15px; */\n}\n.icon {\r\n  padding: 10px;\r\n  background: dodgerblue;\r\n  color: white;\r\n  min-width: 50px;\r\n  text-align: center;\n}\n.input-field {\r\n  width: 100%;\r\n  padding: 10px;\r\n  outline: none;\n}\n.btn{\r\n        padding: 4px 4px;\n}\r\n\r\n/**estilo de focus en fila */\n#tabla_solicitudes tbody tr:focus {\r\n  /* background-color: red; */\r\n  border: 1px solid #81D4FA;\n}\r\n\r\n/**se coloco porque al aplicar clase con color blanco no se veian las letras */\n.form-control{\r\n    color: #555 !important;\n}\r\n\r\n/**colores de acuerdo al estado de una solicitud */\n.instalado{\r\n    background-color: #C8E6C9 !important;\n}\n.instalacion_pendiente{\r\n    background-color: #FFCC80 !important;\n}\n.cerrado_negativo{\r\n    background-color: #757575 !important;\r\n    color: #f2f2f2;\n}\n.iconoblanco {\r\n    color: #fff !important;\n}\r\n\r\n", ""]);
+exports.push([module.i, "\n.md-table-cell-container{\r\n    padding: 6px 6px;\n}\n.md-theme-default a:not(.md-button) {\r\n    color: #fff;\r\n    color: var(--md-theme-default-primary-on-background, #fff);\n}\nth {\r\n  background: #fff;\r\n  position: -webkit-sticky;\r\n  position: sticky;\r\n  padding: 0.5em 0.4em;\r\n  top: 0;\r\n  z-index:20;\r\n  /* min-width: 150px; */\r\n  height:40px;\r\n  /* border: 1px solid #000; */\r\n  box-shadow: 0 2px 2px 0px rgba(56, 55, 55, 0.4);\n}\r\n\r\n/**anchos de columna */\n.chico{\r\n    min-width: 60px;\n}\n.mediano{\r\n    min-width: 150px;\n}\n.grande{\r\n    min-width: 250px;\n}\n.muy_grande{\r\n    min-width: 300px;\n}\r\n/**anchos de columna */\ntd{\r\n    padding: 0.4em;\r\n    height: 51.4px;\r\n    /* background: #fff; */\n}\ntr:nth-child(even) {\r\n  /* background-color: #f2f2f2; */\r\n  border-top:1px solid #dbdbdb;\r\n  border-bottom: 1px solid #dbdbdb;\r\n  /* background-color: #f2f2f2; */\n}\n.container-tabla{\r\n    overflow-x:auto;\r\n    max-height:420px;\r\n    margin-top:1em;\r\n    border:1px solid #B0BEC5;\n}\r\n  /* table {\r\n  border-collapse: collapse;\r\n  width: 100%;\r\n}\r\n\r\ntable, th, td {\r\n  border: 1px solid black;\r\n}\r\ntd{\r\n    height: 40px;\r\n    max-height: 40px;\r\n    padding-left: 5px;\r\n    padding-right: 5px;\r\n    padding-bottom: 5px;\r\n}\r\n.md-field{\r\n    margin: 0px;\r\n}\r\nth{\r\n    padding: 0px 0px;\r\n    min-width: 100px;\r\n    max-width: 100px;\r\n    height: 40px;\r\n} */\r\n\r\n/**estilos de tabla */\na:hover, a:focus {\r\n    text-decoration: none;\n}\n.nav-header a {\r\n    color: #DFE4ED;\n}\na {\r\n    cursor: pointer;\r\n    text-decoration:none;\r\n    background-color: transparent;\n}\r\n\r\n/* input con icono */\n.input-container { /* IE10 */\r\n  display: flex;\r\n  width: 100%;\r\n  /* margin-bottom: 15px; */\n}\n.icon {\r\n  padding: 10px;\r\n  background: dodgerblue;\r\n  color: white;\r\n  min-width: 50px;\r\n  text-align: center;\n}\n.input-field {\r\n  width: 100%;\r\n  padding: 10px;\r\n  outline: none;\n}\n.btn{\r\n        padding: 4px 4px;\n}\r\n\r\n/**estilo de focus en fila */\n#tabla_solicitudes tbody tr:focus {\r\n  /* background-color: red; */\r\n  border: 1px solid #81D4FA;\n}\r\n\r\n/**se coloco porque al aplicar clase con color blanco no se veian las letras */\n.form-control{\r\n    color: #555 !important;\n}\r\n\r\n/**colores de acuerdo al estado de una solicitud */\n.instalado{\r\n    background-color: #C8E6C9 !important;\n}\n.instalacion_pendiente{\r\n    background-color: #FFCC80 !important;\n}\n.cerrado_negativo{\r\n    background-color: #B0BEC5 !important;\r\n    /* color: #f2f2f2; */\n}\n.iconoblanco {\r\n    color: #fff !important;\n}\r\n\r\n/**color badge comentario */\n.md-badge.md-theme-default {\r\n    color: #fff;\r\n    background-color: #43A047;\n}\r\n\r\n", ""]);
 
 // exports
 
@@ -57895,7 +58009,7 @@ var render = function() {
                       attrs: { id: "panel_comentarios" }
                     },
                     [
-                      _vm.item.comentarios.length == 0
+                      _vm.comentarios.length == 0 && !_vm.progreso
                         ? _c(
                             "span",
                             [
@@ -57910,10 +58024,10 @@ var render = function() {
                           )
                         : _vm._e(),
                       _vm._v(" "),
-                      _vm.item.comentarios.length > 0
+                      _vm.comentarios.length > 0
                         ? _c(
                             "span",
-                            _vm._l(_vm.item.comentarios, function(item) {
+                            _vm._l(_vm.comentarios, function(item) {
                               return _c(
                                 "md-card",
                                 { key: item.id },
@@ -57953,7 +58067,34 @@ var render = function() {
                                         _vm._s(item.comentario) +
                                         "\n                    "
                                     )
-                                  ])
+                                  ]),
+                                  _vm._v(" "),
+                                  item.correo
+                                    ? _c(
+                                        "md-card-content",
+                                        _vm._l(
+                                          item.correo.destinatarios,
+                                          function(dest) {
+                                            return _c(
+                                              "md-chip",
+                                              {
+                                                key: dest.id,
+                                                staticClass:
+                                                  "md-accent chip-verde"
+                                              },
+                                              [
+                                                _vm._v(
+                                                  "\n                            " +
+                                                    _vm._s("@" + dest.usuario) +
+                                                    "\n                        "
+                                                )
+                                              ]
+                                            )
+                                          }
+                                        ),
+                                        1
+                                      )
+                                    : _vm._e()
                                 ],
                                 1
                               )
@@ -58011,27 +58152,37 @@ var render = function() {
                         )
                       ]),
                       _vm._v(" "),
-                      _c("multiselect", {
-                        attrs: {
-                          options: _vm.usuarios,
-                          multiple: true,
-                          "close-on-select": false,
-                          "clear-on-select": false,
-                          "preserve-search": true,
-                          placeholder: "Enviar correo a...",
-                          label: "usuario",
-                          "track-by": "usuario",
-                          "preselect-first": false,
-                          "show-labels": false
-                        },
-                        model: {
-                          value: _vm.seleccionados,
-                          callback: function($$v) {
-                            _vm.seleccionados = $$v
+                      _c(
+                        "multiselect",
+                        {
+                          attrs: {
+                            options: _vm.usuarios,
+                            multiple: true,
+                            "close-on-select": false,
+                            "clear-on-select": false,
+                            "preserve-search": true,
+                            placeholder: "Enviar correo a...",
+                            label: "usuario",
+                            "track-by": "usuario",
+                            "preselect-first": false,
+                            "show-labels": false
                           },
-                          expression: "seleccionados"
-                        }
-                      })
+                          model: {
+                            value: _vm.destinatarios,
+                            callback: function($$v) {
+                              _vm.destinatarios = $$v
+                            },
+                            expression: "destinatarios"
+                          }
+                        },
+                        [
+                          _c(
+                            "span",
+                            { attrs: { slot: "noResult" }, slot: "noResult" },
+                            [_vm._v("No se encontraron coincidencias.")]
+                          )
+                        ]
+                      )
                     ],
                     1
                   )
@@ -58237,41 +58388,65 @@ var render = function() {
                             ? _c(
                                 "span",
                                 [
-                                  _c(
-                                    "md-button",
-                                    {
-                                      staticClass: "md-icon-button",
-                                      class: [
+                                  item.cantidad_comentarios > 0
+                                    ? _c(
+                                        "md-badge",
                                         {
-                                          "md-primary":
-                                            item.comentarios.length > 0
-                                        }
-                                      ],
-                                      on: {
-                                        click: function($event) {
-                                          return _vm.abrirComentarios(
-                                            item,
-                                            index,
-                                            true
-                                          )
-                                        }
-                                      }
-                                    },
-                                    [
-                                      _c(
-                                        "md-icon",
-                                        {
-                                          class: [
-                                            {
-                                              iconoblanco: item.estados_id == 7
-                                            }
-                                          ]
+                                          attrs: {
+                                            "md-content":
+                                              item.cantidad_comentarios
+                                          }
                                         },
-                                        [_vm._v("speaker_notes")]
+                                        [
+                                          _c(
+                                            "md-button",
+                                            {
+                                              staticClass: "md-icon-button",
+                                              on: {
+                                                click: function($event) {
+                                                  return _vm.abrirComentarios(
+                                                    item,
+                                                    index,
+                                                    true
+                                                  )
+                                                }
+                                              }
+                                            },
+                                            [
+                                              _c("md-icon", [
+                                                _vm._v("speaker_notes")
+                                              ])
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
                                       )
-                                    ],
-                                    1
-                                  )
+                                    : _vm._e(),
+                                  _vm._v(" "),
+                                  item.cantidad_comentarios == 0
+                                    ? _c(
+                                        "md-button",
+                                        {
+                                          staticClass: "md-icon-button",
+                                          on: {
+                                            click: function($event) {
+                                              return _vm.abrirComentarios(
+                                                item,
+                                                index,
+                                                true
+                                              )
+                                            }
+                                          }
+                                        },
+                                        [
+                                          _c("md-icon", { class: [] }, [
+                                            _vm._v("speaker_notes")
+                                          ])
+                                        ],
+                                        1
+                                      )
+                                    : _vm._e()
                                 ],
                                 1
                               )
@@ -58486,18 +58661,9 @@ var render = function() {
                                                 }
                                               },
                                               [
-                                                _c(
-                                                  "md-icon",
-                                                  {
-                                                    class: [
-                                                      {
-                                                        iconoblanco:
-                                                          item.estados_id == 7
-                                                      }
-                                                    ]
-                                                  },
-                                                  [_vm._v("save")]
-                                                )
+                                                _c("md-icon", { class: [] }, [
+                                                  _vm._v("save")
+                                                ])
                                               ],
                                               1
                                             )

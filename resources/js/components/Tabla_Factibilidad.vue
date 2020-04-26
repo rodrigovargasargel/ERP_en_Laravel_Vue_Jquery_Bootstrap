@@ -60,8 +60,20 @@
                                             <i class="md-icon md-icon-font">send</i>
                                         </button>
                                     </div> -->
-                                    <md-button @click="abrirComentarios(item,index,true)" class="md-icon-button" v-bind:class="[{ 'md-primary': item.comentarios.length > 0 }]">
+                                    <md-badge :md-content="item.cantidad_comentarios" v-if="item.cantidad_comentarios>0">
+                                        <md-button class="md-icon-button" @click="abrirComentarios(item,index,true)">
+                                        <md-icon>speaker_notes</md-icon>
+                                        </md-button>
+                                    </md-badge>
+
+                                    <!-- <md-button @click="abrirComentarios(item,index,true)" class="md-icon-button" v-bind:class="[{ 'md-primary': item.cantidad_comentarios > 0 }]">
                                         <md-icon v-bind:class="[{ 'iconoblanco': item.estados_id == 7 }]">speaker_notes</md-icon>
+                                        <md-icon v-bind:class="[]">speaker_notes</md-icon>
+                                    </md-button> -->
+
+                                    <md-button @click="abrirComentarios(item,index,true)" class="md-icon-button" v-if="item.cantidad_comentarios==0">
+                                        <!-- <md-icon v-bind:class="[{ 'iconoblanco': item.estados_id == 7 }]">speaker_notes</md-icon> -->
+                                        <md-icon v-bind:class="[]">speaker_notes</md-icon>
                                     </md-button>
                                     
                             </span>
@@ -102,7 +114,8 @@
                                     <md-switch v-if="cabecera.tipo == 'editar'" v-model="item.edicion" class="md-primary"></md-switch>
 
                                     <md-button v-if="cabecera.tipo == 'guardar'" @click="guardar(item,index)" class="md-icon-button md-primary">
-                                        <md-icon v-bind:class="[{ 'iconoblanco': item.estados_id == 7 }]">save</md-icon>
+                                        <!-- <md-icon v-bind:class="[{ 'iconoblanco': item.estados_id == 7 }]">save</md-icon> -->
+                                        <md-icon v-bind:class="[]">save</md-icon>
                                     </md-button>
 
                                     <md-button v-if="cabecera.tipo == 'ver'" @click="ver(item)" class="md-icon-button md-primary">
@@ -211,6 +224,7 @@ export default {
         factibilidades:[],
         estados:[],
         planes:[],
+        usuarios:[],
         search:'',
         searched:[],
         edicion:false,
@@ -227,6 +241,7 @@ export default {
         this.cargarEstados();
         this.cargarTorres();
         this.cargarPlanes();
+        this.cargarUsuarios()
         this.cargarFactibilidades();
     },
     methods:{
@@ -327,7 +342,19 @@ export default {
 
         abrirComentarios(item,index,modo_edicion){
             console.log('abrir_comentarios');
-            this.$emit('mostrar_comentarios',item,index,modo_edicion);
+            this.$emit('mostrar_comentarios',item,index,modo_edicion,this.usuarios);
+        },
+
+        async cargarUsuarios(){
+            await this.axios.get(`/usuarios`).then(async(res)=>{
+                this.usuarios = res.data.data;
+                await this.usuarios.forEach(u => {
+                    u.usuario = `@${u.usuario}`;
+                });
+                console.log('usuarios',this.usuarios);
+            }).catch((error)=>{
+                console.log('error',error);
+            });
         },
 
         // async guardarComentario(item){
@@ -414,7 +441,7 @@ th {
   position: sticky;
   padding: 0.5em 0.4em;
   top: 0;
-  z-index:6;
+  z-index:20;
   /* min-width: 150px; */
   height:40px;
   /* border: 1px solid #000; */
@@ -541,11 +568,17 @@ a {
     background-color: #FFCC80 !important;
 }
 .cerrado_negativo{
-    background-color: #757575 !important;
-    color: #f2f2f2;
+    background-color: #B0BEC5 !important;
+    /* color: #f2f2f2; */
 }
 .iconoblanco {
     color: #fff !important;
+}
+
+/**color badge comentario */
+.md-badge.md-theme-default {
+    color: #fff;
+    background-color: #43A047;
 }
 
 </style>

@@ -14,7 +14,7 @@ class Contacto_Factibilidad extends Model
     protected $fillable = ['rut','dv','nombre','email','telefono','mensaje','ubicacion','latitud','longitud','distancia',
     'ip','tipo_formulario_id','estados_id','planes_id','mantenedor_site_id','mantenedor_tipo_cliente_id'];
 
-    protected $appends = ['rut_completo','nombre_estado','edicion'];
+    protected $appends = ['rut_completo','nombre_estado','edicion','cantidad_comentarios'];
 
     public function tipo_formulario()
     {
@@ -64,5 +64,9 @@ class Contacto_Factibilidad extends Model
 
     public function getEdicionAttribute(){
         return false;
+    }
+
+    public function getCantidadComentariosAttribute(){
+        return count($this->comentarios);
     }
 }

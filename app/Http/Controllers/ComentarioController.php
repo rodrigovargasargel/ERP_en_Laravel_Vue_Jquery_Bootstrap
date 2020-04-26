@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Auth;
+use Illuminate\Support\Facades\DB;
 use App\Models\Comentario;
+use App\Models\Correo_Factibilidad;
 
 class ComentarioController extends Controller
 {
@@ -36,18 +38,38 @@ class ComentarioController extends Controller
      */
     public function store(Request $request)
     {
+        
         $datos = $request->all();
         $datos['usuarios_id'] = Auth::user()->id;
         $comentario = Comentario::create($datos);
-        if($comentario->save()){
-            return response()->json([
-                'data'=>$comentario->toArray()
-            ], 200);
-        }else{
-            return response()->json([
-                'data' => 'Ocurrio Algo Inesperado'
-            ], 500);
+        $comentario->save();
+
+        if($request->has('destinatarios')){
+            /**registrar los destinatarios y enviar el correo */
+            $destinatarios = $request->destinatarios;
+            $correo = new Correo_Factibilidad();
+            $correo->asunto = 'Nuevo Comentario Factibilidad';
+            $correo->comentarios_id = $comentario->id;
+            $correo->save();
+
+            /**registrar los destinatarios */
+            foreach ($destinatarios as $key => $value) {
+                DB::table('correo_factibilidades_has_destinatarios')->insert(
+                    [
+                        'correo_factibilidades_id' => $correo->id, 
+                        'usuarios_id' => $value['id']
+                    ]
+                );
+            }
+
+            /**envio dse correo */
         }
+
+
+        $comentario = Comentario::with(['usuario','correo','correo.destinatarios'])->find($comentario->id);
+        return response()->json([
+                'data'=>$comentario->toArray()
+        ], 200);
         
     }
 
