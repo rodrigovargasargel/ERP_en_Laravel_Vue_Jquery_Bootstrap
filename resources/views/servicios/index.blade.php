@@ -107,7 +107,7 @@
                                             <span><bold> | </bold></span>                                            
 
                                           @endif
-                                            <a class="fa fa-eye fa-lg ver-servicio" title="Ver detalle" cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" id-serv="{{$row->IdServicio}}"></a>
+                                            <a class="fa fa-eye fa-lg ver-servicio" title="Ver detalle" cli="{{@$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" id-serv="{{$row->IdServicio}}"></a>
                                         </td>
                                     </tr>
                                 @endforeach
