@@ -44,6 +44,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::resource('usuarios','Usuario_Controller');
         /**============================ RUTAS FERMIN ============================== */
 
+         Route::get('/UpdateMasiva', 'UpdateMasivaController@update_detalles')->name('UpdateMasiva');
 
         Route::get('/get_clientes', 'ClienteController@getClientes')->name('get_clientes');
         Route::get('/clientes/servicios/{cliente}', 'ClienteServicioController@servicios');
@@ -125,8 +126,11 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/mantenedores/modelos_modificar', 'mantenedor_modelo_marcaController@modificar')->name('mantenedores/modelos_modificar');
         Route::get('/mantenedores/modelos_eliminar/{id}', 'mantenedor_modelo_marcaController@eliminar')->name('mantenedores/modelos_eliminar');
 
+       Route::get('/mantenedores/planes', 'PlanController@index')->name('/mantenedores/planes');
 
-        Route::get('/inventarios/compras', 'compra_ingresoController@show')->name('/inventarios/compras');
+
+
+    Route::get('/inventarios/compras', 'compra_ingresoController@show')->name('/inventarios/compras');
         Route::get('/inventarios/compras_nuevo', 'compra_ingresoController@nuevo')->name('/inventarios/compras_nuevo');
         Route::post('/inventarios/compras_guardar', 'compra_ingresoController@guardar')->name('/inventarios/compras_guardar');
         Route::get('/inventarios/compras_guardar/home', 'compra_ingresoController@show')->name('/inventarios/compras_guardar/home');
@@ -185,6 +189,7 @@ Route::group(['middleware' => ['auth']], function () {
        Route::get('/factibilidades', 'Contacto_FactibilidadController@vista')->name('factibilidades');
        Route::get('/factibilidades/{id}', 'Contacto_FactibilidadController@ver')->name('factibilidades.ver');
        Route::get('/torres','mantenedor_siteController@index')->name('/torres');
+       Route::get('/contacto_factibilidades/{id}/comentarios','Contacto_FactibilidadController@comentarios');
        /**=========== Rutas Fermin ============ */
 
 

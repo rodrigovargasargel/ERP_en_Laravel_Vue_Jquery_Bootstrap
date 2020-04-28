@@ -20,7 +20,7 @@
                     <a>Facturacion</a>
                 </li>
                 <li class="active">
-                    <strong>Docuemtos Emitidos</strong>
+                    <strong>Documentos Emitidos</strong>
                 </li>
             </ol>
         </div>

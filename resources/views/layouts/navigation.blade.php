@@ -112,7 +112,7 @@
                                 <a href="{{ url('/correos/create') }}"><i class="fa fa-envelope"> Envío de Correos</i> <span class="nav-label"></span> </a>
                             </li>
                             <li>
-                                <a href="{{ url('/planes.') }}"><i class="fa fa-dropbox"> Planes</i> <span class="nav-label"></span> </a>
+                                <a href="{{ url('/planes') }}"><i class="fa fa-dropbox"> Planes</i> <span class="nav-label"></span> </a>
                             </li>
 
                             <li>
@@ -130,7 +130,7 @@
 
             <li>
                 @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
-                    <a href="#" title="Factibilidades"><i class="fa fa-signal"></i> <span class="nav-label">Factibilidades</span><span class="fa arrow"></span> </a>
+                    <a href="#" title="Factibilidades"><i class="fa fa-signal"></i> <span class="nav-label">FACTIBILIDADES</span><span class="fa arrow"></span> </a>
                     <ul class="nav nav-second-level collapse">
                         <li>
                            <a href="{{ url('factibilidades') }}"><i class="glyphicon glyphicon-list-alt"> </i>Ver Listado  <span class="nav-label"></span> </a>

@@ -23,4 +23,9 @@ class Comentario extends Model
     {
         return $this->belongsTo(contacto_factibilidad::class, 'contacto_factibilidades_id');
     }
+
+    public function correo()
+    {
+        return $this->hasOne(Correo_Factibilidad::class, 'comentarios_id', 'id');
+    }
 }

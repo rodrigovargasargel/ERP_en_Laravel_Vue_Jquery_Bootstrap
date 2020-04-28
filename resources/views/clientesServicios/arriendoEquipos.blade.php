@@ -19,7 +19,7 @@
 		<div class="col-md-12">
 			<div class="form-group">
 				<label class="control-label">Activo a Transferir</label>
-				<select class="form-control selectpicker" id="producto_id" name="producto_id"   data-live-search="true" data-nombre="Activo a Transferir" data-container="body">
+				<select class="form-control selectpicker" id="producto_id" name="producto_id"   multiple="multiple" data-live-search="true" data-nombre="Activo a Transferir" data-container="body">
 					<option value="">Seleccione Opción</option>
 					@foreach ($productos as $row )
 		                <option value="{{$row['id']}}" {{ old('producto_id') == $row['id'] ? 'selected' : '' }}>{{$row['nombre']}}</option>

@@ -15,14 +15,14 @@
           
         <!-- panel de comentarios -->        
         <div class="panel_comentarios" id="panel_comentarios">
-            <span v-if="item.comentarios.length == 0">
+            <span v-if="comentarios.length == 0 && !progreso">
                 <md-empty-state
                     md-icon="report"
                     md-label="Sin Comentarios Agregados">
                 </md-empty-state>
             </span>
-            <span v-if="item.comentarios.length > 0">
-                <md-card v-for="item in item.comentarios" :key="item.id">
+            <span v-if="comentarios.length > 0">
+                <md-card v-for="item in comentarios" :key="item.id">
                     <md-card-header>
                         <md-avatar>
                         <img :src="image_src" alt="Avatar">
@@ -40,9 +40,12 @@
                         {{item.comentario}}
                     </md-card-content>
                     
-                    <!-- <md-card-content>
-                        <md-chip v-for="item in 5" :key="item" class="md-accent chip-verde">@Mauricio</md-chip>
-                    </md-card-content> -->
+                    <md-card-content v-if="item.correo">
+                        
+                        <md-chip v-for="dest in item.correo.destinatarios" :key="dest.id" class="md-accent chip-verde">
+                            {{`@${dest.usuario}`}}
+                        </md-chip>
+                    </md-card-content>
 
                     <!-- <md-card-actions>
                         
@@ -71,7 +74,8 @@
                                             <i class="md-icon md-icon-font">speaker_notes</i>
                                         </button>
             </div>
-            <multiselect v-model="seleccionados" :options="usuarios" :multiple="true" :close-on-select="false" :clear-on-select="false" :preserve-search="true" placeholder="Enviar correo a..." label="usuario" track-by="usuario" :preselect-first="false" :show-labels="false">
+            <multiselect v-model="destinatarios" :options="usuarios" :multiple="true" :close-on-select="false" :clear-on-select="false" :preserve-search="true" placeholder="Enviar correo a..." label="usuario" track-by="usuario" :preselect-first="false" :show-labels="false">
+                <span slot="noResult">No se encontraron coincidencias.</span>
                 <!-- <template slot="selection" slot-scope="{ values, search, isOpen }"><span class="multiselect__single" v-if="values.length &amp;&amp; !isOpen">{{ values.length }} options selected</span></template> -->
          </multiselect>
           </div>
@@ -99,18 +103,21 @@ export default {
         modo_edicion:null,
         progreso:false,
         usuarios:[],
-        seleccionados:[],
+        comentarios:[],
+        destinatarios:[],
         image_src: '/img/av1.png',
     }),
     beforeDestroy() {
         Event.$off('mostrar_comentarios');
     },
     mounted(){
-        this.$parent.$on('mostrar_comentarios',async(item,index,modo_edicion)=>{
+        this.$parent.$on('mostrar_comentarios',async(item,index,modo_edicion,usuarios)=>{
+            this.comentarios = [];
             this.item = item;
             this.index = index;
             this.modo_edicion = modo_edicion;
-            await this.cargarUsuarios();
+            this.usuarios = usuarios;
+            await this.cargarComentarios();
             $('#modal').modal('show');
             $('#panel_comentarios').animate({scrollTop: 100000 + $('#panel_comentarios').height()});
             // $('#panel_comentarios').animate({scrollBottom: 100000 + $('#panel_comentarios').height()});
@@ -120,22 +127,36 @@ export default {
         
     },
     methods: {
+
+        async destinatarios_id(){
+            let destinatarios = [];
+            await this.destinatarios.forEach(d => {
+                destinatarios.push({id:d.id});
+            });
+            return destinatarios;
+        },
         async agregarComentario(){
             
             if(this.nuevo_comentario){
-                console.log('usuarios correo',this.seleccionados);
+                console.log('usuarios correo',this.destinatarios);
                 this.progreso = true;
                 let body = {
                     comentario:this.nuevo_comentario,
                     contacto_factibilidades_id:this.item.id
                 }
+                if(this.destinatarios.length>0){
+                    body['destinatarios'] = await this.destinatarios_id()
+                }
+                console.log('body',body);
                 await this.axios.post('/comentarios',body).then(async(res)=>{
-                    console.log('comentario agregado',res.data);
+                    console.log('comentario agregado',res.data.data);
                     
-
+                    this.comentarios.push(res.data.data);
                     let i = await this.cargarDatos();
-                    console.log('valor i',i,$(document).height(),document);
-                    this.item = i;
+                    // console.log('valor i',i,$(document).height(),document);
+                    // this.item = i;
+                    // await this.cargarComentarios();
+                    // this.comentarios = this.item.comentarios;
                     
                     //subir scroll al principio del div
                     // $('#panel_comentarios').scrollTop(0,800, {queue:true});
@@ -158,18 +179,6 @@ export default {
                 // console.log('body comentario',body);
             }
         },
-
-        async cargarUsuarios(){
-            await this.axios.get(`/usuarios`).then(async(res)=>{
-                this.usuarios = res.data.data;
-                await this.usuarios.forEach(u => {
-                    u.usuario = `@${u.usuario}`;
-                });
-                console.log('usuarios',this.usuarios);
-            }).catch((error)=>{
-                console.log('error',error);
-            });
-        },
         async cargarDatos(){
             let url = `/contacto_factibilidad/${this.item.id}`;
             let item = null;
@@ -181,6 +190,19 @@ export default {
             });
             return item;
             console.log('antes?');
+        },
+
+        async cargarComentarios(){
+            this.progreso = true;
+            let url = `/contacto_factibilidades/${this.item.id}/comentarios`;
+            this.axios.get(url).then((res)=>{
+                this.comentarios = res.data.data;
+                this.progreso = false;
+                $('#panel_comentarios').animate({scrollTop: 100000 + $('#panel_comentarios').height()});
+            }).catch((error)=>{
+                console.log('error',error);
+                this.progreso = false;
+            });
         },
 
         async buscarUsuario(){
@@ -226,6 +248,7 @@ export default {
 
         limpiar(){
             this.nuevo_comentario = '';
+            this.destinatarios = [];
         }
     },
 }

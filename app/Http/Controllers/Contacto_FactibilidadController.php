@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Contacto_Factibilidad;
+use App\Models\Comentario;
 
 class Contacto_FactibilidadController extends Controller
 {
@@ -14,7 +15,7 @@ class Contacto_FactibilidadController extends Controller
      */
     public function index()
     {
-        $factibilidades = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','tipo_formulario','comentarios','comentarios.usuario'])
+        $factibilidades = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','tipo_formulario'])
         ->orderBy('id','desc')
         ->get();
         return response()->json([
@@ -121,5 +122,13 @@ class Contacto_FactibilidadController extends Controller
     /**Muestra el detalle de una factibilidad */
     public function ver($id){
         return view('factibilidad.detalle',compact('id'));
+    }
+
+    /**devuelve los comentarios de un contacto factibilidad */
+    public function comentarios($id){
+        $comentarios = Comentario::with(['usuario','correo','correo.destinatarios'])->where('contacto_factibilidades_id',$id)->get();
+        return response()->json([
+            'data'=>$comentarios->toArray()
+        ], 200);
     }
 }

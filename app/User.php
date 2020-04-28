@@ -6,6 +6,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use App\Models\Comentario;
+use App\Models\Correo_Factibilidad;
 
 class User extends Authenticatable
 {
@@ -63,11 +64,19 @@ class User extends Authenticatable
     }
 
 
+
     public function asignado_servicio(){
         return $this->hasMany(\App\Models\Servicio::class, 'IdUsuarioAsignado');
     }
-    public function instalador_servicio(){
+    public function instalador_servicio()
+    {
         return $this->hasMany(\App\Models\Servicio::class, 'InstaladoPor');
+    }
+
+    public function correo_factibilidades()
+    {
+        return $this->belongsToMany(Correo_Factibilidad::class, 'correo_factibilidades_has_destinatarios', 'usuarios_id', 'correo_factibilidades_id');
+
     }
 
     public function getAuthPassword()
