@@ -35,6 +35,7 @@ class facturaController extends Controller
     }
     public function facturar_nota_venta($id,$modo){
         $hoy = date('Y-m-d H:i:s');
+        $rv_estado=0;
         $nota_venta=nota_de_venta::query()->with('cliente')->with('detalle')->with('hes')->where('id','=',$id)->first();
         $Cliente=$nota_venta->cliente;
         $getRegCity=Cliente::query()->with('regiones')->with('ciudades')->where('id','=',$Cliente->id)->first();
