@@ -9,6 +9,7 @@
           <div class="md-layout">
             <div class="md-layout-item">
                 <!-- <md-switch @click="edicion = !edicion" v-model="edicion" class="md-primary">Edición</md-switch> -->
+                <md-switch v-for="cab in cabeceras_ocultables" :key="cab.titulo" v-model="cab.visible" class="md-primary">{{cab.titulo}}</md-switch>
             </div>
             <div class="md-layout-item"></div>
             <div class="md-layout-item">
@@ -32,13 +33,13 @@
                 <table class="" id="tabla_solicitudes">
                 <thead>
                     <tr>
-                        <th :class="`text-center ${cabecera.ancho}`" v-for="cabecera in cabeceras" :key="cabecera.titulo">{{cabecera.titulo}}</th>
+                        <th class="text-center" v-bind:class="[{'hidden':!cabecera.visible},cabecera.ancho]" v-for="cabecera in cabeceras" :key="cabecera.titulo">{{cabecera.titulo}}</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr v-for="(item, index) in searched" :key="item.id" tabindex="0" v-bind:class="[{ 'instalado': item.estados_id == 4 },{'cerrado_negativo':item.estados_id == 7},
                     {'instalacion_pendiente':item.estados_id == 5}]">
-                        <td v-for="cabecera in cabeceras" :key="cabecera.titulo" class="text-center">
+                        <td v-for="cabecera in cabeceras" :key="cabecera.titulo" class="text-center" v-bind:class="[{'hidden':!cabecera.visible}]">
                             <!-- campos no modificables -->
                             <span v-if="cabecera.tipo == 'no_modificable'">
                                 <span v-if="cabecera.input == 'texto'">
@@ -82,12 +83,16 @@
                             <span v-if="!item.edicion">
 
                                 <span v-if="cabecera.tipo != 'no_modificable'">
-                                    <span v-if="cabecera.tipo != 'ver'">
+                                    <span v-if="cabecera.input == 'texto' || cabecera.input == 'select'">
                                     {{valor_path(item,cabecera.path)}}
                                     </span>
-                                    <md-button v-if="cabecera.tipo == 'ver'" @click="ver(item)" class="md-icon-button md-primary">
+
+                                    <span v-if="cabecera.input == 'fecha'">
+                                        {{valor_path(item,cabecera.path)|formatearFecha}}
+                                    </span>
+                                    <!-- <md-button v-if="cabecera.tipo == 'ver'" @click="ver(item)" class="md-icon-button md-primary">
                                         <md-icon>visibility</md-icon>
-                                    </md-button>
+                                    </md-button> -->
 
                                     <md-switch v-if="cabecera.tipo == 'editar'" v-model="item.edicion" class="md-primary"></md-switch>
                                 </span>
@@ -108,7 +113,8 @@
 
                         
                                     
-
+                                    <!-- <input type="date" v-if="cabecera.tipo == 'fecha'" v-model="item[cabecera.key]"> -->
+                                    <date-picker v-if="cabecera.tipo == 'fecha'" v-model="item[cabecera.key]" :first-day-of-week="0" format="DD-MM-YYYY" :default-value="item[cabecera.key]?item[cabecera.key]:moment().format('YYYY-MM-DD')" valueType="YYYY-MM-DD"></date-picker>
                                     
 
                                     <md-switch v-if="cabecera.tipo == 'editar'" v-model="item.edicion" class="md-primary"></md-switch>
@@ -182,6 +188,9 @@
 </template>
 <script>
 import MenuIcon from 'vue-material-design-icons/Menu.vue';
+import DatePicker from 'vue2-datepicker';
+import 'vue2-datepicker/index.css';
+import 'vue2-datepicker/locale/es';
 const toLower = text => {
     return text.toString().toLowerCase()
   }
@@ -200,47 +209,46 @@ export default {
     
     data:()=>({
         cabeceras:[
-            {titulo:'F',tipo:'no_modificable',key:'tipo_formulario_id',ancho:'chico'},
-            {titulo:'N°',tipo:'no_modificable',path:'id',input:'texto',key:'id',ancho:'chico'},
-            {titulo:'Fecha',tipo:'no_modificable',path:'created_at',input:'fecha',key:'created_at',ancho:'mediano'},
-            {titulo:'Nombre',tipo:'columna',path:'nombre',input:'texto',key:'nombre',ancho:'mediano'},
-            {titulo:'Rut',tipo:'columna',path:'rut_completo',input:'texto',key:'rut_completo',ancho:'mediano'},
-            {titulo:'Email',tipo:'columna',path:'email',input:'texto',key:'email',ancho:'mediano'},
-            {titulo:'Teléfono',tipo:'columna',path:'telefono',input:'texto',key:'telefono',ancho:'mediano'},
-            {titulo:'Mensaje',tipo:'columna',path:'mensaje',input:'texto',key:'mensaje',ancho:'muy_grande'},
-            {titulo:'Ubicación',tipo:'columna',path:'ubicacion',input:'texto',key:'ubicacion',ancho:'mediano'},
-            {titulo:'Latitud',tipo:'columna',path:'latitud',input:'texto',key:'latitud',ancho:'mediano'},
-            {titulo:'Longitud',tipo:'columna',path:'longitud',input:'texto',key:'longitud',ancho:'mediano'},
-            {titulo:'Distancia',tipo:'columna',path:'distancia',input:'texto',key:'distancia',ancho:'mediano'},
-            {titulo:'Tipo Cliente',tipo:'columna',path:'tipo_cliente.nombre',input:'select',key:'mantenedor_tipo_cliente_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
-            {titulo:'Torre',tipo:'columna',path:'torre.nombre',input:'select',key:'mantenedor_site_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
-            {titulo:'Estado',tipo:'columna',path:'estado.estado',input:'select',key:'estados_id',opciones:[],path_opcion:'estado',ancho:'mediano'},
-            {titulo:'Plan',tipo:'columna',path:'plan.nombre',input:'select',key:'planes_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
-            {titulo: 'Comentario',tipo:'comentario',ancho:'chico'},
-            {titulo: 'Editar',tipo:'editar',ancho:'chico'},
-            {titulo:'Guardar',tipo:'guardar',ancho:'chico'},
+            {titulo:'F',tipo:'no_modificable',key:'tipo_formulario_id',ancho:'chico',visible:true,ocultable:false},
+            {titulo:'N°',tipo:'no_modificable',path:'id',input:'texto',key:'id',ancho:'chico',visible:true,ocultable:false},
+            {titulo:'Fecha',tipo:'no_modificable',path:'created_at',input:'fecha',key:'created_at',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Fecha Cotización',tipo:'fecha',path:'fecha_cotizacion',input:'fecha',key:'fecha_cotizacion',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Nombre',tipo:'columna',path:'nombre',input:'texto',key:'nombre',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Rut',tipo:'columna',path:'rut_completo',input:'texto',key:'rut_completo',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Email',tipo:'columna',path:'email',input:'texto',key:'email',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Teléfono',tipo:'columna',path:'telefono',input:'texto',key:'telefono',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Mensaje',tipo:'columna',path:'mensaje',input:'texto',key:'mensaje',ancho:'muy_grande',visible:true,ocultable:true},
+            {titulo:'Ubicación',tipo:'columna',path:'ubicacion',input:'texto',key:'ubicacion',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Latitud',tipo:'columna',path:'latitud',input:'texto',key:'latitud',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Longitud',tipo:'columna',path:'longitud',input:'texto',key:'longitud',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Distancia',tipo:'columna',path:'distancia',input:'texto',key:'distancia',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Tipo Cliente',tipo:'columna',path:'tipo_cliente.nombre',input:'select',key:'mantenedor_tipo_cliente_id',opciones:[],path_opcion:'nombre',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Torre',tipo:'columna',path:'torre.nombre',input:'select',key:'mantenedor_site_id',opciones:[],path_opcion:'nombre',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Estado',tipo:'columna',path:'estado.estado',input:'select',key:'estados_id',opciones:[],path_opcion:'estado',ancho:'mediano',visible:true,ocultable:false},
+            // {titulo:'Plan',tipo:'columna',path:'plan.nombre',input:'select',key:'planes_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
+            {titulo:'Comentario',tipo:'columna',path:'comentario_factibilidad.comentario',input:'select',key:'comentarios_factibilidades_id',opciones:[],path_opcion:'comentario',ancho:'mediano',visible:true,ocultable:false},
+            {titulo: 'Comentarios',tipo:'comentario',ancho:'chico',visible:true,ocultable:false},
+            {titulo: 'Editar',tipo:'editar',ancho:'chico',visible:true,ocultable:false},
+            {titulo:'Guardar',tipo:'guardar',ancho:'chico',visible:true,ocultable:false},
             // {titulo:'Ver',tipo:'ver',ancho:'chico'}
         ],
         factibilidades:[],
         estados:[],
-        planes:[],
+        // planes:[],
         usuarios:[],
+        comentarios_factibilidades:[],
         search:'',
         searched:[],
         edicion:false,
         progreso_1:true,
-        progreso_2:false,
-        select:[
-            {id:'1',valor:'uno'},
-            {id:'2',valor:'dos'},
-            {id:'8',valor:'ochio'}
-        ]
+        progreso_2:false
     }),
     mounted(){
         this.cargarTipoClientes();
         this.cargarEstados();
         this.cargarTorres();
-        this.cargarPlanes();
+        // this.cargarPlanes();
+        this.cargarComentarioFactibilidades();
         this.cargarUsuarios()
         this.cargarFactibilidades();
     },
@@ -252,7 +260,7 @@ export default {
         async cargarTipoClientes(){
             await this.axios.get('/tipo_clientes').then((res)=>{
                 this.tipo_clientes = res.data.data;
-                this.cabeceras[12].opciones = this.tipo_clientes;
+                this.cabeceras[13].opciones = this.tipo_clientes;
                 console.log('tipo_clientes',this.tipo_clientes);
             }).catch((error)=>{
                 console.log('error',error);
@@ -261,7 +269,7 @@ export default {
         async cargarEstados(){
             await this.axios.get('/estados').then((res)=>{
                 this.estados = res.data.data;
-                this.cabeceras[14].opciones = this.estados;
+                this.cabeceras[15].opciones = this.estados;
                 console.log('estados',this.estados);
             }).catch((error)=>{
                 console.log('error',error);
@@ -270,7 +278,7 @@ export default {
         async cargarTorres(){
             await this.axios.get('/torres').then((res)=>{
                 this.torres = res.data.data;
-                this.cabeceras[13].opciones = this.torres;
+                this.cabeceras[14].opciones = this.torres;
                 console.log('torres',this.torres);
             }).catch((error)=>{
                 console.log('error',error);
@@ -285,6 +293,16 @@ export default {
                 console.log('error',error);
             });
         },
+
+        async cargarComentarioFactibilidades(){
+            await this.axios.get('/comentarios_factibilidades').then((res)=>{
+                this.comentarios_factibilidades = res.data.data;
+                this.cabeceras[16].opciones = this.comentarios_factibilidades;
+            }).catch((error)=>{
+                console.log('error',error);
+            });
+        },
+
         async cargarFactibilidades(){
             await this.axios.get('/contacto_factibilidad').then(async(res)=>{
                 this.factibilidades = res.data.data;
@@ -421,10 +439,20 @@ export default {
                 });
                 return columnas;
             }
+        },
+        cabeceras_ocultables(){
+            let cabeceras = [];
+            this.cabeceras.forEach(cab => {
+                if(cab.ocultable){
+                    cabeceras.push(cab);
+                }
+            });
+            return cabeceras;
         }
     },
     components:{
-        MenuIcon
+        MenuIcon,
+        DatePicker
     }
 }
 </script>
@@ -580,5 +608,19 @@ a {
     color: #fff;
     background-color: #43A047;
 }
+
+/**clase ocultar */
+.hidden{
+    display: none;
+}
+
+/**sobreescritura de estilos del calendario */
+.mx-table-date>thead>tr>th{
+    text-align:center;
+}
+.mx-calendar-content{
+    height: 260px;
+}
+/**sobreescritura de estilos del calendario */
 
 </style>
