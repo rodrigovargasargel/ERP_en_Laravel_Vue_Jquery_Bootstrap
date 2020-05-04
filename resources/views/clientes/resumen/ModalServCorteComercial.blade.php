@@ -29,7 +29,7 @@
                                                 <tr>
                                                     <th class="text-center">{{ $dato['Codigo'] }}</th>
                                                     <th class="text-center">{{ $dato['Conexion'] }}</th>
-                                                    <th class="text-center">{{ $dato['Valor'] }}</th>
+                                                    <th class="text-center">{{ number_format($dato['Valor'] , 0, '.', '')}}</th>
                                                     <th class="text-center">{{ $dato['FechaInstalacion'] }}</th>
                                                     <th class="text-right">{{ $dato['Tipo'] }}</th>
                                                 </tr>

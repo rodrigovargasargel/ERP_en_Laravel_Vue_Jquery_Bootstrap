@@ -78,12 +78,20 @@
 											<td class="tipo_moneda" ></td>
 										</tr>
 										<tr class="tipos serv-1 serv-2">
+											<td class="text-right odd"> Equipamiento : &nbsp;</td>
+											<td class="Equipamiento"></td>
+										</tr>
+										<tr class="tipos serv-1 serv-2">
 											<td class="text-right odd"> Dirección (de la antena) : &nbsp;</td>
 											<td class="Direccion"></td>
 										</tr>
 										<tr class="tipos serv-1 serv-2">
 											<td class="text-right odd"> Coordenadas : &nbsp;</td>
 											<td class="Latitud"></td>
+										</tr>
+										<tr class="tipos serv-1 serv-2">
+											<td class="text-right odd"> Usuario PPPoE Teórico : &nbsp;</td>
+											<td class="UsuarioPppoeTeorico"></td>
 										</tr>
 										<tr>
 											<td class="text-right odd "> Fecha Comprometida : &nbsp;</td>
@@ -100,10 +108,6 @@
 										<tr class="tipos serv-1 serv-2">
 											<td class="text-right odd"> Usuario PPPoE Final : &nbsp;</td>
 											<td class="UsuarioPppoe"></td>
-										</tr>
-										<tr class="tipos serv-1 serv-2">
-											<td class="text-right odd"> Equipamiento : &nbsp;</td>
-											<td class="Equipamiento"></td>
 										</tr>
 										<tr class="tipos serv-1 serv-2">
 											<td class="text-right odd"> Señal Final : &nbsp;</td>

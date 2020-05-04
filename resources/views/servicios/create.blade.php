@@ -9,6 +9,11 @@
 	.bordecito{border-color:green; border-style:solid; border-width:1px}
 	.img-thumbnail{background-color: #eafaf1 }
 </style>
+<link href="{!! asset('css/plugins/select2/select2.min.css') !!}" rel="stylesheet" />
+<!-- ASSETS SELECT2 HERE ;-)   
+		<link href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" rel="stylesheet" />
+		<script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
+-->
 
 <?php
 	$id_usuario = @Auth::user()->id;
@@ -16,7 +21,7 @@
 ?>
 <div class="boxed">
 	<div id="content-container">
-		<div class="col-lg-4">
+		<div class="col-md-4">
             <h2>Teledata ERP</h2>
             <ol class="breadcrumb">
                 <li>
@@ -30,7 +35,7 @@
                 </li>
             </ol>
         </div>
-        <div class="col-lg-7 img-thumbnail">
+        <div class="col-md-7 img-thumbnail">
             <ul> <b> @php echo count($pendientes); @endphp Servicios pendientes de Activación: </b>
             @php $hoy = date('Y-m-d'); @endphp
             @foreach ($pendientes as $row)
@@ -160,7 +165,7 @@
 										<div class="col-md-12 form-group">
 											<label class="campo-Conexiones">Alias del Servicio o Conexión </label>
 											<div class="form-group">
-												<input type="text" name="Conexion" class="form-control campo-Conexiones" value="{{old('Alias')}}">
+												<input type="text" name="Conexion" class="form-control campo-Conexiones" value="{{old('Conexion')}}">
 											</div>
 										</div>
 										<div class="col-md-12 form-group">
@@ -227,13 +232,6 @@
 											<!--<br class="campo-usuarioPPPoE">-->
 										</div>
 										<div class="col-md-12 form-group">
-											<label class="campo-equipamiento">*Equipamiento</label>
-											<div class="form-group campo-equipamiento">
-												<input type="text" name="Equipamiento" class="form-control" value="{{old('Equipamiento')}}">
-											</div>
-											<!--<br class="campo-equipamiento">-->
-										</div>
-										<div class="col-md-12 form-group">
 											<label class="campo-señalTeorica">*Señal Teorica</label>
 											<div class="form-group campo-señalTeorica">
 												<input type="text" name="SenalTeorica" class="form-control" value="{{old('SenalTeorica')}}">
@@ -245,8 +243,8 @@
 										<label class="campo-señalTeorica">*Facturación Costo de instalación / Habilitación</label>
 										<div class="form-group campo-señalTeorica">
 											<select id="BooleanCostoInstalacion" name="BooleanCostoInstalacion" class="form-control selectpicker">
-												<option value="1" {{ old('BooleanCostoInstalacion') == "1" ? 'selected' : '' }}>Si</option>
-												<option value="0" {{ old('BooleanCostoInstalacion') == "0" ? 'selected' : '' }}>No</option>
+												<option value="1" {{ old('BooleanCostoInstalacion') == 1 ? 'selected' : '' }}>Si</option>
+												<option value="0" {{ old('BooleanCostoInstalacion') == 0 ? 'selected' : '' }}>No</option>
 											</select>
 										</div>
 									</div>
@@ -264,8 +262,8 @@
 										<div class="form-group col-md-5">
 											<label class="control-label" for="moneda"><stong>Moneda</stong></label>
 											<select class="selectpicker form-control" name="tipo_moneda" id="moneda" data-live-search="true" data-container="body" validate="not_null" data-nombre="Moneda">
-												<option value="1" {{ old('tipo_moneda') == "1" ? 'selected' : '' }}>Pesos</option>
-												<option value="2" {{ old('tipo_moneda') == "1" ? 'selected' : '' }}>UF</option>
+												<option value="1" {{ old('tipo_moneda') == 1 ? 'selected' : '' }}>Pesos</option>
+												<option value="2" {{ old('tipo_moneda') == 2 ? 'selected' : '' }}>UF</option>
 											</select>
 										</div>
 									</div>
@@ -593,10 +591,10 @@
 <script type="text/javascript">
 
 	$(document).ready(function() {
-        var id_serv = $('#IdServicio').attr('id-serv');
+        var id_serv = $('#TipoServicio').attr('id-serv');
         if ((id_serv !== null) && (id_serv > 0)) {
-        	$('#TipoServicio').trigger('change');
         	$('#Rut').trigger('change');
+        	$('#TipoServicio').trigger('change');
         }
     });
 
@@ -660,8 +658,8 @@
         Latitud = $('#Latitud').val()
         Longitud = $('#Longitud').val()
         $('.tipo-serv').hide();
-        
-        switch ($(this).val()) {
+        var tipo_servicio = $(this).val();
+        switch (tipo_servicio) {
             case '1': 	//Arriendo de Equipos de Datos
                 url = "arriendoEquipos";
                 //$('#arriendoEquipos').show();
@@ -736,9 +734,16 @@
         }*/
 
         var url2 = "{{ url('/servicios/tipo_servicio') }}/"+url;
-        $.get(url2, function(data){
-            $('.containerTipoServicioFormulario').empty().append(data);
-        });
+        
+        	$.get(url2, function(data){
+	            $('.containerTipoServicioFormulario').empty().append(data);
+	            if ((tipo_servicio == 1) || (tipo_servicio == 2)){
+		            $("#producto_id").select2({
+					    tags: true,
+					    tokenSeparators: [',', ' ']
+					});
+				}
+	        });
     });
 
 	$('#cli-ppoe').on('blur', function(event) {
@@ -747,8 +752,6 @@
         	ppoe: $(this).val(),
             _token: "{{ csrf_token() }}"
         };
-                	console.log($(this).val());
-                	console.log("hola");
 
         $.ajax({
             type: "POST",
@@ -853,6 +856,7 @@
             }
         });
     });
+
 </script>
 @endsection
 

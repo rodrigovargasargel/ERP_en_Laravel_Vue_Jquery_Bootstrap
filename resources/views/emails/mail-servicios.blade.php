@@ -54,6 +54,9 @@
   <h4 class="sub-titulo">Dirección: <span class="parrafo">{{$servicio->Direccion }}</span></h4>
   <h4 class="sub-titulo">Contacto cliente: <span class="parrafo">{{$servicio->Contacto}}</span> || Fono contacto: <span class="parrafo">{{$servicio->Fono}}</span></h4>
   <h4 class="sub-titulo">Tipo Servicio: <span class="parrafo">{{$servicio->tipo_servicios->servicio }}</span></h4>
+  @if (($tipo == 1) && (($servicio->IdServicio == 1) || ($servicio->IdServicio == 2)))
+    <h4 class="sub-titulo">Equipamiento: <span class="parrafo">{{ $servicio->Equipamiento }}</span></h4>
+  @endif
   <h4 class="sub-titulo">Descripción: <span class="parrafo">{{$servicio->Descripcion}}</span></h4>
   <h4 class="sub-titulo">Fecha Comprometida Instalación: <span class="parrafo">{{$servicio->FechaComprometidaInstalacion }}</span></h4>
   <h4 class="sub-titulo">Estado: <span class="parrafo">{{ $servicio->estado_servicios->nombre }}</span></h4>

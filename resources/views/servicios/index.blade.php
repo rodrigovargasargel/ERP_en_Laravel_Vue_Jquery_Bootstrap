@@ -55,14 +55,15 @@
                             <table class="table table-striped table-bordered table-hover dataTables-example" >
                                 <thead>
                                 <tr>
-                                    <th style="width:5% !important">Id</th>
-                                    <th style="width:25% !important">Cliente</th>
-                                    <th style="width:13% !important">Código</th>
-                                    <th style="width:15% !important">Direccion</th>
+                                    <th style="width:4% !important">Id</th>
+                                    <th style="width:15% !important">Tipo Servicio</th>
+                                    <th style="width:20% !important">Cliente</th>
+                                    <th style="width:6% !important">Código</th>
+                                    <th style="width:17% !important">Direccion</th>
                                     <th style="width:15% !important">Detalle</th>
-                                    <th style="width:9% !important">Compromiso Instalación</th>
-                                    <th style="width:8% !important">Estado</th>
-                                    <th style="width:10% !important">Accion(s)</th>
+                                    <th style="width:8% !important">Compromiso Instalación</th>
+                                    <th style="width:7% !important">Estado</th>
+                                    <th style="width:8% !important">Accion(s)</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -70,6 +71,9 @@
                                     <tr>
                                         <td>
                                             {{ $row->Id }}
+                                        </td>
+                                        <td>
+                                            {{ @$row->tipo_servicios->servicio }}
                                         </td>
                                         <td>
                                             {{ @$row->clientes->nombre }}
@@ -90,14 +94,14 @@
                                             {{ @$row->estado_servicios->nombre }}
                                         </td>
                                         <td>
-                                          @if ($row->EstatusServicio == 8)    
+                                          @if ( $row->EstatusServicio == 8 )    
                                             <a class="btn-primary fa fa-user-plus fa-lg asignar-tecnico" title="Asignar a un Técnico"
                                                 cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" tec="{{$row->IdUsuarioAsignado}}" serv="{{$row->Id}}"
                                                 ></a>
                                             <span><bold> | </bold></span>
                                           @endif
                                             
-                                          @if ($row->EstatusServicio == 8)
+                                          @if (( $row->EstatusServicio == 8 ) && ( $row->IdUsuarioAsignado != NULL ))
                                             <a class="btn-success fa fa-check fa-lg activar" title="Activar" id-serv="{{$row->IdServicio}}" tipo="{{$row->tipo_servicios->servicio}}"
                                                 cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" ip="{{$row->InstaladoPor}}"
                                                 fi="{{is_null($row->FechaInstalacion) ? '' : @\DateTime::createFromFormat('Y-m-d', $row->FechaInstalacion)->format('d-m-Y')}}" 
