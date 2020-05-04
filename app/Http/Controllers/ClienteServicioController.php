@@ -204,9 +204,9 @@ class ClienteServicioController extends Controller
                     $data['FechaFacturacion'] = \DateTime::createFromFormat('Y-m-d',$factura->FechaFacturacion)->format('d-m-Y');        
                     $data['FechaVencimiento'] = \DateTime::createFromFormat('Y-m-d',$factura->FechaVencimiento)->format('d-m-Y');
                     $data['Detalle'] = $Detalle;  
-                    $data['TotalFactura'] = $TotalFactura;
-                    $data['TotalSaldo'] = $TotalSaldo;
-                    $data['SaldoFavor'] = $SaldoFavor;
+                    $data['TotalFactura'] = number_format($TotalFactura, 0, ',', '.');
+                    $data['TotalSaldo'] = number_format($TotalSaldo, 0, ',', '.');
+                    $data['SaldoFavor'] = number_format($SaldoFavor, 0, ',', '.');
                     $data['UrlPdfBsale'] = $factura->UrlPdfBsale;
                     $data['Grupo'] = $factura->Grupo;
                     $data['TipoDocumento'] = $factura->TipoDocumento;
@@ -236,7 +236,7 @@ class ClienteServicioController extends Controller
                             $data['FechaFacturacion'] = \DateTime::createFromFormat('Y-m-d',$devolucion->FechaDevolucion)->format('d-m-Y');        
                             $data['FechaVencimiento'] = \DateTime::createFromFormat('Y-m-d',$devolucion->FechaDevolucion)->format('d-m-Y');
                             $data['Detalle'] = '*';
-                            $devolucion['DevolucionAmount'] = (double)$devolucion->DevolucionAmount; 
+                            $data['DevolucionAmount'] = (double)$devolucion->DevolucionAmount; 
                             $data['TotalFactura'] = $devolucion->DevolucionAmount;
                             // $data['TotalSaldo'] = $devolucion['DevolucionAmount'];
                             $data['TotalSaldo'] = 0;
@@ -261,9 +261,9 @@ class ClienteServicioController extends Controller
                                     $data['NumeroDocumento'] = $anulacion->NumeroDocumento;
                                     $data['FechaFacturacion'] = \DateTime::createFromFormat('Y-m-d',$anulacion->FechaAnulacion)->format('d-m-Y');
                                     $data['FechaVencimiento'] = \DateTime::createFromFormat('Y-m-d',$anulacion->FechaAnulacion)->format('d-m-Y');
-                                    $data['TotalFactura'] = $TotalFactura;
-                                    $data['TotalSaldo'] = $TotalSaldoFactura;
-                                    $data['SaldoFavor'] = $SaldoFavor;
+                                    $data['TotalFactura'] = number_format($TotalFactura, 0, ',', '.');
+                                    $data['TotalSaldo'] = number_format($TotalSaldoFactura, 0, ',', '.');
+                                    $data['SaldoFavor'] = number_format($SaldoFavor, 0, ',', '.');
                                     $data['UrlPdfBsale'] = $anulacion->UrlPdfBsale;
                                     $data['Grupo'] = $factura->Grupo;
                                     $data['TipoDocumento'] = 'Nota de debito';
@@ -351,9 +351,9 @@ class ClienteServicioController extends Controller
                         $data['NumeroDocumento'] = $anulacion->NumeroDocumento;
                         $data['FechaFacturacion'] = \DateTime::createFromFormat('Y-m-d',$anulacion->FechaAnulacion)->format('d-m-Y');        
                         $data['FechaVencimiento'] = \DateTime::createFromFormat('Y-m-d',$anulacion->FechaAnulacion)->format('d-m-Y');        
-                        $data['TotalFactura'] = $TotalFactura;
-                        $data['TotalSaldo'] = $TotalSaldoFactura;
-                        $data['SaldoFavor'] = $SaldoFavor;
+                        $data['TotalFactura'] = number_format($TotalFactura, 0, ',', '.');
+                        $data['TotalSaldo'] = number_format($TotalSaldoFactura, 0, ',', '.');
+                        $data['SaldoFavor'] = number_format($SaldoFavor, 0, ',', '.');
                         $data['UrlPdfBsale'] = $anulacion->UrlPdfBsale;
                         $data['Grupo'] = $factura->Grupo;
                         $data['TipoDocumento'] = 'Nota de debito';
@@ -415,9 +415,9 @@ class ClienteServicioController extends Controller
                     $data['TipoDocumento'] = $documento->tipo_Factura;
                     $data['FechaFacturacion'] = $FechaFacturacion;
                     $data['FechaVencimiento'] = $fechaVencimiento;
-                    $data['totalDoc'] = $documento->totalDoc;
-                    $data['saldo_doc'] = $saldo_doc;
-                    $data['pagos'] = $documento->Pagado;
+                    $data['totalDoc'] = number_format($documento->totalDoc, 0, ',','.');
+                    $data['saldo_doc'] = number_format($saldo_doc, 0, ',','.');
+                    $data['pagos'] = number_format($documento->Pagado, 0, ',','.');
                     array_push($ToReturn, $data ); 
                 }
             }   
@@ -555,15 +555,15 @@ class ClienteServicioController extends Controller
                 $data['FechaFacturacion'] = $factura->FechaFacturacion;      
                 $data['FechaVencimiento'] = $factura->FechaVencimiento;
                 $data['Detalle'] = $Detalles;
-                $data['TotalFactura'] = $TotalFactura;
-                $data['TotalSaldo'] = $TotalSaldo;
-                $data['SaldoFavor'] = $SaldoFavor;
+                $data['TotalFactura'] = number_format($TotalFactura, 0, ',', '.');
+                $data['TotalSaldo'] = number_format($TotalSaldo, 0, ',', '.');
+                $data['SaldoFavor'] = number_format($SaldoFavor, 0, ',', '.');
                 $data['UrlPdfBsale'] = $factura->UrlPdfBsale;
                 $data['Grupo'] = $factura->Grupo;
                 $data['TipoDocumento'] = $factura->TipoDocumento;
                 $data['Acciones'] = $Acciones;
                 $data['EstatusFacturacion'] = 1;
-                $data['SaldoConNotaCredito'] = $SaldoConNotaCredito;
+                $data['SaldoConNotaCredito'] = number_format($SaldoConNotaCredito, 0, ',', '.');
                 array_push($ToReturn,$data);
                 if( $EstatusFacturacion == 2 ){
                     $query = "SELECT Id, Motivo, FechaDevolucion, NumeroDocumento, UrlPdfBsale, DevolucionAnulada, DevolucionAmount, priceAdjustment FROM devoluciones WHERE FacturaId = '".$Id."'  ";
@@ -597,13 +597,13 @@ class ClienteServicioController extends Controller
                             $data['TotalFactura'] = $devolucion_amount;
                             // $data['TotalSaldo'] = $devolucion->DevolucionAmount;
                             $data['TotalSaldo'] = 0;
-                            $data['SaldoFavor'] = $SaldoFavor;
+                            $data['SaldoFavor'] = number_format($SaldoFavor, 0, ',', '.');
                             $data['UrlPdfBsale'] = $devolucion->UrlPdfBsale;
                             $data['Grupo'] = $factura->Grupo;
                             $data['TipoDocumento'] = 'Nota de crédito';
                             $data['Acciones'] = $Acciones;
                             $data['EstatusFacturacion'] = 2;
-                            $data['SaldoConNotaCredito'] = $TotalFactura - $devolucion->DevolucionAmount;
+                            $data['SaldoConNotaCredito'] = number_format(($TotalFactura - $devolucion->DevolucionAmount), 0, ',', '.');
                             array_push($ToReturn,$data);
                             if($DevolucionAnulada == 1){
                                 $DevolucionId = $devolucion->Id;
@@ -620,9 +620,9 @@ class ClienteServicioController extends Controller
                                     // $data['FechaVencimiento'] = \DateTime::createFromFormat('Y-m-d',$anulacion->FechaAnulacion)->format('d-m-Y');
                                     $data['FechaFacturacion'] = $anulacion->FechaAnulacion;      
                                     $data['FechaVencimiento'] = $anulacion->FechaAnulacion;        
-                                    $data['TotalFactura'] = $TotalFactura;
-                                    $data['TotalSaldo'] = $TotalSaldoFactura;
-                                    $data['SaldoFavor'] = $SaldoFavor;
+                                    $data['TotalFactura'] = number_format($TotalFactura, 0, ',', '.');
+                                    $data['TotalSaldo'] = number_format($TotalSaldoFactura, 0, ',', '.');
+                                    $data['SaldoFavor'] = number_format($SaldoFavor, 0, ',', '.');
                                     $data['UrlPdfBsale'] = $anulacion->UrlPdfBsale;
                                     $data['Grupo'] = $factura->Grupo;
                                     $data['TipoDocumento'] = 'Nota de debito';
@@ -689,13 +689,13 @@ class ClienteServicioController extends Controller
                 $data['TotalFactura'] = $devolucion->DevolucionAmount;
                 // $data['TotalSaldo'] = $devolucion->DevolucionAmount;
                 $data['TotalSaldo'] = 0;
-                $data['SaldoFavor'] = $SaldoFavor;
+                $data['SaldoFavor'] = number_format($SaldoFavor, 0, ',', '.');
                 $data['UrlPdfBsale'] = $devolucion->UrlPdfBsale;
                 $data['Grupo'] = $factura->Grupo;
                 $data['TipoDocumento'] = 'Nota de crédito';
                 $data['Acciones'] = $Acciones;
                 $data['EstatusFacturacion'] = 2;
-                $data['SaldoConNotaCredito'] = $TotalFactura - $devolucion->DevolucionAmount;
+                $data['SaldoConNotaCredito'] = number_format(($TotalFactura - $devolucion->DevolucionAmount), 0, ',', '.');
                 array_push($ToReturn,$data);
                 if($DevolucionAnulada == 1){
                     $DevolucionId = $devolucion->Id;
@@ -712,9 +712,9 @@ class ClienteServicioController extends Controller
                         // $data['FechaVencimiento'] = \DateTime::createFromFormat('Y-m-d',$anulacion['FechaAnulacion'])->format('d-m-Y');    
                         $data['FechaFacturacion'] = $anulacion->FechaAnulacion;        
                         $data['FechaVencimiento'] = $anulacion->FechaAnulacion;     
-                        $data['TotalFactura'] = $TotalFactura;
-                        $data['TotalSaldo'] = $TotalSaldoFactura;
-                        $data['SaldoFavor'] = $SaldoFavor;
+                        $data['TotalFactura'] = number_format($TotalFactura, 0, ',', '.');
+                        $data['TotalSaldo'] = number_format($TotalSaldoFactura, 0, ',', '.');
+                        $data['SaldoFavor'] = number_format($SaldoFavor, 0, ',', '.');
                         $data['UrlPdfBsale'] = $anulacion->UrlPdfBsale;
                         $data['Grupo'] = $factura->Grupo;
                         $data['TipoDocumento'] = 'Nota de debito';

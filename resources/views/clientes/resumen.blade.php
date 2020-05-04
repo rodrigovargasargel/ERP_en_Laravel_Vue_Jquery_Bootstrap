@@ -31,8 +31,7 @@
 								@include('clientes.resumen.info-contacto')
 							</div>
 							<div class="callout callout-warning row">
-								@include('clientes.resumen.documentos-vencidos')
-							
+								
 								@include('clientes.resumen.servicios')
 							
 								@include('clientes.resumen.saldo')
@@ -40,11 +39,14 @@
 						</div>
 
 						<div class="col-md-7">
-							@include('clientes.resumen.documentos-extras')
-
+							@include('clientes.resumen.documentos-vencidos')
+							
 							@include('clientes.resumen.documentos-pagados')
 
 							@include('clientes.resumen.documentos-emitidos')
+
+							@include('clientes.resumen.documentos-extras')
+							
 						</div>
 					</div>
 				</div>
@@ -97,13 +99,29 @@
 	                    { data: 'telefono', name: 'telefono' },
 	                    { data: 'action', name: 'action', orderable: false, searchable: false}
 	                 ],
-	        language: {url: 'json/lenguaje_tata_table.json'},
+	        language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 	    });
+
+
+        tabla0 = $('.TableDocVencidos').DataTable({
+        	destroy: true,
+        	paging: false,
+        	pageLength: 5,
+        	lengthMenu: [ 5, 10, 25, 50, 75, 100 ],
+    		searching: false,
+	        processing: true,
+	        serverSide: false,
+	        order: [[1, 'asc']],
+            language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+        });
+
 
         var url = "{{ url('clientes/docs_extras') }}/"+id;
 	    tabla2 = $('#FacturasExtrasTableCliente').DataTable({
         	destroy: true,
         	paging: false,
+        	pageLength: 5,
+        	lengthMenu: [ 5, 10, 25, 50, 75, 100 ],
     		searching: false,
 	        processing: true,
 	        serverSide: false,
@@ -114,11 +132,11 @@
 	                    { data: 'TipoDocumento', name: 'TipoDocumento' },
 	                    { data: 'FechaFacturacion', name: 'FechaFacturacion' },
 	                    { data: 'FechaVencimiento', name: 'FechaVencimiento' },
-	                    { data: 'TotalFactura', name: 'TotalFactura' },
-	                    { data: 'TotalSaldo', name: 'TotalSaldo' },
-	                    { data: 'SaldoFavor', name: 'SaldoFavor' }
+	                    { data: 'TotalFactura', name: 'TotalFactura', className: 'dt-body-right' },
+	                    { data: 'TotalSaldo', name: 'TotalSaldo', className: 'dt-body-right'  },
+	                    { data: 'SaldoFavor', name: 'SaldoFavor', className: 'dt-body-right'  }
 	                 ],
-	        language: {url: 'json/lenguaje_tata_table.json'},
+	        language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 	    });
 
 	    var url = "{{ url('clientes/docs_emitidos') }}/"+id;
@@ -135,11 +153,11 @@
 	                    { data: 'TipoDocumento', name: 'TipoDocumento' },
 	                    { data: 'FechaFacturacion', name: 'FechaFacturacion' },
 	                    { data: 'FechaVencimiento', name: 'FechaVencimiento' },
-	                    { data: 'TotalFactura', name: 'TotalFactura' },
-	                    { data: 'TotalSaldo', name: 'TotalSaldo' },
-	                    { data: 'SaldoFavor', name: 'SaldoFavor' }
+	                    { data: 'TotalFactura', name: 'TotalFactura', className: 'dt-body-right'  },
+	                    { data: 'TotalSaldo', name: 'TotalSaldo', className: 'dt-body-right'  },
+	                    { data: 'SaldoFavor', name: 'SaldoFavor', className: 'dt-body-right'  }
 	                 ],
-	        language: {url: 'json/lenguaje_tata_table.json'},
+	        language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 	    });
 
         var url = "{{ url('clientes/docs_pagados') }}/"+id;
@@ -156,14 +174,11 @@
 	                    { data: 'TipoDocumento', name: 'TipoDocumento' },
 	                    { data: 'FechaFacturacion', name: 'FechaFacturacion' },
 	                    { data: 'FechaVencimiento', name: 'FechaVencimiento' },
-	                    { data: 'pagos', name: 'pagos' }
+	                    { data: 'pagos', name: 'pagos', className: 'dt-body-right' }
 	                 ],
-	        language: {url: 'json/lenguaje_tata_table.json'},
+	        language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 	    });
 
-	    $(document).ready(function() {
-		    $('#TableDocVencidos').DataTable();
-		});
 	    $(document).on('click', '.verDocVencidos', function() {
 	        $('#ModalDocVencidos').modal('show');
 	    });

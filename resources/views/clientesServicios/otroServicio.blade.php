@@ -4,7 +4,7 @@
 	</div>
 	<div class="col-md-12 form-group" rows="5">
         <br>
-		<label>Nombre Servicio</label>
+		<label>* Nombre Servicio</label>
 		<input name="NombreServicioExtra" id="NombreServicioExtra" class="form-control" validate="not_null" data-nombre="Nombre del Servicio" value="{{old('NombreServicioExtra')}}">
         <br>
 	</div>

@@ -31,7 +31,7 @@
                             <div class="form-group">
                                 <label class="control-label" for="InstaladoPor">* Instalado Por</label>
                                 <div class="select">
-                                    <select class="form-control IdUsuarioAsignado" name="InstaladoPor" id="InstaladoPor" data-live-search="true" data-container="body" validate="not_null" data-nombre="Instalado Por">
+                                    <select class="form-control" name="InstaladoPor" id="InstaladoPor" data-live-search="true" data-container="body" validate="not_null" data-nombre="Instalado Por">
                                         <option class="seleccione" value="">Seleccione...</option>
                                         @foreach ($tecnicos as $row )
                                             <option value="{{$row->id}}" {{ old('InstaladoPor') == $row->id ? 'selected' : '' }}>{{$row->nombre}}</option>

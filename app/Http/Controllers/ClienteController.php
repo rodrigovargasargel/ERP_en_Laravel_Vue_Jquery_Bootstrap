@@ -231,7 +231,7 @@ class ClienteController extends Controller
                     $data['Codigo'] = $servicio->Codigo;
                     $data['FechaInstalacion'] = \DateTime::createFromFormat('Y-m-d',$servicio->FechaInstalacion)->format('d-m-Y');
                     $data['Conexion'] = $servicio->Conexion;
-                    $data['Valor'] = $servicio->Valor;
+                    $data['Valor'] = number_format($servicio->Valor, 0, '.', '');
                     $data['Grupo'] = $servicio->Grupo;
                     $data['Id'] = $servicio->Id;
                     $data['Estatus'] = $servicio->EstatusServicio;
@@ -317,9 +317,9 @@ class ClienteController extends Controller
                     $data['TipoDocumento'] = $documento->TipoDocumento;
                     $data['FechaFacturacion'] = $FechaFacturacion;
                     $data['FechaVencimiento'] = $fechaVencimiento;
-                    $data['totalDoc'] = $TotalFactura;
-                    $data['saldo_doc'] = $saldo_doc;
-                    $data['pagos'] = $documento->Pagado;
+                    $data['totalDoc'] = number_format($TotalFactura, 0, '.', '');
+                    $data['saldo_doc'] = number_format($saldo_doc, 0, '.', '');
+                    $data['pagos'] = number_format($documento->Pagado, 0, '.', '');
                     $data['id_factura'] = $Id;
                     array_push($ToReturn, $data ); 
                 }
