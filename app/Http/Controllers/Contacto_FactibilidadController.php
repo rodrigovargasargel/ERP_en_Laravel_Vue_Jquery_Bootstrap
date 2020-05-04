@@ -41,7 +41,14 @@ class Contacto_FactibilidadController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $input = $request->all();
+        //por defecto el tipo de formulario es el 1 (formulario de factibilidad)
+        $input['tipo_formulario_id'] = 1;
+        $factibilidad = Contacto_Factibilidad::create($input);
+        $factibilidad->save();
+        return response()->json([
+            'data' => $factibilidad
+        ], 200);
     }
 
     /**

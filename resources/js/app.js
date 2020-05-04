@@ -48,6 +48,8 @@ Vue.filter('formatearFecha', function (valor) {
 
 Vue.component('example-component', require('./components/ExampleComponent.vue').default);
 Vue.component('modal-comentario', require('./components/ModalComentario.vue').default);
+Vue.component('modal-factibilidad', require('./components/Modal_Factibilidad.vue').default);
+
 
 
 

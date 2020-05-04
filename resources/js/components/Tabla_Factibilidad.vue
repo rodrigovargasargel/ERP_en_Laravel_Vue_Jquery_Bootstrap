@@ -8,12 +8,20 @@
       <md-card-content>
           <div class="md-layout">
             <div class="md-layout-item">
+                <md-button class="md-icon-button md-raised md-primary" @click="abrirModalFactibilidad()">
+                    <md-icon>add</md-icon>
+                </md-button>
                 <!-- <md-switch @click="edicion = !edicion" v-model="edicion" class="md-primary">Edición</md-switch> -->
-                <md-switch v-for="cab in cabeceras_ocultables" :key="cab.titulo" v-model="cab.visible" class="md-primary">{{cab.titulo}}</md-switch>
+                
             </div>
             <div class="md-layout-item"></div>
             <div class="md-layout-item">
                 <input placeholder="Buscar..." v-model="search" @input="searchOnTable" class="form-control"/>
+            </div>
+        </div>
+        <div class="md-layout">
+            <div class="md-layout-item">
+                <md-switch v-for="cab in cabeceras_ocultables" :key="cab.titulo" v-model="cab.visible" class="md-primary">{{cab.titulo}}</md-switch>
             </div>
         </div>
       </md-card-content>
@@ -184,6 +192,8 @@
         </md-table> -->
 
         <modal-comentario @actualizar_item="actualizar_item($event)"></modal-comentario>
+
+        <modal-factibilidad @actualizar_lista="cargarFactibilidades()"></modal-factibilidad>
     </div>
 </template>
 <script>
@@ -361,6 +371,10 @@ export default {
         abrirComentarios(item,index,modo_edicion){
             console.log('abrir_comentarios');
             this.$emit('mostrar_comentarios',item,index,modo_edicion,this.usuarios);
+        },
+
+        abrirModalFactibilidad(){
+            this.$emit('nueva_factibilidad');
         },
 
         async cargarUsuarios(){
