@@ -29,7 +29,9 @@ class TipoServicioRule implements Rule
     public function passes($attribute, $value)
     {
         if (($value == 1) || ($value == 2)) { // Arriendo de Equipos de Datos // Servicio de Internet 
-            $requeridos = ['Contacto'=>'Contacto','Fono'=>'Fono','Longitud'=>'Longitud','Latitud'=>'Latitud','FechaComprometidaInstalacion'=>'Fecha Comprometida de Instalación','PosibleEstacion'=>'Posible Estación','UsuarioPppoeTeorico'=>'Usuario Pppoe Teórico','SenalTeorica'=>'Senal Teórica','Equipamiento'=>'Equipamiento'];
+
+            $requeridos = ['planes_id'=>'Plan','Contacto'=>'Contacto','Fono'=>'Fono','Longitud'=>'Longitud','Latitud'=>'Latitud','FechaComprometidaInstalacion'=>'Fecha Comprometida de Instalación','PosibleEstacion'=>'Posible Estación','UsuarioPppoeTeorico'=>'Usuario Pppoe Teórico','SenalTeorica'=>'Senal Teórica'];
+
             foreach ($requeridos as $key => $value) {
                 if ($this->req[$key] == "") {
                     $this->msge = "Falta indicar el ".$value;

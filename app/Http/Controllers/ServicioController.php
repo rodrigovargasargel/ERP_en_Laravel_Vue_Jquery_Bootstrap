@@ -39,7 +39,7 @@ class ServicioController extends Controller
         $servicios = Servicio::with('clientes')->OrderByDesc('Id')->get();
         $tecnicos = User::select('id', 'nombre')->where('nivel', 3)->get();
         $estaciones = mantenedor_site::select('id', 'nombre')->get();
-        $estados = EstadoServicio::orderBy('nombre')->get();
+        $estados = EstadoServicio::where('usar_en_pendiente', 1)->orderBy('nombre')->get();
         $pendientes = Servicio::where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
         return view('servicios.index',['servicios'=>$servicios, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados, 'pendientes'=>$pendientes]);
     }
@@ -61,9 +61,9 @@ class ServicioController extends Controller
         } elseif ($servicio->IdServicio == 6) {
             $servicio->tipo_moneda = @$servicio->trafico_generado->LineaTelefonica;
         } elseif ($servicio->IdServicio == 1) {
-            $servicio->tipo_moneda =  @$servicio->arriendo_equipos->planes->nombre;
+            $servicio->tipo_moneda =  @$servicio->arriendo_equipos->planes->nombre." ( ".$servicio->arriendo_equipos->planes->velocidad_subida."x".$servicio->arriendo_equipos->planes->velocidad_bajada." )" ;
         } elseif ($servicio->IdServicio == 2) {
-            $servicio->tipo_moneda = @$servicio->servicio_internet->planes->nombre;
+            $servicio->tipo_moneda = @$servicio->servicio_internet->planes->nombre." ( ".$servicio->servicio_internet->planes->velocidad_subida."x".$servicio->servicio_internet->planes->velocidad_bajada." )";
         }
         $servicio->IdServicio = @$servicio->tipo_servicios->servicio;
 
@@ -114,6 +114,7 @@ class ServicioController extends Controller
         $codigo = TipoFactura::where('id', $request->TipoFactura)->first();
         $codigo = $codigo->codigo;
         $request->request->add(['Codigo' => $dv->rut."-".$dv->dv.$codigo.$Correlativo]);
+        $request->request->add(['Equipamiento' => ""]);
         $request->request->add(['EstatusInstalacion' => 0]);
         $request->request->add(['EstatusFacturacion' => 0]);
         $request->request->add(['IdUsuarioSession' => Auth::user()->id]);
@@ -129,8 +130,8 @@ class ServicioController extends Controller
             //Servicio temporal mensual
             $request->request->add(['EstatusServicio' => 5]);
             if (isset($request->FechaInicioDesactivacion)){
-                $request->FechaInicioDesactivacion = \DateTime::createFromFormat('d-m-Y', $request->FechaInicioDesactivacionTMP)->format('Y-m-d');
-                $request->FechaFinalDesactivacion = \DateTime::createFromFormat('d-m-Y', $request->FechaFinalDesactivacionTMP)->format('Y-m-d');
+                $request->merge(['FechaInicioDesactivacion' => \DateTime::createFromFormat('d-m-Y', $request->FechaInicioDesactivacionTMP)->format('Y-m-d')]);
+                $request->merge(['FechaFinalDesactivacion' => \DateTime::createFromFormat('d-m-Y', $request->FechaFinalDesactivacionTMP)->format('Y-m-d')]);
             } else {
                 $request->request->add(['FechaInicioDesactivacion' => \DateTime::createFromFormat('d-m-Y', $request->FechaInicioDesactivacionTMP)->format('Y-m-d')]);
                 $request->request->add(['FechaFinalDesactivacion' => \DateTime::createFromFormat('d-m-Y', $request->FechaFinalDesactivacionTMP)->format('Y-m-d')]);
@@ -138,12 +139,25 @@ class ServicioController extends Controller
         } else {
             //Servicio activo normal
             $request->request->add(['EstatusServicio' => 8]);
-            $request->FechaInicioDesactivacion = "NULL";
-            $request->FechaFinalDesactivacion = "NULL";
+            $request->merge(['FechaInicioDesactivacion' => NULL]);
+            $request->merge(['FechaFinalDesactivacion' => NULL]);
         }
-        //dd($request->all());
+
+        if ($request->IdServicio == 1) {
+            if (isset($request->productos)){
+                foreach ($request->productos as $key => $value) {
+
+                    if ($request->Equipamiento == "") {
+                        $request->merge(['Equipamiento' => $value]);
+                    } else {
+                        $request->merge(['Equipamiento' => $request->Equipamiento .= ", ~".$value]);
+                    }
+                }
+            }
+        }
+
         $model = Servicio::create($request->all());
-        $servicios_id = $model->id;
+        $servicios_id = $model->Id;
 
         switch ($request->IdServicio) {
             case 1:
