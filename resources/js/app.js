@@ -27,6 +27,14 @@ import VueMaterial from 'vue-material'
 import 'vue-material-design-icons/styles.css';
 Vue.use(VueMaterial)
 
+/**filtros */
+Vue.filter('formatearFecha', function (valor) {
+    if (!valor) return ''
+    return moment(valor).format("DD-MM-YYYY");
+})
+
+
+
 /**
  * The following block of code may be used to automatically register your
  * Vue components. It will recursively scan this directory for the Vue
@@ -40,6 +48,8 @@ Vue.use(VueMaterial)
 
 Vue.component('example-component', require('./components/ExampleComponent.vue').default);
 Vue.component('modal-comentario', require('./components/ModalComentario.vue').default);
+Vue.component('modal-factibilidad', require('./components/Modal_Factibilidad.vue').default);
+
 
 
 

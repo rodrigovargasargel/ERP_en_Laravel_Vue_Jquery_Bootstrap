@@ -11,8 +11,8 @@ class Contacto_Factibilidad extends Model
     protected $table = 'contacto_factibilidades';
     public $timestamps = true;
 
-    protected $fillable = ['rut','dv','nombre','email','telefono','mensaje','ubicacion','latitud','longitud','distancia',
-    'ip','tipo_formulario_id','estados_id','planes_id','mantenedor_site_id','mantenedor_tipo_cliente_id'];
+    protected $fillable = ['rut','dv','fecha_cotizacion','nombre','email','telefono','mensaje','ubicacion','latitud','longitud','distancia',
+    'ip','tipo_formulario_id','estados_id','planes_id','mantenedor_site_id','mantenedor_tipo_cliente_id','comentarios_factibilidades_id'];
 
     protected $appends = ['rut_completo','nombre_estado','edicion','cantidad_comentarios'];
 
@@ -44,6 +44,11 @@ class Contacto_Factibilidad extends Model
     public function comentarios()
     {
         return $this->hasMany(Comentario::class, 'contacto_factibilidades_id', 'id');
+    }
+
+    public function comentario_factibilidad()
+    {
+        return $this->belongsTo(Comentario_Factibilidad::class, 'comentarios_factibilidades_id');
     }
 
     public function getRutCompletoAttribute(){
