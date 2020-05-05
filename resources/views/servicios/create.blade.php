@@ -243,8 +243,8 @@
 										<label class="campo-señalTeorica">*Facturación Costo de instalación / Habilitación</label>
 										<div class="form-group campo-señalTeorica">
 											<select id="BooleanCostoInstalacion" name="BooleanCostoInstalacion" class="form-control selectpicker">
-												<option value="1" {{ old('BooleanCostoInstalacion') == 1 ? 'selected' : '' }}>Si</option>
-												<option value="0" {{ old('BooleanCostoInstalacion') == 0 ? 'selected' : '' }}>No</option>
+												<option value="1" {{ old('BooleanCostoInstalacion') === 1 ? 'selected' : '' }}>Si</option>
+												<option value="0" {{ old('BooleanCostoInstalacion') === 0 ? 'selected' : '' }}>No</option>
 											</select>
 										</div>
 									</div>
@@ -266,14 +266,24 @@
 												<option value="2" {{ old('tipo_moneda') == 2 ? 'selected' : '' }}>UF</option>
 											</select>
 										</div>
+										<div class="col-md-12 form-group">
+											<label> Descripción del Servicio | Adjunto en el Doc enviado al SII</label>
+											<textarea id="text-descr" name="DescripcionNV" class="form-control" rows="3" placeholder="Descripción del Servicio | Adjunto en el Doc enviado al sii">{{old('Descripcion')}}</textarea>
+										</div>
 									</div>
 
 									<div class="col-md-12 form-group">
-										<label> Descripción del Servicio | Adjunto en el Doc enviado al SII</label>
-										<textarea name="Descripcion" class="form-control" rows="3" placeholder="Descripción del Servicio | Adjunto en el Doc enviado al sii">{{old('Descripcion')}}</textarea>
-										<br>
-										<button type="submit" class="btn btn-primary guardarServ">Guardar</button>
-									</div>
+										<label>Técnico Asignado</label>
+										<select class="form-control" name="IdUsuarioAsignado" id="IdUsuarioAsignado"  data-live-search="true" data-container="body">
+											<option class="seleccione" value="">Seleccione...</option>
+								            @foreach ($tecnicos as $row )
+								                <option value="{{$row->id}}" {{ old('IdUsuarioAsignado') == $row->id ? 'selected' : '' }}>{{$row->nombre}}</option>
+								            @endforeach
+								        </select>
+								    </div>
+									<br>
+									<button type="submit" class="btn btn-primary guardarServ">Guardar</button>
+									
 								</form>
 							</div>
 						</div>
@@ -346,13 +356,10 @@
 				            </div>
 				            
 				            <div class="form-group">
-				                <label for="selectEnviaCorreo" class="compo-grupo">Enviar correo a Técnicos</label>
-				                <div class="compo-grupo">
-				                    <select id="selectEnviaCorreo" name="selectEnviaCorreo" class="form-control selectpicker" data-live-search="true">
-				                        <option value="1">Si</option>
-				                        <option value="2">No</option>
-				                    </select>
-				                </div>
+				                <label for="selectEnviaCorreo" class="compo-grupo">Envio de correos a: </label>
+				                @foreach ($usuarios as $row )
+                                    {{$row->email}} - 
+                                @endforeach	
 				            </div>
 				        </div>
 				    </div>
@@ -647,6 +654,8 @@
     	if ($(this).val() == "1") {
     		$('#divCostoInstalacion').show();
     	} else {
+    		$('#CostoInstalacion').val("");
+    		$('#text-descr').val("");
     		$('#divCostoInstalacion').hide('slow');
     	}
     	setTimeout(() => { $('#BooleanCostoInstalacion').selectpicker('refresh'); }, 1000);
@@ -796,6 +805,17 @@
         });
     });
 
+    $('#Activo').on('change', function() {
+        if (($(this).val() == "5" ) || ($(this).val() == "2")) {
+        	$('#divFechaActivacion').show()
+        	$('input[name="FechaInicioDesactivacion"]').attr('validate', 'not_null')
+            $('input[name="FechaFinalDesactivacion"]').attr('validate', 'not_null')
+        } else {
+            $('#divFechaActivacion').hide()
+            $('input[name="FechaInicioDesactivacion"]').val('')
+            $('input[name="FechaFinalDesactivacion"]').val('')
+        }
+    });
 
     $('body').on('click', '#updateEstatus', function() {
         document.getElementById("updateEstatus").disabled=true;
@@ -806,7 +826,9 @@
             _method: "PATCH",
             _token: csrf_token,
             cambioEstado: $('#Activo').val(),
-            correo: $('#selectEnviaCorreo').val()
+            fechaIniDes: $('input[name="FechaInicioDesactivacion"]').val(),
+            fechaFinDes: $('input[name="FechaFinalDesactivacion"]').val(),
+            correo: "1"
         };
 
         $.ajax({

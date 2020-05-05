@@ -36,10 +36,10 @@ class TipoServicioRule implements Rule
                     return false;
                 }
             }
-        } elseif ($value == 3) { // Servicio de Puertos Públicos 
+        } elseif ($value == 3) { // Servicio de Puertos Públicos
             //la info lo llenan los técnicos
             return true;
-        } elseif ($value == 4) { // Servicio de IP Pública 
+        } elseif ($value == 4) { // Servicio de IP Pública
             //la info lo llenan los técnicos
             return true;
         } elseif ($value == 5) { // Servicio de Mantención de Red
@@ -61,8 +61,11 @@ class TipoServicioRule implements Rule
             $this->msge = "Tipo de Servicio no existe";
             return false;
         }
+        if (($this->req['BooleanCostoInstalacion'] == "1") && (($this->req['CostoInstalacion'] <= 0 ) || ($this->req['CostoInstalacion'] == ""))) {
+            $this->msge = "Si hay Facturación, costo de instalación debe ser mayor que cero ";
+            return false;
+        }
         return true;
-
     }
 
     /**
