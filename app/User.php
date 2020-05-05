@@ -65,6 +65,10 @@ class User extends Authenticatable
         return $this->hasMany(\App\Models\Servicio::class, 'InstaladoPor');
     }
 
+    public function log_eventos(){
+        return $this->hasMany(\App\Models\LogEvento::class, 'usuarios_id');
+    }
+
     public function getAuthPassword()
     {
         return $this->clave;
