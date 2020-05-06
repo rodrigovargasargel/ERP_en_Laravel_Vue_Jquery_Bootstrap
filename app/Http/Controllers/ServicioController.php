@@ -283,7 +283,7 @@ class ServicioController extends Controller
         $msge['estado'] = "NOP";
         $old_estado = $servicio->EstatusServicio;
         $estado_previo = @$servicio->estado_servicios->nombre;
-            
+
         if ($request->has('IdUsuarioAsignado')) {
            // \DB::connection()->enableQueryLog();
             $servicio->IdUsuarioAsignado = $request->IdUsuarioAsignado;
@@ -326,7 +326,7 @@ class ServicioController extends Controller
                 $nuevo_estado = EstadoServicio::find($servicio->EstatusServicio);
                 $logg = LogEvento::create(['tabla'=>'servicios',                'id_tabla'=>$servicio->Id,
                                             'usuarios_id'=>Auth::user()->id,    'tipo_evento'=>'modifica servicio',
-                                            'detalle'=>" estado previo = ".$estado_previo." nuevo estado = ". @$nuevo_estado->nombre]);
+                                            'detalle'=>" Código Servicio: ".$servicio->Codigo." estado previo = ".$estado_previo." nuevo estado = ". @$nuevo_estado->nombre]);
             }
 
             $msge['estado'] = "OK";
@@ -372,7 +372,7 @@ class ServicioController extends Controller
                 $nuevo_estado = EstadoServicio::find($servicio->EstatusServicio);
                 $logg = LogEvento::create(['tabla'=>'servicios',                'id_tabla'=>$servicio->Id,
                                             'usuarios_id'=>Auth::user()->id,    'tipo_evento'=>'modifica servicio',
-                                            'detalle'=>" estado previo = ".$estado_previo." nuevo estado = ". @$nuevo_estado->nombre]);
+                                            'detalle'=>" Código Servicio: ".$servicio->Codigo." estado previo = ".$estado_previo." nuevo estado = ". @$nuevo_estado->nombre]);
             }
             
             if ($servicio->IdServicio == 3) {
