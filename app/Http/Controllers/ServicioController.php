@@ -79,15 +79,18 @@ class ServicioController extends Controller
                             });
 
         $grupos = GrupoServicio::orderBy('Nombre')->get();
-        $estados = EstadoServicio::orderBy('nombre')->get();
         $tipo_cobro = TipoFactura::orderBy('descripcion')->get();
         $estaciones = mantenedor_site::select('id', 'nombre')->get();
         $tipo_servicio = TipoServicio::orderBy('servicio')->get()->pluck('servicio','IdServicio')->all();
         $pendientes = Servicio::where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
         $tecnicos = User::select('id', 'nombre')->where('nivel', 3)->get();
 
+        $estados = EstadoServicio::orderBy('nombre')->get();
         $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();
-        $usuarios = User::select('email')->whereIn('id', (@$emilios->correo_usuarios->pluck('usuarios_id')->toArray()))->get();
+
+        $usuarios = collect([]);
+        if (isset($emilios->correo_usuarios))
+            $usuarios = User::select('email')->whereIn('id', ($emilios->correo_usuarios->pluck('usuarios_id')->toArray()))->get();
 
 
         return view('servicios.create', ['select_clientes'=>$select_clientes, 'grupos'=>$grupos, 'estados'=>$estados, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones, 'pendientes'=>$pendientes, 'tecnicos'=>$tecnicos, 'usuarios'=>$usuarios]);
@@ -255,17 +258,18 @@ class ServicioController extends Controller
         }
 
         $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'crea-servicio')->first();
-        $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
-         
-        $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
-        Mail::to('varas.argel@gmail.com')
-        ->cc($usuarios)
-        ->send(new EmailServicio($model, 1));
 
-        //Mail::to("rvargas@teledata.cl")->cc($usuarios)->send(new TestAmazonSes($model));
+        if (isset($emilios->correo_usuarios)){
+            $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
+             
+            $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
+            Mail::to($usuarios)
+            //->cc('teledatadte@teledata.cl')
+            ->send(new EmailServicio($model, 1));
+            if (Mail::failures()) {
+                $msge_email = " se creó el servicio, pero hubo error al enviar emails ... ";
+            }
 
-        if (Mail::failures()) {
-            $msge_email = " se creó el servicio, pero hubo error al enviar emails ... ";
         }
 
         if (($msje_nv = "") && ($msge_email = "")) {
@@ -286,7 +290,7 @@ class ServicioController extends Controller
         $msge['estado'] = "NOP";
         $old_estado = $servicio->EstatusServicio;
         $estado_previo = @$servicio->estado_servicios->nombre;
-            
+
         if ($request->has('IdUsuarioAsignado')) {
            // \DB::connection()->enableQueryLog();
             $servicio->IdUsuarioAsignado = $request->IdUsuarioAsignado;
@@ -305,8 +309,8 @@ class ServicioController extends Controller
                 } elseif ($servicio->IdServicio == 6) {
                     $servicio = Servicio::with('trafico_generado')->find($servicio->Id);
                 }
-                Mail::to('teledata.erp@gmail.com')
-                ->cc($servicio->tecnico_asignado->email)
+                Mail::to($servicio->tecnico_asignado->email)
+                //->cc('teledatadte@teledata.cl')
                 ->send(new EmailServicio($servicio, 2 ));
 
                 if (Mail::failures()) {
@@ -329,7 +333,7 @@ class ServicioController extends Controller
                 $nuevo_estado = EstadoServicio::find($servicio->EstatusServicio);
                 $logg = LogEvento::create(['tabla'=>'servicios',                'id_tabla'=>$servicio->Id,
                                             'usuarios_id'=>Auth::user()->id,    'tipo_evento'=>'modifica servicio',
-                                            'detalle'=>" estado previo = ".$estado_previo." nuevo estado = ". @$nuevo_estado->nombre]);
+                                            'detalle'=>" Código Servicio: ".$servicio->Codigo." estado previo = ".$estado_previo." nuevo estado = ". @$nuevo_estado->nombre]);
             }
 
             $msge['estado'] = "OK";
@@ -337,16 +341,20 @@ class ServicioController extends Controller
             if (isset($request->correo ) && ($request->correo == "1") ) {
 
                 $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();
-                $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
-                $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
-                    Mail::to('teledata.erp@gmail.com')
-                    ->cc($usuarios)
-                ->send(new EmailEstadoServicio($servicio, 1 ));
+                if (isset($emilios->correo_usuarios)){
+                    $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
+                    $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
+                    $servicio = Servicio::find($servicio->Id);
 
-                if (Mail::failures()) {
-                    $msge['email']  = " No se pudo enviar e-mail ";
-                } else {
-                    $msge['email']  = " ( ".$usuarios->implode('email', ', '). " )";
+                    Mail::to($usuarios)
+                       // ->cc('teledatadte@teledata.cl')
+                    ->send(new EmailEstadoServicio($servicio, 1 ));
+
+                    if (Mail::failures()) {
+                        $msge['email']  = " No se pudo enviar e-mail ";
+                    } else {
+                        $msge['email']  = " ( ".$usuarios->implode('email', ', '). " )";
+                    }
                 }
             }
         } elseif ($request->has('actualizaFecha')) {
@@ -375,7 +383,7 @@ class ServicioController extends Controller
                 $nuevo_estado = EstadoServicio::find($servicio->EstatusServicio);
                 $logg = LogEvento::create(['tabla'=>'servicios',                'id_tabla'=>$servicio->Id,
                                             'usuarios_id'=>Auth::user()->id,    'tipo_evento'=>'modifica servicio',
-                                            'detalle'=>" estado previo = ".$estado_previo." nuevo estado = ". @$nuevo_estado->nombre]);
+                                            'detalle'=>" Código Servicio: ".$servicio->Codigo." estado previo = ".$estado_previo." nuevo estado = ". @$nuevo_estado->nombre]);
             }
             
             if ($servicio->IdServicio == 3) {
@@ -445,16 +453,20 @@ class ServicioController extends Controller
                     $servicio = Servicio::with('trafico_generado')->find($servicio->Id);
                 }
                 $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'activa-servicio')->first();
-                $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
-                $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
-                Mail::to('teledata.erp@gmail.com')
-                ->cc($usuarios)
-                ->send(new EmailServicio($servicio, 3));
+                $msge['email']  = 'ninguno';
+                if (isset($emilios->correo_usuarios)){
+                    $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
+                    $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
 
-                if (Mail::failures()) {
-                    $msge['email']  = " No se pudo enviar e-mail a usuarios ";
-                } else {
-                    $msge['email']  = " ( ".$usuarios->implode('email', ', '). " )";
+                    Mail::to($usuarios)
+                    //->cc('teledatadte@teledata.cl')
+                    ->send(new EmailServicio($servicio, 3));
+
+                    if (Mail::failures()) {
+                        $msge['email']  = " No se pudo enviar e-mail a usuarios ";
+                    } else {
+                        $msge['email']  = " ( ".$usuarios->implode('email', ', '). " )";
+                    }
                 }
             }
         }

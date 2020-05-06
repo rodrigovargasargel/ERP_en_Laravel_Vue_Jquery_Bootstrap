@@ -125,6 +125,10 @@
                             <li>
                                 <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"> Equipos</i> <span class="nav-label"></span> </a>
                             </li>
+                            <li>
+                                <a href="{{ url('/logs/eventos') }}"><i class="fa fa-eye"> Log de Eventos</i> <span class="nav-label"></span> </a>
+                            </li>
+
                     </ul>
                 </li>
 
