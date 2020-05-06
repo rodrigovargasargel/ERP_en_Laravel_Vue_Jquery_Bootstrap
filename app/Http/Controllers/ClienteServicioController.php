@@ -26,16 +26,7 @@ class ClienteServicioController extends Controller
                         DATE_FORMAT(servicios.FechaInstalacion, '%d-%m-%Y')  AS 'Fecha',
                         DATE_FORMAT(servicios.FechaInicioDesactivacion, '%d-%m-%Y')  AS 'FIniD',
                         DATE_FORMAT(servicios.FechaFinalDesactivacion, '%d-%m-%Y')  AS 'FFinD',
-                        -- COALESCE ( grupo_servicio.Nombre, servicios.Grupo ) AS Grupo,
-                        -- ( CASE WHEN FechaFinalDesactivacion IS NULL THEN 'Activo' WHEN FechaFinalDesactivacion = '2999-01-31' THEN 'Cortado' ELSE 'Suspendido' END ) AS Estatus,
-                        ( CASE WHEN servicios.EstatusServicio = '1' THEN 'Activo'
-                           WHEN servicios.EstatusServicio = '2' THEN 'Suspendido' 
-                           WHEN servicios.EstatusServicio = '3' THEN 'Corte  comercial'
-                           WHEN servicios.EstatusServicio = '4' THEN 'Cambio razón social'
-                           WHEN servicios.EstatusServicio = '5' THEN 'Servicio temporal'
-                           WHEN servicios.EstatusServicio = '8' THEN 'Pendiente Instalar'
-                           WHEN servicios.EstatusServicio = '9' THEN 'Sin Factibilidad'
-                           ELSE 'Término de contrato' END ) AS Estado,
+                        estado_servicios.nombre AS Estado,
                         ( CASE servicios.IdServicio WHEN 7 THEN servicios.NombreServicioExtra ELSE mantenedor_servicios.servicio END ) AS 'Tipo',
                         ( CASE servicios.IdServicio WHEN 1 THEN arriendo_equipos_datos.Velocidad ELSE '' END ) AS 'Velocidad',
                         ( CASE servicios.IdServicio WHEN 1 THEN arriendo_equipos_datos.Plan ELSE '' END ) AS 'Plan'
@@ -44,6 +35,7 @@ class ClienteServicioController extends Controller
                         LEFT JOIN mantenedor_tipo_facturacion ON mantenedor_tipo_facturacion.id = mantenedor_tipo_factura.tipo_facturacion
                         LEFT JOIN mantenedor_servicios ON servicios.IdServicio = mantenedor_servicios.IdServicio
                         LEFT JOIN grupo_servicio ON grupo_servicio.IdGrupo = servicios.Grupo
+                        LEFT JOIN estado_servicios ON servicios.EstatusServicio = estado_servicios.id
                         LEFT JOIN arriendo_equipos_datos ON arriendo_equipos_datos.IdServicio = servicios.Id
                     WHERE
                         servicios.Rut = ?", [$cliente->rut]);
