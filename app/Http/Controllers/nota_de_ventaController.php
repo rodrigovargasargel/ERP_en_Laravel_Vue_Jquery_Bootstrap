@@ -19,9 +19,7 @@ class nota_de_ventaController extends Controller
 {
     public function show()
     {
-        $hoy = date('Y-m-d H:i:s');
-        // $facturas=factu
-        //ra::query()->with('nota_venta')->orderBy('id','desc')->get();
+
         //  dd($facturas[0]);
         $consulta = nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('hes')->with('factura')->orderBy('id', 'desc')->get();
 

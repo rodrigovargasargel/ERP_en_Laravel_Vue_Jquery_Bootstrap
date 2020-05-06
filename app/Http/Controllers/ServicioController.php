@@ -6,9 +6,11 @@ use DataTables;
 
 use App\mantenedor_bodega;
 use App\producto;
+use App\Helpers\uf;
 use App\Models\Plan;
 use App\Models\Cliente;
 use App\Models\Servicio;
+use App\Models\LogEvento;
 use App\mantenedor_site;   // Estaciones
 use App\Models\TipoFactura;
 use App\Models\TipoServicio;
@@ -61,9 +63,9 @@ class ServicioController extends Controller
         } elseif ($servicio->IdServicio == 6) {
             $servicio->tipo_moneda = @$servicio->trafico_generado->LineaTelefonica;
         } elseif ($servicio->IdServicio == 1) {
-            $servicio->tipo_moneda =  @$servicio->arriendo_equipos->planes->nombre." ( ".$servicio->arriendo_equipos->planes->velocidad_subida."x".$servicio->arriendo_equipos->planes->velocidad_bajada." )" ;
+            $servicio->tipo_moneda =  @$servicio->arriendo_equipos->planes->nombre." ( ".@$servicio->arriendo_equipos->planes->velocidad_subida."x".@$servicio->arriendo_equipos->planes->velocidad_bajada." )" ;
         } elseif ($servicio->IdServicio == 2) {
-            $servicio->tipo_moneda = @$servicio->servicio_internet->planes->nombre." ( ".$servicio->servicio_internet->planes->velocidad_subida."x".$servicio->servicio_internet->planes->velocidad_bajada." )";
+            $servicio->tipo_moneda = @$servicio->servicio_internet->planes->nombre." ( ".@$servicio->servicio_internet->planes->velocidad_subida."x".@$servicio->servicio_internet->planes->velocidad_bajada." )";
         }
         $servicio->IdServicio = @$servicio->tipo_servicios->servicio;
 
@@ -82,9 +84,13 @@ class ServicioController extends Controller
         $estaciones = mantenedor_site::select('id', 'nombre')->get();
         $tipo_servicio = TipoServicio::orderBy('servicio')->get()->pluck('servicio','IdServicio')->all();
         $pendientes = Servicio::where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
+        $tecnicos = User::select('id', 'nombre')->where('nivel', 3)->get();
+
+        $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();
+        $usuarios = User::select('email')->whereIn('id', (@$emilios->correo_usuarios->pluck('usuarios_id')->toArray()))->get();
 
 
-        return view('servicios.create', ['select_clientes'=>$select_clientes, 'grupos'=>$grupos, 'estados'=>$estados, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones, 'pendientes'=>$pendientes]);
+        return view('servicios.create', ['select_clientes'=>$select_clientes, 'grupos'=>$grupos, 'estados'=>$estados, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones, 'pendientes'=>$pendientes, 'tecnicos'=>$tecnicos, 'usuarios'=>$usuarios]);
     }
 
     public function store(Request $request){
@@ -159,6 +165,10 @@ class ServicioController extends Controller
         $model = Servicio::create($request->all());
         $servicios_id = $model->Id;
 
+        $logg = LogEvento::create(['tabla'=>'servicios',                'id_tabla'=>$servicios_id,
+                            'usuarios_id'=>Auth::user()->id,    'tipo_evento'=>'crea servicio',
+                            'detalle'=>$model->Codigo]);
+
         switch ($request->IdServicio) {
             case 1:
                 $plan = Plan::find($request->planes_id);
@@ -213,20 +223,58 @@ class ServicioController extends Controller
                 break;
         }
 
+        // si viene costo de instalación lo  grabo en notas de venta 
+        $msje_nv = ""; $msge_email = "";
+        if (( $request->BooleanCostoInstalacion == 1 ) && ( $request->CostoInstalacion > 0 )) {
+                $ufi = new Uf;
+                $uf = $ufi->getValue();
+                $hoy = date('Y-m-d H:i:s');
+
+                $valorsh = $request->CostoInstalacion;
+                if ($request->tipo_moneda == 2) {
+                    $valorsh = $request->CostoInstalacion * $uf;
+                }
+                $iva = $valorsh * 0.19;
+                $bsale = Cliente::where('rut', $request->Rut)->first();
+
+                DB::beginTransaction();
+                try {
+                    $id_nota = DB::table('nota_venta')->insertGetId(
+                        ['rut' => $request->Rut, 'fecha' => $hoy, 'numero_oc' => null, 'fecha_oc' => null, 'solicitado_por' => Auth::user()->id, 'estatus_facturacion' => 0, 'factura_id' => null, 'numero_hes' => '0', 'fecha_hes' => null, 'tipo_pago_bsale'=>$bsale->tipo_pago_bsale_id,'neto'=>null,'iva'=>null,'total'=>null,'created_at'=>$hoy]
+                    );
+                    if ($id_nota) {
+                            DB::table('nota_venta_detalle')->insertGetId(
+                                ['nota_venta_id' => $id_nota, 'concepto' => $request->DescripcionNV, 'valor' => $valorsh, 'cantidad' => 1, 'precio' => $valorsh , 'fdescuento' => 0, 'descuento' => '0', 'subtotal' => $valorsh, 'ivva' => $iva, 'total' => ( $valorsh + $iva )]
+                            );
+                        DB::commit();
+                    }
+                } catch (\Throwable $e) {
+                    DB::rollback();
+                    $msje_nv = " No se pudo crear Nota de Ventas .";
+                }
+        }
+
         $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'crea-servicio')->first();
         $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
          
         $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
-        Mail::to('teledata.erp@gmail.com')
+        Mail::to('varas.argel@gmail.com')
         ->cc($usuarios)
         ->send(new EmailServicio($model, 1));
 
-        // Checkea si hubo alguna falla en el envío de correo
+        //Mail::to("rvargas@teledata.cl")->cc($usuarios)->send(new TestAmazonSes($model));
+
         if (Mail::failures()) {
-            return $this->sendError('No se pudo enviar e-mail de creación de servicio',null,500);
+            $msge_email = " se creó el servicio, pero hubo error al enviar emails ... ";
         }
 
-        return redirect()->route('servicios.index')->with('success', 'Cliente creado correctamente.');
+        if (($msje_nv = "") && ($msge_email = "")) {
+            \Session::flash('success', 'Servicio creado correctamente...');
+            return redirect()->route('servicios.index');
+        } else {
+            \Session::flash('warning', $msge_email.$msje_nv);
+            return redirect()->route('servicios.index');
+        }
     }
 
 
@@ -236,6 +284,9 @@ class ServicioController extends Controller
     {
         $msge = array();
         $msge['estado'] = "NOP";
+        $old_estado = $servicio->EstatusServicio;
+        $estado_previo = @$servicio->estado_servicios->nombre;
+            
         if ($request->has('IdUsuarioAsignado')) {
            // \DB::connection()->enableQueryLog();
             $servicio->IdUsuarioAsignado = $request->IdUsuarioAsignado;
@@ -268,13 +319,24 @@ class ServicioController extends Controller
         } elseif ($request->has('cambioEstado')) {
 
             $servicio->EstatusServicio = $request->cambioEstado;
+            if ($request->fechaIniDes != "") $request->merge(['fechaIniDes' => \DateTime::createFromFormat('d-m-Y', $request->fechaIniDes)->format('Y-m-d')]);
+            if ($request->fechaFinDes != "") $request->merge(['fechaFinDes' => \DateTime::createFromFormat('d-m-Y', $request->fechaFinDes)->format('Y-m-d')]);
+            $servicio->FechaInicioDesactivacion = $request->fechaIniDes;
+            $servicio->FechaFinalDesactivacion = $request->fechaFinDes;
             $servicio->save();
+
+            if ($old_estado != $servicio->EstatusServicio) {
+                $nuevo_estado = EstadoServicio::find($servicio->EstatusServicio);
+                $logg = LogEvento::create(['tabla'=>'servicios',                'id_tabla'=>$servicio->Id,
+                                            'usuarios_id'=>Auth::user()->id,    'tipo_evento'=>'modifica servicio',
+                                            'detalle'=>" estado previo = ".$estado_previo." nuevo estado = ". @$nuevo_estado->nombre]);
+            }
 
             $msge['estado'] = "OK";
             $msge['email'] = "ninguno";
             if (isset($request->correo ) && ($request->correo == "1") ) {
 
-                $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'tecnicos')->first();
+                $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();
                 $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
                 $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
                     Mail::to('teledata.erp@gmail.com')
@@ -295,6 +357,7 @@ class ServicioController extends Controller
                 'EstatusServicio'=>'required',
                 'Comentario'=>'required',
             ]);
+
             $request->FechaInstalacion = \DateTime::createFromFormat('d-m-Y', $request->FechaInstalacion)->format('Y-m-d');
             $servicio->FechaInstalacion = $request->FechaInstalacion;
             if ($request->actualizaFecha == 1) 
@@ -308,6 +371,12 @@ class ServicioController extends Controller
             $servicio->EstatusServicio = $request->EstatusServicio;
             $servicio->Comentario = @$request->Comentario;
             $servicio->save();
+            if ($old_estado != $servicio->EstatusServicio) {  //LOG DE CAMBIO DE EVENTOS
+                $nuevo_estado = EstadoServicio::find($servicio->EstatusServicio);
+                $logg = LogEvento::create(['tabla'=>'servicios',                'id_tabla'=>$servicio->Id,
+                                            'usuarios_id'=>Auth::user()->id,    'tipo_evento'=>'modifica servicio',
+                                            'detalle'=>" estado previo = ".$estado_previo." nuevo estado = ". @$nuevo_estado->nombre]);
+            }
             
             if ($servicio->IdServicio == 3) {
                 $model = PuertoPublico::where('IdServicio', $servicio->Id)->first();

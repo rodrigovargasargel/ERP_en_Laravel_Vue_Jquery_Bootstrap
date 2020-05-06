@@ -43,6 +43,21 @@
     @include('servicios.modales.asignarTecnico')
     @include('servicios.modales.modal_EditarTarea')
     @include('servicios.show')
+   
+   
+    
+    @if (Session::has('success'))
+        <div class="col-lg-12 img-thumbnail">
+            {!! session('success') !!}
+        </div>
+    @endif
+    @if (Session::has('warning'))
+        <div class="col-lg-12 alert alert-success">
+            {!! session('warning') !!}
+        </div>
+    @endif
+
+
     <div class="wrapper wrapper-content animated fadeInRight">
         <div class="row">
             <div class="col-lg-12">

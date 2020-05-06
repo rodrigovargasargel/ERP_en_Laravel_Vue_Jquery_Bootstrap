@@ -73,9 +73,14 @@ class User extends Authenticatable
         return $this->hasMany(\App\Models\Servicio::class, 'InstaladoPor');
     }
 
+
     public function correo_factibilidades()
     {
         return $this->belongsToMany(Correo_Factibilidad::class, 'correo_factibilidades_has_destinatarios', 'usuarios_id', 'correo_factibilidades_id');
+
+    }
+    public function log_eventos(){
+        return $this->hasMany(\App\Models\LogEvento::class, 'usuarios_id');
 
     }
 
