@@ -184,6 +184,8 @@ class facturaController extends Controller
         else
             $correo_destino=$factura->cliente->correo; //. ','.$factura->cliente->correo;
 
+       // $correo_destino="varas.argel@gmail.com";
+
         Mail::to($correo_destino)->cc("teledatadte@teledata.cl")->bcc($correo_destino2)->send(new TestAmazonSes($factura));
        // Mail::to("rvargas@teledata.cl")->send(new DemoEmail($objDemo));
        // dd($factura->cliente_contacto);
