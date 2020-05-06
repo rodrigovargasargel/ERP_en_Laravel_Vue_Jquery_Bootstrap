@@ -7,6 +7,7 @@ use App\factura;
 use App\mantenedor_tipo_pago_bsale;
 use App\Models\Cliente;
 use App\nota_de_venta;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 
@@ -20,8 +21,10 @@ class nota_de_ventaController extends Controller
     public function show()
     {
 
-        //  dd($facturas[0]);
-        $consulta = nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('hes')->with('factura')->orderBy('id', 'desc')->get();
+        $date = Carbon::now();
+        $endDate = $date->subdays(15); //resto 61 dias a la fecha actual
+        $sesenta_dias_antes=$endDate->toDateString();
+        $consulta = nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('hes')->with('factura')->where('fecha','>=',$sesenta_dias_antes)->orderBy('id', 'desc')->get();
 
         //  dd($consulta[0]);
         return view('facturacion.nota_de_venta', ['consulta' => $consulta]);

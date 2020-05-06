@@ -26,7 +26,7 @@ class facturaController extends Controller
 
     public function show(){
         $date = Carbon::now();
-        $endDate = $date->subdays(21); //resto 61 dias a la fecha actual
+        $endDate = $date->subdays(15); //resto 61 dias a la fecha actual
         $sesenta_dias_antes=$endDate->toDateString();
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('FechaFacturacion','>=',$sesenta_dias_antes)->where('EstatusFacturacion','!=',0)->orderBy('Id','Desc')->get();
