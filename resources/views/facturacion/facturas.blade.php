@@ -35,7 +35,30 @@
             <div class="col-lg-12">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
-                        <h5><i class="glyphicon glyphicon-list-alt"></i>  Documentos Emitidos</h5>
+                        <h5><i class="fa fa-files-o"></i>  Documentos Emitidos</h5>
+
+                        <div id="filtro" class="pull-right">
+                            <form name="filtro" method="post" action="{{ url('/minor') }}">
+                                {{csrf_field()}}
+                                <select class="selectpicker" name="cliente" id="cliente" data-live-search="true" onchange="carga_servivio(this)" >
+                                    <option value="">-Digite y Seleccione Cliente-</option>
+                                    @foreach($clientes as $cliente)
+                                        <option value="{{$cliente->rut}}" rut="{{$cliente->rut}}">{{$cliente->nombre}} - {{$cliente->rut}}</option>
+                                    @endforeach
+                                </select>
+                                ||
+                                <select class="selectpicker" name="plazo">
+                                   <option value="15">últimos 15 dias</option>
+                                    <option value="15">últimos 30 dias</option>
+                                    <option value="15">últimos 45 dias</option>
+                                    <option value="15">últimos 60 dias</option>
+                                    <option value="15">últimos 90 dias</option>
+                                </select>
+
+                                ||
+                                <input type="submit" class="ladda-button mimin-spinner btn btn-primary" value="Filtrar"   >
+                            </form>
+                        </div>
 
                     </div>
                     <div class="ibox-content table-responsive">
@@ -159,7 +182,12 @@
                                         <td>
                                             @if($factura->EstatusFacturacion!=2)
                                             <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{$factura->Id}})" class="badge badge-success" > <i class="fa fa-send-o"></i></a>
-                                            <a href="#" class="badge badge-mint text-danger  "  title="Generar Nota de Credito" onclick=""><i class="fa fa-warning"> </i></a>
+                                            <a href="#" class="badge badge-mint text-danger  "  title="Generar Nota de Crédito" onclick=""><i class="fa fa-reply"> </i></a>
+                                                @if($saldo >1)
+                                                    <a href="#" class="badge badge-primary"  data-toggle="modal" data-target="#myModal"  data-id="{{$factura->Id}}" class="open-Modal" title="Ingresar Pago" onclick=""><i class="fa fa-dollar"> </i></a>
+                                                @endif
+                                            @else
+                                                <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Dédito" onclick="emitir_nd({{$factura->Id}})"><i class="fa fa-mail-forward"> </i></a>
                                             @endif
                                         </td>
 
@@ -192,6 +220,28 @@
 
                         </table>
 
+                        <div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content animated bounceInRight">
+
+                                    <div class="modal-header">
+                                       <h2> <i class="fa fa-dollar"> Efectuar Pago</i></h2>
+                                    </div>
+                                    <div class="modal-body">
+                                        <h3>Monto a pagar: $33.456</h3>
+
+                                        <div class="dropbox">
+                                            <input type="number"  class="form-control" placeholder="Ingrese pago" name="montopago" id="montopago">
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-primary" data-dismiss="modal">Guardar Pago</button>
+                                        <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
                         <div class="modal inmodal" id="myModal2" tabindex="-1" role="dialog" aria-hidden="true">
                             <div class="modal-dialog">
@@ -392,17 +442,17 @@
                 });
         }
 
-        function elimina_nv(id_nv){
+        function emitir_nd(id){
 
-            var rvid=id_nv;
+            var rvid=id;
 
             swal({
-                    title: "¿Eliminar?",
-                    text: "Se Borrará el registro de Nota de Venta",
+                    title: "¿Emitir Nota Débito?",
+                    text: "Se hará un documento en SII",
                     type: "warning",
                     showCancelButton: true,
                     confirmButtonColor: "#5cb85c",
-                    confirmButtonText: "Sí, Eliminar!",
+                    confirmButtonText: "Sí, Emitir ND!",
                     cancelButtonText: "No, me arrepentí!",
                     closeOnConfirm: false,
                     closeOnCancel: false },
@@ -410,11 +460,11 @@
                     if (isConfirm) {
                         //alert(rvid);
                         //console.log('holaa: '+ (dis.name));
-                        $.get("/facturacion/eliminar_nv/"+rvid+"", function (response) {
+                       /* $.get("/facturacion/eliminar_nv/"+rvid+"", function (response) {
                             // console.log(response.success)
                             if (response.Success===true){
                                 swal("Eliminado!", "se ha borrado el el registro.", "success");
-                                window.location.href="{{ url('/facturacion/nota_de_venta') }}";
+                                window.location.href="{{ url('') }}";
 
                             }
                             else{
@@ -422,7 +472,7 @@
                             }
 
 
-                        });
+                        });*/
 
 
                     } else {

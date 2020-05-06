@@ -28,9 +28,10 @@ class facturaController extends Controller
         $date = Carbon::now();
         $endDate = $date->subdays(21); //resto 61 dias a la fecha actual
         $sesenta_dias_antes=$endDate->toDateString();
+        $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('FechaFacturacion','>=',$sesenta_dias_antes)->where('EstatusFacturacion','!=',0)->orderBy('Id','Desc')->get();
        // dd($facturas);
-        return view('facturacion.facturas',['facturas'=>$facturas]);
+        return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes]);
 
     }
     public function facturar_nota_venta($id,$modo){
@@ -338,9 +339,18 @@ class facturaController extends Controller
         // Eso es para los tipo de pago efectivo, débito, etc
         $tipo_pago = $Detalle['tipo_pago_bsale'];
         $Explode = explode(' ',$tipo_pago);
+        if ($tipo_pago==1)
+            $expirationDate = time();
+        if ($tipo_pago==11)
+            $expirationDate = time() + (30 * 24 * 60 * 60);
+        if ($tipo_pago==12)
+            $expirationDate = time() + (30 * 24 * 60 * 60);
+        if ($tipo_pago==15)
+            $expirationDate = time() + (20 * 24 * 60 * 60);
+
         // ctype_digit — Chequear posibles caracteres numéricos
        // if(ctype_digit($Explode[0])){
-            $expirationDate = time() + (20 * 24 * 60 * 60);
+           // $expirationDate = time() + (20 * 24 * 60 * 60);
       //  }else{
             //daria el dia actual
            // $expirationDate = time();

@@ -119,8 +119,8 @@
                                                        no hay factura asociada
                                                     @endif
                                                 @else
-                                                    <a href="#" class="badge badge-default"  title="Vista Previa" onclick="genera_factura_previa({{$compra->id}})"><i class="fa fa-eye"></i></a> ||
-                                                    <a href="#" class="badge badge-primary  "  title="Emitir Factura" onclick="genera_factura({{$compra->id}})"><i class="fa fa-dollar"></i></a> ||
+                                                    <a href="#" class="badge badge-default"  title="Vista Previa" onclick="genera_factura_previa({{$compra->id}})"><i class="fa fa-eye"></i></a> |
+                                                    <a href="#" class="badge badge-info  "  title="Emitir Factura" onclick="genera_factura({{$compra->id}})"><i class="fa fa-dollar"></i></a> |
                                                     <a href="#" class="badge badge-mint text-danger  "  title="Eliminar Nota Venta" onclick="elimina_nv({{$compra->id}})"><i class="fa fa-trash"> </i></a>
                                                 @endif
 
