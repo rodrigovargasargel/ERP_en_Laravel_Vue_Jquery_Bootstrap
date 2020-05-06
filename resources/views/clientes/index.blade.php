@@ -189,7 +189,7 @@
 		</div>
 	</div>
 	<!-- fin modal editar cliente -->
-	<div class="modal fade" tabindex="-1" role="dialog" id="verServicios" aria-labelledby="verServicios">
+	<!--<div class="modal fade" tabindex="-1" role="dialog" id="verServicios" aria-labelledby="verServicios">
 		<div class="modal-dialog modal-lg" role="document">
 			<div class="modal-content">
 				<div class="modal-header">
@@ -200,7 +200,7 @@
 				</div>
 			</div>
 		</div>
-	</div>
+	</div>-->
 
 	<div class="modal fade" id="agregarDatosTecnicos">
 		<div class="modal-dialog" role="document">
@@ -236,24 +236,9 @@
 			</div><!-- /.modal-content -->
 		</div><!-- /.modal-dialog -->
 	</div><!-- /.modal -->
-	<div id="modalEstatus" class="modal fade" tabindex="-1" role="dialog" id="load">
-		<div class="modal-dialog" role="document">
-			<div class="modal-content">
-				<div class="modal-header bg-gris-oscuro p-t-10 p-b-10">
-					<h4 class="modal-title c-negro">Código: <span class="Codigo"></span> <button type="button" data-dismiss="modal" class="close c-negro f-25" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
-				</div>
-				<div class="modal-body">
-					@include('componentes.componentes_servicios.form_activa_servicios')
 
-				</div><!-- /.modal-body -->
-				<div class="modal-footer p-b-20 m-b-20">
-					<div class="col-sm-12">
-						<button type="button" class="btn btn-purple" id="updateEstatus" name="updateEstatus">Guardar</button>
-					</div>
-				</div>
-			</div><!-- /.modal-content -->
-		</div><!-- /.modal-dialog -->
-	</div><!-- /.modal -->
+	@include('servicios.modales.modalStatusServicio')
+	@include('servicios.show')
 	<!--  <script src="{!! asset('js/jquery-2.2.1.min.js') !!}"></script>
 	<script src="{!! asset('js/clientes/controller.js') !!}"></script> -->
 
@@ -516,6 +501,73 @@
                     var err = JSON.parse(xhr.responseText);
                     swal('Solicitud no procesada', err.Message, 'error');
                 }, 1000);
+            }
+        });
+    });
+
+    $(document).on('click', '.estado-servicio', function() {
+        $('#modalEstatus').modal('show');
+        $('.Codigo').html($(this).attr('cod'));
+        $('#Id').val($(this).attr('attr'));
+    });
+
+    $('body').on('click', '#updateEstatus', function() {
+        document.getElementById("updateEstatus").disabled=true;
+        let id = $('#Id').val();
+        let url = "{{ url('/servicios') }}/"+id
+        let csrf_token = "{{ csrf_token() }}";
+        var form = {
+            _method: "PATCH",
+            _token: csrf_token,
+            cambioEstado: $('#Activo').val(),
+            fechaIniDes: $('input[name="FechaInicioDesactivacion"]').val(),
+            fechaFinDes: $('input[name="FechaFinalDesactivacion"]').val(),
+            correo: "1"
+        };
+
+        $.ajax({
+            url: url,
+            type: 'PATCH',
+            data: form,
+            success: function(response) {
+                var data = JSON.parse(response)
+                if (( data.estado != null) && (data.estado == "OK")) {
+                    $('#modalEstatus').modal('hide');
+                    bootbox.alert('Estado cambiado correctamente . E-mail enviado a ' + data.email);
+                    setTimeout('location.reload()', 3000);
+                } else {
+                    bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
+                }
+            },
+            error:function (jqXHR, exception) {
+                let errores = "";
+                obj = jqXHR.responseJSON.errors;
+                Object.keys(obj).forEach(function(key) {
+                  errores += obj[key];
+                })
+                bootbox.alert('Ha ocurrido un error :-( '+ errores );
+            }
+        });
+    });
+
+    // Ver servicio
+    $(document).on('click', '.ver-servicio', function() {
+        $('#modalServicio').modal('show');
+        let id = $(this).attr('attr');
+        let tipoServ = $(this).attr('id-serv');
+        $('.titulito').html("Código servicio: " + $(this).attr('cod'));
+        let url = "{{ url('/servicios') }}/"+id;
+
+        $.ajax({
+            url: url,
+            type: 'GET',
+            success: function(data) {
+                Object.keys(data).forEach(key => $('.'+key).html(data[key]))
+                $('.tipos').hide();
+                $('.serv-'+tipoServ).show();
+            },
+            error:function (jqXHR, exception) {
+                bootbox.alert('Error al traer los datos' );
             }
         });
     });
