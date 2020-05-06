@@ -13,6 +13,9 @@ use App\clase_cliente;
 use App\mantenedor_tipo_cliente;
 use App\Models\MantenedorTipoPagoBsale;
 use App\Models\MantenedorTipoContacto;
+use App\Models\EstadoServicio;
+use App\Models\MotivoCorreo;
+use App\User;
 use App\Models\Contacto;
 use App\Models\Giro;
 
@@ -30,7 +33,14 @@ class ClienteController extends Controller
     public function index(){
         $clientes = Cliente::orderBy('nombre')->get();
         $tipo_contactos = MantenedorTipoContacto::orderBy('nombre')->get();
-        return view('clientes.index',['clientes'=>$clientes, 'tipo_contactos'=>$tipo_contactos]);
+
+        $estados = EstadoServicio::orderBy('nombre')->get();
+        $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();
+        $usuarios = collect([]);
+        if (isset($emilios->correo_usuarios))
+            $usuarios = User::select('email')->whereIn('id', ($emilios->correo_usuarios->pluck('usuarios_id')->toArray()))->get();
+
+        return view('clientes.index',['clientes'=>$clientes, 'estados'=>$estados, 'usuarios'=>$usuarios, 'tipo_contactos'=>$tipo_contactos]);
     }
 
     public function getClientes()

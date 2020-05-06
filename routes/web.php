@@ -58,6 +58,7 @@ Route::group(['middleware' => ['auth']], function () {
 
         Route::get('/servicios/tipo_servicio/{tipo}', 'ServicioController@tipoServicio');
         Route::post('/servicios/ppoe', 'ServicioController@usuarioPppoe');
+        Route::get('/logs/eventos', 'LogEventoController@show');
 
         Route::get('/main', 'HomeController@index')->name("main");
         Route::get('/minor', 'HomeController@minor')->name("minor");

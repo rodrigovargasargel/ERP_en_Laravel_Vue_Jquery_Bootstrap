@@ -68,7 +68,7 @@ class ClienteServicioController extends Controller
             	if ($filtro->count() > 0) {
             		$eliminar = '<i class="fa fa-times eliminarServicio" attr="'.$services->Id.'" aria-hidden="true" title="eliminar"></i>';
             	}
-                return ' <i class="fa fa-power-off estado-servicio" attr="'.$services->Id.'"  data-toggle="modal" finid="'.$services->FIniD.'" ffind="'.$services->FFinD.'" estado="'.$services->Estado.'" data-target="#modalEstatus" aria-hidden="true" title="Activar/Desactivar"></i> |
+                return ' <i class="fa fa-power-off estado-servicio" attr="'.$services->Id.'" cod="'.$services->Codigo.'" data-toggle="modal" finid="'.$services->FIniD.'" ffind="'.$services->FFinD.'" estado="'.$services->Estado.'" data-target="#modalEstatus" aria-hidden="true" title="Activar/Desactivar"></i> |
 							<i class="fa fa-eye ver-servicio" attr="'.$services->Id.'" id-serv="'.$services->IdServicio.'" cod="'.$services->Codigo.'" data-toggle="modal" data-target="#verServicios" aria-hidden="true" title="Ver servicio"></i>';
 
             })
