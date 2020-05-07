@@ -193,10 +193,10 @@
                             if (response.success===true){
 
                                 swal("Exito!", "se ha generado el documento exitosamente.", "success");
-                               // window.location.href="{{ url('/facturacion/nota_de_venta') }}";
-                                console.log(response.arr);
-                                console.log('*******************');
-                                console.log(response.arr.Message);
+                                window.location.href="{{ url('/facturacion/nota_de_venta') }}";
+                               // console.log(response.arr);
+                                //console.log('*******************');
+                                //console.log(response.arr.Message);
 
                             }else {
 
