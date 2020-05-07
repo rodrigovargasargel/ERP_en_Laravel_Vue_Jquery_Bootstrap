@@ -142,6 +142,7 @@ class facturaController extends Controller
 
             $response_array['NombrePdf'] = $urlPdf;
             $response_array['status'] = 1;
+            $success=true;
             // }else{
             //     $response_array['Message'] = 'Error al obtener los datos '.$urlPdf. ' PdfContent '.$PdfContent;
             //     $response_array['status'] = 5;
@@ -149,12 +150,14 @@ class facturaController extends Controller
 
         }else{
             $response_array['Message'] = $FacturaBsale['Message'];
+            $response_array['error']=$FacturaBsale['error'];
             $response_array['status'] = 0;
+            $success=false;
             $urlPdf="";
         }
 
         return response()
-            ->json(["Success"=>true,'arr'=>$response_array ,'url'=>$urlPdf, 'rv_estado'=>$rv_estado]);
+            ->json(["success"=>$success,'arr'=>$response_array ,'url'=>$urlPdf, 'rv_estado'=>$rv_estado]);
 
     }
 

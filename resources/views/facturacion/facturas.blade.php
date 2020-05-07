@@ -97,12 +97,6 @@
                                         //var_dump($factura->detalle);
 
                                         $neto=$factura->detalle->sum('Valor');
-                                       // $cantidad=$factura->detalle->sum('Cantidad');
-                                        //$monto=$cantidad*$neto;
-                                        //$iva=$monto*0.19;
-                                        //$total=$monto+$iva;
-                                        //$total=round( $total, 0, PHP_ROUND_HALF_UP);
-                                        //$neto=round( $neto, 0, PHP_ROUND_HALF_UP);
                                         $total=$factura->detalle->sum('Total');
                                         $pagos=$factura->pagos->sum('Monto');
                                     }
@@ -184,7 +178,7 @@
                                             <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{$factura->Id}})" class="badge badge-success" > <i class="fa fa-send-o"></i></a>
                                             <a href="#" class="badge badge-mint text-danger  "  title="Generar Nota de Crédito" onclick=""><i class="fa fa-reply"> </i></a>
                                                 @if($saldo >1)
-                                                    <a href="#" class="badge badge-primary"  data-toggle="modal" data-target="#myModal"  data-id="{{$factura->Id}}" class="open-Modal" title="Ingresar Pago" onclick=""><i class="fa fa-dollar"> </i></a>
+                                                    <a href="#" class="badge badge-primary open-Modal"  onclick="modal_pago2(this)" data-toggle="modal" data-target="#myModal" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i></a>
                                                 @endif
                                             @else
                                                 <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Dédito" onclick="emitir_nd({{$factura->Id}})"><i class="fa fa-mail-forward"> </i></a>
@@ -228,7 +222,7 @@
                                        <h2> <i class="fa fa-dollar"> Efectuar Pago</i></h2>
                                     </div>
                                     <div class="modal-body">
-                                        <h3>Monto a pagar: $33.456</h3>
+                                        <h3>Monto a pagar: $<span id="monto_a_pagar"> </span></h3>
 
                                         <div class="dropbox">
                                             <input type="number"  class="form-control" placeholder="Ingrese pago" name="montopago" id="montopago">
@@ -282,7 +276,7 @@
 @endsection
 @section('mijava')
     <script>
-        function modal_pagos(e){
+        function modal_pagos(e){  //funcion para ver los pagos efectuados
             // MAGIA: atrapo collection desde blade que viene del bakend
             var tempArray = <?php echo json_encode($facturas); ?>;
             var fecha1= tempArray[e.id].pagos[[0]].FechaPago;
@@ -290,23 +284,23 @@
             var fecha2=tempArray[e.id].FechaFacturacion;
             var FechaFacturacion=new Date(fecha2).toLocaleDateString();//doy vuelta las fecha fact
 
-            /*
-            console.log("1) "+  new Date().toDateString());
-            console.log("2) "+  new Date().toISOString());
-            console.log("3) "+  new Date().toJSON());
-            console.log("4) "+  new Date().toLocaleDateString());
-            console.log("4) "+  new Date(fecha1).toLocaleDateString());
-            console.log("5) "+  new Date().toLocaleString());
-            console.log("6) "+  new Date().toLocaleTimeString());
-            console.log("7) "+  new Date().toString());
-            console.log("8) "+  new Date().toISOString().slice(0,10));
-            */
+
             $("#tabla_pagos").empty();
             $("#tabla_pagos").append('<tr><td>'+tempArray[e.id].pagos[[0]].Id+'</td><td>'+FechaPago+'</td><td>'+FechaFacturacion+'</td><td>'+tempArray[e.id].NumeroDocumento+'</td><td>'+new Intl.NumberFormat("de-DE").format(tempArray[e.id].pagos[[0]].Monto)+'</td></tr>')
             $("#lbl_cliente").html('CLIENTE '+tempArray[e.id].cliente.nombre)
             // console.log ('chauuu '+tempArray[e.id].pagos[[e.id]].User);
 
         }
+
+        $(document).on("click", ".open-Modal", function () {  //pagar factura
+            var factura_id = $(this).data('id');
+            var monto= $(this).attr('monto');
+            $('#monto_a_pagar').html(monto);
+            $('#montopago').val(monto)
+
+           // alert('fid: '+factura_id+ 'monto: '+monto);
+
+        });
         $(document).ready(function() {
 
             // $('.footable').footable();

@@ -790,7 +790,7 @@
                     contentType: 'application/json',
 
                     success: function (data) {
-                        if (data.Success===true){
+                        if (data.success===true){
 
                             swal('Ok',data.msg,'success');
                             window.location.href="{{ url('/facturacion/nota_de_venta') }}";
