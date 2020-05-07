@@ -150,7 +150,7 @@ class facturaController extends Controller
 
         }else{
             $response_array['Message'] = $FacturaBsale['Message'];
-            $response_array['error']=$FacturaBsale['error'];
+           // $response_array['error']=$FacturaBsale['error'];
             $response_array['status'] = 0;
             $success=false;
             $urlPdf="";
