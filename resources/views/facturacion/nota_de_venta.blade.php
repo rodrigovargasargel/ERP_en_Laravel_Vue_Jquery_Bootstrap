@@ -185,11 +185,26 @@
                     closeOnCancel: false },
                 function (isConfirm) {
                     if (isConfirm) {
+
+
                         //console.log('holaa: '+ (dis.name));
                         $.get("/facturacion/facturar_nota_venta/"+rvid+"/1", function (response) {
-                            // console.log(response.success)
-                            swal("Exito!", "se ha generado el documento exitosamente.", "success");
-                            window.location.href="{{ url('/facturacion/nota_de_venta') }}";
+
+                            if (response.success===true){
+
+                                swal("Exito!", "se ha generado el documento exitosamente.", "success");
+                               // window.location.href="{{ url('/facturacion/nota_de_venta') }}";
+                                console.log(response.arr);
+                                console.log('*******************');
+                                console.log(response.arr.Message);
+
+                            }else {
+
+                                swal("Error!", data.arr.Message, "success");
+                                console.log(response.arr);
+                                console.log('*******************');
+                                console.log(response.arr.Message);
+                            }
                         });
 
 
