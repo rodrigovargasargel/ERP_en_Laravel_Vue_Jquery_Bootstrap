@@ -200,7 +200,7 @@
 
                             }else {
 
-                                swal("Error!", response.arr.Message, "success");
+                                swal("Error desde Bsale!", response.arr.Message, "success");
                                 console.log(response.arr);
                                 console.log('*******************');
                                 console.log(response.arr.Message);

@@ -34,31 +34,30 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="ibox float-e-margins">
-                    <div class="ibox-title">
-                        <h5><i class="fa fa-files-o"></i>  Documentos Emitidos</h5>
+                    <form name="filtro" method="post" action="{{ url('facturacion/lista_filtro') }}">
+                       <div class="ibox-title">
+                         <div class="col-lg-5">
+                            <h5><i class="fa fa-files-o"></i>  Documentos Emitidos</h5>
+                         </div>
 
-                        <div id="filtro" class="pull-right">
-                            <form name="filtro" method="post" action="{{ url('/minor') }}">
+                        <div class="col-lg-4">
+
                                 {{csrf_field()}}
-                                <select class="selectpicker" name="cliente" id="cliente" data-live-search="true" onchange="carga_servivio(this)" >
+                                <select class="selectpicker form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="carga_servivio(this)" >
                                     <option value="">-Digite y Seleccione Cliente-</option>
                                     @foreach($clientes as $cliente)
                                         <option value="{{$cliente->rut}}" rut="{{$cliente->rut}}">{{$cliente->nombre}} - {{$cliente->rut}}</option>
                                     @endforeach
                                 </select>
-                                ||
-                                <select class="selectpicker" name="plazo">
-                                   <option value="15">últimos 15 dias</option>
-                                    <option value="15">últimos 30 dias</option>
-                                    <option value="15">últimos 45 dias</option>
-                                    <option value="15">últimos 60 dias</option>
-                                    <option value="15">últimos 90 dias</option>
-                                </select>
-
-                                ||
-                                <input type="submit" class="ladda-button mimin-spinner btn btn-primary" value="Filtrar"   >
-                            </form>
                         </div>
+                        <div id="filtro" class="col-lg-3">
+
+
+                                <input type="submit" class="ladda-button mimin-spinner btn btn-primary" value="Filtrar"   >
+
+
+                        </div>
+                    </form>
 
                     </div>
                     <div class="ibox-content table-responsive">
