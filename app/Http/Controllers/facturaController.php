@@ -6,6 +6,7 @@ use App\factura;
 use App\factura_detalle;
 use App\Mail\TestAmazonSes;
 use App\Models\Cliente;
+use App\Models\Contacto;
 use App\morosidades;
 use App\nota_de_venta;
 use App\variables_globales;
@@ -180,12 +181,15 @@ class facturaController extends Controller
         }
         $factura["TipoDocumento"]=$TipoDocumento;
 
+
         $Asunto = $TipoDocumento . ' #' . $factura->NumeroDocumento . ' Teledata';
         $espacios2 = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
         $espacios = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
         $factura["espacios"]=$espacios;
         $factura["espacios2"]=$espacios2;
         $usermail=Auth::user()->email;
+        $cc="teledatadte@teledata.cl";
+
         if (($usermail=="")||($usermail==null))
             $correo_destino2='teledatadte@teledata.cl';
         else
@@ -196,9 +200,26 @@ class facturaController extends Controller
         else
             $correo_destino=$factura->cliente->correo; //. ','.$factura->cliente->correo;
 
+        $contactos=Contacto::query()->where('rut', $factura->cliente->rut)->get();
+        if ($contactos){
+            $contactList = [];
+            $i=0;
+
+            // Fill the array element
+            foreach($contactos as $contact){
+                $contactList[$i] = $contact->correo;
+                $i++;
+            }
+
+            array_push($contactList, "teledatadte@teledata.cl");
+
+            $cc=$contactList;
+
+        }
+
        // $correo_destino="varas.argel@gmail.com";
 
-        Mail::to($correo_destino)->cc("teledatadte@teledata.cl")->bcc($correo_destino2)->send(new TestAmazonSes($factura));
+        Mail::to($correo_destino)->cc($cc)->bcc($correo_destino2)->send(new TestAmazonSes($factura));
        // Mail::to("rvargas@teledata.cl")->send(new DemoEmail($objDemo));
        // dd($factura->cliente_contacto);
 

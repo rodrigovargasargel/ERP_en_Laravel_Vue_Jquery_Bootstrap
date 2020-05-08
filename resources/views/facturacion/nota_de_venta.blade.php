@@ -26,7 +26,7 @@
         </div>
         <div class="col-lg-2">
             <div class="head-list" style="padding: 10px;">
-                <a href="{{ url('/facturacion/nota_de_venta_nuevo') }}" class="btn btn-info pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
+                <a href="{{ url('/facturacion/nota_de_venta_nuevo') }}" class="btn btn-default btn-active-default pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
             </div>
         </div>
     </div>

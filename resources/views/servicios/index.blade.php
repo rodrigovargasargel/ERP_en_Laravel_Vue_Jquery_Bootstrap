@@ -36,7 +36,7 @@
 
         <div class="col-lg-2">
             <div class="head-list" style="padding: 10px;">
-                <a href="{{ route('servicios.create') }}" class="btn btn-info pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
+                <a href="{{ route('servicios.create') }}" class="btn btn-default pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
             </div>
         </div>
     </div>

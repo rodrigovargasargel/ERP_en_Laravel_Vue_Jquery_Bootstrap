@@ -12,7 +12,7 @@
 		            <th style="width:24% !important">Tipo de Servicio</th>
 		            <th style="width:6% !important">Velocidad</th>
 		            <th style="width:6% !important">Plan</th>
-		            <th style="width:10% !important">Opciones</th>
+		            <th style="width:10% !important">Opcionessssss</th>
 		        </tr>
 		    </thead>
 		    <tbody></tbody>

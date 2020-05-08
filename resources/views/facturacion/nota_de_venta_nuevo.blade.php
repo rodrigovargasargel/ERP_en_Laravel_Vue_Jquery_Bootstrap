@@ -117,12 +117,12 @@
 
                                 <div class="ibox-tools"  >
                                                 <span class="">
-                                                    <button type="button" title="Agregar Servicios" class="btn btn-primary" data-toggle="modal" data-target="#myModal">
+                                                    <button type="button" title="Agregar Servicios" class="btn btn-default" data-toggle="modal" data-target="#myModal">
                                                         <i class="fa fa-podcast"> </i>
                                                     </button>
                                                 </span>
                                                 <span class="">
-                                                     <button type="button" title="Agregar Item" class="btn btn-primary" data-toggle="modal" data-target="#myModal2">
+                                                     <button type="button" title="Agregar Item" class="btn btn-default" data-toggle="modal" data-target="#myModal2">
                                                         <i class="glyphicon glyphicon-list-alt"> </i>
                                                     </button>
                                                 </span>
