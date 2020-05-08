@@ -16,7 +16,7 @@
 
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-10">
-            <h2><img src="{!! asset('img/logo_ico.png') !!}"> Teledata ERP {{$endDate}}</h2>
+            <h2><img src="{!! asset('img/logo_ico.png') !!}"> Teledata ERP </h2>
             <ol class="breadcrumb">
                 <li>
                     <a href="index.html">Home</a>
@@ -26,7 +26,7 @@
                 </li>
                 <li class="active">
                     <strong>Nueva Nota de Venta </strong>
-                    ->Valor Uf Hoy: <text class="text-info fa-1x">{{$uf}}</text>
+                    ->Valor Uf Hoy: <text class="text-info fa-1x">$ {{$uf}}</text>
                 </li>
             </ol>
         </div>

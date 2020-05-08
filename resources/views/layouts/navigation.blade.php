@@ -49,8 +49,11 @@
                 @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
                     <a href="#" title="Facturacion"><i class="fa fa-dollar"></i> <span class="nav-label">FACTURACION</span><span class="fa arrow"></span> </a>
                     <ul class="nav nav-second-level collapse">
+                        <li>
+                            <a href="{{ url('/facturacion/nota_de_venta_nuevo') }}" id="toggleSpinners"><i class="fa fa-plus-circle"> </i>Nueva Nota de Venta <span class="nav-label"></span> </a>
+                        </li>
                             <li>
-                                <a href="{{ url('/facturacion/nota_de_venta') }}" id="toggleSpinners"><i class="glyphicon glyphicon-list-alt"> </i>Nota de Venta <span class="nav-label"></span> </a>
+                                <a href="{{ url('/facturacion/nota_de_venta') }}" id="toggleSpinners"><i class="glyphicon glyphicon-list-alt"> </i> Listar Nota de Venta <span class="nav-label"></span> </a>
                             </li>
                         <li>
                             <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2"><i class="fa fa-files-o"> </i>Documentos Emitidos <span class="nav-label"></span> </a>
