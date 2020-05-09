@@ -11,7 +11,7 @@
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label class="control-label" for="FechaInstalacion">* Fecha de Instalación (Fecha usada para cálculo de los propocionales o mes completo)</label>
-                                <input id="FechaInstalacion" name="FechaInstalacion" validate="not_null"  type="text" placeholder="Seleccione la Fecha de Instalacion" class="form-control date" data-nombre="Fecha de Instalacion">
+                                <input type="date" id="FechaInstalacion" name="FechaInstalacion" validate="not_null"  placeholder="Seleccione la Fecha de Instalacion" class="form-control" data-nombre="Fecha de Instalacion">
                             </div>
                         </div>
                         <div class="clearfix m-b-10"></div>
@@ -34,7 +34,11 @@
                                     <select class="form-control" name="InstaladoPor" id="InstaladoPor" data-live-search="true" data-container="body" validate="not_null" data-nombre="Instalado Por">
                                         <option class="seleccione" value="">Seleccione...</option>
                                         @foreach ($tecnicos as $row )
-                                            <option value="{{$row->id}}" {{ old('InstaladoPor') == $row->id ? 'selected' : '' }}>{{$row->nombre}}</option>
+                                            <option value="{{ $row->id }}" 
+                                            @if (null != old('InstaladoPor'))
+                                                {{ old('InstaladoPor') == $row->id ? 'selected' : '' }}
+                                            @endif
+                                            > {{ $row->nombre }} </option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -86,6 +90,13 @@
                                 </div>
                             </div>
                             <div class="clearfix m-b-10"></div>
+                            <div class="col-md-12 tipos serv-1 serv-2">
+                                <div class="form-group">
+                                    <label class="control-label" for="UrlGraficos">Link Gráficos</label>
+                                    <input id="UrlGraficos" name="UrlGraficos" type="text" placeholder="Link para ver los gráficos" class="form-control input-sm" validate="not_null" data-nombre="Link Gráficos">
+                                </div>
+                            </div>
+
                             <div class="col-md-6 tipos serv-3">
                                 <div class="form-group">
                                     <label class="control-label" for="puerto">Puerto TCP/UDP</label>

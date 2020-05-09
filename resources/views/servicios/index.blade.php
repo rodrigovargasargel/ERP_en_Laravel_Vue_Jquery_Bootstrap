@@ -121,11 +121,14 @@
                                                 cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" ip="{{$row->InstaladoPor}}"
                                                 fi="{{is_null($row->FechaInstalacion) ? '' : @\DateTime::createFromFormat('Y-m-d', $row->FechaInstalacion)->format('d-m-Y')}}" 
                                                 ppt="{{$row->UsuarioPppoeTeorico}}" upp="{{$row->UsuarioPppoe}}" st="{{$row->SenalTeorica}}" sf="{{$row->SenalFinal}}"
-                                                pe="{{$row->PosibleEstacion}}" ef="{{$row->EstacionFinal}}" est="{{$row->EstatusServicio}}" com="{{$row->Comentario}}" des="{{$row->Comentario}}" lin="{{@$row->trafico_generado->LineaTelefonica}}" pto="{{@$row->puerto_publico->PuertoTCPUDP}}" ipf="{{@$row->ip_fija->DireccionIPFija}}"
+                                                pe="{{$row->PosibleEstacion}}" ef="{{$row->EstacionFinal}}" est="{{$row->EstatusServicio}}" com="{{$row->Comentario}}" asig="{{$row->IdUsuarioAsignado}}" lin="{{@$row->trafico_generado->LineaTelefonica}}" pto="{{@$row->puerto_publico->PuertoTCPUDP}}" ipf="{{@$row->ip_fija->DireccionIPFija}}"
                                                 ></a>
                                             <span><bold> | </bold></span>                                            
 
                                           @endif
+                                            <a class="fa fa-pencil-square-o fa-lg" href="{{route('servicios.edit',$row->Id)}}" aria-hidden="true" title="Editar Servicio"></a>
+                                            <span><bold> | </bold></span>
+
                                             <a class="fa fa-eye fa-lg ver-servicio" title="Ver detalle" cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" id-serv="{{$row->IdServicio}}"></a>
                                         </td>
                                     </tr>
@@ -217,17 +220,25 @@
 
         //Activar servicio
         $(document).on('click', '.activar', function() {
-            var arr_ids = ['Id','FechaInstalacion','InstaladoPor','UsuarioPppoeTeorico','UsuarioPppoe','SenalTeorica','SenalFinal','PosibleEstacion','EstacionFinal','Estatus','Comentario','descripcion','linea','puerto','ip'];
-            var arr_values = ['serv','fi','ip','ppt','upp','st','sf','pe','ef','est','com','des','lin','pto','ipf']
+            var arr_ids = ['Id','FechaInstalacion','InstaladoPor','UsuarioPppoeTeorico','UsuarioPppoe','SenalTeorica','SenalFinal','PosibleEstacion','EstacionFinal','Estatus','Comentario','IdUsuarioAsignado','linea','puerto','ip'];
+            var arr_values = ['serv','fi','ip','ppt','upp','st','sf','pe','ef','est','com','asig','lin','pto','ipf']
 
             $('#modalTarea').modal('show');
             $('.Codigo').html("Código servicio: " + $(this).attr('cod') + "<br> Cliente: " + $(this).attr('cli')+ "<br> Servicio: " + $(this).attr('tipo') );
             for (var i = 0; i < 15; i++) {
-                $('#'+arr_ids[i]).val($(this).attr(arr_values[i]));
+                if (( i == 2 ) && ($(this).attr(arr_values[i]) == "" )) {
+                    $('#'+arr_ids[i]).val($(this).attr(arr_values[11]));        
+                } else if (( i == 9 ) && ($(this).attr(arr_values[i]) == "8" )) {
+                    $('#'+arr_ids[i]).val("1");    
+                } else {
+                    $('#'+arr_ids[i]).val($(this).attr(arr_values[i]));    
+                }
+                
                 if ((i == 2) || (i == 8) || (i == 9)) {
                     $('#'+arr_ids[i]).change();
                 }
             }
+
             let tipoServ = $(this).attr('id-serv');
             $('.tipos').hide();
             $('.serv-'+tipoServ).show();

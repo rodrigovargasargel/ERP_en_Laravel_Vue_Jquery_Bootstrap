@@ -125,9 +125,9 @@
 											<div class="form-group">
 												<div id="date-range">
 													<div class="input-daterange input-group">
-														<input type="text" class="form-control datepicker" id="FechaInicioDesactivacionTMP" name="FechaInicioDesactivacionTMP" data-nombre="Fecha de Activación"/>
+														<input type="date" class="form-control datepicker" id="FechaInicioDesactivacionTMP" name="FechaInicioDesactivacionTMP" data-nombre="Fecha de Activación"/>
 														<span class="input-group-addon">a</span>
-														<input type="text" class="form-control datepicker" id="FechaFinalDesactivacionTMP" name="FechaFinalDesactivacionTMP" data-nombre="Fecha de Activación"/>
+														<input type="date" class="form-control datepicker" id="FechaFinalDesactivacionTMP" name="FechaFinalDesactivacionTMP" data-nombre="Fecha de Activación"/>
 													</div>
 												</div>
 											</div>
@@ -208,7 +208,7 @@
 										<div class="col-md-12 form-group">
 											<label>*Fecha Comprometida de Instalación</label>
 											<div class="form-group campo-FechaComprometidaInstalacion">
-												<input name="FechaComprometidaInstalacion" class="form-control datepicker" value="{{old('FechaComprometidaInstalacion')}}">
+												<input type="date" name="FechaComprometidaInstalacion" class="form-control datepicker" value="{{old('FechaComprometidaInstalacion')}}">
 											</div>
 											<!--<br class="campo-FechaComprometidaInstalacion">-->
 										</div>
@@ -728,7 +728,7 @@
         }
     });
 
-    $('body').on('focus', ".datepicker", function() {
+   /* $('body').on('focus', ".datepicker", function() {
         $('.datepicker').datepicker({
             format: "dd-mm-yyyy",
             weekStart: 1,
@@ -737,7 +737,7 @@
             todayHighlight: true,
             language: 'es'
         });
-    });
+    });*/
 
     $('#Activo').on('change', function() {
         if (($(this).val() == "5" ) || ($(this).val() == "2")) {

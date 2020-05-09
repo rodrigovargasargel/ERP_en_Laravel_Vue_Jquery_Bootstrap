@@ -75,7 +75,7 @@
 										</tr>
 										<tr class="tipos serv-1 serv-2">
 											<td class="text-right odd"> Plan : &nbsp;</td>
-											<td class="tipo_moneda" ></td>
+											<td class="plan_nombre" ></td>
 										</tr>
 										<tr class="tipos serv-1 serv-2">
 											<td class="text-right odd"> Equipamiento : &nbsp;</td>
