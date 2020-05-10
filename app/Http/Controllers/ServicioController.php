@@ -160,11 +160,11 @@ class ServicioController extends Controller
             //Servicio temporal mensual
             $request->request->add(['EstatusServicio' => 5]);
             if (isset($request->FechaInicioDesactivacion)){
-                $request->merge(['FechaInicioDesactivacion' => \DateTime::createFromFormat('d-m-Y', $request->FechaInicioDesactivacionTMP)->format('Y-m-d')]);
-                $request->merge(['FechaFinalDesactivacion' => \DateTime::createFromFormat('d-m-Y', $request->FechaFinalDesactivacionTMP)->format('Y-m-d')]);
+                $request->merge(['FechaInicioDesactivacion' => $request->FechaInicioDesactivacionTMP]);
+                $request->merge(['FechaFinalDesactivacion' => $request->FechaFinalDesactivacionTMP]);
             } else {
-                $request->request->add(['FechaInicioDesactivacion' => \DateTime::createFromFormat('d-m-Y', $request->FechaInicioDesactivacionTMP)->format('Y-m-d')]);
-                $request->request->add(['FechaFinalDesactivacion' => \DateTime::createFromFormat('d-m-Y', $request->FechaFinalDesactivacionTMP)->format('Y-m-d')]);
+                $request->request->add(['FechaInicioDesactivacion' => $request->FechaInicioDesactivacionTMP]);
+                $request->request->add(['FechaFinalDesactivacion' => $request->FechaFinalDesactivacionTMP]);
             }
         } else {
             //Servicio activo normal
@@ -372,8 +372,8 @@ class ServicioController extends Controller
         } elseif ($request->has('cambioEstado')) {
 
             $servicio->EstatusServicio = $request->cambioEstado;
-            if ($request->fechaIniDes != "") $request->merge(['fechaIniDes' => \DateTime::createFromFormat('d-m-Y', $request->fechaIniDes)->format('Y-m-d')]);
-            if ($request->fechaFinDes != "") $request->merge(['fechaFinDes' => \DateTime::createFromFormat('d-m-Y', $request->fechaFinDes)->format('Y-m-d')]);
+            if ($request->fechaIniDes != "") $request->merge(['fechaIniDes' => $request->fechaIniDes]);
+            if ($request->fechaFinDes != "") $request->merge(['fechaFinDes' => $request->fechaFinDes]);
             $servicio->FechaInicioDesactivacion = $request->fechaIniDes;
             $servicio->FechaFinalDesactivacion = $request->fechaFinDes;
             $servicio->save();
@@ -423,9 +423,6 @@ class ServicioController extends Controller
                     'EstatusServicio'=>'required'
                 ]);
             }
-
-            if ($request->missing('ModificarServ'))
-                $request->FechaInstalacion = \DateTime::createFromFormat('d-m-Y', $request->FechaInstalacion)->format('Y-m-d');
             $servicio->fill($request->all());
             if ($request->actualizaFecha == 1)
                 $servicio->FechaUltimoCobro = $request->FechaInstalacion;

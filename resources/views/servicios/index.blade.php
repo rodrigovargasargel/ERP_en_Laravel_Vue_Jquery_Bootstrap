@@ -243,7 +243,9 @@
             $('.Codigo').html("Código servicio: " + $(this).attr('cod') + "<br> Cliente: " + $(this).attr('cli')+ "<br> Servicio: " + $(this).attr('tipo') );
             for (var i = 0; i < 15; i++) {
                 if (( i == 2 ) && ($(this).attr(arr_values[i]) == "" )) {
-                    $('#'+arr_ids[i]).val($(this).attr(arr_values[11]));        
+                    $('#'+arr_ids[i]).val($(this).attr(arr_values[11]));  
+                } else if (( i == 1 ) && (($(this).attr(arr_values[i]) == null ) || $(this).attr(arr_values[i]) == "" )) {
+                    document.getElementById("FechaInstalacion").valueAsDate = new Date();      
                 } else if (( i == 9 ) && ($(this).attr(arr_values[i]) == "8" )) {
                     $('#'+arr_ids[i]).val("1");    
                 } else {
@@ -299,10 +301,14 @@
                 error:function (jqXHR, exception) {
                     let errores = "";
                     obj = jqXHR.responseJSON.errors;
-                    Object.keys(obj).forEach(function(key) {
-                      errores += obj[key];
-                    })
-                    bootbox.alert('Ha ocurrido un error :-( '+ errores );
+                    if (null != obj) {
+                        Object.keys(obj).forEach(function(key) {
+                          errores += obj[key];
+                        })
+                    }
+                    document.getElementById("guardarTarea").disabled=false;
+                    $('#modalTarea').modal('hide');
+                    bootbox.alert('Ha ocurrido un error, tal vez faltaron datos :-( '+ errores );
                 }
             });
         });
