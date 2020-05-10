@@ -50,7 +50,8 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/contactos/select/{cliente}', 'ContactoController@selectContactos');
         Route::get('/tipo_factura/select/{tipo}', 'ServicioController@selectTipoCobro');
 
-        Route::get('/servicios/tipo_servicio/{tipo}', 'ServicioController@tipoServicio');
+        Route::get('/servicios/tipo_servicio/{tipo}/{prods?}', 'ServicioController@tipoServicio');
+        Route::post('/servicios/filtro', 'ServicioController@lista_filtro');
         Route::post('/servicios/ppoe', 'ServicioController@usuarioPppoe');
         Route::get('/logs/eventos', 'LogEventoController@show');
 

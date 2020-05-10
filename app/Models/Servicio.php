@@ -38,7 +38,9 @@ class Servicio extends Model
 
     }
 
-
+    public function servicios_equipos(){
+        return $this->hasMany(Cliente::class, 'Id', 'servicios_id' );
+    }
     public function servicios(){
         return $this->belongsTo(GrupoServicio::class, 'Grupo', 'IdGrupo');
     }

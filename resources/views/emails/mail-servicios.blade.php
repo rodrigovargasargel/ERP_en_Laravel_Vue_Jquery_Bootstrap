@@ -61,10 +61,10 @@
   @endif
   <h4 class="sub-titulo">Descripción: <span class="parrafo">{{ $servicio->Descripcion }}</span></h4>
   <h4 class="sub-titulo">Fecha Comprometida Instalación: <span class="parrafo">{{ $servicio->FechaComprometidaInstalacion }}</span></h4>
+  <h4 class="sub-titulo">Técnico Asignado <span class="parrafo">{{ @$servicio->tecnico_asignado->nombre }}</span></h4>
   <h4 class="sub-titulo">Estado: <span class="parrafo">{{ $servicio->estado_servicios->nombre }}</span></h4>
 <hr>
   @if ($tipo == 2)
-    <h4 class="sub-titulo">Técnico Asignado <span class="parrafo">{{ @$servicio->tecnico_asignado->nombre }}</span></h4>
     @if (( $servicio->IdServicio == 1 ) || ( $servicio->IdServicio == 2 ))
       <h4 class="sub-titulo">Posible estación: <span class="parrafo">{{ $servicio->PosibleEstacion }}</span> || Señal Teórica: <span class="parrafo">{{ $servicio->SenalTeorica }}</span></h4>
       <h4 class="sub-titulo">Equipamiento: <span class="parrafo">{{ $servicio->Equipamiento }}</span></h4>

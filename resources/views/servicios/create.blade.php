@@ -85,7 +85,7 @@
 	                                                @endforeach
 											</select>
 											<span class="input-group-btn">
-												<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ModalCliente"><i class="fa fa-plus" aria-hidden="true"></i></button>
+												<a href="{{ route('clientes.create') }}" type="button" class="btn btn-primary" data-toggle="modal"><i class="fa fa-plus" aria-hidden="true"></i></a>
 											</span>
 											<input type="hidden" name="usuario" value="<?php echo $id_usuario?>"/>
 										</div>
@@ -334,6 +334,7 @@
 		</div><!-- /.modal-content -->
 	</div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
+
 <div class="modal fade" id="ModalDatosTecnicos">
 	<div class="modal-dialog" role="document">
 		<div class="modal-content">
@@ -349,104 +350,7 @@
 		</div><!-- /.modal-content -->
 	</div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
-<div class="modal fade" id="ModalCliente" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-	<div class="modal-dialog modal-lg" role="document">
-		<div class="modal-content">
-			<div class="modal-header">
-				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-				<h4 class="modal-title" id="myModalLabel">Registro de Cliente</h4>
-			</div>
-			<div class="modal-body container-form2">
-				<div class="row">
-					<div class="col-md-4 form-group">
-						<label>Tipo de Cliente</label>
-						<select name="TipoCliente" class="form-control TipoCliente" data-live-search="true" validate="not_null" data-nombre="Tipo de Cliente">
-							<option value="">Seleccione...</option>
-						</select>
-					</div>
-					<div class="col-md-4 form-group">
-						<label>Tipo de Pago</label>
-						<select name="TipoPago" class="form-control TipoPago" data-live-search="true" validate="not_null">
-							<option value="">Seleccione...</option>
-						</select>
-					</div>
-					<div class="col-md-3 form-group">
-						<label>Rut</label>
-						<input name="Rut" class="form-control" validate="not_null" data-nombre="Rut">
-					</div>
-					<div class="col-md-1 form-group">
-						<label>Dv</label>
-						<input id="Dv" name="Dv" class="form-control" validate="not_null" disabled>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-4 form-group">
-						<label>Clase Cliente</label>
-						<select name="ClaseCliente" class="form-control ClaseCliente" data-live-search="true" validate="not_null" data-nombre="Clase Cliente">
-							<option value="">Seleccione...</option>
-						</select>
-					</div>
-					<div class="col-md-4 form-group">
-						<label> Razón social / Cliente</label>
-						<input name="Nombre" class="form-control" validate="not_null" data-nombre="Razón social">
-					</div>
-					<div class="col-md-4 form-group">
-						<label>Alias</label>
-						<input name="Alias" class="form-control" data-nombre="Alias">
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-12 form-group">
-						<label>Dirección  Comercial</label>
-						<textarea name="DireccionComercial" class="form-control" validate="not_null" data-nombre="Dirección"></textarea>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-4 form-group">
-						<label>Giro</label>
-						<select id="Giro" name="Giro" class="form-control selectpicker Giro" data-live-search="true" validate="not_null" data-nombre="Giro">
-						</select>
-					</div>
-					<div class="col-md-4 form-group">
-						<label>Region</label>
-						<select id="Region" name="Region" class="form-control selectpicker Region" data-live-search="true" validate="not_null">
-						</select>
 
-					</div>
-					<div class="col-md-4 form-group">
-						<label>Ciudad</label>
-						<select id="Ciudad" name="Ciudad" class="form-control selectpicker Ciudad" data-live-search="true" validate="not_null">
-						</select>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-4 form-group">
-						<label>Contacto</label>
-						<input name="Contacto" class="form-control" validate="not_null" data-nombre="Contacto">
-					</div>
-					<div class="col-md-4 form-group">
-						<label>Teléfono</label>
-						<input name="Telefono" class="form-control" validate="not_null" data-nombre="Teléfono">
-					</div>
-					<div class="col-md-4 form-group">
-						<label>Correo</label>
-						<input name="Correo" class="form-control" validate="email" data-nombre="Correo">
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-12 form-group">
-						<label>Notas</label>
-						<textarea name="Comentario" class="form-control" validate="not_null" data-nombre="Notas"></textarea>
-					</div>
-				</div>
-			</div>
-			<div class="modal-footer">
-				<button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-				<button type="button" class="btn btn-primary guardarCliente">Guardar Cliente</button>
-			</div>
-		</div>
-	</div>
-</div>
 <div class="modal fade" id="ModalTipoFacturacion" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
 	<div class="modal-dialog" role="document">
 		<div class="modal-content containerTipoFactura">
@@ -676,17 +580,35 @@
             Resize(Latitud, Longitud)
         }*/
 
-        var url2 = "{{ url('/servicios/tipo_servicio') }}/"+url;
+        @if (null != old('productos'))
+        	@php $prods = "";
+	        	foreach (old('productos') as  $value) :
+	                if ($prods == ""):
+	                    $prods .= $value;
+	                else:
+	                    $prods .= ",".$value;
+	                endif;
+	            endforeach;
+            @endphp
+        	var url2 = "{{ url('/servicios/tipo_servicio') }}/"+url+"/"+"{{$prods}}";
+        @else
+        	var url2 = "{{ url('/servicios/tipo_servicio') }}/"+url;
+        @endif
         
-        	$.get(url2, function(data){
-	            $('.containerTipoServicioFormulario').empty().append(data);
-	            if ((tipo_servicio == 1) || (tipo_servicio == 2)){
-		            $("#producto_id").select2({
-					    tags: true,
-					    tokenSeparators: [',', ' ']
-					});
-				}
-	        });
+    	$.get(url2, function(data){
+            $('.containerTipoServicioFormulario').empty().append(data);
+            if ((tipo_servicio == 1) || (tipo_servicio == 2)){
+	            $("#producto_id").select2({
+				    tags: true,
+				    tokenSeparators: [',', ' ']
+				});
+			}
+        });
+
+        @if (null != old('planes_id'))
+        	setTimeout(() => { $("#planes_id").val({{old('planes_id')}}).change();}, 2000);
+        @endif
+
     });
 
 	$('#cli-ppoe').on('blur', function(event) {

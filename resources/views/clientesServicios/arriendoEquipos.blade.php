@@ -27,11 +27,11 @@
 			<option value="">Seleccione Opción</option>
 			@if (isset($servicio->Id))
 				@foreach ($productos as $row )
-	                <option value="{{$row['nombre']}}" '{{$row['seelect']}}'>{{$row['nombre']}}</option>
+	                <option value="{{$row['id']}}" {{$row['seelect']}}>{{$row['nombre']}}</option>
 	            @endforeach
 	        @else
 	        	@foreach ($productos as $row )
-	                <option value="{{$row['nombre']}}">{{$row['nombre']}}</option>
+	                <option value="{{$row['id']}}" {{@$row['seelect']}}>{{$row['nombre']}}</option>
 	            @endforeach
 	        @endif
 		</select>

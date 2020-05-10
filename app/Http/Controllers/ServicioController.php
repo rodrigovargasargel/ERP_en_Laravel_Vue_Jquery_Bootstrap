@@ -16,6 +16,7 @@ use App\Models\TipoFactura;
 use App\Models\TipoServicio;
 use App\Models\GrupoServicio;
 use App\Models\EstadoServicio;
+use App\Models\ServicioEquipo;
 use App\Models\ServicioInternet;
 use App\Models\ArriendoEquiposDato;
 use App\Models\PuertoPublico;
@@ -38,31 +39,40 @@ class ServicioController extends Controller
 {
 
 	public function index(){
-        $servicios = Servicio::with('clientes')->OrderByDesc('Id')->get();
+        $clientes = Cliente::orderBy('nombre')->get();
+        $servicios = Servicio::with('clientes')->OrderByDesc('Id')->limit(25)->get();
         $tecnicos = User::select('id', 'nombre')->where('nivel', 3)->get();
         $estaciones = mantenedor_site::select('id', 'nombre')->get();
         $estados = EstadoServicio::where('usar_en_pendiente', 1)->orderBy('nombre')->get();
         $pendientes = Servicio::where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
-        return view('servicios.index',['servicios'=>$servicios, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados, 'pendientes'=>$pendientes]);
+        return view('servicios.index', ['clientes'=>$clientes, 'servicios'=>$servicios, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados, 'pendientes'=>$pendientes]);
+    }
+
+    public function lista_filtro(Request $request){
+        $clientes = Cliente::orderBy('nombre')->get();
+        $servicios = Servicio::where('Rut', $request->cliente)->with('clientes')->OrderByDesc('Id')->get();
+        $tecnicos = User::select('id', 'nombre')->where('nivel', 3)->get();
+        $estaciones = mantenedor_site::select('id', 'nombre')->get();
+        $estados = EstadoServicio::where('usar_en_pendiente', 1)->orderBy('nombre')->get();
+        $pendientes = Servicio::where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
+        return view('servicios.index', ['clientes'=>$clientes,'servicios'=>$servicios, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados, 'pendientes'=>$pendientes]);
     }
 
     public function show(Servicio $servicio){
 
-        $prods = "";  // mostrar los equipamientos guardados 
-        if ( !is_null($servicio->Equipamiento) && ($servicio->Equipamiento != "")) {
-            $equipitos = explode(";", $servicio->Equipamiento);
-            $productos = producto::with('tipo_producto', 'marca', 'modelo')->get();
-            foreach ($equipitos  as $value) {
-                $prod = $productos->where('id',$value)->first();
-                if (isset($prod->id)){
-                    if ($prods == "") {
-                        $prods .= @$prod->marca->nombre."/".@$prod->modelo->nombre;
-                    } else {
-                        $prods .= ", ".@$prod->marca->nombre."/".@$prod->modelo->nombre;
-                    }
+        $prods = "";  // mostrar los equipamientos guardados
+
+        $equi = ServicioEquipo::with('productos')->where('servicios_id', $servicio->Id)->get();
+        if ( (null != $equi) && ($equi->count() > 0) ) {
+            foreach ($equi as $key => $value) {
+                if ($prods == "") {
+                    $prods .= @$value->productos->marca->nombre."/".@$value->productos->modelo->nombre;
+                } else {
+                    $prods .= ", ".@$value->productos->marca->nombre."/".@$value->productos->modelo->nombre;
                 }
             }
         }
+
         if ($prods != "") $servicio->Equipamiento = $prods;
 
         $servicio->Grupo = @$servicio->servicios->Nombre;
@@ -163,21 +173,16 @@ class ServicioController extends Controller
             $request->merge(['FechaFinalDesactivacion' => NULL]);
         }
 
-        if ($request->IdServicio == 1) {
+        $model = Servicio::create($request->all());
+        $servicios_id = $model->Id;
+
+        if (($request->IdServicio == 1) || ($request->IdServicio == 2)) {
             if (isset($request->productos)){
                 foreach ($request->productos as $key => $value) {
-
-                    if ($request->Equipamiento == "") {
-                        $request->merge(['Equipamiento' => $value]);
-                    } else {
-                        $request->merge(['Equipamiento' => $request->Equipamiento .= ";".$value]);
-                    }
+                    $serv_equipo = ServicioEquipo::create(['servicios_id'=>$servicios_id, 'producto_id'=>$value]);
                 }
             }
         }
-
-        $model = Servicio::create($request->all());
-        $servicios_id = $model->Id;
 
         $logg = LogEvento::create(['tabla'=>'servicios',                'id_tabla'=>$servicios_id,
                                     'usuarios_id'=>Auth::user()->id,    'tipo_evento'=>'crea servicio',
@@ -308,9 +313,13 @@ class ServicioController extends Controller
         $planes = Plan::orderBy('nombre')->get();
         $productos = $productos->sortBy('modelo.nombre')->sortBy('marca.nombre')->all();
         $prods = collect([]);
+        
         $equipitos = [];
-        if (!is_null($servicio->Equipamiento) && ($servicio->Equipamiento != "") ) {
-            $equipitos = explode(";", $servicio->Equipamiento);
+        $equi = ServicioEquipo::where('servicios_id', $servicio->Id)->get();
+        if ( (null != $equi) && ($equi->count() > 0) ) {
+            foreach ($equi as $key => $value) {
+                $equipitos[] =  $value->producto_id;
+            }
         }
 
         foreach ($productos  as $key => $value) {
@@ -332,7 +341,7 @@ class ServicioController extends Controller
         $old_estado = $servicio->EstatusServicio;
         $estado_previo = @$servicio->estado_servicios->nombre;
 
-        if ($request->has('IdUsuarioAsignado')) {
+        if ( ($request->has('IdUsuarioAsignado')) && ($request->missing('ModificarServ'))) {
            // \DB::connection()->enableQueryLog();
             $servicio->IdUsuarioAsignado = $request->IdUsuarioAsignado;
             $servicio->save();
@@ -359,7 +368,6 @@ class ServicioController extends Controller
                 } else {
                     $msge['email']  = " ( ".$servicio->tecnico_asignado->email. " )";
                 }
-
             }
         } elseif ($request->has('cambioEstado')) {
 
@@ -398,85 +406,97 @@ class ServicioController extends Controller
                     }
                 }
             }
-        } elseif ($request->has('actualizaFecha')) {
+        } elseif (($request->has('actualizaFecha')) || ($request->has('ModificarServ'))) {
 
-            $request->validate([
-                'FechaInstalacion'=>'date',
-                'InstaladoPor'=>'required',
-                'EstatusServicio'=>'required'
-            ]);
-
-            $request->FechaInstalacion = \DateTime::createFromFormat('d-m-Y', $request->FechaInstalacion)->format('Y-m-d');
-            $servicio->FechaInstalacion = $request->FechaInstalacion;
-            if ($request->actualizaFecha == 1) 
-                $servicio->FechaUltimoCobro = $request->FechaInstalacion;
-            if (($servicio->IdServicio == 1) || ($servicio->IdServicio == 2)) {
-                $servicio->InstaladoPor  = $request->InstaladoPor;
-                $servicio->UsuarioPppoe  = $request->UsuarioPppoe;
-                $servicio->SenalFinal    = $request->SenalFinal;
-                $servicio->EstacionFinal = $request->EstacionFinal;
-                $servicio->UrlGraficos   = $request->UrlGraficos;
+            if ( $request->has('ModificarServ') ){
+                $request->validate([
+                    'Grupo'=>'required',
+                    'TipoFactura'=>'required',
+                    'IdServicio'=>'required',
+                    'Valor'=>'required|numeric',
+                    'IdServicio' => ['required', new TipoServicioRule($request->all())]
+                ]);
+            } else {
+                $request->validate([
+                    'FechaInstalacion'=>'date',
+                    'InstaladoPor'=>'required',
+                    'EstatusServicio'=>'required'
+                ]);
             }
-            $servicio->EstatusServicio = $request->EstatusServicio;
-            $servicio->Comentario = @$request->Comentario;
+
+            if ($request->missing('ModificarServ'))
+                $request->FechaInstalacion = \DateTime::createFromFormat('d-m-Y', $request->FechaInstalacion)->format('Y-m-d');
+            $servicio->fill($request->all());
+            if ($request->actualizaFecha == 1)
+                $servicio->FechaUltimoCobro = $request->FechaInstalacion;
             $servicio->save();
+
             if ($old_estado != $servicio->EstatusServicio) {  //LOG DE CAMBIO DE EVENTOS
                 $nuevo_estado = EstadoServicio::find($servicio->EstatusServicio);
                 $logg = LogEvento::create(['tabla'=>'servicios',                'id_tabla'=>$servicio->Id,
                                             'usuarios_id'=>Auth::user()->id,    'tipo_evento'=>'modifica servicio',
                                             'detalle'=>" Código Servicio: ".$servicio->Codigo." estado previo = ".$estado_previo." nuevo estado = ". @$nuevo_estado->nombre]);
             }
-            
-            if ($servicio->IdServicio == 3) {
+
+            if ((($servicio->IdServicio == 1) || ($servicio->IdServicio == 2)) && ($request->has('ModificarServ'))) {
+                if (isset($request->productos)){
+                    $serv_equipo = ServicioEquipo::where('servicios_id', $servicio->Id)->delete();
+                    foreach ($request->productos as $key => $value) {
+                        $serv_equipo = ServicioEquipo::create(['servicios_id'=>$servicio->Id, 'producto_id'=>$value]);
+                    }
+                }
+                $el_plan = Plan::find($request->planes_id);
+                $model = new Plan;
+                if ($servicio->IdServicio == 1){
+                    $model = ArriendoEquiposDato::where('IdServicio', $servicio->Id)->first();
+                    if (!isset($model->IdServicio))
+                        $model = new ArriendoEquiposDato;
+                } elseif ($servicio->IdServicio == 2){
+                    $model = ServicioInternet::where('IdServicio', $servicio->Id)->first();
+                    if (!isset($model->IdServicio))
+                        $model = new ArriendoEquiposDato;
+                }
+                $model->IdServicio = $servicio->Id;
+                $model->planes_id  = $request->planes_id;
+                $model->Velocidad  = $el_plan->velocidad_subida."x".$el_plan->velocidad_bajada;
+                $model->Plan       = $el_plan->nombre;
+                $model->IdOrigen = 0; $model->IdProducto = 0; $model->TipoDestino = 0;
+                $model->save();
+            } elseif ($servicio->IdServicio == 3) {
                 $model = PuertoPublico::where('IdServicio', $servicio->Id)->first();
-                if (isset($model->IdServicio)) {
-                    $model->PuertoTCPUDP = $request->puerto;
-                    $model->Descripcion = $request->descripcion;
-                    $model->save();
-                } else {
+                if (!isset($model->IdServicio)) {
                     $model = new PuertoPublico;
                     $model->IdServicio = $servicio->Id;
-                    $model->PuertoTCPUDP = $request->puerto;
-                    $model->Descripcion = $request->descripcion;
-                    $model->save();
                 }
+                $model->PuertoTCPUDP = $request->puerto;
+                $model->Descripcion = $request->descripcion;
+                $model->save();
             } elseif ($servicio->IdServicio == 4) {
                 $model = DireccionIPFija::where('IdServicio', $servicio->Id)->first();
-                if (isset($model->IdServicio)) {
-                    $model->DireccionIPFija = $request->ip;
-                    $model->Descripcion = $request->descripcion;
-                    $model->save();
-                } else {
+                if (!isset($model->IdServicio)) {
                     $model = new DireccionIPFija;
                     $model->IdServicio = $servicio->Id;
-                    $model->DireccionIPFija = $request->ip;
-                    $model->Descripcion = $request->descripcion;
-                    $model->save();
                 }
+                $model->DireccionIPFija = $request->ip;
+                $model->Descripcion = $request->descripcion;
+                $model->save();
             } elseif ($servicio->IdServicio == 5) {
                 $model = MantencionRed::where('IdServicio', $servicio->Id)->first();
-                if (isset($model->IdServicio)) {
-                    $model->Descripcion = $request->descripcion;
-                    $model->save();
-                } else {
+                if (!isset($model->IdServicio)) {
                     $model = new MantencionRed;
                     $model->IdServicio = $servicio->Id;
-                    $model->Descripcion = $request->descripcion;
-                    $model->save();
                 }
+                $model->Descripcion = $request->descripcion;
+                $model->save();
             } elseif ($servicio->IdServicio == 6) {
                 $model = TraficoGenerado::where('IdServicio', $servicio->Id)->first();
-                if (isset($model->IdServicio)) {
-                    $model->LineaTelefonica = $request->linea;
-                    $model->Descripcion = $request->descripcion;
-                    $model->save();
-                } else {
+                if (!isset($model->IdServicio)) {
                     $model = new TraficoGenerado;
                     $model->IdServicio = $servicio->Id;
-                    $model->LineaTelefonica = $request->linea;
-                    $model->Descripcion = $request->descripcion;
-                    $model->save();
                 }
+                $model->LineaTelefonica = $request->linea;
+                $model->Descripcion = $request->descripcion;
+                $model->save();
             }
 
             $msge['estado'] = "OK";
@@ -511,8 +531,12 @@ class ServicioController extends Controller
                 }
             }
         }
-
-        return json_encode($msge);
+        if ($request->has('ModificarServ')) {
+            \Session::flash('success', 'Servicio modificado correctamente...');
+            return redirect()->route('servicios.index');
+        } else {
+            return json_encode($msge);
+        }
     }
 
 
@@ -530,18 +554,27 @@ class ServicioController extends Controller
     }
 
 
-    public function tipoServicio($tipo)
+    public function tipoServicio(Request $request)
     {
+        $equipitos = [];
+        if ( isset($request->prods) && ($request->prods != null))
+            $equipitos = explode(',', $request->prods);
+
         $productos = producto::with('tipo_producto', 'marca', 'modelo')->get();
         $bodegas = mantenedor_bodega::where('principal', 0)->get();
         $planes = Plan::orderBy('nombre')->get();
         $productos = $productos->sortBy('modelo.nombre')->sortBy('marca.nombre')->all();
         $prods = collect([]);
+        
         foreach ($productos  as $key => $value) {
-            $prods->push(['id'=>$value->id, 'nombre'=>$value->marca->nombre." ".$value->modelo->nombre ]);
+            if (in_array($value->id, $equipitos)) {
+                $prods->push(['id'=>$value->id, 'nombre'=>$value->marca->nombre." ".$value->modelo->nombre , 'seelect' => "selected" ]);
+            } else {
+                $prods->push(['id'=>$value->id, 'nombre'=>$value->marca->nombre." ".$value->modelo->nombre , 'seelect' => "" ]);
+            }
         }
         if (\Request::ajax()) {
-            return \Response::json(\View::make('clientesServicios.'.$tipo,['planes' => $planes,'bodegas' => $bodegas,'productos' => $prods])->render());
+            return \Response::json(\View::make('clientesServicios.'.$request->tipo,['planes' => $planes,'bodegas' => $bodegas,'productos' => $prods])->render());
         }
     }
 

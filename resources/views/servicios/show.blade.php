@@ -113,6 +113,10 @@
 											<td class="text-right odd"> Señal Final : &nbsp;</td>
 											<td class="SenalFinal"></td>
 										</tr>
+										<tr class="tipos serv-1 serv-2">
+											<td class="text-right odd"> Link Gráficos : &nbsp;</td>
+											<td class="UrlGraficos"></td>
+										</tr>
 										<tr>
 											<td width="42%" class="text-right odd"> Descripción : &nbsp;</td>
 											<td class="Descripcion" width="58%"></td>

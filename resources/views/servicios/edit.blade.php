@@ -189,11 +189,11 @@
 										<div class="col-md-4 form-group">
 											<label>*Fecha Comprometida de Instalación</label>
 											<div class="form-group campo-FechaComprometidaInstalacion">
-												<input name="FechaComprometidaInstalacion" class="form-control datepicker" value="{{old('FechaComprometidaInstalacion')}}">
+												<input type="date" name="FechaComprometidaInstalacion" class="form-control" value="{{ $servicio->FechaComprometidaInstalacion }}">
 											</div>
 											<!--<br class="campo-FechaComprometidaInstalacion">-->
 										</div>
-										<div class="col-md-8 form-group">
+										<div class="col-md-3 form-group">
 											<label class="campo-estacionReferencia">*Estaciones de Referencia</label>
 											<div class="form-group campo-estacionReferencia">
 												<select name="PosibleEstacion" id="PosibleEstacion" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Posible Estacion">
@@ -205,14 +205,14 @@
 											</div>
 											<!--<br class="campo-estacionReferencia">-->
 										</div>
-										<div class="col-md-6 form-group">
+										<div class="col-md-3 form-group">
 											<label class="campo-usuarioPPPoE">*Posible Usuario PPPoE</label>
 											<div class="form-group campo-usuarioPPPoE">
 												<input type="text" name="UsuarioPppoeTeorico" id="cli-ppoe" class="form-control text-right" value="{{ $servicio->UsuarioPppoeTeorico }}">
 											</div>
 											<!--<br class="campo-usuarioPPPoE">-->
 										</div>
-										<div class="col-md-6 form-group">
+										<div class="col-md-2 form-group">
 											<label class="campo-señalTeorica">*Señal Teorica</label>
 											<div class="form-group campo-señalTeorica">
 												<input type="text" name="SenalTeorica" class="form-control" value="{{ $servicio->SenalTeorica }}">
@@ -225,8 +225,8 @@
 									<label class="campo-señalTeorica">*Facturación Costo de instalación / Habilitación</label>
 									<div class="form-group campo-señalTeorica">
 										<select id="BooleanCostoInstalacion" name="BooleanCostoInstalacion" class="form-control selectpicker">
-											<option value="1" {{ $servicio->BooleanCostoInstalacion === 1 ? 'selected' : '' }}>Si</option>
-											<option value="0" {{ $servicio->BooleanCostoInstalacion === 0 ? 'selected' : '' }}>No</option>
+											<option value="1" {{ $servicio->BooleanCostoInstalacion == 1 ? 'selected' : '' }}>Si</option>
+											<option value="0" {{ $servicio->BooleanCostoInstalacion == 0 ? 'selected' : '' }}>No</option>
 										</select>
 									</div>
 								</div>
@@ -255,7 +255,7 @@
 									</div>
 								</div>
 
-								<div class="col-md-12 form-group">
+								<div class="col-md-6 form-group">
 									<label>Técnico Asignado</label>
 									<select class="form-control" name="IdUsuarioAsignado" id="IdUsuarioAsignado"  data-live-search="true" data-container="body">
 										<option class="seleccione" value="">Seleccione...</option>
@@ -264,9 +264,15 @@
 							            @endforeach
 							        </select>
 							    </div>
+							    <div class="col-md-6 tipos">
+	                                <div class="form-group">
+	                                    <label class="control-label" for="UrlGraficos">Link Gráficos</label>
+	                                    <input id="UrlGraficos" name="UrlGraficos" type="text" placeholder="Link para ver los gráficos" class="form-control input-sm" validate="not_null" data-nombre="Link Gráficos">
+	                                </div>
+	                            </div>
 								<br>
 								<div class="col-md-12 form-group">
-									<button type="submit" class="btn btn-primary ModificarServ">Guardar</button>
+									<button type="submit" name="ModificarServ" class="btn btn-primary ModificarServ">Actualizar Servicio</button>
 								</div>
 							</form>
 						</div>

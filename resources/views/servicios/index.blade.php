@@ -7,7 +7,7 @@
         .img-thumbnail{background-color: #eafaf1 }
     </style>
     <div class="row wrapper border-bottom white-bg page-heading">
-        <div class="col-lg-3">
+        <div class="col-md-3">
             <h2>Teledata ERP</h2>
             <ol class="breadcrumb">
                 <li>
@@ -19,7 +19,7 @@
             </ol>
         </div>
 
-        <div class="col-lg-7 img-thumbnail">
+        <div class="col-md-7 img-thumbnail">
             <ul> <b> @php echo count($pendientes); @endphp Servicios pendientes de Activación: </b>
             @php $hoy = date('Y-m-d'); @endphp
             @foreach ($pendientes as $row)
@@ -34,7 +34,7 @@
             </ul>
         </div>
 
-        <div class="col-lg-2">
+        <div class="col-md-2">
             <div class="head-list" style="padding: 10px;">
                 <a href="{{ route('servicios.create') }}" class="btn btn-info pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
             </div>
@@ -47,20 +47,36 @@
    
     
     @if (Session::has('success'))
-        <div class="col-lg-12 img-thumbnail">
+        <div class="col-md-12 img-thumbnail">
             {!! session('success') !!}
         </div>
     @endif
     @if (Session::has('warning'))
-        <div class="col-lg-12 alert alert-success">
+        <div class="col-md-12 alert alert-success">
             {!! session('warning') !!}
         </div>
     @endif
 
-
     <div class="wrapper wrapper-content animated fadeInRight">
         <div class="row">
-            <div class="col-lg-12">
+            <div class="col-md-12">
+                <form name="filtro" method="post" action="{{ url('/servicios/filtro') }}">
+                    <div class="col-md-7">
+                        {{csrf_field()}}
+                        <select class="selectpicker form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true">
+                            <option value="">- Desde aquí puede digitar y seleccionar un cliente -</option>
+                            @foreach($clientes as $cliente)
+                                <option value="{{$cliente->rut}}" rut="{{$cliente->rut}}">{{$cliente->nombre}} - {{$cliente->rut}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div id="filtro" class="col-md-3">
+                        <input type="submit" class="ladda-button mimin-spinner btn btn-primary" value="Filtrar"   >
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-md-12">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
                         <h5>Lista de Servicios</h5>
