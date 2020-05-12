@@ -49,7 +49,7 @@ class ServicioController extends Controller
     public function show(Servicio $servicio){
     
         $servicio->Grupo = @$servicio->servicios->Nombre;
-        $servicio->Valor = $servicio->Valor." UF";
+        $servicio->Valor = @$servicio->Valor." UF";
         $servicio->EstatusServicio = @$servicio->estado_servicios->nombre;
         $servicio->TipoFactura = @$servicio->tipo_facturas->descripcion;
         $servicio->InstaladoPor = @$servicio->tecnico_instalador->nombre;
