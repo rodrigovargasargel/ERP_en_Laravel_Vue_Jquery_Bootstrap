@@ -11,9 +11,36 @@ class Servicio extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'Rut', 'Grupo', 'TipoFactura', 'Valor', 'Descuento', 'IdServicio', 'Codigo', 'Descripcion', 'EstatusInstalacion', 'FechaInstalacion', 'InstaladoPor', 'Comentario', 'UsuarioPppoe', 'Conexion', 'IdUsuarioSession', 'Direccion', 'Latitud', 'Longitud', 'Referencia', 'Contacto', 'Fono', 'FechaComprometidaInstalacion', 'PosibleEstacion', 'Equipamiento', 'SenalTeorica','IdUsuarioAsignado','SenalFinal', 'EstacionFinal', 'EstatusFacturacion', 'CostoInstalacion', 'FacturarSinInstalacion', 'CostoInstalacionDescuento', 'UsuarioPppoeTeorico', 'FechaFacturacion', 'FechaInicioDesactivacion', 'FechaFinalDesactivacion', 'FechaUltimoCobro', 'NombreServicioExtra', 'EstatusServicio', 'tipo_moneda', 'create_at', 'update_at', 'CostoInstalacionBackup', 'descuentoTemporal'
+        'Rut', 'Grupo', 'TipoFactura', 'Valor', 'Descuento', 'IdServicio', 'Codigo', 'Descripcion', 'EstatusInstalacion', 'FechaInstalacion', 'InstaladoPor', 'Comentario', 'UsuarioPppoe', 'Conexion', 'IdUsuarioSession', 'Direccion', 'Latitud', 'Longitud', 'Referencia', 'Contacto', 'Fono', 'FechaComprometidaInstalacion', 'PosibleEstacion', 'Equipamiento', 'SenalTeorica','IdUsuarioAsignado','SenalFinal', 'EstacionFinal', 'EstatusFacturacion', 'CostoInstalacion', 'FacturarSinInstalacion', 'CostoInstalacionDescuento', 'UsuarioPppoeTeorico', 'FechaFacturacion', 'FechaInicioDesactivacion', 'FechaFinalDesactivacion', 'FechaUltimoCobro', 'NombreServicioExtra', 'EstatusServicio', 'tipo_moneda', 'create_at', 'update_at', 'CostoInstalacionBackup', 'descuentoTemporal', 'UrlGraficos'
     ];
 
+    public function getPlanIdAttribute()
+    {
+        if ($this->IdServicio == 1) {
+            return @$this->arriendo_equipos->planes_id;
+        } elseif ($this->IdServicio == 2) {
+            return @$this->servicio_internet->planes_id;
+        } else {
+            return null;
+        }
+
+    }
+
+    public function getPlanNombreAttribute()
+    {
+        if ($this->IdServicio == 1) {
+            return @$this->arriendo_equipos->planes->nombre." ( ".@$this->arriendo_equipos->planes->velocidad_subida."x".@$this->arriendo_equipos->planes->velocidad_bajada." )" ;
+        } elseif ($this->IdServicio == 2) {
+            return @$this->servicio_internet->planes->nombre." ( ".@$this->servicio_internet->planes->velocidad_subida."x".@$this->servicio_internet->planes->velocidad_bajada." )";
+        } else {
+            return null;
+        }
+
+    }
+
+    public function servicios_equipos(){
+        return $this->hasMany(Cliente::class, 'Id', 'servicios_id' );
+    }
     public function servicios(){
         return $this->belongsTo(GrupoServicio::class, 'Grupo', 'IdGrupo');
     }

@@ -28,9 +28,9 @@
 				                    <div class="form-group">
 				                        <div id="date-range">
 				                            <div class="input-daterange input-group">
-				                                <input type="text" class="form-control datepicker" id="FechaInicioDesactivacion" name="FechaInicioDesactivacion" data-nombre="Fecha de Activación"/>
+				                                <input type="date" class="form-control" id="FechaInicioDesactivacion" name="FechaInicioDesactivacion" data-nombre="Fecha de Activación"/>
 				                                <span class="input-group-addon">a</span>
-				                                <input type="text" class="form-control datepicker" id="FechaFinalDesactivacion" name="FechaFinalDesactivacion" data-nombre="Fecha de Activación"/>
+				                                <input type="date" class="form-control" id="FechaFinalDesactivacion" name="FechaFinalDesactivacion" data-nombre="Fecha de Activación"/>
 				                            </div>
 				                        </div>
 				                    </div>

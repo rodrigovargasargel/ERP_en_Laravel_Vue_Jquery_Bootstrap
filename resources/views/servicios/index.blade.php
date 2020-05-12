@@ -7,7 +7,7 @@
         .img-thumbnail{background-color: #eafaf1 }
     </style>
     <div class="row wrapper border-bottom white-bg page-heading">
-        <div class="col-lg-3">
+        <div class="col-md-3">
             <h2>Teledata ERP</h2>
             <ol class="breadcrumb">
                 <li>
@@ -19,7 +19,7 @@
             </ol>
         </div>
 
-        <div class="col-lg-7 img-thumbnail">
+        <div class="col-md-7 img-thumbnail">
             <ul> <b> @php echo count($pendientes); @endphp Servicios pendientes de Activación: </b>
             @php $hoy = date('Y-m-d'); @endphp
             @foreach ($pendientes as $row)
@@ -34,7 +34,7 @@
             </ul>
         </div>
 
-        <div class="col-lg-2">
+        <div class="col-md-2">
             <div class="head-list" style="padding: 10px;">
                 <a href="{{ route('servicios.create') }}" class="btn btn-default pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
             </div>
@@ -47,20 +47,36 @@
    
     
     @if (Session::has('success'))
-        <div class="col-lg-12 img-thumbnail">
+        <div class="col-md-12 img-thumbnail">
             {!! session('success') !!}
         </div>
     @endif
     @if (Session::has('warning'))
-        <div class="col-lg-12 alert alert-success">
+        <div class="col-md-12 alert alert-success">
             {!! session('warning') !!}
         </div>
     @endif
 
-
     <div class="wrapper wrapper-content animated fadeInRight">
         <div class="row">
-            <div class="col-lg-12">
+            <div class="col-md-12">
+                <form name="filtro" method="post" action="{{ url('/servicios/filtro') }}">
+                    <div class="col-md-7">
+                        {{csrf_field()}}
+                        <select class="selectpicker form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true">
+                            <option value="">- Desde aquí puede digitar y seleccionar un cliente -</option>
+                            @foreach($clientes as $cliente)
+                                <option value="{{$cliente->rut}}" rut="{{$cliente->rut}}">{{$cliente->nombre}} - {{$cliente->rut}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div id="filtro" class="col-md-3">
+                        <input type="submit" class="ladda-button mimin-spinner btn btn-primary" value="Filtrar"   >
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-md-12">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
                         <h5>Lista de Servicios</h5>
@@ -121,12 +137,16 @@
                                                 cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" ip="{{$row->InstaladoPor}}"
                                                 fi="{{is_null($row->FechaInstalacion) ? '' : @\DateTime::createFromFormat('Y-m-d', $row->FechaInstalacion)->format('d-m-Y')}}" 
                                                 ppt="{{$row->UsuarioPppoeTeorico}}" upp="{{$row->UsuarioPppoe}}" st="{{$row->SenalTeorica}}" sf="{{$row->SenalFinal}}"
-                                                pe="{{$row->PosibleEstacion}}" ef="{{$row->EstacionFinal}}" est="{{$row->EstatusServicio}}" com="{{$row->Comentario}}" des="{{$row->Comentario}}" lin="{{@$row->trafico_generado->LineaTelefonica}}" pto="{{@$row->puerto_publico->PuertoTCPUDP}}" ipf="{{@$row->ip_fija->DireccionIPFija}}"
+                                                pe="{{$row->PosibleEstacion}}" ef="{{$row->EstacionFinal}}" est="{{$row->EstatusServicio}}" com="{{$row->Comentario}}" asig="{{$row->IdUsuarioAsignado}}" lin="{{@$row->trafico_generado->LineaTelefonica}}" pto="{{@$row->puerto_publico->PuertoTCPUDP}}" ipf="{{@$row->ip_fija->DireccionIPFija}}"
                                                 ></a>
                                             <span><bold> | </bold></span>                                            
 
                                           @endif
-                                            <a class="fa fa-eye fa-lg ver-servicio" title="Ver detalle" cli="{{@$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" id-serv="{{$row->IdServicio}}"></a>
+                                            <a class="fa fa-pencil-square-o fa-lg" href="{{route('servicios.edit',$row->Id)}}" aria-hidden="true" title="Editar Servicio"></a>
+                                            <span><bold> | </bold></span>
+
+                                            <a class="fa fa-eye fa-lg ver-servicio" title="Ver detalle" cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" id-serv="{{$row->IdServicio}}"></a>
+
                                         </td>
                                     </tr>
                                 @endforeach
@@ -217,17 +237,27 @@
 
         //Activar servicio
         $(document).on('click', '.activar', function() {
-            var arr_ids = ['Id','FechaInstalacion','InstaladoPor','UsuarioPppoeTeorico','UsuarioPppoe','SenalTeorica','SenalFinal','PosibleEstacion','EstacionFinal','Estatus','Comentario','descripcion','linea','puerto','ip'];
-            var arr_values = ['serv','fi','ip','ppt','upp','st','sf','pe','ef','est','com','des','lin','pto','ipf']
+            var arr_ids = ['Id','FechaInstalacion','InstaladoPor','UsuarioPppoeTeorico','UsuarioPppoe','SenalTeorica','SenalFinal','PosibleEstacion','EstacionFinal','Estatus','Comentario','IdUsuarioAsignado','linea','puerto','ip'];
+            var arr_values = ['serv','fi','ip','ppt','upp','st','sf','pe','ef','est','com','asig','lin','pto','ipf']
 
             $('#modalTarea').modal('show');
             $('.Codigo').html("Código servicio: " + $(this).attr('cod') + "<br> Cliente: " + $(this).attr('cli')+ "<br> Servicio: " + $(this).attr('tipo') );
             for (var i = 0; i < 15; i++) {
-                $('#'+arr_ids[i]).val($(this).attr(arr_values[i]));
+                if (( i == 2 ) && ($(this).attr(arr_values[i]) == "" )) {
+                    $('#'+arr_ids[i]).val($(this).attr(arr_values[11]));  
+                } else if (( i == 1 ) && (($(this).attr(arr_values[i]) == null ) || $(this).attr(arr_values[i]) == "" )) {
+                    document.getElementById("FechaInstalacion").valueAsDate = new Date();      
+                } else if (( i == 9 ) && ($(this).attr(arr_values[i]) == "8" )) {
+                    $('#'+arr_ids[i]).val("1");    
+                } else {
+                    $('#'+arr_ids[i]).val($(this).attr(arr_values[i]));    
+                }
+                
                 if ((i == 2) || (i == 8) || (i == 9)) {
                     $('#'+arr_ids[i]).change();
                 }
             }
+
             let tipoServ = $(this).attr('id-serv');
             $('.tipos').hide();
             $('.serv-'+tipoServ).show();
@@ -272,10 +302,14 @@
                 error:function (jqXHR, exception) {
                     let errores = "";
                     obj = jqXHR.responseJSON.errors;
-                    Object.keys(obj).forEach(function(key) {
-                      errores += obj[key];
-                    })
-                    bootbox.alert('Ha ocurrido un error :-( '+ errores );
+                    if (null != obj) {
+                        Object.keys(obj).forEach(function(key) {
+                          errores += obj[key];
+                        })
+                    }
+                    document.getElementById("guardarTarea").disabled=false;
+                    $('#modalTarea').modal('hide');
+                    bootbox.alert('Ha ocurrido un error, tal vez faltaron datos :-( '+ errores );
                 }
             });
         });
