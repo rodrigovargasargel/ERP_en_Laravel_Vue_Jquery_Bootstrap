@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class ArriendoEquiposDato extends Model
 {
     protected $table = 'arriendo_equipos_datos';
+    protected $primaryKey = 'IdArriendoEquiposDatos';
     public $timestamps = false;
 
     protected $fillable = ['Velocidad', 'Plan','IdServicio','planes_id','IdOrigen','IdProducto','TipoDestino'];
