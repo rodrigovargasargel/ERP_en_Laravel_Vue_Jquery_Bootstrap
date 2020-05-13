@@ -280,7 +280,7 @@ class ServicioController extends Controller
         if (isset($emilios->correo_usuarios)){
             $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
 
-            $cc = '';
+            $cc = 'teledatadte@teledata.cl';
             if (isset($model->IdUsuarioAsignado) && ($model->IdUsuarioAsignado != "")) {
                 $asignado = User::where('id', $model->IdUsuarioAsignado)->first();
                 $cc = $asignado->email;
