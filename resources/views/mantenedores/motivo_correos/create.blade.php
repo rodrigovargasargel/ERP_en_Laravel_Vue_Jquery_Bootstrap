@@ -100,7 +100,7 @@
                                         {{@$row->motivo_correos->nombre}}
                                     </td>
                                     <td>
-                                        {{@$row->usuarios->nombre}}
+                                        {{@$row->usuarios->nombre}} - {{@$row->usuarios->email}}
                                     </td>
                                     <td>
                                         {{ (is_null($row->created_at) || ($row->created_at == "") ) ? '' : @date_format(date_create($row->created_at), 'd-m-Y') }}
