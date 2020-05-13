@@ -26,5 +26,10 @@ class factura_pago extends Model
 
 }
 
+    public function tipo_pago(){
+        return $this->belongsTo(mantenedor_tipo_pago::class,'TipoPago', 'id');
+
+    }
+
 
 }

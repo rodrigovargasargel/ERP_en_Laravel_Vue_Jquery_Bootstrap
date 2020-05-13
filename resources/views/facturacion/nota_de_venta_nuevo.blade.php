@@ -5,10 +5,7 @@
 @section('content')
     <?php
 
-    $mañana        = mktime(0, 0, 0, date("m")  , date("d")+1, date("Y"));
-    $mes_anterior  = mktime(0, 0, 0, date("m")-1, date("d"),   date("Y"));
-    $año_siguiente = mktime(0, 0, 0, date("m"),   date("d"),   date("Y")+1);
-    $endDate= date('Y-m-d',mktime(0, 0, 0, date("Y") ,   date("m"),   date("d")+20)); // 20 dias.
+
     $fecha1=date('Y-m-d');
 
     ?>

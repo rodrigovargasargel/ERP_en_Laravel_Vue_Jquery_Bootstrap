@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\factura;
 use App\factura_detalle;
+use App\factura_pago;
 use App\Mail\TestAmazonSes;
+use App\mantenedor_tipo_pago;
 use App\Models\Cliente;
 use App\Models\Contacto;
 use App\morosidades;
@@ -30,17 +32,44 @@ class facturaController extends Controller
        // $endDate = $date->subdays(15); //resto 61 dias a la fecha actual
         //$sesenta_dias_antes=$endDate->toDateString();
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
+        $tipo_pago= mantenedor_tipo_pago::query()->get();
         $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->orderBy('Id','Desc')->take(25)->get();
        // dd($facturas);
-        return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes]);
+        return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes, 'tipo_pago'=>$tipo_pago]);
 
     }
     public function lista_filtro(Request $request){
 
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Rut','=',$request->cliente)->orderBy('Id','Desc')->get();
+        $tipo_pago= mantenedor_tipo_pago::query()->get();
         // dd($facturas);
-        return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes]);
+        return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes, 'tipo_pago'=>$tipo_pago]);
+
+    }
+    public function guardar_pago($id_factura, $monto, $fecha_pago, $tipo_pago){
+        $hoy = date('Y-m-d H:i:s');
+
+        $sql=new factura_pago;
+        $sql->FacturaId=$id_factura;
+        $sql->FechaPago=$fecha_pago;
+        $sql->TipoPago=$tipo_pago;
+        $sql->Monto=$monto;
+        $sql->IdUsuarioSession=Auth::user()->id;
+
+        if($sql->save()){
+            $mensaje="Se ha Guardao el pago exitosamente.";
+            $success=true;
+        }
+        else{
+
+            $mensaje="Error al intentar guardar el pago!";
+            $success=false;
+
+        };
+
+        return response()
+            ->json(["success"=>$success,'msg'=>$mensaje ]);
 
     }
     public function facturar_nota_venta($id,$modo){
