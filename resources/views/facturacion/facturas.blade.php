@@ -344,10 +344,10 @@
             tempArray[e.id].pagos.forEach(function(entry) {
 
                  fecha1= tempArray[e.id].pagos[[cont]].FechaPago;
-                 FechaPago=new Date(fecha1).toLocaleDateString();//doy vuelta las fecha pago
+                 FechaPago=new Date(fecha1).toLocaleString();//doy vuelta las fecha pago
                 fecha2=tempArray[e.id].FechaFacturacion;
                 FechaFacturacion=new Date(fecha2).toLocaleDateString();//doy vuelta las fecha fact
-            $("#tabla_pagos").append('<tr><td>'+tempArray[e.id].pagos[[cont]].Id+'</td><td>'+FechaPago+'</td><td>'+FechaFacturacion+'</td><td>'+tempArray[e.id].NumeroDocumento+'</td><td>'+new Intl.NumberFormat("de-DE").format(tempArray[e.id].pagos[[cont]].Monto)+'</td></tr>')
+            $("#tabla_pagos").append('<tr><td>'+tempArray[e.id].pagos[[cont]].Id+'</td><td>'+fecha1+'</td><td>'+FechaFacturacion+'</td><td>'+tempArray[e.id].NumeroDocumento+'</td><td>'+new Intl.NumberFormat("de-DE").format(tempArray[e.id].pagos[[cont]].Monto)+'</td></tr>')
 
            cont=cont+1;
             }, this);
