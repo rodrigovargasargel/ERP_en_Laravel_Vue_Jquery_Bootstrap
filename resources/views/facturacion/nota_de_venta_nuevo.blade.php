@@ -84,7 +84,7 @@
                                                 <div class="form-group">
                                                     <label>Fecha Nota Venta </label>
                                                     <input type="date" name="fecha_emision" id="fecha_emision" class="form-control" value="{{$fecha1}}">
-                                                    <!--<input type="date" name="fecha_venc" id="fecha_venc" class="form-control" value="{{$endDate}}">-->
+                                                   
                                                 </div>
 
                                                 <div class="form-group">
