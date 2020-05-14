@@ -84,7 +84,7 @@
                                                 <div class="form-group">
                                                     <label>Fecha Nota Venta </label>
                                                     <input type="date" name="fecha_emision" id="fecha_emision" class="form-control" value="{{$fecha1}}">
-                                                   
+
                                                 </div>
 
                                                 <div class="form-group">
@@ -499,34 +499,46 @@
 
                                 var subtotal_item=parseFloat($('#sub_total_item').val());
                               //  var redondeo=Math.round(subtotal_item);
-                                var subtotal_item2 = parseFloat(subtotal_item);
-                                //var subtotal_item2 = subtotal_item.replace(".", "", "gi");
+                             //   var subtotal_item2 = Math.round(subtotal_item);
+
                             }
 
 
-                            console.log('total_anterior_ '+total);
-                            neto=neto+parseFloat(subtotal_item2);
-                            iva=neto*impuesto;
-                            total=parseFloat(neto)+parseFloat(iva);
+
                             console.log('subt_item= '+subtotal_item+ '-'+subtotal_item2+ ' neto: '+neto+' iva:'+iva+' total: '+total);
 
                             var desc=$('#descuento_item').val()*0.01;
+                            console.log('desc: '+desc);
                             var descuento=submonto*desc;
                             descuento=Math.round(descuento);
+                            console.log('descuento: '+descuento);
+                            console.log('submonto: '+submonto);
                             var submonto2=submonto-descuento;
+                            console.log('submonto2: '+submonto2);
                             submonto2=Math.round(submonto2);
+                            console.log('submonto2 el que se va a la bd con su iva: '+submonto2);
+                            console.log('subtotal_item2 el que va en el front y calcula neto y total: '+subtotal_item2);
                             var iva_item=submonto2*impuesto;
                             var total_item=submonto2+iva_item;
 
+
+                            console.log('total_anterior_ '+total);
+                            neto=neto+submonto2;
+                            iva=neto*impuesto;
+                            total=parseFloat(neto)+parseFloat(iva);
                             neto=Math.round(neto);
                             iva=Math.round(iva);
                             total=Math.round(total);
+
+                            console.log('neto: '+neto);
+                            console.log('iva: '+iva);
+                            console.log('tot: '+total);
 
                             $('#neto').html(new Intl.NumberFormat("de-DE").format(neto));
                             $('#iva').html(new Intl.NumberFormat("de-DE").format(iva));
                             $('#total').html(new Intl.NumberFormat("de-DE").format(total));
 
-                            $("#tabla_detalle").append("<tr id='tr-"+$('#descripcion').val()+"'><td>&nbsp;</td><td>"+$('#descripcion').val()+"</td><td>"+ $('select[name="moneda"] option:selected').text()+""+$('#precio').val()+"</td><td>"+$('#cantidad').val()+"</td><td>"+new Intl.NumberFormat("de-DE").format(Math.round(submonto))+"</td><td>"+new Intl.NumberFormat("de-DE").format(Math.round(descuento))+"</td><td >"+new Intl.NumberFormat("de-DE").format(Math.round(subtotal_item2))+"</td><td><a href='#' id='"+contador_item+"'  name='"+subtotal_item2+"' onclick='elimina_item(this)'><i class='fa fa-trash'></i></a></td></tr>")
+                            $("#tabla_detalle").append("<tr id='tr-"+$('#descripcion').val()+"'><td>&nbsp;</td><td>"+$('#descripcion').val()+"</td><td>"+ $('select[name="moneda"] option:selected').text()+""+$('#precio').val()+"</td><td>"+$('#cantidad').val()+"</td><td>"+new Intl.NumberFormat("de-DE").format(Math.round(submonto))+"</td><td>"+new Intl.NumberFormat("de-DE").format(Math.round(descuento))+"</td><td >"+new Intl.NumberFormat("de-DE").format(Math.round(submonto2))+"</td><td><a href='#' id='"+contador_item+"'  name='"+submonto2+"' onclick='elimina_item(this)'><i class='fa fa-trash'></i></a></td></tr>")
                             detalle.push({"contador":contador_item,"codigo":$('#descripcion').val(),"descripcion":$('#descripcion').val(), "valor":valor_unitario, "precio":$('#precio').val(), "cantidad":$('#cantidad').val(),"fdescuento":$('#descuento_item').val(),"descuento":descuento,"subtotal":submonto2, "iva":iva_item,"total":subtotal_item2});
                             contador_item=contador_item+1;
 
@@ -743,7 +755,7 @@
            monto=parseInt(monto2);
             //var subtotal_neto = monto.replace(".", "", "gi");
             var subtotal_neto = monto;
-          // alert('monto: '+subtotal_neto + 'neto: '+neto);
+           //alert('monto: '+subtotal_neto + 'neto: '+neto);
             neto=parseInt(neto)-parseInt(subtotal_neto);
            // alert('nuevo neto: '+neto);
             iva=neto*impuesto;
