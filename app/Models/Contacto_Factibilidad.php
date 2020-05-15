@@ -3,18 +3,25 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use App\mantenedor_site;
 use App\mantenedor_tipo_cliente;
 
 class Contacto_Factibilidad extends Model
 {
+    use SoftDeletes;
+ 
+    
     protected $table = 'contacto_factibilidades';
     public $timestamps = true;
 
     protected $fillable = ['rut','dv','fecha_cotizacion','nombre','email','telefono','mensaje','ubicacion','latitud','longitud','distancia',
     'ip','tipo_formulario_id','estados_id','planes_id','mantenedor_site_id','mantenedor_tipo_cliente_id','comentarios_factibilidades_id'];
 
-    protected $appends = ['rut_completo','nombre_estado','edicion','cantidad_comentarios'];
+    protected $appends = ['rut_completo','nombre_estado','edicion','cantidad_comentarios','fecha_solicitud'];
+
+    protected $dates = ['deleted_at'];
+
 
     public function tipo_formulario()
     {
@@ -73,5 +80,13 @@ class Contacto_Factibilidad extends Model
 
     public function getCantidadComentariosAttribute(){
         return count($this->comentarios);
+    }
+
+    public function getFechaSolicitudAttribute(){
+        if($this->created_at){
+            return $this->created_at->format("d/m/Y H:i");
+        }else{
+            return null;
+        }
     }
 }

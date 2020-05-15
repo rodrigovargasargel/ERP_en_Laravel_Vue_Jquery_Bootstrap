@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\Contacto_Factibilidad;
 use App\Models\Comentario;
 
+use App\Helpers\FactibilidadExcel;
+
 class Contacto_FactibilidadController extends Controller
 {
     /**
@@ -118,7 +120,12 @@ class Contacto_FactibilidadController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $factibilidad = Contacto_Factibilidad::find($id);
+        $factibilidad->delete();
+        return response()->json([
+            'data'=>$factibilidad->toArray(),
+            'mensaje'=>'Factibilidad Eliminada'
+        ], 200);
     }
 
     /**
@@ -138,6 +145,15 @@ class Contacto_FactibilidadController extends Controller
         $comentarios = Comentario::with(['usuario','correo','correo.destinatarios'])->where('contacto_factibilidades_id',$id)->get();
         return response()->json([
             'data'=>$comentarios->toArray()
+        ], 200);
+    }
+
+    /**genera exportacion a excel */
+    public function excel($desde,$hasta){
+        $url = FactibilidadExcel::Generar($desde,$hasta);
+        return response()->json([
+            'url'=>$url,
+            'mensaje'=>'Archivo Generado Correctamente'
         ], 200);
     }
 }

@@ -14,7 +14,12 @@
                 <!-- <md-switch @click="edicion = !edicion" v-model="edicion" class="md-primary">Edición</md-switch> -->
                 
             </div>
-            <div class="md-layout-item"></div>
+            <div class="md-layout-item">
+                <date-picker placeholder="Rango Fechas Excel"  v-model="fechas_excel" :first-day-of-week="0" format="DD-MM-YYYY" :default-value="moment().format('YYYY-MM-DD')" valueType="YYYY-MM-DD" range></date-picker>
+                <md-button class=" md-icon-button btn-verde" @click="generarExcel()">
+                    <md-icon class="iconoblanco">description</md-icon>
+                </md-button>
+            </div>
             <div class="md-layout-item">
                 <input placeholder="Buscar..." v-model="search" @input="searchOnTable" class="form-control"/>
             </div>
@@ -45,8 +50,8 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="(item, index) in searched" :key="item.id" tabindex="0" v-bind:class="[{ 'instalado': item.estados_id == 4 },{'cerrado_negativo':item.estados_id == 7},
-                    {'instalacion_pendiente':item.estados_id == 5}]">
+                    <tr v-for="(item, index) in searched" :key="item.id" tabindex="0" v-bind:class="[{ 'verde': item.estados_id == 4 },{'plomo': item.estados_id == 2 || item.estados_id == 6 || item.estados_id == 7},
+                    {'naranjo':item.estados_id == 3 ||item.estados_id == 5},{'azul':item.estados_id==1}]">
                         <td v-for="cabecera in cabeceras" :key="cabecera.titulo" class="text-center" v-bind:class="[{'hidden':!cabecera.visible}]">
                             <!-- campos no modificables -->
                             <span v-if="cabecera.tipo == 'no_modificable'">
@@ -103,6 +108,10 @@
                                     </md-button> -->
 
                                     <md-switch v-if="cabecera.tipo == 'editar'" v-model="item.edicion" class="md-primary"></md-switch>
+
+                                    <md-button v-if="cabecera.tipo == 'eliminar'" @click="eliminar(item)" class="md-icon-button">
+                                        <md-icon class="iconorojo">delete</md-icon>
+                                    </md-button>
                                 </span>
 
                             </span>
@@ -127,9 +136,9 @@
 
                                     <md-switch v-if="cabecera.tipo == 'editar'" v-model="item.edicion" class="md-primary"></md-switch>
 
-                                    <md-button v-if="cabecera.tipo == 'guardar'" @click="guardar(item,index)" class="md-icon-button md-primary">
+                                    <md-button v-if="cabecera.tipo == 'guardar'" @click="guardar(item,index)" class="md-icon-button btn-verde">
                                         <!-- <md-icon v-bind:class="[{ 'iconoblanco': item.estados_id == 7 }]">save</md-icon> -->
-                                        <md-icon v-bind:class="[]">save</md-icon>
+                                        <md-icon class="iconoblanco">save</md-icon>
                                     </md-button>
 
                                     <md-button v-if="cabecera.tipo == 'ver'" @click="ver(item)" class="md-icon-button md-primary">
@@ -208,7 +217,7 @@ const toLower = text => {
   const buscar = (items, term) => {
     if (term) {
       return items.filter(
-          item => toLower(item.nombre).includes(toLower(term)) || toLower(item.email).includes(toLower(term)) || toLower(item.distancia?item.distancia:"").includes(toLower(term)) || toLower(item.ubicacion?item.ubicacion:"").includes(toLower(term)) || toLower(item.rut_completo).includes(toLower(term)) || toLower(item.estado?item.estado.estado:"").includes(toLower(term))
+          item => toLower(item.id).includes(toLower(term)) || toLower(item.fecha_solicitud?item.fecha_solicitud:"").includes(toLower(term)) ||toLower(item.nombre).includes(toLower(term)) || toLower(item.email).includes(toLower(term)) || toLower(item.distancia?item.distancia:"").includes(toLower(term)) || toLower(item.ubicacion?item.ubicacion:"").includes(toLower(term)) || toLower(item.rut_completo).includes(toLower(term)) || toLower(item.estado?item.estado.estado:"").includes(toLower(term))
           || toLower(item.torre?item.torre.nombre:"").includes(toLower(term)) || toLower(item.plan?item.plan.nombre:"").includes(toLower(term))
         )
     }
@@ -240,6 +249,7 @@ export default {
             {titulo: 'Comentarios',tipo:'comentario',ancho:'chico',visible:true,ocultable:false},
             {titulo: 'Editar',tipo:'editar',ancho:'chico',visible:true,ocultable:false},
             {titulo:'Guardar',tipo:'guardar',ancho:'chico',visible:true,ocultable:false},
+            {titulo:'Eliminar',tipo:'eliminar',ancho:'chico',visible:true,ocultable:false},
             // {titulo:'Ver',tipo:'ver',ancho:'chico'}
         ],
         factibilidades:[],
@@ -251,7 +261,8 @@ export default {
         searched:[],
         edicion:false,
         progreso_1:true,
-        progreso_2:false
+        progreso_2:false,
+        fechas_excel:''
     }),
     mounted(){
         this.cargarTipoClientes();
@@ -436,6 +447,59 @@ export default {
             
         },
 
+        async generarExcel(){
+            this.progreso_2 = true;
+            console.log('fechas excel',this.fechas_excel);
+            await this.axios.get(`/contacto_factibilidades/excel/${this.fechas_excel[0]}/${this.fechas_excel[1]}`).then(async(res)=>{
+                
+                // console.log('excel',res);
+                window.location.href = res.data.url;
+                this.progreso_2 = false;
+            }).catch((error)=>{
+                console.log('error',error);
+                this.progreso_2 = false;
+            });
+        },
+
+        async eliminar(item){
+            // Use sweetalert2
+            this.$swal({
+                title: `¿Eliminar Solicitud N° ${item.id}?`,
+                // text: `Esta seguro de eliminar la factibilidad N° ${item.id}`,
+                type: "warning",
+                icon:"warning",
+                showCancelButton: true,
+                confirmButtonColor: "#e04924",
+                confirmButtonText: "Eliminar",
+                cancelButtonText:"Cancelar",
+                width:"500px",
+                closeOnConfirm: true
+            }).then(async (resultado) => {
+                console.log('resultado',resultado);
+                if (resultado.value) {
+                    await this.axios.delete(`/contacto_factibilidad/${item.id}`).then((res)=>{
+                        this.cargarFactibilidades();
+                        this.$swal({
+                            title: `Factibilidad N° ${item.id} Eliminada`,
+                            icon:"success",
+                            showCancelButton: false,
+                            confirmButtonColor: "#4CAF50",
+                            confirmButtonText: "OK",
+                            width:"500px",
+                            closeOnConfirm: true
+                        })
+                    }).catch((error)=>{
+                        console.log('error',error);
+                    })
+                    // this.$swal.fire(
+                    // 'Deleted!',
+                    // 'Your file has been deleted.',
+                    // 'success'
+                    // );
+                }
+            });
+        },
+
         formatearFecha(fecha){
             return this.moment(fecha).format('DD/MM/YYYY HH:mm');
         }
@@ -471,6 +535,9 @@ export default {
 }
 </script>
 <style>
+body{
+    color:#000;
+}
 .md-table-cell-container{
     padding: 6px 6px;
 }
@@ -603,24 +670,48 @@ a {
 }
 
 /**colores de acuerdo al estado de una solicitud */
-.instalado{
+.verde{
     background-color: #C8E6C9 !important;
 }
-.instalacion_pendiente{
+.naranjo{
     background-color: #FFCC80 !important;
 }
-.cerrado_negativo{
+.plomo{
     background-color: #B0BEC5 !important;
     /* color: #f2f2f2; */
 }
+.azul{
+    background-color: #90CAF9 !important;
+    /* color: #f2f2f2; */
+}
+/**colores de acuerdo al estado de una solicitud */
+
 .iconoblanco {
     color: #fff !important;
+}
+
+.iconorojo {
+    color: #e04924 !important;
+}
+
+.iconoverde {
+    color: #43A047 !important;
 }
 
 /**color badge comentario */
 .md-badge.md-theme-default {
     color: #fff;
     background-color: #43A047;
+}
+
+.btn-verde{
+    color: #fff !important;
+    background-color: #43A047 !important;
+}
+
+.btn-rojo{
+    color: #fff !important;
+    background-color: #e04924 !important;
 }
 
 /**clase ocultar */
