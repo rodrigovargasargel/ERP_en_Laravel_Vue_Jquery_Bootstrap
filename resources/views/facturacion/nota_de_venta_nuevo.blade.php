@@ -539,7 +539,7 @@
                             $('#total').html(new Intl.NumberFormat("de-DE").format(total));
 
                             $("#tabla_detalle").append("<tr id='tr-"+$('#descripcion').val()+"'><td>&nbsp;</td><td>"+$('#descripcion').val()+"</td><td>"+ $('select[name="moneda"] option:selected').text()+""+$('#precio').val()+"</td><td>"+$('#cantidad').val()+"</td><td>"+new Intl.NumberFormat("de-DE").format(Math.round(submonto))+"</td><td>"+new Intl.NumberFormat("de-DE").format(Math.round(descuento))+"</td><td >"+new Intl.NumberFormat("de-DE").format(Math.round(submonto2))+"</td><td><a href='#' id='"+contador_item+"'  name='"+submonto2+"' onclick='elimina_item(this)'><i class='fa fa-trash'></i></a></td></tr>")
-                            detalle.push({"contador":contador_item,"codigo":$('#descripcion').val(),"descripcion":$('#descripcion').val(), "valor":valor_unitario, "precio":$('#precio').val(), "cantidad":$('#cantidad').val(),"fdescuento":$('#descuento_item').val(),"descuento":descuento,"subtotal":submonto2, "iva":iva_item,"total":subtotal_item2});
+                            detalle.push({"contador":contador_item,"codigo":$('#descripcion').val(),"descripcion":$('#descripcion').val(), "valor":valor_unitario, "precio":$('#precio').val(), "cantidad":$('#cantidad').val(),"fdescuento":$('#descuento_item').val(),"descuento":descuento,"subtotal":submonto2, "iva":iva_item,"total":total_item});
                             contador_item=contador_item+1;
 
                             $('#myModal2').modal('toggle');
