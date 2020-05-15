@@ -135,8 +135,8 @@ class facturaController extends Controller
                         foreach($Detalles->detalle as $Detalle) {
 
                             $sql_detalle = new factura_detalle();
-                            $iva=($Detalle['total']*0.19);
-                            $total_con_iva=$Detalle['total']+$iva;
+                            //$iva=($Detalle['total']*0.19);
+                            $total_con_iva=$Detalle['total'];
                             $sql_detalle->FacturaId=$sql->id;
                             $sql_detalle->Concepto=$Detalle["concepto"];
                             if(($Detalle["valor"]==null) || ($Detalle["valor"]=="")) // este if es necesario xq aun emiten notas desde el erp antiguo, y desde ahi valor es mulo y poner el valor en el precio (11/4/2020)
