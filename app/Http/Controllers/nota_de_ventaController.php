@@ -24,10 +24,23 @@ class nota_de_ventaController extends Controller
         $date = Carbon::now();
         $endDate = $date->subdays(15); //resto 61 dias a la fecha actual
         $sesenta_dias_antes=$endDate->toDateString();
+        $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
+        //$tipo_pago= mantenedor_tipo_pago::query()->get();
         $consulta = nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('hes')->with('factura')->where('fecha','>=',$sesenta_dias_antes)->orderBy('id', 'desc')->get();
 
         //  dd($consulta[0]);
-        return view('facturacion.nota_de_venta', ['consulta' => $consulta]);
+        return view('facturacion.nota_de_venta', ['consulta' => $consulta,'clientes'=>$clientes]);
+
+    }
+
+    public function lista_filtro(Request $request){
+
+        $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
+        //$facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->->orderBy('Id','Desc')->get();
+        $consulta = nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('hes')->with('factura')->where('rut','=',$request->cliente)->orderBy('id', 'desc')->get();
+
+
+        return view('facturacion.nota_de_venta', ['consulta' => $consulta,'clientes'=>$clientes]);
 
     }
 
@@ -69,7 +82,7 @@ class nota_de_ventaController extends Controller
                     if (isset($request->detalle[0]['detalle'][$i]['descripcion'])) {
                         DB::table('nota_venta_detalle')->insertGetId(
 
-                            ['nota_venta_id' => $id_nota, 'concepto' => $request->detalle[0]['detalle'][$i]['descripcion'], 'valor' => $request->detalle[0]['detalle'][$i]['valor'], 'cantidad' => $request->detalle[0]['detalle'][$i]['cantidad'], 'precio' => $request->detalle[0]['detalle'][$i]['precio'], 'fdescuento' => $request->detalle[0]['detalle'][$i]['fdescuento'], 'descuento' => $request->detalle[0]['detalle'][$i]['descuento'], 'subtotal' => $request->detalle[0]['detalle'][$i]['subtotal'], 'iva' => $request->detalle[0]['detalle'][$i]['iva'], 'total' => $request->detalle[0]['detalle'][$i]['total']]
+                            ['nota_venta_id' => $id_nota, 'concepto' => $request->detalle[0]['detalle'][$i]['descripcion'], 'valor' => $request->detalle[0]['detalle'][$i]['valor'], 'cantidad' => $request->detalle[0]['detalle'][$i]['cantidad'], 'precio' => $request->detalle[0]['detalle'][$i]['precio'], 'fdescuento' => $request->detalle[0]['detalle'][$i]['fdescuento'], 'descuento' => $request->detalle[0]['detalle'][$i]['descuento'], 'subtotal' => $request->detalle[0]['detalle'][$i]['subtotal'], 'iva' => $request->detalle[0]['detalle'][$i]['iva'], 'total' => $request->detalle[0]['detalle'][$i]['total'], 'servicio_id'=>$request->detalle[0]['detalle'][$i]['servicio_id']]
                         );
                     }
                 }

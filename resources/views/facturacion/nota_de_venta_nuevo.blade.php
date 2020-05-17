@@ -167,20 +167,20 @@
                                 <div class="modal-dialog">
                                     <div class="modal-content animated  bounceInRight">
                                         <div class="modal-header">
-                                            <h3>Agregar Servicios a la Nota de Venta</h3>
+                                            <h3><i class="fa fa-podcast"> </i> Agregar Servicios a la Nota de Venta</h3>
                                         </div>
                                         <div class="panel-bordered-primary">
 
                                             <div class="form-group"><label class="col-sm-2 control-label"></label>
-                                                <div class="col-sm-10">
-                                                    <div class="table-responsive">
+                                                <div class="col-lg-12">
+                                                    <div class="row">
                                                         <table class="table table-hover table-bordered table-striped table-hover">
                                                             <thead>
-                                                            <th>Seleccione</th>
-                                                            <th>Codigo</th>
-                                                            <th>Descripcion</th>
-                                                            <th>Valor UF</th>
-                                                            <th>% Descuento</th>
+                                                            <th class="col-lg-2">Seleccione</th>
+                                                            <th class="col-lg-2">Codigo</th>
+                                                            <th class="col-lg-4">Descripcion</th>
+                                                            <th class="col-lg-2">Valor UF</th>
+                                                            <th class="col-lg-2" width="30px">% Desc.</th>
 
                                                             </thead>
                                                             <tbody id="tabla_servicios">
@@ -203,47 +203,50 @@
                             <!-- ***********************MODAL 2 AGREGAR ITEMS **********************************-->
                             <div class="modal inmodal " id="myModal2" tabindex="-1" role="dialog" aria-hidden="true">
                                 <div class="modal-dialog">
-                                    <div class="modal-content animated  bounceInRight">
+                                    <div class="modal-content animated bounceIn">
                                         <div class="modal-header">
-                                            <h3>Agregar Item a la Nota de Venta</h3>
+                                            <h3> <i class="glyphicon glyphicon-list-alt"> </i> Agregar Item a la Nota de Venta</h3>
                                         </div>
-                                        <div class="row">
+
                                             <div class="modal-body">
-                                               <div class="col-lg-10" id="form_items" >
-                                                                    <div class="form-group">
-                                                                        <label id="lb_descripcion">Descripcion</label>
-                                                                        <input type="text" name="descripcion" id="descripcion" class="form-control" value="{{old('descripcion')}}">
-                                                                    </div>
-                                                                    <div class="form-group">
-                                                                        <label id="lb_precio">Precio</label>
-                                                                        <input type="number" name="precio" id="precio" class="form-control" value="{{old('precio')}}" onkeyup="calcula_subtotal()">
-                                                                        <input type="hidden" name="precio_pesos" id="precio_pesos" class="form-control" >
-                                                                    </div>
-                                                                    <div class="form-group">
-                                                                        <label id="lb_cantidad">Cantidad</label>
-                                                                        <input type="number" name="cantidad" id="cantidad" class="form-control" value="1">
-                                                                    </div>
-                                                                    <div class="form-group">
-                                                                        <label>Descuento %</label>
-                                                                        <input type="number" name="descuento_item" id="descuento_item" class="form-control" value="0" min="1" max="100">
-                                                                    </div>
-                                                                    <div class="form-group">
-                                                                        <label>Moneda</label>
+                                               <div class="col-lg-12" id="form_items" >
+                                                   <div class="row">
+                                                       <div class="panel-bordered-primary">
+                                                                        <div class="form-group">
+                                                                            <label id="lb_descripcion">Descripcion</label>
+                                                                            <input type="text" name="descripcion" id="descripcion" class="form-control" value="{{old('descripcion')}}">
+                                                                        </div>
+                                                                        <div class="form-group">
+                                                                            <label id="lb_precio">Precio</label>
+                                                                            <input type="number" name="precio" id="precio" class="form-control" value="{{old('precio')}}" onkeyup="calcula_subtotal()">
+                                                                            <input type="hidden" name="precio_pesos" id="precio_pesos" class="form-control" >
+                                                                        </div>
+                                                                        <div class="form-group">
+                                                                            <label id="lb_cantidad">Cantidad</label>
+                                                                            <input type="number" name="cantidad" id="cantidad" class="form-control" value="1">
+                                                                        </div>
+                                                                        <div class="form-group">
+                                                                            <label>Descuento %</label>
+                                                                            <input type="number" name="descuento_item" id="descuento_item" class="form-control" value="0" min="1" max="100">
+                                                                        </div>
+                                                                        <div class="form-group">
+                                                                            <label>Moneda</label>
 
-                                                                        <select class="form-control" name="moneda_item" id="moneda_item">
-                                                                            <option value="1">Pesos</option>
-                                                                            <option value="2">UF</option>
-                                                                        </select>
+                                                                            <select class="form-control" name="moneda_item" id="moneda_item">
+                                                                                <option value="1">Pesos</option>
+                                                                                <option value="2">UF</option>
+                                                                            </select>
 
-                                                                    </div>
-                                                                    <div class="form-group">
-                                                                        <label>Sub Total</label>
-                                                                        <input type="text" name="sub_total_item" id="sub_total_item" class="form-control" value="{{old('sub_total_item')}}" readonly>
-                                                                    </div>
-                                               </div>
+                                                                        </div>
+                                                                        <div class="form-group">
+                                                                            <label>Sub Total</label>
+                                                                            <input type="text" name="sub_total_item" id="sub_total_item" class="form-control" value="{{old('sub_total_item')}}" readonly>
+                                                                        </div>
+                                                       </div>
+                                                     </div>
 
-                                            </div>
-                                        </div>
+                                                </div>
+                                             </div>
                                         <div class="row">
                                             <div class=" modal-footer">
                                                 <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
@@ -347,8 +350,8 @@
 
                     for(var i=0; i<data.servicios.length; i++){
                         // console.log('servicios2: '+data.servicios);
-                        $("#tabla_servicios").append("<tr><td><input type='checkbox' class='js-switch_3' name='check[]'  contador='' id='check-" + data.servicios[i].Id + "-" + data.servicios[i].Codigo + "-"+ data.servicios[i].mantenedor_servicios.servicio+ "' precio='"+ data.servicios[i].Valor + "' onchange='check_servicio(this)'  ></td><td>" + data.servicios[i].Codigo + " </td><td>" + data.servicios[i].mantenedor_servicios.servicio + "</td><td>"+ data.servicios[i].Valor + "</td><td><input type='number' size='5' value='0' name='descuento[]'  id='descuento-" + data.servicios[i].Id + "' > </td></tr>");
-                        $("#tabla_servicios").append(" ");
+                        $("#tabla_servicios").append("<tr><td><input type='checkbox' class='js-switch_3' name='check[]'  contador='' id='check-" + data.servicios[i].Id + "-" + data.servicios[i].Codigo + "-"+ data.servicios[i].mantenedor_servicios.servicio+ "' precio='"+ data.servicios[i].Valor + "' onchange='check_servicio(this)'  ></td><td>" + data.servicios[i].Codigo + " </td><td><textarea  cols='30' rows='4'  name='concepto[]'  id='concepto-" + data.servicios[i].Id + "' >"+data.servicios[i].mantenedor_servicios.servicio +" "+data.servicios[i].Descripcion+"</textarea></td><td>"+ data.servicios[i].Valor + "</td><td><input type='number' style='width: 50px;' size='5' value='0' name='descuento[]'  id='descuento-" + data.servicios[i].Id + "' > </td></tr>");
+                        $("#tabla_servicios").append(" ");data.servicios[i].mantenedor_servicios.servicio
                     }
 
                     var elems = Array.prototype.slice.call(document.querySelectorAll('.js-switch_3'));
@@ -381,7 +384,8 @@
             var montodescuento=0;
             var registro=checkid.split('-');
             var descuento=$('#descuento-'+registro[1]).val();
-            var concepto=registro[4] //el descriptor del servicio
+            var concepto=$('#concepto-'+registro[1]).val(); //el descriptor del servicio
+            var servicio_id=registro[1];
             console.log('contador check item: '+contador_check_item);
              //****************************aqui seteo la global monto_descuento as interger
             //var factdescuento=1/descuento;
@@ -423,15 +427,14 @@
                         $('#iva').html(new Intl.NumberFormat("de-DE").format(iva));
                         $('#total').html(new Intl.NumberFormat("de-DE").format(total));
 
-                        $("#tabla_detalle").append("<tr id='tr-"+registro[1]+"'><td>"+registro[2]+"-"+registro[3]+"</td><td>"+concepto+"</td><td>UF "+preciouf+"</td><td>"+1+"</td><td>"+new Intl.NumberFormat("de-DE").format(Math.round(submonto2))+"</td><td>"+new Intl.NumberFormat("de-DE").format(Math.round(montodescuento))+"</td><td id='td-"+registro[1]+"' >"+new Intl.NumberFormat("de-DE").format(Math.round(submonto))+"</td></tr>")
+                        $("#tabla_detalle").append("<tr id='tr-"+registro[1]+"'><td>"+registro[2]+"-"+registro[3]+"</td><td>"+concepto+"</td><td align='right'>UF "+preciouf+"</td><td align='right'>"+1+"</td><td align='right'>"+new Intl.NumberFormat("de-DE").format(Math.round(submonto2))+"</td><td align='right'>"+new Intl.NumberFormat("de-DE").format(Math.round(montodescuento))+"</td><td id='td-"+registro[1]+"' align='right'>"+new Intl.NumberFormat("de-DE").format(Math.round(submonto))+"</td></tr>")
                         //detalle.push({"codigo":registro[2]+"-"+registro[3],"descripcion":checkid, "precio":preciouf});
-                        detalle.push({"contador":registro[1],"codigo":registro[2]+"-"+registro[3],"descripcion":concepto, "valor":preciopesos, "precio":preciopesos, "cantidad":1,"fdescuento":descuento,"descuento":monto_descuento,"subtotal":submonto, "iva":iva_item,"total":subtotal_item});
+                        detalle.push({"contador":registro[1],"codigo":registro[2]+"-"+registro[3],"descripcion":concepto, "valor":preciopesos, "precio":preciopesos, "cantidad":1,"fdescuento":descuento,"descuento":monto_descuento,"subtotal":submonto, "iva":iva_item,"total":subtotal_item, "servicio_id":servicio_id});
                         $(e).attr('contador',contador_item);
                         contador_item=contador_item+1;
                     }
                     else{
-                        // alert('deseleccionado');
-                        //contador_item=contador_item-1;
+
                         $('#descuento-'+registro[1]).removeAttr("readonly");
                         var montodescuento= monto_descuento;
 
@@ -443,7 +446,7 @@
                         iva=Math.round(iva);
                         total=parseFloat(neto)+parseFloat(iva);
                         total=Math.round(total);
-                       //console.log('neto:'+neto)
+
                         $('#neto').html(new Intl.NumberFormat("de-DE").format(neto));
                         $('#iva').html(new Intl.NumberFormat("de-DE").format(iva));
                         $('#total').html(new Intl.NumberFormat("de-DE").format(total));
@@ -467,6 +470,7 @@
         //**************************** agregar item ****************************************
 
         $('#btn_agregar_item').on('click', function (e) {
+            var label="$";
             //alert('iTEM')
             if ($('#descripcion').val()!=""){
                 $('#descripcion').css('border-color','#000000');
@@ -488,6 +492,7 @@
                                 var valor_unitario=$('#precio').val();
                                 var subtotal_item=$('#sub_total_item').val();
                                // var redondeo=Math.round(subtotal_item);
+                                 label="$";
                                 var subtotal_item2 = subtotal_item.replace(".", "", "gi");
                                 var subtotal_item2 = subtotal_item2.replace(",", ".", "gi"); //formato necesario para que entre en la bd
                             }
@@ -495,6 +500,7 @@
 
                                 var submonto = ($('#precio_pesos').val() * $('#cantidad').val());
                                 var valor_unitario=$('#precio_pesos').val();
+                                 label="UF";
                                //var subtotal_item=$('#sub_total_item').val();
 
                                 var subtotal_item=parseFloat($('#sub_total_item').val());
@@ -538,8 +544,8 @@
                             $('#iva').html(new Intl.NumberFormat("de-DE").format(iva));
                             $('#total').html(new Intl.NumberFormat("de-DE").format(total));
 
-                            $("#tabla_detalle").append("<tr id='tr-"+$('#descripcion').val()+"'><td>&nbsp;</td><td>"+$('#descripcion').val()+"</td><td>"+ $('select[name="moneda"] option:selected').text()+""+$('#precio').val()+"</td><td>"+$('#cantidad').val()+"</td><td>"+new Intl.NumberFormat("de-DE").format(Math.round(submonto))+"</td><td>"+new Intl.NumberFormat("de-DE").format(Math.round(descuento))+"</td><td >"+new Intl.NumberFormat("de-DE").format(Math.round(submonto2))+"</td><td><a href='#' id='"+contador_item+"'  name='"+submonto2+"' onclick='elimina_item(this)'><i class='fa fa-trash'></i></a></td></tr>")
-                            detalle.push({"contador":contador_item,"codigo":$('#descripcion').val(),"descripcion":$('#descripcion').val(), "valor":valor_unitario, "precio":$('#precio').val(), "cantidad":$('#cantidad').val(),"fdescuento":$('#descuento_item').val(),"descuento":descuento,"subtotal":submonto2, "iva":iva_item,"total":total_item});
+                            $("#tabla_detalle").append("<tr id='tr-"+$('#descripcion').val()+"'><td>&nbsp;</td><td>"+$('#descripcion').val()+"</td><td align='right'>"+ label+" "+$('#precio').val()+"</td><td align='right'>"+$('#cantidad').val()+"</td><td align='right'>"+new Intl.NumberFormat("de-DE").format(Math.round(submonto))+"</td><td align='right'>"+new Intl.NumberFormat("de-DE").format(Math.round(descuento))+"</td><td align='right' >"+new Intl.NumberFormat("de-DE").format(Math.round(submonto2))+"</td><td><a href='#' id='"+contador_item+"'  name='"+submonto2+"' onclick='elimina_item(this)'><i class='fa fa-trash'></i></a></td></tr>")
+                            detalle.push({"contador":contador_item,"codigo":$('#descripcion').val(),"descripcion":$('#descripcion').val(), "valor":valor_unitario, "precio":$('#precio').val(), "cantidad":$('#cantidad').val(),"fdescuento":$('#descuento_item').val(),"descuento":descuento,"subtotal":submonto2, "iva":iva_item,"total":total_item,"servicio_id":null});
                             contador_item=contador_item+1;
 
                             $('#myModal2').modal('toggle');
