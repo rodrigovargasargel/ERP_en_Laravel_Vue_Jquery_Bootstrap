@@ -5,7 +5,9 @@
         "This file is @generated automatically"
     ],
 
+
     "content-hash": "df6b58e6aeb1380af37b06083bebcc07",
+
 
     "packages": [
         {
@@ -52,7 +54,7 @@
             "time": "2019-09-12T20:33:32+00:00"
         },
         {
-<<<<<<< HEAD
+
             "name": "aws/aws-sdk-php",
             "version": "3.134.6",
             "source": {
@@ -97,7 +99,51 @@
                 "ext-curl": "To send requests using cURL",
                 "ext-openssl": "Allows working with CloudFront private distributions and verifying received SNS messages",
                 "ext-sockets": "To use client-side monitoring"
-=======
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+
+                    "dev-master": "3.1.x-dev"
+
+                }
+            },
+            "autoload": {
+                "psr-4": {
+
+                    "Aws\\": "src/"
+                },
+                "files": [
+                    "src/functions.php"
+                ]
+
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "Apache-2.0"
+            ],
+            "authors": [
+                {
+
+                    "name": "Amazon Web Services",
+                    "homepage": "http://aws.amazon.com"
+                }
+            ],
+            "description": "AWS SDK for PHP - Use Amazon Web Services in your PHP project",
+            "homepage": "http://aws.amazon.com/sdkforphp",
+            "keywords": [
+                "amazon",
+                "aws",
+                "cloud",
+                "dynamodb",
+                "ec2",
+                "glacier",
+                "s3",
+                "sdk"
+            ],
+            "time": "2020-04-08T18:27:07+00:00"
+
+        },
+        {
             "name": "box/spout",
             "version": "v3.1.0",
             "source": {
@@ -123,30 +169,17 @@
             "suggest": {
                 "ext-iconv": "To handle non UTF-8 CSV files (if \"php-intl\" is not already installed or is too limited)",
                 "ext-intl": "To handle non UTF-8 CSV files (if \"iconv\" is not already installed)"
->>>>>>> 44466c91ea02e28fda643d9f482de6b4b3a7c5cc
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-<<<<<<< HEAD
-                    "dev-master": "3.0-dev"
-=======
                     "dev-master": "3.1.x-dev"
->>>>>>> 44466c91ea02e28fda643d9f482de6b4b3a7c5cc
                 }
             },
             "autoload": {
                 "psr-4": {
-<<<<<<< HEAD
-                    "Aws\\": "src/"
-                },
-                "files": [
-                    "src/functions.php"
-                ]
-=======
                     "Box\\Spout\\": "src/Spout"
                 }
->>>>>>> 44466c91ea02e28fda643d9f482de6b4b3a7c5cc
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
@@ -154,25 +187,6 @@
             ],
             "authors": [
                 {
-<<<<<<< HEAD
-                    "name": "Amazon Web Services",
-                    "homepage": "http://aws.amazon.com"
-                }
-            ],
-            "description": "AWS SDK for PHP - Use Amazon Web Services in your PHP project",
-            "homepage": "http://aws.amazon.com/sdkforphp",
-            "keywords": [
-                "amazon",
-                "aws",
-                "cloud",
-                "dynamodb",
-                "ec2",
-                "glacier",
-                "s3",
-                "sdk"
-            ],
-            "time": "2020-04-08T18:27:07+00:00"
-=======
                     "name": "Adrien Loison",
                     "email": "adrien@box.com"
                 }
@@ -197,7 +211,6 @@
                 "xlsx"
             ],
             "time": "2019-12-02T21:21:41+00:00"
->>>>>>> 44466c91ea02e28fda643d9f482de6b4b3a7c5cc
         },
         {
             "name": "dnoegel/php-xdg-base-dir",
@@ -5649,5 +5662,6 @@
     "platform": {
         "php": "^7.2"
     },
-    "platform-dev": []
+    "platform-dev": [],
+    "plugin-api-version": "1.1.0"
 }
