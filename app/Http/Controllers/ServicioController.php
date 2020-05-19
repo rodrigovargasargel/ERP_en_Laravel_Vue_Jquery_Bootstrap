@@ -153,7 +153,6 @@ class ServicioController extends Controller
         $request->request->add(['FacturarSinInstalacion' => 0]);
         $request->request->add(['FechaFacturacion' => $fechita]);
         $request->request->add(['FechaUltimoCobro' => $fechita]);
-        $request->request->add(['FechaComprometidaInstalacion' => $fechita]);
         !isset($request->Descuento) ? $request->request->add(['Descuento' => 0]) : $codigo = $codigo;
 
         if ($request->TipoFactura == 25 || $request->TipoFactura == 26){
@@ -277,7 +276,7 @@ class ServicioController extends Controller
         if (isset($emilios->correo_usuarios)){
             $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
 
-            $cc = '';
+            $cc = 'teledatadte@teledata.cl';
             if (isset($model->IdUsuarioAsignado) && ($model->IdUsuarioAsignado != "")) {
                 $asignado = User::where('id', $model->IdUsuarioAsignado)->first();
                 $cc = $asignado->email;
