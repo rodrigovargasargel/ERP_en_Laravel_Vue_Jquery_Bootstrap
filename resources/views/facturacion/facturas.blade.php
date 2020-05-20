@@ -14,7 +14,7 @@
             <h2><img src="{!! asset('img/logo_ico.png') !!}"> Teledata ERP</h2>
             <ol class="breadcrumb">
                 <li>
-                    <a href="index.html">Home</a>
+                    <a href="index.html">{{ url('/') }}</a>
                 </li>
                 <li>
                     <a>Facturacion</a>

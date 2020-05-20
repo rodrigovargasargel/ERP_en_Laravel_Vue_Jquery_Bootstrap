@@ -70,7 +70,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/logs/eventos', 'LogEventoController@show');
 
         Route::get('/main', 'HomeController@index')->name("main");
-        Route::get('/minor', 'HomeController@minor')->name("minor");
+        Route::get('/minor', 'HomeController@index')->name("minor");
 
         Route::get('/home', 'HomeController@index')->name('home');
 

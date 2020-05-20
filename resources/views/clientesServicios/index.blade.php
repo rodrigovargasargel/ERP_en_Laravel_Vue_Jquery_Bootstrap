@@ -8,7 +8,7 @@
 				</div>
 				<br>
 				<ol class="breadcrumb">
-					<li><a href="#">Inicio</a></li>
+					<li><a href="{{ url('/') }}">Inicio</a></li>
 					<li class="active">Servicios del Clientes</li>
 				</ol>
 				<div id="page-content">
