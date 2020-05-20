@@ -2,6 +2,12 @@
 @extends('layouts.app')
 
 @section('content')
+        <?php
+        $porc_activo=($servicios->count()/$tservicios)*100;
+        $porc_nuevos=($servicios_nuevos->count()/$servicios->count())*100;
+        $porc_cc=($servicios_corte->count()/$servicios->count())*100;
+        $porc_fin=($servicios_fin->count()/$servicios->count())*100;
+        ?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -35,20 +41,133 @@
         </div>
     </div>
 </div>
-<h3>Bienvenid@ {{@Auth::user()->nombre}}</h3>
+<h3><img src="{!! asset('img/logo_ico.png') !!}">  DASHBOARD - {{@Auth::user()->nombre}}</h3>
+<hr>
+
+<div class="row">
+    <div class="col-lg-3">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <span class="label label-success pull-right">2020</span>
+                <h5>Servicios Activos</h5>
+            </div>
+            <div class="ibox-content">
+                <h1 class="no-margins">{{$servicios->count()}}</h1>
+                <div class="stat-percent font-bold text-success">{{number_format($porc_activo,0,',','.')}}% <i class="fa fa-bolt"></i></div>
+                <small>Total Activos</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+
+                <h5>Servicios Nuevos</h5>
+                <li class="dropdown">
+                    <a class="dropdown-toggle count-info" data-toggle="dropdown" href="#">
+                        <span class="label label-info pull-right">2020</span>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-messages">
+                        <li>
+                            <div class="dropdown-messages-box ">
+                                @foreach($servicios_nuevos as $nuevo)
+                                    <div>
+                                        <small class="pull-right">{{$nuevo->FechaInstalacion}}</small>
+                                        <strong>-{{$nuevo->clientes->nombre}}</strong> <br>
+                                        <small class="text-muted"></small>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </li>
+
+                    </ul>
+                </li>
+
+            </div>
+            <div class="ibox-content">
+                <h1 class="no-margins">{{$servicios_nuevos->count()}}</h1>
+                <div class="stat-percent font-bold text-navy">{{number_format($porc_nuevos,0,',','.')}}% <i class="fa fa-level-up"></i></div>
+                <small>Servicios nuevos 2020</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+
+                <h5>Corte Comercial</h5>
+                <li class="dropdown">
+                    <a class="dropdown-toggle count-info" data-toggle="dropdown" href="#">
+                        <span class="label label-warning pull-right">Hasta hoy</span>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-messages">
+                        <li>
+                            <div class="dropdown-messages-box ">
+                                @foreach($servicios_corte as $corte)
+                                    <div>
+                                        <small class="pull-right">{{$corte->update_at}}</small>
+                                        <strong>-{{$corte->clientes->nombre}}</strong> <br>
+                                        <small class="text-muted"></small>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </li>
+
+                    </ul>
+                </li>
+
+            </div>
+            <div class="ibox-content">
+                <h1 class="no-margins">{{$servicios_corte->count()}}</h1>
+                <div class="stat-percent font-bold text-warning">{{number_format($porc_cc,0,',','.')}}% <i class="fa fa-level-down"></i></div>
+                <small>Servicios con corte comercial</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>Fin Contrato</h5>
+
+                        <!-- *************** dropdown **********************-->
+                <li class="dropdown">
+                    <a class="dropdown-toggle count-info" data-toggle="dropdown" href="#">
+                     <span class="label label-danger pull-right">2020</span>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-messages">
+                        <li>
+                            <div class="dropdown-messages-box ">
+                                @foreach($servicios_fin as $fin)
+                                <div>
+                                    <small class="pull-right">{{$fin->FechaInicioDesactivacion}}</small>
+                                    <strong>{{$fin->clientes->nombre}}</strong><br>
+                                    <small class="text-muted"></small>
+                                </div>
+                                 @endforeach
+                            </div>
+                        </li>
+
+                    </ul>
+                </li>
+
+
+            </div>
+            <div class="ibox-content">
+                <h1 class="no-margins">{{$servicios_fin->count()}}</h1>
+                <div class="stat-percent font-bold text-danger">{{number_format($porc_fin,0,',','.')}}% <i class="fa fa-level-down"></i></div>
+                <small>Servicios con fin de contrato</small>
+            </div>
+
+
+        </div>
+    </div>
+</div>
 <!--The div element for the map -->
 <div id="map"></div>
-<!--
-<h2>Holaa tu tienes  {{$servicios->count()}} mensajes nuevos !!  </h2>
-
-<h1 class="text-info">Gracias por ver  :)</h1>
-
-<div class="ibox-content">
-
-
-</div>
-
--->
+<
 
 <script>
     // Initialize and add the map

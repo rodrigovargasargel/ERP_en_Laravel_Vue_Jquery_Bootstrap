@@ -27,10 +27,22 @@ class HomeController extends Controller
     public function index()
     {
         $_SESSION['idUsuario']=Auth::user()->id;
+        $tservicios=\App\Models\Servicio::query()->count();
         $servicios=\App\Models\Servicio::query()->with('clientes')
+            ->where('EstatusServicio','=',1)->get();
+        $servicios_nuevos=\App\Models\Servicio::query()->with('clientes')
             ->where('EstatusServicio','=',1)
-            ->where('FechaInstalacion','>=' ,'2020-05-01');
+            ->where('FechaInstalacion','>=' ,'2020-01-01')->orderBy('FechaInstalacion','desc')->get();
+
+        $servicios_corte=\App\Models\Servicio::query()->with('clientes')
+            ->where('EstatusServicio','=',3)->get();
+
+        $servicios_fin=\App\Models\Servicio::query()->with('clientes')
+            ->where('EstatusServicio','=',0)
+            ->where('FechaInicioDesactivacion','>=' ,'2020-01-01')->orderBy('FechaInicioDesactivacion', 'desc')->get();
+
+
         //dd($servicios->count());
-        return view('home', ['servicios'=>$servicios]);
+        return view('home', ['servicios'=>$servicios, 'servicios_nuevos'=>$servicios_nuevos, 'servicios_corte'=>$servicios_corte,'servicios_fin'=>$servicios_fin,'tservicios'=>$tservicios]);
     }
 }
