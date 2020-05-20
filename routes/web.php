@@ -20,9 +20,11 @@ Route::group(['middleware' => ['auth']], function () {
             return view('home');
         });
 
-        Route::post('/register', function () {
+      /*  Route::post('/register', function () {
             return view('auth.register');
-        });
+        });*/
+
+    Route::get('/','HomeController@index' )->name('home');
 
 // RUTAS PARA CLIENTES
 

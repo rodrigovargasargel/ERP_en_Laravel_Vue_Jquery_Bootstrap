@@ -413,6 +413,7 @@
 
                     if (e.checked == true) {
                         $('#descuento-'+registro[1]).attr("readonly","readonly");
+                        $('#concepto-'+registro[1]).attr("readonly","readonly");
                         neto=neto+Math.round(submonto);
                         iva=neto*impuesto;
                         iva=Math.round(iva);
@@ -436,6 +437,7 @@
                     else{
 
                         $('#descuento-'+registro[1]).removeAttr("readonly");
+                        $('#concepto-'+registro[1]).removeAttr("readonly");
                         var montodescuento= monto_descuento;
 
                         console.log('desc:'+preciopesos);

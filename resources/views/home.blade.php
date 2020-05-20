@@ -38,6 +38,18 @@
 <h3>Bienvenid@ {{@Auth::user()->nombre}}</h3>
 <!--The div element for the map -->
 <div id="map"></div>
+<!--
+<h2>Holaa tu tienes  {{$servicios->count()}} mensajes nuevos !!  </h2>
+
+<h1 class="text-info">Gracias por ver  :)</h1>
+
+<div class="ibox-content">
+
+
+</div>
+
+-->
+
 <script>
     // Initialize and add the map
     function initMap() {
