@@ -155,7 +155,6 @@ class ServicioController extends Controller
         $request->request->add(['FacturarSinInstalacion' => 0]);
         $request->request->add(['FechaFacturacion' => $fechita]);
         $request->request->add(['FechaUltimoCobro' => $fechita]);
-        $request->request->add(['FechaComprometidaInstalacion' => $fechita]);
         !isset($request->Descuento) ? $request->request->add(['Descuento' => 0]) : $codigo = $codigo;
 
         if ($request->TipoFactura == 25 || $request->TipoFactura == 26){
