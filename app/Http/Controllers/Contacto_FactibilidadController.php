@@ -97,6 +97,7 @@ class Contacto_FactibilidadController extends Controller
         $contacto->telefono = $input['telefono'];
         $contacto->latitud = $input['latitud'];
         $contacto->longitud = $input['longitud'];
+        $contacto->ubicacion = $input['ubicacion'];
         $contacto->distancia = $input['distancia'];
         $contacto->mensaje = $input['mensaje'];
         $contacto->estados_id = $input['estados_id'];
