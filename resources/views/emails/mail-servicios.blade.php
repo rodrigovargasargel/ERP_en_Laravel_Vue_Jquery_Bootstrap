@@ -85,7 +85,7 @@
     @endif
   @endif
 
-  @if ($tipo == 3)
+  @if (($tipo == 3) || ($tipo == 4))
     <h4 class="sub-titulo">Fecha de Instalación: <span class="parrafo">{{ $servicio->FechaInstalacion }}</span></h4>
     <h4 class="sub-titulo">Instalado Por: <span class="parrafo">{{ @$servicio->tecnico_instalador->nombre }}</span></h4>
     @if (( $servicio->IdServicio == 1 ) || ( $servicio->IdServicio == 2 ))

@@ -184,7 +184,7 @@
                         }
                     }
                 ],
-                language: {url: 'json/lenguaje_tata_table.json'},
+                "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
             });
         });
         

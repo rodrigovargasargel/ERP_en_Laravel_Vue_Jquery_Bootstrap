@@ -29,9 +29,17 @@ class Servicio extends Model
     public function getPlanNombreAttribute()
     {
         if ($this->IdServicio == 1) {
-            return @$this->arriendo_equipos->planes->nombre." ( ".@$this->arriendo_equipos->planes->velocidad_subida."x".@$this->arriendo_equipos->planes->velocidad_bajada." )" ;
+            if (isset($this->arriendo_equipos->planes->nombre)) {
+                return @$this->arriendo_equipos->planes->nombre." ( ".@$this->arriendo_equipos->planes->velocidad_subida."x".@$this->arriendo_equipos->planes->velocidad_bajada." )" ;
+            } else {
+                return @$this->arriendo_equipos->Plan." ( ".@$this->arriendo_equipos->Velocidad." )" ;
+            }
         } elseif ($this->IdServicio == 2) {
-            return @$this->servicio_internet->planes->nombre." ( ".@$this->servicio_internet->planes->velocidad_subida."x".@$this->servicio_internet->planes->velocidad_bajada." )";
+            if (isset($this->servicio_internet->planes->nombre)) {
+                return @$this->servicio_internet->planes->nombre." ( ".@$this->servicio_internet->planes->velocidad_subida."x".@$this->servicio_internet->planes->velocidad_bajada." )";
+            } else {
+                return @$this->servicio_internet->Plan." ( ".@$this->servicio_internet->Velocidad." )" ;
+            }
         } else {
             return null;
         }

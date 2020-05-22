@@ -12,11 +12,11 @@
 			<option value="">Seleccione...</option>
 			@if (isset($servicio->Id))
 				@foreach ($planes as $row )
-	                <option value="{{$row->id}}" {{ $servicio->plan_id == $row->id ? 'selected' : '' }}>{{$row->nombre.'-'.$row->velocidad_subida.'x'.$row->velocidad_bajada.'- $'.$row->valor_referencia.' '.$row->tipo_moneda}}</option>
+	                <option value="{{$row->id}}" {{ $servicio->plan_id == $row->id ? 'selected' : '' }}>{{$row->nombre.'-'.$row->velocidad_subida.'x'.$row->velocidad_bajada.'- valor referencial: $'.$row->valor_referencia.' '.$row->tipo_moneda}}</option>
 	            @endforeach
 	        @else
 	        	@foreach ($planes as $row )
-	                <option value="{{$row->id}}" {{ old('planes_id') == $row->id ? 'selected' : '' }}>{{$row->nombre.'-'.$row->velocidad_subida.'x'.$row->velocidad_bajada.'- $'.$row->valor_referencia.' '.$row->tipo_moneda}}</option>
+	                <option value="{{$row->id}}" {{ old('planes_id') == $row->id ? 'selected' : '' }}>{{$row->nombre.'-'.$row->velocidad_subida.'x'.$row->velocidad_bajada.'- valor referencial: $'.$row->valor_referencia.' '.$row->tipo_moneda}}</option>
 	            @endforeach
 	        @endif
 		</select>

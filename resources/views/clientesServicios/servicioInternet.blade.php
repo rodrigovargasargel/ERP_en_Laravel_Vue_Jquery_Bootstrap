@@ -10,7 +10,7 @@
 		<select name="planes_id" id="planes_id" class="form-control" data-live-search="true" validate="not_null" data-nombre="planes_id" data-container="body">
 			<option value="">Seleccione...</option>
 			@foreach ($planes as $row )
-                <option value="{{$row->id}}" {{ old('planes_id') == $row->id ? 'selected' : '' }}>{{$row->nombre.'-'.$row->velocidad_subida.'x'.$row->velocidad_bajada.'- $'.$row->valor_referencia.' '.$row->tipo_moneda}}</option>
+                <option value="{{$row->id}}" {{ old('planes_id') == $row->id ? 'selected' : '' }}>{{$row->nombre.'-'.$row->velocidad_subida.'x'.$row->velocidad_bajada.'- valor referencial: $'.$row->valor_referencia.' '.$row->tipo_moneda}}</option>
             @endforeach
 		</select>
 	</div>
