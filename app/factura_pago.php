@@ -3,11 +3,13 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class factura_pago extends Model
 {
     protected $table = 'facturas_pagos';
     public $timestamps = false;
+    use SoftDeletes;
 
     public function factura()    {
 

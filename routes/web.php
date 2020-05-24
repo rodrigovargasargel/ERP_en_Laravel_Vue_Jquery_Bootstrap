@@ -190,8 +190,10 @@ Route::group(['middleware' => ['auth']], function () {
        Route::get('/facturacion/morosidades', 'facturaController@morosidades')->name('/facturacion/morosidades');
        Route::get('/facturacion/facturas', 'facturaController@show')->name('/facturacion/facturas');
        Route::post('/facturacion/lista_filtro', 'facturaController@lista_filtro')->name("/facturacion/lista_filtro");
-       Route::post('/facturacion/lista_filtro_nv', 'nota_de_ventaController@lista_filtro')->name("/facturacion/lista_filtro_nv");
+      Route::post('/facturacion/lista_filtro', 'facturaController@lista_filtro')->name("/facturacion/lista_filtro");
+      Route::get('/facturacion/lista_filtro2/{rut_cliente}', 'facturaController@lista_filtro2')->name("/facturacion/lista_filtro2");
        Route::get('/facturacion/guardar_pago/{id_factura}/{monto}/{fecha_pago}/{tipo_pago}', 'facturaController@guardar_pago')->name('/facturacion/guardar_pago');
+    Route::get('/facturacion/eliminar_pago/{id_pago}', 'facturaController@eliminar_pago')->name('/facturacion/eliminar_pago');
 
        /**=========== Rutas Fermin ============ */
        Route::get('/factibilidades', 'Contacto_FactibilidadController@vista')->name('factibilidades');

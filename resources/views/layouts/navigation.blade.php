@@ -58,7 +58,7 @@
               <a href="{{ url('/facturacion/nota_de_venta_nuevo') }}" id="toggleSpinners"><i class="fa fa-plus-circle"> </i>Nueva Nota de Venta <span class="nav-label"></span> </a>
           </li>
               <li>
-                  <a href="{{ url('/facturacion/nota_de_venta') }}" id="toggleSpinners"><i class="glyphicon glyphicon-list-alt"> </i> Listar Nota de Venta <span class="nav-label"></span> </a>
+                  <a href="{{ url('/facturacion/nota_de_venta') }}" id="toggleSpinners"><i class="glyphicon glyphicon-list-alt"> </i> Ver Notas de Venta <span class="nav-label"></span> </a>
               </li>
           <li>
               <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2"><i class="fa fa-files-o"> </i>Documentos Emitidos <span class="nav-label"></span> </a>

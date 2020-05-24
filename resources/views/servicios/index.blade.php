@@ -60,26 +60,25 @@
     <div class="wrapper wrapper-content animated fadeInRight">
         <div class="row">
             <div class="col-md-12">
-                <form name="filtro" method="post" action="{{ url('/servicios/filtro') }}">
-                    <div class="col-md-7">
-                        {{csrf_field()}}
-                        <select class="selectpicker form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true">
-                            <option value="">- Desde aquí puede digitar y seleccionar un cliente -</option>
-                            @foreach($clientes as $cliente)
-                                <option value="{{$cliente->rut}}" rut="{{$cliente->rut}}">{{$cliente->nombre}} - {{$cliente->rut}}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div id="filtro" class="col-md-3">
-                        <input type="submit" class="ladda-button mimin-spinner btn btn-primary" value="Filtrar"   >
-                    </div>
-                </form>
+
             </div>
 
             <div class="col-md-12">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
-                        <h5>Lista de Servicios</h5>
+                        <h5><i class=" fa fa-list"></i>  Lista de Servicios</h5>
+                        <form name="filtro" method="post" action="{{ url('/servicios/filtro') }}">
+                            <div class="col-md-6 pull-right">
+                                {{csrf_field()}}
+                                <select class="selectpicker form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="this.form.submit()">
+                                    <option value="">- Desde aquí puede digitar y seleccionar un cliente -</option>
+                                    @foreach($clientes as $cliente)
+                                        <option value="{{$cliente->rut}}" rut="{{$cliente->rut}}">{{$cliente->nombre}} - {{$cliente->rut}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                        </form>
                     </div>
                     <div class="ibox-content">
                         <div class="table-responsive">

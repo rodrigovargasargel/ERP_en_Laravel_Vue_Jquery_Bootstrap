@@ -4,6 +4,12 @@
 @endsection
 @section('content')
     <?php
+            if (isset($cliente_old)){
+                $clienteold=$cliente_old;
+            }
+            else{
+                $clienteold="";
+            }
     use Carbon\Carbon;
     //$carbon = new \Carbon\Carbon();
     ?>
@@ -14,7 +20,7 @@
             <h2><img src="{!! asset('img/logo_ico.png') !!}"> Teledata ERP</h2>
             <ol class="breadcrumb">
                 <li>
-                    <a href="index.html">{{ url('/') }}</a>
+                    <a href="{{ url('/') }}">Home</a>
                 </li>
                 <li>
                     <a>Facturacion</a>
@@ -34,30 +40,25 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="ibox float-e-margins">
-                    <form name="filtro" method="post" action="{{ url('facturacion/lista_filtro') }}">
+
                        <div class="ibox-title">
                          <div class="col-lg-5">
                             <h5><i class="fa fa-files-o"></i>  Documentos Emitidos</h5>
                          </div>
 
-                        <div class="col-lg-4">
-
+                        <div class="col-lg-7">
+                            <form name="filtro" method="post" action="{{ url('facturacion/lista_filtro') }}">
                                 {{csrf_field()}}
-                                <select class="selectpicker form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="carga_servivio(this)" >
+                                <select class="selectpicker form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="this.form.submit()" >
                                     <option value="">-Digite y Seleccione Cliente-</option>
                                     @foreach($clientes as $cliente)
-                                        <option value="{{$cliente->rut}}" rut="{{$cliente->rut}}">{{$cliente->nombre}} - {{$cliente->rut}}</option>
+                                        <option value="{{$cliente->rut}}" {{ $clienteold ==$cliente->rut ? 'selected' : '' }} rut="{{$cliente->rut}}">{{$cliente->nombre}}  {{$cliente->rut}}-{{$cliente->dv}}</option>
                                     @endforeach
                                 </select>
+                            </form>
                         </div>
-                        <div id="filtro" class="col-lg-3">
 
 
-                                <input type="submit" class="ladda-button mimin-spinner btn btn-primary" value="Filtrar"   >
-
-
-                        </div>
-                    </form>
 
                     </div>
                     <div class="ibox-content table-responsive">
@@ -228,6 +229,7 @@
 
                                         <div class="dropbox">
                                             <input type="hidden" name="factura_id" id="factura_id">
+                                            <input type="hidden" name="rut_cliente" id="rut_cliente"  value="<?php echo $clienteold; ?>">
                                             <input type="number"  class="form-control" placeholder="Ingrese pago" name="montopago" id="montopago">
                                         </div>
                                         <div class="form-group">
@@ -297,6 +299,7 @@
             var monto=$('#montopago').val();
             var fecha_pago=$('#fechapago').val();
             var tipo_pago=$('select[id=tipo_pago]').val();
+            var rut_cliente=$('#rut_cliente').val();
             var maxmonto=$('#monto_a_pagar').html();
             maxmonto=maxmonto.replace(".", "", "gi");
 
@@ -310,7 +313,13 @@
                     // console.log(response.success)
                    if (response.success===true) {
                        swal("Exito!", response.msg, "success");
+                       if(rut_cliente==="")
                        window.location.href = "{{ url('/facturacion/facturas') }}";
+                       else
+                           {
+                             //  var miurl="/"+rut_cliente;
+                           window.location.href = "{{ url('facturacion/lista_filtro2/'.$clienteold) }}";
+                           }
                    }
                    else{
                        $('#btnguardar_pago').attr('disabled','false');
@@ -329,6 +338,51 @@
 
 
         }
+
+        function elimina_pago(id) {
+            // alert(id);
+            var rvid=id;
+            var rut_cliente=$('#rut_cliente').val();
+
+            swal({
+                    title: "Estas segura de Eliminar el pago?",
+                    text: "no vayas a equivocarte.",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#5cb85c",
+                    confirmButtonText: "Sí, eliminar no mas!",
+                    cancelButtonText: "No, me arrepentí!",
+                    closeOnConfirm: false,
+                    closeOnCancel: false },
+                function (isConfirm) {
+                    if (isConfirm) {
+                        //console.log('holaa: '+ (dis.name));
+                        $.get("/facturacion/eliminar_pago/"+rvid+"/", function (response) {
+
+                            if (response.success===true) {
+                                swal("Ok", response.msg , "success");
+                                if(rut_cliente==="")
+                                    window.location.href = "{{ url('/facturacion/facturas') }}";
+                                else
+                                {
+                                    //  var miurl="/"+rut_cliente;
+                                    window.location.href = "{{ url('facturacion/lista_filtro2/'.$clienteold) }}";
+                                }
+                            }
+                            else{
+
+                                swal("ERROR", response.msg, "error");
+                            }
+
+
+                        });
+
+
+                    } else {
+                        swal("Bueno, mejor así", "Se conserva el pago ;)", "success");
+                    }
+                });
+        }
         function modal_pagos(e){  //funcion para ver los pagos efectuados
             // MAGIA: atrapo collection desde blade que viene del bakend
             var tempArray = <?php echo json_encode($facturas); ?>;
@@ -337,20 +391,25 @@
             var fecha2;
             var FechaFacturacion;
             var cont=0;
+            var total_pagos=0;
+            var monto_facturado=0;
 
 
 
             $("#tabla_pagos").empty();
             tempArray[e.id].pagos.forEach(function(entry) {
-
+                 total_pagos=total_pagos+tempArray[e.id].pagos[[cont]].Monto;
                  fecha1= tempArray[e.id].pagos[[cont]].FechaPago;
+                // monto_facturado= tempArray[e.id].total;
                  FechaPago=new Date(fecha1).toLocaleString();//doy vuelta las fecha pago
                 fecha2=tempArray[e.id].FechaFacturacion;
                 FechaFacturacion=new Date(fecha2).toLocaleDateString();//doy vuelta las fecha fact
-            $("#tabla_pagos").append('<tr><td>'+tempArray[e.id].pagos[[cont]].Id+'</td><td>'+fecha1+'</td><td>'+fecha2+'</td><td>'+tempArray[e.id].NumeroDocumento+'</td><td>'+new Intl.NumberFormat("de-DE").format(tempArray[e.id].pagos[[cont]].Monto)+'</td></tr>')
+            $("#tabla_pagos").append('<tr><td>'+tempArray[e.id].pagos[[cont]].Id+'</td><td>'+fecha1+'</td><td>'+fecha2+'</td><td>'+tempArray[e.id].NumeroDocumento+'</td>' +
+                '<td>'+new Intl.NumberFormat("de-DE").format(tempArray[e.id].pagos[[cont]].Monto)+'</td><td><a href="#" onclick="elimina_pago('+tempArray[e.id].pagos[[cont]].Id+')"><i class="fa fa-trash text-danger"></i></a> </td></tr>')
 
            cont=cont+1;
             }, this);
+            $("#tabla_pagos").append('<tr><td colspan="4" align="right"><strong>Total Pagado: </strong></td><td><strong>'+new Intl.NumberFormat("de-DE").format(total_pagos)+'</strong></td></tr>')
                 $("#lbl_cliente").html('CLIENTE '+tempArray[e.id].cliente.nombre)
             // console.log ('chauuu '+tempArray[e.id].pagos[[e.id]].User);
 
@@ -430,35 +489,7 @@
 
 
 
-        function genera_factura(id) {
-            //  alert(id);
-            var rvid=id;
 
-            swal({
-                    title: "Estas seguro de Facturar?",
-                    text: "se generará un documento en Bsale y en SII!",
-                    type: "warning",
-                    showCancelButton: true,
-                    confirmButtonColor: "#5cb85c",
-                    confirmButtonText: "Sí, Generar Documento!",
-                    cancelButtonText: "No, me arrepentí!",
-                    closeOnConfirm: false,
-                    closeOnCancel: false },
-                function (isConfirm) {
-                    if (isConfirm) {
-                        //console.log('holaa: '+ (dis.name));
-                        $.get("/facturacion/facturar_nota_venta/"+rvid+"/1", function (response) {
-                            // console.log(response.success)
-                            swal("Exito!", "se ha generado el documento exitosamente.", "success");
-                            window.location.href="{{ url('/facturacion/nota_de_venta') }}";
-                        });
-
-
-                    } else {
-                        swal("Cancelado", "Se conserva estado de nota de venta", "error");
-                    }
-                });
-        }
         function genera_factura_previa(id){
             var rvid=id;
             swal('Espere','Se va a generar una vista previa del documento','warning')

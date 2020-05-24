@@ -34,30 +34,25 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="ibox float-e-margins">
-                    <form name="filtro" method="post" action="{{ url('facturacion/lista_filtro_nv') }}">
+
                         <div class="ibox-title">
                             <div class="col-lg-5">
                                 <h5><i class="fa fa-files-o"></i>  Notas de Ventas Ingresadas</h5>
                             </div>
 
-                            <div class="col-lg-4">
-
+                            <div class="col-lg-7">
+                                <form name="filtro" method="post" action="{{ url('facturacion/lista_filtro_nv') }}">
                                 {{csrf_field()}}
-                                <select class="selectpicker form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="carga_servivio(this)" >
+                                <select class="selectpicker form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="this.form.submit()" >
                                     <option value="">-Digite y Seleccione Cliente-</option>
                                     @foreach($clientes as $cliente)
                                         <option value="{{$cliente->rut}}" rut="{{$cliente->rut}}">{{$cliente->nombre}} - {{$cliente->rut}}</option>
                                     @endforeach
                                 </select>
+                                </form>
                             </div>
-                            <div id="filtro" class="col-lg-3">
 
 
-                                <input type="submit" class="ladda-button mimin-spinner btn btn-primary" value="Filtrar"   >
-
-
-                            </div>
-                    </form>
                     <div class="ibox-content table-responsive">
 
                          <table class="table  table-bordered table-striped dataTables-example "  >

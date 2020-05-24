@@ -43,8 +43,19 @@ class facturaController extends Controller
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Rut','=',$request->cliente)->orderBy('Id','Desc')->get();
         $tipo_pago= mantenedor_tipo_pago::query()->get();
+        $cliente_old=$request->cliente;
         // dd($facturas);
-        return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes, 'tipo_pago'=>$tipo_pago]);
+        return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes, 'tipo_pago'=>$tipo_pago,'cliente_old'=>$cliente_old]);
+
+    }
+    public function lista_filtro2($rut_cliente){
+
+        $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
+        $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Rut','=',$rut_cliente)->orderBy('Id','Desc')->get();
+        $tipo_pago= mantenedor_tipo_pago::query()->get();
+        $cliente_old=$rut_cliente;
+        // dd($facturas);
+        return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes, 'tipo_pago'=>$tipo_pago,'cliente_old'=>$cliente_old]);
 
     }
     public function guardar_pago($id_factura, $monto, $fecha_pago, $tipo_pago){
@@ -64,6 +75,25 @@ class facturaController extends Controller
         else{
 
             $mensaje="Error al intentar guardar el pago!";
+            $success=false;
+
+        };
+
+        return response()
+            ->json(["success"=>$success,'msg'=>$mensaje ]);
+
+    }
+
+    public function eliminar_pago($id_pago){
+        $hoy = date('Y-m-d H:i:s');
+
+        if(factura_pago::where('Id',$id_pago)->update(['deleted_at'=>$hoy])){
+            $mensaje="Se ha eliminado el pago exitosamente.";
+            $success=true;
+        }
+        else{
+
+            $mensaje="Error al intentar eliminar el pago!";
             $success=false;
 
         };
