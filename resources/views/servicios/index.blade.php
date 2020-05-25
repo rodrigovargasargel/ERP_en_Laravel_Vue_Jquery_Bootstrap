@@ -42,6 +42,7 @@
     </div>
     @include('servicios.modales.asignarTecnico')
     @include('servicios.modales.modal_EditarTarea')
+    @include('servicios.modales.modalStatusServicio')
     @include('servicios.show')
    
    
@@ -121,7 +122,7 @@
                                         <td>
                                             {{ $row->FechaComprometidaInstalacion }}
                                         </td>
-                                        <td>
+                                        <td class="estado-servicio" cod="{{ $row->Codigo }}" attr="{{ $row->Id }}">
                                             {{ @$row->estado_servicios->nombre }}
                                         </td>
                                         <td>
@@ -353,6 +354,72 @@
         });
 
         
+        $('#Activo').on('change', function() {
+            n =  new Date(); y = n.getFullYear(); m = ("0" + (n.getMonth() + 1)).slice(-2); d = n.getDate();
+            if (($(this).val() == "5" ) || ($(this).val() == "2")) {
+                $('#divFechaActivacion').show()
+                $('input[name="FechaInicioDesactivacion"]').attr('validate', 'not_null');
+                $('#FechaInicioDesactivacion').val(y + "-" + m + "-" + d);
+                $('#FechaFinalDesactivacion').attr('validate', 'not_null');
+                document.getElementById('FechaFinalDesactivacion').disabled = false; 
+            } else if (($(this).val() == "0" ) || ($(this).val() == "3")) {
+                $('#divFechaActivacion').show()
+                $('#FechaInicioDesactivacion').val(y + "-" + m + "-" + d);
+                $('#FechaFinalDesactivacion').val(''); 
+                document.getElementById('FechaFinalDesactivacion').disabled = true; 
+            } else {
+                $('#divFechaActivacion').hide()
+                $('input[name="FechaInicioDesactivacion"]').val('')
+                $('input[name="FechaFinalDesactivacion"]').val('')
+            }
+        });
+
+        $(document).on('click', '.estado-servicio', function() {
+            $('#modalEstatus').modal('show');
+            $('.Codigo').html($(this).attr('cod'));
+            $('#Id').val($(this).attr('attr'));
+        });
+
+        $('body').on('click', '#updateEstatus', function() {
+            document.getElementById("updateEstatus").disabled = true;
+            let id = $('#Id').val();
+            let url = "{{ url('/servicios') }}/"+id
+            let csrf_token = "{{ csrf_token() }}";
+            var form = {
+                _method: "PATCH",
+                _token: csrf_token,
+                cambioEstado: $('#Activo').val(),
+                fechaIniDes: $('#FechaInicioDesactivacion').val(),
+                fechaFinDes: $('#FechaFinalDesactivacion').val(),
+                correo: "1"
+            };
+
+            $.ajax({
+                url: url,
+                type: 'PATCH',
+                data: form,
+                success: function(response) {
+                    var data = JSON.parse(response)
+                    if (( data.estado != null) && (data.estado == "OK")) {
+                        $('#modalEstatus').modal('hide');
+                        bootbox.alert('Estado cambiado correctamente . E-mail enviado a ' + data.email);
+                        setTimeout('location.reload()', 3000);
+                    } else {
+                        bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
+                    }
+                    document.getElementById("updateEstatus").disabled = false;
+                },
+                error:function (jqXHR, exception) {
+                    let errores = "";
+                    obj = jqXHR.responseJSON.errors;
+                    Object.keys(obj).forEach(function(key) {
+                      errores += obj[key];
+                    })
+                    bootbox.alert('Ha ocurrido un error :-( '+ errores );
+                    document.getElementById("updateEstatus").disabled = false;
+                }
+            });
+        });
 
 
     </script>

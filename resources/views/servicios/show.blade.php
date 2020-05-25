@@ -46,6 +46,18 @@
 											<td class="text-right odd"> Estado Servicio : &nbsp;</td>
 											<td class="EstatusServicio" width="58%"></td>
 										</tr>
+										<tr>
+											<td class="text-right odd"> Fecha Inicio Desactivación : &nbsp;</td>
+											<td class="FechaInicioDesactivacion" width="58%"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Fecha Final Desactivación : &nbsp;</td>
+											<td class="FechaFinalDesactivacion" width="58%"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Fecha Ultimo Cobro : &nbsp;</td>
+											<td class="FechaUltimoCobro" width="58%"></td>
+										</tr>
 									</tbody>
 								</table>
 						</div>
