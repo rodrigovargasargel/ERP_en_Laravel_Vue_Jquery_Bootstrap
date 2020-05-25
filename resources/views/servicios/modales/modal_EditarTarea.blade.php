@@ -128,7 +128,7 @@
                                 <label class="control-label" for="Estatus">* Estatus</label>
                                 <div class="select">
                                     <select id="Estatus" name="EstatusServicio" class="form-control selectpicker" data-live-search="true">
-                                        @foreach ($estados as $row )
+                                        @foreach ($estados_activar as $row )
                                             <option value="{{$row->id}}" {{ old('EstatusServicio') == $row->id ? 'selected' : '' }}>{{$row->nombre}}</option>
                                         @endforeach                                     
                                     </select>

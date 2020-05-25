@@ -43,9 +43,15 @@ class ServicioController extends Controller
         $servicios = Servicio::with('clientes')->OrderByDesc('Id')->limit(25)->get();
         $tecnicos = User::select('id', 'nombre')->where('nivel', 3)->get();
         $estaciones = mantenedor_site::select('id', 'nombre')->get();
-        $estados = EstadoServicio::where('usar_en_pendiente', 1)->orderBy('nombre')->get();
+        $estados_activar = EstadoServicio::where('usar_en_pendiente', 1)->orderBy('nombre')->get();
+        $estados = EstadoServicio::orderBy('nombre')->get();
+        $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();
+        $usuarios = collect([]);
+        if (isset($emilios->correo_usuarios))
+            $usuarios = User::select('email')->whereIn('id', ($emilios->correo_usuarios->pluck('usuarios_id')->toArray()))->get();
+
         $pendientes = Servicio::where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
-        return view('servicios.index', ['clientes'=>$clientes, 'servicios'=>$servicios, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados, 'pendientes'=>$pendientes]);
+        return view('servicios.index', ['clientes'=>$clientes, 'servicios'=>$servicios, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados, 'estados_activar'=>$estados_activar, 'usuarios'=>$usuarios,'pendientes'=>$pendientes]);
     }
 
     public function lista_filtro(Request $request){
