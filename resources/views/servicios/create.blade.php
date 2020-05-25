@@ -662,10 +662,18 @@
     });*/
 
     $('#Activo').on('change', function() {
+    	n =  new Date(); y = n.getFullYear(); m = ("0" + (n.getMonth() + 1)).slice(-2); d = n.getDate();
         if (($(this).val() == "5" ) || ($(this).val() == "2")) {
         	$('#divFechaActivacion').show()
-        	$('input[name="FechaInicioDesactivacion"]').attr('validate', 'not_null')
-            $('input[name="FechaFinalDesactivacion"]').attr('validate', 'not_null')
+        	$('#FechaInicioDesactivacion').attr('validate', 'not_null');
+        	$('#FechaInicioDesactivacion').val(y + "-" + m + "-" + d);
+            $('#FechaFinalDesactivacion').attr('validate', 'not_null');
+            document.getElementById('FechaFinalDesactivacion').disabled = false; 
+        } else if (($(this).val() == "0" ) || ($(this).val() == "3")) {
+            $('#divFechaActivacion').show()
+            $('#FechaInicioDesactivacion').val(y + "-" + m + "-" + d);
+            $('#FechaFinalDesactivacion').val(''); 
+            document.getElementById('FechaFinalDesactivacion').disabled = true; 
         } else {
             $('#divFechaActivacion').hide()
             $('input[name="FechaInicioDesactivacion"]').val('')
@@ -680,7 +688,7 @@
     });
 
     $('body').on('click', '#updateEstatus', function() {
-        document.getElementById("updateEstatus").disabled=true;
+        document.getElementById("updateEstatus").disabled = true;
         let id = $('#Id').val();
         let url = "{{ url('/servicios') }}/"+id
         let csrf_token = "{{ csrf_token() }}";
@@ -688,8 +696,8 @@
             _method: "PATCH",
             _token: csrf_token,
             cambioEstado: $('#Activo').val(),
-            fechaIniDes: $('input[name="FechaInicioDesactivacion"]').val(),
-            fechaFinDes: $('input[name="FechaFinalDesactivacion"]').val(),
+            fechaIniDes: $('#FechaInicioDesactivacion').val(),
+            fechaFinDes: $('#FechaFinalDesactivacion').val(),
             correo: "1"
         };
 
@@ -706,6 +714,7 @@
                 } else {
                     bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
                 }
+                document.getElementById("updateEstatus").disabled = false;
             },
             error:function (jqXHR, exception) {
                 let errores = "";
@@ -714,6 +723,7 @@
                   errores += obj[key];
                 })
                 bootbox.alert('Ha ocurrido un error :-( '+ errores );
+                document.getElementById("updateEstatus").disabled = false;
             }
         });
     });
