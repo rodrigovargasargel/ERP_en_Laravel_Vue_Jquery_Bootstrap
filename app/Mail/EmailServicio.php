@@ -23,7 +23,8 @@ class EmailServicio extends Mailable
     public $arr_titulo = array( 
                                 1 => "Creación de nuevo servicio", 
                                 2 => "Ásignación de Instalación de Servicio",
-                                3 => "Instalación de Servicio (activación)"
+                                3 => "Instalación de Servicio (activación)",
+                                4 => "Modificación de Servicio "
                             );
 
     public function __construct(Servicio $servicio, $tipo)

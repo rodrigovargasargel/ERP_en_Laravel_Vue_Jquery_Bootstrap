@@ -61,7 +61,7 @@
 								@csrf
 								@method('PUT')
 								<div class="col-md-12 form-group">
-									<h4>Código : {{$servicio->Codigo}}  &nbsp;&nbsp;&nbsp;&nbsp;Tipo de Servicio : {{ @$servicio->tipo_servicio->nombre }}</h4>
+									<h4>Código : {{$servicio->Codigo}}  &nbsp;&nbsp;&nbsp;&nbsp;Tipo de Servicio : {{ @$servicio->tipo_servicios->servicio }}</h4>
 
 									<h4 class="campo-cliente">Cliente : {{$cliente->nombre}}</h4>
 									<div class="input-group campo-cliente">
@@ -113,7 +113,7 @@
 								<div class="col-md-2 form-group">
 									<label class="campo-Valor">*Valor</label>
 									<div class="form-group">
-										<input type="number" id="Valor" name="Valor" class="form-control" validate="not_null" data-nombre="Valor" value="{{$servicio->Valor}}" min="0.0" max="1000.0" step="0.2">
+										<input type="number" id="Valor" name="Valor" class="form-control" validate="not_null" data-nombre="Valor" value="{{$servicio->Valor}}" min="0.0" max="1000.0" step="0.01">
 									</div>
 								</div>
 								<div class="col-md-1 form-group">
