@@ -267,7 +267,7 @@
 							    <div class="col-md-6 tipos">
 	                                <div class="form-group">
 	                                    <label class="control-label" for="UrlGraficos">Link Gráficos</label>
-	                                    <input id="UrlGraficos" name="UrlGraficos" type="text" placeholder="Link para ver los gráficos" class="form-control input-sm" validate="not_null" data-nombre="Link Gráficos">
+	                                    <input id="UrlGraficos" name="UrlGraficos" type="text" placeholder="Link para ver los gráficos" value="{{ $servicio->UrlGraficos }}" class="form-control input-sm" validate="not_null" data-nombre="Link Gráficos">
 	                                </div>
 	                            </div>
 								<br>
