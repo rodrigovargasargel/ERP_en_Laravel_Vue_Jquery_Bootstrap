@@ -685,6 +685,9 @@
         $('#modalEstatus').modal('show');
         $('.Codigo').html($(this).attr('cod'));
         $('#Id').val($(this).attr('attr'));
+        $("#Activo").val($(this).attr('status')).change();
+        $('#FechaInicioDesactivacion').val($(this).attr('finid'));
+        $('#FechaFinalDesactivacion').val($(this).attr('ffind'));
     });
 
     $('body').on('click', '#updateEstatus', function() {

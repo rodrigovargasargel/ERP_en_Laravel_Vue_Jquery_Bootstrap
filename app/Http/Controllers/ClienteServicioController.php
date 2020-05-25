@@ -24,8 +24,9 @@ class ClienteServicioController extends Controller
                         servicios.IdServicio,
                         COALESCE ( grupo_servicio.Nombre, servicios.Grupo ) AS Grupo,
                         DATE_FORMAT(servicios.FechaInstalacion, '%d-%m-%Y')  AS 'Fecha',
-                        DATE_FORMAT(servicios.FechaInicioDesactivacion, '%d-%m-%Y')  AS 'FIniD',
-                        DATE_FORMAT(servicios.FechaFinalDesactivacion, '%d-%m-%Y')  AS 'FFinD',
+                        DATE_FORMAT(servicios.FechaInicioDesactivacion, '%Y-%m-%d')  AS 'FIniD',
+                        DATE_FORMAT(servicios.FechaFinalDesactivacion, '%Y-%m-%d')  AS 'FFinD',
+                        servicios.EstatusServicio,
                         estado_servicios.nombre AS Estado,
                         ( CASE servicios.IdServicio WHEN 7 THEN servicios.NombreServicioExtra ELSE mantenedor_servicios.servicio END ) AS 'Tipo',
                         ( CASE servicios.IdServicio WHEN 1 THEN arriendo_equipos_datos.Velocidad ELSE '' END ) AS 'Velocidad',
@@ -60,7 +61,7 @@ class ClienteServicioController extends Controller
             	if ($filtro->count() > 0) {
             		$eliminar = '<i class="fa fa-times eliminarServicio" attr="'.$services->Id.'" aria-hidden="true" title="eliminar"></i>';
             	}
-                return ' <i class="fa fa-power-off estado-servicio" attr="'.$services->Id.'" cod="'.$services->Codigo.'" data-toggle="modal" finid="'.$services->FIniD.'" ffind="'.$services->FFinD.'" estado="'.$services->Estado.'" data-target="#modalEstatus" aria-hidden="true" title="Activar/Desactivar"></i> |
+                return ' <i class="fa fa-power-off estado-servicio" attr="'.$services->Id.'" cod="'.$services->Codigo.'" data-toggle="modal" finid="'.$services->FIniD.'" ffind="'.$services->FFinD.'" estado="'.$services->Estado.'" status="'.$services->EstatusServicio.'" data-target="#modalEstatus" aria-hidden="true" title="Activar/Desactivar"></i> |
 							<i class="fa fa-eye ver-servicio" attr="'.$services->Id.'" id-serv="'.$services->IdServicio.'" cod="'.$services->Codigo.'" data-toggle="modal" data-target="#verServicios" aria-hidden="true" title="Ver servicio"></i>';
 
             })
