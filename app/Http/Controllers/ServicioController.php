@@ -74,7 +74,8 @@ class ServicioController extends Controller
         }
 
         if ($prods != "") $servicio->Equipamiento = $prods;
-
+        $serv = Servicio::find($servicio->Id);
+        $servicio->plancitoh = $serv->plan_nombre;
         $servicio->Grupo = @$servicio->servicios->Nombre;
         $servicio->Valor = @$servicio->Valor." UF";
         $servicio->EstatusServicio = @$servicio->estado_servicios->nombre;
@@ -91,7 +92,7 @@ class ServicioController extends Controller
             $servicio->tipo_moneda = @$servicio->trafico_generado->LineaTelefonica;
         }
         $servicio->IdServicio = @$servicio->tipo_servicios->servicio;
-
+        
         return \Response::json($servicio);
     }
 
@@ -309,14 +310,35 @@ class ServicioController extends Controller
         $grupos = GrupoServicio::orderBy('Nombre')->get();
         $tipo_cobro = TipoFactura::orderBy('descripcion')->get();
         $estaciones = mantenedor_site::select('id', 'nombre')->get();
+        $busca_estacion = $estaciones->where('nombre', $servicio->PosibleEstacion)->first();
+        if (!isset($busca_estacion->nombre)) { // a veces las pinxes estaciones antiguas están escritas de forma diferente
+            $modelin = new mantenedor_site;
+            $modelin->id = $servicio->PosibleEstacion;
+            $modelin->nombre = $servicio->PosibleEstacion;
+            $estaciones->push($modelin);
+        }
         $tipo_servicio = TipoServicio::orderBy('servicio')->get()->pluck('servicio','IdServicio')->all();
         $tecnicos = User::select('id', 'nombre')->where('nivel', 3)->get();
+        $busca_tecnico = $tecnicos->where('id', $servicio->IdUsuarioAsignado)->first();
+        if (!isset($busca_tecnico->nombre)) {// a veces asignaron instaladores a otros roles
+            $luser = User::find($servicio->IdUsuarioAsignado);
+            $modelin = new User;
+            $modelin->id = $servicio->IdUsuarioAsignado;
+            $modelin->nombre = @$luser->nombre;
+            $tecnicos->push($modelin);
+        }
         
-        $productos = producto::with('tipo_producto', 'marca', 'modelo')->get();
         $planes = Plan::orderBy('nombre')->get();
+        if ($servicio->plan_id == 0) {
+            $modelin = new Plan;
+            $modelin->id = 0;
+            $modelin->nombre = @$servicio->plan_nombre;
+            $planes->push($modelin);
+        }
+
+        $productos = producto::with('tipo_producto', 'marca', 'modelo')->get();
         $productos = $productos->sortBy('modelo.nombre')->sortBy('marca.nombre')->all();
-        $prods = collect([]);
-        
+        $prods = collect([]);        
         $equipitos = [];
         $equi = ServicioEquipo::where('servicios_id', $servicio->Id)->get();
         if ( (null != $equi) && ($equi->count() > 0) ) {
@@ -324,14 +346,20 @@ class ServicioController extends Controller
                 $equipitos[] =  $value->producto_id;
             }
         }
-
+        $token = false;
         foreach ($productos  as $key => $value) {
             if (in_array($value->id, $equipitos)) {
                 $prods->push(['id'=>$value->id, 'nombre'=>$value->marca->nombre." ".$value->modelo->nombre , 'seelect' => "selected" ]);
+                $token = true;
             } else {
                 $prods->push(['id'=>$value->id, 'nombre'=>$value->marca->nombre." ".$value->modelo->nombre , 'seelect' => "" ]);
             }
         }
+        if (!$token && (($servicio->Equipamiento != NULL ) || ($servicio->Equipamiento != "" ))) {
+            $prods->push(['id'=>$servicio->Equipamiento, 'nombre'=>$servicio->Equipamiento , 'seelect' => "selected" ]);
+        }
+        $servicio = Servicio::with('tipo_servicios')->where('Id', $servicio->Id)->first();
+
         return view('servicios.edit', ['cliente'=>$cliente, 'servicio'=>$servicio, 'grupos'=>$grupos, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones, 'tecnicos'=>$tecnicos, 'planes'=>$planes, 'productos'=>$prods]);
 
     }
@@ -441,27 +469,40 @@ class ServicioController extends Controller
             if ((($servicio->IdServicio == 1) || ($servicio->IdServicio == 2)) && ($request->has('ModificarServ'))) {
                 if (isset($request->productos)){
                     $serv_equipo = ServicioEquipo::where('servicios_id', $servicio->Id)->delete();
+                    $token = false; $equip0 = "";
                     foreach ($request->productos as $key => $value) {
-                        $serv_equipo = ServicioEquipo::create(['servicios_id'=>$servicio->Id, 'producto_id'=>$value]);
+                        if (is_numeric($value)) {
+                            $serv_equipo = ServicioEquipo::create(['servicios_id'=>$servicio->Id, 'producto_id'=>$value]);
+                            $token = true;
+                        } else {
+                            $equip0 .= $value." ";
+                        }
+                    }
+                    if (!$token) {
+                        $servicio->Equipamiento = $equip0;
+                        $servicio->save();
                     }
                 }
-                $el_plan = Plan::find($request->planes_id);
-                $model = new Plan;
-                if ($servicio->IdServicio == 1){
-                    $model = ArriendoEquiposDato::where('IdServicio', $servicio->Id)->first();
-                    if (!isset($model->IdServicio))
-                        $model = new ArriendoEquiposDato;
-                } elseif ($servicio->IdServicio == 2){
-                    $model = ServicioInternet::where('IdServicio', $servicio->Id)->first();
-                    if (!isset($model->IdServicio))
-                        $model = new ArriendoEquiposDato;
+                if ($request->planes_id != 0) {
+                    $el_plan = Plan::find($request->planes_id);
+                    $model = new Plan;
+                    if ($servicio->IdServicio == 1){
+                        $model = ArriendoEquiposDato::where('IdServicio', $servicio->Id)->first();
+                        if (!isset($model->IdServicio))
+                            $model = new ArriendoEquiposDato;
+                    } elseif ($servicio->IdServicio == 2){
+                        $model = ServicioInternet::where('IdServicio', $servicio->Id)->first();
+                        if (!isset($model->IdServicio))
+                            $model = new ServicioInternet;
+                    }
+                    $model->IdServicio = $servicio->Id;
+                    $model->planes_id  = $request->planes_id;
+                    $model->Velocidad  = $el_plan->velocidad_subida."x".$el_plan->velocidad_bajada;
+                    $model->Plan       = $el_plan->nombre;
+                    $model->IdOrigen = 0; $model->IdProducto = 0; $model->TipoDestino = 0;
+                    $model->save();
                 }
-                $model->IdServicio = $servicio->Id;
-                $model->planes_id  = $request->planes_id;
-                $model->Velocidad  = $el_plan->velocidad_subida."x".$el_plan->velocidad_bajada;
-                $model->Plan       = $el_plan->nombre;
-                $model->IdOrigen = 0; $model->IdProducto = 0; $model->TipoDestino = 0;
-                $model->save();
+
             } elseif ($servicio->IdServicio == 3) {
                 $model = PuertoPublico::where('IdServicio', $servicio->Id)->first();
                 if (!isset($model->IdServicio)) {
@@ -518,10 +559,14 @@ class ServicioController extends Controller
                 if (isset($emilios->correo_usuarios)){
                     $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
                     $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
+                    
+                    $tipoo = 3;
+                    if ($request->has('ModificarServ'))
+                        $tipoo = 4;
 
                     Mail::to($usuarios)
                     //->cc('teledatadte@teledata.cl')
-                    ->send(new EmailServicio($servicio, 3));
+                    ->send(new EmailServicio($servicio, $tipoo));
 
                     if (Mail::failures()) {
                         $msge['email']  = " No se pudo enviar e-mail a usuarios ";
