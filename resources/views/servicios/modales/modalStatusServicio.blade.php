@@ -19,7 +19,7 @@
 				                    <select id="Activo" name="EstatusServicio" class="form-control selectpicker" data-live-search="true">
 				                    	@foreach ($estados as $row )
                                             <option value="{{$row->id}}" {{ old('EstatusServicio') == $row->id ? 'selected' : '' }}>{{$row->nombre}}</option>
-                                        @endforeach				                        
+                                        @endforeach
 				                    </select>
 				                </div>
 				                <br>
