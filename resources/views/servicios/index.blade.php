@@ -68,12 +68,12 @@
                     <div class="ibox-title">
                         <h5><i class=" fa fa-list"></i>  Lista de Servicios</h5>
                         <form name="filtro" method="post" action="{{ url('/servicios/filtro') }}">
-                            <div class="col-md-6 pull-right">
+                            <div class="col-md-6 pull-right ">
                                 {{csrf_field()}}
-                                <select class="selectpicker form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="this.form.submit()">
+                                <select class="selectpicker form-control " style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="this.form.submit()">
                                     <option value="">- Desde aquí puede digitar y seleccionar un cliente -</option>
                                     @foreach($clientes as $cliente)
-                                        <option value="{{$cliente->rut}}" rut="{{$cliente->rut}}">{{$cliente->nombre}} - {{$cliente->rut}}</option>
+                                        <option value="{{$cliente->rut}}" rut="{{$cliente->rut}}">{{$cliente->nombre}}  {{$cliente->rut}}-{{$cliente->dv}}</option>
                                     @endforeach
                                 </select>
                             </div>

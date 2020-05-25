@@ -11,6 +11,8 @@
                 $clienteold="";
             }
     use Carbon\Carbon;
+    $total_saldo=0;
+    $total_facturado=0;
     //$carbon = new \Carbon\Carbon();
     ?>
 
@@ -56,6 +58,7 @@
                                     @endforeach
                                 </select>
                             </form>
+
                         </div>
 
 
@@ -92,6 +95,7 @@
                                     $pagos=0;
                                     $neto=0;
                                     $total=0;
+                                    $saldo=0;
 
                                     if ($factura->detalle != null){
                                         //var_dump($factura->detalle);
@@ -208,11 +212,17 @@
                                         </td>-->
 
                                     </tr>
+                                  <?php
+                                  if (($saldo != "")&&($saldo !=null))
+                                  $total_saldo=$total_saldo + $saldo;
+                                    if($factura->EstatusFacturacion!=2)
+                                    $total_facturado=$total_facturado+$total;
+                                  ?>
                                 @endforeach
 
                             </tbody>
                             <tfoot>
-                            <tr><td colspan="4"></td><td id="tot_neto"></td><td id="tot_tot"></td><td id="tot_pago"></td><td id="tot_saldo"></td><td></td><td></td></tr>
+                            <tr><td colspan="4"></td><td id="tot_neto">Total Factutado: </td><td id="tot_tot"><label>{{number_format($total_facturado,0,',','.')}}</label></td><td id="tot_pago">Total Saldo :</td><td id="tot_saldo"><label>{{number_format($total_saldo,0,',','.')}}</label></td><td></td><td></td></tr>
                             </tfoot>
 
                         </table>
@@ -432,7 +442,7 @@
 
             $('.dataTables-example').DataTable({
 
-                pageLength: 50,
+                pageLength: 25,
                 order: [[0, "desc"]],
                 responsive: true,
                 dom: '<"html5buttons"B>lTfgitp',
