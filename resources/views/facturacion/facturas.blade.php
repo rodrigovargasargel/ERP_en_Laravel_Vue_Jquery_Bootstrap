@@ -128,13 +128,17 @@
                                         $estilo='text-danger';
                                         $saldo="";
                                         $pagos="";
+                                        if($factura->devoluciones->DevolucionAmount < $total){
+                                            $pagos=$factura->pagos->sum('Monto');
+                                            $saldo=$total-$factura->devoluciones->DevolucionAmount-$pagos;
+
+                                        }
+
                                     }
 
                                     else{
                                         $estilo='text-dark';
                                     }
-
-
 
 
                                     ?>
@@ -188,7 +192,12 @@
                                                     <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i></a>
                                                 @endif
                                             @else
-                                                <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Dédito" onclick="emitir_nd({{$factura->Id}})"><i class="fa fa-mail-forward"> </i></a>
+                                                @if ($saldo > 0)
+
+                                                    <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i> Devolicion: {{$factura->devoluciones->DevolucionAmount}} </a>
+                                                    @else
+                                                     <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Dédito" onclick="emitir_nd({{$factura->Id}})"><i class="fa fa-mail-forward"> </i></a>
+                                                    @endif
                                             @endif
                                         </td>
 
