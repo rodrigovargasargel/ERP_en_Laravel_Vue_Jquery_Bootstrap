@@ -185,16 +185,16 @@
                                              @endif
                                          </td>
                                         <td>
-                                            @if($factura->EstatusFacturacion!=2)
+                                            @if($factura->EstatusFacturacion!=2) <!--  cuando no tiene NC-->
                                             <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{$factura->Id}})" class="badge badge-success" > <i class="fa fa-send-o"></i></a>
                                             <a href="#" class="badge badge-mint text-danger  "  title="Generar Nota de Crédito" onclick=""><i class="fa fa-reply"> </i></a>
                                                 @if($saldo >1)
                                                     <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i></a>
                                                 @endif
-                                            @else
+                                            @else   <!--  cuando si tiene NC-->
                                                 @if ($saldo > 0)
 
-                                                    <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i> Devolicion: {{$factura->devoluciones->DevolucionAmount}} </a>
+                                                    <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i> </a> <small class="text-muted"> NC ${{ number_format($factura->devoluciones->DevolucionAmount,0,',','.')}}</small>
                                                     @else
                                                      <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Dédito" onclick="emitir_nd({{$factura->Id}})"><i class="fa fa-mail-forward"> </i></a>
                                                     @endif
