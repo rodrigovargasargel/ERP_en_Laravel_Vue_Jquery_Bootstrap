@@ -180,7 +180,7 @@
                                          <td>
                                              <small> <a href="{{$factura->UrlPdfBsale}}" title="ver documento" target="_blank"><i class="fa fa-file-pdf-o"></i> {{$factura->NumeroDocumento}}</a></small>
                                              @if ($factura->devoluciones != null)
-                                               |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small>
+                                               |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small><small class="text-muted">-${{ number_format($factura->devoluciones->DevolucionAmount,0,',','.')}} </small>
 
                                              @endif
                                          </td>
@@ -194,7 +194,7 @@
                                             @else   <!--  cuando si tiene NC-->
                                                 @if ($saldo > 0)
 
-                                                    <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i> </a> <small class="text-muted"> NC ${{ number_format($factura->devoluciones->DevolucionAmount,0,',','.')}}</small>
+                                                    <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i> </a> 
                                                     @else
                                                      <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Dédito" onclick="emitir_nd({{$factura->Id}})"><i class="fa fa-mail-forward"> </i></a>
                                                     @endif
