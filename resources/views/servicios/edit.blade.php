@@ -157,19 +157,19 @@
 											<div class="col-md-6 campo-cordenadas">
 												<div class="form-group">
 													<label class="control-label" for="Latitud">*Coordenadas</label>
-													<input id="Latitud" name="Latitud" type="text" placeholder="Ingrese la latitud" class="form-control input-sm coordenadas" value="{{ $servicio->Latitud }}">
+													<input id="LatitudEdit" name="Latitud" type="text" placeholder="Ingrese la latitud" class="form-control input-sm coordenadas" value="{{ $servicio->Latitud }}">
 												</div>
 											</div>
 											<div class="col-md-6 campo-cordenadas">
 												<div class="form-group">
 													<label class="control-label" for="name">&nbsp;</label>
-													<input id="Longitud" name="Longitud" type="text" placeholder="Ingrese la longitud" class="form-control input-sm coordenadas" value="{{ $servicio->Longitud }}">
+													<input id="LongitudEdit" name="Longitud" type="text" placeholder="Ingrese la longitud" class="form-control input-sm coordenadas" value="{{ $servicio->Longitud }}">
 												</div>
 											</div>
 										</div>
 
 										<div class="col-md-6 form-group">
-											<div id="Map" style="height:350px; width:100%;" class="campo-cordenadas"></div>
+											<div id="MapEdit" style="height:350px; width:100%;" class="campo-cordenadas"></div>
 										</div>
 
 										<div class="col-md-8 form-group">
@@ -267,7 +267,7 @@
 							    <div class="col-md-6 tipos">
 	                                <div class="form-group">
 	                                    <label class="control-label" for="UrlGraficos">Link Gráficos</label>
-	                                    <input id="UrlGraficos" name="UrlGraficos" type="text" placeholder="Link para ver los gráficos" class="form-control input-sm" validate="not_null" data-nombre="Link Gráficos">
+	                                    <input id="UrlGraficos" name="UrlGraficos" type="text" placeholder="Link para ver los gráficos" value="{{ $servicio->UrlGraficos }}" class="form-control input-sm" validate="not_null" data-nombre="Link Gráficos">
 	                                </div>
 	                            </div>
 								<br>
@@ -344,6 +344,14 @@
     	$("#producto_id").select2({
 		    tags: true,
 		});
+
+    	var Latitud = {{ $servicio->Latitud != "" ? $servicio->Latitud : 0 }} ;
+    	var Longitud = {{ $servicio->Longitud != "" ? $servicio->Longitud : 0 }} ;
+    	if (Longitud != 0 && Latitud != 0){
+            ResizeEdit(Latitud, Longitud)
+    	}
+
+		setTimeout(() => { $('#BooleanCostoInstalacion').selectpicker('refresh'); }, 1000);
     });
 
     $('#BooleanCostoInstalacion').change(function(event) {
