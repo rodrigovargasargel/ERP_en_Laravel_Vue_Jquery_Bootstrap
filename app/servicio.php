@@ -12,4 +12,8 @@ class servicio extends Model
         return  $this->belongsTo(mantenedor_servicio::class,'IdServicio','IdServicio');
     }
 
+    public function cliente(){
+        return  $this->belongsTo(personaempresa::class,'Rut','rut');
+    }
+
 }

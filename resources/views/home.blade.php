@@ -42,6 +42,40 @@
     </div>
 </div>
 <h3><img src="{!! asset('img/logo_ico.png') !!}">  DASHBOARD - {{@Auth::user()->nombre}}</h3>
+<div class="row">
+    <div class="col-md-12">
+        <div class="ibox float-e-margins collapsed">
+            <div class="ibox-title">
+                <h5><b> @php echo count($pendientes); @endphp Servicios pendientes de Activación: </b></h5>
+                <div class="ibox-tools">
+                    <a class="collapse-link">
+                        <i class="fa fa-chevron-up"></i>
+                    </a>
+                   <!-- <a class="close-link">
+                        <i class="fa fa-times"></i>
+                    </a>-->
+                </div>
+            </div>
+            <div class="ibox-content" >
+                <ul>
+                    @php $hoy = date('Y-m-d'); @endphp
+                    @foreach ($pendientes as $row)
+                        @if ( $row->FechaComprometidaInstalacion < $hoy )
+                            <li class="text-danger"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} - {{ $row->cliente->nombre}} {{ $row->Codigo }}
+                        @elseif ( $row->FechaComprometidaInstalacion == $hoy )
+                            <li class="text-warning"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} - {{ $row->cliente->nombre}} {{ $row->Codigo }}
+                        @else
+                            <li class="text-success"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} - {{ $row->cliente->nombre}} {{ $row->Codigo }}
+                        @endif
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
 <hr>
 
 <div class="row">

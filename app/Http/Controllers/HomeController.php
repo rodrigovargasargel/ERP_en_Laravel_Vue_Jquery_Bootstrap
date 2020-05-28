@@ -40,9 +40,9 @@ class HomeController extends Controller
         $servicios_fin=\App\Models\Servicio::query()->with('clientes')
             ->where('EstatusServicio','=',0)
             ->where('FechaInicioDesactivacion','>=' ,'2020-01-01')->orderBy('FechaInicioDesactivacion', 'desc')->get();
-
+        $pendientes = Servicio::with('cliente')->where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
 
         //dd($servicios->count());
-        return view('home', ['servicios'=>$servicios, 'servicios_nuevos'=>$servicios_nuevos, 'servicios_corte'=>$servicios_corte,'servicios_fin'=>$servicios_fin,'tservicios'=>$tservicios]);
+        return view('home', ['servicios'=>$servicios, 'servicios_nuevos'=>$servicios_nuevos, 'servicios_corte'=>$servicios_corte,'servicios_fin'=>$servicios_fin,'tservicios'=>$tservicios,'pendientes'=>$pendientes]);
     }
 }
