@@ -194,8 +194,11 @@ Route::group(['middleware' => ['auth']], function () {
       Route::get('/facturacion/lista_filtro2/{rut_cliente}', 'facturaController@lista_filtro2')->name("/facturacion/lista_filtro2");
        Route::get('/facturacion/guardar_pago/{id_factura}/{monto}/{fecha_pago}/{tipo_pago}', 'facturaController@guardar_pago')->name('/facturacion/guardar_pago');
     Route::get('/facturacion/eliminar_pago/{id_pago}', 'facturaController@eliminar_pago')->name('/facturacion/eliminar_pago');
+    Route::get('/facturacion/rpt_pagos', 'facturaController@rpt_pagos')->name('/facturacion/rpt_pagos');
+    Route::post('/facturacion/rpt_pagos_filtro/', 'facturaController@rpt_pagos_filtro')->name('/facturacion/rpt_pagos_filtro');
 
-       /**=========== Rutas Fermin ============ */
+
+    /**=========== Rutas Fermin ============ */
        Route::get('/factibilidades', 'Contacto_FactibilidadController@vista')->name('factibilidades');
        Route::get('/factibilidades/{id}', 'Contacto_FactibilidadController@ver')->name('factibilidades.ver');
        Route::get('/torres','mantenedor_siteController@index')->name('/torres');

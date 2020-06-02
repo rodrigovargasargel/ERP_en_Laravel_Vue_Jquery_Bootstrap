@@ -485,8 +485,8 @@
                 sum: 5,
                 buttons: [
 
-                    {extend: 'excel', title: 'Notas de Venta de Teledata'},
-                    {extend: 'pdf', title: 'Notas de Venta de Teledata'},
+                    {extend: 'excel', title: 'Documentos Emitidos'},
+                    {extend: 'pdf', title: 'Documentos Emitidos'},
 
 
                 ],
@@ -499,7 +499,7 @@
             var tot_pago = 0;
             var tot_saldo = 0;
 
-            $('#dataTables-example').DataTable().rows().data().each(function (el, index) {
+            /* $('#dataTables-example').DataTable().rows().data().each(function (el, index) {
                 //Asumiendo que es la columna 5 de cada fila la que quieres agregar a la sumatoria
                 var dato = el[4].replace('<small>', '');
                 var dato2 = dato.replace('</small>', '');
@@ -525,7 +525,7 @@
                 tot_saldo += parseInt(num);
 
             });
-            /*console.log("holaa: "+tot_tot);
+            console.log("holaa: "+tot_tot);
              $('#tot_neto').html(tot_neto);
              $('#tot_tot').html(tot_tot);
              $('#tot_pago').html(tot_pago);

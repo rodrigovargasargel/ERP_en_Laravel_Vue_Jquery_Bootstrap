@@ -60,17 +60,17 @@ class facturaController extends Controller
     }
     public function rpt_pagos(){
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
-        $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('facturas_pagos.Monto','!=',null)->orderBy('Id','Desc')->get();
-
+       // $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('facturas_pagos.Monto','!=',null)->orderBy('Id','Desc')->get();
+        //dd($facturas);
+        return view('facturacion.pagos',['clientes'=>$clientes,'facturas'=>'Seleccione Cliente en la lista de arriba a la derecha...' ]);
     }
-    public function rpt_pagos_filtro($rut_cliente){
+    public function rpt_pagos_filtro(Request $request){
 
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
-        $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Rut','=',$rut_cliente)->orderBy('Id','Desc')->get();
-
-        $cliente_old=$rut_cliente;
+        $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Rut','=',$request->cliente)->orderBy('Id','Desc')->get();
+        $cliente_old=$request->cliente;
         // dd($facturas);
-        return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes, 'tipo_pago'=>$tipo_pago,'cliente_old'=>$cliente_old]);
+        return view('facturacion.pagos',['facturas'=>$facturas,'clientes'=>$clientes, 'cliente_old'=>$cliente_old]);
     }
     public function guardar_pago($id_factura, $monto, $fecha_pago, $tipo_pago){
         $hoy = date('Y-m-d H:i:s');

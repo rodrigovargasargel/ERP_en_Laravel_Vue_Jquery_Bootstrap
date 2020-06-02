@@ -1,0 +1,258 @@
+@extends('layouts.app')
+@section('title')
+    Nota de Venta
+@endsection
+@section('content')
+    <?php
+    if (isset($cliente_old)){
+        $clienteold=$cliente_old;
+    }
+    else{
+        $clienteold="";
+    }
+    use Carbon\Carbon;
+    $total_saldo=0;
+    $total_afavor=0;
+    $total_facturado=0;
+    //$carbon = new \Carbon\Carbon();
+    ?>
+
+
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-lg-10">
+            <h2><img src="{!! asset('img/logo_ico.png') !!}"> Teledata ERP</h2>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="{{ url('/') }}">Home</a>
+                </li>
+                <li>
+                    <a>Facturacion</a>
+                </li>
+                <li class="active">
+                    <strong>Pagos</strong>
+                </li>
+            </ol>
+        </div>
+
+    </div>
+    <div class="wrapper wrapper-content animated fadeInRight">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="ibox float-e-margins">
+
+                    <div class="ibox-title">
+                        <div class="col-lg-5">
+                            <h5><i class="fa fa-money"></i>  Pagos Ingresados</h5>
+                        </div>
+
+                        <div class="col-lg-7">
+                            <form name="filtro" method="post" action="{{ url('facturacion/rpt_pagos_filtro') }}">
+                                {{csrf_field()}}
+                                <select class="selectpicker form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="this.form.submit()" >
+                                    <option value="">-Digite y Seleccione Cliente-</option>
+                                    @foreach($clientes as $cliente)
+                                        <option value="{{$cliente->rut}}" rut="{{$cliente->rut}}">{{$cliente->nombre}} - {{$cliente->rut}}</option>
+                                    @endforeach
+                                </select>
+                            </form>
+                        </div>
+
+
+                        <div class="ibox-content table-responsive">
+
+                            <table class="table  table-bordered table-striped dataTables-example "  id="dataTables-example" >
+                                <thead>
+                                <tr>
+
+                                    <th width="15%">Cliente</th>
+                                    <th>Num Doc</th>
+                                    <th>Fecha_Doc</th>
+                                    <th>Fecha_Pago</th>
+                                    <th>Glosa</th>
+
+                                    <th>Total Doc</th>
+                                    <th>Pagos</th>
+                                    <th>Saldo</th>
+                                    <th>A favor</th>
+
+                                </tr>
+                                </thead>
+                                <tbody>
+                                 @if($facturas != "Seleccione Cliente en la lista de arriba a la derecha...")
+
+                                     @foreach($facturas as $index=>$factura)
+                                            @if($factura->pagos != null)
+                                                @foreach($factura->pagos as $fpagos)
+                                                    <?php
+                                                    $fecha1=Carbon::parse($factura->FechaFacturacion);
+                                                    $fecha1=$fecha1->format('d-m-Y');
+                                                    $fecha2=Carbon::parse($fpagos->FechaPago);
+                                                    $fecha2=$fecha2->format('d-m-Y');
+                                                    $pagos=0;
+                                                    $neto=0;
+                                                    $total=0;
+                                                    $saldo=0;
+                                                    $afavor=0;
+                                                    $total_pagos=0;
+
+                                                    if ($factura->detalle != null){
+                                                        //var_dump($factura->detalle);
+
+                                                        $glosa="";
+                                                        $neto=$factura->detalle->sum('Valor');
+                                                        $total=$factura->detalle->sum('Total');
+                                                        $total=round( $total, 0, PHP_ROUND_HALF_UP);
+                                                        //$pagos=$factura->pagos->sum('Monto');
+                                                       // $concepto=$factura->detalle->values()->first();
+
+                                                    }
+
+                                                    else{
+                                                        $neto=0;
+                                                        $total=0;
+                                                        $pagos=0;
+
+                                                    }
+                                                    if ($fpagos != null){
+                                                        $pagos=$fpagos->Monto;
+                                                        $saldo=$total-$pagos;
+                                                        $saldo=round( $saldo, 0, PHP_ROUND_HALF_UP);
+                                                        $total_pagos=$total_pagos+$pagos;
+                                                        if ($saldo < 0){
+                                                            $afavor=$saldo;
+                                                            $saldo=0;
+                                                            $afavor=round( $afavor, 0, PHP_ROUND_HALF_UP);
+                                                            $afavor=$afavor*(-1);  // pff el valor es negativo, pero las titis se confunden con el signo (-) por eso se los dejo en (+) y en columna aparte.
+                                                        }
+
+                                                    }
+                                                    else{
+                                                        $pagos=0;
+                                                        $saldo=0;
+                                                    }
+
+                                                    if($factura->EstatusFacturacion==2){
+                                                        $estilo='text-danger';
+                                                        $saldo="";
+                                                        $pagos="";
+                                                        if($factura->devoluciones->DevolucionAmount < $total){
+                                                            $pagos=$factura->pagos->sum('Monto');
+                                                            $saldo=$total-$factura->devoluciones->DevolucionAmount-$pagos;
+
+                                                        }
+
+                                                    }
+
+                                                    else{
+                                                        $estilo='text-dark';
+                                                    }
+
+                                                    if ($factura->pagos != null){
+                                                    ?>
+
+                                                    <tr class="  {{$estilo}}">
+
+                                                        <td class="{{$estilo}}">
+                                                            <small>{{$factura->cliente->nombre}}</small>
+                                                        </td>
+                                                        <td class="{{$estilo}}">
+                                                            <small>{{$factura->NumeroDocumento}}</small>
+                                                        </td>
+                                                        <td class="{{$estilo}}">
+                                                            <small>{{$fecha1}}</small>
+                                                        </td>
+                                                        <td class="{{$estilo}}">
+                                                            <small>{{$fecha2}}</small>
+                                                        </td>
+                                                        <td>
+                                                            <small>{{$fpagos->Detalle}} </small>
+                                                        </td>
+                                                        <td class="{{$estilo}}" align="right">
+                                                            <small>{{$total}} </small>
+                                                        </td>
+
+                                                        <td class="{{$estilo}}" align="right">
+
+                                                                <small>{{$pagos}} </small>
+
+                                                        </td>
+                                                        <td class="{{$estilo}}" align="right">
+                                                            @if($saldo != 0)
+                                                                <small>{{$saldo}} </small>
+                                                            @else
+                                                                <small>{{$saldo}}</small>
+                                                            @endif
+                                                        </td>
+                                                        <td class="{{$estilo}}" align="right">
+                                                            @if($afavor != 0)
+                                                                <small>{{$afavor}} </small>
+                                                            @else
+                                                                <small>{{$afavor}}</small>
+                                                            @endif
+                                                        </td>
+
+                                                    </tr>
+
+                                                    <?php
+                                                            } //fin if ($factura->pagos != null)
+                                                    if (($saldo != "")&&($saldo !=null))
+                                                        $total_saldo=$total_saldo + $saldo;
+                                                    if($factura->EstatusFacturacion!=2)
+                                                        $total_facturado=$total_facturado+$total;
+
+                                                    $total_afavor=$total_afavor+$afavor;
+                                                    ?>
+                                                @endforeach
+                                            @endif
+                                        @endforeach
+                                        <tr><td></td><td></td><td></td><td></td><td id="tot_neto">Totales </td><td id="tot_tot" align="right"><label>{{$total_facturado}}</label></td><td align="right" id="tot_pago"><label>{{$total_pagos}}</label></td><td id="tot_saldo" align="right"><label>{{$total_saldo}}</label></td><td align="right"><label>{{$total_afavor}}</label></td></tr>
+
+                                     @else
+                                     <tr><td colspan="5">{{$facturas}}</td></tr>
+                                 @endif
+
+                                </tbody>
+
+
+                            </table>
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+@endsection
+  @section('mijava')
+     <script>
+        $(document).ready(function() {
+
+        // $('.footable').footable();
+        // $('.footable2').footable();
+
+            $('.dataTables-example').DataTable({
+
+            pageLength: 25,
+            order: [[0, "desc"]],
+            responsive: true,
+            dom: '<"html5buttons"B>lTfgitp',
+            sum: 5,
+            buttons: [
+
+            {extend: 'excel', title: 'Documentos Pagados'},
+            {extend: 'pdf', title: 'Documentos Pagados'},
+
+
+            ],
+
+
+            });
+
+
+        });
+
+
+     </script>
+  @endsection
