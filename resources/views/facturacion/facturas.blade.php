@@ -12,6 +12,7 @@
             }
     use Carbon\Carbon;
     $total_saldo=0;
+    $total_afavor=0;
     $total_facturado=0;
     //$carbon = new \Carbon\Carbon();
     ?>
@@ -71,14 +72,16 @@
                             <thead>
                             <tr>
 
-                                <th>Id</th>
+                                <!--<th>Id</th>-->
                                 <th>Fecha</th>
+                                <th>Fecha v.</th>
                                 <th>Tipo Doc.</th>
                                 <th width="20%">Cliente</th>
-                                <th width="20%">Descripción</th>
+                                <th width="15%">Descripción</th>
                                 <th>Total</th>
                                 <th>Pagos</th>
-                                <th>saldo</th>
+                                <th>Saldo</th>
+                                <th>A favor</th>
                                 <th>Num Docs</th>
                                 <th>Acciones</th>
                                 <!--<th>Responsable</th>
@@ -93,10 +96,13 @@
                                     <?php
                                     $fecha1=Carbon::parse($factura->FechaFacturacion);
                                     $fecha1=$fecha1->format('d-m-Y');
+                                    $fecha2=Carbon::parse($factura->FechaVencimiento);
+                                    $fecha2=$fecha2->format('d-m-Y');
                                     $pagos=0;
                                     $neto=0;
                                     $total=0;
                                     $saldo=0;
+                                    $afavor=0;
 
                                     if ($factura->detalle != null){
                                         //var_dump($factura->detalle);
@@ -119,6 +125,13 @@
                                         $pagos=$factura->pagos->sum('Monto');
                                         $saldo=$total-$pagos;
                                         $saldo=round( $saldo, 0, PHP_ROUND_HALF_UP);
+                                        if ($saldo < 0){
+                                            $afavor=$saldo;
+                                                $saldo=0;
+                                            $afavor=round( $afavor, 0, PHP_ROUND_HALF_UP);
+                                            $afavor=$afavor*(-1);  // pff el valor es negativo, pero las titis se confunden con el signo (-) por eso se los dejo en (+) y en columna aparte.
+                                        }
+
                                     }
                                     else{
                                         $pagos=0;
@@ -144,11 +157,14 @@
 
                                     ?>
                                     <tr class="  {{$estilo}}">
-                                        <td class="{{$estilo}}">
+                                      <!--  <td class="{{$estilo}}">
                                             <small> {{$factura->Id}}</small>
-                                        </td>
+                                        </td>-->
                                         <td class="{{$estilo}}">
                                             <small>{{$fecha1}}</small>
+                                        </td>
+                                        <td class="{{$estilo}}">
+                                            <small>{{$fecha2}}</small>
                                         </td>
                                         <td class="{{$estilo}}">
                                             <small>{{$factura->tipo->nombre}}</small>
@@ -175,9 +191,17 @@
                                             @if($saldo != 0)
                                             <small>{{number_format($saldo,0,',','.')}} </small>
                                                 @else
-                                                <small>{{$saldo}} </small>
+                                                <small>{{$saldo}}</small>
                                             @endif
                                         </td>
+                                          <td class="{{$estilo}}">
+                                              @if($afavor != 0)
+                                                  <small>{{number_format($afavor,0,',','.')}} </small>
+                                              @else
+                                                  <small>{{$afavor}}</small>
+                                              @endif
+                                          </td>
+
                                          <td>
                                              <small> <a href="{{$factura->UrlPdfBsale}}" title="ver documento" target="_blank"><i class="fa fa-file-pdf-o"></i> {{$factura->NumeroDocumento}}</a></small>
                                              @if ($factura->devoluciones != null)
@@ -227,12 +251,14 @@
                                   $total_saldo=$total_saldo + $saldo;
                                     if($factura->EstatusFacturacion!=2)
                                     $total_facturado=$total_facturado+$total;
+
+                                    $total_afavor=$total_afavor+$afavor;
                                   ?>
                                 @endforeach
 
                             </tbody>
                             <tfoot>
-                            <tr><td colspan="4"></td><td id="tot_neto">Total Facturado: </td><td id="tot_tot"><label>{{number_format($total_facturado,0,',','.')}}</label></td><td id="tot_pago">Total Saldo :</td><td id="tot_saldo"><label>{{number_format($total_saldo,0,',','.')}}</label></td><td></td><td></td></tr>
+                            <tr><td colspan="4"></td><td id="tot_neto">Total Facturado: </td><td id="tot_tot"><label>{{number_format($total_facturado,0,',','.')}}</label></td><td id="tot_pago">Total Saldo :</td><td id="tot_saldo"><label>{{number_format($total_saldo,0,',','.')}}</label></td><td><label>{{number_format($total_afavor,0,',','.')}}</label></td><td></td></tr>
                             </tfoot>
 
                         </table>

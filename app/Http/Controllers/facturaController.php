@@ -58,6 +58,20 @@ class facturaController extends Controller
         return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes, 'tipo_pago'=>$tipo_pago,'cliente_old'=>$cliente_old]);
 
     }
+    public function rpt_pagos(){
+        $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
+        $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('facturas_pagos.Monto','!=',null)->orderBy('Id','Desc')->get();
+
+    }
+    public function rpt_pagos_filtro($rut_cliente){
+
+        $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
+        $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Rut','=',$rut_cliente)->orderBy('Id','Desc')->get();
+
+        $cliente_old=$rut_cliente;
+        // dd($facturas);
+        return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes, 'tipo_pago'=>$tipo_pago,'cliente_old'=>$cliente_old]);
+    }
     public function guardar_pago($id_factura, $monto, $fecha_pago, $tipo_pago){
         $hoy = date('Y-m-d H:i:s');
 

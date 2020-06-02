@@ -114,14 +114,17 @@
               <li>
                   <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"> Proveedores</i> <span class="nav-label"></span> </a>
               </li>
-          @endif
-
               <li>
                   <a href="{{ url('/correos/create') }}"><i class="fa fa-envelope"> Envío de Correos</i> <span class="nav-label"></span> </a>
               </li>
               <li>
                   <a href="{{ url('/planes') }}"><i class="fa fa-dropbox"> Planes</i> <span class="nav-label"></span> </a>
               </li>
+              <li>
+                  <a href="{{ url('/logs/eventos') }}"><i class="fa fa-eye"> Log de Eventos</i> <span class="nav-label"></span> </a>
+              </li>
+          @endif
+
 
               <li>
                   <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-th-list"> Marcas</i> <span class="nav-label"></span> </a>
@@ -133,9 +136,7 @@
               <li>
                   <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"> Equipos</i> <span class="nav-label"></span> </a>
               </li>
-              <li>
-                  <a href="{{ url('/logs/eventos') }}"><i class="fa fa-eye"> Log de Eventos</i> <span class="nav-label"></span> </a>
-              </li>
+
 
       </ul>
   </li>
