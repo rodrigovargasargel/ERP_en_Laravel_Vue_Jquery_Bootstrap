@@ -72,7 +72,7 @@
                             <thead>
                             <tr>
 
-                                <!--<th>Id</th>-->
+                                <th>Id</th>
                                 <th>Fecha</th>
                                 <th>Fecha v.</th>
                                 <th>Tipo Doc.</th>
@@ -157,9 +157,9 @@
 
                                     ?>
                                     <tr class="  {{$estilo}}">
-                                      <!--  <td class="{{$estilo}}">
+                                       <td class="{{$estilo}}">
                                             <small> {{$factura->Id}}</small>
-                                        </td>-->
+                                        </td>
                                         <td class="{{$estilo}}">
                                             <small>{{$fecha1}}</small>
                                         </td>
