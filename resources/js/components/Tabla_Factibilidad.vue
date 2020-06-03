@@ -2,16 +2,64 @@
     <div>
         <md-card>
       <md-card-header>
-        <div class="md-title">Factibilidades</div>
+
+          <div class="md-layout">
+
+              <div class="md-layout-item">
+                  <div class="fila">
+                      <div class="col-6">
+                          <div class="md-title">Factibilidades</div>
+                      </div>
+                      <div class="col-6">
+                          <md-button class="md-icon-button md-raised md-primary" @click="abrirModalFactibilidad()">
+                            <md-icon>add</md-icon>
+                        </md-button>
+                      </div>
+                  </div>
+                
+                
+              </div>
+
+              <!-- <div class="md-layout-item">
+                    <md-button class="md-icon-button md-raised md-primary" @click="abrirModalFactibilidad()">
+                        <md-icon>add</md-icon>
+                    </md-button>
+                    <md-switch @click="edicion = !edicion" v-model="edicion" class="md-primary">Edición</md-switch>
+                    
+                </div> -->
+                <div class="md-layout-item">
+                <md-switch v-for="cab in cabeceras_ocultables" :key="cab.titulo" v-model="cab.visible" class="md-primary">{{cab.titulo}}</md-switch>
+            </div>
+            <div class="md-layout-item">
+                    <div class="fila">
+                        <div class="col-1">
+                            <input placeholder="Buscar..." v-model="search" @input="searchOnTable" class="form-control"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="md-layout-item">
+                    <div class="fila">
+                        <div class="col-6">
+                            <date-picker placeholder="Rango Fechas Excel"  v-model="fechas_excel" :first-day-of-week="0" format="DD-MM-YYYY" :default-value="moment().format('YYYY-MM-DD')" valueType="YYYY-MM-DD" range></date-picker>
+                        </div>
+                        <div class="col-6">
+                            <md-button class=" md-icon-button btn-verde" style="display:inline-block" @click="generarExcel()">
+                                <md-icon class="iconoblanco">description</md-icon>
+                            </md-button>
+                        </div>
+                    </div>
+                </div>
+                
+          </div>
+
       </md-card-header>
 
-      <md-card-content>
+      <!-- <md-card-content>
           <div class="md-layout">
             <div class="md-layout-item">
                 <md-button class="md-icon-button md-raised md-primary" @click="abrirModalFactibilidad()">
                     <md-icon>add</md-icon>
                 </md-button>
-                <!-- <md-switch @click="edicion = !edicion" v-model="edicion" class="md-primary">Edición</md-switch> -->
                 
             </div>
             <div class="md-layout-item">
@@ -29,7 +77,7 @@
                 <md-switch v-for="cab in cabeceras_ocultables" :key="cab.titulo" v-model="cab.visible" class="md-primary">{{cab.titulo}}</md-switch>
             </div>
         </div>
-      </md-card-content>
+      </md-card-content> -->
 
       <!-- <md-card-actions>
         <md-button>Action</md-button>
@@ -574,8 +622,8 @@ th {
 
 
 td{
-    padding: 0.4em;
-    height: 51.4px;
+    /* padding: 0.4em; */
+    /* height: 51.4px; */
     /* background: #fff; */
 }
 
@@ -727,5 +775,19 @@ a {
     height: 260px;
 }
 /**sobreescritura de estilos del calendario */
+
+.fila {
+  display: flex;
+}
+
+.col-6 {
+  flex: 50%;
+  margin: 0 0.5%;
+}
+
+.col-1{
+    flex: 100%;
+    margin: 0 0.5%;
+}
 
 </style>
