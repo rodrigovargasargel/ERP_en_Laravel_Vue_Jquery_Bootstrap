@@ -2987,6 +2987,54 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -8390,7 +8438,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\nbody{\r\n    color:#000;\n}\n.md-table-cell-container{\r\n    padding: 6px 6px;\n}\n.md-theme-default a:not(.md-button) {\r\n    color: #fff;\r\n    color: var(--md-theme-default-primary-on-background, #fff);\n}\nth {\r\n  background: #fff;\r\n  position: -webkit-sticky;\r\n  position: sticky;\r\n  padding: 0.5em 0.4em;\r\n  top: 0;\r\n  z-index:20;\r\n  /* min-width: 150px; */\r\n  height:40px;\r\n  /* border: 1px solid #000; */\r\n  box-shadow: 0 2px 2px 0px rgba(56, 55, 55, 0.4);\n}\r\n\r\n/**anchos de columna */\n.chico{\r\n    min-width: 60px;\n}\n.mediano{\r\n    min-width: 150px;\n}\n.grande{\r\n    min-width: 250px;\n}\n.muy_grande{\r\n    min-width: 300px;\n}\r\n/**anchos de columna */\ntd{\r\n    padding: 0.4em;\r\n    height: 51.4px;\r\n    /* background: #fff; */\n}\ntr:nth-child(even) {\r\n  /* background-color: #f2f2f2; */\r\n  border-top:1px solid #dbdbdb;\r\n  border-bottom: 1px solid #dbdbdb;\r\n  /* background-color: #f2f2f2; */\n}\n.container-tabla{\r\n    overflow-x:auto;\r\n    max-height:420px;\r\n    margin-top:1em;\r\n    border:1px solid #B0BEC5;\n}\r\n  /* table {\r\n  border-collapse: collapse;\r\n  width: 100%;\r\n}\r\n\r\ntable, th, td {\r\n  border: 1px solid black;\r\n}\r\ntd{\r\n    height: 40px;\r\n    max-height: 40px;\r\n    padding-left: 5px;\r\n    padding-right: 5px;\r\n    padding-bottom: 5px;\r\n}\r\n.md-field{\r\n    margin: 0px;\r\n}\r\nth{\r\n    padding: 0px 0px;\r\n    min-width: 100px;\r\n    max-width: 100px;\r\n    height: 40px;\r\n} */\r\n\r\n/**estilos de tabla */\na:hover, a:focus {\r\n    text-decoration: none;\n}\n.nav-header a {\r\n    color: #DFE4ED;\n}\na {\r\n    cursor: pointer;\r\n    text-decoration:none;\r\n    background-color: transparent;\n}\r\n\r\n/* input con icono */\n.input-container { /* IE10 */\r\n  display: flex;\r\n  width: 100%;\r\n  /* margin-bottom: 15px; */\n}\n.icon {\r\n  padding: 10px;\r\n  background: dodgerblue;\r\n  color: white;\r\n  min-width: 50px;\r\n  text-align: center;\n}\n.input-field {\r\n  width: 100%;\r\n  padding: 10px;\r\n  outline: none;\n}\n.btn{\r\n        padding: 4px 4px;\n}\r\n\r\n/**estilo de focus en fila */\n#tabla_solicitudes tbody tr:focus {\r\n  /* background-color: red; */\r\n  border: 1px solid #81D4FA;\n}\r\n\r\n/**se coloco porque al aplicar clase con color blanco no se veian las letras */\n.form-control{\r\n    color: #555 !important;\n}\r\n\r\n/**colores de acuerdo al estado de una solicitud */\n.verde{\r\n    background-color: #C8E6C9 !important;\n}\n.naranjo{\r\n    background-color: #FFCC80 !important;\n}\n.plomo{\r\n    background-color: #B0BEC5 !important;\r\n    /* color: #f2f2f2; */\n}\n.azul{\r\n    background-color: #90CAF9 !important;\r\n    /* color: #f2f2f2; */\n}\r\n/**colores de acuerdo al estado de una solicitud */\n.iconoblanco {\r\n    color: #fff !important;\n}\n.iconorojo {\r\n    color: #e04924 !important;\n}\n.iconoverde {\r\n    color: #43A047 !important;\n}\r\n\r\n/**color badge comentario */\n.md-badge.md-theme-default {\r\n    color: #fff;\r\n    background-color: #43A047;\n}\n.btn-verde{\r\n    color: #fff !important;\r\n    background-color: #43A047 !important;\n}\n.btn-rojo{\r\n    color: #fff !important;\r\n    background-color: #e04924 !important;\n}\r\n\r\n/**clase ocultar */\n.hidden{\r\n    display: none;\n}\r\n\r\n/**sobreescritura de estilos del calendario */\n.mx-table-date>thead>tr>th{\r\n    text-align:center;\n}\n.mx-calendar-content{\r\n    height: 260px;\n}\r\n/**sobreescritura de estilos del calendario */\r\n\r\n", ""]);
+exports.push([module.i, "\nbody{\r\n    color:#000;\n}\n.md-table-cell-container{\r\n    padding: 6px 6px;\n}\n.md-theme-default a:not(.md-button) {\r\n    color: #fff;\r\n    color: var(--md-theme-default-primary-on-background, #fff);\n}\nth {\r\n  background: #fff;\r\n  position: -webkit-sticky;\r\n  position: sticky;\r\n  padding: 0.5em 0.4em;\r\n  top: 0;\r\n  z-index:20;\r\n  /* min-width: 150px; */\r\n  height:40px;\r\n  /* border: 1px solid #000; */\r\n  box-shadow: 0 2px 2px 0px rgba(56, 55, 55, 0.4);\n}\r\n\r\n/**anchos de columna */\n.chico{\r\n    min-width: 60px;\n}\n.mediano{\r\n    min-width: 150px;\n}\n.grande{\r\n    min-width: 250px;\n}\n.muy_grande{\r\n    min-width: 300px;\n}\r\n/**anchos de columna */\ntd{\r\n    /* padding: 0.4em; */\r\n    /* height: 51.4px; */\r\n    /* background: #fff; */\n}\ntr:nth-child(even) {\r\n  /* background-color: #f2f2f2; */\r\n  border-top:1px solid #dbdbdb;\r\n  border-bottom: 1px solid #dbdbdb;\r\n  /* background-color: #f2f2f2; */\n}\n.container-tabla{\r\n    overflow-x:auto;\r\n    max-height:420px;\r\n    margin-top:1em;\r\n    border:1px solid #B0BEC5;\n}\r\n  /* table {\r\n  border-collapse: collapse;\r\n  width: 100%;\r\n}\r\n\r\ntable, th, td {\r\n  border: 1px solid black;\r\n}\r\ntd{\r\n    height: 40px;\r\n    max-height: 40px;\r\n    padding-left: 5px;\r\n    padding-right: 5px;\r\n    padding-bottom: 5px;\r\n}\r\n.md-field{\r\n    margin: 0px;\r\n}\r\nth{\r\n    padding: 0px 0px;\r\n    min-width: 100px;\r\n    max-width: 100px;\r\n    height: 40px;\r\n} */\r\n\r\n/**estilos de tabla */\na:hover, a:focus {\r\n    text-decoration: none;\n}\n.nav-header a {\r\n    color: #DFE4ED;\n}\na {\r\n    cursor: pointer;\r\n    text-decoration:none;\r\n    background-color: transparent;\n}\r\n\r\n/* input con icono */\n.input-container { /* IE10 */\r\n  display: flex;\r\n  width: 100%;\r\n  /* margin-bottom: 15px; */\n}\n.icon {\r\n  padding: 10px;\r\n  background: dodgerblue;\r\n  color: white;\r\n  min-width: 50px;\r\n  text-align: center;\n}\n.input-field {\r\n  width: 100%;\r\n  padding: 10px;\r\n  outline: none;\n}\n.btn{\r\n        padding: 4px 4px;\n}\r\n\r\n/**estilo de focus en fila */\n#tabla_solicitudes tbody tr:focus {\r\n  /* background-color: red; */\r\n  border: 1px solid #81D4FA;\n}\r\n\r\n/**se coloco porque al aplicar clase con color blanco no se veian las letras */\n.form-control{\r\n    color: #555 !important;\n}\r\n\r\n/**colores de acuerdo al estado de una solicitud */\n.verde{\r\n    background-color: #C8E6C9 !important;\n}\n.naranjo{\r\n    background-color: #FFCC80 !important;\n}\n.plomo{\r\n    background-color: #B0BEC5 !important;\r\n    /* color: #f2f2f2; */\n}\n.azul{\r\n    background-color: #90CAF9 !important;\r\n    /* color: #f2f2f2; */\n}\r\n/**colores de acuerdo al estado de una solicitud */\n.iconoblanco {\r\n    color: #fff !important;\n}\n.iconorojo {\r\n    color: #e04924 !important;\n}\n.iconoverde {\r\n    color: #43A047 !important;\n}\r\n\r\n/**color badge comentario */\n.md-badge.md-theme-default {\r\n    color: #fff;\r\n    background-color: #43A047;\n}\n.btn-verde{\r\n    color: #fff !important;\r\n    background-color: #43A047 !important;\n}\n.btn-rojo{\r\n    color: #fff !important;\r\n    background-color: #e04924 !important;\n}\r\n\r\n/**clase ocultar */\n.hidden{\r\n    display: none;\n}\r\n\r\n/**sobreescritura de estilos del calendario */\n.mx-table-date>thead>tr>th{\r\n    text-align:center;\n}\n.mx-calendar-content{\r\n    height: 260px;\n}\r\n/**sobreescritura de estilos del calendario */\n.fila {\r\n  display: flex;\n}\n.col-6 {\r\n  flex: 50%;\r\n  margin: 0 0.5%;\n}\n.col-1{\r\n    flex: 100%;\r\n    margin: 0 0.5%;\n}\r\n\r\n", ""]);
 
 // exports
 
@@ -79793,104 +79841,38 @@ var render = function() {
         "md-card",
         [
           _c("md-card-header", [
-            _c("div", { staticClass: "md-title" }, [_vm._v("Factibilidades")])
-          ]),
-          _vm._v(" "),
-          _c("md-card-content", [
             _c("div", { staticClass: "md-layout" }, [
-              _c(
-                "div",
-                { staticClass: "md-layout-item" },
-                [
-                  _c(
-                    "md-button",
-                    {
-                      staticClass: "md-icon-button md-raised md-primary",
-                      on: {
-                        click: function($event) {
-                          return _vm.abrirModalFactibilidad()
-                        }
-                      }
-                    },
-                    [_c("md-icon", [_vm._v("add")])],
-                    1
-                  )
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "div",
-                { staticClass: "md-layout-item" },
-                [
-                  _c("date-picker", {
-                    attrs: {
-                      placeholder: "Rango Fechas Excel",
-                      "first-day-of-week": 0,
-                      format: "DD-MM-YYYY",
-                      "default-value": _vm.moment().format("YYYY-MM-DD"),
-                      valueType: "YYYY-MM-DD",
-                      range: ""
-                    },
-                    model: {
-                      value: _vm.fechas_excel,
-                      callback: function($$v) {
-                        _vm.fechas_excel = $$v
-                      },
-                      expression: "fechas_excel"
-                    }
-                  }),
+              _c("div", { staticClass: "md-layout-item" }, [
+                _c("div", { staticClass: "fila" }, [
+                  _c("div", { staticClass: "col-6" }, [
+                    _c("div", { staticClass: "md-title" }, [
+                      _vm._v("Factibilidades")
+                    ])
+                  ]),
                   _vm._v(" "),
                   _c(
-                    "md-button",
-                    {
-                      staticClass: " md-icon-button btn-verde",
-                      on: {
-                        click: function($event) {
-                          return _vm.generarExcel()
-                        }
-                      }
-                    },
+                    "div",
+                    { staticClass: "col-6" },
                     [
-                      _c("md-icon", { staticClass: "iconoblanco" }, [
-                        _vm._v("description")
-                      ])
+                      _c(
+                        "md-button",
+                        {
+                          staticClass: "md-icon-button md-raised md-primary",
+                          on: {
+                            click: function($event) {
+                              return _vm.abrirModalFactibilidad()
+                            }
+                          }
+                        },
+                        [_c("md-icon", [_vm._v("add")])],
+                        1
+                      )
                     ],
                     1
                   )
-                ],
-                1
-              ),
+                ])
+              ]),
               _vm._v(" "),
-              _c("div", { staticClass: "md-layout-item" }, [
-                _c("input", {
-                  directives: [
-                    {
-                      name: "model",
-                      rawName: "v-model",
-                      value: _vm.search,
-                      expression: "search"
-                    }
-                  ],
-                  staticClass: "form-control",
-                  attrs: { placeholder: "Buscar..." },
-                  domProps: { value: _vm.search },
-                  on: {
-                    input: [
-                      function($event) {
-                        if ($event.target.composing) {
-                          return
-                        }
-                        _vm.search = $event.target.value
-                      },
-                      _vm.searchOnTable
-                    ]
-                  }
-                })
-              ])
-            ]),
-            _vm._v(" "),
-            _c("div", { staticClass: "md-layout" }, [
               _c(
                 "div",
                 { staticClass: "md-layout-item" },
@@ -79912,7 +79894,93 @@ var render = function() {
                   )
                 }),
                 1
-              )
+              ),
+              _vm._v(" "),
+              _c("div", { staticClass: "md-layout-item" }, [
+                _c("div", { staticClass: "fila" }, [
+                  _c("div", { staticClass: "col-1" }, [
+                    _c("input", {
+                      directives: [
+                        {
+                          name: "model",
+                          rawName: "v-model",
+                          value: _vm.search,
+                          expression: "search"
+                        }
+                      ],
+                      staticClass: "form-control",
+                      attrs: { placeholder: "Buscar..." },
+                      domProps: { value: _vm.search },
+                      on: {
+                        input: [
+                          function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.search = $event.target.value
+                          },
+                          _vm.searchOnTable
+                        ]
+                      }
+                    })
+                  ])
+                ])
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "md-layout-item" }, [
+                _c("div", { staticClass: "fila" }, [
+                  _c(
+                    "div",
+                    { staticClass: "col-6" },
+                    [
+                      _c("date-picker", {
+                        attrs: {
+                          placeholder: "Rango Fechas Excel",
+                          "first-day-of-week": 0,
+                          format: "DD-MM-YYYY",
+                          "default-value": _vm.moment().format("YYYY-MM-DD"),
+                          valueType: "YYYY-MM-DD",
+                          range: ""
+                        },
+                        model: {
+                          value: _vm.fechas_excel,
+                          callback: function($$v) {
+                            _vm.fechas_excel = $$v
+                          },
+                          expression: "fechas_excel"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "div",
+                    { staticClass: "col-6" },
+                    [
+                      _c(
+                        "md-button",
+                        {
+                          staticClass: " md-icon-button btn-verde",
+                          staticStyle: { display: "inline-block" },
+                          on: {
+                            click: function($event) {
+                              return _vm.generarExcel()
+                            }
+                          }
+                        },
+                        [
+                          _c("md-icon", { staticClass: "iconoblanco" }, [
+                            _vm._v("description")
+                          ])
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                ])
+              ])
             ])
           ])
         ],
