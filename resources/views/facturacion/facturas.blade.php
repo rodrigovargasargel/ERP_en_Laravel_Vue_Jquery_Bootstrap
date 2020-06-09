@@ -46,19 +46,24 @@
                 <div class="ibox float-e-margins">
 
                        <div class="ibox-title">
-                         <div class="col-lg-5">
+                         <div class="col-lg-3">
                             <h5><i class="fa fa-files-o"></i>  Documentos Emitidos</h5>
                          </div>
 
-                        <div class="col-lg-7">
-                            <form name="filtro" method="post" action="{{ url('facturacion/lista_filtro') }}">
+                        <div class="col-lg-9 ">
+                            <form name="filtro" method="post" action="{{ url('facturacion/lista_filtro') }}" class="pull-right">
                                 {{csrf_field()}}
-                                <select class="selectpicker form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="this.form.submit()" >
+                                <div class="col-lg-3">
+                                <input type="number" class="form-control" name="num_doc" id="num_doc" placeholder="Numero Doc">
+                                </div>
+                                <div class="col-lg-9">
+                                <select class="selectpicker form-control " style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="this.form.submit()" >
                                     <option value="">-Digite y Seleccione Cliente-</option>
                                     @foreach($clientes as $cliente)
                                         <option value="{{$cliente->rut}}" {{ $clienteold ==$cliente->rut ? 'selected' : '' }} rut="{{$cliente->rut}}">{{$cliente->nombre}}  {{$cliente->rut}}-{{$cliente->dv}}</option>
                                     @endforeach
                                 </select>
+                                </div>
                             </form>
 
                         </div>
