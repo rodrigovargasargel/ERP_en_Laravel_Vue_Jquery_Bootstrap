@@ -35,9 +35,7 @@
             </ol>
         </div>
         <div class="col-lg-2">
-           <!-- <div class="head-list" style="padding: 10px;">
-                <a href="{{ url('/facturacion/nota_de_venta_nuevo') }}" class="btn btn-info pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
-            </div>-->
+
         </div>
     </div>
     <div class="wrapper wrapper-content animated fadeInRight">
@@ -46,31 +44,31 @@
                 <div class="ibox float-e-margins">
 
                        <div class="ibox-title">
-                         <div class="col-lg-3">
-                            <h5><i class="fa fa-files-o"></i>  Documentos Emitidos</h5>
+                             <div class="col-lg-4">
+                                <h5><i class="fa fa-files-o"></i>  Documentos Emitidos</h5>
+                             </div>
+
+                            <div class="col-lg-8 ">
+                                <form name="filtro" id="filtro" method="post" action="{{ url('facturacion/lista_filtro') }}">
+                                    {{csrf_field()}}
+                                    <div class="col-lg-3 pull-left" >
+                                    <input type="number" class="form-control" name="num_doc" id="num_doc" placeholder="Numero Documento" >
+                                    </div>
+                                    <div class="col-lg-9">
+                                    <select class="selectpicker form-control " style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="$('#toggleSpinners').click(); this.form.submit()" >
+                                        <option value="">-Digite y Seleccione Cliente-</option>
+                                        @foreach($clientes as $cliente)
+                                            <option value="{{$cliente->rut}}" {{ $clienteold ==$cliente->rut ? 'selected' : '' }} rut="{{$cliente->rut}}">{{$cliente->nombre}}  {{$cliente->rut}}-{{$cliente->dv}}</option>
+                                        @endforeach
+                                    </select>
+                                    </div>
+                                </form>
+
+                             </div>
+
+
+
                          </div>
-
-                        <div class="col-lg-9 ">
-                            <form name="filtro" method="post" action="{{ url('facturacion/lista_filtro') }}" class="pull-right">
-                                {{csrf_field()}}
-                                <div class="col-lg-3">
-                                <input type="number" class="form-control" name="num_doc" id="num_doc" placeholder="Numero Doc">
-                                </div>
-                                <div class="col-lg-9">
-                                <select class="selectpicker form-control " style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="this.form.submit()" >
-                                    <option value="">-Digite y Seleccione Cliente-</option>
-                                    @foreach($clientes as $cliente)
-                                        <option value="{{$cliente->rut}}" {{ $clienteold ==$cliente->rut ? 'selected' : '' }} rut="{{$cliente->rut}}">{{$cliente->nombre}}  {{$cliente->rut}}-{{$cliente->dv}}</option>
-                                    @endforeach
-                                </select>
-                                </div>
-                            </form>
-
-                        </div>
-
-
-
-                    </div>
                     <div class="ibox-content table-responsive">
 
                         <table class="table  table-bordered table-striped dataTables-example "  id="dataTables-example" >
@@ -346,6 +344,18 @@
 @endsection
 @section('mijava')
     <script>
+
+        $('#num_doc').keypress(function(event){
+            var keycode = (event.keyCode ? event.keyCode : event.which);
+            console.log('hola: '+keycode);
+            if(keycode === 13){
+                //console.log('le achuntaste: '+keycode);
+                $('#toggleSpinners').click();
+                $('#filtro').submit();
+
+            }
+        });
+
         function guardar_pago(){
             var id_factura=$('#factura_id').val();;
             var monto=$('#montopago').val();

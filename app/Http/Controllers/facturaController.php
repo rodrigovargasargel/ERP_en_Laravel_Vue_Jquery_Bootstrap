@@ -34,7 +34,8 @@ class facturaController extends Controller
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         $tipo_pago= mantenedor_tipo_pago::query()->get();
         $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->orderBy('Id','Desc')->take(25)->get();
-       // dd($facturas);
+
+        // dd($facturas);
         return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes, 'tipo_pago'=>$tipo_pago]);
 
     }
@@ -44,7 +45,9 @@ class facturaController extends Controller
         $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Rut','=',$request->cliente)->orderBy('Id','Desc')->get();
         $tipo_pago= mantenedor_tipo_pago::query()->get();
         $cliente_old=$request->cliente;
-        // dd($facturas);
+        if (($request->num_doc != null) && ($request->num_doc != ""))
+            $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('NumeroDocumento','=',$request->num_doc)->orderBy('Id','Desc')->get();
+            // dd($facturas);
         return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes, 'tipo_pago'=>$tipo_pago,'cliente_old'=>$cliente_old]);
 
     }
