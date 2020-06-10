@@ -64,7 +64,7 @@
               <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2"><i class="fa fa-files-o"> </i>Documentos Emitidos <span class="nav-label"></span> </a>
           </li>
           <li>
-             <a href="{{ url('/facturacion/deudas') }}" id="toggleSpinners"><i class="fa fa-bell"> </i>Cobranzas <span class="nav-label"></span> </a>
+             <a href="{{ url('/facturacion/deudas') }}" onclick="$('#toggleSpinners').click();"><i class="fa fa-bell"> </i>Cobranzas <span class="nav-label"></span> </a>
           </li>
             <li>
              <a href="{{ url('/facturacion/rpt_pagos') }}"><i class="fa fa-money text-info"> </i><span class="nav-label"> Ver Pagos </span> </a>

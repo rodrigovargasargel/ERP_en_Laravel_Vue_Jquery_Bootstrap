@@ -97,16 +97,16 @@
                                                     <td >
                                                         <small>{{$fecha2}}</small>
                                                     </td>
-                                                    <td>
-                                                        <small>{{$factura->TOTAL}} </small>
+                                                    <td align="right">
+                                                        <small>{{round( $factura->TOTAL, 0, PHP_ROUND_HALF_UP)}} </small>
                                                     </td>
                                                     <td  align="right">
-                                                        <small>{{$factura->monto_pagado}} </small>
+                                                        <small>{{round( $factura->monto_pagado, 0, PHP_ROUND_HALF_UP)}} </small>
                                                     </td>
 
                                                     <td  align="right">
 
-                                                        <small>{{$factura->Deuda}} </small>
+                                                        <small>{{round( $factura->Deuda, 0, PHP_ROUND_HALF_UP)}} </small>
 
                                                     </td>
 
