@@ -198,6 +198,8 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/facturacion/rpt_pagos', 'facturaController@rpt_pagos')->name('/facturacion/rpt_pagos');
     Route::post('/facturacion/rpt_pagos_filtro/', 'facturaController@rpt_pagos_filtro')->name('/facturacion/rpt_pagos_filtro');
 
+    Route::get('/facturacion/deudas', 'deudas2Controller@show')->name('/facturacion/deudas');
+
 
     /**=========== Rutas Fermin ============ */
        Route::get('/factibilidades', 'Contacto_FactibilidadController@vista')->name('factibilidades');

@@ -49,7 +49,7 @@ class facturaController extends Controller
             $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('NumeroDocumento','=',$request->num_doc)->orderBy('Id','Desc')->get();
             $cliente_old=null;
         }
-            
+
             // dd($facturas);
         return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes, 'tipo_pago'=>$tipo_pago,'cliente_old'=>$cliente_old]);
 
