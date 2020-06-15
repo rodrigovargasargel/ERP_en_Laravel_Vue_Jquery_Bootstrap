@@ -35,7 +35,7 @@ class facturaController extends Controller
         $tipo_pago= mantenedor_tipo_pago::query()->get();
         $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->orderBy('Id','Desc')->take(25)->get();
 
-        // dd($facturas);
+         //dd($facturas[0]->pagos[0]->nombre_pago);
         return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes, 'tipo_pago'=>$tipo_pago]);
 
     }

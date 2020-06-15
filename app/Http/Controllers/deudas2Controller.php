@@ -10,7 +10,8 @@ class deudas2Controller extends Controller
 {
     public function show(){
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
-        $deudas=deudas2::query()->where('Deuda','>',1)->where('FechaFacturacion','>=','2020-01-01')->get();
+        $deudas=deudas2::query()->where('Deuda','>',1)->get();
+        //->where('FechaFacturacion','>=','2020-01-01')
         //dd($deudas[0]->Deuda);
         return view('facturacion.deudas',['facturas'=>$deudas,'clientes'=>$clientes]);
     }

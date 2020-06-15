@@ -33,5 +33,14 @@ class factura_pago extends Model
 
     }
 
+    public function getNombrePagoAttribute(){
+
+        $tipo_pago= mantenedor_tipo_pago::query()->where('id', $this->TipoPago)->first();
+        return $tipo_pago->nombre;
+
+    }
+
+
+
 
 }

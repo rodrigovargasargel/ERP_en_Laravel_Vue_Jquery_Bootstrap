@@ -148,7 +148,7 @@ class ServicioController extends Controller
         $Correlativo = "01";
         $fechita = date('Y-m-d');
         if (isset($ultimo->Id)) {
-            $Correlativo = intval(substr($ultimo->Id, -2));
+            $Correlativo = intval(substr($ultimo->Codigo, -2));
             $Correlativo++;
             if ($Correlativo < 9){
                 $Correlativo = "0".$Correlativo; 
