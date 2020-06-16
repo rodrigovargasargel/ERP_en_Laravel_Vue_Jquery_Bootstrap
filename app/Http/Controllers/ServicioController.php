@@ -429,7 +429,7 @@ class ServicioController extends Controller
 
             $msge['estado'] = "OK";
             $msge['email'] = "ninguno";
-            if (isset($request->correo ) && ($request->correo == "1") ) {
+            if (isset($request->correo ) && ($request->correo == "1")  && ($request->enviar_mail != null) ) {
 
                 $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();
                 if (isset($emilios->correo_usuarios)){

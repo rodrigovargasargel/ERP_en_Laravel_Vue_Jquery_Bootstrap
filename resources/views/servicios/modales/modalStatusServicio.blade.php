@@ -48,10 +48,13 @@
 				            </div>
 				            
 				            <div class="form-group">
-				                <label for="selectEnviaCorreo" class="compo-grupo">Envio de correos a: </label>
+				                <label for="selectEnviaCorreo" class="compo-grupo">
+									<input class="text-success" type="checkbox" name="enviar_mail" id="enviar_mail" checked>
+									  Envio de correos a: </label><hr>
 				                @foreach ($usuarios as $row )
-                                    {{$row->email}} - 
-                                @endforeach	
+                                    {{$row->email}}
+                                @endforeach
+
 				            </div>
 				        </div>
 				    </div>
