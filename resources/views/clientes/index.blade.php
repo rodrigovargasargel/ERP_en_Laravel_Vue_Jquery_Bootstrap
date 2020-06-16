@@ -538,16 +538,23 @@
 
     $('body').on('click', '#updateEstatus', function() {
         document.getElementById("updateEstatus").disabled = true;
-        let id = $('#Id').val();
-        let url = "{{ url('/servicios') }}/"+id
-        let csrf_token = "{{ csrf_token() }}";
+        if( $('#enviar_mail').is(':checked') ) {
+            var correo=1;
+        }
+        else{
+            var correo=0;
+		}
+
+        var id = $('#Id').val();
+        var url = "{{ url('/servicios') }}/"+id
+        var csrf_token = "{{ csrf_token() }}";
         var form = {
             _method: "PATCH",
             _token: csrf_token,
             cambioEstado: $('#Activo').val(),
             fechaIniDes: $('#FechaInicioDesactivacion').val(),
             fechaFinDes: $('#FechaFinalDesactivacion').val(),
-            correo: "1"
+            correo: correo
         };
 
         $.ajax({
