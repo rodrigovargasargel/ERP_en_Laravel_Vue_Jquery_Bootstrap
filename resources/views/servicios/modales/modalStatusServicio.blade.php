@@ -62,7 +62,7 @@
 			</div><!-- /.modal-body -->
 			<div class="modal-footer p-b-20 m-b-20">
 				<div class="col-sm-12">
-					<button type="button" class="btn btn-purple" id="updateEstatus" name="updateEstatus">Guardar</button>
+					<button type="button" class="btn btn-purple" id="updateEstatus" name="updateEstatus"><i class="fa fa-plane"></i> Guardar</button>
 				</div>
 			</div>
 		</div><!-- /.modal-content -->

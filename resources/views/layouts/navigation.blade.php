@@ -60,14 +60,20 @@
               <li>
                   <a href="{{ url('/facturacion/nota_de_venta') }}" id="toggleSpinners"><i class="glyphicon glyphicon-list-alt"> </i> Ver Notas de Venta <span class="nav-label"></span> </a>
               </li>
+
           <li>
-              <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2"><i class="fa fa-files-o"> </i>Documentos Emitidos <span class="nav-label"></span> </a>
+              <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2"><i class="fa fa-files-o text-success"> </i> <span class="nav-label text-success">Documentos Emitidos</span> </a>
+          <li>
+              <a href="{{ url('/facturacion/masiva') }}"><i class="fa fa-dollar text-info"> </i> </i><span class="nav-label text-info">Facturación Masiva  </span> </a>
           </li>
+          </li>
+
+
           <li>
              <a href="{{ url('/facturacion/deudas') }}" onclick="$('#toggleSpinners').click();"><i class="fa fa-bell"> </i>Cobranzas <span class="nav-label"></span> </a>
           </li>
             <li>
-             <a href="{{ url('/facturacion/rpt_pagos') }}"><i class="fa fa-money text-info"> </i><span class="nav-label"> Ver Pagos </span> </a>
+             <a href="{{ url('/facturacion/rpt_pagos') }}"><i class="fa fa-money"> </i><span class="nav-label"> Ver Pagos </span> </a>
           </li>
       </ul>
   @endif

@@ -6,9 +6,11 @@ use App\factura;
 use App\factura_detalle;
 use App\factura_pago;
 use App\Mail\TestAmazonSes;
+use App\mantenedor_tipo_factura;
 use App\mantenedor_tipo_pago;
 use App\Models\Cliente;
 use App\Models\Contacto;
+use App\Models\Servicio;
 use App\morosidades;
 use App\nota_de_venta;
 use App\variables_globales;
@@ -22,6 +24,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Mail\DemoEmail;
 use Illuminate\Support\Facades\Mail;
 use stdClass;
+
 
 
 class facturaController extends Controller
@@ -64,12 +67,52 @@ class facturaController extends Controller
         return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes, 'tipo_pago'=>$tipo_pago,'cliente_old'=>$cliente_old]);
 
     }
+    public function masiva_index(){
+
+        $UfClass = new Uf();
+        $FechaUF = date('Y/m/01');
+        //sumo 1 mes
+        $FechaUF = date("Y/m/01",strtotime($FechaUF."+ 1 month"));
+       // $FechaUfApi = $run->fechaApiSbif($FechaUF);
+        $FechaFacturacion = explode('/', $FechaUF);
+        $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
+        $UF = $UfClass->getValue($FechaFacturacion);
+        //$UF = $UfClass->getValue(date('Y/m/d'));
+        $tipo_facturacion=mantenedor_tipo_factura::query()->get();
+        $consulta = "No hay registros";
+        return view('facturacion.masiva',['mantenedor_tipo_factura'=>$tipo_facturacion,'consulta'=>$consulta,'uf'=>$UF,'fecha_uf'=>$FechaUF]);
+    }
+
+    public function masiva_get(Request $request){
+
+        $UfClass = new Uf();
+        $FechaUF = date('Y/m/01');
+        //sumo 1 mes
+        $FechaUF = date("Y/m/01",strtotime($FechaUF."+ 1 month"));
+        // $FechaUfApi = $run->fechaApiSbif($FechaUF);
+        $FechaFacturacion = explode('/', $FechaUF);
+        $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
+        $UF = $UfClass->getValue($FechaFacturacion);
+        //$UF = $UfClass->getValue(date('Y/m/d'));
+        $tipo_facturacion=mantenedor_tipo_factura::query()->get();
+        $servicios=Servicio::query()->with('clientes')->with('tipo_servicios')->with('tipo_facturas')->with('estado_servicios')->with('servicios')->where('TipoFactura','=',$request->tipo_factura)->where(function($q) {
+            $q->where('EstatusServicio', 1)
+                ->orWhere('EstatusServicio', 3)
+                ->orWhere('EstatusServicio', 5);
+        })->get();
+       // dd($servicios);
+        $tipo_factura_old=$request->tipo_factura;
+        $consulta = $servicios;
+        return view('facturacion.masiva',['mantenedor_tipo_factura'=>$tipo_facturacion,'consulta'=>$consulta,'uf'=>$UF,'fecha_uf'=>$FechaUF,'servicios'=>$servicios, 'tipo_factura_old'=>$tipo_factura_old]);
+    }
+
     public function rpt_pagos(){
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
        // $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('facturas_pagos.Monto','!=',null)->orderBy('Id','Desc')->get();
         //dd($facturas);
         return view('facturacion.pagos',['clientes'=>$clientes,'facturas'=>'Seleccione Cliente en la lista de arriba a la derecha...' ]);
     }
+
     public function rpt_pagos_filtro(Request $request){
 
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
@@ -78,6 +121,7 @@ class facturaController extends Controller
         // dd($facturas);
         return view('facturacion.pagos',['facturas'=>$facturas,'clientes'=>$clientes, 'cliente_old'=>$cliente_old]);
     }
+
     public function guardar_pago($id_factura, $monto, $fecha_pago, $tipo_pago){
         $hoy = date('Y-m-d H:i:s');
 

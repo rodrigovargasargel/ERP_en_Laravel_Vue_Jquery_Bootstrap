@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class LogEvento extends Model
 {
-    public $timestamps = false;
+  //  public $timestamps = false;
     use SoftDeletes;
 
     protected $fillable = ['tabla','id_tabla','usuarios_id','tipo_evento','detalle'];

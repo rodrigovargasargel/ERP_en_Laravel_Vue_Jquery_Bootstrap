@@ -1,0 +1,268 @@
+@extends('layouts.app')
+@section('title')
+    Nota de Venta
+@endsection
+@section('content')
+    <?php
+    if (isset($tipo_factura_old)){
+        $old=$tipo_factura_old;
+    }
+    else{
+        $old="";
+    }
+    use Carbon\Carbon;
+    //$carbon = new \Carbon\Carbon();
+            $ufr=round( $uf, 0, PHP_ROUND_HALF_UP);
+    $fecha1=Carbon::parse($fecha_uf);
+    $fecha1=$fecha1->format('d-m-Y');
+
+    ?>
+
+
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-lg-10">
+            <h2><img src="{!! asset('img/logo_ico.png') !!}"> Teledata ERP</h2>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="{{ url('/') }}">Home</a>
+                </li>
+                <li>
+                    <a>Facturacion</a>
+                </li>
+                <li class="active">
+                    <strong>Facturación Masiva</strong>
+                </li>
+            </ol>
+        </div>
+
+    </div>
+    <div class="wrapper wrapper-content animated fadeInRight">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="ibox float-e-margins">
+
+                    <div class="ibox-title">
+                        <div class="col-lg-5">
+
+                          <li>
+
+                            <label> Fecha próxima Facturación:</label> {{$fecha1}}
+                          </li>
+                            <li>
+                                <label> Valor  UF para entonces: </label> ${{number_format($ufr,0,',','.')}}
+                            </li>
+
+
+                        </div>
+
+                        <div class="col-lg-7">
+                            <form name="filtro" method="post" action="{{ url('facturacion/masiva_get') }}">
+                                {{csrf_field()}}
+                                <select class="form-control" style="border-color: green;" name="tipo_factura" id="tipo_factura" data-live-search="true" onchange="this.form.submit()" >
+                                    <option value="">- Seleccione Tipo de Facturación-</option>
+                                    @foreach($mantenedor_tipo_factura as $tipo)
+                                        <option value="{{$tipo->id}}" {{ $old ==$tipo->id ? 'selected' : '' }} >{{$tipo->codigo}} - {{$tipo->descripcion}}</option>
+                                    @endforeach
+                                </select>
+                            </form>
+                        </div>
+
+
+                        <div class="ibox-content table-responsive">
+
+
+                            <table class="table  table-bordered table-striped dataTables-example "  >
+                                <thead>
+                                <tr>
+
+                                    <th>Cliente</th>
+                                    <th>Codigo y Descripcion</th>
+                                    <th>Fecha Ultima Facturación</th>
+                                    <th>Valor UF</th>
+                                    <th>Valor $</th>
+                                    <th>Tipo</th>
+                                    <th>Grupo</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @if($consulta != "No hay registros")
+                                    @foreach($servicios as $servicio)
+                                        <?php
+                                        $fecha1=Carbon::parse($servicio->FechaUltimoCobro);
+                                        $fecha1=$fecha1->format('d-m-Y');
+
+                                        ?>
+                                        <tr>
+
+
+                                       <td>
+                                           @if($servicio->clientes)
+                                              {{$servicio->clientes->nombre}}
+                                           @endif
+                                       </td>
+                                            <td>
+                                                {{$servicio->Codigo}} {{$servicio->Descripcion}} {{$servicio->Comentario}}
+                                            </td>
+                                            <td>{{$fecha1}}</td>
+                                        <td align="right">{{$servicio->Valor}}</td>
+
+                                        <td align="right">
+                                            <?php
+                                           $valorpesos= $servicio->Valor * $ufr;
+                                            $valorpesos=round( $valorpesos, 0, PHP_ROUND_HALF_UP);
+                                            ?>
+                                            {{$valorpesos}}
+
+                                        </td>
+                                        <td>
+                                            @if($servicio->clientes)
+                                                @if($servicio->clientes->tipoClientes)
+                                                {{$servicio->clientes->tipoClientes->nombre}}
+                                                    @endif
+
+                                            @endif
+                                            </td>
+
+                                            <td>
+                                                {{$servicio->servicios->Nombre}}  <!-- tabla grupo servicios-->
+                                            </td>
+                                        <td>
+
+                                                {{$servicio->estado_servicios->nombre}}
+
+                                            </td>
+                                        <td><input type='checkbox' class='js-switch_3' name='check[]'></td>
+                                        </tr>
+
+                                    @endforeach
+                                @endif
+                                </tbody>
+
+                            </table>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @endsection
+        @section('mijava')
+            <script>
+
+                $(document).ready(function() {
+                    var elems = Array.prototype.slice.call(document.querySelectorAll('.js-switch_3'));
+
+                    elems.forEach(function(html) {
+                        var switchery = new Switchery(html, { color: '#7c8bc7', jackColor: '#1ab394', size:'small' });
+                    });
+                    // $('.footable').footable();
+                    // $('.footable2').footable();
+
+                    $('.dataTables-example').DataTable({
+                        pageLength: 50,
+                        order: [[ 0, "desc" ]],
+                        responsive: true,
+                        dom: '<"html5buttons"B>lTfgitp',
+                        buttons: [
+
+                            {extend: 'excel', title: 'Notas de Venta de Teledata'},
+                            {extend: 'pdf', title: 'Notas de Venta de Teledata'},
+
+
+                        ]
+
+                    });
+
+                });
+
+                function genera_factura(id) {
+                    //  alert(id);
+                    var rvid=id;
+
+                    swal({
+                            title: "Estas seguro de Facturar?",
+                            text: "se generará un documento en Bsale y en SII!",
+                            type: "warning",
+                            showCancelButton: true,
+                            confirmButtonColor: "#5cb85c",
+                            confirmButtonText: "Sí, Generar Documento!",
+                            cancelButtonText: "No, me arrepentí!",
+                            closeOnConfirm: false,
+                            closeOnCancel: false },
+                        function (isConfirm) {
+                            if (isConfirm) {
+
+
+                                //console.log('holaa: '+ (dis.name));
+                                $.get("/url/"+rvid+"/1", function (response) {
+
+                                    if (response.success===true){
+
+                                        swal("Exito!", "se ha generado el documento exitosamente.", "success");
+                                        window.location.href="{{ url('/facturacion/nota_de_venta') }}";
+                                        // console.log(response.arr);
+                                        //console.log('*******************');
+                                        //console.log(response.arr.Message);
+
+                                    }else {
+
+                                        swal("Error desde Bsale!", response.arr.Message, "success");
+                                        console.log(response.arr);
+                                        console.log('*******************');
+                                        console.log(response.arr.Message);
+                                    }
+                                });
+
+
+                            } else {
+                                swal("Cancelado", "Se conserva estado de nota de venta", "error");
+                            }
+                        });
+                }
+                function genera_factura_previa(id){
+                    var rvid=id;
+                    swal('Espere','Se va a generar una vista previa del documento','warning')
+                    $.get("/facturacion/facturar_nota_venta/"+rvid+"/2", function (response) {
+                        //  console.log(response.url);
+                        // console.log(response.arr);
+                        var win = window.open(response.url, '_blank');
+                        win.focus();
+                        // $(dis).closest('tr').remove();
+                    });
+                }
+
+                function enviar_documento(id_factura) {
+
+                    var rvid=id_factura;
+
+                    swal({
+                            title: "Estas seguro de Enviar?",
+                            text: "Se Enviará un e-mail al cliente",
+                            type: "warning",
+                            showCancelButton: true,
+                            confirmButtonColor: "#5cb85c",
+                            confirmButtonText: "Sí, Enviar Documento!",
+                            cancelButtonText: "No, me arrepentí!",
+                            closeOnConfirm: false,
+                            closeOnCancel: false },
+                        function (isConfirm) {
+                            if (isConfirm) {
+                                //console.log('holaa: '+ (dis.name));
+                                $.get("/facturacion/enviar_documento/"+rvid+"", function (response) {
+                                    // console.log(response.success)
+                                    swal("Exito!", "se ha enviado el documento exitosamente.", "success");
+
+                                });
+
+                            } else {
+                                swal("Cancelado", "Se conserva estado de nota de venta", "error");
+                            }
+                        });
+                }
+
+            </script>
+@endsection
