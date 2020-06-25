@@ -1,4 +1,29 @@
-<div class="modal fade" role="dialog" id="modalServicio">
+<style>
+	@media screen {
+		#printSection {
+			display: none;
+		}
+	}
+
+	@media print {
+		body * {
+			visibility:hidden;
+		}
+		#printSection, #printSection * {
+			visibility:visible;
+		}
+		#printSection {
+			position:absolute;
+			left:0;
+			top:0;
+		}
+	}
+
+
+
+</style>
+<div id="printThis">
+	<div class="modal fade" role="dialog" id="modalServicio" tabindex="-1"  aria-labelledby="myLargeModalLabel" aria-hidden="true">
 	<div class="modal-dialog modal-lg" role="document">
 		<div class="modal-content">
 			<div class="modal-header">
@@ -19,34 +44,49 @@
 								<table class="view-show" width="100%">
 									<tbody>
 										<tr>
-											<td class="text-right odd"> Grupo : &nbsp;</td>
-											<td class="Grupo"></td>
+											<td class="text-right odd"> RUT : &nbsp;</td>
+											<td class="Rut"></td>
 										</tr>
 										<tr>
-											<td class="text-right odd"> Tipo de Cobro : &nbsp;</td>
-											<td class="TipoFactura"></td>
+											<td class="text-right odd"> Nombre : &nbsp;</td>
+											<td class="rvNombreCliente"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Direccion : &nbsp;</td>
+											<td class="Direccion"></td>
+										</tr>
+
+										<tr>
+											<td class="text-right odd"> Contacto Cliente: &nbsp;</td>
+											<td class="Contacto"></td>
+										</tr>
+
+										<tr>
+											<td class="text-right odd"> Fono Contacto : &nbsp;</td>
+											<td class="Fono"></td>
+										</tr>
+										<hr>
+										<tr>
+											<td class="text-right odd"> Tipo de Servicio : &nbsp;</td>
+											<td class="IdServicio" width="58%"></td>
+										</tr>
+										<tr class="tipos serv-1 serv-2">
+											<td class="text-right odd"> Plan : &nbsp;</td>
+											<td class="plancitoh" ></td>
+										</tr>
+										<tr>
+										<td class="text-right odd"> Tipo de Cobro : &nbsp;</td>
+										<td class="TipoFactura" width="58%"></td>
 										</tr>
 										<tr>
 											<td class="text-right odd"> Valor: &nbsp;</td>
 											<td class="Valor"></td>
 										</tr>
 										<tr>
-											<td class="text-right odd"> Contacto Cliente: &nbsp;</td>
-											<td class="Contacto"></td>
-										</tr>
-										<tr>
-											<td class="text-right odd"> Fono Contacto : &nbsp;</td>
-											<td class="Fono"></td>
-										</tr>
-										<tr>
-											<td class="text-right odd"> Tipo de Servicio : &nbsp;</td>
-											<td class="IdServicio" width="58%"></td>
-										</tr>
-										<tr>
 											<td class="text-right odd"> Estado Servicio : &nbsp;</td>
 											<td class="EstatusServicio" width="58%"></td>
 										</tr>
-										<tr>
+										<!--<tr>
 											<td class="text-right odd"> Fecha Inicio Desactivación : &nbsp;</td>
 											<td class="FechaInicioDesactivacion" width="58%"></td>
 										</tr>
@@ -57,7 +97,7 @@
 										<tr>
 											<td class="text-right odd"> Fecha Ultimo Cobro : &nbsp;</td>
 											<td class="FechaUltimoCobro" width="58%"></td>
-										</tr>
+										</tr>-->
 									</tbody>
 								</table>
 						</div>
@@ -85,10 +125,7 @@
 											<td width="42%" class="text-right odd"> Puerto TCP/UDP : &nbsp;</td>
 											<td class="tipo_moneda" width="58%"></td>
 										</tr>
-										<tr class="tipos serv-1 serv-2">
-											<td class="text-right odd"> Plan : &nbsp;</td>
-											<td class="plancitoh" ></td>
-										</tr>
+
 										<tr class="tipos serv-1 serv-2">
 											<td class="text-right odd"> Equipamiento : &nbsp;</td>
 											<td class="Equipamiento"></td>
@@ -98,8 +135,16 @@
 											<td class="Direccion"></td>
 										</tr>
 										<tr class="tipos serv-1 serv-2">
+											<td class="text-right odd"> Referencia : &nbsp;</td>
+											<td class="Referencia"></td>
+										</tr>
+										<tr class="tipos serv-1 serv-2">
 											<td class="text-right odd"> Coordenadas : &nbsp;</td>
 											<td class="Latitud"></td>
+										</tr>
+										<tr class="tipos serv-1 serv-2">
+											<td class="text-right odd">Estacion Teórica : &nbsp;</td>
+											<td class="PosibleEstacion"></td>
 										</tr>
 										<tr class="tipos serv-1 serv-2">
 											<td class="text-right odd"> Usuario PPPoE Teórico : &nbsp;</td>
@@ -141,8 +186,13 @@
 				</div>
 			</div>
 			<div class="modal-footer">
+				<button id="btnPrint" type="button" class="btn btn-success"><i class="fa fa-print"></i> Imprimir</button>
 				<button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
 			</div>
 		</div>
 	</div>
 </div>
+</div>
+
+
+

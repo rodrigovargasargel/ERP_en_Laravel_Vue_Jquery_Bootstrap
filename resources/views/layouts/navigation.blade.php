@@ -18,6 +18,16 @@
                 <div class="logo-element">
                     <img src="{!! asset('img/logo_blanco.png') !!}"></img>
                 </div>
+            <li>
+                @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
+                    <a href="#" title="Factibilidades"><i class="fa fa-wifi"></i> <span class="nav-label">FACTIBILIDADES</span><span class="fa arrow"></span> </a>
+                    <ul class="nav nav-second-level collapse">
+                        <li>
+                            <a href="{{ url('factibilidades') }}"><i class="glyphicon glyphicon-list-alt"> </i>Ver Listado  <span class="nav-label"></span> </a>
+                        </li>
+                    </ul>
+                @endif
+            </li>
            <!-- <li>
 
                 <a href="{--{ url('/') }}"><i class="fa fa-th-large"></i> <span class="nav-label">Main view</span></a>
@@ -150,16 +160,7 @@
       </ul>
   </li>
 
-<li>
-  @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
-      <a href="#" title="Factibilidades"><i class="fa fa-wifi"></i> <span class="nav-label">FACTIBILIDADES</span><span class="fa arrow"></span> </a>
-      <ul class="nav nav-second-level collapse">
-          <li>
-             <a href="{{ url('factibilidades') }}"><i class="glyphicon glyphicon-list-alt"> </i>Ver Listado  <span class="nav-label"></span> </a>
-          </li>
-      </ul>
-  @endif
-</li>
+
 </ul>
 
 </div>

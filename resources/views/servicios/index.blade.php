@@ -163,6 +163,28 @@
 @section('mijava')
 <script src="{!! asset('js/plugins/datapicker/bootstrap-datepicker.js') !!}"></script>
     <script>
+        //imprimir modal info servicio
+        document.getElementById("btnPrint").onclick = function () {
+            printElement(document.getElementById("printThis"));
+        }
+
+        function printElement(elem) {
+            var domClone = elem.cloneNode(true);
+
+            var $printSection = document.getElementById("printSection");
+
+            if (!$printSection) {
+                var $printSection = document.createElement("div");
+                $printSection.id = "printSection";
+                document.body.appendChild($printSection);
+            }
+
+            $printSection.innerHTML = "";
+            $printSection.appendChild(domClone);
+            window.print();
+        }
+
+
         $(document).ready(function(){
             $('.dataTables-example').DataTable({
                 pageLength: 25,
@@ -321,6 +343,7 @@
             let id = $(this).attr('serv');
             let tipoServ = $(this).attr('id-serv');
             $('.titulito').html("Código servicio: " + $(this).attr('cod') + "<br> Cliente: " + $(this).attr('cli'));
+            var nombrecliene=$(this).attr('cli');
             let url = "{{ url('/servicios') }}/"+id;
 
             $.ajax({
@@ -328,8 +351,11 @@
                 type: 'GET',
                 success: function(data) {
                     Object.keys(data).forEach(key => $('.'+key).html(data[key]))
+                    console.log('hola'+nombrecliene);
+                    $('.rvNombreCliente').html(nombrecliene);
                     $('.tipos').hide();
-                    $('.serv-'+tipoServ).show();
+                    $('.serv-'+tipoServ).show()
+
                 },
                 error:function (jqXHR, exception) {
                     bootbox.alert('Error al traer los datos' );

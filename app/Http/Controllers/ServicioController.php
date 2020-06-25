@@ -87,7 +87,9 @@ class ServicioController extends Controller
         if ($prods != "") $servicio->Equipamiento = $prods;
         $serv = Servicio::find($servicio->Id);
         $servicio->plancitoh = $serv->plan_nombre;
-        $servicio->Grupo = @$servicio->servicios->Nombre;
+        $servicio->Direccion= @$servicio->clientes->direccion;
+        //$servicio->Grupo = @$servicio->servicios->Nombre;
+       // $servicio->Rut = $servicio->Rut;
         $servicio->Valor = @$servicio->Valor." UF";
         $servicio->EstatusServicio = @$servicio->estado_servicios->nombre;
         $servicio->TipoFactura = @$servicio->tipo_facturas->descripcion;
