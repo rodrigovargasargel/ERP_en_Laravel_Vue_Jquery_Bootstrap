@@ -51,17 +51,18 @@
                              <li>
                                  <a href="{{ route('servicios.create') }}"><i class="fa fa-share"> Crear Servicio</i> <span class="nav-label"></span> </a>
                              </li>
-                             <li>
-                                 <a href="{{ route('servicios.index') }}"><i class="fa fa-eye"> Ver Servicios</i> <span class="nav-label"></span> </a>
-                             </li>
+                            
                         @endif
+                         <li>
+                             <a href="{{ route('servicios.index') }}"><i class="fa fa-eye"> Ver Servicios</i> <span class="nav-label"></span> </a>
+                         </li>
 
 
       </ul>
   </li>
 @endif
 <li>
-  @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
+  @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0) )
       <a href="#" title="Facturacion"><i class="fa fa-dollar"></i> <span class="nav-label">FACTURACION</span><span class="fa arrow"></span> </a>
       <ul class="nav nav-second-level collapse">
           <li>
