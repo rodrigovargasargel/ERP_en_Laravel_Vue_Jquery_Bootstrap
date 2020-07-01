@@ -89,7 +89,7 @@
                                                         <small>{{$factura->nombre}}</small>
                                                     </td>
                                                     <td >
-                                                        <small>{{$factura->NumeroDocumento}}</small>
+                                                        <small>{{$factura->NumeroDocumento}} - {{$factura->fid}}</small>
                                                     </td>
                                                     <td >
                                                         <small>{{$fecha1}}</small>

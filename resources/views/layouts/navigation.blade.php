@@ -51,7 +51,7 @@
                              <li>
                                  <a href="{{ route('servicios.create') }}"><i class="fa fa-share"> Crear Servicio</i> <span class="nav-label"></span> </a>
                              </li>
-                            
+
                         @endif
                          <li>
                              <a href="{{ route('servicios.index') }}"><i class="fa fa-eye"> Ver Servicios</i> <span class="nav-label"></span> </a>

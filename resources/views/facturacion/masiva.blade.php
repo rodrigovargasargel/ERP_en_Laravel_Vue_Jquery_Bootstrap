@@ -63,6 +63,7 @@
                                     @foreach($mantenedor_tipo_factura as $tipo)
                                         <option value="{{$tipo->id}}" {{ $old ==$tipo->id ? 'selected' : '' }} >{{$tipo->codigo}} - {{$tipo->descripcion}}</option>
                                     @endforeach
+
                                 </select>
                             </form>
                         </div>
@@ -75,7 +76,7 @@
                                 <thead>
                                 <tr>
 
-                                    <th>Cliente</th>
+                                    <th >Cliente</th>
                                     <th>Codigo y Descripcion</th>
                                     <th>Fecha Ultima Facturación</th>
                                     <th>Valor UF</th>

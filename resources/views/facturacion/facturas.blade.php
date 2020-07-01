@@ -35,7 +35,7 @@
             </ol>
         </div>
         <div class="col-lg-2">
-
+        <div id="totales_check" name="totales_check"></div>
         </div>
     </div>
     <div class="wrapper wrapper-content animated fadeInRight">
@@ -161,6 +161,7 @@
                                     ?>
                                     <tr class="  {{$estilo}}">
                                        <td class="{{$estilo}}">
+                                           <input type="checkbox" name="check{{$factura->Id}}" id="check{{$factura->Id}}" monto="{{$total}}" onclick="suma_resta(this)">
                                             <small> {{$factura->Id}}</small>
                                         </td>
                                         <td class="{{$estilo}}">
@@ -228,6 +229,8 @@
                                                      <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Dédito" onclick="emitir_nd({{$factura->Id}})"><i class="fa fa-mail-forward"> </i></a>
                                                     @endif
                                             @endif
+
+
                                         </td>
 
 
@@ -345,9 +348,56 @@
 @section('mijava')
     <script>
 
+        var total_suma_check;
+
+        $(document).ready(function() {
+
+            // $('.footable').footable();
+            // $('.footable2').footable();
+
+            $('.dataTables-example').DataTable({
+
+                pageLength: 25,
+                order: [[0, "desc"]],
+                responsive: true,
+                dom: '<"html5buttons"B>lTfgitp',
+                sum: 5,
+                buttons: [
+
+                    {extend: 'excel', title: 'Documentos Emitidos'},
+                    {extend: 'pdf', title: 'Documentos Emitidos'},
+
+
+                ],
+
+
+            });
+
+            total_suma_check=0;
+
+
+
+        })
+
+        function suma_resta(e){
+            //alert(e.id);
+            var monto=$('#'+e.id).attr('monto');
+            if( $('#'+e.id).is(':checked') ) {
+
+                total_suma_check=parseInt(total_suma_check)+parseInt(monto);
+                $('#totales_check').html('<h2>Totales: $'+new Intl.NumberFormat("de-DE").format(total_suma_check)+'</h2>');
+            }
+
+
+        else{
+                total_suma_check=parseInt(total_suma_check)-parseInt(monto);
+                $('#totales_check').html('<h2>Totales: $'+new Intl.NumberFormat("de-DE").format(total_suma_check)+'</h2>');
+            }
+        }
+
         $('#num_doc').keypress(function(event){
             var keycode = (event.keyCode ? event.keyCode : event.which);
-            console.log('hola: '+keycode);
+            //console.log('hola: '+keycode);
             if(keycode === 13){
                 //console.log('le achuntaste: '+keycode);
                 $('#toggleSpinners').click();
@@ -488,67 +538,7 @@
            // alert('fid: '+factura_id+ 'monto: '+monto);
 
         });
-        $(document).ready(function() {
 
-            // $('.footable').footable();
-            // $('.footable2').footable();
-
-            $('.dataTables-example').DataTable({
-
-                pageLength: 25,
-                order: [[0, "desc"]],
-                responsive: true,
-                dom: '<"html5buttons"B>lTfgitp',
-                sum: 5,
-                buttons: [
-
-                    {extend: 'excel', title: 'Documentos Emitidos'},
-                    {extend: 'pdf', title: 'Documentos Emitidos'},
-
-
-                ],
-
-
-            });
-
-            var tot_neto = 0;
-            var tot_tot = 0;
-            var tot_pago = 0;
-            var tot_saldo = 0;
-
-            /* $('#dataTables-example').DataTable().rows().data().each(function (el, index) {
-                //Asumiendo que es la columna 5 de cada fila la que quieres agregar a la sumatoria
-                var dato = el[4].replace('<small>', '');
-                var dato2 = dato.replace('</small>', '');
-                var num = dato2.replace('.', '');
-                tot_neto += parseInt(num);
-
-                var dato3 = el[5].replace('<small>', '');
-                var dato4 = dato3.replace('</small>', '');
-                var num2 = dato4.replace('.', '');
-                tot_tot += parseInt(num2);
-
-                dato = el[6].replace('<small>', '');
-                dato2 = dato.replace('</small>', '');
-                var datoo = dato2.replace('<a href="#" title="Ver Pagos" onclick="modal_pagos()" id="148"> <i class="fa fa-eye"></i> ', '');
-                var datooo = datoo.replace('</a>', '')
-                num = datooo.replace('.', '');
-                //console.log('jajaja: ' + num);
-                tot_pago += parseInt(num);
-
-                dato = el[7].replace('<small>', '');
-                dato2 = dato.replace('</small>', '');
-                num = dato2.replace('.', '');
-                tot_saldo += parseInt(num);
-
-            });
-            console.log("holaa: "+tot_tot);
-             $('#tot_neto').html(tot_neto);
-             $('#tot_tot').html(tot_tot);
-             $('#tot_pago').html(tot_pago);
-             $('#tot_saldo').html(tot_saldo);*/
-
-        })
 
 
 
