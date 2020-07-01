@@ -25,10 +25,30 @@
             @foreach ($pendientes as $row)
                 @if ( $row->FechaComprometidaInstalacion < $hoy )
                     <li class="text-danger"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} -- {{ $row->Codigo }}
+                        <a class="text-success   activar" title="Activar" id-serv="{{$row->IdServicio}}" tipo="{{$row->tipo_servicios->servicio}}"
+                           cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" ip="{{$row->InstaladoPor}}"
+                           fi="{{is_null($row->FechaInstalacion) ? '' : @\DateTime::createFromFormat('Y-m-d', $row->FechaInstalacion)->format('d-m-Y')}}"
+                           ppt="{{$row->UsuarioPppoeTeorico}}" upp="{{$row->UsuarioPppoe}}" st="{{$row->SenalTeorica}}" sf="{{$row->SenalFinal}}"
+                           pe="{{$row->PosibleEstacion}}" ef="{{$row->EstacionFinal}}" est="{{$row->EstatusServicio}}" com="{{$row->Comentario}}" asig="{{$row->IdUsuarioAsignado}}" lin="{{@$row->trafico_generado->LineaTelefonica}}" pto="{{@$row->puerto_publico->PuertoTCPUDP}}" ipf="{{@$row->ip_fija->DireccionIPFija}}"
+                        > Activar <i  class="fa fa-check"></i></a>
                 @elseif ( $row->FechaComprometidaInstalacion == $hoy )
                     <li class="text-warning"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} -- {{ $row->Codigo }}
+                        {{ $row->FechaComprometidaInstalacion }} -- {{ $row->Codigo }}
+                        <a class="text-success   activar" title="Activar" id-serv="{{$row->IdServicio}}" tipo="{{$row->tipo_servicios->servicio}}"
+                           cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" ip="{{$row->InstaladoPor}}"
+                           fi="{{is_null($row->FechaInstalacion) ? '' : @\DateTime::createFromFormat('Y-m-d', $row->FechaInstalacion)->format('d-m-Y')}}"
+                           ppt="{{$row->UsuarioPppoeTeorico}}" upp="{{$row->UsuarioPppoe}}" st="{{$row->SenalTeorica}}" sf="{{$row->SenalFinal}}"
+                           pe="{{$row->PosibleEstacion}}" ef="{{$row->EstacionFinal}}" est="{{$row->EstatusServicio}}" com="{{$row->Comentario}}" asig="{{$row->IdUsuarioAsignado}}" lin="{{@$row->trafico_generado->LineaTelefonica}}" pto="{{@$row->puerto_publico->PuertoTCPUDP}}" ipf="{{@$row->ip_fija->DireccionIPFija}}"
+                        > Activar <i  class="fa fa-check"></i></a>
                 @else
                     <li class="text-success"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} -- {{ $row->Codigo }}
+                        {{ $row->FechaComprometidaInstalacion }} -- {{ $row->Codigo }}
+                        <a class="text-success   activar" title="Activar" id-serv="{{$row->IdServicio}}" tipo="{{$row->tipo_servicios->servicio}}"
+                           cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" ip="{{$row->InstaladoPor}}"
+                           fi="{{is_null($row->FechaInstalacion) ? '' : @\DateTime::createFromFormat('Y-m-d', $row->FechaInstalacion)->format('d-m-Y')}}"
+                           ppt="{{$row->UsuarioPppoeTeorico}}" upp="{{$row->UsuarioPppoe}}" st="{{$row->SenalTeorica}}" sf="{{$row->SenalFinal}}"
+                           pe="{{$row->PosibleEstacion}}" ef="{{$row->EstacionFinal}}" est="{{$row->EstatusServicio}}" com="{{$row->Comentario}}" asig="{{$row->IdUsuarioAsignado}}" lin="{{@$row->trafico_generado->LineaTelefonica}}" pto="{{@$row->puerto_publico->PuertoTCPUDP}}" ipf="{{@$row->ip_fija->DireccionIPFija}}"
+                        > Activar <i  class="fa fa-check"></i></a>
                 @endif                    
             @endforeach 
             </ul>
