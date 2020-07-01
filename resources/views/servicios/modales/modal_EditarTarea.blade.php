@@ -279,9 +279,12 @@
         var bandera_hes=0;
         for (var i=0;i<=cont_hes;i++){
 
-
-                str_hes=str_hes +"<td>"+ $('#codigo_producto'+i).children("option:selected").val()+ ", </td> <td> <small>mac:</small>" + $('#MAC'+i).val();
-            str_hes=str_hes+"</td><td> || </td>";
+                if($('#codigo_producto'+i).children("option:selected").val() != "")
+                str_hes=str_hes +"<td>"+ $('#codigo_producto'+i).children("option:selected").val()+ ", </td>";
+               if($('#MAC'+i).val()!=""){
+                    str_hes=str_hes +" <td> <small>mac:</small>" + $('#MAC'+i).val() + " ";
+                    str_hes=str_hes+"</td><td class='text-success'> || </td>";
+               }
             }
         str_hes=str_hes+'</tr></table>';
             $('#label_hes').html(str_hes);
