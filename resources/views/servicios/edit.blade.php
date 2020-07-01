@@ -113,7 +113,7 @@
 								<div class="col-md-2 form-group">
 									<label class="campo-Valor">*Valor</label>
 									<div class="form-group">
-										<input type="number" id="Valor" name="Valor" class="form-control" validate="not_null" data-nombre="Valor" value="{{$servicio->Valor}}" min="0.0" max="1000.0" step="0.1">
+										<input type="number" id="Valor" name="Valor" class="form-control" validate="not_null" data-nombre="Valor" value="{{ old('Valor') ?? $servicio->Valor ?? 'default' }}" min="0.0" max="1000.0" step="0.1">
 									</div>
 								</div>
 								<div class="col-md-1 form-group">
@@ -146,24 +146,24 @@
 											<div class="col-md-12 form-group">
 												<label class="campo-Conexiones">Alias del Servicio o Conexión </label>
 												<div class="form-group">
-													<input type="text" name="Conexion" class="form-control campo-Conexiones" value="{{$servicio->Conexion}}">
+													<input type="text" name="Conexion" class="form-control campo-Conexiones" value="{{ old('Conexion') ?? $servicio->Conexion ?? 'default' }}">
 												</div>
 											</div>
 											<div class="col-md-12 form-group">
 												<label class="campo-direccion">Dirección (de la antena)</label>
-												<textarea name="Direccion" class="form-control campo-direccion" rows="3"> {{$servicio->Direccion}}</textarea>
+												<textarea name="Direccion" class="form-control campo-direccion" rows="3"> {{ old('Direccion') ?? $servicio->Direccion ?? 'default' }}</textarea>
 												<br class="campo-direccion">
 											</div>
 											<div class="col-md-6 campo-cordenadas">
 												<div class="form-group">
 													<label class="control-label" for="Latitud">*Coordenadas</label>
-													<input id="LatitudEdit" name="Latitud" type="text" placeholder="Ingrese la latitud" class="form-control input-sm coordenadas" value="{{ $servicio->Latitud }}">
+													<input id="LatitudEdit" name="Latitud" type="text" placeholder="Ingrese la latitud" class="form-control input-sm coordenadas" value="{{ old('Latitud') ?? $servicio->Latitud ?? 'default' }}">
 												</div>
 											</div>
 											<div class="col-md-6 campo-cordenadas">
 												<div class="form-group">
 													<label class="control-label" for="name">&nbsp;</label>
-													<input id="LongitudEdit" name="Longitud" type="text" placeholder="Ingrese la longitud" class="form-control input-sm coordenadas" value="{{ $servicio->Longitud }}">
+													<input id="LongitudEdit" name="Longitud" type="text" placeholder="Ingrese la longitud" class="form-control input-sm coordenadas" value="{{ old('Longitud') ?? $servicio->Longitud ?? 'default' }}">
 												</div>
 											</div>
 										</div>
@@ -175,21 +175,21 @@
 										<div class="col-md-8 form-group">
 											<label class="campo-contacto">*Contacto</label>
 											<div class="form-group campo-contacto">
-												<input type="text" name="Contacto" id="cli-cont" class="form-control" value="{{ $servicio->Contacto }}">
+												<input type="text" name="Contacto" id="cli-cont" class="form-control" value="{{ old('Contacto') ?? $servicio->Contacto ?? 'default' }}">
 											</div>
 											<!--<br class="campo-contacto"> -->
 										</div>
 										<div class="col-md-4 form-group">
 											<label class="campo-telefonoContacto">*Fono Contacto</label>
 											<div class="form-group campo-telefonoContacto">
-												<input type="text" name="Fono" id="cli-fono" class="form-control" value="{{ $servicio->Fono }}">
+												<input type="text" name="Fono" id="cli-fono" class="form-control" value="{{ old('Fono') ?? $servicio->Fono ?? 'default' }}">
 											</div>
 											<!--<br class="campo-telefonoContacto"> -->
 										</div>
 										<div class="col-md-4 form-group">
 											<label>*Fecha Comprometida de Instalación</label>
 											<div class="form-group campo-FechaComprometidaInstalacion">
-												<input type="date" name="FechaComprometidaInstalacion" class="form-control" value="{{ $servicio->FechaComprometidaInstalacion }}">
+												<input type="date" name="FechaComprometidaInstalacion" class="form-control" value="{{ old('FechaComprometidaInstalacion') ?? $servicio->FechaComprometidaInstalacion ?? 'default' }}">
 											</div>
 											<!--<br class="campo-FechaComprometidaInstalacion">-->
 										</div>
@@ -208,14 +208,14 @@
 										<div class="col-md-3 form-group">
 											<label class="campo-usuarioPPPoE">*Posible Usuario PPPoE</label>
 											<div class="form-group campo-usuarioPPPoE">
-												<input type="text" name="UsuarioPppoeTeorico" id="cli-ppoe" class="form-control text-right" value="{{ $servicio->UsuarioPppoeTeorico }}">
+												<input type="text" name="UsuarioPppoeTeorico" id="cli-ppoe" class="form-control text-right" value="{{ old('UsuarioPppoeTeorico') ?? $servicio->UsuarioPppoeTeorico ?? 'default' }}">
 											</div>
 											<!--<br class="campo-usuarioPPPoE">-->
 										</div>
 										<div class="col-md-2 form-group">
 											<label class="campo-señalTeorica">*Señal Teorica</label>
 											<div class="form-group campo-señalTeorica">
-												<input type="text" name="SenalTeorica" class="form-control" value="{{ $servicio->SenalTeorica }}">
+												<input type="text" name="SenalTeorica" class="form-control" value="{{ old('SenalTeorica') ?? $servicio->SenalTeorica ?? 'default' }}">
 											</div>
 										</div>
 									</div>
@@ -267,7 +267,7 @@
 							    <div class="col-md-6 tipos">
 	                                <div class="form-group">
 	                                    <label class="control-label" for="UrlGraficos">Link Gráficos</label>
-	                                    <input id="UrlGraficos" name="UrlGraficos" type="text" placeholder="Link para ver los gráficos" value="{{ $servicio->UrlGraficos }}" class="form-control input-sm" validate="not_null" data-nombre="Link Gráficos">
+	                                    <input id="UrlGraficos" name="UrlGraficos" type="text" placeholder="Link para ver los gráficos" value="{{ old('UrlGraficos') ?? $servicio->UrlGraficos ?? 'default' }}" class="form-control input-sm" validate="not_null" data-nombre="Link Gráficos">
 	                                </div>
 	                            </div>
 								<br>
