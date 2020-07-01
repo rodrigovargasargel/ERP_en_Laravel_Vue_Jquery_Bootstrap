@@ -1,5 +1,5 @@
 <div id="modalTarea" class="modal fade row" tabindex="-1" role="dialog" id="load">
-    <div class="modal-dialog" role="document" style="min-width: 700px">
+    <div class="modal-dialog modal-lg" role="document" style="min-width: 700px">
         <div class="modal-content">
             <div class="modal-header bg-gris-oscuro p-t-10 p-b-10">
                 <h4 class="modal-title c-negro">Código: <span class="Codigo"></span> <button type="button" data-dismiss="modal" class="close c-negro f-25" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button></h4>
@@ -142,11 +142,20 @@
                                 <textarea id="Comentario" name="Comentario" rows="4" class="form-control" placeholder="Ingrese el Comentario" data-nombre="Comentario"></textarea>
                             </div>
                         </div>
+
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label" for="Comentario"><i class="fa fa-shopping-cart"></i>
+                                    <a href="#" onclick="$('#myModal3').modal('toggle');"> Agregar Equipos</a></label>
+                                <div id="label_hes"  name="label_hes"></div>
+                            </div>
+                        </div>
                     </form>
                 </div>
             </div><!-- /.modal-body -->
             <div class="modal-footer p-b-20 m-b-20">
                 <div class="col-sm-12">
+                    <button type="button" class="btn btn-white" onclick="$('#modalTarea').modal('toggle');" >Cerrar</button>
                     <button type="button" class="btn btn-primary" id="guardarTarea" name="guardarTarea">Guardar</button>
                 </div>
                 <div class="col-sm-12">
@@ -156,3 +165,127 @@
         </div><!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
+
+<div class="modal inmodal " id="myModal3" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content animated  bounceInRight">
+            <div class="modal-header">
+                <h3>Agregar Equipos al Servicio</h3>
+            </div>
+            <div class="panel-bordered-primary">
+
+                <div class="form-group"><label class="col-sm-2 control-label"></label>
+                    <div class="col-sm-10">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-bordered table-striped table-hover">
+                                <thead>
+                                <th width="50%">Equipo Descripción</th>
+                                <th width="50%">MAC Equipo</th>
+
+
+                                </thead>
+                                <tbody id="tabla_hes">
+                                <tr>
+                                    <td width="50%">
+                                        <select class="selectpicker form-control" name="codigo_producto0" id="codigo_producto0" data-live-search="true" >
+                                            <option value="">-Digite y Seleccione-</option>
+                                            @foreach($productos as $producto)
+                                                <option value="{{$producto->codigo_barra}}" descripcion="{{$producto->descripcion}}">{{$producto->codigo_barra}} - {{$producto->marca->nombre}}- {{$producto->modelo->nombre}}</option>
+                                            @endforeach
+                                        </select>
+                                    </td>
+                                    <td width="50%">
+                                        <input type="text" name="MAC0" id="MAC0" class="form-control" >
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <select class="selectpicker form-control" name="codigo_producto1" id="codigo_producto1" data-live-search="true"  >
+                                            <option value="">-Digite y Seleccione-</option>
+                                            @foreach($productos as $producto)
+                                                <option value="{{$producto->codigo_barra}}" descripcion="{{$producto->descripcion}}">{{$producto->codigo_barra}} - {{$producto->marca->nombre}}- {{$producto->modelo->nombre}}</option>
+                                            @endforeach
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input type="text" name="MAC1" id="MAC1" class="form-control" >
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <select class="selectpicker form-control" name="codigo_producto2" id="codigo_producto2" data-live-search="true"  >
+                                            <option value="">-Digite y Seleccione-</option>
+                                            @foreach($productos as $producto)
+                                                <option value="{{$producto->codigo_barra}}" descripcion="{{$producto->descripcion}}">{{$producto->codigo_barra}} - {{$producto->marca->nombre}}- {{$producto->modelo->nombre}}</option>
+                                            @endforeach
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input type="text" name="MAC2" id="MAC2" class="form-control" >
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <select class="selectpicker form-control" name="codigo_producto3" id="codigo_producto3" data-live-search="true"  >
+                                            <option value="">-Digite y Seleccione-</option>
+                                            @foreach($productos as $producto)
+                                                <option value="{{$producto->codigo_barra}}" descripcion="{{$producto->descripcion}}">{{$producto->codigo_barra}} - {{$producto->marca->nombre}}- {{$producto->modelo->nombre}}</option>
+                                            @endforeach
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input type="text" name="MAC3" id="MAC3" class="form-control" >
+                                    </td>
+                                </tr>
+
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white" onclick="$('#myModal3').modal('toggle');" >Cerrar</button>
+                <button type="button" name="btn_tipo" id="btn_tipo" class="btn btn-primary" onclick="guarda_hes()"><i class="fa fa-save"></i> Agregar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function levanta_hes(){
+        alert('pico');
+        hes=[];
+        var contador=$('select[id=cuantos]').val();
+        $('#tabla_hes').empty();
+        for(var i=0; i<contador; i++){
+            // console.log('servicios2: '+data.servicios);
+            $("#tabla_hes").append("<tr><td><input type='number' class='form-control' name='num_hes-" + i +  "' id='num_hes-" + i +  "'   ></td><td><input type='date'   name='fecha_hes-" + i +  "'  id='fecha_hes-" + i + "' > </td></tr>");
+            //$("#tabla_servicios").append(" ");
+        }
+
+        $('#myModal3').modal('toggle');
+
+    }
+
+    function guarda_hes(){
+
+        var cont_hes=3;
+        var str_hes='<table class=""> <tr>';
+        var bandera_hes=0;
+        for (var i=0;i<=cont_hes;i++){
+
+
+                str_hes=str_hes +"<td>"+ $('#codigo_producto'+i).children("option:selected").val()+ ", </td> <td> <small>mac:</small>" + $('#MAC'+i).val();
+            str_hes=str_hes+"</td><td> || </td>";
+            }
+        str_hes=str_hes+'</tr></table>';
+            $('#label_hes').html(str_hes);
+            $('#myModal3').modal('toggle');
+
+    }
+</script>

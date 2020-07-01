@@ -105,6 +105,10 @@
 							<h4 class="text-center">Información Técnica</h4>
 								<table class="view-show">
 									<tbody>
+									<tr class="tipos serv-1 serv-2">
+										<td width="42%" class="text-right odd"> Tecnico Asignado : &nbsp;</td>
+										<td class="TecnicoAsignado" width="58%"></td>
+									</tr>
 										<tr class="tipos serv-1 serv-2">
 											<td width="42%" class="text-right odd"> Alias de Conexión : &nbsp;</td>
 											<td class="Conexion" width="58%"></td>

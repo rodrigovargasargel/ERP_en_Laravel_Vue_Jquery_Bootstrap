@@ -47,11 +47,12 @@ class ServicioController extends Controller
         $estados = EstadoServicio::orderBy('nombre')->get();
         $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();
         $usuarios = collect([]);
+        $productos=producto::query()->with('marca')->with('modelo')->get();
         if (isset($emilios->correo_usuarios))
             $usuarios = User::select('email')->whereIn('id', ($emilios->correo_usuarios->pluck('usuarios_id')->toArray()))->get();
 
         $pendientes = Servicio::where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
-        return view('servicios.index', ['clientes'=>$clientes, 'servicios'=>$servicios, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados, 'estados_activar'=>$estados_activar, 'usuarios'=>$usuarios,'pendientes'=>$pendientes]);
+        return view('servicios.index', ['clientes'=>$clientes, 'servicios'=>$servicios, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados, 'estados_activar'=>$estados_activar, 'usuarios'=>$usuarios,'pendientes'=>$pendientes, 'productos'=>$productos]);
     }
 
     public function lista_filtro(Request $request){
@@ -63,15 +64,17 @@ class ServicioController extends Controller
         $estados = EstadoServicio::orderBy('nombre')->get();
         $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();
         $usuarios = collect([]);
+        $productos=producto::query()->with('marca')->with('modelo')->get();
         if (isset($emilios->correo_usuarios))
             $usuarios = User::select('email')->whereIn('id', ($emilios->correo_usuarios->pluck('usuarios_id')->toArray()))->get();
         $pendientes = Servicio::where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
-        return view('servicios.index', ['clientes'=>$clientes,'servicios'=>$servicios, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados, 'estados_activar'=>$estados_activar, 'usuarios'=>$usuarios, 'pendientes'=>$pendientes]);
+        return view('servicios.index', ['clientes'=>$clientes,'servicios'=>$servicios, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados, 'estados_activar'=>$estados_activar, 'usuarios'=>$usuarios, 'pendientes'=>$pendientes,'productos'=>$productos]);
     }
 
     public function show(Servicio $servicio){
 
         $prods = "";  // mostrar los equipamientos guardados
+
 
         $equi = ServicioEquipo::with('productos')->where('servicios_id', $servicio->Id)->get();
         if ( (null != $equi) && ($equi->count() > 0) ) {
@@ -95,6 +98,7 @@ class ServicioController extends Controller
         $servicio->TipoFactura = @$servicio->tipo_facturas->descripcion;
         $servicio->InstaladoPor = @$servicio->tecnico_instalador->nombre;
         $servicio->Latitud = @$servicio->Latitud. " & " .@$servicio->Longitud;
+        $servicio->TecnicoAsignado=@$servicio->tecnico_asignado->nombre;
         if ($servicio->IdServicio == 3) {
             $servicio->tipo_moneda = @$servicio->puerto_publico->PuertoTCPUDP;    
         } elseif ($servicio->IdServicio == 4) {
