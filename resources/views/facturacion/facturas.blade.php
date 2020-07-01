@@ -161,7 +161,7 @@
                                     ?>
                                     <tr class="  {{$estilo}}">
                                        <td class="{{$estilo}}">
-                                           <input type="checkbox" name="check{{$factura->Id}}" id="check{{$factura->Id}}" monto="{{$total}}" onclick="suma_resta(this)">
+                                           <input type="checkbox" name="check{{$factura->Id}}" id="check{{$factura->Id}}" monto="{{round( $total, 0, PHP_ROUND_HALF_UP)}}" onclick="suma_resta(this)">
                                             <small> {{$factura->Id}}</small>
                                         </td>
                                         <td class="{{$estilo}}">
