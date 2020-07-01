@@ -59,6 +59,7 @@
                                     <th>Fecha_vencimiento</th>
                                     <th>Monto Total</th>
                                     <th>Monto Pagado</th>
+                                    <th>Anulado</th>
                                     <th>Total Deuda</th>
 
 
@@ -89,7 +90,7 @@
                                                         <small>{{$factura->nombre}}</small>
                                                     </td>
                                                     <td >
-                                                        <small>{{$factura->NumeroDocumento}} - {{$factura->fid}}</small>
+                                                        <small>{{$factura->NumeroDocumento}} </small>
                                                     </td>
                                                     <td >
                                                         <small>{{$fecha1}}</small>
@@ -101,7 +102,10 @@
                                                         <small>{{round( $factura->TOTAL, 0, PHP_ROUND_HALF_UP)}} </small>
                                                     </td>
                                                     <td  align="right">
-                                                        <small>{{round( $factura->monto_pagado, 0, PHP_ROUND_HALF_UP)}} -{{$factura->anulado}} </small>
+                                                        <small>{{round( $factura->monto_pagado, 0, PHP_ROUND_HALF_UP)}}  </small>
+                                                    </td>
+                                                    <td  align="right">
+                                                        {{round( $factura->anulado, 0, PHP_ROUND_HALF_UP)}}
                                                     </td>
 
                                                     <td  align="right">
