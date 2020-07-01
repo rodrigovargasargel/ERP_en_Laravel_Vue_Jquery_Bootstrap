@@ -101,7 +101,7 @@
                                                         <small>{{round( $factura->TOTAL, 0, PHP_ROUND_HALF_UP)}} </small>
                                                     </td>
                                                     <td  align="right">
-                                                        <small>{{round( $factura->monto_pagado, 0, PHP_ROUND_HALF_UP)}} </small>
+                                                        <small>{{round( $factura->monto_pagado, 0, PHP_ROUND_HALF_UP)}} -{{$factura->anulado}} </small>
                                                     </td>
 
                                                     <td  align="right">
