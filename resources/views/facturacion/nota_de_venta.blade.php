@@ -204,7 +204,7 @@
                         swal('OK, espere un momento','Se está generando una DTE','warning')
 
                         //console.log('holaa: '+ (dis.name));
-                        $.get("/facturacion/facturar_nota_venta/"+rvid+"/2", function (response) {
+                        $.get("/facturacion/facturar_nota_venta/"+rvid+"/1", function (response) {
                          //   var win = window.open(response.url, '_blank');
                             if (response.success===true){
 
