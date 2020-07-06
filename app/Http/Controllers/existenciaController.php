@@ -243,7 +243,9 @@ class existenciaController extends Controller
                 $marca = collect($consulta[$i]->producto->marca);
                 $modelo = collect($consulta[$i]->producto->modelo);
                 //  $mac=collect($consulta[$i]->producto->detalle_mac);
-                $coleccion_detalle = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo);
+                $estado= collect($consulta[$i]->estadoo); //metodo del modelo
+
+                $coleccion_detalle = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo, $estado);
 
             }
             // dd($coleccion_detalle);
@@ -299,7 +301,8 @@ class existenciaController extends Controller
             $tipo = collect($consulta->producto->tipo_producto);
             $marca = collect($consulta->producto->marca);
             $modelo = collect($consulta->producto->modelo);
-            $coleccion = RV_coleccion::make($consulta, $producto,$tipo, $marca, $modelo);
+            $estadus= collect($consulta[$i]->estadoo); //metodo del modelo
+            $coleccion = RV_coleccion::make($consulta, $producto,$tipo, $marca, $modelo,$estadus);
             //dd($coleccion);
             return response()
                 ->json(["coleccion"=>$coleccion]);
@@ -325,7 +328,7 @@ class existenciaController extends Controller
             $sql->producto_id=$request->producto_id;
             $sql->bodega_id=$request->bodega_id;
             $sql->cantidad=1;
-            $sql->estado=0;
+            $sql->estado=$request->estado2;
             $sql->mac_serie=$request->input('mac_serie'.$i);
             $sql->save();
 
@@ -346,7 +349,7 @@ class existenciaController extends Controller
 
         }
 
-        $consulta=existencia::with('producto')->where("bodega_id","=",$request->bodega_id)->orderBy('id','desc')->get();
+        $consulta=existencia::with('producto')->with('estadoo')->where("bodega_id","=",$request->bodega_id)->orderBy('id','desc')->get();
 
         if($consulta->count() > 0 ) {
             for($i=0; $i < $consulta->count(); $i++)
@@ -356,11 +359,12 @@ class existenciaController extends Controller
                 $tipo = collect($consulta[$i]->producto->tipo_producto);
                 $marca = collect($consulta[$i]->producto->marca);
                 $modelo = collect($consulta[$i]->producto->modelo);
+                $estadoo= collect($consulta[$i]->estadoo); //metodo del modelo
                 //  $mac=collect($consulta[$i]->producto->detalle_mac);
-                $coleccion_detalle = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo);
+                $coleccion_detalle = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo,$estadoo);
 
             }
-           // dd($coleccion_detalle);
+          //  dd($coleccion_detalle);
 
         }
         else{

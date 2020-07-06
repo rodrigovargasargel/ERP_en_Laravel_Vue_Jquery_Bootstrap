@@ -237,7 +237,8 @@
                                     </div>
                                     <!--<div class="col-lg-3">
                                         <a id="btn_traslado" data-toggle="modal" data-target="#myModal3"  data-id="" bodega-id="" class="open-Modal3 btn btn-primary btn-sm btn-block " title="Traslado"><i class="fa fa-exchange"></i></a>
-                                        <hr>
+                                        <hr>-->
+                                   <!-- <div class="col-lg-3">
                                         <a id="btn_ajuste" data-toggle="modal" data-target="#myModal2"  data-id="" bodega-id="" class="open-Modal2 btn btn-primary btn-sm btn-block " title="Ajuste Stock"> <i class="fa fa-wrench"></i> </a>
                                     </div>-->
                                 </div>

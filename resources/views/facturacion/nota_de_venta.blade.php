@@ -201,13 +201,14 @@
                 function (isConfirm) {
                     if (isConfirm) {
 
+                        swal('OK, espere un momento','Se está generando una DTE','warning')
 
                         //console.log('holaa: '+ (dis.name));
-                        $.get("/facturacion/facturar_nota_venta/"+rvid+"/1", function (response) {
-
+                        $.get("/facturacion/facturar_nota_venta/"+rvid+"/2", function (response) {
+                         //   var win = window.open(response.url, '_blank');
                             if (response.success===true){
 
-                                swal("Exito!", "se ha generado el documento exitosamente.", "success");
+                                swal("Exito!", "se ha generado el documento exitosamente. N° " +response.numdoc, "success");
                                 window.location.href="{{ url('/facturacion/nota_de_venta') }}";
                                // console.log(response.arr);
                                 //console.log('*******************');

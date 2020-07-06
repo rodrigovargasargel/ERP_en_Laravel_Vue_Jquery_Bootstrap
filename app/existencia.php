@@ -23,4 +23,8 @@ class existencia extends Model
     public function movimiento(){
         return $this->belongsTo(existencia_movimiento::class, 'movimiento_id');
     }
+
+    public function estadoo(){ //para q no se confunda con el campo estado de la tabla existencias
+        return $this->belongsTo(existencias_estado::class, 'estado');
+    }
 }

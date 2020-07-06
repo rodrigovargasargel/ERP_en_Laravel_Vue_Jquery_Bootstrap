@@ -387,8 +387,10 @@ class existencias_trasladoController extends Controller
                 $tipo = collect($consulta[$i]->producto->tipo_producto);
                 $marca = collect($consulta[$i]->producto->marca);
                 $modelo = collect($consulta[$i]->producto->modelo);
+                $estadus= collect($consulta[$i]->estadoo); //metodo del modelo
+
                 //  $mac=collect($consulta[$i]->producto->detalle_mac);
-                $coleccion_detalle = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo);
+                $coleccion_detalle = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo, $estadus);
 
             }
              return response()

@@ -75,8 +75,9 @@
                                     <div class="form-group">
                                         <label class="form-actions">Estado</label>
                                         <select class="form-control" name="estado" id="estado" >
-                                            <option value="0">Reserva</option>
-                                            <option value="1">En Uso</option>
+                                            <option value="1">Reserva Nuevo</option>
+                                            <option value="2">Reserva Usado</option>
+                                            <option value="3">En Uso</option>
 
                                         </select>
                                     </div>
@@ -130,7 +131,7 @@
                                             <th>Codigo</th>
                                             <th>Descripción</th>
                                             <th>MAC-Serie</th>
-                                            <!--<th data-hide="all"></th>-->
+                                            <th >Estado</th>
                                         </tr>
                                         </thead>
                                         <tbody id="tabla_detalle">
@@ -164,6 +165,7 @@
                                                     <td>{{$detalle->producto->codigo_barra}}</td>
                                                     <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}}</small></td>
                                                     <td><small>{{$mac_serie_con_formato}}</small></td>
+                                                        <td><small>{{$detalle->estadoo->nombre}}</small></td>
 
                                                 </tr>
 
@@ -309,6 +311,7 @@
                         html = html + '<input type="hidden" name="producto_id" id="producto_id" value="' + $('#id_producto').val() + '"   >';
                         html = html + '<input type="hidden" name="bodega_id" id="bodega_id" value="' + $('#bodega').val() + '"   >';
                         html = html + '<input type="hidden" name="cantidad2" id="cantidad2" value="' + $('#cantidad').val() + '"   >';
+                        html = html + '<input type="hidden" name="estado2" id="estado2" value="' + $('#estado').val() + '"   >';
 
 
                         $('#bodymac').html(html);
@@ -419,7 +422,7 @@
                             var i;
                     for (i=0;i<=data.coleccion.length-1; i++)
                     {
-
+                         console.log('elo: '+ data.coleccion[i].estadoo.nombre);
                         var mac_serie=data.coleccion[i].mac_serie;
                         var mac_serie_con_formato="";
 
@@ -434,7 +437,7 @@
                         }
 
                     $("#tabla_detalle").append("<tr><td>" + data.coleccion[i].cantidad + "</td><td>" + data.coleccion[i].producto.codigo_barra + "</td><td><small>" + data.coleccion[i].producto.tipo_producto.nombre + " " + data.coleccion[i].producto.marca.nombre + " " + data.coleccion[i].producto.modelo.nombre + "</small></td>" +
-                        "<td>"+mac_serie_con_formato +"</td></tr>")
+                        "<td>"+mac_serie_con_formato +"</td><td>"+data.coleccion[i].estadoo.nombre+"</td></tr>")
                     $('#btn_cerrar_modal').attr("disabled", true);
                         $('#myModal2').modal('hide');
                     }

@@ -289,7 +289,7 @@ class facturaController extends Controller
         }
 
         return response()
-            ->json(["success"=>$success,'arr'=>$response_array ,'url'=>$urlPdf, 'rv_estado'=>$rv_estado]);
+            ->json(["success"=>$success,'arr'=>$response_array ,'url'=>$urlPdf, 'rv_estado'=>$rv_estado, 'numdoc'=>$NumeroDocumento]);
 
     }
 
