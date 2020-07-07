@@ -502,6 +502,8 @@ class facturaController extends Controller
             $expirationDate = time() + (30 * 24 * 60 * 60);
         if ($tipo_pago==15)
             $expirationDate = time() + (20 * 24 * 60 * 60);
+        if ($tipo_pago==16)
+            $expirationDate = time() + (14 * 24 * 60 * 60);
 
         // ctype_digit — Chequear posibles caracteres numéricos
        // if(ctype_digit($Explode[0])){
