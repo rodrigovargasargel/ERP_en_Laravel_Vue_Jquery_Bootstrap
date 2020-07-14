@@ -393,6 +393,7 @@ class existenciaController extends Controller
                     ->json(["coleccion"=>$coleccion, "mensaje"=>$mensaje]);
             }
             else{
+
                 $mensaje=0;
                 return response()
                     ->json(["coleccion"=>$coleccion, "mensaje"=>$mensaje]);
@@ -400,6 +401,7 @@ class existenciaController extends Controller
             }
 
         }
+
         else{
             $nomatch="No Existen Productos con este código";
             return response()
