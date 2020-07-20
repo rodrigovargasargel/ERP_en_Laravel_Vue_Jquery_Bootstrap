@@ -108,7 +108,7 @@
 <li>
     <a href="{{ url('/inventarios/rma') }}"><i class="fa fa-retweet"> RMA</i> <span class="nav-label"> </span> </a>
 <li>
-@endif
+
 <li>
 <a href="{{ url('/inventarios/entrega_equipo') }}"><i class="fa fa-drivers-license"> Entrega de Equipos</i> <span class="nav-label"> </span> </a>
 <li>
@@ -116,13 +116,15 @@
 <li>
 <a href="{{ url('/inventarios/stock_inicial') }}"><i class="fa fa-check-square-o"> Stock Inicial</i> <span class="nav-label"> </span> </a>
 <li>
-
+    @endif
 </ul>
 </li>
+
 <li>
 <a href="#" title="Mantenedores"><i class="fa fa-gears"></i> <span class="nav-label">MANTENEDORES</span> <span class="fa arrow"></span></a>
 <ul class="nav nav-second-level collapse">
-@if (@Auth::user()->tipo_usuario ==1)
+@if ((@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==0))
+    @if(@Auth::user()->tipo_usuario ==1)
     <li>
         <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-archive"> Bodegas</i> <span class="nav-label"></span> </a>
     </li>
@@ -146,7 +148,7 @@
     <li>
         <a href="{{ url('/logs/eventos') }}"><i class="fa fa-eye"> Log de Eventos</i> <span class="nav-label"></span> </a>
     </li>
-@endif
+    @endif
 
 
     <li>
@@ -159,6 +161,7 @@
     <li>
         <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"> Equipos</i> <span class="nav-label"></span> </a>
     </li>
+  @endif
 
 
 </ul>
