@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" id="csrf-token" content="{{ csrf_token() }}">
-    <link rel="shortcut icon" type="image/png" href="{!! asset('img/logo-ico.png') !!}"/>
+    <link rel="shortcut icon" type="image/png" href="{!! asset('img/logoico.png') !!}"/>
     <title>TELEDATA ERP - @yield('title') </title>
 
     <link href="{!! asset('css/normaliza_css.css') !!}" rel="stylesheet">

@@ -203,6 +203,9 @@ Route::group(['middleware' => ['auth']], function () {
 
     Route::get('/facturacion/deudas', 'deudas2Controller@show')->name('/facturacion/deudas');
 
+    Route::post('/facturacion/guardar_nc', 'facturaController@guardar_nc')->name('/facturacion/guardar_nc');
+
+
 
     /**=========== Rutas Fermin ============ */
        Route::get('/factibilidades', 'Contacto_FactibilidadController@vista')->name('factibilidades');

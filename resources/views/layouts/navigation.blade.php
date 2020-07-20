@@ -1,9 +1,9 @@
 <nav class="navbar-default navbar-static-side" role="navigation">
     <div class="sidebar-collapse">
         <ul class="nav metismenu" id="side-menu">
-            <li class="nav-header">
+            <li class="nav-header navbar navbar-dark bg-dar">
                 <div class="dropdown profile-element">
-                    <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                    <a data-toggle="dropdown" class=" dropdown-toggle" href="#">
                         <span class="clear">
                             <span class="block m-t-xs">
                                 <strong class="font-bold"><i class="fa fa-user-circle-o"></i> {{@Auth::user()->nombre}} {{@Auth::user()->email}}</strong>
@@ -36,7 +36,7 @@
 
                 <a href="{--{ url('/minor') }}"><i class="fa fa-th-large"></i> <span class="nav-label">Minor view</span> </a>
             </li>-->
-            @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0)|| (@Auth::user()->tipo_usuario ==2))
+            @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0)|| (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==4))
                 <li>
                     <a href="#" title="Clientes"><i class="fa fa-group"></i> <span  class="nav-label">CLIENTES </span> <span class="fa arrow"></span></a>
                      <ul class="nav nav-second-level collapse">
@@ -57,110 +57,112 @@
                              <a href="{{ route('servicios.index') }}"><i class="fa fa-eye"> Ver Servicios</i> <span class="nav-label"></span> </a>
                          </li>
 
-
       </ul>
   </li>
 @endif
 <li>
-  @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0) )
+  @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0) || (@Auth::user()->tipo_usuario ==4) )
       <a href="#" title="Facturacion"><i class="fa fa-dollar"></i> <span class="nav-label">FACTURACION</span><span class="fa arrow"></span> </a>
       <ul class="nav nav-second-level collapse">
-          <li>
-              <a href="{{ url('/facturacion/nota_de_venta_nuevo') }}" id="toggleSpinners"><i class="fa fa-plus-circle"> </i>Nueva Nota de Venta <span class="nav-label"></span> </a>
-          </li>
-              <li>
-                  <a href="{{ url('/facturacion/nota_de_venta') }}" id="toggleSpinners"><i class="glyphicon glyphicon-list-alt"> </i> Ver Notas de Venta <span class="nav-label"></span> </a>
-              </li>
-
-          <li>
-              <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2"><i class="fa fa-files-o text-success"> </i> <span class="nav-label text-success">Documentos Emitidos</span> </a>
-          </li>
-          <!--<li>
-              <a href="{{ url('/facturacion/masiva') }}"><i class="fa fa-dollar text-info"> </i> </i><span class="nav-label text-info">Facturación Masiva  </span> </a>
-          </li>-->
-
-
-
-          <li>
-             <a href="{{ url('/facturacion/deudas') }}" onclick="$('#toggleSpinners').click();"><i class="fa fa-bell"> </i>Cobranzas <span class="nav-label"></span> </a>
-          </li>
+    @if (@Auth::user()->tipo_usuario !=4)
+        <li>
+            <a href="{{ url('/facturacion/nota_de_venta_nuevo') }}" id="toggleSpinners"><i class="fa fa-plus-circle"> </i>Nueva Nota de Venta <span class="nav-label"></span> </a>
+        </li>
             <li>
-             <a href="{{ url('/facturacion/rpt_pagos') }}"><i class="fa fa-money"> </i><span class="nav-label"> Ver Pagos </span> </a>
-          </li>
-      </ul>
-  @endif
+                <a href="{{ url('/facturacion/nota_de_venta') }}" id="toggleSpinners"><i class="glyphicon glyphicon-list-alt"> </i> Ver Notas de Venta <span class="nav-label"></span> </a>
+            </li>
+    @endif
+          <li>
+
+            <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2"><i class="fa fa-files-o text-success"> </i> <span class="nav-label text-success">Documentos Emitidos</span> </a>
+        </li>
+     @if (@Auth::user()->tipo_usuario !=4)
+            <li>
+        <!--<li>
+            <a href="{{ url('/facturacion/masiva') }}"><i class="fa fa-dollar text-info"> </i> </i><span class="nav-label text-info">Facturación Masiva  </span> </a>
+        </li>-->
+        <li>
+           <a href="{{ url('/facturacion/deudas') }}" onclick="$('#toggleSpinners').click();"><i class="fa fa-bell"> </i>Cobranzas <span class="nav-label"></span> </a>
+        </li>
+          <li>
+           <a href="{{ url('/facturacion/rpt_pagos') }}"><i class="fa fa-money"> </i><span class="nav-label"> Ver Pagos </span> </a>
+        </li>
+     @endif
+        </ul>
+
+@endif
 </li>
 <li>
-  <a href="#" title="Inventarios"><i class="fa fa-barcode"></i> <span class="nav-label">INVENTARIOS</span> <span class="fa arrow"></span></a>
-  <ul class="nav nav-second-level collapse">
-      @if ((@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==0))
-          <li>
-              <a href="{{ url('/inventarios/compras') }}"><i class="fa fa-shopping-cart"> Compras</i> <span class="nav-label"> </span> </a>
-          <li>
-          <li>
-              <a href="{{ url('/inventarios/existencias') }}"><i class="fa fa-binoculars"> STOCK</i> <span class="nav-label"> </span> </a>
-          <li>
-          <li>
-              <a href="{{ url('/inventarios/traslados') }}"><i class="fa fa-exchange"> Traslados</i> <span class="nav-label"> </span> </a>
-          <li>
-          <li>
-              <a href="{{ url('/inventarios/rma') }}"><i class="fa fa-retweet"> RMA</i> <span class="nav-label"> </span> </a>
-          <li>
-      @endif
-      <li>
-          <a href="{{ url('/inventarios/entrega_equipo') }}"><i class="fa fa-drivers-license"> Entrega de Equipos</i> <span class="nav-label"> </span> </a>
-      <li>
+<a href="#" title="Inventarios"><i class="fa fa-barcode"></i> <span class="nav-label">INVENTARIOS</span> <span class="fa arrow"></span></a>
+<ul class="nav nav-second-level collapse">
+@if ((@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==0))
+<li>
+    <a href="{{ url('/inventarios/compras') }}"><i class="fa fa-shopping-cart"> Compras</i> <span class="nav-label"> </span> </a>
+<li>
+<li>
+    <a href="{{ url('/inventarios/existencias') }}"><i class="fa fa-binoculars"> STOCK</i> <span class="nav-label"> </span> </a>
+<li>
+<li>
+    <a href="{{ url('/inventarios/traslados') }}"><i class="fa fa-exchange"> Traslados</i> <span class="nav-label"> </span> </a>
+<li>
+<li>
+    <a href="{{ url('/inventarios/rma') }}"><i class="fa fa-retweet"> RMA</i> <span class="nav-label"> </span> </a>
+<li>
+@endif
+<li>
+<a href="{{ url('/inventarios/entrega_equipo') }}"><i class="fa fa-drivers-license"> Entrega de Equipos</i> <span class="nav-label"> </span> </a>
+<li>
 
-      <li>
-          <a href="{{ url('/inventarios/stock_inicial') }}"><i class="fa fa-check-square-o"> Stock Inicial</i> <span class="nav-label"> </span> </a>
-      <li>
+<li>
+<a href="{{ url('/inventarios/stock_inicial') }}"><i class="fa fa-check-square-o"> Stock Inicial</i> <span class="nav-label"> </span> </a>
+<li>
 
-  </ul>
+</ul>
 </li>
-  <li>
-      <a href="#" title="Mantenedores"><i class="fa fa-gears"></i> <span class="nav-label">MANTENEDORES</span> <span class="fa arrow"></span></a>
-      <ul class="nav nav-second-level collapse">
-          @if (@Auth::user()->tipo_usuario ==1)
-              <li>
-                  <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-archive"> Bodegas</i> <span class="nav-label"></span> </a>
-              </li>
-              <li>
-                  <a href="{{ url('/mantenedores/costos') }}"><i class="fa fa-dollar"> Costos</i> <span class="nav-label"></span> </a>
-              </li>
-              <li>
-                  <a href="{{ url('/mantenedores/sites') }}"><i class="fa fa-map-marker"> Estaciones</i> <span class="nav-label"> </span> </a>
-              </li>
+<li>
+<a href="#" title="Mantenedores"><i class="fa fa-gears"></i> <span class="nav-label">MANTENEDORES</span> <span class="fa arrow"></span></a>
+<ul class="nav nav-second-level collapse">
+@if (@Auth::user()->tipo_usuario ==1)
+    <li>
+        <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-archive"> Bodegas</i> <span class="nav-label"></span> </a>
+    </li>
+    <li>
+        <a href="{{ url('/mantenedores/costos') }}"><i class="fa fa-dollar"> Costos</i> <span class="nav-label"></span> </a>
+    </li>
+    <li>
+        <a href="{{ url('/mantenedores/sites') }}"><i class="fa fa-map-marker"> Estaciones</i> <span class="nav-label"> </span> </a>
+    </li>
 
 
-              <li>
-                  <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"> Proveedores</i> <span class="nav-label"></span> </a>
-              </li>
-              <li>
-                  <a href="{{ url('/correos/create') }}"><i class="fa fa-envelope"> Envío de Correos</i> <span class="nav-label"></span> </a>
-              </li>
-              <li>
-                  <a href="{{ url('/planes') }}"><i class="fa fa-dropbox"> Planes</i> <span class="nav-label"></span> </a>
-              </li>
-              <li>
-                  <a href="{{ url('/logs/eventos') }}"><i class="fa fa-eye"> Log de Eventos</i> <span class="nav-label"></span> </a>
-              </li>
-          @endif
+    <li>
+        <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"> Proveedores</i> <span class="nav-label"></span> </a>
+    </li>
+    <li>
+        <a href="{{ url('/correos/create') }}"><i class="fa fa-envelope"> Envío de Correos</i> <span class="nav-label"></span> </a>
+    </li>
+    <li>
+        <a href="{{ url('/planes') }}"><i class="fa fa-dropbox"> Planes</i> <span class="nav-label"></span> </a>
+    </li>
+    <li>
+        <a href="{{ url('/logs/eventos') }}"><i class="fa fa-eye"> Log de Eventos</i> <span class="nav-label"></span> </a>
+    </li>
+@endif
 
 
-              <li>
-                  <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-th-list"> Marcas</i> <span class="nav-label"></span> </a>
-              </li>
-              <li>
-                  <a href="{{ url('/mantenedores/modelos') }}"><i class="fa fa-share-alt"> Modelos</i> <span class="nav-label"></span> </a>
-              </li>
+    <li>
+        <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-th-list"> Marcas</i> <span class="nav-label"></span> </a>
+    </li>
+    <li>
+        <a href="{{ url('/mantenedores/modelos') }}"><i class="fa fa-share-alt"> Modelos</i> <span class="nav-label"></span> </a>
+    </li>
 
-              <li>
-                  <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"> Equipos</i> <span class="nav-label"></span> </a>
-              </li>
+    <li>
+        <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"> Equipos</i> <span class="nav-label"></span> </a>
+    </li>
 
 
-      </ul>
-  </li>
+</ul>
+</li>
 
 
 </ul>

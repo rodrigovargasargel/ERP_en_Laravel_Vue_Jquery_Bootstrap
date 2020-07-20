@@ -217,14 +217,17 @@
                                         <td>
                                             @if($factura->EstatusFacturacion!=2) <!--  cuando no tiene NC-->
                                             <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{$factura->Id}})" class="badge badge-success" > <i class="fa fa-send-o"></i></a>
-                                            <a href="#" class="badge badge-mint text-danger  "  title="Generar Nota de Crédito" onclick=""><i class="fa fa-reply"> </i></a>
+
                                                 @if($saldo >1)
                                                     <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i></a>
+                                                    <a href="#" class="badge badge-mint text-danger open-Modal"  id="{{$index}}"  title="Generar Nota de Crédito" data-toggle="modal" onclick="carga_nc(this)" data-target="#myModalnc" monto="{{$saldo}}" cliente="{{$factura->Rut}}" monto="{{$saldo}}" data-id="{{$factura->Id}}"><i class="fa fa-reply"> </i></a>
+                                                @else
+
                                                 @endif
                                             @else   <!--  cuando si tiene NC-->
-                                                @if ($saldo > 0)
+                                                @if ($saldo > 2)
 
-                                                    <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i> </a> 
+                                                    <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" cliente="{{$factura->Rut}}" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i> </a>
                                                     @else
                                                      <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Dédito" onclick="emitir_nd({{$factura->Id}})"><i class="fa fa-mail-forward"> </i></a>
                                                     @endif
@@ -233,24 +236,6 @@
 
                                         </td>
 
-
-                                        <!-- <td>
-                                            <small>
-
-
-
-                                                        <a href="{{$factura->UrlPdfBsale}}" title="ver documento" target="_blank"><i class="fa fa-file-pdf-o"> {{$factura->NumeroDocumento}}</i></a> ||
-                                                        <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{$factura->Id}})" class="badge badge-success" > <i class="fa fa-send-o"></i></a>
-
-
-                                                    <a href="#" class="badge badge-default"  title="Vista Previa" onclick="genera_factura_previa({{$factura->Id}})"><i class="fa fa-eye"></i></a> ||
-                                                    <a href="#" class="badge badge-primary  "  title="Emitir Factura" onclick="genera_factura({{$factura->Id}})"><i class="fa fa-dollar"></i></a> ||
-                                                    <a href="#" class="badge badge-mint text-danger  "  title="Eliminar Nota Venta" onclick="elimina_nv({{$factura->Id}})"><i class="fa fa-trash"> </i></a>
-
-
-
-                                            </small>
-                                        </td>-->
 
                                     </tr>
                                   <?php
@@ -270,6 +255,10 @@
 
                         </table>
 
+                        <!**********************MODALES ***********************************-->
+                        <!******************************************************************-->
+
+                        <!***********PAGOS****************************-->
                         <div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
                             <div class="modal-dialog">
                                 <div class="modal-content animated bounceInRight">
@@ -308,6 +297,8 @@
                             </div>
                         </div>
 
+
+                        <!******************VER PAGOS **************************************->
                         <div class="modal inmodal" id="myModal2" tabindex="-1" role="dialog" aria-hidden="true">
                             <div class="modal-dialog">
                                 <div class="modal-content animated flipInY">
@@ -339,6 +330,62 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!****************** NOTA CREDITO ---DEVOLUCION-- ***************-->
+                        <div class="modal inmodal" id="myModalnc" tabindex="-1" role="dialog" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content animated bounceInRight">
+                                    <form name="frm_nc" id="frm_nc" method="post">
+                                        {{csrf_field()}}
+                                        <div class="modal-header">
+                                            <h2><strong><i class="fa fa-reply text-danger"></i>  NOTA DE CRÉDITO</strong></h2>
+                                            <h4 id="nc_subtitulo"></h4>
+                                        </div>
+
+                                            <div class="modal-body">
+                                                <div class="form-group">
+                                                    <label>Seleccione Tipo de NC</label>
+                                                    <select name="tipoNotaCredito" id="tipoNotaCredito" class="form-control" onchange="cambia_nc(this)">
+                                                       <option value="1">NC Total</option>
+                                                        <option value="2">NC Parcial</option>
+                                                        <option value="3">NC Texto</option>
+                                                    </select>
+                                                </div>
+                                                <hr>
+
+                                                <div class="dropbox">
+                                                    <input type="hidden" name="referenceDocumentId" id="referenceDocumentId" value="">
+                                                    <input type="hidden" name="rut_cliente" id="rut_cliente" value=""  >
+                                                    <input type="hidden" name="fid" id="fid" value=""  >
+
+                                                </div>
+                                                <div class="form-group table-responsive"  id="valores_nc" name="valores_nc" style="display: none;">
+                                                    <label></label>
+                                                   <table class="table table-bordered">
+                                                       <thead>
+                                                       <th>Descripcion </th><th>Cantidad</th><th>Valor</th><th>Nuevo Valor</th>
+                                                       </thead>
+                                                       <tbody  name="tb_nc_detalle" id="tb_nc_detalle"></tbody>
+                                                   </table>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Motivo</label>
+                                                    <textarea class="form-control" id="motive" name="motive" cols="20" rows="5"></textarea>
+                                                </div>
+
+                                            </div>
+
+                                        <div class="modal-footer">
+                                            <button type="submit" class="btn btn-danger" name="btnguardar_nc" id="btnguardar_nc" >Generar NC</button>
+                                            <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
+
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+
                     </div>
                 </div>
             </div>
@@ -352,8 +399,6 @@
 
         $(document).ready(function() {
 
-            // $('.footable').footable();
-            // $('.footable2').footable();
 
             $('.dataTables-example').DataTable({
 
@@ -370,15 +415,111 @@
 
                 ],
 
-
             });
 
             total_suma_check=0;
 
+        })
+
+        //*****************FILTRO NUM DOC*********************************
+
+        $('#num_doc').keypress(function(event){
+            var keycode = (event.keyCode ? event.keyCode : event.which);
+            //console.log('hola: '+keycode);
+            if(keycode === 13){
+                //console.log('le achuntaste: '+keycode);
+                $('#toggleSpinners').click();
+                $('#filtro').submit();
+
+            }
+        });
+
+
+
+        function cambia_nc(e){
+            //alert(e.value);
+            var tipo=e.value;
+            if (tipo==2){
+
+                $('#valores_nc').css('display','block');
+            }
+            else{
+                $('#valores_nc').css('display','none');
+            }
+        }
+
+        //******************************************* LEVANTA MODAL NC ****************************
+        function carga_nc(e){
+
+            // MAGIA: atrapo collection desde blade que viene del bakend
+            var tempArray = <?php echo json_encode($facturas); ?>;
+
+            var cont=0;
+           // console.log(tempArray[e.id].NumeroDocumento);
+            var numdoc="Documento N°: "+tempArray[e.id].NumeroDocumento;
+            var cliente= " "+tempArray[e.id].cliente.nombre;
+           // var monto=", Monro:"+tempArray[e.id].detalle.sum('Valor');
+            //console.log(monto);
+            $('#nc_subtitulo').html(numdoc + ', '+ cliente);
+            $("#tb_nc_detalle").empty();
+            tempArray[e.id].detalle.forEach(function(entry) {
+
+                $("#tb_nc_detalle").append('<tr><td>'+tempArray[e.id].detalle[[cont]].Concepto+'</td><td align="right">'+tempArray[e.id].detalle[[cont]].Cantidad+'</td>' +
+                    '<td align="right">'+tempArray[e.id].detalle[[cont]].Valor+'</td><td><input type="text" name="nuevo_valor[]" id="nuevo_valor'+cont+'"><input type="hidden" name="id_item[]" id="id_item'+cont+'"> </td>')
+
+                cont=cont+1;
+            }, this);
+           // alert();
+            var monto=$(e).attr('monto');
+            var rut=$(e).attr('cliente');
+            var fid=$(e).attr('data-id');
+
+            $('input[name=referenceDocumentId]').val(fid);
+            $('input[name=rut_cliente]').val(rut);
+            $('input[name=fid]').val(fid);
+            console.log(monto+' '+rut+' '+fid);
+
+        }
+        $('#frm_nc').on('submit', function (e) {
+
+            e.preventDefault(e);
+            if ($('#motive').val().trim().length < 1){
+                swal('Error','Debes agregar un  motivo','error');
+            }
+            else{
+                $.ajax({
+
+                    url: '/facturacion/guardar_nc',
+                    type: "POST",
+                    dataType: "JSON",
+                    data:  new FormData(this),
+                    processData: false,
+                    contentType: false,
+
+                    success: function (data) {
+
+                       console.log(data.response_array);
+                       swal('success','exito'+data.response_array,'success');
+
+                    },
+                    error: function (data) {
+                        //console.log(data)
+                        swal("Ups!", "Hubo problema lógico con base de datos!", "error");
+
+
+                    }
+                })
+
+            } //fin else valida Motivo
 
 
         })
 
+
+
+
+
+        // ************** pedido por <3 Francesca <3  chekbox en columa id que sume los totales
         function suma_resta(e){
             //alert(e.id);
             var monto=$('#'+e.id).attr('monto');
@@ -395,16 +536,7 @@
             }
         }
 
-        $('#num_doc').keypress(function(event){
-            var keycode = (event.keyCode ? event.keyCode : event.which);
-            //console.log('hola: '+keycode);
-            if(keycode === 13){
-                //console.log('le achuntaste: '+keycode);
-                $('#toggleSpinners').click();
-                $('#filtro').submit();
 
-            }
-        });
 
         function guardar_pago(){
             var id_factura=$('#factura_id').val();;
@@ -414,8 +546,6 @@
             var rut_cliente=$('#rut_cliente').val();
             var maxmonto=$('#monto_a_pagar').html();
             maxmonto=maxmonto.replace(".", "", "gi");
-
-
 
             if ((parseInt(monto) >= 1) ){ //&& (parseInt(monto) <= parseInt(maxmonto))
                 $('#btnguardar_pago').attr('disabled','true');
@@ -441,13 +571,8 @@
 
             }
             else{
-
                 swal('Cometiste un error', 'El monto digitado debe ser entre 1 y '+new Intl.NumberFormat("de-DE").format(maxmonto), 'error');
-
-
             }
-
-
 
         }
 
@@ -540,9 +665,6 @@
         });
 
 
-
-
-
         function genera_factura_previa(id){
             var rvid=id;
             swal('Espere','Se va a generar una vista previa del documento','warning')
@@ -601,21 +723,6 @@
                     closeOnCancel: false },
                 function (isConfirm) {
                     if (isConfirm) {
-                        //alert(rvid);
-                        //console.log('holaa: '+ (dis.name));
-                       /* $.get("/facturacion/eliminar_nv/"+rvid+"", function (response) {
-                            // console.log(response.success)
-                            if (response.Success===true){
-                                swal("Eliminado!", "se ha borrado el el registro.", "success");
-                                window.location.href="{{ url('') }}";
-
-                            }
-                            else{
-                                swal("Error!", "No se ha podiro eliminar el registro.", "error");
-                            }
-
-
-                        });*/
 
 
                     } else {
