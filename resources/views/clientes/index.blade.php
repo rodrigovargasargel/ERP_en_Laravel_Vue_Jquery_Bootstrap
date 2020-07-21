@@ -310,9 +310,10 @@
         var id = $(this).attr('id-cli');
 
         $.get("{{ url('/clientes') }}/"+id, function(data) {
-        	$('.alias').html(data.alias)
+        	$('.alias').html(data.rut);
+            $('.nombresito').html(data.nombre);
         	$('.tipoCliente').html(data.tipo_clientes.nombre)
-        	$('.tipoPago').html(data.tipo_pagos.nombre)
+        	$('.giro').html(data.giro)
         	$('.pac').html(data.posee_pac == 1 ? "SI" : "NO")
         	$('.prefactura').html(data.posee_prefactura == 1 ? "SI" : "NO" )
         	$('.claseCLiente').html(data.clase_clientes.nombre)

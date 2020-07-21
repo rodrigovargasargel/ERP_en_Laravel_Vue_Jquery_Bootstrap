@@ -19,32 +19,33 @@
 								<table class="view-show" width="100%">
 									<tbody>
 										<tr>
-											<td width="42%" class="text-right odd"> Alias : &nbsp;</td>
+											<td width="42%" class="text-right odd"> Rut : &nbsp;</td>
 											<td width="58%" class="alias"></td>
 										</tr>
 										<tr>
-											<td class="text-right odd"> Tipo de Cliente : &nbsp;</td>
+											<td width="42%" class="text-right odd"> Nombre : &nbsp;</td>
+											<td width="58%" class="nombresito"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Tipo de Cliete : &nbsp;</td>
 											<td class="tipoCliente"></td>
 										</tr>
-										<tr>
-											<td class="text-right odd"> Tipo de Pago : &nbsp;</td>
-											<td class="tipoPago"></td>
-										</tr>
-										<tr>
-											<td class="text-right odd"> Posee PAC : &nbsp;</td>
-											<td class="pac"></td>
-										</tr>
-										<tr>
-											<td class="text-right odd"> Posee Prefactura : &nbsp;</td>
-											<td class="prefactura"></td>
-										</tr>
-										<tr>
-											<td class="text-right odd"> Clase de Cliente : &nbsp;</td>
-											<td class="claseCLiente"></td>
-										</tr>
+
 										<tr>
 											<td class="text-right odd"> Giro : &nbsp;</td>
 											<td class="giro"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Direccion : &nbsp;</td>
+											<td class="direccion"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Comuna : &nbsp;</td>
+											<td class="ciudad"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> Region : &nbsp;</td>
+											<td class="region"></td>
 										</tr>
 									</tbody>
 								</table>
@@ -53,7 +54,7 @@
 							<h4 class="text-center">Información de Contacto</h4>
 								<table class="view-show">
 									<tbody>
-										<tr>
+									<!--	<tr>
 											<td width="42%" class="text-right odd"> Región : &nbsp;</td>
 											<td width="58%" class="region"></td>
 										</tr>
@@ -64,7 +65,7 @@
 										<tr>
 											<td class="text-right odd"> Dirección Comerc.: &nbsp;</td>
 											<td class="direccion"></td>
-										</tr>
+										</tr>-->
 										<tr>
 											<td class="text-right odd"> Contacto : &nbsp;</td>
 											<td class="contacto"></td>

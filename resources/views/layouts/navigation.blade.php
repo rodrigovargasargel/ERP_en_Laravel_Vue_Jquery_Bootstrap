@@ -16,7 +16,7 @@
                     </ul>
                 </div>
                 <div class="logo-element">
-                    <img src="{!! asset('img/logo_blanco.png') !!}"></img>
+                    <img src="{!! asset('img/logo_blanco.png') !!}">
                 </div>
             <li>
                 @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))

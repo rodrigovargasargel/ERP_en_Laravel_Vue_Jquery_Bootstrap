@@ -152,7 +152,7 @@ class facturaController extends Controller
     public function eliminar_pago($id_pago){
         $hoy = date('Y-m-d H:i:s');
 
-        if(factura_pago::where('Id',$id_pago)->update(['deleted_at'=>$hoy])){
+        if(factura_pago::where('Id',$id_pago)->delete()){
             $mensaje="Se ha eliminado el pago exitosamente.";
             $success=true;
         }

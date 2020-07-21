@@ -148,7 +148,7 @@
                     $('.dataTables-example').DataTable({
 
                         pageLength: 50,
-                        order: [[0, "desc"]],
+                        order: [[0, "asc"]],
                         responsive: true,
                         dom: '<"html5buttons"B>lTfgitp',
                         sum: 5,
