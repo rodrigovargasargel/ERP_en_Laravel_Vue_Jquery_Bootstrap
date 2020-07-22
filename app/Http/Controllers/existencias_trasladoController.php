@@ -346,7 +346,7 @@ class existencias_trasladoController extends Controller
         //dd($cliente);
             //*** CARGA INVENTARIOS ***** //
                 $consulta=existencia::with('producto')->where("bodega_id","=",$bodegas[0]->id)->orderBy('id','desc')->get();
-                //dd($stock);
+                dd($consulta->count());
                 if($consulta->count() > 0 ) {
 
                     for($i=0; $i < $consulta->count(); $i++)
