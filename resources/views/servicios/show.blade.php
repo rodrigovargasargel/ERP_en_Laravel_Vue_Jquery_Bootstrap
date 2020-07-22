@@ -41,7 +41,7 @@
 
 						<div class="callout callout-primary col-md-5">
 							<h4 class="text-center">Información Comercial</h4>
-								<table class="view-show" width="100%">
+								<table class="view-show table" width="100%">
 									<tbody>
 										<tr>
 											<td class="text-right odd"> RUT : &nbsp;</td>
@@ -103,7 +103,7 @@
 						</div>
 						<div class="callout callout-success col-md-6">
 							<h4 class="text-center">Información Técnica</h4>
-								<table class="view-show">
+								<table class="view-show table">
 									<tbody>
 									<tr class="tipos serv-1 serv-2">
 										<td width="42%" class="text-right odd"> Tecnico Asignado : &nbsp;</td>

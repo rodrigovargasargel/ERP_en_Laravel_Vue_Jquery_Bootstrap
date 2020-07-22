@@ -92,76 +92,79 @@
 
 @endif
 </li>
+            @if ((@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==0)|| (@Auth::user()->tipo_usuario ==4))
 <li>
 <a href="#" title="Inventarios"><i class="fa fa-barcode"></i> <span class="nav-label">INVENTARIOS</span> <span class="fa arrow"></span></a>
 <ul class="nav nav-second-level collapse">
-@if ((@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==0))
+@if (@Auth::user()->tipo_usuario !=4)
 <li>
-    <a href="{{ url('/inventarios/compras') }}"><i class="fa fa-shopping-cart"> Compras</i> <span class="nav-label"> </span> </a>
-<li>
-<li>
-    <a href="{{ url('/inventarios/existencias') }}"><i class="fa fa-binoculars"> STOCK</i> <span class="nav-label"> </span> </a>
+   <a href="{{ url('/inventarios/compras') }}"><i class="fa fa-shopping-cart"> Compras</i> <span class="nav-label"> </span> </a>
 <li>
 <li>
-    <a href="{{ url('/inventarios/traslados') }}"><i class="fa fa-exchange"> Traslados</i> <span class="nav-label"> </span> </a>
+   <a href="{{ url('/inventarios/existencias') }}"><i class="fa fa-binoculars"> STOCK</i> <span class="nav-label"> </span> </a>
 <li>
 <li>
-    <a href="{{ url('/inventarios/rma') }}"><i class="fa fa-retweet"> RMA</i> <span class="nav-label"> </span> </a>
+   <a href="{{ url('/inventarios/traslados') }}"><i class="fa fa-exchange"> Traslados</i> <span class="nav-label"> </span> </a>
+<li>
+<li>
+   <a href="{{ url('/inventarios/rma') }}"><i class="fa fa-retweet"> RMA</i> <span class="nav-label"> </span> </a>
 <li>
 
-<li>
+        <li>
+            <a href="{{ url('/inventarios/stock_inicial') }}"><i class="fa fa-check-square-o"> Stock Inicial</i> <span class="nav-label"> </span> </a>
+        <li>
+@endif
+        <li>
 <a href="{{ url('/inventarios/entrega_equipo') }}"><i class="fa fa-drivers-license"> Entrega de Equipos</i> <span class="nav-label"> </span> </a>
 <li>
 
-<li>
-<a href="{{ url('/inventarios/stock_inicial') }}"><i class="fa fa-check-square-o"> Stock Inicial</i> <span class="nav-label"> </span> </a>
-<li>
-    @endif
+
 </ul>
 </li>
+           @endif
 
 <li>
 <a href="#" title="Mantenedores"><i class="fa fa-gears"></i> <span class="nav-label">MANTENEDORES</span> <span class="fa arrow"></span></a>
 <ul class="nav nav-second-level collapse">
 @if ((@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==0))
-    @if(@Auth::user()->tipo_usuario ==1)
-    <li>
-        <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-archive"> Bodegas</i> <span class="nav-label"></span> </a>
-    </li>
-    <li>
-        <a href="{{ url('/mantenedores/costos') }}"><i class="fa fa-dollar"> Costos</i> <span class="nav-label"></span> </a>
-    </li>
-    <li>
-        <a href="{{ url('/mantenedores/sites') }}"><i class="fa fa-map-marker"> Estaciones</i> <span class="nav-label"> </span> </a>
-    </li>
+   @if(@Auth::user()->tipo_usuario ==1)
+   <li>
+       <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-archive"> Bodegas</i> <span class="nav-label"></span> </a>
+   </li>
+   <li>
+       <a href="{{ url('/mantenedores/costos') }}"><i class="fa fa-dollar"> Costos</i> <span class="nav-label"></span> </a>
+   </li>
+   <li>
+       <a href="{{ url('/mantenedores/sites') }}"><i class="fa fa-map-marker"> Estaciones</i> <span class="nav-label"> </span> </a>
+   </li>
 
 
-    <li>
-        <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"> Proveedores</i> <span class="nav-label"></span> </a>
-    </li>
-    <li>
-        <a href="{{ url('/correos/create') }}"><i class="fa fa-envelope"> Envío de Correos</i> <span class="nav-label"></span> </a>
-    </li>
-    <li>
-        <a href="{{ url('/planes') }}"><i class="fa fa-dropbox"> Planes</i> <span class="nav-label"></span> </a>
-    </li>
-    <li>
-        <a href="{{ url('/logs/eventos') }}"><i class="fa fa-eye"> Log de Eventos</i> <span class="nav-label"></span> </a>
-    </li>
-    @endif
+   <li>
+       <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"> Proveedores</i> <span class="nav-label"></span> </a>
+   </li>
+   <li>
+       <a href="{{ url('/correos/create') }}"><i class="fa fa-envelope"> Envío de Correos</i> <span class="nav-label"></span> </a>
+   </li>
+   <li>
+       <a href="{{ url('/planes') }}"><i class="fa fa-dropbox"> Planes</i> <span class="nav-label"></span> </a>
+   </li>
+   <li>
+       <a href="{{ url('/logs/eventos') }}"><i class="fa fa-eye"> Log de Eventos</i> <span class="nav-label"></span> </a>
+   </li>
+   @endif
 
 
-    <li>
-        <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-th-list"> Marcas</i> <span class="nav-label"></span> </a>
-    </li>
-    <li>
-        <a href="{{ url('/mantenedores/modelos') }}"><i class="fa fa-share-alt"> Modelos</i> <span class="nav-label"></span> </a>
-    </li>
+   <li>
+       <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-th-list"> Marcas</i> <span class="nav-label"></span> </a>
+   </li>
+   <li>
+       <a href="{{ url('/mantenedores/modelos') }}"><i class="fa fa-share-alt"> Modelos</i> <span class="nav-label"></span> </a>
+   </li>
 
-    <li>
-        <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"> Equipos</i> <span class="nav-label"></span> </a>
-    </li>
-  @endif
+   <li>
+       <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"> Equipos</i> <span class="nav-label"></span> </a>
+   </li>
+ @endif
 
 
 </ul>

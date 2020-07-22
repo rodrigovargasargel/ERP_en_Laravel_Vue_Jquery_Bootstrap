@@ -730,6 +730,8 @@ class facturaController extends Controller
         }else{
             $Ciudad = 'Puerto Varas';
         }
+
+        dd($details);
         $client = array(
             "code"          => $Cliente['rut'].'-'.$Cliente['dv'],
             "firstName"     => $Cliente['contacto'],
@@ -872,7 +874,7 @@ class facturaController extends Controller
                     $quantity = 0;
                 }else{
                    $quantity = $Detalle['quantity'];
-                  //  $quantity = 0; //RV agregado aver que pasa
+
                 }
 
 
