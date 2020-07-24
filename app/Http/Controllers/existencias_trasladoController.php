@@ -71,7 +71,7 @@ class existencias_trasladoController extends Controller
 
     public function combo($id_tipo){
 
-        $bodegas2=mantenedor_bodega::query()->where('principal','!=','4')->where('principal','!=',$id_tipo)->get();
+        $bodegas2=mantenedor_bodega::query()->where('principal','!=','3')->where('principal','!=',$id_tipo)->get();
         return response()
             ->json(["Success"=>true, 'bodegas2'=>$bodegas2]);
     }
@@ -346,7 +346,7 @@ class existencias_trasladoController extends Controller
         //dd($cliente);
             //*** CARGA INVENTARIOS ***** //
                 $consulta=existencia::with('producto')->where("bodega_id","=",$bodegas[0]->id)->orderBy('id','desc')->get();
-                dd($consulta->count());
+                //dd($consulta->count());
                 if($consulta->count() > 0 ) {
 
                     for($i=0; $i < $consulta->count(); $i++)
