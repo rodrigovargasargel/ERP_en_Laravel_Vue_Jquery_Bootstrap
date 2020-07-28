@@ -731,7 +731,7 @@ class facturaController extends Controller
             $Ciudad = 'Puerto Varas';
         }
 
-        dd($details);
+       // dd($details);
         $client = array(
             "code"          => $Cliente['rut'].'-'.$Cliente['dv'],
             "firstName"     => $Cliente['contacto'],
@@ -798,7 +798,7 @@ class facturaController extends Controller
 
         // Ejecuta cURL
         $response = curl_exec($session);
-
+        //dd($response);
         // // Cierra la sesión cURL
         curl_close($session);
 
@@ -813,6 +813,8 @@ class facturaController extends Controller
               $DevolucionBsale['Message'] = $Message;
               $DevolucionBsale['status'] = 0;
           }
+
+          dd($DevolucionBsale);
           return $DevolucionBsale;
 
           //********* get documento url
