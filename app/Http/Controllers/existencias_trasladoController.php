@@ -334,7 +334,7 @@ class existencias_trasladoController extends Controller
 
 
         $coleccion_detalle="";
-        if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)){
+        if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)||(Auth::user()->tipo_usuario == 2)){
 
             $bodegas=mantenedor_bodega::query()->where('principal','=','2')->get(); // 2 = tecnico, 1=cliene 0 =pricipal 3 = rma y transicion
         }
@@ -381,7 +381,7 @@ class existencias_trasladoController extends Controller
 
 
         $coleccion_detalle="";
-        if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)){
+        if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)||(Auth::user()->tipo_usuario == 2)){
 
             $bodegas=mantenedor_bodega::query()->where('principal','=','2')->get(); // 2 = tecnico, 1=cliene 0 =pricipal 3 = rma y transicion
         }
