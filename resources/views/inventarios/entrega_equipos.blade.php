@@ -63,7 +63,7 @@
                             </div>
 
 
-                                    <div class="cliente_servicio" id="cliente_servicio" style="visibility: hidden">
+                                    <div class="cliente_servicio" id="cliente_servicio" style="display: none;">
                                         <div class="form-group"><label class="col-sm-2 control-label"></label>
 
                                             <div class="col-sm-10">
@@ -86,6 +86,24 @@
                                             </div>
                                         </div>
                                     </div>
+
+                            <div class="destaciones" id="destaciones" style="display: none;">
+                                <div class="form-group"><label class="col-sm-2 control-label">Estación Teledata</label>
+
+                                    <div class="col-sm-10">
+                                        <select class="selectpicker form-control col-sm-10 form-control" style="border-color: green;" name="estacion" id="estacion" data-live-search="true" >
+                                            <option value="">Seleccione Estación Teledata</option>
+                                            @foreach($estaciones as $estacion)
+                                                <option value="{{$estacion->id}}" >{{$estacion->nombre}}</option>
+                                            @endforeach
+
+                                        </select>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
                                     <div id="tabla_entrega">
                                                      <div class="hr-line-dashed"  style="border: 1px solid;  border-color: #5cb85c;"></div>
 
@@ -325,12 +343,15 @@
             //alert(r.text);
             var texto;
             texto=$( "#bodega_destino option:selected" ).text();
-           // alert(texto);
+            //alert(texto);
             if (texto==="CLIENTE"){
-               $("#cliente_servicio").css('visibility','visible');
+               $("#cliente_servicio").css('display','block');
+                $("#destaciones").css('display','none');
             }
             else{
-                $("#cliente_servicio").css('visibility','hidden');
+                $("#cliente_servicio").css('display','none');
+                $("#destaciones").css('display','block');
+               // console.log('jkasjhd');
             }
         }
 

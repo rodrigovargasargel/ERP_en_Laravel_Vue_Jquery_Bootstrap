@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\mantenedor_site;
 use App\Models\Cliente;
 use App\existencia;
 use App\existencias_traslado_detalle;
@@ -369,8 +370,9 @@ class existencias_trasladoController extends Controller
                 }
         // 0 = central, 1=cliente 3 = rma y transicion, 2 = tecnico
         $bodegas2=mantenedor_bodega::query()->where('principal','=','1')->get();
+                $estaciones=mantenedor_site::query()->get();
 
-        return view('inventarios.entrega_equipos',['bodega_origen'=>$bodegas,'bodega_destino'=>$bodegas2, 'existencias'=>$coleccion_detalle, 'clientes'=>$cliente]);
+        return view('inventarios.entrega_equipos',['bodega_origen'=>$bodegas,'bodega_destino'=>$bodegas2, 'existencias'=>$coleccion_detalle, 'clientes'=>$cliente, 'estaciones'=>$estaciones]);
 
     }
 
@@ -472,6 +474,11 @@ class existencias_trasladoController extends Controller
         ]);
 
       //  dd($request);
+        $mensaje=" Entrega de equipo -> ";
+        if(($request->servicio != null)||($request->estacion != null))
+            $mensaje=" Entrega Equipo ";
+        else
+            $mensaje=" Devolución  Equipo ";
 
             DB::beginTransaction();
 
@@ -483,11 +490,7 @@ class existencias_trasladoController extends Controller
                 foreach($request->check as $selected) {
                     $nueva_cantidad_origen=0;
                     $nueva_cantidad_destino=0;
-                    $mensaje=" Entrega de equipo -> ";
-                    if($request->servicio != null)
-                        $mensaje=" Entrega Equipo ";
-                    else
-                        $mensaje=" Devolución  Equipo ";
+
                     $rv_check = explode("-", $selected);
                     $msg = $msg . " *  " . $rv_check[2];
                     if ($rv_check[2]!='0')
@@ -544,7 +547,7 @@ class existencias_trasladoController extends Controller
 
                                 DB::table('existencias')
                                     ->where('id', '=', $rv_check[0])
-                                    ->update(['bodega_id' => $request->bodega_destino, 'servicio_id' => $request->servicio, 'movimiento_id' => $id_mov]);
+                                    ->update(['bodega_id' => $request->bodega_destino, 'servicio_id' => $request->servicio,'estacion_id'=>$request->estacion, 'movimiento_id' => $id_mov]);
                             }
                             else{ //si se trata de un producto sin mac
                                 $nueva_cantidad_origen=$existe_stock->cantidad - $cantidad;
@@ -562,7 +565,7 @@ class existencias_trasladoController extends Controller
                                     }
                                     else{
                                         DB::table('existencias')->insertGetId(
-                                            ['bodega_id' => $request->bodega_destino, 'producto_id' => $rv_check[1], 'mac_serie' => 0,'cantidad' =>  $cantidad,  'cantidad_old' => 0,'movimiento_id' => $id_mov, 'servicio_id'=>$request->servicio]
+                                            ['bodega_id' => $request->bodega_destino, 'producto_id' => $rv_check[1], 'mac_serie' => 0,'cantidad' =>  $cantidad,  'cantidad_old' => 0,'movimiento_id' => $id_mov, 'servicio_id'=>$request->servicio , 'estacion_id'=>$request->estacion]
                                         );
                                     }
 
