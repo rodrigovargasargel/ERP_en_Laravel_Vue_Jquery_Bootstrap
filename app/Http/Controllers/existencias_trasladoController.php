@@ -483,7 +483,11 @@ class existencias_trasladoController extends Controller
                 foreach($request->check as $selected) {
                     $nueva_cantidad_origen=0;
                     $nueva_cantidad_destino=0;
-
+                    $mensaje=" Entrega de equipo -> ";
+                    if($request->servicio != null)
+                        $mensaje=" Entrega Equipo ";
+                    else
+                        $mensaje=" Devolución  Equipo ";
                     $rv_check = explode("-", $selected);
                     $msg = $msg . " *  " . $rv_check[2];
                     if ($rv_check[2]!='0')
@@ -500,11 +504,17 @@ class existencias_trasladoController extends Controller
                             if ($existe_stock)
                                 {
                                  $bandera_existe='si';
-                                 if($request->servicio != null)
+                                 if($request->servicio != null){
+
+                                    $mensaje=" Entrega Equipo ";
                                  $existe_stock_destino=existencia::query()->where('bodega_id','=', $request->bodega_destino)->where('producto_id','=',$rv_check[1])->where('mac_serie','=','0')->where('servicio_id','=',$request->servicio)->first();
-                                 else
+                                 }
+                                 else{
+
+                                     $mensaje=" Devolución Equipo ";
                                  $existe_stock_destino=existencia::query()->where('bodega_id','=', $request->bodega_destino)->where('producto_id','=',$rv_check[1])->where('mac_serie','=','0')->first();
-                                    if($existe_stock_destino)
+                                 }
+                                 if($existe_stock_destino)
                                         $bandera_existe_destino='si';
                                     else
                                         $bandera_existe_destino='no';
@@ -520,13 +530,13 @@ class existencias_trasladoController extends Controller
                         //********primero la salida de bodega_origen **************
 
                         $id_mov1 = DB::table('existencias_movimientos')->insertGetId(
-                            ['fecha' => $hoy, 'e_s' => 's', 'producto_id' => $rv_check[1], 'mac_serie' => $rv_check[2], 'cantidad' => $cantidad, 'bodega_origen_id' => 0, 'bodega_destino_id' => $request->bodega_origen, 'num_doc' => $rv_check[0], 'tipo_doc' => 0, 'tipo_movimiento' => ' Entrega Equipo ', 'responsable' => Auth::user()->id, 'obs' => $request->observaciones]
+                            ['fecha' => $hoy, 'e_s' => 's', 'producto_id' => $rv_check[1], 'mac_serie' => $rv_check[2], 'cantidad' => $cantidad, 'bodega_origen_id' => 0, 'bodega_destino_id' => $request->bodega_origen, 'num_doc' => $rv_check[0], 'tipo_doc' => 0, 'tipo_movimiento' => $mensaje, 'responsable' => Auth::user()->id, 'obs' => $request->observaciones]
                         );
 
                         //********segundo la entrada de bodega_destino **************
 
                         $id_mov = DB::table('existencias_movimientos')->insertGetId(
-                            ['fecha' => $hoy, 'e_s' => 'e', 'producto_id' => $rv_check[1], 'mac_serie' => $rv_check[2], 'cantidad' => $cantidad, 'bodega_origen_id' => 0, 'bodega_destino_id' => $request->bodega_destino, 'num_doc' => $rv_check[0], 'tipo_doc' => 0, 'tipo_movimiento' => ' Entrega Equipo ', 'responsable' => Auth::user()->id, 'obs' => $request->observaciones]
+                            ['fecha' => $hoy, 'e_s' => 'e', 'producto_id' => $rv_check[1], 'mac_serie' => $rv_check[2], 'cantidad' => $cantidad, 'bodega_origen_id' => 0, 'bodega_destino_id' => $request->bodega_destino, 'num_doc' => $rv_check[0], 'tipo_doc' => 0, 'tipo_movimiento' =>$mensaje, 'responsable' => Auth::user()->id, 'obs' => $request->observaciones]
                         );
 
                         //*************luego, si no tiene stock,es porque  es un producto con mac, por lo tanto su stock siempre sera 1 y con ese caso (la mayoria) solo hago un update en el registro del producto

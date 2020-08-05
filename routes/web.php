@@ -57,7 +57,7 @@ Route::group(['middleware' => ['auth']], function () {
 
         Route::get('/clientes/docs_extras/{cliente}', 'ClienteServicioController@filtrarDocsExtras');
         Route::get('/clientes/docs_pagados/{cliente}', 'ClienteServicioController@filtrarDocPagados');
-        Route::get('/clientes/docs_emitidos/{cliente}', 'ClienteServicioController@filtrarFacturas');
+        Route::get('/clientes/docget_movimientos_macs_emitidos/{cliente}', 'ClienteServicioController@filtrarFacturas');
 
         Route::get('/contactos/lista/{cliente}', 'ContactoController@getContactos');
         Route::get('/contactos/lista2/{cliente}', 'ContactoController@getContactos2');

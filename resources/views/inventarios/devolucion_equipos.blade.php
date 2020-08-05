@@ -71,7 +71,7 @@
 
                                         <div class="col-lg-12 table-responsive">
 
-                                            <table class=" table table-stripped  table-bordered " style="border: 1px solid;  border-color: #5cb85c;">
+                                            <table class=" table table-stripped  table-bordered " >
                                                 <thead >
                                                 <tr >
 
