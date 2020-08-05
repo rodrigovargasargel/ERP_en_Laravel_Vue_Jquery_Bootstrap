@@ -374,6 +374,55 @@ class existencias_trasladoController extends Controller
 
     }
 
+    public function devolucion_equipo(){
+
+
+
+        $coleccion_detalle="";
+        if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)){
+
+            $bodegas=mantenedor_bodega::query()->where('principal','=','2')->get(); // 2 = tecnico, 1=cliene 0 =pricipal 3 = rma y transicion
+        }
+        else{
+            // bodega principal
+            $bodegas=mantenedor_bodega::query()->where('personal_id','=',Auth::user()->id)->get();
+
+        }
+
+       // $cliente=Cliente::query()->orderBy('nombre','asc')->get();
+        //dd($cliente);
+        //*** CARGA INVENTARIOS ***** //
+        $consulta=existencia::with('producto')->where("bodega_id","=",$bodegas[0]->id)->orderBy('id','desc')->get();
+        //dd($consulta->count());
+        if($consulta->count() > 0 ) {
+
+            for($i=0; $i < $consulta->count(); $i++)
+            {
+
+                $producto = collect($consulta[$i]->producto);
+                $tipo = collect($consulta[$i]->producto->tipo_producto);
+                $marca = collect($consulta[$i]->producto->marca);
+                $modelo = collect($consulta[$i]->producto->modelo);
+                //  $mac=collect($consulta[$i]->producto->detalle_mac);
+
+                $coleccion_detalle = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo);
+
+            }
+
+        }
+        else{
+
+            $coleccion_detalle='No hay Productos en esta bodega';
+        }
+
+        // 0 = central, 1 =cliente  2 = tecnico 3 = rma y transicion,
+        $bodegas2=mantenedor_bodega::query()->where('principal','=','0')->get();
+
+        return view('inventarios.devolucion_equipos',['bodega_origen'=>$bodegas,'bodega_destino'=>$bodegas2, 'existencias'=>$coleccion_detalle]);
+
+    }
+
+
     public function carga_inventarios($bodega){
 
         $consulta=existencia::with('producto')->where("bodega_id","=",$bodega)->orderBy('id','desc')->get();

@@ -81,7 +81,7 @@ class existenciaController extends Controller
     }
 
     public function get_movimientos_mac($mac_serie,$bodega_id){
-        $mac=existencia_movimiento::query()->with('bodega_destino')->where('mac_serie','=',$mac_serie)->where('bodega_destino_id','=',$bodega_id)->orderBy('id','desc')->get();
+        $mac=existencia_movimiento::query()->with('bodega_destino')->where('mac_serie','=',$mac_serie)->orderBy('id','desc')->get();  //->where('bodega_destino_id','=',$bodega_id)  x si queres que aparesca solo historico de su bodega actual
        // dd($mac);
         if ($mac)
         {
