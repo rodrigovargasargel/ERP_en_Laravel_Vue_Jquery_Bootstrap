@@ -335,11 +335,11 @@ class existencias_trasladoController extends Controller
         $coleccion_detalle="";
         if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)){
 
-            $bodegas=mantenedor_bodega::query()->where('principal','!=','3')->where('principal','!=','4')->get(); // 4 = cliente, 3 = rma y transicion
+            $bodegas=mantenedor_bodega::query()->where('principal','=','2')->get(); // 2 = tecnico, 1=cliene 0 =pricipal 3 = rma y transicion
         }
         else{
-            // 4 = cliente, 3 = rma y transicion
-            $bodegas=mantenedor_bodega::query()->where('personal_id','=',Auth::user()->id)->where('principal','!=','3')->where('principal','!=','4')->get();
+            //2 = tecnico, 1=cliene 0 =pricipal 3 = rma y transicion
+            $bodegas=mantenedor_bodega::query()->where('personal_id','=',Auth::user()->id)->where('principal','!=','3')->get();
 
         }
         $cliente=Cliente::query()->orderBy('nombre','asc')->get();
@@ -367,8 +367,8 @@ class existencias_trasladoController extends Controller
 
                     $coleccion_detalle='No hay Productos en esta bodega';
                 }
-        // 0 = central, 3 = rma y transicion, 2 = tecnico
-        $bodegas2=mantenedor_bodega::query()->where('principal','!=','3')->where('principal','!=','0')->where('principal','!=','2')->get();
+        // 0 = central, 1=cliente 3 = rma y transicion, 2 = tecnico
+        $bodegas2=mantenedor_bodega::query()->where('principal','=','1')->get();
 
         return view('inventarios.entrega_equipos',['bodega_origen'=>$bodegas,'bodega_destino'=>$bodegas2, 'existencias'=>$coleccion_detalle, 'clientes'=>$cliente]);
 

@@ -9,7 +9,7 @@
     ?>
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-6">
-            <h2><img src="{!! asset('img/logo_ico.png') !!}"> Devolución de Equipos</h2>
+            <h2><img src="{!! asset('img/logo_ico.png') !!}"> <i class="fa fa-backward text-danger"></i> Devolución de Equipos</h2>
             <!--<ol class="breadcrumb">
                 <li>
                     <a href="index.html">Home</a>
@@ -64,7 +64,7 @@
 
 
                                 <div id="tabla_entrega" >
-                                    <div class="hr-line-dashed" style="border: 1px solid;  border-color: #5cb85c;"></div>
+                                    <div class="hr-line-dashed" style="border: 1px solid;  border-color: #ff6363" ></div>
 
                                     <h3><label class="form-actions text-primary">Equipos para Devolver: </label> <label id="lbl_num_equipos">0</label></h3>
                                     @if($existencias != 'No hay Productos en esta bodega')
@@ -139,7 +139,7 @@
                                             <div class="form-group">
                                                 <textarea class="form-control" name="observaciones" id="observaciones" placeholder="Observaciones: Escribe algo aqui..."  rows="5"></textarea>
                                             </div>
-                                            <div class="hr-line-dashed" style="border: 1px solid;  border-color: #5cb85c;"></div>
+                                            <div class="hr-line-dashed" style="border: 1px solid;  border-color: #ff6363;"></div>
                                             <div class="form-group">
                                                 <button class="ladda-button btn btn-active-primary" data-style="expand-right" name="btn_entregar" id="btn_entregar" ><i class="fa fa-backward"></i> Ejecutar Devolucion</button>
                                             </div>

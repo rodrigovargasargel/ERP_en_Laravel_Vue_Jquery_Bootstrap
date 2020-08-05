@@ -8,8 +8,9 @@
     //$carbon = new \Carbon\Carbon();
     ?>
     <div class="row wrapper border-bottom white-bg page-heading">
-        <div class="col-lg-10">
-            <h2><img src="{!! asset('img/logo_ico.png') !!}"> Entrega de Equipos</h2>
+        <div class="col-lg-6">
+            <h2><img src="{!! asset('img/logo_ico.png') !!}"> <i class="fa fa-forward text-info"></i> Entrega de Equipos</h2>
+            <div class="hr-line-dashed"  style="border: 1px solid;  border-color: #5cb85c;"></div>
             <!--<ol class="breadcrumb">
                 <li>
                     <a href="index.html">Home</a>
@@ -66,7 +67,7 @@
                                         <div class="form-group"><label class="col-sm-2 control-label"></label>
 
                                             <div class="col-sm-10">
-                                                <select class="col-sm-10 form-control" name="cliente" id="cliente" onchange="carga_servivio(this)">
+                                                <select class="selectpicker form-control col-sm-10 form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="carga_servivio(this)">
                                                     <option value="">Seleccione Cliente</option>
                                                     @foreach($clientes as $cliente)
                                                         <option value="{{$cliente->id}}" rut="{{$cliente->rut}}">{{$cliente->nombre}}-{{$cliente->rut}}</option>
@@ -86,7 +87,7 @@
                                         </div>
                                     </div>
                                     <div id="tabla_entrega">
-                                                     <div class="hr-line-dashed"></div>
+                                                     <div class="hr-line-dashed"  style="border: 1px solid;  border-color: #5cb85c;"></div>
 
                                                     <h3><label class="form-actions text-primary">Equipos para Entrega: </label> <label id="lbl_num_equipos">0</label></h3>
                                                     @if($existencias != 'No hay Productos en esta bodega')
@@ -161,7 +162,7 @@
                                                                 <div class="form-group">
                                                                     <textarea class="form-control" name="observaciones" id="observaciones" placeholder="Observaciones: Escribe algo aqui..."  rows="5"></textarea>
                                                                 </div>
-                                                                <div class="hr-line-dashed"></div>
+                                                                <div class="hr-line-dashed"  style="border: 1px solid;  border-color: #5cb85c;"></div>
                                                                 <div class="form-group">
                                                                     <button class="ladda-button btn btn-primary" data-style="expand-right" name="btn_entregar" id="btn_entregar" >Entregar</button>
                                                                 </div>
@@ -355,7 +356,7 @@
                     $("#servicio").empty();
                     for(var i=0; i<data.servicios.length; i++){
                        // console.log('servicios2: '+data.servicios);
-                        $("#servicio").append("<option value='"+data.servicios[i].Id+"'>"+data.servicios[i].Codigo+"</option>")
+                        $("#servicio").append("<option value='"+data.servicios[i].Id+"'>"+data.servicios[i].Codigo+" "+data.servicios[i].mantenedor_servicios.servicio +" "+data.servicios[i].Descripcion+" "+data.servicios[i].Conexion+"</option>")
                     }
 
                 },

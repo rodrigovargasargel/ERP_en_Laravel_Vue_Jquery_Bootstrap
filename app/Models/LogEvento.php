@@ -15,4 +15,7 @@ class LogEvento extends Model
     public function usuarios(){
         return $this->belongsTo(\App\User::class, 'usuarios_id', 'id');
     }
+    public function servicio(){
+        return $this->belongsTo(Servicio::class, 'id_tabla', 'Id');
+    }
 }

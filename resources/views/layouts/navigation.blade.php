@@ -116,12 +116,12 @@
             <a href="{{ url('/inventarios/stock_inicial') }}"><i class="fa fa-check-square-o"> Stock Inicial</i> <span class="nav-label"> </span> </a>
         <li>
         <li>
-            <a href="{{ url('/inventarios/devolucion_equipo') }}"><i class="fa fa-backward"> Devolucion de Equipos</i> <span class="nav-label"> </span> </a>
+            <a href="{{ url('/inventarios/devolucion_equipo') }}"><i class="fa fa-backward text-danger"></i><text class="text-primary" > Devolución de Equipos</text> <span class="nav-label"> </span> </a>
         <li>
 @endif
-       <!-- <li>
-<a href="{{ url('/inventarios/entrega_equipo') }}"><i class="fa fa-drivers-license"> Entrega de Equipos</i> <span class="nav-label"> </span> </a>
-<li>-->
+      <li>
+<a href="{{ url('/inventarios/entrega_equipo') }}"><i class="fa fa-forward text-info"></i> Entrega de Equipos <span class="nav-label"> </span> </a>
+<li>
 
 
 </ul>
