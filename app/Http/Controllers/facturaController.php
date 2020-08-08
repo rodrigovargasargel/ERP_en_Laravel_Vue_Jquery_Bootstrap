@@ -589,7 +589,8 @@ class facturaController extends Controller
     }
 
     public function morosidades(){
-        $morosidades= morosidades::query()->where('Deuda','>',1)->get();
+       // $morosidades= morosidades::query()->where('Deuda','>',1)->get();
+        $morosidades=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('FechaVencimiento','<=',now())->orderBy('Id','Asc')->get();
         dd($morosidades);
     }
 

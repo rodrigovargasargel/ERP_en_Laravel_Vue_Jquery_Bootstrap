@@ -75,19 +75,26 @@
                                                 $fecha1=$fecha1->format('d-m-Y');
                                                 $fecha2=Carbon::parse($factura->FechaVencimiento);
                                                 $fecha2=$fecha2->format('d-m-Y');
-                                                $pagos=0;
-                                                $neto=0;
-                                                $total=0;
-                                                $saldo=0;
+                                                $total=round( $factura->detalle->sum('Total'), 0, PHP_ROUND_HALF_UP);
+                                                if($factura->pagos != null)
+                                                $pagos=round( $factura->pagos->sum('Monto'), 0, PHP_ROUND_HALF_UP);
+                                                else
+                                                    $pagos=0;
+                                                if ($factura->devoluciones != null)
+                                                $devolucion=round( $factura->devoluciones->DevolucionAmount, 0, PHP_ROUND_HALF_UP);
+                                                else
+                                                    $devolucion=0;
+
+                                                $saldo= $total -($pagos + $devolucion);
                                                 $afavor=0;
                                                 $total_pagos=0;
 
                                                 ?>
-
+                                                 @if ($saldo > 2)
                                                 <tr>
 
                                                     <td>
-                                                        <small>{{$factura->nombre}}</small>
+                                                        <small>{{$factura->cliente->nombre}}</small>
                                                     </td>
                                                     <td >
                                                         <small>{{$factura->NumeroDocumento}} </small>
@@ -99,23 +106,24 @@
                                                         <small>{{$fecha2}}</small>
                                                     </td>
                                                     <td align="right">
-                                                        <small>{{round( $factura->TOTAL, 0, PHP_ROUND_HALF_UP)}} </small>
+                                                        <small>{{$total}} </small>
                                                     </td>
                                                     <td  align="right">
-                                                        <small>{{round( $factura->monto_pagado, 0, PHP_ROUND_HALF_UP)}}  </small>
+                                                        <small>{{$pagos}}  </small>
                                                     </td>
                                                     <td  align="right">
-                                                        {{round( $factura->anulado, 0, PHP_ROUND_HALF_UP)}}
+                                                        <small> {{$devolucion}} </small>
                                                     </td>
 
                                                     <td  align="right">
 
-                                                        <small>{{round( $factura->Deuda, 0, PHP_ROUND_HALF_UP)}} </small>
+                                                        <small> {{$saldo}} </small>
 
                                                     </td>
 
 
                                                 </tr>
+                                                @endif
 
 
 
