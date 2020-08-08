@@ -61,11 +61,11 @@
                     @php $hoy = date('Y-m-d'); @endphp
                     @foreach ($pendientes as $row)
                         @if ( $row->FechaComprometidaInstalacion < $hoy )
-                            <li class="text-danger"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} - {{ $row->cliente->nombre}} {{ $row->Codigo }}
+                            <li class="text-danger"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} - {{ $row->cliente?$row->cliente->nombre:''}} {{ $row->Codigo }}
                         @elseif ( $row->FechaComprometidaInstalacion == $hoy )
-                            <li class="text-warning"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} - {{ $row->cliente->nombre}} {{ $row->Codigo }}
+                            <li class="text-warning"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} - {{ $row->cliente?$row->cliente->nombre:''}} {{ $row->Codigo }}
                         @else
-                            <li class="text-success"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} - {{ $row->cliente->nombre}} {{ $row->Codigo }}
+                            <li class="text-success"> Fecha Comprometida : {{ $row->FechaComprometidaInstalacion }} - {{ $row->cliente?$row->cliente->nombre:''}} {{ $row->Codigo }}
                         @endif
                     @endforeach
                 </ul>
@@ -108,7 +108,7 @@
                                 @foreach($servicios_nuevos as $nuevo)
                                     <div>
                                         <small class="pull-right">{{$nuevo->FechaInstalacion}}</small>
-                                        <strong>-{{$nuevo->clientes->nombre}}</strong> <br>
+                                        <strong>-{{$nuevo->clientes?$nuevo->clientes->nombre:''}}</strong> <br>
                                         <small class="text-muted"></small>
                                     </div>
                                 @endforeach
@@ -142,7 +142,7 @@
                                 @foreach($servicios_corte as $corte)
                                     <div>
                                         <small class="pull-right">{{$corte->update_at}}</small>
-                                        <strong>-{{$corte->clientes->nombre}}</strong> <br>
+                                        <strong>-{{$corte->clientes?$corte->clientes->nombre:''}}</strong> <br>
                                         <small class="text-muted"></small>
                                     </div>
                                 @endforeach
@@ -177,7 +177,7 @@
                                 @foreach($servicios_fin as $fin)
                                 <div>
                                     <small class="pull-right">{{$fin->FechaInicioDesactivacion}}</small>
-                                    <strong>{{$fin->clientes->nombre}}</strong><br>
+                                    <strong>{{$fin->clientes?$fin->clientes->nombre:''}}</strong><br>
                                     <small class="text-muted"></small>
                                 </div>
                                  @endforeach

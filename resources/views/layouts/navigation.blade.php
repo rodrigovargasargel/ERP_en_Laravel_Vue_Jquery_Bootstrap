@@ -28,6 +28,16 @@
                     </ul>
                 @endif
             </li>
+            <li>
+                @if ((@Auth::user()->tipo_usuario ==1))
+                    <a href="#" title="Tickets"><i class="fa fa-ticket"></i> <span class="nav-label">TICKETS</span><span class="fa arrow"></span> </a>
+                    <ul class="nav nav-second-level collapse">
+                        <li>
+                            <a href="{{ route('tickets.create') }}"><i class="fa fa-plus-circle"> </i>Crear Ticket <span class="nav-label"></span> </a>
+                        </li>
+                    </ul>
+                @endif
+            </li>
            <!-- <li>
 
                 <a href="{--{ url('/') }}"><i class="fa fa-th-large"></i> <span class="nav-label">Main view</span></a>

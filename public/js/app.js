@@ -8381,7 +8381,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.panel_comentarios{\r\n    width: 100%; \r\n    height: 420px; \r\n    overflow-y: scroll;\r\n    padding-left:1em;\r\n    padding-right:1em;\r\n    border: 1px solid #F5F5F5;\n} \r\n", ""]);
+exports.push([module.i, "\n.panel_comentarios{\n    width: 100%; \n    height: 420px; \n    overflow-y: scroll;\n    padding-left:1em;\n    padding-right:1em;\n    border: 1px solid #F5F5F5;\n} \n", ""]);
 
 // exports
 
@@ -8400,7 +8400,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* .md-overlay{\r\n    z-index: 7;\r\n}\r\n.md-dialog{\r\n    width:800px;\r\n} */\n.nuevo_comentario{\r\n    width: 100%;\r\n    border: 1px solid #F5F5F5;\r\n    padding: 0.5em;\n}\n.panel_comentarios{\r\n    width: 100%; \r\n    height: 380px;\r\n    overflow: auto;\r\n    /* overflow-y: scroll; */\r\n    padding-left:1em;\r\n    padding-right:1em;\r\n    border: 1px solid #F5F5F5;\n}\n.center{\r\n    text-align: center;\n}\n.modal-dialog{\r\n    width:80%;\n}\n.input-container { /* IE10 */\r\n  display: flex;\r\n  width: 100%;\r\n  /* margin-bottom: 15px; */\n}\n.icon {\r\n  padding: 10px;\r\n  background: #4CAF50;\r\n  color: white;\r\n  min-width: 50px;\r\n  text-align: center;\n}\n.input-field {\r\n  width: 100%;\r\n  padding: 10px;\r\n  outline: none;\n}\n.padding-4{\r\n    padding: 4px 4px;\n}\r\n/* .btn{\r\n        padding: 4px 4px;\r\n} */\n.btn:hover{\r\n  background: #3e8141;\r\n  color: white;\n}\n.btn-blue{\r\n    background: #0277BD;\r\n    color: white;\n}\n.btn-blue:hover{\r\n    background: #01579B;\r\n    color: white;\n}\n.highlight{\r\n    font-weight: 900;\r\n    color: tomato;\n}\n.chip-verde{\r\nbackground-color: #41b883 !important;\r\ncolor: #fff !important;\n}\r\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* .md-overlay{\n    z-index: 7;\n}\n.md-dialog{\n    width:800px;\n} */\n.nuevo_comentario{\n    width: 100%;\n    border: 1px solid #F5F5F5;\n    padding: 0.5em;\n}\n.panel_comentarios{\n    width: 100%; \n    height: 380px;\n    overflow: auto;\n    /* overflow-y: scroll; */\n    padding-left:1em;\n    padding-right:1em;\n    border: 1px solid #F5F5F5;\n}\n.center{\n    text-align: center;\n}\n.modal-dialog{\n    width:80%;\n}\n.input-container { /* IE10 */\n  display: flex;\n  width: 100%;\n  /* margin-bottom: 15px; */\n}\n.icon {\n  padding: 10px;\n  background: #4CAF50;\n  color: white;\n  min-width: 50px;\n  text-align: center;\n}\n.input-field {\n  width: 100%;\n  padding: 10px;\n  outline: none;\n}\n.padding-4{\n    padding: 4px 4px;\n}\n/* .btn{\n        padding: 4px 4px;\n} */\n.btn:hover{\n  background: #3e8141;\n  color: white;\n}\n.btn-blue{\n    background: #0277BD;\n    color: white;\n}\n.btn-blue:hover{\n    background: #01579B;\n    color: white;\n}\n.highlight{\n    font-weight: 900;\n    color: tomato;\n}\n.chip-verde{\nbackground-color: #41b883 !important;\ncolor: #fff !important;\n}\n", ""]);
 
 // exports
 
@@ -8419,7 +8419,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.ancho{\r\n    width:60%;\n}\n.m-1{\r\n    margin-bottom:1em;\n}\r\n", ""]);
+exports.push([module.i, "\n.ancho{\n    width:60%;\n}\n.m-1{\n    margin-bottom:1em;\n}\n", ""]);
 
 // exports
 
@@ -8438,7 +8438,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\nbody{\r\n    color:#000;\n}\n.md-table-cell-container{\r\n    padding: 6px 6px;\n}\n.md-theme-default a:not(.md-button) {\r\n    color: #fff;\r\n    color: var(--md-theme-default-primary-on-background, #fff);\n}\nth {\r\n  background: #fff;\r\n  position: -webkit-sticky;\r\n  position: sticky;\r\n  padding: 0.5em 0.4em;\r\n  top: 0;\r\n  z-index:20;\r\n  /* min-width: 150px; */\r\n  height:40px;\r\n  /* border: 1px solid #000; */\r\n  box-shadow: 0 2px 2px 0px rgba(56, 55, 55, 0.4);\n}\r\n\r\n/**anchos de columna */\n.chico{\r\n    min-width: 60px;\n}\n.mediano{\r\n    min-width: 150px;\n}\n.grande{\r\n    min-width: 250px;\n}\n.muy_grande{\r\n    min-width: 300px;\n}\r\n/**anchos de columna */\ntd{\r\n    /* padding: 0.4em; */\r\n    /* height: 51.4px; */\r\n    /* background: #fff; */\n}\ntr:nth-child(even) {\r\n  /* background-color: #f2f2f2; */\r\n  border-top:1px solid #dbdbdb;\r\n  border-bottom: 1px solid #dbdbdb;\r\n  /* background-color: #f2f2f2; */\n}\n.container-tabla{\r\n    overflow-x:auto;\r\n    max-height:420px;\r\n    margin-top:1em;\r\n    border:1px solid #B0BEC5;\n}\r\n  /* table {\r\n  border-collapse: collapse;\r\n  width: 100%;\r\n}\r\n\r\ntable, th, td {\r\n  border: 1px solid black;\r\n}\r\ntd{\r\n    height: 40px;\r\n    max-height: 40px;\r\n    padding-left: 5px;\r\n    padding-right: 5px;\r\n    padding-bottom: 5px;\r\n}\r\n.md-field{\r\n    margin: 0px;\r\n}\r\nth{\r\n    padding: 0px 0px;\r\n    min-width: 100px;\r\n    max-width: 100px;\r\n    height: 40px;\r\n} */\r\n\r\n/**estilos de tabla */\na:hover, a:focus {\r\n    text-decoration: none;\n}\n.nav-header a {\r\n    color: #DFE4ED;\n}\na {\r\n    cursor: pointer;\r\n    text-decoration:none;\r\n    background-color: transparent;\n}\r\n\r\n/* input con icono */\n.input-container { /* IE10 */\r\n  display: flex;\r\n  width: 100%;\r\n  /* margin-bottom: 15px; */\n}\n.icon {\r\n  padding: 10px;\r\n  background: dodgerblue;\r\n  color: white;\r\n  min-width: 50px;\r\n  text-align: center;\n}\n.input-field {\r\n  width: 100%;\r\n  padding: 10px;\r\n  outline: none;\n}\n.btn{\r\n        padding: 4px 4px;\n}\r\n\r\n/**estilo de focus en fila */\n#tabla_solicitudes tbody tr:focus {\r\n  /* background-color: red; */\r\n  border: 1px solid #81D4FA;\n}\r\n\r\n/**se coloco porque al aplicar clase con color blanco no se veian las letras */\n.form-control{\r\n    color: #555 !important;\n}\r\n\r\n/**colores de acuerdo al estado de una solicitud */\n.verde{\r\n    background-color: #C8E6C9 !important;\n}\n.naranjo{\r\n    background-color: #FFCC80 !important;\n}\n.plomo{\r\n    background-color: #B0BEC5 !important;\r\n    /* color: #f2f2f2; */\n}\n.azul{\r\n    background-color: #90CAF9 !important;\r\n    /* color: #f2f2f2; */\n}\r\n/**colores de acuerdo al estado de una solicitud */\n.iconoblanco {\r\n    color: #fff !important;\n}\n.iconorojo {\r\n    color: #e04924 !important;\n}\n.iconoverde {\r\n    color: #43A047 !important;\n}\r\n\r\n/**color badge comentario */\n.md-badge.md-theme-default {\r\n    color: #fff;\r\n    background-color: #43A047;\n}\n.btn-verde{\r\n    color: #fff !important;\r\n    background-color: #43A047 !important;\n}\n.btn-rojo{\r\n    color: #fff !important;\r\n    background-color: #e04924 !important;\n}\r\n\r\n/**clase ocultar */\n.hidden{\r\n    display: none;\n}\r\n\r\n/**sobreescritura de estilos del calendario */\n.mx-table-date>thead>tr>th{\r\n    text-align:center;\n}\n.mx-calendar-content{\r\n    height: 260px;\n}\r\n/**sobreescritura de estilos del calendario */\n.fila {\r\n  display: flex;\n}\n.col-6 {\r\n  flex: 50%;\r\n  margin: 0 0.5%;\n}\n.col-1{\r\n    flex: 100%;\r\n    margin: 0 0.5%;\n}\r\n\r\n", ""]);
+exports.push([module.i, "\nbody{\n    color:#000;\n}\n.md-table-cell-container{\n    padding: 6px 6px;\n}\n.md-theme-default a:not(.md-button) {\n    color: #fff;\n    color: var(--md-theme-default-primary-on-background, #fff);\n}\nth {\n  background: #fff;\n  position: -webkit-sticky;\n  position: sticky;\n  padding: 0.5em 0.4em;\n  top: 0;\n  z-index:20;\n  /* min-width: 150px; */\n  height:40px;\n  /* border: 1px solid #000; */\n  box-shadow: 0 2px 2px 0px rgba(56, 55, 55, 0.4);\n}\n\n/**anchos de columna */\n.chico{\n    min-width: 60px;\n}\n.mediano{\n    min-width: 150px;\n}\n.grande{\n    min-width: 250px;\n}\n.muy_grande{\n    min-width: 300px;\n}\n/**anchos de columna */\ntd{\n    /* padding: 0.4em; */\n    /* height: 51.4px; */\n    /* background: #fff; */\n}\ntr:nth-child(even) {\n  /* background-color: #f2f2f2; */\n  border-top:1px solid #dbdbdb;\n  border-bottom: 1px solid #dbdbdb;\n  /* background-color: #f2f2f2; */\n}\n.container-tabla{\n    overflow-x:auto;\n    max-height:420px;\n    margin-top:1em;\n    border:1px solid #B0BEC5;\n}\n  /* table {\n  border-collapse: collapse;\n  width: 100%;\n}\n\ntable, th, td {\n  border: 1px solid black;\n}\ntd{\n    height: 40px;\n    max-height: 40px;\n    padding-left: 5px;\n    padding-right: 5px;\n    padding-bottom: 5px;\n}\n.md-field{\n    margin: 0px;\n}\nth{\n    padding: 0px 0px;\n    min-width: 100px;\n    max-width: 100px;\n    height: 40px;\n} */\n\n/**estilos de tabla */\na:hover, a:focus {\n    text-decoration: none;\n}\n.nav-header a {\n    color: #DFE4ED;\n}\na {\n    cursor: pointer;\n    text-decoration:none;\n    background-color: transparent;\n}\n\n/* input con icono */\n.input-container { /* IE10 */\n  display: flex;\n  width: 100%;\n  /* margin-bottom: 15px; */\n}\n.icon {\n  padding: 10px;\n  background: dodgerblue;\n  color: white;\n  min-width: 50px;\n  text-align: center;\n}\n.input-field {\n  width: 100%;\n  padding: 10px;\n  outline: none;\n}\n.btn{\n        padding: 4px 4px;\n}\n\n/**estilo de focus en fila */\n#tabla_solicitudes tbody tr:focus {\n  /* background-color: red; */\n  border: 1px solid #81D4FA;\n}\n\n/**se coloco porque al aplicar clase con color blanco no se veian las letras */\n.form-control{\n    color: #555 !important;\n}\n\n/**colores de acuerdo al estado de una solicitud */\n.verde{\n    background-color: #C8E6C9 !important;\n}\n.naranjo{\n    background-color: #FFCC80 !important;\n}\n.plomo{\n    background-color: #B0BEC5 !important;\n    /* color: #f2f2f2; */\n}\n.azul{\n    background-color: #90CAF9 !important;\n    /* color: #f2f2f2; */\n}\n/**colores de acuerdo al estado de una solicitud */\n.iconoblanco {\n    color: #fff !important;\n}\n.iconorojo {\n    color: #e04924 !important;\n}\n.iconoverde {\n    color: #43A047 !important;\n}\n\n/**color badge comentario */\n.md-badge.md-theme-default {\n    color: #fff;\n    background-color: #43A047;\n}\n.btn-verde{\n    color: #fff !important;\n    background-color: #43A047 !important;\n}\n.btn-rojo{\n    color: #fff !important;\n    background-color: #e04924 !important;\n}\n\n/**clase ocultar */\n.hidden{\n    display: none;\n}\n\n/**sobreescritura de estilos del calendario */\n.mx-table-date>thead>tr>th{\n    text-align:center;\n}\n.mx-calendar-content{\n    height: 260px;\n}\n/**sobreescritura de estilos del calendario */\n.fila {\n  display: flex;\n}\n.col-6 {\n  flex: 50%;\n  margin: 0 0.5%;\n}\n.col-1{\n    flex: 100%;\n    margin: 0 0.5%;\n}\n\n", ""]);
 
 // exports
 
@@ -36642,7 +36642,7 @@ return jQuery;
   var undefined;
 
   /** Used as the semantic version number. */
-  var VERSION = '4.17.15';
+  var VERSION = '4.17.19';
 
   /** Used as the size to enable large array optimizations. */
   var LARGE_ARRAY_SIZE = 200;
@@ -40349,8 +40349,21 @@ return jQuery;
      * @returns {Array} Returns the new sorted array.
      */
     function baseOrderBy(collection, iteratees, orders) {
+      if (iteratees.length) {
+        iteratees = arrayMap(iteratees, function(iteratee) {
+          if (isArray(iteratee)) {
+            return function(value) {
+              return baseGet(value, iteratee.length === 1 ? iteratee[0] : iteratee);
+            }
+          }
+          return iteratee;
+        });
+      } else {
+        iteratees = [identity];
+      }
+
       var index = -1;
-      iteratees = arrayMap(iteratees.length ? iteratees : [identity], baseUnary(getIteratee()));
+      iteratees = arrayMap(iteratees, baseUnary(getIteratee()));
 
       var result = baseMap(collection, function(value, key, collection) {
         var criteria = arrayMap(iteratees, function(iteratee) {
@@ -40607,6 +40620,10 @@ return jQuery;
         var key = toKey(path[index]),
             newValue = value;
 
+        if (key === '__proto__' || key === 'constructor' || key === 'prototype') {
+          return object;
+        }
+
         if (index != lastIndex) {
           var objValue = nested[key];
           newValue = customizer ? customizer(objValue, key, nested) : undefined;
@@ -40759,11 +40776,14 @@ return jQuery;
      *  into `array`.
      */
     function baseSortedIndexBy(array, value, iteratee, retHighest) {
-      value = iteratee(value);
-
       var low = 0,
-          high = array == null ? 0 : array.length,
-          valIsNaN = value !== value,
+          high = array == null ? 0 : array.length;
+      if (high === 0) {
+        return 0;
+      }
+
+      value = iteratee(value);
+      var valIsNaN = value !== value,
           valIsNull = value === null,
           valIsSymbol = isSymbol(value),
           valIsUndefined = value === undefined;
@@ -42248,10 +42268,11 @@ return jQuery;
       if (arrLength != othLength && !(isPartial && othLength > arrLength)) {
         return false;
       }
-      // Assume cyclic values are equal.
-      var stacked = stack.get(array);
-      if (stacked && stack.get(other)) {
-        return stacked == other;
+      // Check that cyclic values are equal.
+      var arrStacked = stack.get(array);
+      var othStacked = stack.get(other);
+      if (arrStacked && othStacked) {
+        return arrStacked == other && othStacked == array;
       }
       var index = -1,
           result = true,
@@ -42413,10 +42434,11 @@ return jQuery;
           return false;
         }
       }
-      // Assume cyclic values are equal.
-      var stacked = stack.get(object);
-      if (stacked && stack.get(other)) {
-        return stacked == other;
+      // Check that cyclic values are equal.
+      var objStacked = stack.get(object);
+      var othStacked = stack.get(other);
+      if (objStacked && othStacked) {
+        return objStacked == other && othStacked == object;
       }
       var result = true;
       stack.set(object, other);
@@ -45797,6 +45819,10 @@ return jQuery;
      * // The `_.property` iteratee shorthand.
      * _.filter(users, 'active');
      * // => objects for ['barney']
+     *
+     * // Combining several predicates using `_.overEvery` or `_.overSome`.
+     * _.filter(users, _.overSome([{ 'age': 36 }, ['age', 40]]));
+     * // => objects for ['fred', 'barney']
      */
     function filter(collection, predicate) {
       var func = isArray(collection) ? arrayFilter : baseFilter;
@@ -46546,15 +46572,15 @@ return jQuery;
      * var users = [
      *   { 'user': 'fred',   'age': 48 },
      *   { 'user': 'barney', 'age': 36 },
-     *   { 'user': 'fred',   'age': 40 },
+     *   { 'user': 'fred',   'age': 30 },
      *   { 'user': 'barney', 'age': 34 }
      * ];
      *
      * _.sortBy(users, [function(o) { return o.user; }]);
-     * // => objects for [['barney', 36], ['barney', 34], ['fred', 48], ['fred', 40]]
+     * // => objects for [['barney', 36], ['barney', 34], ['fred', 48], ['fred', 30]]
      *
      * _.sortBy(users, ['user', 'age']);
-     * // => objects for [['barney', 34], ['barney', 36], ['fred', 40], ['fred', 48]]
+     * // => objects for [['barney', 34], ['barney', 36], ['fred', 30], ['fred', 48]]
      */
     var sortBy = baseRest(function(collection, iteratees) {
       if (collection == null) {
@@ -51429,11 +51455,11 @@ return jQuery;
 
       // Use a sourceURL for easier debugging.
       // The sourceURL gets injected into the source that's eval-ed, so be careful
-      // with lookup (in case of e.g. prototype pollution), and strip newlines if any.
-      // A newline wouldn't be a valid sourceURL anyway, and it'd enable code injection.
+      // to normalize all kinds of whitespace, so e.g. newlines (and unicode versions of it) can't sneak in
+      // and escape the comment, thus injecting code that gets evaled.
       var sourceURL = '//# sourceURL=' +
         (hasOwnProperty.call(options, 'sourceURL')
-          ? (options.sourceURL + '').replace(/[\r\n]/g, ' ')
+          ? (options.sourceURL + '').replace(/\s/g, ' ')
           : ('lodash.templateSources[' + (++templateCounter) + ']')
         ) + '\n';
 
@@ -51466,8 +51492,6 @@ return jQuery;
 
       // If `variable` is not specified wrap a with-statement around the generated
       // code to add the data object to the top of the scope chain.
-      // Like with sourceURL, we take care to not check the option's prototype,
-      // as this configuration is a code injection vector.
       var variable = hasOwnProperty.call(options, 'variable') && options.variable;
       if (!variable) {
         source = 'with (obj) {\n' + source + '\n}\n';
@@ -52174,6 +52198,9 @@ return jQuery;
      * values against any array or object value, respectively. See `_.isEqual`
      * for a list of supported value comparisons.
      *
+     * **Note:** Multiple values can be checked by combining several matchers
+     * using `_.overSome`
+     *
      * @static
      * @memberOf _
      * @since 3.0.0
@@ -52189,6 +52216,10 @@ return jQuery;
      *
      * _.filter(objects, _.matches({ 'a': 4, 'c': 6 }));
      * // => [{ 'a': 4, 'b': 5, 'c': 6 }]
+     *
+     * // Checking for several possible values
+     * _.filter(users, _.overSome([_.matches({ 'a': 1 }), _.matches({ 'a': 4 })]));
+     * // => [{ 'a': 1, 'b': 2, 'c': 3 }, { 'a': 4, 'b': 5, 'c': 6 }]
      */
     function matches(source) {
       return baseMatches(baseClone(source, CLONE_DEEP_FLAG));
@@ -52202,6 +52233,9 @@ return jQuery;
      * **Note:** Partial comparisons will match empty array and empty object
      * `srcValue` values against any array or object value, respectively. See
      * `_.isEqual` for a list of supported value comparisons.
+     *
+     * **Note:** Multiple values can be checked by combining several matchers
+     * using `_.overSome`
      *
      * @static
      * @memberOf _
@@ -52219,6 +52253,10 @@ return jQuery;
      *
      * _.find(objects, _.matchesProperty('a', 4));
      * // => { 'a': 4, 'b': 5, 'c': 6 }
+     *
+     * // Checking for several possible values
+     * _.filter(users, _.overSome([_.matchesProperty('a', 1), _.matchesProperty('a', 4)]));
+     * // => [{ 'a': 1, 'b': 2, 'c': 3 }, { 'a': 4, 'b': 5, 'c': 6 }]
      */
     function matchesProperty(path, srcValue) {
       return baseMatchesProperty(path, baseClone(srcValue, CLONE_DEEP_FLAG));
@@ -52442,6 +52480,10 @@ return jQuery;
      * Creates a function that checks if **all** of the `predicates` return
      * truthy when invoked with the arguments it receives.
      *
+     * Following shorthands are possible for providing predicates.
+     * Pass an `Object` and it will be used as an parameter for `_.matches` to create the predicate.
+     * Pass an `Array` of parameters for `_.matchesProperty` and the predicate will be created using them.
+     *
      * @static
      * @memberOf _
      * @since 4.0.0
@@ -52468,6 +52510,10 @@ return jQuery;
      * Creates a function that checks if **any** of the `predicates` return
      * truthy when invoked with the arguments it receives.
      *
+     * Following shorthands are possible for providing predicates.
+     * Pass an `Object` and it will be used as an parameter for `_.matches` to create the predicate.
+     * Pass an `Array` of parameters for `_.matchesProperty` and the predicate will be created using them.
+     *
      * @static
      * @memberOf _
      * @since 4.0.0
@@ -52487,6 +52533,9 @@ return jQuery;
      *
      * func(NaN);
      * // => false
+     *
+     * var matchesFunc = _.overSome([{ 'a': 1 }, { 'a': 2 }])
+     * var matchesPropertyFunc = _.overSome([['a', 1], ['a', 2]])
      */
     var overSome = createOver(arraySome);
 
@@ -130505,8 +130554,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! C:\Users\jotac\Desktop\proyectos\teledata_erp\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! C:\Users\jotac\Desktop\proyectos\teledata_erp\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! /home/jano/Escritorio/extras/teledata_erp/resources/js/app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! /home/jano/Escritorio/extras/teledata_erp/resources/sass/app.scss */"./resources/sass/app.scss");
 
 
 /***/ })
