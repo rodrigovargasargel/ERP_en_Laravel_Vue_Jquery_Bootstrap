@@ -1,0 +1,200 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use DataTables;
+
+use App\User;
+use App\producto;
+use App\Models\Ticket;
+use App\Models\TicketOt;
+use App\Models\TicketEstado;
+use App\Models\TicketOtEquipo;
+use App\Models\TicketOtDetalle;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class TicketOtController extends Controller
+{
+
+     /**
+     * Display a listing of tickets.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function tickets()
+    {
+        $data = Ticket::with(['ticket_estado'])->latest()->paginate(20);
+
+        return view('ticket_ot.tickets',compact('data'))
+            ->with('i', (request()->input('page', 1) - 1) * 20);
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])->latest()->paginate(20);
+
+        return view('ticket_ot.index',compact('data'))
+            ->with('i', (request()->input('page', 1) - 1) * 20);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+
+    }
+
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create_from_ticket($id)
+    {
+        $ticket = Ticket::find($id);
+        $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->where('nombre', 'Creado')->orderBy('nombre')->get();
+        $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
+        $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->get();
+        $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
+        return view('ticket_ot.create', compact('ticket', 'estados', 'equipos', 'tecnicos', 'trabajos_ot'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        request()->validate([
+            'ticket_id' => 'required',
+            'fecha_visita' => 'required',
+            'tecnico' => 'required',
+            'nombre' => 'required',
+            'equipo' => 'required',
+            'cantidad' => 'required',
+        ]);
+
+        //valido que haya al menos 1 trabajo y 1 equipo
+        $token1 = false;
+        foreach ($request->nombre as $value) {    ///****  VALIDO QUE HAYAN TRABAJOS
+            if (($value != null) && (trim($value) != "")) {
+                 $token1 = true;
+            }
+        }
+        $token2 = false;
+        for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
+            if (($request->equipo[$i] != null) && (trim($request->equipo[$i] ) != "") && 
+               ($request->cantidad[$i] != null) && (trim($request->cantidad[$i] ) != "")) {
+                 $token2 = true;
+            }
+        }                           ///****  SI NO HAY ALGUNO DEVUELVO ERRORES
+        if (!$token1) request()->validate(['trabajos' => 'required']);
+        if (!$token2) request()->validate(['equipos_a_utilizar' => 'required']);
+
+            ///****  GRABO EL NOMBRE
+        $new_ot = TicketOt::create([   'ticket_id' => $request->ticket_id,
+                                       'usuario_id' => Auth::user()->id,
+                                       'estado_id' => 1,
+                                       'descripcion' => $request->descripcion ]);
+
+        for ($i = 0; $i < 10 ; $i++) {      ///****  GRABO LOS TRABAJOS
+            if (($request->nombre[$i] != null) && (trim($request->nombre[$i] ) != "") ) {
+                $det = TicketOtDetalle::create([  'ticket_ot_id' => $new_ot->id,
+                                                  'nombre' => $request->nombre[$i],
+                                                  'usuario_id' => Auth::user()->id
+                                               ]);
+            }
+        }
+
+        for ($i = 0; $i < 15 ; $i++) {    ///****  GRABO LOS EQUIPOS
+            if (($request->equipo[$i] != null) && (trim($request->equipo[$i] ) != "") && 
+               ($request->cantidad[$i] != null) && (trim($request->cantidad[$i] ) != "")) {
+                $eq = TicketOtEquipo::create([ 'ticket_ot_id' => $new_ot->id,
+                                               'equipo_id' => $request->equipo[$i],
+                                               'cantidad' => $request->cantidad[$i],
+                                               'usuario_id' => Auth::user()->id
+                                            ]);
+            }
+        }
+
+        return redirect()->route('ots.index')->with('success','OT registrada correctamente.');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+
+    public function trabajos($id)
+    {
+        $trabajos = TicketOtDetalle::select('nombre', 'estado')->where('ticket_ot_id', $id)->orderBy('nombre')->get();
+        return DataTables::of($trabajos)->editColumn('estado', function ($t) {
+                        if ($t->estado == 1) {
+                            return "Completado";
+                        } else {
+                            return "Pendiente";
+                        }
+            })->make(true);
+    }
+
+    public function equipos($id)
+    {
+        $equipos = TicketOtEquipo::with('equipos')->select('equipo_id', 'cantidad')->where('ticket_ot_id', $id)->get();
+        return DataTables::of($equipos)->editColumn('equipo_id', function ($t) {
+                        return @$t->equipos->marca->nombre." " .@$t->equipos->modelo->nombre;
+                })->make(true);
+    }
+}

@@ -190,7 +190,7 @@
                                         <select class="selectpicker form-control" name="codigo_producto0" id="codigo_producto0" data-live-search="true" >
                                             <option value="">-Digite y Seleccione-</option>
                                             @foreach($productos as $producto)
-                                                <option value="{{$producto->codigo_barra}}" descripcion="{{$producto->descripcion}}">{{$producto->codigo_barra}} - {{$producto->marca->nombre}}- {{$producto->modelo->nombre}}</option>
+                                                <option value="{{$producto->codigo_barra}}" descripcion="{{$producto->descripcion}}">{{$producto->codigo_barra}} - {{@$producto->marca->nombre}}- {{@$producto->modelo->nombre}}</option>
                                             @endforeach
                                         </select>
                                     </td>
@@ -204,7 +204,7 @@
                                         <select class="selectpicker form-control" name="codigo_producto1" id="codigo_producto1" data-live-search="true"  >
                                             <option value="">-Digite y Seleccione-</option>
                                             @foreach($productos as $producto)
-                                                <option value="{{$producto->codigo_barra}}" descripcion="{{$producto->descripcion}}">{{$producto->codigo_barra}} - {{$producto->marca->nombre}}- {{$producto->modelo->nombre}}</option>
+                                                <option value="{{$producto->codigo_barra}}" descripcion="{{$producto->descripcion}}">{{$producto->codigo_barra}} - {{@$producto->marca->nombre}}- {{@$producto->modelo->nombre}}</option>
                                             @endforeach
                                         </select>
                                     </td>
@@ -218,7 +218,7 @@
                                         <select class="selectpicker form-control" name="codigo_producto2" id="codigo_producto2" data-live-search="true"  >
                                             <option value="">-Digite y Seleccione-</option>
                                             @foreach($productos as $producto)
-                                                <option value="{{$producto->codigo_barra}}" descripcion="{{$producto->descripcion}}">{{$producto->codigo_barra}} - {{$producto->marca->nombre}}- {{$producto->modelo->nombre}}</option>
+                                                <option value="{{$producto->codigo_barra}}" descripcion="{{$producto->descripcion}}">{{$producto->codigo_barra}} - {{@$producto->marca->nombre}}- {{@$producto->modelo->nombre}}</option>
                                             @endforeach
                                         </select>
                                     </td>
@@ -232,7 +232,7 @@
                                         <select class="selectpicker form-control" name="codigo_producto3" id="codigo_producto3" data-live-search="true"  >
                                             <option value="">-Digite y Seleccione-</option>
                                             @foreach($productos as $producto)
-                                                <option value="{{$producto->codigo_barra}}" descripcion="{{$producto->descripcion}}">{{$producto->codigo_barra}} - {{$producto->marca->nombre}}- {{$producto->modelo->nombre}}</option>
+                                                <option value="{{$producto->codigo_barra}}" descripcion="{{$producto->descripcion}}">{{$producto->codigo_barra}} - {{@$producto->marca->nombre}}- {{@$producto->modelo->nombre}}</option>
                                             @endforeach
                                         </select>
                                     </td>
