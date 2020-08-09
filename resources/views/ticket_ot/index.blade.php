@@ -39,7 +39,7 @@
 				<td> {{ @$row->ticket_ot_equipo->count() }} <i class="equipos fa fa-eye" attr="{{$row->id}}"></i> </td>
 				<td>
 					<a class="btn btn-info btn-sm" href="{{ route('ots.show',$row->id) }}">Ver</a>
-					<a class="btn btn-primary btn-sm" href="{{ route('ots.update',$row->id) }}">Editar OT</a>
+					<a class="btn btn-primary btn-sm" href="{{ route('ots.edit',$row->id) }}">Editar OT</a>
 				</td>
 			</tr>
 		@endforeach
@@ -68,7 +68,6 @@
 	        "processing": true,
 	        "serverSide": false,
 	        "order": [[1, 'asc']],
-	        "dom": '<"html5buttons"B>lTfgitp',
 	        "ajax": url,
 	        "columns": [
 	                    { data: 'nombre', name: 'nombre', width: '80% !important' },
@@ -93,7 +92,6 @@
 	        "processing": true,
 	        "serverSide": false,
 	        "order": [[1, 'asc']],
-	        "dom": '<"html5buttons"B>lTfgitp',
 	        "ajax": url,
 	        "columns": [
 	                    { data: 'cantidad', name: 'cantidad', width: '80% !important' },

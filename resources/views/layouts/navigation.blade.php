@@ -35,6 +35,12 @@
                         <li>
                             <a href="{{ route('tickets.create') }}"><i class="fa fa-plus-circle"> </i>Crear Ticket <span class="nav-label"></span> </a>
                         </li>
+                        <li>
+                            <a href="{{ url('/ots_tickets') }}"><i class="fa fa-th-list"> Tickets nvl 3??</i> <span class="nav-label"></span> </a>
+                        </li>
+                        <li>
+                            <a href="{{ url('/ots') }}"><i class="fa fa-th"> OTs</i> <span class="nav-label"></span> </a>
+                        </li>
                     </ul>
                 @endif
             </li>
@@ -135,17 +141,6 @@
 </li>
            @endif
 
-<li>
-  <a href="#" title="Mantenedores"><i class="fa fa-user"></i> <span class="nav-label">TICKET - OT</span> <span class="fa arrow"></span></a>
-    <ul class="nav nav-second-level collapse">
-      <li>
-        <a href="{{ url('/tickets') }}"><i class="fa fa-archive"> Tickets</i> <span class="nav-label"></span> </a>
-      </li>
-      <li>
-        <a href="{{ url('/ots_tickets') }}"><i class="fa fa-archive"> OTs</i> <span class="nav-label"></span> </a>
-      </li>
-    </ul>
-</li>
 
 <li>
 <a href="#" title="Mantenedores"><i class="fa fa-gears"></i> <span class="nav-label">MANTENEDORES</span> <span class="fa arrow"></span></a>

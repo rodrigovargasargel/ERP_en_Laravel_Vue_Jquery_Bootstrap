@@ -1,122 +1,119 @@
 @extends('layouts.app')
+@section('title', 'Creación de OTs')
 @section('content')
-<div class="container-fluid">
-	<div class="row">
-		<div class="col-lg-9">
-			<h2 class="text-center">Editar Recorrido "{{  $data->numero ." " .$data->nombre }}" </h2>
-		</div>
-		<div class="col-lg-3">
-			<a class="btn btn-link" href="{{ route('recorridos.index') }}"> Volver </a>
-		</div>
-	</div>
+<link href="{!! asset('css/plugins/select2/select2.min.css') !!}" rel="stylesheet" />
 
-	<hr class="hr-sin-top">
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-md-10">
+        <h2>Teledata ERP</h2>
+        <div class="col-xs-9 col-sm-10 col-md-11">
+	        <ol class="breadcrumb">
+	            <li>
+	                <a href="">Home</a>
+	            </li>
+	            <li>
+	                <a>Mantenedores</a>
+	            </li>
+	            <li class="active">
+	                <strong>Crear Nueva OT</strong>
+	            </li>
+	        </ol>
+	    </div>
+	    <div class="col-xs-3 col-sm-2 col-md-1">
+			<a class="btn btn-link" href="{{ route('ots.index') }}"> Volver</a>
+		</div>
+    </div>
+</div>
 
+<hr>
+
+<div class="row wrapper wrapper-content animated fadeInRight" style="margin-top:-15px;">
 	@include('layouts.message')
 
-	<form action="{{ route('recorridos.update',$data->id) }}" method="POST">
+	<form action="{{ route('ots.update',$data->id) }}" method="POST">
 		@csrf
 		@method('PUT')
 		<div class="row">
-			<div class="col-xs-12 col-sm-7 col-md-7">
-				<div class="row">
-					<div class="col-xs-12 col-sm-4 col-md-4">
-						<div class="form-group">
-							<strong>* Empresa:</strong>
-							<select name="empresas_id" class="form-control empresas_id">
-		                        <option value="">-Seleccione-</option>
-		                        @foreach($empresas as $fila )
-		                            <option value="{{$fila->id}}" {{ $data->empresas_id == $fila->id ? 'selected' : '' }}>{{$fila->nombre}}</option>
-		                        @endforeach
-		                    </select>
-						</div>
-					</div>
-					<div class="col-xs-12 col-sm-7 col-md-7">
-						<div class="form-group">
-							<strong>* Sectores:</strong>
-							<select name="sectores[]" class="form-control sectores" multiple="multiple">
-		                        <option value="">-Seleccione-</option>
-		                        @foreach($sectores as $fila )
-		                            <option value="{{$fila->id}}" {{ in_array($fila->id, $sectores_rec) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
-		                        @endforeach
-		                    </select>
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-xs-5 col-sm-4 col-md-4">
-						<div class="form-group">
-							<strong>* Número Recorrido:</strong>
-							<input type="text" name="numero" value="{{ $data->numero }}" class="form-control" placeholder="Número Recorrido">
-						</div>
-					</div>
-					<div class="col-xs-7 col-sm-7 col-md-7">
-						<div class="form-group">
-							<strong>* Nombre:</strong>
-							<select name="recorrido_nombres_id" class="form-control recorrido_nombres_id">
-		                        <option value=""> - - - </option>
-		                        @foreach($recorrido_nombres as $fila )
-		                            <option value="{{$fila->nombre}}" {{ $data->nombre == $fila->nombre ? 'selected' : '' }}> {{$fila->nombre}} </option>
-		                        @endforeach
-		                    </select>
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-xs-12 col-sm-12 col-md-12">
-						<div class="form-group">
-							<strong>Descripción:</strong>
-							<input type="text" name="descripcion" value="{{ old('descripcion') }}" class="form-control" placeholder="Descripción">
-						</div>
-					</div>
+			<div class="col-xs-4 col-sm-2 col-md-2">
+				<strong> Ticket de origen:</strong>
+				<p> {{ $ticket->id }} </p>
+				<input type="hidden" name="ticket_id" value="{{$ticket->id }}"/>
+			</div>
+			<div class="col-xs-8 col-sm-3 col-md-3">
+				<strong> Estación:</strong>
+				<p> {{ @$ticket->servicios->estaciones->nombre }} </p>
+			</div>
+			<div class="col-xs-4 col-sm-2 col-md-2">
+				<strong> Servicio:</strong>
+				<p> {{ @$ticket->servicios->Codigo }} </p>
+			</div>
+			<div class="col-xs-8 col-sm-5 col-md-5">
+				<strong> Cliente:</strong>
+				<p> {{ @$ticket->clientes->nombre}} </p>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-xs-6 col-sm-2 col-md-2">
+				<strong> Tipo de Ticket:</strong>
+				<p> {{ @$ticket->ticket_tipo->nombre }} </p>
+			</div>
+			<div class="col-xs-6 col-sm-3 col-md-3">
+				<strong> Area:</strong>
+				<p> {{ @$ticket->ticket_area->nombre}} </p>
+			</div>
+			<div class="col-xs-5 col-sm-2 col-md-2">
+				<strong> Fecha Visita:</strong>
+				<div class="form-group ">
+					<input type="date" name="fecha_visita" class="form-control" value="{{ $ticket->fecha_visita }}">
 				</div>
 			</div>
+			<div class="col-xs-7 col-sm-3 col-md-3">
+				<strong> Técnico:</strong>
+				<select name="tecnico" class="form-control tecnico_id">
+	                @foreach($tecnicos as $fila )
+	                    <option value="{{$fila->id}}" {{ ($ticket->tecnico_id == $fila->id) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
+	                @endforeach
+	            </select>
+			</div>
+			<div class="col-xs-5 col-sm-2 col-md-2">
+				<strong> Estado OT:</strong>
+				<select name="estado_id" class="form-control estado_id">
+	                @foreach($estados as $fila )
+	                    <option value="{{$fila->id}}" {{ ($ticket->estado_id == $fila->id) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
+	                @endforeach
+	            </select>
+			</div>
+			<div class="col-xs-7 col-sm-12 col-md-12">
+				<strong> Observaciones:</strong>
+				<div class="form-group ">
+					<input type="text" name="descripcion" class="form-control" value="{{ $data->descripcion }}">
+				</div>
+			</div>
+		</div>
 
-			<div class="col-xs-12 col-sm-5 col-md-5">
-				<p> <b>Horarios del Recorrido </b>( hora en formato 24 horas, ej 17:30)</p>
-				@php ( $filas_visibles = $recorridos->count() )
+		<hr>
+
+		@csrf
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6">
+				<p> <b> Trabajos : </b> </p>
+				@php ( $filas_visibles = $ot_detalle->count() )
 				@php ( $x = 0 )
-				@foreach ($recorridos as $value)
-					<div class="row d-flex" id="recorrido{{ $x }}">
-						<div class="col-xs-6 col-sm-4 col-md-4">
+				@foreach ($ot_detalle as $value)
+					<div class="row show" id="filita{{ $x }}">
+						<div class="col-xs-10 col-sm-9 col-md-8">
 							<div class="form-group sin-bottom">
-								@if ($x == 0)
-									<strong>* Tipo Recorrido:</strong>
-								@endif
-								<select name="tipo_recorridos[{{ $x }}]" class="form-control">
-			                        <option value="">-Seleccione-</option>
-			                        @foreach($tipo_recorridos as $fila )
-			                            <option value="{{$fila->id}}" {{ $value->tipo_recorridos_id == $fila->id ? 'selected' : '' }}>{{$fila->nombre}}</option>
+								<select style="width:100%" name="nombre[{{ $x }}]" class="form-control nombre">
+			                        <option value=""> -- Seleccione o Ingrese uno nuevo -- </option>
+			                        @foreach($trabajos_ot as $fila )
+			                            <option value="{{$fila->nombre}}" {{ (strtoupper($value->nombre) == strtoupper($fila->nombre)) ? 'selected' : '' }}>{{$fila->nombre}}</option>
 			                        @endforeach
 			                    </select>
 							</div>
+							<input type="hidden" name="ot_detalle[{{ $x }}]" value="{{ $value->id }}" class="form-control">
 						</div>
-						<div class="col-xs-5 col-sm-4 col-md-4">
-							<div class="form-group sin-bottom">
-								@if ($x == 0)
-									<strong>* Hora:</strong>
-								@endif
-								<input type="text" name="hora_inicio[{{ $x }}]" value="{{ date("H:i", strtotime($value->hora_inicio)) }}" class="form-control">
-								<input type="hidden" name="recorrido[{{ $x }}]" value="{{ $value->id }}" class="form-control">
-							</div>
-						</div>
-						<div class="col-xs-6 col-sm-3 col-md-3">
-							<div class="form-group sin-bottom">
-								@if ($x == 0)
-									<strong>* Turno:</strong>
-								@endif
-								<select name="turno[{{ $x }}]" class="form-control">
-									<option value="dia" {{ $value->turno == 'dia' ? 'selected' : '' }} >día</option>
-									<option value="tarde" {{ $value->turno == 'tarde' ? 'selected' : '' }}>tarde</option>
-									<option value="noche" {{ $value->turno == 'noche' ? 'selected' : '' }}>noche</option>
-								</select>
-							</div>
-						</div>
-						<div class="col-xs-5 col-sm-1 col-md-1">
-							@if ($x == 0)
-								<strong><br></strong>
-							@endif
-							@if ( ($x+1) >= $filas_visibles )
+						<div class="col-xs-2 col-sm-2 col-md-1">
+							@if ( ( $x + 1 ) >= $filas_visibles )
 								<div class="btn btn-success mas" id="mas-{{$x}}" fila="{{$x}}">
 									+
 								</div>
@@ -127,45 +124,81 @@
 				@endforeach
 
 				@for ($i = $x; $i < 10; $i++)
-					<div class="row d-none" id="recorrido{{ $i }}">
-						<div class="col-xs-6 col-sm-4 col-md-4">
+					<div class="row hidden" id="filita{{ $i }}">
+						<div class="col-xs-10 col-sm-9 col-md-8">
 							<div class="form-group sin-bottom">
-								@if ($i == 0)
-									<strong>* Tipo Recorrido:</strong>
-								@endif
-								<select name="tipo_recorridos[{{ $i }}]" class="form-control">
-			                        <option value="">-Seleccione-</option>
-			                        @foreach($tipo_recorridos as $fila )
-			                            <option value="{{$fila->id}}" {{ old('tipo_recorridos.'.$i) == $fila->id ? 'selected' : '' }}>{{$fila->nombre}}</option>
+								<select style="width:100%" name="nombre[{{ $i }}]" class="form-control nombre">
+			                        <option value=""> -- Seleccione o Ingrese uno nuevo -- </option>
+			                        @foreach($trabajos_ot as $fila )
+			                            <option value="{{$fila->nombre}}" {{ (strtoupper(old('nombre.'.$i)) == strtoupper($fila->nombre)) ? 'selected' : '' }}>{{$fila->nombre}}</option>
 			                        @endforeach
 			                    </select>
 							</div>
 						</div>
-						<div class="col-xs-5 col-sm-4 col-md-4">
-							<div class="form-group sin-bottom">
-								@if ($i == 0)
-									<strong>* Hora:</strong>
-								@endif
-								<input type="text" name="hora_inicio[{{ $i }}]" value="{{ old('hora_inicio.'.$i) }}" class="form-control" placeholder="Ej: 10:45">
-							</div>
-						</div>
-						<div class="col-xs-6 col-sm-3 col-md-3">
-							<div class="form-group sin-bottom">
-								@if ($i == 0)
-									<strong>* Turno:</strong>
-								@endif
-								<select name="turno[{{ $i }}]" class="form-control">
-									<option value="dia" {{ old('turno.'.$i) == 'dia' ? 'selected' : '' }} >día</option>
-									<option value="tarde" {{ old('turno.'.$i) == 'tarde' ? 'selected' : '' }}>tarde</option>
-									<option value="noche" {{ old('turno.'.$i) == 'noche' ? 'selected' : '' }}>noche</option>
-								</select>
-							</div>
-						</div>
-						<div class="col-xs-5 col-sm-1 col-md-1">
-							@if ($i == 0)
-								<strong><br></strong>
-							@endif
+						<div class="col-xs-2 col-sm-2 col-md-1">
 							<div class="btn btn-success mas" id="mas-{{$i}}" fila="{{$i}}">
+								+
+							</div>
+						</div>
+					</div>
+				@endfor
+
+			</div>
+
+
+			<div class="col-xs-12 col-sm-6 col-md-6 bordecitoh">
+				<p> <span class="col-xs-8 col-sm-7 col-md-8"><b> Equipos a utilizar : </b> </span><span class="col-xs-2 col-sm-3 col-md-3"><b> Cantidad </b> </span> </p>
+				@php ( $filas_visibles = $ot_equipos->count() )
+				@php ( $x = 0 )
+				@foreach ($ot_equipos as $value)
+					<div class="row show" id="filita_{{ $x }}">
+						<div class="col-xs-10 col-sm-9 col-md-8">
+							<div class="form-group sin-bottom">
+								<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
+			                        <option value=""> -- Seleccione o Ingrese uno nuevo -- </option>
+			                        @foreach($equipos as $fila )
+			                            <option value="{{$fila->id}}" {{ ($value->equipo_id == $fila->id) ? 'selected' : '' }}> {{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}} </option>
+			                        @endforeach
+			                    </select>
+							</div>
+							<input type="hidden" name="ot_equipos[{{ $x }}]" value="{{ $value->id }}" class="form-control">
+						</div>
+						<div class="col-xs-2 col-sm-3 col-md-3">
+							<div class="form-group sin-bottom">
+								<input type="text" name="cantidad[{{ $x }}]" value="{{ $value->cantidad }}" class="form-control" placeholder="00">
+							</div>
+						</div>
+						<div class="col-xs-2 col-sm-2 col-md-1">
+						@if ( ( $x + 1 ) >= $filas_visibles )
+							<div class="btn btn-success mas2" id="mas_{{$x}}" fila="{{$x}}">
+								+
+							</div>
+						@endif
+						</div>
+					</div>
+					@php ( $x++ )
+				@endforeach
+
+				@for ($i = $x; $i < 15; $i++)
+					<div class="row hidden" id="filita_{{ $i }}">
+						<div class="col-xs-8 col-sm-7 col-md-8">
+
+							<div class="form-group sin-bottom">
+								<select style="width:100%" name="equipo[{{ $i }}]" class="form-control equipo">
+			                        <option value=""> -- Escriba y/o seleccione equipo -- </option>
+			                        @foreach($equipos as $fila )
+			                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
+			                        @endforeach
+			                    </select>
+							</div>
+						</div>
+						<div class="col-xs-2 col-sm-3 col-md-3">
+							<div class="form-group sin-bottom">
+								<input type="text" name="cantidad[{{ $i }}]" value="{{ old('cantidad.'.$i) }}" class="form-control" placeholder="00">
+							</div>
+						</div>
+						<div class="col-xs-2 col-sm-2 col-md-1">
+							<div class="btn btn-success mas2" id="mas_{{$i}}" fila="{{$i}}">
 								+
 							</div>
 						</div>
@@ -173,33 +206,36 @@
 				@endfor
 			</div>
 		</div>
+		<hr>
 		<div class="row">
 			<div class="col-xs-12 col-sm-12 col-md-12 text-center">
-				<button type="submit" class="btn btn-primary">Modificar</button>
+				<button type="submit" class="btn btn-primary">Grabar</button>
 			</div>
 		</div>
 	</form>
 </div>
-<p class="text-center text-primary"><small> --.-- </small></p>
+<p class="text-center text-primary"><small> -- . -- </small></p>
 @endsection
+   
 
-@section('csss')
+@section('mijava')
 	<style type="text/css">
-        .sin-bottom{ margin-bottom: 0.2rem !important; }
+		.bordecitoh{ border-left: solid 2px rgb(26, 179, 148);}
 
-    </style>
-@stop
+	</style>
 
-@section('jotaese')
 	<script type="text/javascript">
 	    $(document).ready(function() {
-	    	$('.sectores').select2();
-	    	$('.empresas_id').select2();
-	    	$('.recorrido_nombres_id').select2({
+	    	$(window).keydown(function(event){
+			    if(event.keyCode == 13) {
+			      	event.preventDefault();
+			      	return false;
+			    }
+			});
+
+	    	$('.nombre').select2({
 				tags: true,
 				selectOnClose: true,
-
-				//Allow manually entered text in drop down.
 				createSearchChoice: function (term, data) {
 					if ($(data).filter(function () {
 						return this.text.localeCompare(term) === 0;
@@ -209,19 +245,41 @@
 				},
 	    	});
 
+	    	$('.equipo').select2({
+				tags: false,
+				selectOnClose: true,
+	    	});
+
+
 	    	$('.mas').click(function(e){
 	    		let fila = $(e.target).attr('fila');
 	    		let sigue = parseInt(fila) + 1;
-	    		let campo1 = document.getElementById('recorrido'+fila);
-	    		let campo2 = document.getElementById('recorrido'+sigue);
+	    		console.log("sigue: " + sigue + " fila: " + fila);
+	    		let campo1 = document.getElementById('filita'+fila);
+	    		let campo2 = document.getElementById('filita'+sigue);
 	    		let campo3 = document.getElementById('mas-'+sigue);
-	    		$(this).removeClass("d-flex").addClass("d-none");
-	    		campo2.classList.remove("d-none");
-		    	campo2.classList.add("d-flex");
-		    	console.log(sigue);
+	    		$(this).removeClass("show").addClass("hidden");
+	    		campo2.classList.remove("hidden");
+		    	campo2.classList.add("show");
 		    	if (sigue > 8){
-	    			campo3.classList.remove("d-flex");
-		    		campo3.classList.add("d-none");
+	    			campo3.classList.remove("show");
+		    		campo3.classList.add("hidden");
+	    		}
+	    	});
+
+	    	$('.mas2').click(function(e){
+	    		let fila = $(e.target).attr('fila');
+	    		let sigue = parseInt(fila) + 1;
+	    		let campo1 = document.getElementById('filita_'+fila);
+	    		let campo2 = document.getElementById('filita_'+sigue);
+	    		let campo3 = document.getElementById('mas_'+sigue);
+	    		$(this).removeClass("show").addClass("hidden");
+	    		campo2.classList.remove("hidden");
+		    	campo2.classList.add("show");
+		    	console.log(sigue);
+		    	if (sigue > 13){
+	    			campo3.classList.remove("show");
+		    		campo3.classList.add("hidden");
 	    		}
 	    	});
 

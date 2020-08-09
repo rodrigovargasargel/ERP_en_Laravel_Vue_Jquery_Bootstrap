@@ -34,16 +34,16 @@
 		@foreach ($data as $row)
 			<tr>
 				<td> {{ $row->id }} </td>
-				<td> {{ $row->origen_id }} </td>
-				<td> {{ $row->tipo_id }} </td>
-				<td> {{ $row->area_id }} </td>
-				<td> {{ $row->nivel_id }} </td>
-				<td> {{ $row->prioridad_id }} </td>
-				<td> {{ $row->cliente_id }} </td>
-				<td> {{ $row->servicio_id }} </td>
-				<td> {{ $row->estacion_id }} </td>
-				<td> {{ $row->tecnico_id }} </td>
-				<td> {{ $row->estado_id }} </td>
+				<td> {{ @$row->ticket_origen->nombre }} </td>
+				<td> {{ @$row->ticket_tipo->nombre }} </td>
+				<td> {{ @$row->ticket_area->nombre }} </td>
+				<td> {{ @$row->ticket_nivel->nombre }} </td>
+				<td> {{ @$row->prioridad_id }} </td>
+				<td> {{ @$row->clientes->nombre }} </td>
+				<td> {{ @$row->servicios->Codigo }} </td>
+				<td> {{ @$row->servicios->estaciones->nombre }} </td>
+				<td> {{ @$row->tecnico->nombre }} </td>
+				<td> {{ @$row->ticket_estado->nombre  }} </td>
 				<td> {{ $row->fecha_evento }} {{ $row->hora_evento }} </td>
 				<td> {{ $row->descripcion }} </td>				
 				<td>

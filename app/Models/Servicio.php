@@ -92,12 +92,7 @@ class Servicio extends Model
         return $this->hasOne(TraficoGenerado::class, 'IdServicio', 'Id');
     }
     public function tickets()  {
-        return $this->hasMany(Ticket::class, 'servicio_id', 'Id');
-    }
-
-    public function tickets()
-    {
-        return $this->hasMany(Ticket::class, 'servicio_id', 'Id');
+        return $this->hasMany(Ticket::class, 'servicios_id', 'Id');
     }
 
 }

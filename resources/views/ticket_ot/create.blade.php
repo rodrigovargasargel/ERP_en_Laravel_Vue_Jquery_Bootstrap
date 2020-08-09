@@ -31,6 +31,7 @@
 	@include('layouts.message')
 
 	<form action="{{ route('ots.store') }}" method="POST">
+		@csrf
 		<div class="row">
 			<div class="col-xs-4 col-sm-2 col-md-2">
 				<strong> Ticket de origen:</strong>
@@ -162,6 +163,13 @@
 
 	<script type="text/javascript">
 	    $(document).ready(function() {
+	    	$(window).keydown(function(event){
+			    if(event.keyCode == 13) {
+			      	event.preventDefault();
+			      	return false;
+			    }
+			});
+			
 	    	$('.nombre').select2({
 				tags: true,
 				selectOnClose: true,
