@@ -27,7 +27,9 @@ class TicketController extends Controller
      */
     public function index()
     {
-        //
+        $tickets = Ticket::with(['ticket_origen'])->orderby('id','desc')->get();
+        return view('tickets.lista',['tickets'=>$tickets]);
+        dd($tickets);
     }
 
     /**
