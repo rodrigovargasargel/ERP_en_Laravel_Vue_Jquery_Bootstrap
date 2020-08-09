@@ -24,4 +24,5 @@ class TicketAuditoria extends Model
     {
         return $this->belongsTo(TicketAuditoriaEvento::class, 'evento_id');
     }
+
 }

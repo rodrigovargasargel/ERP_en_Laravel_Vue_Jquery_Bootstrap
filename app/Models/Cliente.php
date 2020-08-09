@@ -51,4 +51,9 @@ class Cliente extends Model
         return $this->hasMany(Contacto::class, 'rut', 'rut');
     }
 
+    public function tickets()
+    {
+        return $this->hasMany(Ticket::class, 'cliente_id', 'rut');
+    }
+
 }

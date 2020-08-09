@@ -95,4 +95,9 @@ class Servicio extends Model
         return $this->hasMany(Ticket::class, 'servicio_id', 'Id');
     }
 
+    public function tickets()
+    {
+        return $this->hasMany(Ticket::class, 'servicio_id', 'Id');
+    }
+
 }

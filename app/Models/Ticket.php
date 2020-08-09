@@ -4,12 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+use App\User;
+
 class Ticket extends Model
 {
     protected $table = 'tickets';
     public $timestamps = true;
 
-    protected $fillable = ['origen_id', 'tipo_id', 'area_id', 'nivel_id','prioridad_id','cliente_id','servicio_id','estacion_id','tecnico_id','fecha_visita','hora_visita','estado_id','descripcion','usuario_id','fecha_evento','hora_evento'];
+    protected $fillable = ['origen_id', 'tipo_id', 'area_id', 'nivel_id','prioridad_id','cliente_id','servicios_id','estacion_id','tecnico_id','fecha_visita','hora_visita','estado_id','descripcion','usuarios_id','fecha_evento','hora_evento'];
 
     public function ticket_ot() {
         return $this->hasMany(TicketOt::class);
@@ -32,9 +34,9 @@ class Ticket extends Model
     }
 
     public function servicios() {
-        return $this->belongsTo(Servicio::class, 'servicios_Id', 'id');
+        return $this->belongsTo(Servicio::class, 'servicios_id', 'Id');
     }
-    
+
     public function ticket_origen()
     {
         return $this->belongsTo(TicketOrigen::class, 'origen_id');
@@ -47,12 +49,12 @@ class Ticket extends Model
 
     public function usuario()
     {
-        return $this->belongsTo(\App\User::class, 'usuarios_id','id');
+        return $this->belongsTo(User::class, 'usuarios_id','id');
     }
 
     public function tecnico()
     {
-        return $this->belongsTo(\App\User::class, 'tecnico_id','id');
+        return $this->belongsTo(User::class, 'tecnico_id','id');
     }
 
     public function ticket_prioridad()

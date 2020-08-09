@@ -51,6 +51,11 @@ Route::group(['middleware' => ['auth']], function () {
         Route::resource('comentarios','ComentarioController');
         Route::resource('usuarios','Usuario_Controller');
         Route::resource('comentarios_factibilidades','Comentario_FactibilidadController');
+
+        /**============================ TICKETS =================================== */
+        Route::resource('tickets','TicketController');
+        /**============================ TICKETS =================================== */
+
         /**============================ RUTAS FERMIN ============================== */
 
          Route::get('/UpdateMasiva', 'UpdateMasivaController@update_detalles')->name('UpdateMasiva');
