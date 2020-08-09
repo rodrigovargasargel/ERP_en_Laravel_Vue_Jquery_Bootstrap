@@ -130,6 +130,19 @@ class TicketOtController extends Controller
             }
         }
 
+        //reviso si hay q actualizar el ticket
+        $tokencito = false;
+        $ticket = Ticket::find($request->ticket_id);
+        if ($ticket->tecnico_id != $request->tecnico ) {
+            $ticket->tecnico_id = $request->tecnico;
+            $tokencito = true;
+        }
+        if ($ticket->fecha_visita != $request->fecha_visita ) {
+            $ticket->fecha_visita = $request->fecha_visita;
+            $tokencito = true;
+        }
+        if ($tokencito) $ticket->save();
+
         return redirect()->route('ots.index')->with('success','OT registrada correctamente.');
     }
 
@@ -203,6 +216,18 @@ class TicketOtController extends Controller
         $upd_ot = TicketOt::find($ot->id)->update([   'usuario_id' => Auth::user()->id,
                                                        'estado_id' => $request->estado_id,
                                                        'descripcion' => $request->descripcion ]);
+        //reviso si hay q actualizar el ticket
+        $tokencito = false;
+        $ticket = Ticket::find($ot->ticket_id);
+        if ($ticket->tecnico_id != $request->tecnico ) {
+            $ticket->tecnico_id = $request->tecnico;
+            $tokencito = true;
+        }
+        if ($ticket->fecha_visita != $request->fecha_visita ) {
+            $ticket->fecha_visita = $request->fecha_visita;
+            $tokencito = true;
+        }
+        if ($tokencito) $ticket->save();
 
         for ($i = 0; $i < 10 ; $i++) {      ///****  GRABO LOS TRABAJOS
             if ( !is_null($request->nombre[$i]) && (trim($request->nombre[$i] ) != "") ) {

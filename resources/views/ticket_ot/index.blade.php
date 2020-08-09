@@ -26,6 +26,7 @@
 			<th> Técnico </th>
 			<th> Trabajos </th>
 			<th> Equipos </th>
+			<th> Estado </th>
 			<th> Opciones </th>
 		</tr>
 		@foreach ($data as $row)
@@ -37,6 +38,7 @@
 				<td> {{ @$row->tickets->tecnico->nombre }} </td>
 				<td> {{ @$row->ticket_ot_detalle->count() }} <i class="detalle fa fa-eye" attr="{{$row->id}}"></i> </td>
 				<td> {{ @$row->ticket_ot_equipo->count() }} <i class="equipos fa fa-eye" attr="{{$row->id}}"></i> </td>
+				<td> {{ @$row->ticket_estado->nombre }} </td>
 				<td>
 					<a class="btn btn-info btn-sm" href="{{ route('ots.show',$row->id) }}">Ver</a>
 					<a class="btn btn-primary btn-sm" href="{{ route('ots.edit',$row->id) }}">Editar OT</a>

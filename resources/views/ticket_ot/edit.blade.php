@@ -79,7 +79,7 @@
 				<strong> Estado OT:</strong>
 				<select name="estado_id" class="form-control estado_id">
 	                @foreach($estados as $fila )
-	                    <option value="{{$fila->id}}" {{ ($ticket->estado_id == $fila->id) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
+	                    <option value="{{$fila->id}}" {{ ($data->estado_id == $fila->id) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
 	                @endforeach
 	            </select>
 			</div>
