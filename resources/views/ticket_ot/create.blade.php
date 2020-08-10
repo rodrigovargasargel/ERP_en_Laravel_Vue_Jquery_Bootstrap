@@ -39,18 +39,19 @@
 				<input type="hidden" name="ticket_id" value="{{$ticket->id }}"/>
 			</div>
 			<div class="col-xs-8 col-sm-4 col-md-4">
-				<strong> Cliente:</strong>
-				<p> {{ @$ticket->clientes->nombre}} </p>
+				<strong> Estación:</strong>
+				<p> {{ @$ticket->servicios->estaciones->nombre }} </p>
 			</div>
 			<div class="col-xs-4 col-sm-2 col-md-2">
 				<strong> Servicio:</strong>
 				<p> {{ @$ticket->servicios->Codigo }} </p>
 			</div>
 			<div class="col-xs-8 col-sm-4 col-md-4">
-				<strong> Estación:</strong>
-				<p> {{ @$ticket->servicios->estaciones->nombre }} </p>
-			</div>
+				<strong> Cliente:</strong>
+				<p> {{ @$ticket->clientes->nombre}} </p>
+			</div>			
 		</div>
+		<hr>
 		<div class="row">
 			<div class="col-xs-6 col-sm-2 col-md-2">
 				<strong> Tipo de Ticket:</strong>
@@ -93,7 +94,7 @@
 					<div class="row {{ ($i < $filas_visibles) ? 'show' : 'hidden' }}" id="filita{{ $i }}">
 						<div class="col-xs-10 col-sm-9 col-md-8">
 							<div class="form-group sin-bottom">
-								<select name="nombre[{{ $i }}]" class="form-control nombre">
+								<select style="width:100%" name="nombre[{{ $i }}]" class="form-control nombre">
 			                        <option value=""> -- Seleccione o Ingrese uno nuevo -- </option>
 			                        @foreach($trabajos_ot as $fila )
 			                            <option value="{{$fila->nombre}}" {{ (old('nombre.'.$i) == $fila->nombre) ? 'selected' : '' }}>{{$fila->nombre}}</option>
@@ -119,7 +120,7 @@
 						<div class="col-xs-8 col-sm-7 col-md-8">
 
 							<div class="form-group sin-bottom">
-								<select name="equipo[{{ $i }}]" class="form-control equipo">
+								<select style="width:100%" name="equipo[{{ $i }}]" class="form-control equipo">
 			                        <option value=""> -- Escriba y/o seleccione equipo -- </option>
 			                        @foreach($equipos as $fila )
 			                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
@@ -169,7 +170,7 @@
 			      	return false;
 			    }
 			});
-			
+
 	    	$('.nombre').select2({
 				tags: true,
 				selectOnClose: true,

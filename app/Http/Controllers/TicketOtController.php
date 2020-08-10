@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use DataTables;
+use Barryvdh\DomPDF\Facade as PDF;
 
 use App\User;
 use App\producto;
@@ -154,7 +155,13 @@ class TicketOtController extends Controller
      */
     public function show($id)
     {
-        //
+        $data = TicketOt::find($id);
+        $ot_detalle = TicketOtDetalle::where('ticket_ot_id', $id)->get();
+        $ot_equipos = TicketOtEquipo::where('ticket_ot_id', $id)->get();
+
+        $pdf = PDF::loadView('ticket_ot.pdf_ot', compact('data', 'ot_detalle', 'ot_equipos' ));
+
+        return $pdf->stream();
     }
 
     /**

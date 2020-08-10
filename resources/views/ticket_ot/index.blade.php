@@ -40,7 +40,7 @@
 				<td> {{ @$row->ticket_ot_equipo->count() }} <i class="equipos fa fa-eye" attr="{{$row->id}}"></i> </td>
 				<td> {{ @$row->ticket_estado->nombre }} </td>
 				<td>
-					<a class="btn btn-info btn-sm" href="{{ route('ots.show',$row->id) }}">Ver</a>
+					<a class="btn btn-info btn-sm" href="{{ route('ots.show',$row->id) }}" target=”_blank”>Ver</a>
 					<a class="btn btn-primary btn-sm" href="{{ route('ots.edit',$row->id) }}">Editar OT</a>
 				</td>
 			</tr>

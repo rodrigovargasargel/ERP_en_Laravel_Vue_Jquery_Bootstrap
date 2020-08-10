@@ -47,8 +47,12 @@
 				<td> {{ $row->fecha_evento }} {{ $row->hora_evento }} </td>
 				<td> {{ $row->descripcion }} </td>				
 				<td>
-					<a class="btn btn-info btn-sm" href="{{ route('ots.show',$row->id) }}">Ver</a>
-					<a class="btn btn-primary btn-sm" href="{{ route('ots.crear',$row->id) }}">Creat OT</a>
+					@if ($row->ticket_ot->count() > 0)
+					@php ($fila = $row->ticket_ot->first())
+						<a class="btn btn-info btn-sm" href="{{ route('ots.show', $fila->id) }}">Ver</a>
+					@else
+						<a class="btn btn-primary btn-sm" href="{{ route('ots.crear',$row->id) }}">Creat OT</a>
+					@endif
 				</td>
 			</tr>
 		@endforeach
