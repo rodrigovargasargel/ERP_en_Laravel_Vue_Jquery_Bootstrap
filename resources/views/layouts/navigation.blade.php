@@ -79,7 +79,7 @@
       </ul>
   </li>
 @endif
-
+           <!--  **** block mod facturacion
             <li>
                 @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0) || (@Auth::user()->tipo_usuario ==4) )
                     <a href="#" title="Facturacion"><i class="fa fa-dollar"></i> <span class="nav-label">FACTURACION</span><span class="fa arrow"></span> </a>
@@ -101,7 +101,7 @@
                             <!--<li>
             <a href="{{ url('/facturacion/masiva') }}"><i class="fa fa-dollar text-info"> </i> </i><span class="nav-label text-info">Facturación Masiva  </span> </a>
         </li>-->
-                            <li>
+                         <!--   <li>
                                 <a href="{{ url('/facturacion/deudas') }}" onclick="$('#toggleSpinners').click();"><i class="fa fa-bell"> </i>Cobranzas <span class="nav-label"></span> </a>
                             </li>
                             <li>
@@ -111,7 +111,7 @@
                     </ul>
 
                 @endif
-            </li>
+            </li>-->
 
             @if ((@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==0)|| (@Auth::user()->tipo_usuario ==3))
 <li>
