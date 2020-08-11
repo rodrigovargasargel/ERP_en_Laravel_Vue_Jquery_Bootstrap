@@ -112,7 +112,7 @@
                                 <div class="col-lg-4">
                                     <div class="form-group">
                                         <label for="">Servicio</label>
-                                    <select name="servicios_id" value="{{old('servicios_id')}}" class="form-control" id="select_servicios">
+                                    <select name="servicios_id" value="{{old('servicio_id')}}" class="form-control" id="select_servicios">
                                         
                                         </select>
                                     </div>
