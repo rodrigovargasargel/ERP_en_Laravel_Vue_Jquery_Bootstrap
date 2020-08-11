@@ -366,10 +366,10 @@ class ServicioController extends Controller
         $token = false;
         foreach ($productos  as $key => $value) {
             if (in_array($value->id, $equipitos)) {
-                $prods->push(['id'=>$value->id, 'nombre'=>$value->marca->nombre." ".$value->modelo->nombre , 'seelect' => "selected" ]);
+                $prods->push(['id'=>$value->id, 'nombre'=>@$value->marca->nombre." ".@$value->modelo->nombre , 'seelect' => "selected" ]);
                 $token = true;
             } else {
-                $prods->push(['id'=>$value->id, 'nombre'=>$value->marca->nombre." ".$value->modelo->nombre , 'seelect' => "" ]);
+                $prods->push(['id'=>$value->id, 'nombre'=>@$value->marca->nombre." ".@$value->modelo->nombre , 'seelect' => "" ]);
             }
         }
         if (!$token && (($servicio->Equipamiento != NULL ) || ($servicio->Equipamiento != "" ))) {
@@ -631,9 +631,9 @@ class ServicioController extends Controller
         
         foreach ($productos  as $key => $value) {
             if (in_array($value->id, $equipitos)) {
-                $prods->push(['id'=>$value->id, 'nombre'=>$value->marca->nombre." ".$value->modelo->nombre , 'seelect' => "selected" ]);
+                $prods->push(['id'=>$value->id, 'nombre'=>@$value->marca->nombre." ".@$value->modelo->nombre , 'seelect' => "selected" ]);
             } else {
-                $prods->push(['id'=>$value->id, 'nombre'=>$value->marca->nombre." ".$value->modelo->nombre , 'seelect' => "" ]);
+                $prods->push(['id'=>$value->id, 'nombre'=>@$value->marca->nombre." ".@$value->modelo->nombre , 'seelect' => "" ]);
             }
         }
         if (\Request::ajax()) {

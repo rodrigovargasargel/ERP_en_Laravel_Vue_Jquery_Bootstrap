@@ -17,7 +17,7 @@ class ServicioEquipo extends Model
     }
 
     public function productos(){
-        return $this->belongsTo(Region::class, 'producto_id', 'id');
+        return $this->belongsTo(\App\producto::class, 'producto_id', 'id');
     }
 
 

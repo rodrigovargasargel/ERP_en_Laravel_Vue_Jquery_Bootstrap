@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+
 use App\User;
 
 class Ticket extends Model
@@ -33,7 +34,7 @@ class Ticket extends Model
     }
 
     public function servicios() {
-        return $this->belongsTo(Servicio::class, 'servicios_id', 'id');
+        return $this->belongsTo(Servicio::class, 'servicios_id', 'Id');
     }
 
     public function ticket_origen()
