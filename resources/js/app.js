@@ -33,6 +33,11 @@ Vue.filter('formatearFecha', function (valor) {
     return moment(valor).format("DD-MM-YYYY");
 })
 
+Vue.filter('formatearHora', function (valor) {
+    if (!valor) return ''
+    return moment(valor).format("HH:mm");
+})
+
 /**sweet alert 2 */
 import VueSweetalert2 from 'vue-sweetalert2';
 import 'sweetalert2/dist/sweetalert2.min.css';
@@ -53,6 +58,7 @@ Vue.use(VueSweetalert2);
 Vue.component('example-component', require('./components/ExampleComponent.vue').default);
 Vue.component('modal-comentario', require('./components/ModalComentario.vue').default);
 Vue.component('modal-factibilidad', require('./components/Modal_Factibilidad.vue').default);
+Vue.component('calendario', require('./vistas/calendario.vue').default);
 
 
 

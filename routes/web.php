@@ -54,6 +54,8 @@ Route::group(['middleware' => ['auth']], function () {
 
         /**============================ TICKETS =================================== */
         Route::resource('tickets','TicketController');
+        Route::get('calendario','TicketController@calendario')->name('tickets.calendario');
+        Route::get('tickets/fecha_evento','TicketController@tickets_fecha_evento');
         /**============================ TICKETS =================================== */
 
         /**============================ RUTAS FERMIN ============================== */

@@ -27,7 +27,9 @@ class TicketController extends Controller
      */
     public function index()
     {
-        //
+        $tickets = Ticket::with(['ticket_origen'])->orderby('id','desc')->get();
+        return view('tickets.lista',['tickets'=>$tickets]);
+        dd($tickets);
     }
 
     /**
@@ -147,5 +149,15 @@ class TicketController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    /**retorna la vista de tickets en un calendario */
+    public function calendario(){
+        return view('tickets.calendario');
+    }
+
+    /**retorna todos los tickets que tengan fecha visita seteada */
+    public function tickets_fecha_evento(){
+        $ticket = Ticket::where();
     }
 }
