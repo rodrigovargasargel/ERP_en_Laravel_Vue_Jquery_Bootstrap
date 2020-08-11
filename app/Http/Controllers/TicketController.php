@@ -150,4 +150,14 @@ class TicketController extends Controller
     {
         //
     }
+
+    /**retorna la vista de tickets en un calendario */
+    public function calendario(){
+        return view('tickets.calendario');
+    }
+
+    /**retorna todos los tickets que tengan fecha visita seteada */
+    public function tickets_fecha_evento(){
+        $ticket = Ticket::where();
+    }
 }
