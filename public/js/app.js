@@ -3963,7 +3963,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       evento_seleccionado: {}
     };
   },
-  mounted: function mounted() {//$('#modal_comentario').modal('show');
+  mounted: function mounted() {
+    //$('#modal_comentario').modal('show');
+    this.cargarTickets();
   },
   methods: {
     clickEvento: function clickEvento(event, e) {
@@ -3990,8 +3992,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             switch (_context.prev = _context.next) {
               case 0:
                 _context.next = 2;
-                return this.axios.get("/tickets/fecha_evento").then(function (res) {
+                return this.axios.get("/eventos/calendario").then(function (res) {
                   _this.tickets = res.data.data;
+                  console.log('tickets', res.data);
                 })["catch"](function (e) {
                   console.log('error', e);
                 });

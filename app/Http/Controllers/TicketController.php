@@ -7,6 +7,7 @@ use App\Models\TicketOrigen;
 use App\Models\TicketTipo;
 use App\Models\TicketArea;
 use App\Models\TicketEstado;
+use App\Models\TicketNivel;
 use App\Models\TicketPrioridad;
 use App\Models\Cliente;
 //use App\Models\Servicio;
@@ -47,6 +48,7 @@ class TicketController extends Controller
         $estaciones = mantenedor_site::all();
         $tecnicos = User::where('tipo_usuario',3)->orderBy('nombre')->get();
         $tickets_estados = TicketEstado::all();
+        $ticket_niveles = TicketNivel::all();
 
         return view('tickets.crear',[
             'origenes'=> $ticket_origen,
@@ -56,7 +58,8 @@ class TicketController extends Controller
             'clientes'=>$clientes,
             'estaciones'=>$estaciones,
             'tecnicos'=>$tecnicos,
-            'estados'=>$tickets_estados
+            'estados'=>$tickets_estados,
+            'niveles'=>$ticket_niveles
         ]);
     }
 
@@ -158,6 +161,16 @@ class TicketController extends Controller
 
     /**retorna todos los tickets que tengan fecha visita seteada */
     public function tickets_fecha_evento(){
-        $ticket = Ticket::where();
+        //dd('algo');
+        $tickets = Ticket::whereNotNull('fecha_visita')->get();
+        //dd($tickets);
+        return response()->json([
+            'data'=>$tickets->toArray()
+        ], 200);
+    }
+
+    public function tickets_calendario(){
+        dd('algo');
+        return view('otro');
     }
 }

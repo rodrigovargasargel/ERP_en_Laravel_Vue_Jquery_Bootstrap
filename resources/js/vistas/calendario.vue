@@ -74,6 +74,7 @@ export default {
     }),
     mounted() {
         //$('#modal_comentario').modal('show');
+        this.cargarTickets();
     },
     methods:{
         clickEvento (event, e) {
@@ -92,11 +93,12 @@ export default {
             console.log('comentando',event);
         },
         async cargarTickets(){
-            await this.axios.get(`/tickets/fecha_evento`).then((res)=>{
+            await this.axios.get(`/eventos/calendario`).then((res)=>{
                 this.tickets = res.data.data;
+                console.log('tickets',res.data);
             }).catch((e)=>{
                 console.log('error',e);
-            })
+            });
         }
     },
     components: { 
