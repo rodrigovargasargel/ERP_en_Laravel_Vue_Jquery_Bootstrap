@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Email Teledata ERP</title>
+  <style type="text/css">
+      body{ font-family: "Times New Roman", Times, serif; }
+      h4{ margin-top: 5px; margin-bottom: 5px; }
+      .titulo{ max-height:50px; width:100%; background-color:green; padding:1em; text-align:center; color:#fff; }
+      .sub-titulo{ color: #263238; }
+      .mensaje{ background-color:#F5F5F5; width:100%; padding:1em; }
+      .parrafo{ color:#424242; }
+      .footer{ background-color:#9E9E9E; max-height:50px; min-height: 50px; padding:1em; color:#ffffff; }
+      .titulo2{ max-height:50px; width:50%; background-color:green; padding:1em; text-align:center; color:#fff; }
+  </style>
+</head>
+<body>
+  <div class="titulo">
+    {{$titulo }}
+  </div>
+  <div class="mensaje">
+    <h4 class="sub-titulo">Ticket N°: <span class="parrafo">{{ $ticket->id }}</span> || Estado: <span class="parrafo">{{ @$ticket->ticket_estado->nombre }}</span></h4>
+    <h4 class="sub-titulo">Fecha Evento: <span class="parrafo">{{ $ticket->fecha_evento }} {{ $ticket->hora_evento }}</span></h4>
+    <h4 class="sub-titulo">Tipo: <span class="parrafo">{{ @$ticket->ticket_tipo->nombre }}</span></h4>
+    <h4 class="sub-titulo">Area: <span class="parrafo">{{ @$ticket->ticket_area->nombre }}</span></h4>
+    <h4 class="sub-titulo">Nivel: <span class="parrafo">{{ @$ticket->ticket_nivel->nombre }}</span></h4>
+    <h4 class="sub-titulo">Cliente: <span class="parrafo">{{ @$ticket->clientes->nombre }}</span></h4>
+    <h4 class="sub-titulo">Servicio: <span class="parrafo">{{ @$ticket->servicios->Codigo }}</span></h4>
+    <h4 class="sub-titulo">Estación: <span class="parrafo">{{ @$ticket->servicios->estaciones->nombre }}</span></h4>
+    <h4 class="sub-titulo">Técnico: <span class="parrafo">{{ @$ticket->tecnico->nombre }}</span></h4>
+    <h4 class="sub-titulo">Descripción: <span class="parrafo">{{ @$ticket->descripcion }}</span></h4>
+
+    @if ( $tipo == 2 )
+      <hr>
+      <div class="titulo2"> Detalle Orden de Trabajo </div>
+      @php($ot = $ticket->ticket_ot)
+      @php($ot = $ot->first())
+      <h4 class="sub-titulo">Trabajos a realizar: </h4>
+
+      @foreach ($ot->ticket_ot_detalle as $fila)
+        <h4 class="sub-titulo">- <span class="parrafo">{{ $fila->nombre }}</span></h4>
+      @endforeach
+
+      <h4 class="sub-titulo">Equipos a utilizar: </h4>
+
+      @foreach ($ot->ticket_ot_equipo as $fila)
+        <h4 class="sub-titulo"> - <span class="parrafo">{{ @$fila->cantidad }} {{ @$fila->equipos->marca->nombre }} {{ @$fila->equipos->modelo->nombre }} </span></h4>
+      @endforeach
+
+    @endif
+
+
+  </div>
+  <div class="footer">
+    E-mail generado de forma automática por el sistema Teledata ERP.
+  </div>
+</body>
+</html>

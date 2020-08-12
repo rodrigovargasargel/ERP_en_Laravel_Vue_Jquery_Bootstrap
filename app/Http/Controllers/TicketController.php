@@ -137,7 +137,8 @@ class TicketController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        
+        TicketAuditoria::grabaAuditoria( 2, $id, "Ticket ".$id." modificado (alguna info adicional importante) ");
     }
 
     /**
