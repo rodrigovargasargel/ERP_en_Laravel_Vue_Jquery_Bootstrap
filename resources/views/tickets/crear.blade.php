@@ -2,6 +2,13 @@
 @section('title')
    Crear Ticket
 @endsection
+@section('scriptshead')
+<style>
+    .hidden{
+        display:none;
+    }
+</style>
+@endsection
 @section('content')
 
 
@@ -83,6 +90,21 @@
                                 </div>
                                 <div class="col-lg-4">
                                     <div class="form-group">
+                                        <label for="">Nivel</label>
+                                        <select name="nivel_id" id="nivel" value="{{old('nivel_id')}}" class="form-control">
+                                            <option value="">Seleccione Nivel</option>
+                                            @foreach ($niveles as $n)
+                                                <option value="{{$n->id}}" {{old('nivel_id')==$n->id?'selected':''}}>{{$n->nombre}}</option>
+                                            @endforeach
+                                        </select>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <div class="form-group">
                                         <label for="">Area</label>
                                         <select name="area_id" value="{{old('area_id')}}" class="form-control">
                                             <option value="">Seleccione Area</option>
@@ -93,9 +115,6 @@
 
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="row">
                                 <div class="col-lg-4">
                                     <div class="form-group">
                                         <label for="">Cliente</label>
@@ -117,6 +136,10 @@
                                         </select>
                                     </div>
                                 </div>
+                            </div>
+
+                            <div class="row">
+                                
                                 <div class="col-lg-4">
                                     <div class="form-group">
                                         <label for="">Prioridad</label>
@@ -128,13 +151,10 @@
                                         </select>
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="row">
                                 <div class="col-lg-4">
                                     <div class="form-group">
                                             <label for="">Técnico</label>
-                                            <select value="{{old('tecnico_id')}}" name="tecnico_id" class="form-control">
+                                            <select value="{{old('tecnico_id')}}" name="tecnico_id" id="select_tecnicos" class="form-control">
                                                 <option value="">Seleccione Técnico</option>
                                                 @foreach ($tecnicos as $t)
                                                     <option value="{{$t->id}}" {{old('tecnico_id')==$t->id?'selected':''}}>{{$t->nombre}}</option>
@@ -144,21 +164,6 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-4">
-                                    <div class="form-group">
-                                        <label for="">Fecha Visita</label>
-                                        <input type="date" class="form-control" name="fecha_visita" value="{{old('fecha_visita')}}">
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div class="form-group">
-                                        <label for="">Hora Visita</label>
-                                        <input type="time" class="form-control" name="hora_visita" value="{{old('hora_visita')}}">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="col-lg-6">
                                     <div class="form-group">
                                             <label for="">Estacion</label>
                                             <select value="{{old('estacion_id')}}" name="estacion_id" class="form-control">
@@ -170,10 +175,26 @@
 
                                     </div>
                                 </div>
-                                <div class="col-lg-6">
+                            </div>
+
+                            <div class="row">
+                                
+                                <div class="col-lg-4 hidden" id="fecha">
+                                    <div class="form-group">
+                                        <label for="">Fecha Visita</label>
+                                        <input type="date" class="form-control" name="fecha_visita" value="{{old('fecha_visita')}}">
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 hidden" id="hora">
+                                    <div class="form-group">
+                                        <label for="">Hora Visita</label>
+                                        <input type="time" class="form-control" name="hora_visita" value="{{old('hora_visita')}}">
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
                                     <div class="form-group">
                                         <label for="">Estado Ticket</label>
-                                        <select name="estado_id" class="form-control" value="{{old('estado_id')}}">
+                                        <select name="estado_id" id="select_estado" class="form-control" value="{{old('estado_id')}}">
                                             <option value="">Seleccione Estado</option>
                                             @foreach ($estados as $e)
                                                 <option value="{{$e->id}}" {{ old('estado_id') == $e->id ? 'selected' : '' }}>{{$e->nombre}}</option>
@@ -182,6 +203,7 @@
                                     </div>
                                 </div>
                             </div>
+
 
                             <div class="row">
                                 
@@ -215,6 +237,11 @@
         @section('mijava')
             <script>
                 $(document).ready(function() {
+
+                    /*marcando por defecto estado creado*/
+                    $("#select_estado option[value='1']").prop('selected', true);
+                    /*marcando por defecto estado creado*/
+
                     var servicios_id = {!! json_encode(old('servicios_id')) !!};
                     var cliente_id = {!! json_encode(old('cliente_id')) !!};
                     if(cliente_id){
@@ -251,6 +278,46 @@
                             }
                         });
                     }
+
+                    $("#nivel").change(function(){
+                        /*cargar tecnicos*/
+                        var id = $(this).children("option:selected").val();
+                        if(id == 3){
+                            $("#fecha").removeClass("hidden");
+                            $("#hora").removeClass("hidden");
+
+                        }else if(id == 1 || id == 2){
+                            $( "#fecha" ).addClass( "hidden" );
+                            $( "#hora" ).addClass( "hidden" );
+
+                        }
+
+                        if(id == 2 || id == 3){
+                            
+                            $.ajax({
+
+                                url: `/usuarios/nivel_usuario/${id}`,
+                                dataType: "JSON",
+                                processData: false,
+                                contentType: false,
+                                success: function (data) {
+                                    console.log('tecnicos: '+data.tecnicos.length);
+                                    $("#select_tecnicos").empty();
+                                    data.tecnicos.forEach(t => {
+                                        $("#select_tecnicos").append(`<option value="${t.id}">${t.nombre}</option>`);
+                                    });
+
+                                },
+                                error: function (data) {
+
+                                    //swal("ERROR", "NO ha seleccionado ningun cliente", "error");
+
+
+                                }
+                            });
+                        }
+                        //alert(id);
+                    });
                     
                     $("#select_cliente").change(function(){
 
