@@ -199,12 +199,15 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/facturacion/rpt_pagos', 'facturaController@rpt_pagos')->name('/facturacion/rpt_pagos');
     Route::post('/facturacion/rpt_pagos_filtro/', 'facturaController@rpt_pagos_filtro')->name('/facturacion/rpt_pagos_filtro');
 
-    Route::get('/facturacion/masiva', 'facturaController@masiva_index')->name('/facturacion/masiva');
-     Route::post('/facturacion/masiva_get/', 'facturaController@masiva_get')->name('/facturacion/masiva_get');
 
     Route::get('/facturacion/deudas', 'deudas2Controller@show')->name('/facturacion/deudas');
-
     Route::post('/facturacion/guardar_nc', 'facturaController@guardar_nc')->name('/facturacion/guardar_nc');
+
+    //*******masiva ******
+    Route::get('/facturacion/masiva', 'facturaController@masiva_index')->name('/facturacion/masiva');
+    Route::post('/facturacion/masiva_get/', 'facturaController@masiva_get')->name('/facturacion/masiva_get');
+    Route::get('/facturacion/facturar_masiva/{servicio}/{cliente}/{modo}', 'facturaController@facturar_masiva')->name('/facturacion/facturar_masiva');
+
 
 
 

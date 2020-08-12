@@ -45,7 +45,6 @@
                         <div class="col-lg-5">
 
                           <li>
-
                             <label> Fecha próxima Facturación:</label> {{$fecha1}}
                           </li>
                             <li>
@@ -90,7 +89,7 @@
                                 </thead>
                                 <tbody>
                                 @if($consulta != "No hay registros")
-                                    @foreach($servicios as $servicio)
+                                    @foreach($servicios as $index=>$servicio)
                                         <?php
                                         $fecha1=Carbon::parse($servicio->FechaUltimoCobro);
                                        // echo $servicio->ultima_factura;
@@ -137,7 +136,7 @@
                                                 {{$servicio->estado_servicios->nombre}}
 
                                             </td>
-                                        <td><input type='checkbox' class='js-switch_3' name='check[]'></td>
+                                        <td><input type='checkbox' class='js-switch_3' name='check[]' id="{{$servicio->Id}}"  contador="{{$servicio->clientes->id}}" onchange="check_factura(this)"></td>
                                         </tr>
 
                                     @endforeach
@@ -155,6 +154,20 @@
         @endsection
         @section('mijava')
             <script>
+
+                function check_factura(e){
+                    var servicio=$(e).attr('id');
+                    var cliente=$(e).attr('contador');
+
+                    //swal('Espere','Se va a generar una vista previa del documento','warning')
+                    $.get("/facturacion/facturar_masiva/"+servicio+"/"+cliente+"/2", function (response) {
+                        //  console.log(response.url);
+                        // console.log(response.arr);
+                       // var win = window.open(response.url, '_blank');
+                        win.focus();
+                        // $(dis).closest('tr').remove();
+                    });
+                }
 
                 $(document).ready(function() {
                     var elems = Array.prototype.slice.call(document.querySelectorAll('.js-switch_3'));
