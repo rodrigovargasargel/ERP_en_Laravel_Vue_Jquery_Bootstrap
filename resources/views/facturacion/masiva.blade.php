@@ -136,7 +136,7 @@
                                                 {{$servicio->estado_servicios->nombre}}
 
                                             </td>
-                                        <td><input type='checkbox' class='js-switch_3' name='check[]' id="{{$servicio->Id}}"  contador="{{$servicio->clientes->id}}" onchange="check_factura(this)"></td>
+                                        <td><div id="factura{{$servicio->Id}}"><input type='checkbox' class='js-switch_3' name='check[]' id="{{$servicio->Id}}"  contador="{{$servicio->clientes->id}}" onchange="check_factura(this)"></div></td>
                                         </tr>
 
                                     @endforeach
@@ -161,10 +161,20 @@
 
                     //swal('Espere','Se va a generar una vista previa del documento','warning')
                     $.get("/facturacion/facturar_masiva/"+servicio+"/"+cliente+"/2", function (response) {
-                        //  console.log(response.url);
+                        if (response.success===true)
+                        {
+                           // swal('OK',response.msg + ' url: '+response.url,'success')
+                            var link='<a href="'+response.url+'" target="_blank"  ><i class="fa fa-file-pdf-o"></i></a>'
+                            $("#factura"+servicio).html(link)
+                        }
+                        else{
+                           // swal('ERROR',response.msg,'error')
+                            $("#factura"+servicio).html(response.msg)
+                        }
+                        // ->json(["success"=>true,'msg'=>$mensaje,'url'=>$FacturaBsale->urlPdf]);
                         // console.log(response.arr);
                        // var win = window.open(response.url, '_blank');
-                        win.focus();
+                      //  win.focus();
                         // $(dis).closest('tr').remove();
                     });
                 }

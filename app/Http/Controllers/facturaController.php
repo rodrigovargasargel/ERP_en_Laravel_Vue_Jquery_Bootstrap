@@ -592,15 +592,33 @@ class facturaController extends Controller
     public function facturar_masiva($servicio, $cliente, $modo){
 
         $rv_estado=0;
-        $nota_venta=nota_de_venta::query()->with('cliente')->with('detalle')->with('hes')->where('id','=',$id)->first();
-        $Cliente=$nota_venta->cliente;
-        $getRegCity=Cliente::query()->with('regiones')->with('ciudades')->where('id','=',$Cliente->id)->first();
+        $servicio=Servicio::query()->with('clientes')->where('id','=',$servicio)->first();
+        //dd($servicio);
+        $Cliente=$servicio->clientes;
+        //dd($Cliente);
+        $getRegCity=Cliente::query()->with('regiones')->with('ciudades')->where('Id','=',$Cliente->id)->first();
 
         $Tipo=$Cliente['tipo_cliente'];
         $ufi = new Uf;
         $UF = $ufi->getValue();
-        $Detalles=$nota_venta;
+        $Detalles=$servicio;
+        //dd($Detalles);
         $FacturaBsale = $this->sendFacturaBsaleFromMasiva($Cliente,$Detalles,$UF,$Tipo,$modo,$getRegCity);
+        $FacturaBsale['urlPdf'] .= '&123456';
+        $urlPdf = $FacturaBsale['urlPdf'];
+       // dd($urlPdf);
+
+        if ($urlPdf != ""){
+            $mensaje="Factura Emitida";
+            return response()
+                ->json(["success"=>true,'msg'=>$mensaje,'url'=>$urlPdf]);
+        }
+        else{
+            $mensaje="Factura Fallida";
+            return response()
+                ->json(["success"=>false,'msg'=>$mensaje ]);
+        }
+        //dd($FacturaBsale);
 
     }
 
@@ -609,6 +627,7 @@ class facturaController extends Controller
         // si se quiere enviar datos de prueba a la api usar el token 2 para pruebas
         $TipoToken = $TipoToken;
         // $run = new Method;
+        //dd($Detalles);
         $token=variables_globales::query()->first();
         if($TipoToken == 1){
 
@@ -677,25 +696,22 @@ class facturaController extends Controller
 
         $details = array();
         $Total = 0;
-
-        foreach($Detalles->detalle as $Detalle){
-
-            $Concepto = $Detalle["concepto"];
-            $Cantidad = $Detalle['cantidad'];
-            $Descuento = $Detalle['fdescuento'];
-            $Valor = $Detalle["valor"];
-            if (($Valor==null)||($Valor=="")) // en caso de que hayan creado nota venta desde el erp antiguo,yo ahora el en precio pongo valorUnit * Q
-                $Valor=$Detalle["precio"];
-
-
-
+        $Detalle="";
+       //foreach$Detalles as $Detalle{
+        $Detalle = $Detalles;
+       // dd($Detalles);
+            $Detalle['tipo_pago_bsale']=15; //20 dias
+            $Concepto = $Detalle["Codigo"];
+            $Cantidad = 1;
+            $Descuento = $Detalle['Descuento'];
+            $Valor = $Detalle["Valor"]*$UF;
 
             $detail = array("netUnitValue" => $Valor, "quantity" => $Cantidad, "taxId" => "[1]", "comment" => $Concepto, "discount" => $Descuento);
 
             array_push($details,$detail);
             $Total += $Valor;
-        }
-        $Detalle = $Detalles;
+        //}
+       // $Detalle = $Detalles;
         if(isset($Detalle['Referencia'])){
             $Referencia = $Detalle['Referencia'];
             if($Referencia){
