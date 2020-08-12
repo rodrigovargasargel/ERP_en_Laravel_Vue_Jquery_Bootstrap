@@ -21,11 +21,34 @@
     {{$titulo }}
   </div>
   <div class="mensaje">
-    <h4 class="sub-titulo">Ticket N°: <span class="parrafo">{{ $ticket->id }}</span> || Estado: <span class="parrafo">{{ @$ticket->ticket_estado->nombre }}</span></h4>
-    <h4 class="sub-titulo">Fecha Evento: <span class="parrafo">{{ $ticket->fecha_evento }} {{ $ticket->hora_evento }}</span></h4>
-    <h4 class="sub-titulo">Tipo: <span class="parrafo">{{ @$ticket->ticket_tipo->nombre }}</span></h4>
-    <h4 class="sub-titulo">Area: <span class="parrafo">{{ @$ticket->ticket_area->nombre }}</span></h4>
-    <h4 class="sub-titulo">Nivel: <span class="parrafo">{{ @$ticket->ticket_nivel->nombre }}</span></h4>
+    <h4 class="sub-titulo">Ticket N°: 
+      <span class="parrafo">{{ $ticket->id }}</span> 
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |  &nbsp; &nbsp; &nbsp; 
+      Estado: 
+      <span class="parrafo">{{ @$ticket->ticket_estado->nombre }}</span>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|  &nbsp; &nbsp; &nbsp;
+      Prioridad: 
+      <span class="parrafo">{{ @$ticket->prioridad_id}}</span>
+    </h4>
+    <h4 class="sub-titulo">Fecha Evento: 
+      <span class="parrafo">{{ $ticket->fecha_evento }} {{ $ticket->hora_evento }}</span>
+      &nbsp;&nbsp;&nbsp;&nbsp; |  &nbsp; &nbsp; &nbsp;
+      Fecha Visita:
+      <span class="parrafo">{{ $ticket->fecha_visita }} {{ $ticket->hora_visita }}</span>
+    </h4>
+    <h4 class="sub-titulo">Origen:
+      <span class="parrafo">{{ @$ticket->ticket_origen->nombre }}</span>
+      &nbsp;&nbsp;&nbsp;&nbsp; |  &nbsp; &nbsp; &nbsp;
+      Tipo:
+      <span class="parrafo">{{ @$ticket->ticket_tipo->nombre }}</span>
+
+    </h4>
+    <h4 class="sub-titulo">Area: 
+      <span class="parrafo">{{ @$ticket->ticket_area->nombre }}</span>
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |  &nbsp; &nbsp; &nbsp;
+      Nivel: <span class="parrafo">{{ @$ticket->ticket_nivel->nombre }}</span>
+
+    </h4>
     <h4 class="sub-titulo">Cliente: <span class="parrafo">{{ @$ticket->clientes->nombre }}</span></h4>
     <h4 class="sub-titulo">Servicio: <span class="parrafo">{{ @$ticket->servicios->Codigo }}</span></h4>
     <h4 class="sub-titulo">Estación: <span class="parrafo">{{ @$ticket->servicios->estaciones->nombre }}</span></h4>
@@ -40,13 +63,13 @@
       <h4 class="sub-titulo">Trabajos a realizar: </h4>
 
       @foreach ($ot->ticket_ot_detalle as $fila)
-        <h4 class="sub-titulo">- <span class="parrafo">{{ $fila->nombre }}</span></h4>
+        <h4 class="sub-titulo"> - {{ $fila->nombre }} </h4>
       @endforeach
 
       <h4 class="sub-titulo">Equipos a utilizar: </h4>
 
       @foreach ($ot->ticket_ot_equipo as $fila)
-        <h4 class="sub-titulo"> - <span class="parrafo">{{ @$fila->cantidad }} {{ @$fila->equipos->marca->nombre }} {{ @$fila->equipos->modelo->nombre }} </span></h4>
+        <h4 class="sub-titulo"> - {{ @$fila->cantidad }} {{ @$fila->equipos->marca->nombre }} {{ @$fila->equipos->modelo->nombre }} </h4>
       @endforeach
 
     @endif

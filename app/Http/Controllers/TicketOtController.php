@@ -153,7 +153,7 @@ class TicketOtController extends Controller
 
         $msge_email = 'OT registrada correctamente.';
         if (isset($ticket->tecnico_id)){
-            $cc = 'jdanielalv@gmail.com';
+            $cc = 'rvargas@teledata.cl';
             $usuarios = User::select('email')->where('id', $ticket->tecnico_id)->get();
             Mail::to($usuarios)
             ->cc($cc)
