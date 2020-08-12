@@ -93,10 +93,10 @@ class facturaController extends Controller
         // $FechaUfApi = $run->fechaApiSbif($FechaUF);
         $FechaFacturacion = explode('/', $FechaUF);
         $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
-        $UF = $UfClass->getValue($FechaFacturacion);
-        //$UF = $UfClass->getValue(date('Y/m/d'));
+       // $UF = $UfClass->getValue($FechaFacturacion);
+       $UF = $UfClass->getValue(date('Y/m/d'));
         $tipo_facturacion=mantenedor_tipo_factura::query()->get();
-        $servicios=Servicio::query()->with('clientes')->with('tipo_servicios')->with('tipo_facturas')->with('estado_servicios')->with('servicios')->where('TipoFactura','=',$request->tipo_factura)->where(function($q) {
+        $servicios=Servicio::query()->with('clientes')->with('tipo_servicios')->with('tipo_facturas')->with('estado_servicios')->with('servicios')->with('ultima_factura')->where('TipoFactura','=',$request->tipo_factura)->where(function($q) {
             $q->where('EstatusServicio', 1)
                 ->orWhere('EstatusServicio', 3)
                 ->orWhere('EstatusServicio', 5);

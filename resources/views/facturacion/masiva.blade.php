@@ -93,6 +93,8 @@
                                     @foreach($servicios as $servicio)
                                         <?php
                                         $fecha1=Carbon::parse($servicio->FechaUltimoCobro);
+                                       // echo $servicio->ultima_factura;
+                                       // $fecha1=Carbon::parse($servicio->ultima_factura->FechaFacturacion);
                                         $fecha1=$fecha1->format('d-m-Y');
 
                                         ?>
@@ -105,7 +107,7 @@
                                            @endif
                                        </td>
                                             <td>
-                                                {{$servicio->Codigo}} {{$servicio->Descripcion}} {{$servicio->Comentario}}
+                                                {{$servicio->Codigo}} {{$servicio->Descripcion}} {{$servicio->Conexion}}  {{$servicio->Comentario}}
                                             </td>
                                             <td>{{$fecha1}}</td>
                                         <td align="right">{{$servicio->Valor}}</td>

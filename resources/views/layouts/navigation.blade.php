@@ -80,9 +80,9 @@
                         @if (@Auth::user()->tipo_usuario !=4)
                             <li>
 
-                            <!--<li>
+                            <li>
             <a href="{{ url('/facturacion/masiva') }}"><i class="fa fa-dollar text-info"> </i> </i><span class="nav-label text-info">Facturación Masiva  </span> </a>
-        </li>-->
+        </li>
                             <li>
                                 <a href="{{ url('/facturacion/deudas') }}" onclick="$('#toggleSpinners').click();"><i class="fa fa-bell"> </i>Cobranzas <span class="nav-label"></span> </a>
                             </li>
