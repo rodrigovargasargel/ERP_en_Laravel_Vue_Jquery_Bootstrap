@@ -243,6 +243,19 @@
                     $("#select_estado option[value='1']").prop('selected', true);
                     /*marcando por defecto estado creado*/
 
+                    /*nivel 3*/
+                    var nivel_id = {!! json_encode($ticket->nivel_id) !!};
+                    //console.log('nivel',nivel_id);
+                    if(nivel_id == 3){
+                            $("#fecha").removeClass("hidden");
+                            $("#hora").removeClass("hidden");
+
+                    }else if(nivel_id == 1 || nivel_id == 2){
+                            $( "#fecha" ).addClass( "hidden" );
+                            $( "#hora" ).addClass( "hidden" );
+
+                    }
+
                     var servicios_id = {!! json_encode($ticket->servicios_id) !!};
                     var cliente_id = {!! json_encode($ticket->cliente_id) !!};
                     if(cliente_id){

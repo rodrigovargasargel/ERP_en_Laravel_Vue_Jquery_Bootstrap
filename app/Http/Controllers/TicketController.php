@@ -202,7 +202,7 @@ class TicketController extends Controller
                 $modificaciones.= ", origen_id";
             }
             if($ticket->tipo_id != $inputs['tipo_id']){
-                $ticket->tipo_id != $inputs['tipo_id'];
+                $ticket->tipo_id = $inputs['tipo_id'];
                 $modificaciones.= ", tipo_id";
             }
             if($ticket->nivel_id != $inputs['nivel_id']){
@@ -257,6 +257,7 @@ class TicketController extends Controller
                 'tickets_id'=> $ticket->id,
                 'usuarios_id'=>Auth::user()->id
             ]);
+            $ticket->save();
             return redirect()->route('tickets.index');
         } catch (\Throwable $th) {
             return redirect()->back()->withErrors($th->getMessage())->withInput();
