@@ -82,14 +82,16 @@ class TicketController extends Controller
             'origen_id.required'=>'El Origen es obligatorio',
             'tipo_id.required'=>'El Tipo es obligatorio',
             'area_id.required'=>'El Area es obligatoria',
-            'estado_id.required'=>'El Estado es obligatorio'
+            'estado_id.required'=>'El Estado es obligatorio',
+            'descripcion.required'=>'La Descripción es obligatoria'
 
         ];
         $validator = Validator::make($request->all(), [
             'origen_id' => 'required',
             'tipo_id' => 'required',
             'area_id' => 'required',
-            'estado_id' => 'required'
+            'estado_id' => 'required',
+            'descripcion'=>'required'
 
         ],$mensajes);
 
@@ -151,7 +153,34 @@ class TicketController extends Controller
      */
     public function edit($id)
     {
-        //
+        $ticket_origen = TicketOrigen::all();
+        $ticket_tipo = TicketTipo::all();
+        $ticket_area = TicketArea::all();
+        $ticket_prioridad = TicketPrioridad::all();
+        $clientes = Cliente::all();
+        $estaciones = mantenedor_site::all();
+        $tecnicos = [];
+        $tickets_estados = TicketEstado::all();
+        $ticket_niveles = TicketNivel::all();
+        $ticket = Ticket::find($id);
+        
+        if($ticket->nivel_id == 2 || $ticket->nivel_id == 3){
+            $tecnicos = User::where('tipo_usuario',$ticket->nivel_id)->orderBy('nombre')->get();
+        }
+
+        return view('tickets.editar',[
+            'origenes'=> $ticket_origen,
+            'tipos'=>$ticket_tipo,
+            'areas'=>$ticket_area,
+            'prioridades'=>$ticket_prioridad,
+            'clientes'=>$clientes,
+            'estaciones'=>$estaciones,
+            'tecnicos'=>$tecnicos,
+            'estados'=>$tickets_estados,
+            'niveles'=>$ticket_niveles,
+            'ticket'=>$ticket
+        ]);
+        
     }
 
     /**
@@ -163,8 +192,100 @@ class TicketController extends Controller
      */
     public function update(Request $request, $id)
     {
-        
-        TicketAuditoria::grabaAuditoria( 2, $id, "Ticket ".$id." modificado (alguna info adicional importante) ");
+        $inputs = $request->all();
+        //$inputs['usuarios_id'] = Auth::user()->id;
+        //dd($inputs);
+        $mensajes = [
+            'origen_id.required'=>'El Origen es obligatorio',
+            'tipo_id.required'=>'El Tipo es obligatorio',
+            'area_id.required'=>'El Area es obligatoria',
+            'estado_id.required'=>'El Estado es obligatorio',
+            'descripcion.required'=>'La Descripción es obligatoria'
+
+        ];
+        $validator = Validator::make($request->all(), [
+            'origen_id' => 'required',
+            'tipo_id' => 'required',
+            'area_id' => 'required',
+            'estado_id' => 'required',
+            'descripcion'=>'required'
+
+        ],$mensajes);
+
+        if ($validator->fails()) {
+            //return redirect('/tickets/create')->withInput()->withErrors($validator);
+            return redirect()->back()->withInput()->withErrors($validator);
+        }
+
+        try {
+            $ticket = Ticket::find($id);
+            $modificaciones = " ";
+            if($ticket->origen_id != $inputs['origen_id']){
+                $ticket->origen_id = $inputs['origen_id'];
+                $modificaciones.= ", origen_id";
+            }
+            if($ticket->tipo_id != $inputs['tipo_id']){
+                $ticket->tipo_id = $inputs['tipo_id'];
+                $modificaciones.= ", tipo_id";
+            }
+            if($ticket->nivel_id != $inputs['nivel_id']){
+                $ticket->nivel_id = $inputs['nivel_id'];
+                $modificaciones.= ", nivel_id";
+            }
+            if($ticket->area_id != $inputs['area_id']){
+                $ticket->area_id = $inputs['area_id'];
+                $modificaciones.= ", area_id";
+            }
+            if($ticket->cliente_id != $inputs['cliente_id']){
+                $ticket->cliente_id = $inputs['cliente_id'];
+                $modificaciones.= ", cliente_id";
+
+            }
+            if($ticket->servicios_id != $inputs['servicios_id']){
+                $ticket->servicios_id = $inputs['servicios_id'];
+                $modificaciones.= ", servicios_id";
+
+            }
+            if($ticket->prioridad_id != $inputs['prioridad_id']){
+                $ticket->prioridad_id = $inputs['prioridad_id'];
+                $modificaciones.= ", prioridad_id";
+            }
+            if($ticket->tecnico_id != $inputs['tecnico_id']){
+                $ticket->tecnico_id = $inputs['tecnico_id'];
+                $modificaciones.= ", tecnico_id";
+            }
+            if($ticket->estacion_id != $inputs['estacion_id']){
+                $ticket->estacion_id = $inputs['estacion_id'];
+                $modificaciones.= ", estacion_id";
+            }
+            if($ticket->fecha_visita != $inputs['fecha_visita']){
+                $ticket->fecha_visita = $inputs['fecha_visita'];
+                $modificaciones.= ", fecha_visita";
+            }
+            if($ticket->hora_visita != $inputs['hora_visita']){
+                $ticket->hora_visita = $inputs['hora_visita'];
+                $modificaciones.= ", hora_visita";
+            }
+            if($ticket->estado_id != $inputs['estado_id']){
+                $ticket->estado_id = $inputs['estado_id'];
+                $modificaciones.= ", estado_id";
+            }
+            if($ticket->descripcion != $inputs['descripcion']){
+                $ticket->descripcion = $inputs['descripcion'];
+                $modificaciones.= ", descripcion";
+            }
+            $ticket_auditoria = TicketAuditoria::create([
+                'comentario'=>'El usuario con id '.Auth::user()->id.' ha editado el Ticket con id '.$ticket->id.' en los campos'.$modificaciones,
+                'evento_id'=>2,
+                'tickets_id'=> $ticket->id,
+                'usuarios_id'=>Auth::user()->id
+            ]);
+            $ticket->save();
+            TicketAuditoria::grabaAuditoria( 2, $id, "Ticket ".$id." modificado (alguna info adicional importante) ");
+            return redirect()->route('tickets.index');
+        } catch (\Throwable $th) {
+            return redirect()->back()->withErrors($th->getMessage())->withInput();
+        }
     }
 
     /**
