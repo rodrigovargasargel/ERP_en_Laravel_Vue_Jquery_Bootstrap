@@ -42,6 +42,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/ots/crear/{ticket}', 'TicketOtController@create_from_ticket')->name('ots.crear');
         Route::get('/ots/trabajos/{id}', 'TicketOtController@trabajos')->name('ots.trabajos');
         Route::get('/ots/equipos/{id}', 'TicketOtController@equipos')->name('ots.equipos');
+        Route::get('/ots/comentarios/{id}', 'TicketOtController@comentarios')->name('ots.comentarios');
         
         /**============================ RUTAS FERMIN ============================== */
         Route::resource('contacto_factibilidad', 'Contacto_FactibilidadController');
