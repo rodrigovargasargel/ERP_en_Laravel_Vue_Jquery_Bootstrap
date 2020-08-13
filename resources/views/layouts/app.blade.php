@@ -30,7 +30,7 @@
 
 
     <link rel="stylesheet" href="{!! asset('css/vendor.css') !!}" />
-    {{-- <link rel="stylesheet" href="{!! asset('css/app.css') !!}" /> --}}
+    <link rel="stylesheet" href="{!! asset('css/plugins/textSpinners/spinners.css') !!}">
     <link href="{!! asset('css/animate.css') !!}" rel="stylesheet">
     <link href="{!! asset('css/style.css') !!}" rel="stylesheet">
 
@@ -126,6 +126,7 @@
   <script src="{!! asset('js/plugins/switchery/switchery.js') !!}"></script>
 
   <script src="{!! asset('js/plugins/select2/select2.full.min.js') !!}"></script>
+
 
 
 

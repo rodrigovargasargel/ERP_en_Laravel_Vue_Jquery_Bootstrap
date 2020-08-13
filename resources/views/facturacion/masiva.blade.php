@@ -50,6 +50,7 @@
                             <li>
                                 <label> Valor  UF para entonces: </label> ${{number_format($ufr,0,',','.')}}
                             </li>
+                            
 
 
                         </div>
@@ -136,7 +137,7 @@
                                                 {{$servicio->estado_servicios->nombre}}
 
                                             </td>
-                                        <td><div id="factura{{$servicio->Id}}"><input type='checkbox' class='js-switch_3' name='check[]' id="{{$servicio->Id}}"  contador="{{$servicio->clientes->id}}" onchange="check_factura(this)"></div></td>
+                                        <td><div id="factura{{$servicio->Id}}"><input type='checkbox' class='js-switch_3' name='check[]' id="{{$servicio->Id}}"  contador="{{$servicio->Rut}}" onchange="check_factura(this)"></div></td>
                                         </tr>
 
                                     @endforeach
@@ -156,9 +157,12 @@
             <script>
 
                 function check_factura(e){
+                var html='<span class="text-muted loading circle fa-2x"></span>';
+
+
                     var servicio=$(e).attr('id');
                     var cliente=$(e).attr('contador');
-
+                    $("#factura"+servicio).html(html);
                     //swal('Espere','Se va a generar una vista previa del documento','warning')
                     $.get("/facturacion/facturar_masiva/"+servicio+"/"+cliente+"/2", function (response) {
                         if (response.success===true)
@@ -171,10 +175,10 @@
                            // swal('ERROR',response.msg,'error')
                             $("#factura"+servicio).html(response.msg)
                         }
-                        // ->json(["success"=>true,'msg'=>$mensaje,'url'=>$FacturaBsale->urlPdf]);
-                        // console.log(response.arr);
-                       // var win = window.open(response.url, '_blank');
-                      //  win.focus();
+                            // ->json(["success"=>true,'msg'=>$mensaje,'url'=>$FacturaBsale->urlPdf]);
+                            // console.log(response.arr);
+                           // var win = window.open(response.url, '_blank');
+                          //  win.focus();
                         // $(dis).closest('tr').remove();
                     });
                 }
