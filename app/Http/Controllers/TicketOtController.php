@@ -13,6 +13,8 @@ use App\Models\TicketEstado;
 use App\Models\TicketOtEquipo;
 use App\Models\TicketOtDetalle;
 use App\Models\TicketAuditoria;
+use App\Models\TicketComentario;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -339,4 +341,15 @@ class TicketOtController extends Controller
                         return @$t->equipos->marca->nombre." " .@$t->equipos->modelo->nombre;
                 })->make(true);
     }
+
+    public function comentarios($id)
+    {
+        $comentarios = TicketComentario::with('usuario')->select('usuarios_id', 'comentario', 'fecha')->where('tickets_id', $id)->orderByDesc('fecha')->get();
+        return DataTables::of($comentarios)->editColumn('fecha', function ($t) {
+                        return @date("d-m-Y H:i", @strtotime($t->fecha));
+                })->editColumn('usuarios_id', function ($t) {
+                        return @$t->usuario->nombre;
+                })->make(true);
+    }
+
 }
