@@ -10,8 +10,8 @@
     "require": {
         "php": "^7.2",
         "askedio/laravel-soft-cascade": "^6.0",
-
         "aws/aws-sdk-php": "^3.134",
+        "barryvdh/laravel-dompdf": "^0.8.6",
         "box/spout": "^3.1",
         "fideloper/proxy": "^4.0",
         "laravel/framework": "^6.0",

@@ -18,6 +18,9 @@ use App\Models\Ticket;
 use App\Models\TicketAuditoria;
 use Auth;
 
+use App\Mail\EmailAsignaTicket;
+use Illuminate\Support\Facades\Mail;
+
 use Validator;
 class TicketController extends Controller
 {
@@ -30,7 +33,7 @@ class TicketController extends Controller
     {
         $tickets = Ticket::with(['ticket_origen'])->orderby('id','desc')->get();
         return view('tickets.lista',['tickets'=>$tickets]);
-        dd($tickets);
+
     }
 
     /**
@@ -103,7 +106,27 @@ class TicketController extends Controller
                 'tickets_id'=> $ticket->id,
                 'usuarios_id'=>Auth::user()->id
             ]);
-            return redirect()->back()->withInput(array('msg' => 'Ticket Creado Correctamente'));
+
+            // SI EL TICKET ESCALA A NIVEL SUPERIOR SE ENVIA TICKET
+            //PARA DESACTIVAR ENVIO DE EMAIL PONER variable $envio EN FALSO
+            $ticket->nivel_id = 2;
+            $envio = false;
+            $msge_email = 'Ticket Creado Correctamente';
+            if ( $envio && isset($ticket->nivel_id) && (($ticket->nivel_id) > 1 ) && isset($ticket->tecnico_id)){
+                $cc = 'rvargas@teledata.cl';
+                $usuarios = User::select('email')->where('id', $ticket->tecnico_id)->get();
+                Mail::to($usuarios)
+                ->cc($cc)
+                ->send(new EmailAsignaTicket($ticket, 1));  // el 1 es para tickets ... el 2 es cuando tiene OT
+                if (Mail::failures()) {
+                    $msge_email = " Ticket registrado correctamente, pero hubo error al enviar emails a persona asignada ... ";
+                } else {
+                    $emilio = $usuarios->first();
+                    $msge_email = 'Ticket registrado correctamente. E-mail enviado a '.$emilio->email;
+                }
+            }
+
+            return redirect()->back()->withInput(array('msg' => $msge_email));
         } catch (\Throwable $th) {
             return redirect()->back()->withErrors($th->getMessage())->withInput();
         }
@@ -140,7 +163,8 @@ class TicketController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        
+        TicketAuditoria::grabaAuditoria( 2, $id, "Ticket ".$id." modificado (alguna info adicional importante) ");
     }
 
     /**
