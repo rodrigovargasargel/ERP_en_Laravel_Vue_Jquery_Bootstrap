@@ -26,7 +26,7 @@ Route::group(['middleware' => ['auth']], function () {
 
     Route::get('/','HomeController@index' )->name('home');
 
-// RUTAS PARA CLIENTES
+        // RUTAS PARA CLIENTES, SERVICIOS y OTS
 
         Route::resources([
             'clientes'      => 'ClienteController',
@@ -34,8 +34,14 @@ Route::group(['middleware' => ['auth']], function () {
             'contactos'     => 'ContactoController',
             'servicios'     => 'ServicioController',
             'planes'        => 'PlanController',
-            'correos'       => 'MotivoCorreoController'
+            'correos'       => 'MotivoCorreoController',
+            'ots'           => 'TicketOtController'
         ]);
+        
+        Route::get('/ots_tickets', 'TicketOtController@tickets')->name('ots.tickets');
+        Route::get('/ots/crear/{ticket}', 'TicketOtController@create_from_ticket')->name('ots.crear');
+        Route::get('/ots/trabajos/{id}', 'TicketOtController@trabajos')->name('ots.trabajos');
+        Route::get('/ots/equipos/{id}', 'TicketOtController@equipos')->name('ots.equipos');
         
         /**============================ RUTAS FERMIN ============================== */
         Route::resource('contacto_factibilidad', 'Contacto_FactibilidadController');
@@ -222,6 +228,7 @@ Route::group(['middleware' => ['auth']], function () {
        Route::get('/contacto_factibilidades/{id}/comentarios','Contacto_FactibilidadController@comentarios');
        Route::get('/contacto_factibilidades/excel/{desde}/{hasta}','Contacto_FactibilidadController@excel');
        /**=========== Rutas Fermin ============ */
+
 
 
 });

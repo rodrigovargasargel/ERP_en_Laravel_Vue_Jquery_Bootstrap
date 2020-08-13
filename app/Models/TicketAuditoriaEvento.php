@@ -13,4 +13,5 @@ class TicketAuditoriaEvento extends Model
     {
         return $this->hasMany(TicketAuditoria::class, 'evento_id', 'id');
     }
+
 }

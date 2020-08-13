@@ -31,6 +31,10 @@ class mantenedor_site extends Model
     {
         return $this->belongsTo(User::class, 'personal_id', 'id');
     }
+    public function servicios()
+    {
+        return $this->hasMany(App\Models\Servicio::class, 'EstacionFinal', 'id');
+    }
 
 }
 
