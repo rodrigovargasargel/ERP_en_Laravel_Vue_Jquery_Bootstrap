@@ -103,7 +103,7 @@ class TicketController extends Controller
         try {
             $ticket = Ticket::create($inputs);
             $ticket_auditoria = TicketAuditoria::create([
-                'comentario'=>'El usuario con id '.$ticket->usuarios_id.' ha Creado el Ticket con id '.$ticket->id,
+                'comentario'=>'El usuario '.Auth::user()->nombre.' ha Creado el Ticket con id '.$ticket->id,
                 'evento_id'=>1,
                 'tickets_id'=> $ticket->id,
                 'usuarios_id'=>Auth::user()->id
@@ -275,7 +275,7 @@ class TicketController extends Controller
                 $modificaciones.= ", descripcion";
             }
             $ticket_auditoria = TicketAuditoria::create([
-                'comentario'=>'El usuario con id '.Auth::user()->id.' ha editado el Ticket con id '.$ticket->id.' en los campos'.$modificaciones,
+                'comentario'=>'El usuario '.Auth::user()->nombre.' ha editado el Ticket con id '.$ticket->id.' en los campos'.$modificaciones,
                 'evento_id'=>2,
                 'tickets_id'=> $ticket->id,
                 'usuarios_id'=>Auth::user()->id
@@ -304,10 +304,12 @@ class TicketController extends Controller
         return view('tickets.calendario');
     }
 
-    /**retorna todos los tickets que tengan fecha visita seteada */
+    /**retorna todos los tickets de nivel 3 */
     public function tickets_fecha_evento(){
         //dd('algo');
-        $tickets = Ticket::whereNotNull('fecha_visita')->get();
+        $tickets = Ticket::with(['clientes','servicios','ticket_estado'])
+                        ->where('nivel_id',3)
+                        ->get();
         //dd($tickets);
         return response()->json([
             'data'=>$tickets->toArray()
