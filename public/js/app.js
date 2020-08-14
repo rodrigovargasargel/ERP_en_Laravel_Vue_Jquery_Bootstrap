@@ -3941,6 +3941,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
 
 
 
@@ -3960,6 +3964,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         cliente: 'Pedro Pérez'
       }],
       tickets: [],
+      eventos: [{
+        start: '2020-08-13 15:00',
+        end: '2020-08-13 17:00'
+      }],
       evento_seleccionado: {}
     };
   },
@@ -3994,6 +4002,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context.next = 2;
                 return this.axios.get("/eventos/calendario").then(function (res) {
                   _this.tickets = res.data.data;
+
+                  _this.formatearEventos();
+
                   console.log('tickets', res.data);
                 })["catch"](function (e) {
                   console.log('error', e);
@@ -4012,6 +4023,45 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }
 
       return cargarTickets;
+    }(),
+    formatearEventos: function () {
+      var _formatearEventos = _asyncToGenerator(
+      /*#__PURE__*/
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var _this2 = this;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                this.eventos = [];
+                _context2.next = 3;
+                return this.tickets.forEach(function (ticket) {
+                  _this2.eventos.push({
+                    cliente: ticket.clientes ? ticket.clientes.nombre : null,
+                    start: _this2.moment("".concat(ticket.fecha_visita, " ").concat(ticket.hora_visita)).format('YYYY-MM-DD HH:mm'),
+                    end: _this2.moment("".concat(ticket.fecha_visita, " ").concat(ticket.hora_visita)).add(1, 'hours').format('YYYY-MM-DD HH:mm'),
+                    "class": 'ticket',
+                    content: "<i class=\"glyphicon glyphicon-eye-open\" style=\"cursor:pointer;color:#fff;\" onclick=\"comentar(".concat(ticket.id, ")\"></i>")
+                  });
+                });
+
+              case 3:
+                console.log('eventos', this.eventos);
+
+              case 4:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, this);
+      }));
+
+      function formatearEventos() {
+        return _formatearEventos.apply(this, arguments);
+      }
+
+      return formatearEventos;
     }()
   },
   components: {
@@ -8630,7 +8680,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\nbody, html {\n    font-family: Roboto,Helvetica,Arial,sans-serif;\n}\n.vuecal__now-line {display: none}\n.vuecal__event.visita {background-color: #FFAB91;border: 1px solid rgb(235, 82, 82);color: #fff;}\n.vuecal__title-bar {\n        background-color:#2196F3;\n        color:#fff;\n}\n.vuecal__menu {\n        background-color: #1E88E5;\n        color:#fff;\n}\n.vuecal__cell-events-count {\n        margin-top: 3px;\n        height: 24px;\n        width: 24px;\n        line-height: 24px;\n        color: #fff;\n        background-color: #1a73e8;\n        border-radius: 50%;\n}\n.vuecal__cell--selected {\n        background-color: #ECEFF1;\n}\n.vuecal__cell--today{\n        background-color: #E3F2FD;\n}\n.sombra{\n        border-radius: 8px;\n        box-shadow: 0 24px 38px 3px rgba(0,0,0,0.14),0 9px 46px 8px rgba(0,0,0,0.12),0 11px 15px -7px rgba(0,0,0,0.2);\n}\n.modal-backdrop {\n   background-color: rgba(250, 250, 250, 0.1);\n}\n.ancho{\n    width: 400px;\n}\n", ""]);
+exports.push([module.i, "\nbody, html {\n    font-family: Roboto,Helvetica,Arial,sans-serif;\n}\n.vuecal__now-line {display: none}\n.vuecal__event.visita {background-color: #FFAB91;border: 1px solid rgb(235, 82, 82);color: #fff;}\n.vuecal__event.ticket{\n        background-color: #81C784;\n        border: 1px solid #66BB6A;\n        border-radius: 5px;\n        color: #000;\n}\n.vuecal__title-bar {\n        background-color:#2196F3;\n        color:#fff;\n}\n.vuecal__menu {\n        background-color: #1E88E5;\n        color:#fff;\n}\n.vuecal__cell-events-count {\n        margin-top: 3px;\n        height: 24px;\n        width: 24px;\n        line-height: 24px;\n        color: #fff;\n        background-color: #1a73e8;\n        border-radius: 50%;\n}\n.vuecal__cell--selected {\n        background-color: #ECEFF1;\n}\n.vuecal__cell--today{\n        background-color: #E3F2FD;\n}\n.sombra{\n        border-radius: 8px;\n        box-shadow: 0 24px 38px 3px rgba(0,0,0,0.14),0 9px 46px 8px rgba(0,0,0,0.12),0 11px 15px -7px rgba(0,0,0,0.2);\n}\n.modal-backdrop {\n   background-color: rgba(250, 250, 250, 0.1);\n}\n.ancho{\n    width: 400px;\n}\n\n/**estilos modal */\n.modal-content {\n    background-color: #F5F5F5;\n    border: 1px solid rgba(6, 6, 6, 0.15);\n    width: 700px;\n}\n.modal-dialog{\n       margin:0 auto;\n       display:table;\n       position: absolute;\n       left: 0;\n       right:0;\n       top: 10%; \n       /*border: 1px solid rgba(6, 6, 6, 0.15);*/\n       transform:translateY(-50%);\n}\ntextarea.form-control {\n    height: auto;\n    border-radius: 10px;\n    resize: none;\n}\n\n/**pantallas menores a 1080px */\n@media screen and (max-height: 1080px) {\n.calendario {\n    height: 800px;\n}\n}\n@media screen and (max-height: 768px) {\n.calendario {\n    height: 500px;\n}\n}\n", ""]);
 
 // exports
 
@@ -79266,7 +79316,7 @@ var __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;var _typeof="fun
 /*! no static exports found */
 /***/ (function(module, exports) {
 
-(("undefined"!==typeof self?self:this)["webpackJsonpvuecal"]=("undefined"!==typeof self?self:this)["webpackJsonpvuecal"]||[]).push([[9],{3541:function(e){e.exports=JSON.parse('{"weekDays":["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],"months":["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],"years":"Años","year":"Año","month":"Mes","week":"Semana","day":"Día","today":"Hoy","noEvent":"No hay evento","allDay":"Todo el día","deleteEvent":"Borrar","createEvent":"Crear un evento","dateFormat":"dddd D MMMM YYYY"}')}}]);
+(("undefined"!==typeof self?self:this)["webpackJsonpvuecal"]=("undefined"!==typeof self?self:this)["webpackJsonpvuecal"]||[]).push([[9],{3541:function(e){e.exports=JSON.parse('{"weekDays":["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],"months":["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],"years":"Años","year":"Año","month":"Mes","week":"Semana","day":"Día","today":"Hoy","noEvent":"No hay eventos","allDay":"Todo el día","deleteEvent":"Borrar","createEvent":"Crear un evento","dateFormat":"dddd D MMMM YYYY"}')}}]);
 
 /***/ }),
 
@@ -91222,11 +91272,15 @@ var render = function() {
     "div",
     [
       _c("vue-cal", {
-        staticStyle: { height: "100%" },
+        staticClass: "calendario",
         attrs: {
           "on-event-click": _vm.clickEvento,
-          events: _vm.events,
-          locale: "es"
+          events: _vm.eventos,
+          locale: "es",
+          "time-from": 8 * 60,
+          "time-to": 19.5 * 60,
+          "time-step": 30,
+          "disable-views": ["years", "year"]
         },
         on: {
           "cell-dblclick": function($event) {

@@ -1,11 +1,15 @@
 <template>
     <div>
-        <vue-cal 
-        style="height: 100%" 
+        <vue-cal
+        class="calendario"
         :on-event-click="clickEvento"
         @cell-dblclick="crearTicket($event)"
-        :events="events"
+        :events="eventos"
         locale="es"
+        :time-from="8 * 60" 
+        :time-to="19.5 * 60"
+        :time-step="30"
+        :disable-views="['years', 'year']" 
         />
         
 
@@ -70,6 +74,10 @@ export default {
             },
         ],
         tickets:[],
+        eventos:[{
+            start:'2020-08-13 15:00',
+            end: '2020-08-13 17:00'
+        }],
         evento_seleccionado:{}
     }),
     mounted() {
@@ -95,10 +103,25 @@ export default {
         async cargarTickets(){
             await this.axios.get(`/eventos/calendario`).then((res)=>{
                 this.tickets = res.data.data;
+                this.formatearEventos();
                 console.log('tickets',res.data);
             }).catch((e)=>{
                 console.log('error',e);
             });
+        },
+
+        async formatearEventos(){
+            this.eventos = [];
+            await this.tickets.forEach(ticket => {
+                this.eventos.push({
+                    cliente:ticket.clientes?ticket.clientes.nombre:null,
+                    start:this.moment(`${ticket.fecha_visita} ${ticket.hora_visita}`).format('YYYY-MM-DD HH:mm'),
+                    end:this.moment(`${ticket.fecha_visita} ${ticket.hora_visita}`).add(1,'hours').format('YYYY-MM-DD HH:mm'),
+                    class:'ticket',
+                    content: `<i class="glyphicon glyphicon-eye-open" style="cursor:pointer;color:#fff;" onclick="comentar(${ticket.id})"></i>`,
+                })
+            });
+            console.log('eventos',this.eventos);
         }
     },
     components: { 
@@ -112,7 +135,14 @@ body, html {
     font-family: Roboto,Helvetica,Arial,sans-serif;
 }
     .vuecal__now-line {display: none}
+
     .vuecal__event.visita {background-color: #FFAB91;border: 1px solid rgb(235, 82, 82);color: #fff;}
+    .vuecal__event.ticket{
+        background-color: #81C784;
+        border: 1px solid #66BB6A;
+        border-radius: 5px;
+        color: #000;
+    }
     .vuecal__title-bar {
         background-color:#2196F3;
         color:#fff;
@@ -151,5 +181,45 @@ body, html {
 
 .ancho{
     width: 400px;
+}
+
+/**estilos modal */
+.modal-content {
+    background-color: #F5F5F5;
+    border: 1px solid rgba(6, 6, 6, 0.15);
+    width: 700px;
+}
+
+.modal-dialog{
+       margin:0 auto;
+       display:table;
+       position: absolute;
+       left: 0;
+       right:0;
+       top: 10%; 
+       /*border: 1px solid rgba(6, 6, 6, 0.15);*/
+       -webkit-transform:translateY(-50%);
+       -moz-transform:translateY(-50%);
+       -ms-transform:translateY(-50%);
+       -o-transform:translateY(-50%);
+       transform:translateY(-50%);
+}
+
+textarea.form-control {
+    height: auto;
+    border-radius: 10px;
+    resize: none;
+}
+
+/**pantallas menores a 1080px */
+@media screen and (max-height: 1080px) {
+  .calendario {
+    height: 800px;
+  }
+}
+@media screen and (max-height: 768px) {
+  .calendario {
+    height: 500px;
+  }
 }
 </style>
