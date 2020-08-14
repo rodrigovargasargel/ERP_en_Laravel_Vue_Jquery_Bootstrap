@@ -292,8 +292,8 @@ class TicketOtController extends Controller
                                             'usuario_id' => Auth::user()->id ]);
                 } else {
                     $eq = TicketOtEquipo::create([ 'ticket_ot_id' => $ot->id,
-                                                   'equipo_id' => $request->equipo[$i],
-                                                   'cantidad' => $request->cantidad[$i],
+                                                   'equipo_id'  => $request->equipo[$i],
+                                                   'cantidad'   => $request->cantidad[$i],
                                                    'usuario_id' => Auth::user()->id
                                                 ]);
                 }
@@ -304,6 +304,15 @@ class TicketOtController extends Controller
                 }
             }
         }
+
+        if (isset($request->comentario) &&  ($request->comentario != "") ) {
+            TicketComentario::create([  'usuarios_id' => Auth::user()->id,
+                                        'comentario' => $request->equipo[$i],
+                                        'fecha'     => date('Y-m-d H:i:s')
+                                        'tickets_id' => $ot->ticket_id,
+                                    ]);
+        }
+
         //auditoría
         $upd_ot = TicketOt::find($ot->id);
         TicketAuditoria::grabaAuditoria( 2, $request->ticket_id, "Modificada OT ".$ot->id." estado:".$upd_ot->ticket_estado->nombre." con ".$trabajos." trabajos creados o modificados y ".$equipos." equipos creados o modificados. Técnico:".$upd_ot->tickets->tecnico->nombre.". Fecha visita:".$upd_ot->tickets->fecha_visita );

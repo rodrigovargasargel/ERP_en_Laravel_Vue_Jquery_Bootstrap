@@ -62,13 +62,13 @@
 				<p> {{ @$ticket->ticket_area->nombre}} </p>
 			</div>
 			<div class="col-xs-5 col-sm-3 col-md-3">
-				<strong> Fecha Visita:</strong>
+				<strong> * Fecha Visita:</strong>
 				<div class="form-group ">
 					<input type="date" name="fecha_visita" class="form-control" value="{{ $ticket->fecha_visita }}">
 				</div>
 			</div>
 			<div class="col-xs-7 col-sm-4 col-md-4">
-				<strong> Técnico:</strong>
+				<strong> * Técnico:</strong>
 				<select name="tecnico" class="form-control usuario_id">
 	                @foreach($tecnicos as $fila )
 	                    <option value="{{$fila->id}}" {{ (collect(old('tecnico'))->contains($fila->id)) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
@@ -88,7 +88,7 @@
 		@csrf
 		<div class="row">
 			<div class="col-xs-12 col-sm-6 col-md-6">
-				<p> <b> Trabajos : </b> </p>
+				<p> <b> * Trabajos : </b> </p>
 				@php ($filas_visibles = 2)
 				@for ($i=0; $i < 10; $i++)
 					<div class="row {{ ($i < $filas_visibles) ? 'show' : 'hidden' }}" id="filita{{ $i }}">
