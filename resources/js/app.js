@@ -38,6 +38,11 @@ Vue.filter('formatearHora', function (valor) {
     return moment(valor).format("HH:mm");
 })
 
+Vue.filter('fechaCompleta', function (valor) {
+    if (!valor) return ''
+    return moment(valor).format("DD-MM-YYYY HH:mm");
+})
+
 /**sweet alert 2 */
 import VueSweetalert2 from 'vue-sweetalert2';
 import 'sweetalert2/dist/sweetalert2.min.css';

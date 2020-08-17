@@ -39,6 +39,9 @@
                             <a href="{{ route('tickets.create') }}"><i class="fa fa-plus-circle"> </i>Crear Ticket <span class="nav-label"></span> </a>
                         </li>
                         <li>
+                            <a href="{{ route('tickets.calendario') }}"><i class="glyphicon glyphicon-calendar"> </i>Calendario <span class="nav-label"></span> </a>
+                        </li>
+                        <li>
                             <a href="{{ url('/ots_tickets') }}"><i class="fa fa-th-list"> Tickets nvl 3</i> <span class="nav-label"></span> </a>
                         </li>
                         <li>
