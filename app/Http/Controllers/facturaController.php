@@ -100,7 +100,7 @@ class facturaController extends Controller
             $q->where('EstatusServicio', 1)
                 ->orWhere('EstatusServicio', 3)
                 ->orWhere('EstatusServicio', 5);
-        })->get();
+        })->orderBy('Rut', 'asc')->get();
        // dd($servicios);
         $tipo_factura_old=$request->tipo_factura;
         $consulta = $servicios;
