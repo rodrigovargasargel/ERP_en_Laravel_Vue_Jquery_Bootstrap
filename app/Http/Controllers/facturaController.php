@@ -25,6 +25,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Mail\DemoEmail;
 use Illuminate\Support\Facades\Mail;
 use stdClass;
+use Illuminate\Support\Collection as RV_coleccion;
 
 
 
@@ -81,11 +82,12 @@ class facturaController extends Controller
         //$UF = $UfClass->getValue(date('Y/m/d'));
         $tipo_facturacion=mantenedor_tipo_factura::query()->get();
         $consulta = "No hay registros";
-        return view('facturacion.masiva',['mantenedor_tipo_factura'=>$tipo_facturacion,'consulta'=>$consulta,'uf'=>$UF,'fecha_uf'=>$FechaUF]);
+        $clientes=Cliente::all();
+        return view('facturacion.masiva',['mantenedor_tipo_factura'=>$tipo_facturacion,'consulta'=>$consulta,'uf'=>$UF,'fecha_uf'=>$FechaUF, 'clientes'=>$clientes]);
     }
 
     public function masiva_get(Request $request){
-
+        $tipo_factura=$request->tipo_factura;
         $UfClass = new Uf();
         $FechaUF = date('Y/m/01');
         //sumo 1 mes
@@ -93,18 +95,50 @@ class facturaController extends Controller
         // $FechaUfApi = $run->fechaApiSbif($FechaUF);
         $FechaFacturacion = explode('/', $FechaUF);
         $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
-       // $UF = $UfClass->getValue($FechaFacturacion);
-       $UF = $UfClass->getValue(date('Y/m/d'));
+        $UF = $UfClass->getValue($FechaFacturacion);
+       //$UF = $UfClass->getValue(date('Y/m/d'));
         $tipo_facturacion=mantenedor_tipo_factura::query()->get();
-        $servicios=Servicio::query()->with('clientes')->with('tipo_servicios')->with('tipo_facturas')->with('estado_servicios')->with('servicios')->with('ultima_factura')->where('TipoFactura','=',$request->tipo_factura)->where(function($q) {
+        $clientes=Cliente::query()->with('ultima_factura')->with(['servicios' => function ($q) use ($tipo_factura) {
+            $q->with('estado_servicios')->with('tipo_facturas');
+            $q->where('TipoFactura',$tipo_factura)
+                ->where(function ($query) {
+                    $query->where('EstatusServicio', 1)
+                        ->orWhere('EstatusServicio', 3)
+                        ->orWhere('EstatusServicio', 5);
+                });
+            /*$q->where('TipoFactura',$tipo_factura);
+            $q->where('EstatusServicio', 1)
+                ->orWhere('EstatusServicio', 3)
+                ->orWhere('EstatusServicio', 5);*/
+
+
+        }])->get();
+
+
+        /*foreach ($clientes as $cliente){
+            $servicios=$servicios.$cliente->servicios->where('TipoFactura','=',$request->tipo_factura)->where(function($q) {
+                $q->where('EstatusServicio', 1)
+                    ->orWhere('EstatusServicio', 3)
+                    ->orWhere('EstatusServicio', 5);
+            })->orderby('Rut')->get();
+        }*/
+
+      /*$servicios=Servicio::query()->with('clientes')->with('tipo_servicios')->with('tipo_facturas')->with('estado_servicios')->with('servicios')->with('ultima_factura')->where('TipoFactura','=',$request->tipo_factura)->where(function($q) {
             $q->where('EstatusServicio', 1)
                 ->orWhere('EstatusServicio', 3)
                 ->orWhere('EstatusServicio', 5);
-        })->get();
+        })->orderby('Rut')->groupBy('Rut')->get();
        // dd($servicios);
+
+        $servicios=Servicio::query()->selectsum('Valor')->where('TipoFactura','=',$request->tipo_factura)->where(function($q) {
+            $q->where('EstatusServicio', 1)
+                ->orWhere('EstatusServicio', 3)
+                ->orWhere('EstatusServicio', 5);
+        })->orderby('Rut')->groupBy('Rut')->get();*/
         $tipo_factura_old=$request->tipo_factura;
-        $consulta = $servicios;
-        return view('facturacion.masiva',['mantenedor_tipo_factura'=>$tipo_facturacion,'consulta'=>$consulta,'uf'=>$UF,'fecha_uf'=>$FechaUF,'servicios'=>$servicios, 'tipo_factura_old'=>$tipo_factura_old]);
+       //$servicios=$clientes;
+        $consulta = $clientes;
+        return view('facturacion.masiva',['mantenedor_tipo_factura'=>$tipo_facturacion,'consulta'=>$consulta,'uf'=>$UF,'fecha_uf'=>$FechaUF,'clientes'=>$clientes, 'tipo_factura_old'=>$tipo_factura_old]);
     }
 
     public function rpt_pagos(){
@@ -589,19 +623,20 @@ class facturaController extends Controller
     }
 
 
-    public function facturar_masiva($servicio, $cliente, $modo){
-
+    public function facturar_masiva(Request $request){
+        $modo=2;
         $rv_estado=0;
-        $servicio=Servicio::query()->with('clientes')->where('id','=',$servicio)->first();
+       // dd($request->factura['rut']);
+       // $servicio=Servicio::query()->with('clientes')->where('id','=',$servicio)->first();
         //dd($servicio);
-        $Cliente=$servicio->clientes;
+        $Cliente=$request->factura;
         //dd($Cliente);
-        $getRegCity=Cliente::query()->with('regiones')->with('ciudades')->where('Id','=',$Cliente->id)->first();
+        $getRegCity=Cliente::query()->with('regiones')->with('ciudades')->where('rut','=',$request->factura['rut'])->first();
 
         $Tipo=$Cliente['tipo_cliente'];
         $ufi = new Uf;
         $UF = $ufi->getValue();
-        $Detalles=$servicio;
+        $Detalles=$request->factura['servicios'];
         //dd($Detalles);
         $FacturaBsale = $this->sendFacturaBsaleFromMasiva($Cliente,$Detalles,$UF,$Tipo,$modo,$getRegCity);
         $FacturaBsale['urlPdf'] .= '&123456';
@@ -697,8 +732,8 @@ class facturaController extends Controller
         $details = array();
         $Total = 0;
         $Detalle="";
-       //foreach$Detalles as $Detalle{
-        $Detalle = $Detalles;
+       foreach ($Detalles as $Detalle){
+      //  $Detalle = $Detalles;
        // dd($Detalles);
             $Detalle['tipo_pago_bsale']=15; //20 dias
             $Concepto = $Detalle["Codigo"];
@@ -710,8 +745,8 @@ class facturaController extends Controller
 
             array_push($details,$detail);
             $Total += $Valor;
-        //}
-       // $Detalle = $Detalles;
+        }
+        $Detalle = $Detalles;
         if(isset($Detalle['Referencia'])){
             $Referencia = $Detalle['Referencia'];
             if($Referencia){
@@ -721,7 +756,7 @@ class facturaController extends Controller
         }
 
         $payments = array();
-        $payment = array("paymentTypeId" => $Detalle['tipo_pago_bsale'], "amount" => $Total, "recordDate" => time());
+        $payment = array("paymentTypeId" => 15, "amount" => $Total, "recordDate" => time());
         array_push($payments,$payment);
 
         $references = array();
@@ -738,79 +773,18 @@ class facturaController extends Controller
                 array_push($references,$reference);
             }
         }
-        if($Detalle['numero_hes']>0){
-
-            foreach ($Detalle->hes as $hes)
-            {
-
-                $NumeroHES = $hes->num_hes;
-                if($NumeroHES){
-                    $FechaHES = $hes->fecha_hes;
-                    $fecha1=Carbon::parse($FechaHES);
-                    $FechaHES=$fecha1->format('U');
-                    //$FechaHES = $FechaHES->format('U');
-                    // $FechaHES = $dateTime->format('U');
-                    $reference = array("number" => $NumeroHES, "referenceDate" => $FechaHES, "reason" => "Hoja Entrada de servicio " . $NumeroHES, "codeSii" => "HES");
-                    array_push($references,$reference);
-                }
-            }
-        }
-        // para generar la fecha de vencimiento
-        // tipo_pago trae por ejemplo 20 dias
-        // El explode agarra el 20
-        // Y lo multiplica por todos esos valores para generar un timestamp
-        // Ese timestamp se le suma al time actual
-        // Y genera una fecha de 20 días después pero en formato timestamñ
-        // osea que si se esta facturando hoy, y el tipo de pago es 20 días, la fecha de vencimiento va a ser el 5 de diciembre
-        //Eso solo se trabaja si el primer explode es un numero, sino es un numero, la fecha de vencimiento es el día de hoy
-        // Eso es para los tipo de pago efectivo, débito, etc
-        $tipo_pago = $Detalle['tipo_pago_bsale'];
-        $Explode = explode(' ',$tipo_pago);
-        if ($tipo_pago==1)
-            $expirationDate = time();
-        if ($tipo_pago==11)
-            $expirationDate = time() + (30 * 24 * 60 * 60);
-        if ($tipo_pago==12)
-            $expirationDate = time() + (30 * 24 * 60 * 60);
-        if ($tipo_pago==15)
-            $expirationDate = time() + (20 * 24 * 60 * 60);
-        if ($tipo_pago==16)
-            $expirationDate = time() + (14 * 24 * 60 * 60);
-        if ($tipo_pago==17)
-            $expirationDate = time() + (7 * 24 * 60 * 60);
-
-        // ctype_digit — Chequear posibles caracteres numéricos
-        // if(ctype_digit($Explode[0])){
-        // $expirationDate = time() + (20 * 24 * 60 * 60);
-        //  }else{
-        //daria el dia actual
-        // $expirationDate = time();
-        //  }
-
-        // $expirationDate = 1543186789; //2018/11/25
 
 
-        //FACTURA
 
-        //Demo
-        // "documentTypeId"    => 5
-
-        //Producción
-        // "documentTypeId"    => 5
-
-        //BOLETA
-
-        //Demo
-        // "documentTypeId"    => 22
-
-        //Producción
-        // "documentTypeId"    => 22
 
         if($Cliente['tipo_cliente'] == "2"){
             $documentTypeId = 5;
         }else{
             $documentTypeId = 22;
         }
+
+        $expirationDate = time() + (20 * 24 * 60 * 60);
+
 
         $array = array(
             "documentTypeId"    => $documentTypeId,

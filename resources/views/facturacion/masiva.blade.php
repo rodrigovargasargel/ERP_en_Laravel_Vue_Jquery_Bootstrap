@@ -67,78 +67,47 @@
                                 </select>
                             </form>
                         </div>
-
-
                         <div class="ibox-content table-responsive">
 
 
                             <table class="table  table-bordered table-striped dataTables-example "  >
                                 <thead>
-                                <tr>
+                                    <th width="10%">Cliente</th>
+                                    <th>Último DTE</th>
+                                    <th>URL último DTE</th>
+                                    <th>Items</th>
+                                    <th>Detalle de Servicios</th>
+                                    <th>Valor Total en UF</th>
+                                    <th>Valor Total en pesos</th>
 
-                                    <th >Cliente</th>
-                                    <th>Codigo y Descripcion</th>
-                                    <th>Fecha Ultima Facturación</th>
-                                    <th>Valor UF</th>
-                                    <th>Valor $</th>
-                                    <th>Tipo</th>
-                                    <th>Grupo</th>
-                                    <th>Estado</th>
                                     <th>Acciones</th>
 
-                                </tr>
+
                                 </thead>
                                 <tbody>
                                 @if($consulta != "No hay registros")
-                                    @foreach($servicios as $index=>$servicio)
-                                        <?php
-                                        $fecha1=Carbon::parse($servicio->FechaUltimoCobro);
-                                       // echo $servicio->ultima_factura;
-                                       // $fecha1=Carbon::parse($servicio->ultima_factura->FechaFacturacion);
-                                        $fecha1=$fecha1->format('d-m-Y');
-
-                                        ?>
-                                        <tr>
-
-
-                                       <td>
-                                           @if($servicio->clientes)
-                                              {{$servicio->clientes->nombre}}
-                                           @endif
-                                       </td>
-                                            <td>
-                                                {{$servicio->Codigo}} {{$servicio->Descripcion}} {{$servicio->Conexion}}  {{$servicio->Comentario}}
-                                            </td>
-                                            <td>{{$fecha1}}</td>
-                                        <td align="right">{{$servicio->Valor}}</td>
-
-                                        <td align="right">
+                                    @foreach($clientes as $index=>$cliente)
+                                        @if($cliente->servicios->count()!=0)
                                             <?php
-                                           $valorpesos= $servicio->Valor * $ufr;
-                                            $valorpesos=round( $valorpesos, 0, PHP_ROUND_HALF_UP);
-                                            ?>
-                                            {{$valorpesos}}
+                                            $valorpesos=$ufr * $cliente->servicios->sum('Valor');
+                                                    ?>
+                                           <tr>
+                                               <td>{{@$cliente->nombre}}</td>
+                                               <td>{{@$cliente->ultima_factura->create_at}}</td>
+                                               <td><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a> </td>
+                                               <td>{{@$cliente->servicios->count()}}</td>
+                                               <td> @foreach(@$cliente->servicios as $index2=>$servicio)
+                                                       <?php echo $servicio->Codigo . " | ".$servicio->tipo_facturas->codigo." | ".$servicio->Valor."UF | ".$servicio->estado_servicios->nombre. "</br>";
+                                                       ?>
+                                                   @endforeach</td>
+                                               <td>{{@$cliente->servicios->sum('Valor')}}</td>
+                                               <td>{{round( $valorpesos, 0, PHP_ROUND_HALF_UP)}}</td>
+                                               <td><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div></td>
+                                           </tr>
+                                         @endif
 
-                                        </td>
-                                        <td>
-                                            @if($servicio->clientes)
-                                                @if($servicio->clientes->tipoClientes)
-                                                {{$servicio->clientes->tipoClientes->nombre}}
-                                                    @endif
 
-                                            @endif
-                                            </td>
 
-                                            <td>
-                                                {{$servicio->servicios->Nombre}}  <!-- tabla grupo servicios-->
-                                            </td>
-                                        <td>
-
-                                                {{$servicio->estado_servicios->nombre}}
-
-                                            </td>
-                                        <td><div id="factura{{$servicio->Id}}"><input type='checkbox' class='js-switch_3' name='check[]' id="{{$servicio->Id}}"  contador="{{$servicio->Rut}}" onchange="check_factura(this)"></div></td>
-                                        </tr>
 
                                     @endforeach
                                 @endif
@@ -158,8 +127,43 @@
 
                 function check_factura(e){
                 var html='<span class="text-muted loading circle fa-2x"></span>';
+                    // MAGIA: atrapo collection desde blade que viene del bakend
+                    console.log(e.id);
+                    var index=e.id;
+                    $("#factura"+index).html(html);
+                    var tempArray = <?php echo json_encode($clientes); ?>;
+                    console.log(tempArray[e.id]);
+                    var factura=tempArray[e.id];
+                        $.ajax("/facturacion/facturar_masiva", {
+                            type: 'POST',
+                            dataType: "JSON",
+                            data: {factura:factura},
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+
+                            success: function (response) {
+
+                                if (response.success===true)
+                                {
+                                    // swal('OK',response.msg + ' url: '+response.url,'success')
+                                    var link='<a href="'+response.url+'" target="_blank"  ><i class="fa fa-file-pdf-o"></i></a>'
+                                    $("#factura"+index).html(link)
+                                }
+                                else{
+                                    // swal('ERROR',response.msg,'error')
+                                    $("#factura"+index).html(response.msg)
+                                }
+
+                            },
+                            error: function (response) {
+                                //console.log(data)
+                                swal("Ups!", "Hubo problema lógico con base de datos!", "error");
 
 
+                            }
+                        });
+                    /*
                     var servicio=$(e).attr('id');
                     var cliente=$(e).attr('contador');
                     $("#factura"+servicio).html(html);
@@ -181,6 +185,8 @@
                           //  win.focus();
                         // $(dis).closest('tr').remove();
                     });
+
+                    */
                 }
 
                 $(document).ready(function() {
@@ -194,7 +200,7 @@
 
                     $('.dataTables-example').DataTable({
                         pageLength: 50,
-                        order: [[ 0, "desc" ]],
+                       // order: [[ 0, "desc" ]],
                         responsive: true,
                         dom: '<"html5buttons"B>lTfgitp',
                         buttons: [

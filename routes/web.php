@@ -206,7 +206,7 @@ Route::group(['middleware' => ['auth']], function () {
     //*******masiva ******
     Route::get('/facturacion/masiva', 'facturaController@masiva_index')->name('/facturacion/masiva');
     Route::post('/facturacion/masiva_get/', 'facturaController@masiva_get')->name('/facturacion/masiva_get');
-    Route::get('/facturacion/facturar_masiva/{servicio}/{cliente}/{modo}', 'facturaController@facturar_masiva')->name('/facturacion/facturar_masiva');
+    Route::post('/facturacion/facturar_masiva', 'facturaController@facturar_masiva')->name('/facturacion/facturar_masiva');
 
 
 
