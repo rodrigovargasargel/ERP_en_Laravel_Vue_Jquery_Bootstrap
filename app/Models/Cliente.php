@@ -44,7 +44,7 @@ class Cliente extends Model
     }
 
     public function ultima_factura(){
-        return $this->hasOne(factura::class, 'Rut','rut')->where('EstatusFacturacion','!=',0)->latest();
+        return $this->hasOne(Factura::class, 'Rut','rut')->where('EstatusFacturacion','!=',0)->latest();
         // return $this->hasOne(\App\factura::getConnection,'Rut','Rut')->orderBy('create_at', 'desc')->first();
         //  return factura::query()->where('Rut','=',$this->Rut)->orderBy('create_at', 'desc')->first();
     }
