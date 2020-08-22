@@ -9,6 +9,8 @@ use App\User;
 use App\producto;
 use App\Models\Ticket;
 use App\Models\TicketOt;
+use App\Models\MotivoCorreo;
+use App\Models\TicketCierre;
 use App\Models\TicketEstado;
 use App\Models\TicketOtEquipo;
 use App\Models\TicketOtDetalle;
@@ -19,11 +21,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 use App\Mail\EmailAsignaTicket;
+use App\Mail\EmailCierreOt;
 use Illuminate\Support\Facades\Mail;
 
 class TicketOtController extends Controller
 {
-
+    private $enviar_email = true ;  //  DEJAR TRUE PARA ENVIAR CORREOS
      /**
      * Display a listing of tickets.
      *
@@ -135,8 +138,8 @@ class TicketOtController extends Controller
         if ($tokencito) $ticket->save();
 
         $msge_email = 'OT registrada correctamente.';
-        $enviar_email = false ;  //  DEJAR TRUE PARA ENVIAR CORREOS
-        if (isset($ticket->tecnico_id) && $enviar_email){
+        
+        if (isset($ticket->tecnico_id) && $this->enviar_email){
             $cc_user = User::select('email')->where('id', Auth::user()->id)->first();
             $cc = 'rvargas@teledata.cl';  // dejar email de envío si no hay email del que está logueado
             if (isset($cc_user->email)) $cc = $cc_user->email;
@@ -266,13 +269,6 @@ class TicketOtController extends Controller
     }
 
 
-    public function cierre($id)
-    {
-        $equipos = TicketOtEquipo::with('equipos')->select('equipo_id', 'cantidad')->where('ticket_ot_id', $id)->get();
-        
-        
-    }
-
     public function cierre_ot(Request $request, TicketOt $ot)
     {
         request()->validate([
@@ -285,9 +281,46 @@ class TicketOtController extends Controller
         ]);
         //logica de cerrar ot y ticket
         
+        $user_cierre = User::find(Auth::user()->id);
 
+        $cierre = TicketCierre::where('ticket_id', $request->ticket_id)->first();
+        if ( !isset($cierre->id) )
+            $cierre = new TicketCierre;
+        $cierre->ticket_id = $request->ticket_id;
+        $cierre->fecha_salida = $request->ticket_id;
+        $cierre->hora_salida = $request->hora_salida;
+        $cierre->fecha_llegada = $request->fecha_llegada;
+        $cierre->hora_llegada = $request->hora_llegada;
+        $cierre->observaciones = $request->observaciones;
+        $cierre->usuario_id = $user_cierre->id;
+        $cierre->save();
+
+        // CIERRE DEL TICKET
+        $ticket = Ticket::find( $request->ticket_id )->update([ 'estado_id' => 9]);
+        $ticket = Ticket::find( $request->ticket_id );
+        // CIERRE DE LA OT
+        $la_ot = TicketOt::where('ticket_id',$request->ticket_id)->first()->update([ 'estado_id' => 9]);
         //envio de email por cierre
+        $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', 'cierre-ticket')->first();
 
+        $msge['estado']  = "OK";
+        $msge['msge']  = " Se cerró OT y Ticket. No se envió correo de aviso de cierre. ";
+        if (isset($emilios->correo_usuarios) && $this->enviar_email ){  //&& $enviar_email 
+            $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
+            $cc = 'teledatadte@teledata.cl';
+            if (strlen($user_cierre->email) > 5 ) {
+                $cc = $user_cierre->email;
+            }
+            $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
+            Mail::to($usuarios)->cc($cc)->send(new EmailCierreOt($ticket, 2));
+            if (Mail::failures()) {
+                $msge['msge'] = " se cerró OT y Ticket, pero hubo error al enviar emails ... ";
+            } else {
+                $msge['msge'] = " se cerró OT y Ticket. Se envió correo a: ".$usuarios->implode('email', ', ');
+            }
+        }
+        TicketAuditoria::grabaAuditoria( 2, $request->ticket_id, "Cierre OT y Ticket nro. ".$ticket->id );
+        return json_encode($msge);
     }
 
     public function grabarTrabajos($request, $ot){

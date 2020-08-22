@@ -40,12 +40,14 @@
 			<td> {{ @$row->tickets->tecnico->nombre }} </td>
 			<td> {{ @$row->ticket_ot_detalle->count() }} <i class="detalle fa fa-eye" attr="{{ $row->id }}"></i> </td>
 			<td> {{ @$row->ticket_ot_equipo->count() }} <i class="equipos fa fa-eye" attr="{{ $row->id }}"></i> </td>
-			<td class="ot-"{{ $row->id }}> {{ @$row->ticket_estado->nombre }} </td>
+			<td class="ot-{{ $row->id }}"> {{ @$row->ticket_estado->nombre }} </td>
 			<td>
 				<a class="btn btn-info btn-sm fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
 				<a class="btn btn-success btn-sm fa fa-comments" attr="{{ $row->tickets->id }}" title="COMENTARIOS"></a>
 				<a class="btn btn-warning btn-sm fa fa-edit" href="{{ route('ots.edit', $row->id) }}" title="EDITAR"></a>
-				<a class="btn btn-warning btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ $row->tickets->id }}" ot="{{ $row->id }}"  title="CERRAR OT"></a>
+				@if ($row->estado_id != 9)
+					<a class="btn btn-warning btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ $row->tickets->id }}" ot="{{ $row->id }}"  title="CERRAR OT"></a>
+				@endif
 			</td>
 		</tr>
 		@endforeach
@@ -143,7 +145,7 @@
         var url = "{{ url('ots/cierre') }}/"+id
         var csrf_token = "{{ csrf_token() }}";
         var form = {
-            _method: "PATCH",
+            _method: "POST",
             _token: csrf_token,
             ticket_id: $('#id_tkt').val(),
             fecha_salida: $('#fecha_salida').val(),
@@ -155,15 +157,15 @@
 
         $.ajax({
             url: url,
-            type: 'PATCH',
+            type: 'POST',
             data: form,
             success: function(response) {
                 var data = JSON.parse(response)
                 if (( data.estado != null) && (data.estado == "OK")) {
                     $('#modal-cierre-ot').modal('hide');
-                    bootbox.alert('OT y Ticket cerrados correctamente . E-mail enviado a ' + data.email);
                     $('.ot-'+id).html('Cerrado');
                     $('.cierre'+id).remove();
+                    bootbox.alert(data.msge);
                 } else {
                     bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
                 }
