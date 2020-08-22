@@ -56,8 +56,11 @@ Route::group(['middleware' => ['auth']], function () {
 
         /**============================ TICKETS =================================== */
         Route::resource('tickets','TicketController');
-        Route::get('calendario','TicketController@calendario')->name('tickets.calendario');
-        Route::get('tickets/fecha_evento','TicketController@tickets_fecha_evento');
+        Route::resource('ticket_estado','TicketEstadoController');
+        Route::get('/calendario','TicketController@calendario')->name('tickets.calendario');
+        Route::get('/eventos/calendario','TicketController@tickets_fecha_evento')->name('tickets.eventos.calendario');
+        Route::get('/usuarios/nivel_usuario/{nivel_id}','Usuario_Controller@usuarios_nivel')->name('usuarios.nivel');
+        Route::put('/ticket/{id}/actualizar','TicketController@actualizar')->name('tickets.actualizar');
         /**============================ TICKETS =================================== */
 
         /**============================ RUTAS FERMIN ============================== */

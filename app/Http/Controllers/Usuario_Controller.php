@@ -84,4 +84,16 @@ class Usuario_Controller extends Controller
     {
         //
     }
+
+    /**
+     * Retorna los usuarios con respecto a su tipo_usuario
+     */
+    public function usuarios_nivel($nivel_id){
+        $usuarios = User::where('tipo_usuario',$nivel_id)
+                    ->orderBy('nombre')
+                    ->get();
+        return response()->json([
+            'tecnicos'=>$usuarios->toArray()
+        ], 200);
+    }
 }

@@ -12,8 +12,8 @@
 @endsection()
 @section('mijava')
     <script >
-        function comentar(event){
-            console.log('comentando desde blade',event);
+        function verDetalle(event){
+            console.log('abriendo modal desde blade',event);
             $('#modal_comentario').modal('show');
         }
     </script>
