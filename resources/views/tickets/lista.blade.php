@@ -43,6 +43,7 @@
                                     <th>Tipo</th>
                                     <th>Estado</th>
                                     <th>Accion(s)</th>
+                                    <th>OT</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -58,7 +59,15 @@
                                             {{$ticket->ticket_estado->nombre}}
                                         </td>
                                         <td>
-                                            <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit" title="Editar Registro"></i></a>
+                                            <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit" title="Editar Ticket"></i></a>
+                                        </td>
+                                        <td>
+                                            @if (($ticket->ticket_ot->count() > 0) && ($ticket->nivel_id == 3))
+                                                @php ($fila = $ticket->ticket_ot->first())
+                                                <a target="_blank" class="fa fa-eye" title="VER OT" href="{{ route('ots.show', $fila->id) }}"></a>
+                                            @elseif ($ticket->nivel_id == 3)
+                                                <a class="fa fa-copy" title="CREAR OT" href="{{ route('ots.crear',$ticket->id) }}"></a>
+                                            @endif
                                         </td>
                                     </tr>
                                 @endforeach

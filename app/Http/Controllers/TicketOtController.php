@@ -186,7 +186,7 @@ class TicketOtController extends Controller
     {
         $data = TicketOt::find($id);
         $ticket = Ticket::find($data->ticket_id);
-        $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->orderBy('nombre')->get();
+        $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->orderBy('id')->get();
         $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
         $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->get();
