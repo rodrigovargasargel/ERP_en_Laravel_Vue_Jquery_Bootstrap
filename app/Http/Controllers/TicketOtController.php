@@ -305,7 +305,7 @@ class TicketOtController extends Controller
 
         $msge['estado']  = "OK";
         $msge['msge']  = " Se cerró OT y Ticket. No se envió correo de aviso de cierre. ";
-        if (isset($emilios->correo_usuarios) && $this->enviar_email ){  //&& $enviar_email 
+        if ( isset($emilios->correo_usuarios) && $this->enviar_email ){  //&& $enviar_email 
             $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
             $cc = 'teledatadte@teledata.cl';
             if (strlen($user_cierre->email) > 5 ) {

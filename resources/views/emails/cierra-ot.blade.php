@@ -11,7 +11,7 @@
       .titulo{ max-height:50px; width:100%; background-color:green; padding:1em; text-align:center; color:#fff; }
       .sub-titulo{ color: #263238; }
       .mensaje{ background-color:#F5F5F5; width:100%; padding:1em; }
-      .parrafo{ color:#424242; }
+      .parrafo{ color:#424242; font-weight: normal;}
       .footer{ background-color:#9E9E9E; max-height:50px; min-height: 50px; padding:1em; color:#ffffff; }
       .titulo2{ max-height:50px; width:50%; background-color:green; padding:1em; text-align:center; color:#fff; }
   </style>
@@ -29,11 +29,22 @@
       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
     </h4>
     <h4 class="sub-titulo">Fecha Evento: 
-      <span class="parrafo">{{ $ticket->fecha_evento }} {{ $ticket->hora_evento }}</span>
+      <span class="parrafo">{{ @date("d-m-Y", @strtotime($ticket->fecha_evento)) }} {{ @date("H:i", @strtotime($ticket->hora_evento)) }}</span>
       &nbsp;&nbsp;&nbsp;&nbsp; |  &nbsp; &nbsp; &nbsp;
       Fecha Visita:
-      <span class="parrafo">{{ $ticket->fecha_visita }} {{ $ticket->hora_visita }}</span>
+      <span class="parrafo">{{ @date("d-m-Y", @strtotime($ticket->fecha_visita)) }} {{ @date("H:i", @strtotime($ticket->hora_visita)) }}</span>
     </h4>
+
+    @php($cierre = @$ticket->ticket_cierre)
+    @php($cierre = @$cierre->first())
+
+    <h4 class="sub-titulo">Fecha Salida: 
+      <span class="parrafo">{{ @date("d-m-Y", @strtotime(@$cierre->fecha_salida)) }} {{ @date("H:i", @strtotime(@$cierre->hora_salida)) }}</span>
+      &nbsp;&nbsp;&nbsp;&nbsp; |  &nbsp; &nbsp; &nbsp;
+      Fecha Llegada:
+      <span class="parrafo">{{ @date("d-m-Y", @strtotime(@$cierre->fecha_llegada)) }} {{ @date("H:i", @strtotime(@$cierre->hora_llegada)) }}</span>
+    </h4>
+    <h4 class="sub-titulo">Información del Ticket:</h4>
     <h4 class="sub-titulo">Origen:
       <span class="parrafo">{{ @$ticket->ticket_origen->nombre }}</span>
       &nbsp;&nbsp;&nbsp;&nbsp; |  &nbsp; &nbsp; &nbsp;
@@ -45,7 +56,6 @@
       <span class="parrafo">{{ @$ticket->ticket_area->nombre }}</span>
        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |  &nbsp; &nbsp; &nbsp;
       Nivel: <span class="parrafo">{{ @$ticket->ticket_nivel->nombre }}</span>
-
     </h4>
     <h4 class="sub-titulo">Cliente: <span class="parrafo">{{ @$ticket->clientes->nombre }}</span></h4>
     <h4 class="sub-titulo">Servicio: <span class="parrafo">{{ @$ticket->servicios->Codigo }}</span></h4>

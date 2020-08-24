@@ -18,12 +18,14 @@ use App\Models\Ticket;
 use App\Models\TicketAuditoria;
 use Auth;
 
+use App\Models\MotivoCorreo;
 use App\Mail\EmailAsignaTicket;
 use Illuminate\Support\Facades\Mail;
 
 use Validator;
 class TicketController extends Controller
 {
+    private $enviar_email = true ;  //  DEJAR TRUE PARA ENVIAR CORREOS
     /**
      * Display a listing of the resource.
      *
@@ -109,22 +111,27 @@ class TicketController extends Controller
                 'usuarios_id'=>Auth::user()->id
             ]);
 
-            // SI EL TICKET ESCALA A NIVEL SUPERIOR SE ENVIA TICKET
+            // ENVIO DE EMAIL
             //PARA DESACTIVAR ENVIO DE EMAIL PONER variable $envio EN FALSO
-            $ticket->nivel_id = 2;
-            $envio = false;
+            $destino_email = 'tkt-area-tecnic';
+            if ($ticket->area_id == 2) $destino_email = 'tkt-area-comerc';
+            if ($ticket->area_id == 3) $destino_email = 'tkt-area-logist';
+
+            $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', $destino_email)->first();
+            $user_crea = User::find(Auth::user()->id);
             $msge_email = 'Ticket Creado Correctamente';
-            if ( $envio && isset($ticket->nivel_id) && (($ticket->nivel_id) > 1 ) && isset($ticket->tecnico_id)){
-                $cc = 'rvargas@teledata.cl';
-                $usuarios = User::select('email')->where('id', $ticket->tecnico_id)->get();
-                Mail::to($usuarios)
-                ->cc($cc)
-                ->send(new EmailAsignaTicket($ticket, 1));  // el 1 es para tickets ... el 2 es cuando tiene OT
+            if ( isset($emilios->correo_usuarios) && $this->enviar_email ) { // siempre se envia email && isset($ticket->nivel_id) && (($ticket->nivel_id) > 1 ) && isset($ticket->tecnico_id)){
+                $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
+                $cc = 'teledatadte@teledata.cl';
+                if (strlen($user_crea->email) > 5 ) {
+                    $cc = $user_crea->email;
+                }
+                $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
+                Mail::to($usuarios)->cc($cc)->send(new EmailAsignaTicket($ticket, 1));  // el 1 es para tickets ... el 2 es cuando tiene OT
                 if (Mail::failures()) {
                     $msge_email = " Ticket registrado correctamente, pero hubo error al enviar emails a persona asignada ... ";
                 } else {
-                    $emilio = $usuarios->first();
-                    $msge_email = 'Ticket registrado correctamente. E-mail enviado a '.$emilio->email;
+                    $msge_email = 'Ticket registrado correctamente. E-mail enviado a '.$usuarios->implode('email', ', ');
                 }
             }
 
@@ -222,53 +229,53 @@ class TicketController extends Controller
             $modificaciones = " ";
             if($ticket->origen_id != $inputs['origen_id']){
                 $ticket->origen_id = $inputs['origen_id'];
-                $modificaciones.= ", origen_id";
+                $modificaciones.= ", origen";
             }
             if($ticket->tipo_id != $inputs['tipo_id']){
                 $ticket->tipo_id = $inputs['tipo_id'];
-                $modificaciones.= ", tipo_id";
+                $modificaciones.= ", tipo ticket";
             }
             if($ticket->nivel_id != $inputs['nivel_id']){
                 $ticket->nivel_id = $inputs['nivel_id'];
-                $modificaciones.= ", nivel_id";
+                $modificaciones.= ", nivel";
             }
             if($ticket->area_id != $inputs['area_id']){
                 $ticket->area_id = $inputs['area_id'];
-                $modificaciones.= ", area_id";
+                $modificaciones.= ", area";
             }
             if($ticket->cliente_id != $inputs['cliente_id']){
                 $ticket->cliente_id = $inputs['cliente_id'];
-                $modificaciones.= ", cliente_id";
+                $modificaciones.= ", cliente";
 
             }
-            if($ticket->servicios_id != $inputs['servicios_id']){
+            if(isset($inputs['servicios_id']) && ($ticket->servicios_id != $inputs['servicios_id'])){
                 $ticket->servicios_id = $inputs['servicios_id'];
-                $modificaciones.= ", servicios_id";
+                $modificaciones.= ", servicios";
 
             }
             if($ticket->prioridad_id != $inputs['prioridad_id']){
                 $ticket->prioridad_id = $inputs['prioridad_id'];
-                $modificaciones.= ", prioridad_id";
+                $modificaciones.= ", prioridad";
             }
             if($ticket->tecnico_id != $inputs['tecnico_id']){
                 $ticket->tecnico_id = $inputs['tecnico_id'];
-                $modificaciones.= ", tecnico_id";
+                $modificaciones.= ", tecnico asignado";
             }
             if($ticket->estacion_id != $inputs['estacion_id']){
                 $ticket->estacion_id = $inputs['estacion_id'];
-                $modificaciones.= ", estacion_id";
+                $modificaciones.= ", estacion";
             }
             if($ticket->fecha_visita != $inputs['fecha_visita']){
                 $ticket->fecha_visita = $inputs['fecha_visita'];
-                $modificaciones.= ", fecha_visita";
+                $modificaciones.= ", fecha visita";
             }
             if($ticket->hora_visita != $inputs['hora_visita']){
                 $ticket->hora_visita = $inputs['hora_visita'];
-                $modificaciones.= ", hora_visita";
+                $modificaciones.= ", hora visita";
             }
             if($ticket->estado_id != $inputs['estado_id']){
                 $ticket->estado_id = $inputs['estado_id'];
-                $modificaciones.= ", estado_id";
+                $modificaciones.= ", estado ticket";
             }
             if($ticket->descripcion != $inputs['descripcion']){
                 $ticket->descripcion = $inputs['descripcion'];
@@ -281,8 +288,32 @@ class TicketController extends Controller
                 'usuarios_id'=>Auth::user()->id
             ]);
             $ticket->save();
-            TicketAuditoria::grabaAuditoria( 2, $id, "Ticket ".$id." modificado (alguna info adicional importante) ");
-            return redirect()->route('tickets.index');
+
+            $msge_email = 'No se encontraron modificaciones en ticket'; // ENVIO CORREO SI HAY CAMBIOS
+            if ($modificaciones != " ") {
+                $msge_email = 'Ticket modificado Correctamente';
+                $destino_email = 'tkt-area-tecnic';
+                if ($ticket->area_id == 2) $destino_email = 'tkt-area-comerc';
+                if ($ticket->area_id == 3) $destino_email = 'tkt-area-logist';
+
+                $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', $destino_email)->first();
+                $user_crea = User::find(Auth::user()->id);
+                if ( isset($emilios->correo_usuarios) && $this->enviar_email ) {
+                    $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
+                    $cc = 'teledatadte@teledata.cl';
+                    if (strlen($user_crea->email) > 5 ) $cc = $user_crea->email;
+
+                    $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
+                    Mail::to($usuarios)->cc($cc)->send(new EmailAsignaTicket($ticket, 3, $modificaciones));  // el 1 es para tickets ... el 2 es cuando tiene OT ... el 3 para modificaiones
+                    if (Mail::failures()) {
+                        $msge_email = " Ticket modificado correctamente (".$modificaciones."), pero hubo error al enviar emails a usuarios ... ";
+                    } else {
+                        $msge_email = 'Ticket modificado correctamente. E-mail enviado a '.$usuarios->implode('email', ', ');
+                    }
+                }
+            }
+
+            return redirect()->route('tickets.index')->withInput(array('msg' => $msge_email));
         } catch (\Throwable $th) {
             return redirect()->back()->withErrors($th->getMessage())->withInput();
         }
@@ -401,7 +432,7 @@ class TicketController extends Controller
             } */
             if($ticket->tecnico_id != $inputs['tecnico_id']){
                 $ticket->tecnico_id = $inputs['tecnico_id'];
-                $modificaciones.= ", tecnico_id";
+                $modificaciones.= ", tecnico asignado";
             }
             /* if($ticket->estacion_id != $inputs['estacion_id']){
                 $ticket->estacion_id = $inputs['estacion_id'];
@@ -409,15 +440,15 @@ class TicketController extends Controller
             } */
             if($ticket->fecha_visita != $inputs['fecha_visita']){
                 $ticket->fecha_visita = $inputs['fecha_visita'];
-                $modificaciones.= ", fecha_visita";
+                $modificaciones.= ", fecha visita";
             }
             if($ticket->hora_visita != $inputs['hora_visita']){
                 $ticket->hora_visita = $inputs['hora_visita'];
-                $modificaciones.= ", hora_visita";
+                $modificaciones.= ", hora visita";
             }
             if($ticket->estado_id != $inputs['estado_id']){
                 $ticket->estado_id = $inputs['estado_id'];
-                $modificaciones.= ", estado_id";
+                $modificaciones.= ", estado ticket";
             }
             /* if($ticket->descripcion != $inputs['descripcion']){
                 $ticket->descripcion = $inputs['descripcion'];
@@ -430,9 +461,35 @@ class TicketController extends Controller
                 'usuarios_id'=>Auth::user()->id
             ]);
             $ticket->save();
+
+            $msge_email = 'No se encontraron modificaciones en ticket'; // ENVIO CORREO SI HAY CAMBIOS
+            if ($modificaciones != " ") {
+                $msge_email = 'Ticket modificado Correctamente';
+                $destino_email = 'tkt-area-tecnic';
+                if ($ticket->area_id == 2) $destino_email = 'tkt-area-comerc';
+                if ($ticket->area_id == 3) $destino_email = 'tkt-area-logist';
+
+                $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', $destino_email)->first();
+                $user_crea = User::find(Auth::user()->id);
+                if ( isset($emilios->correo_usuarios) && $this->enviar_email ) {
+                    $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
+                    $cc = 'teledatadte@teledata.cl';
+                    if (strlen($user_crea->email) > 5 ) $cc = $user_crea->email;
+
+                    $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
+                    Mail::to($usuarios)->cc($cc)->send(new EmailAsignaTicket($ticket, 3, $modificaciones));  // el 1 es para tickets ... el 2 es cuando tiene OT ... el 3 para modificaiones
+                    if (Mail::failures()) {
+                        $msge_email = " Ticket modificado correctamente (".$modificaciones."), pero hubo error al enviar emails a usuarios ... ";
+                    } else {
+                        $msge_email = 'Ticket modificado correctamente. E-mail enviado a '.$usuarios->implode('email', ', ');
+                    }
+                }
+            }
+
+
             return response()->json([
                 'success'=>true,
-                'message'=>'Ticket Actualizado',
+                'message'=>'Ticket Actualizado',  // aqui puedes poner $msge_email 
                 'data'=>$ticket->toArray()
             ], 200);
             return redirect()->route('tickets.index');

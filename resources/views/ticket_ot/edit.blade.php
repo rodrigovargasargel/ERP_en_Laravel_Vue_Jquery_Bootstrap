@@ -79,7 +79,9 @@
 				<strong> * Estado OT:</strong>
 				<select name="estado_id" class="form-control estado_id">
 	                @foreach($estados as $fila )
-	                    <option value="{{$fila->id}}" {{ ($data->estado_id == $fila->id) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
+	                	@if (($fila->id != 9) && ($data->estado_id != 9))
+	                    	<option value="{{$fila->id}}" {{ ($data->estado_id == $fila->id) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
+	                    @endif
 	                @endforeach
 	            </select>
 			</div>
