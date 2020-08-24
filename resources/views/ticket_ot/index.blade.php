@@ -17,6 +17,7 @@
 	@include('ticket_ot.modal_trabajos')
 	@include('ticket_ot.modal_equipos')
 	@include('ticket_ot.modal_comentarios')
+	@include('ticket_ot.modal_cierre_ot')
 
 	<table class="table table-bordered">
 		<tr>
@@ -39,11 +40,14 @@
 			<td> {{ @$row->tickets->tecnico->nombre }} </td>
 			<td> {{ @$row->ticket_ot_detalle->count() }} <i class="detalle fa fa-eye" attr="{{ $row->id }}"></i> </td>
 			<td> {{ @$row->ticket_ot_equipo->count() }} <i class="equipos fa fa-eye" attr="{{ $row->id }}"></i> </td>
-			<td> {{ @$row->ticket_estado->nombre }} </td>
+			<td class="ot-{{ $row->id }}"> {{ @$row->ticket_estado->nombre }} </td>
 			<td>
 				<a class="btn btn-info btn-sm fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
 				<a class="btn btn-success btn-sm fa fa-comments" attr="{{ $row->tickets->id }}" title="COMENTARIOS"></a>
 				<a class="btn btn-warning btn-sm fa fa-edit" href="{{ route('ots.edit', $row->id) }}" title="EDITAR"></a>
+				@if ($row->estado_id != 9)
+					<a class="btn btn-warning btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ $row->tickets->id }}" ot="{{ $row->id }}"  title="CERRAR OT"></a>
+				@endif
 			</td>
 		</tr>
 		@endforeach
@@ -128,6 +132,53 @@
 	                 ],
 	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 	    });
+    });
+
+    $(document).on('click', '.fa-cog', function() {
+        $("#nro_ot").val($(this).attr('ot'));
+    	$("#id_tkt").val($(this).attr('attr'));
+        $('#modal-cierre-ot').modal('show');
+    });
+
+    $('body').on('click', '#graba-cierre', function() {
+        var id = $('#nro_ot').val();
+        var url = "{{ url('ots/cierre') }}/"+id
+        var csrf_token = "{{ csrf_token() }}";
+        var form = {
+            _method: "POST",
+            _token: csrf_token,
+            ticket_id: $('#id_tkt').val(),
+            fecha_salida: $('#fecha_salida').val(),
+            hora_salida: $('#hora_salida').val(),
+            fecha_llegada: $('#fecha_llegada').val(),
+            hora_llegada: $('#hora_llegada').val(),
+            observaciones: $('#observaciones').val(),
+        };
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: form,
+            success: function(response) {
+                var data = JSON.parse(response)
+                if (( data.estado != null) && (data.estado == "OK")) {
+                    $('#modal-cierre-ot').modal('hide');
+                    $('.ot-'+id).html('Cerrado');
+                    $('.cierre'+id).remove();
+                    bootbox.alert(data.msge);
+                } else {
+                    bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
+                }
+            },
+            error:function (jqXHR, exception) {
+                let errores = "";
+                obj = jqXHR.responseJSON.errors;
+                Object.keys(obj).forEach(function(key) {
+                  errores += obj[key];
+                })
+                bootbox.alert('Ha ocurrido un error :-( '+ errores );
+            }
+        });
     });
 
 </script>

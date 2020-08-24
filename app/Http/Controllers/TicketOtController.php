@@ -9,6 +9,8 @@ use App\User;
 use App\producto;
 use App\Models\Ticket;
 use App\Models\TicketOt;
+use App\Models\MotivoCorreo;
+use App\Models\TicketCierre;
 use App\Models\TicketEstado;
 use App\Models\TicketOtEquipo;
 use App\Models\TicketOtDetalle;
@@ -19,11 +21,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 use App\Mail\EmailAsignaTicket;
+use App\Mail\EmailCierreOt;
 use Illuminate\Support\Facades\Mail;
 
 class TicketOtController extends Controller
 {
-
+    private $enviar_email = true ;  //  DEJAR TRUE PARA ENVIAR CORREOS
      /**
      * Display a listing of tickets.
      *
@@ -108,36 +111,17 @@ class TicketOtController extends Controller
             }
         }                           ///****  SI NO HAY ALGUNO DEVUELVO ERRORES
         if (!$token1) request()->validate(['trabajos' => 'required']);
-        if (!$token2) request()->validate(['equipos_a_utilizar' => 'required']);
+        //if (!$token2) request()->validate(['equipos_a_utilizar' => 'required']);
 
             ///****  GRABO EL NOMBRE
         $new_ot = TicketOt::create([   'ticket_id' => $request->ticket_id,
                                        'usuario_id' => Auth::user()->id,
                                        'estado_id' => 1,
                                        'descripcion' => $request->descripcion ]);
-        
-        $trabajos = 0;
-        for ($i = 0; $i < 10 ; $i++) {      ///****  GRABO LOS TRABAJOS
-            if (($request->nombre[$i] != null) && (trim($request->nombre[$i] ) != "") ) {
-                $det = TicketOtDetalle::create([  'ticket_ot_id' => $new_ot->id,
-                                                  'nombre' => $request->nombre[$i],
-                                                  'usuario_id' => Auth::user()->id
-                                               ]);
-                $trabajos++;
-            }
-        }
-        $equipos = 0;
-        for ($i = 0; $i < 15 ; $i++) {    ///****  GRABO LOS EQUIPOS
-            if (($request->equipo[$i] != null) && (trim($request->equipo[$i] ) != "") && 
-               ($request->cantidad[$i] != null) && (trim($request->cantidad[$i] ) != "")) {
-                $eq = TicketOtEquipo::create([ 'ticket_ot_id' => $new_ot->id,
-                                               'equipo_id' => $request->equipo[$i],
-                                               'cantidad' => $request->cantidad[$i],
-                                               'usuario_id' => Auth::user()->id
-                                            ]);
-                $equipos++;
-            }
-        }
+
+        $trabajos = $this->grabarTrabajos($request, $new_ot);
+
+        $equipos = $this->grabarEquipos($request, $new_ot);
 
         TicketAuditoria::grabaAuditoria( 1, $request->ticket_id, "Creación OT ".$new_ot->id." con ".$trabajos." trabajos y ".$equipos." equipos." );
         //reviso si hay q actualizar el ticket
@@ -154,8 +138,12 @@ class TicketOtController extends Controller
         if ($tokencito) $ticket->save();
 
         $msge_email = 'OT registrada correctamente.';
-        if (isset($ticket->tecnico_id)){
-            $cc = 'rvargas@teledata.cl';
+        
+        if (isset($ticket->tecnico_id) && $this->enviar_email){
+            $cc_user = User::select('email')->where('id', Auth::user()->id)->first();
+            $cc = 'rvargas@teledata.cl';  // dejar email de envío si no hay email del que está logueado
+            if (isset($cc_user->email)) $cc = $cc_user->email;
+
             $usuarios = User::select('email')->where('id', $ticket->tecnico_id)->get();
             Mail::to($usuarios)
             ->cc($cc)
@@ -198,7 +186,7 @@ class TicketOtController extends Controller
     {
         $data = TicketOt::find($id);
         $ticket = Ticket::find($data->ticket_id);
-        $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->orderBy('nombre')->get();
+        $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->orderBy('id')->get();
         $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
         $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->get();
@@ -241,7 +229,7 @@ class TicketOtController extends Controller
             }
         }                           ///****  SI NO HAY ALGUNO DEVUELVO ERRORES
         if (!$token1) request()->validate(['trabajos' => 'required']);
-        if (!$token2) request()->validate(['equipos_a_utilizar' => 'required']);
+        //if (!$token2) request()->validate(['equipos_a_utilizar' => 'required']);
 
             ///****  GRABO EL NOMBRE
         $upd_ot = TicketOt::find($ot->id)->update([   'usuario_id' => Auth::user()->id,
@@ -261,6 +249,81 @@ class TicketOtController extends Controller
         }
         if ($tokencito) $ticket->save();
 
+        $trabajos = $this->grabarTrabajos($request, $ot);
+
+        $equipos = $this->grabarEquipos($request, $ot);
+
+        if (isset($request->comentario) &&  ($request->comentario != "") ) {
+            TicketComentario::create([  'usuarios_id' => Auth::user()->id,
+                                        'comentario' => $request->equipo[$i],
+                                        'fecha'     => date('Y-m-d H:i:s'),
+                                        'tickets_id' => $ot->ticket_id
+                                    ]);
+        }
+
+        //auditoría
+        $upd_ot = TicketOt::find($ot->id);
+        TicketAuditoria::grabaAuditoria( 2, $request->ticket_id, "Modificada OT ".$ot->id." estado:".$upd_ot->ticket_estado->nombre." con ".$trabajos." trabajos creados o modificados y ".$equipos." equipos creados o modificados. Técnico:".$upd_ot->tickets->tecnico->nombre.". Fecha visita:".$upd_ot->tickets->fecha_visita );
+
+        return redirect()->route('ots.index')->with('success','OT actualizada correctamente.');
+    }
+
+
+    public function cierre_ot(Request $request, TicketOt $ot)
+    {
+        request()->validate([
+            'fecha_salida' => 'required',
+            'hora_salida' => 'required',
+            'fecha_llegada' => 'required',
+            'hora_llegada' => 'required',
+            'observaciones' => 'required',
+            'ticket_id' => 'required',
+        ]);
+        //logica de cerrar ot y ticket
+        
+        $user_cierre = User::find(Auth::user()->id);
+
+        $cierre = TicketCierre::where('ticket_id', $request->ticket_id)->first();
+        if ( !isset($cierre->id) )
+            $cierre = new TicketCierre;
+        $cierre->ticket_id = $request->ticket_id;
+        $cierre->fecha_salida = $request->ticket_id;
+        $cierre->hora_salida = $request->hora_salida;
+        $cierre->fecha_llegada = $request->fecha_llegada;
+        $cierre->hora_llegada = $request->hora_llegada;
+        $cierre->observaciones = $request->observaciones;
+        $cierre->usuario_id = $user_cierre->id;
+        $cierre->save();
+
+        // CIERRE DEL TICKET
+        $ticket = Ticket::find( $request->ticket_id )->update([ 'estado_id' => 9]);
+        $ticket = Ticket::find( $request->ticket_id );
+        // CIERRE DE LA OT
+        $la_ot = TicketOt::where('ticket_id',$request->ticket_id)->first()->update([ 'estado_id' => 9]);
+        //envio de email por cierre
+        $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', 'cierre-ticket')->first();
+
+        $msge['estado']  = "OK";
+        $msge['msge']  = " Se cerró OT y Ticket. No se envió correo de aviso de cierre. ";
+        if ( isset($emilios->correo_usuarios) && $this->enviar_email ){  //&& $enviar_email 
+            $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
+            $cc = 'teledatadte@teledata.cl';
+            if (strlen($user_cierre->email) > 5 ) {
+                $cc = $user_cierre->email;
+            }
+            $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
+            Mail::to($usuarios)->cc($cc)->send(new EmailCierreOt($ticket, 2));
+            if (Mail::failures()) {
+                $msge['msge'] = " se cerró OT y Ticket, pero hubo error al enviar emails ... ";
+            } else {
+                $msge['msge'] = " se cerró OT y Ticket. Se envió correo a: ".$usuarios->implode('email', ', ');
+            }
+        }
+        TicketAuditoria::grabaAuditoria( 2, $request->ticket_id, "Cierre OT y Ticket nro. ".$ticket->id );
+        return json_encode($msge);
+    }
+
+    public function grabarTrabajos($request, $ot){
         $trabajos = 0;
         for ($i = 0; $i < 10 ; $i++) {      ///****  GRABO LOS TRABAJOS
             if ( !is_null($request->nombre[$i]) && (trim($request->nombre[$i] ) != "") ) {
@@ -281,6 +344,10 @@ class TicketOtController extends Controller
                 }
             }
         }
+        return $trabajos;
+    }
+
+    public function grabarEquipos($request, $ot){
         $equipos = 0;
         for ($i = 0; $i < 15 ; $i++) {    ///****  GRABO LOS EQUIPOS
             if ( !is_null($request->equipo[$i]) && (trim($request->equipo[$i] ) != "") && 
@@ -292,9 +359,9 @@ class TicketOtController extends Controller
                                             'usuario_id' => Auth::user()->id ]);
                 } else {
                     $eq = TicketOtEquipo::create([ 'ticket_ot_id' => $ot->id,
-                                                   'equipo_id' => $request->equipo[$i],
-                                                   'cantidad' => $request->cantidad[$i],
-                                                   'usuario_id' => Auth::user()->id
+                                                   'equipo_id'    => $request->equipo[$i],
+                                                   'cantidad'     => $request->cantidad[$i],
+                                                   'usuario_id'   => Auth::user()->id
                                                 ]);
                 }
                 $equipos++;
@@ -304,12 +371,9 @@ class TicketOtController extends Controller
                 }
             }
         }
-        //auditoría
-        $upd_ot = TicketOt::find($ot->id);
-        TicketAuditoria::grabaAuditoria( 2, $request->ticket_id, "Modificada OT ".$ot->id." estado:".$upd_ot->ticket_estado->nombre." con ".$trabajos." trabajos creados o modificados y ".$equipos." equipos creados o modificados. Técnico:".$upd_ot->tickets->tecnico->nombre.". Fecha visita:".$upd_ot->tickets->fecha_visita );
-
-        return redirect()->route('ots.index')->with('success','OT actualizada correctamente.');
+        return $equipos;
     }
+
 
     /**
      * Remove the specified resource from storage.
@@ -351,5 +415,7 @@ class TicketOtController extends Controller
                         return @$t->usuario->nombre;
                 })->make(true);
     }
+
+    
 
 }

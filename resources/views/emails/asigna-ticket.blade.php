@@ -11,16 +11,20 @@
       .titulo{ max-height:50px; width:100%; background-color:green; padding:1em; text-align:center; color:#fff; }
       .sub-titulo{ color: #263238; }
       .mensaje{ background-color:#F5F5F5; width:100%; padding:1em; }
-      .parrafo{ color:#424242; }
+      .parrafo{ color:#424242; font-weight: normal;}
       .footer{ background-color:#9E9E9E; max-height:50px; min-height: 50px; padding:1em; color:#ffffff; }
       .titulo2{ max-height:50px; width:50%; background-color:green; padding:1em; text-align:center; color:#fff; }
   </style>
 </head>
 <body>
   <div class="titulo">
-    {{$titulo }}
+      {{ $titulo }}
   </div>
   <div class="mensaje">
+    @if ( $tipo == 3 )
+        <h4 class="sub-titulo">Modificaciones realizadas<span class="parrafo">{{ $modificacion }}</span></h4>
+    @endif
+
     <h4 class="sub-titulo">Ticket N°: 
       <span class="parrafo">{{ $ticket->id }}</span> 
       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |  &nbsp; &nbsp; &nbsp; 
@@ -31,10 +35,10 @@
       <span class="parrafo">{{ @$ticket->prioridad_id}}</span>
     </h4>
     <h4 class="sub-titulo">Fecha Evento: 
-      <span class="parrafo">{{ $ticket->fecha_evento }} {{ $ticket->hora_evento }}</span>
+      <span class="parrafo">{{ @date("d-m-Y", @strtotime($ticket->fecha_evento)) }} {{ @date("H:i", @strtotime($ticket->hora_evento)) }}</span>
       &nbsp;&nbsp;&nbsp;&nbsp; |  &nbsp; &nbsp; &nbsp;
       Fecha Visita:
-      <span class="parrafo">{{ $ticket->fecha_visita }} {{ $ticket->hora_visita }}</span>
+      <span class="parrafo">{{ @date("d-m-Y", @strtotime($ticket->fecha_visita)) }} {{ @date("H:i", @strtotime($ticket->hora_visita)) }}</span>
     </h4>
     <h4 class="sub-titulo">Origen:
       <span class="parrafo">{{ @$ticket->ticket_origen->nombre }}</span>

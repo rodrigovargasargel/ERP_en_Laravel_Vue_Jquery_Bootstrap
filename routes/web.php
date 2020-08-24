@@ -43,6 +43,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/ots/trabajos/{id}', 'TicketOtController@trabajos')->name('ots.trabajos');
         Route::get('/ots/equipos/{id}', 'TicketOtController@equipos')->name('ots.equipos');
         Route::get('/ots/comentarios/{id}', 'TicketOtController@comentarios')->name('ots.comentarios');
+        Route::post('/ots/cierre/{id}', 'TicketOtController@cierre_ot')->name('ots.cierre');
         
         /**============================ RUTAS FERMIN ============================== */
         Route::resource('contacto_factibilidad', 'Contacto_FactibilidadController');
@@ -55,8 +56,11 @@ Route::group(['middleware' => ['auth']], function () {
 
         /**============================ TICKETS =================================== */
         Route::resource('tickets','TicketController');
-        Route::get('calendario','TicketController@calendario')->name('tickets.calendario');
-        Route::get('tickets/fecha_evento','TicketController@tickets_fecha_evento');
+        Route::resource('ticket_estado','TicketEstadoController');
+        Route::get('/calendario','TicketController@calendario')->name('tickets.calendario');
+        Route::get('/eventos/calendario','TicketController@tickets_fecha_evento')->name('tickets.eventos.calendario');
+        Route::get('/usuarios/nivel_usuario/{nivel_id}','Usuario_Controller@usuarios_nivel')->name('usuarios.nivel');
+        Route::put('/ticket/{id}/actualizar','TicketController@actualizar')->name('tickets.actualizar');
         /**============================ TICKETS =================================== */
 
         /**============================ RUTAS FERMIN ============================== */
