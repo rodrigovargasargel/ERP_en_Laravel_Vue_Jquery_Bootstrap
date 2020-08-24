@@ -67,7 +67,7 @@
                                 <div class="col-lg-4">
                                     <div class="form-group">
                                         <label for="">Origen</label>
-                                        <select value="{{old('origen_id')}}" name="origen_id" class="form-control">
+                                        <select value="{{old('origen_id')}}" name="origen_id" id="origen_id" class="form-control">
                                             <option value="">Seleccione Origen</option>
                                             @foreach ($origenes as $o)
                                                 <option value="{{$o->id}}" {{old('origen_id')==$o->id?'selected':''}}>{{$o->nombre}}</option>
@@ -76,10 +76,10 @@
 
                                     </div>
                                 </div>
-                                <div class="col-lg-4">
+                                <div class="col-lg-4 hidden" id="tipo">
                                     <div class="form-group">
                                         <label for="">Tipo</label>
-                                        <select name="tipo_id" value="{{old('tipo_id')}}" class="form-control">
+                                        <select name="tipo_id" id="tipo_id" value="{{old('tipo_id')}}" class="form-control">
                                             <option value="">Seleccione Tipo</option>
                                             @foreach ($tipos as $t)
                                                 <option value="{{$t->id}}" {{old('tipo_id')==$t->id?'selected':''}}>{{$t->nombre}}</option>
@@ -88,10 +88,30 @@
 
                                     </div>
                                 </div>
+                                
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        <label for="">Area</label>
+                                        <select name="area_id" id="area_id" value="{{old('area_id')}}" class="form-control">
+                                            <option value="">Seleccione Area</option>
+                                            @foreach ($areas as $a)
+                                                <option value="{{$a->id}}" {{old('area_id')==$a->id?'selected':''}}>{{$a->nombre}}</option>
+                                            @endforeach
+                                        </select>
+
+                                    </div>
+                                </div>   
+                            </div>
+
+                            <div class="row">
+
                                 <div class="col-lg-4">
                                     <div class="form-group">
                                         <label for="">Nivel</label>
-                                        <select name="nivel_id" id="nivel" value="{{old('nivel_id')}}" class="form-control">
+                                        <select name="nivel_id" id="nivel_id" value="{{old('nivel_id')}}" class="form-control">
                                             <option value="">Seleccione Nivel</option>
                                             @foreach ($niveles as $n)
                                                 <option value="{{$n->id}}" {{old('nivel_id')==$n->id?'selected':''}}>{{$n->nombre}}</option>
@@ -100,21 +120,45 @@
 
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="col-lg-4">
+                                
+                                {{-- <div class="col-lg-4">
                                     <div class="form-group">
-                                        <label for="">Area</label>
-                                        <select name="area_id" value="{{old('area_id')}}" class="form-control">
-                                            <option value="">Seleccione Area</option>
-                                            @foreach ($areas as $a)
-                                                <option value="{{$a->id}}" {{old('area_id')==$a->id?'selected':''}}>{{$a->nombre}}</option>
+                                        <label for="">Prioridad</label>
+                                        <select name="prioridad_id" class="form-control" value="{{old('prioridad_id')}}">
+                                            <option value="">Seleccione Prioridad</option>
+                                            @foreach ($prioridades as $p)
+                                                <option {{old('prioridad_id')==$p->id?'selected':''}} value="{{$p->id}}">{{$p->nombre}}</option>
                                             @endforeach
                                         </select>
+                                    </div>
+                                </div> --}}
+                                <div class="col-lg-4 hidden" id="tecnico">
+                                    <div class="form-group">
+                                            <label for="">Técnico</label>
+                                            <select value="{{old('tecnico_id')}}" name="tecnico_id" id="select_tecnicos" class="form-control">
+                                                <option value="">Seleccione Técnico</option>
+                                                @foreach ($tecnicos as $t)
+                                                    <option value="{{$t->id}}" {{old('tecnico_id')==$t->id?'selected':''}}>{{$t->nombre}}</option>
+                                                @endforeach
+                                            </select>
 
                                     </div>
                                 </div>
+                                <div class="col-lg-4 hidden" id="estacion">
+                                    <div class="form-group">
+                                            <label for="">Estacion</label>
+                                            <select value="{{old('estacion_id')}}" name="estacion_id" class="form-control">
+                                                <option value="">Seleccione Estación</option>
+                                                @foreach ($estaciones as $e)
+                                                    <option value="{{$e->id}}" {{old('estacion_id')==$e->id?'selected':''}}>{{$e->nombre}}</option>
+                                                @endforeach
+                                            </select>
+
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
                                 <div class="col-lg-4">
                                     <div class="form-group">
                                         <label for="">Cliente</label>
@@ -128,6 +172,9 @@
                                     </div>
                                     
                                 </div>
+                            </div>
+
+                            <div class="row">
                                 <div class="col-lg-4">
                                     <div class="form-group">
                                         <label for="">Servicio</label>
@@ -136,49 +183,6 @@
                                         </select>
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="row">
-                                
-                                <div class="col-lg-4">
-                                    <div class="form-group">
-                                        <label for="">Prioridad</label>
-                                        <select name="prioridad_id" class="form-control" value="{{old('prioridad_id')}}">
-                                            <option value="">Seleccione Prioridad</option>
-                                            @foreach ($prioridades as $p)
-                                                <option {{old('prioridad_id')==$p->id?'selected':''}} value="{{$p->id}}">{{$p->nombre}}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div class="form-group">
-                                            <label for="">Técnico</label>
-                                            <select value="{{old('tecnico_id')}}" name="tecnico_id" id="select_tecnicos" class="form-control">
-                                                <option value="">Seleccione Técnico</option>
-                                                @foreach ($tecnicos as $t)
-                                                    <option value="{{$t->id}}" {{old('tecnico_id')==$t->id?'selected':''}}>{{$t->nombre}}</option>
-                                                @endforeach
-                                            </select>
-
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div class="form-group">
-                                            <label for="">Estacion</label>
-                                            <select value="{{old('estacion_id')}}" name="estacion_id" class="form-control">
-                                                <option value="">Seleccione Estación</option>
-                                                @foreach ($estaciones as $e)
-                                                    <option value="{{$e->id}}" {{old('estacion_id')==$e->id?'selected':''}}>{{$e->nombre}}</option>
-                                                @endforeach
-                                            </select>
-
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                
                                 <div class="col-lg-4 hidden" id="fecha">
                                     <div class="form-group">
                                         <label for="">Fecha Visita</label>
@@ -191,6 +195,11 @@
                                         <input type="time" class="form-control" name="hora_visita" value="{{old('hora_visita')}}">
                                     </div>
                                 </div>
+                            </div>
+
+                            {{-- <div class="row">
+                                
+                                
                                 <div class="col-lg-4">
                                     <div class="form-group">
                                         <label for="">Estado Ticket</label>
@@ -202,7 +211,7 @@
                                         </select>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
 
 
                             <div class="row">
@@ -242,8 +251,31 @@
                     $("#select_estado option[value='1']").prop('selected', true);
                     /*marcando por defecto estado creado*/
 
+                    /*marcando por defecto origen llamado telefónico*/
+                    $("#origen_id option[value='1']").prop('selected', true);
+                    /*marcando por defecto origen llamado telefónico*/
+
+                    /*marcando por defecto el area Area Tecnica*/
+                    $("#area_id option[value='1']").prop('selected', true);
+                    /*marcando por defecto el area Area Tecnica*/
+
+                    /*marcando por defecto el tipo Solicitud Cliente*/
+                    $("#tipo_id option[value='1']").prop('selected', true);
+                    /*marcando por defecto el tipo Solicitud Cliente*/
+
+                    /*marcando por defecto el nivel Nivel 1*/
+                    $("#nivel_id option[value='1']").prop('selected',true);
+                    /*marcando por defecto el nivel Nivel 1*/
+
+
+
                     var servicios_id = {!! json_encode(old('servicios_id')) !!};
                     var cliente_id = {!! json_encode(old('cliente_id')) !!};
+                    var nivel_usuario = {!! json_encode(Auth::user()->nivel)!!};
+
+                    
+                    console.log('nivel usuario',nivel_usuario);
+
                     if(cliente_id){
                         var opcion = $('#select_cliente').find('option:selected');
                         var rut = opcion.attr("rut"); 
@@ -279,16 +311,57 @@
                         });
                     }
 
-                    $("#nivel").change(function(){
+                    $("#area_id").change(function(){
+                        var id = $(this).children("option:selected").val();
+                        if(id == 3){
+                            /*seleccionando por defecto nivel Terreno cuando el area sea Torre Control*/
+                            $("#nivel_id option[value='3']").prop('selected', true);
+                            if(nivel_usuario != 1){
+                                $("#fecha").removeClass("hidden");
+                                $("#hora").removeClass("hidden");
+
+                                $('#tipo').removeClass('hidden');
+                                $('#tecnico').removeClass('hidden');
+                                $('#estacion').removeClass('hidden');
+                            }
+                        }else{
+                            $("#nivel_id option[value='1']").prop('selected', true);
+                            $( "#fecha" ).addClass( "hidden" );
+                            $( "#hora" ).addClass( "hidden" );
+
+                            $('#tipo').addClass('hidden');
+                            $('#tecnico').addClass('hidden');
+                            $('#estacion').addClass('hidden');
+                        }
+                    })
+
+                    $("#nivel_id").change(function(){
                         /*cargar tecnicos*/
                         var id = $(this).children("option:selected").val();
                         if(id == 3){
-                            $("#fecha").removeClass("hidden");
-                            $("#hora").removeClass("hidden");
+                            
 
-                        }else if(id == 1 || id == 2){
+                            /*seteando el area   Torre control cuando el nivel sea 3 (Terreno)*/
+                            $("#area_id option[value='3']").prop('selected', true);
+                            if(nivel_usuario != 1){
+                                $("#fecha").removeClass("hidden");
+                                $("#hora").removeClass("hidden");
+
+                                $('#tipo').removeClass('hidden');
+                                $('#tecnico').removeClass('hidden');
+                                $('#estacion').removeClass('hidden');
+                            }
+                            
+
+                        }/*else if(id == 1 || id == 2){*/
+                        else{
+                            $("#area_id option[value='1']").prop('selected', true);
                             $( "#fecha" ).addClass( "hidden" );
                             $( "#hora" ).addClass( "hidden" );
+
+                            $('#tipo').addClass('hidden');
+                            $('#tecnico').addClass('hidden');
+                            $('#estacion').addClass('hidden');
 
                         }
 

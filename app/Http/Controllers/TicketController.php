@@ -76,6 +76,7 @@ class TicketController extends Controller
     {
         //$request->flash();
         $inputs = $request->all();
+        $inputs['estado_id'] = 1; //por defecto estado creado
         $inputs['usuarios_id'] = Auth::user()->id;
         //dd($inputs);
         $mensajes = [
@@ -86,7 +87,7 @@ class TicketController extends Controller
             'descripcion.required'=>'La Descripción es obligatoria'
 
         ];
-        $validator = Validator::make($request->all(), [
+        $validator = Validator::make($inputs, [
             'origen_id' => 'required',
             'tipo_id' => 'required',
             'area_id' => 'required',
