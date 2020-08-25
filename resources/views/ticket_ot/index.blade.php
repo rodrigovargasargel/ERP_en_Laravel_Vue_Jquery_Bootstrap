@@ -19,38 +19,42 @@
 	@include('ticket_ot.modal_comentarios')
 	@include('ticket_ot.modal_cierre_ot')
 
-	<table class="table table-bordered">
-		<tr>
-			<th> Ticket </th>
-			<th> Cliente </th>
-			<th> Servicio </th>
-			<th> Fecha Visita </th>
-			<th> Técnico </th>
-			<th> Trabajos </th>
-			<th> Equipos </th>
-			<th> Estado </th>
-			<th> Opciones </th>
-		</tr>
+	<table class="table table-bordered dataTabless">
+        <thead>
+    		<tr>
+    			<th> Ticket </th>
+    			<th> Cliente </th>
+    			<th> Servicio </th>
+    			<th> Fecha Visita </th>
+    			<th> Técnico </th>
+    			<th> Trabajos </th>
+    			<th> Equipos </th>
+    			<th> Estado </th>
+    			<th> Opciones </th>
+    		</tr>
+        </thead>
+        <tbody>
 		@foreach ($data as $row)
-		<tr>
-			<td> {{ @$row->tickets->id }} </td>
-			<td> {{ @$row->tickets->clientes->nombre }} </td>
-			<td> {{ @$row->tickets->servicios->Codigo }} </td>
-			<td> {{ @$row->tickets->fecha_visita }} </td>
-			<td> {{ @$row->tickets->tecnico->nombre }} </td>
-			<td> {{ @$row->ticket_ot_detalle->count() }} <i class="detalle fa fa-eye" attr="{{ $row->id }}"></i> </td>
-			<td> {{ @$row->ticket_ot_equipo->count() }} <i class="equipos fa fa-eye" attr="{{ $row->id }}"></i> </td>
-			<td class="ot-{{ $row->id }}"> {{ @$row->ticket_estado->nombre }} </td>
-			<td>
-				<a class="btn btn-info btn-sm fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
-				<a class="btn btn-success btn-sm fa fa-comments" attr="{{ $row->tickets->id }}" title="COMENTARIOS"></a>
-				<a class="btn btn-warning btn-sm fa fa-edit" href="{{ route('ots.edit', $row->id) }}" title="EDITAR"></a>
-				@if ($row->estado_id != 9)
-					<a class="btn btn-warning btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ $row->tickets->id }}" ot="{{ $row->id }}"  title="CERRAR OT"></a>
-				@endif
-			</td>
-		</tr>
+    		<tr>
+    			<td> {{ @$row->tickets->id }} </td>
+    			<td> {{ @$row->tickets->clientes->nombre }} </td>
+    			<td> {{ @$row->tickets->servicios->Codigo }} </td>
+    			<td> {{ @$row->tickets->fecha_visita }} </td>
+    			<td> {{ @$row->tickets->tecnico->nombre }} </td>
+    			<td> {{ @$row->ticket_ot_detalle->count() }} <i class="detalle fa fa-eye" tkt="{{@$row->tickets->id}}" attr="{{ $row->id }}"></i> </td>
+    			<td> {{ @$row->ticket_ot_equipo->count() }} <i class="equipos fa fa-eye" tkt="{{@$row->tickets->id}}" attr="{{ $row->id }}"></i> </td>
+    			<td class="ot-{{ $row->id }}"> {{ @$row->ticket_estado->nombre }} </td>
+    			<td>
+    				<a class="btn btn-info btn-sm fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
+    				<a class="btn btn-success btn-sm fa fa-comments" attr="{{ $row->tickets->id }}" title="COMENTARIOS"></a>
+    				<a class="btn btn-warning btn-sm fa fa-edit" href="{{ route('ots.edit', $row->id) }}" title="EDITAR"></a>
+    				@if ($row->estado_id != 9)
+    					<a class="btn btn-warning btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ @$row->tickets->id }}" ot="{{ $row->id }}"  title="CERRAR OT"></a>
+    				@endif
+    			</td>
+    		</tr>
 		@endforeach
+        </tbody>
 	</table>
 	{!! $data->links() !!}
 	<p class="text-center text-primary"><small> -- . -- </small></p>
@@ -65,7 +69,8 @@
         $('#modal-trabajos').modal('show');
         // parametros para armar la data table
         var id = $(this).attr('attr');
-        $(".nro_ot").html(id);
+        var tkt = $(this).attr('tkt');
+        $(".nro_ot").html(tkt);
 
         var url = "{{ url('ots/trabajos') }}/"+id;
         tablita = $('#tabla_ver_trabajos').DataTable({
@@ -85,11 +90,37 @@
 	    });
     });
 
+
+    $(document).ready(function(){
+        $('.dataTabless').DataTable({
+            pageLength: 25,
+            responsive: true,
+            dom: '<"html5buttons"B>lTfgitp',
+            buttons: [
+                {extend: 'excel', title: 'Ordenes de Trabajo Teledata'},
+                {extend: 'pdf', title: 'Ordenes de Trabajo Teledata'},
+                {extend: 'print',
+                    customize: function (win){
+                        $(win.document.body).addClass('white-bg');
+                        $(win.document.body).css('font-size', '10px');
+
+                        $(win.document.body).find('table')
+                            .addClass('compact')
+                            .css('font-size', 'inherit');
+                    }
+                }
+            ],
+            language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+        });
+    });
+
+
     $(document).on('click', '.equipos', function() {
         $('#modal-equipos').modal('show');
         // parametros para armar la data table
         var id = $(this).attr('attr');
-        $(".nro_ot").html(id);
+        var tkt = $(this).attr('tkt');
+        $(".nro_ot").html(tkt);
 
         var url = "{{ url('ots/equipos') }}/"+id;
         tablita = $('#tabla_ver_equipos').DataTable({
@@ -135,8 +166,9 @@
     });
 
     $(document).on('click', '.fa-cog', function() {
+    	$(".id_tkt").html($(this).attr('attr'));
         $("#nro_ot").val($(this).attr('ot'));
-    	$("#id_tkt").val($(this).attr('attr'));
+        $("#id_tkt").val($(this).attr('attr'));
         $('#modal-cierre-ot').modal('show');
     });
 
