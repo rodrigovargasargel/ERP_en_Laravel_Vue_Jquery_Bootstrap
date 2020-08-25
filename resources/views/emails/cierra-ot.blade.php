@@ -36,7 +36,6 @@
     </h4>
 
     @php($cierre = @$ticket->ticket_cierre)
-    @php($cierre = @$cierre->first())
 
     <h4 class="sub-titulo">Fecha Salida: 
       <span class="parrafo">{{ @date("d-m-Y", @strtotime(@$cierre->fecha_salida)) }} {{ @date("H:i", @strtotime(@$cierre->hora_salida)) }}</span>

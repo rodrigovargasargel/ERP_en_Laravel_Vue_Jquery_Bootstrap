@@ -15,7 +15,7 @@
 	                <a>Mantenedores</a>
 	            </li>
 	            <li class="active">
-	                <strong>Crear Nueva OT</strong>
+	                <strong>Editar Orden de Trabajo N° {{$ticket->id}}</strong>
 	            </li>
 	        </ol>
 	    </div>
@@ -79,7 +79,7 @@
 				<strong> * Estado OT:</strong>
 				<select name="estado_id" class="form-control estado_id">
 	                @foreach($estados as $fila )
-	                	@if (($fila->id != 9) && ($data->estado_id != 9))
+	                	@if ((($fila->id != 9) && ($data->estado_id != 9)) || (($fila->id == 9) && ($data->estado_id == 9)))
 	                    	<option value="{{$fila->id}}" {{ ($data->estado_id == $fila->id) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
 	                    @endif
 	                @endforeach
