@@ -102,7 +102,11 @@
                                                    @endforeach</td>
                                                <td>{{@$cliente->servicios->sum('Valor')}}</td>
                                                <td>{{round( $valorpesos, 0, PHP_ROUND_HALF_UP)}}</td>
+                                               @if($servicio->tipo_facturas->codigo != "FSMIOC")
                                                <td><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div></td>
+                                                @else
+                                                   <td><div id="factura{{$index}}"><a href="#" data-toggle="modal" data-target="#myModal2"><i class="fa fa-file"></i> (+)OC/HES</a> </div></td>
+                                               @endif
                                            </tr>
                                          @endif
 
@@ -117,6 +121,71 @@
 
 
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!----- modales ---->
+        <div class="modal inmodal" id="myModal2" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content animated flipInY">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                        <h4 class="modal-title">Agregar OC/HES</h4>
+                        <small class="font-bold" id="lbl_cliente"></small>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="table-responsive">
+                                <table class="table table-responsive table-bordered table-hover">
+                                    <thead>
+                                            <th>OC</th>
+                                            <th>Fecha OCo</th>
+
+
+                                    </thead>
+                                    <tbody id="tabla_oc">
+                                    <td><input type="text" class="form-control" name="num_oc"> </td>
+                                    <td><input type="date" class="form-control" name="fecha_oc"> </td>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="table-responsive">
+                                <table class="table table-responsive table-bordered table-hover">
+                                    <thead>
+                                            <th>HES</th>
+                                            <th>Fecha HES</th>
+
+
+                                    </thead>
+                                    <tbody id="tabla_hes">
+                                    <tr>
+                                    <td><input type="text" class="form-control" name="hes1"> </td>
+                                    <td><input type="date" class="form-control" name="fecha_hes1"> </td>
+                                    </tr>
+                                    <tr>
+                                    <td><input type="text" class="form-control" name="hes2"> </td>
+                                    <td><input type="date" class="form-control" name="fecha_hes2"> </td>
+                                    </tr>
+                                    <tr>
+                                    <td><input type="text" class="form-control" name="hes3"> </td>
+                                    <td><input type="date" class="form-control" name="fecha_hes3"> </td>
+                                    </tr>
+                                    <tr>
+                                    <td><input type="text" class="form-control" name="hes4"> </td>
+                                    <td><input type="date" class="form-control" name="fecha_hes4"> </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+                        <!--<button type="button" class="btn btn-primary">Save changes</button>-->
                     </div>
                 </div>
             </div>

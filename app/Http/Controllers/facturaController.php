@@ -80,7 +80,7 @@ class facturaController extends Controller
         $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
         $UF = $UfClass->getValue($FechaFacturacion);
         //$UF = $UfClass->getValue(date('Y/m/d'));
-        $tipo_facturacion=mantenedor_tipo_factura::query()->get();
+        $tipo_facturacion=mantenedor_tipo_factura::query()->orderBy('codigo')->get();
         $consulta = "No hay registros";
         $clientes=Cliente::all();
         return view('facturacion.masiva',['mantenedor_tipo_factura'=>$tipo_facturacion,'consulta'=>$consulta,'uf'=>$UF,'fecha_uf'=>$FechaUF, 'clientes'=>$clientes]);
