@@ -102,7 +102,7 @@
                                                    @endforeach</td>
                                                <td>{{@$cliente->servicios->sum('Valor')}}</td>
                                                <td>{{round( $valorpesos, 0, PHP_ROUND_HALF_UP)}}</td>
-                                               @if($servicio->tipo_facturas->codigo != "FSMIOC")
+                                               @if($servicio->tipo_facturas->codigo != "FSMOC")
                                                <td><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div></td>
                                                 @else
                                                    <td><div id="factura{{$index}}"><a href="#" data-toggle="modal" data-target="#myModal2"><i class="fa fa-file"></i> (+)OC/HES</a> </div></td>
