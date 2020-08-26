@@ -56,8 +56,8 @@
                                     <th>Cliente</th>
                                     <th>Num DTE</th>
                                     <th>Tipo DTE</th>
-                                    <th>Fecha_emis_DTE</th>
-                                    <th>Fecha_venc_DTE</th>
+                                    <th>Fecha_Emis DTE</th>
+                                    <th>Fecha_Venc DTE</th>
                                     <th>Monto Total</th>
                                     <th>Monto Pagado</th>
                                     <th>Anulado</th>
@@ -136,7 +136,7 @@
                                     @endforeach
                                     <div>
                                         <h4>
-                                        <span class="pull-right text-bold"  name="total_saldo" id="total_saldo" >TOTAL DEUDAS: $ {{number_format($total_saldo,0,',','.')}}</span>
+                                        <span class="pull-right text-bold"  name="total_saldo" id="total_saldo" >MONTO TOTAL VENCIDOS: $ {{number_format($total_saldo,0,',','.')}}</span>
                                         </h4>
                                     </div>
 
