@@ -135,7 +135,8 @@
                                                 {{$servicio->estado_servicios->nombre}}
 
                                             </td>
-                                        <td><input type='checkbox' class='js-switch_3' name='check[]'></td>
+                                        <td>
+                                            <input type='checkbox' class='js-switch_3' name='check[]'></td>
                                         </tr>
 
                                     @endforeach
