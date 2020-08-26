@@ -9,18 +9,6 @@
 				<div class="row">
 					<div class="col-xs-6 col-sm-4 col-md-4">
 						<div class="form-group ">
-							<strong> * Fecha Salida:</strong>
-							<input type="date" name="fecha_salida" id="fecha_salida" class="form-control" value="">
-						</div>
-					</div>
-					<div class="col-xs-6 col-sm-2 col-md-2">
-						<div class="form-group ">
-							<strong> * Hora S.:</strong>
-							<input type="time" name="hora_salida" id="hora_salida" class="form-control" value="">
-						</div>
-					</div>
-					<div class="col-xs-6 col-sm-4 col-md-4">
-						<div class="form-group ">
 							<strong> * Fecha LLegada:</strong>
 							<input type="date" name="fecha_llegada" id="fecha_llegada" class="form-control" value="">
 						</div>
@@ -31,7 +19,19 @@
 							<input type="time" name="hora_llegada" id="hora_llegada" class="form-control" value="">
 						</div>
 					</div>
-
+					<div class="col-xs-6 col-sm-4 col-md-4">
+						<div class="form-group ">
+							<strong> * Fecha Salida:</strong>
+							<input type="date" name="fecha_salida" id="fecha_salida" class="form-control" value="">
+						</div>
+					</div>
+					<div class="col-xs-6 col-sm-2 col-md-2">
+						<div class="form-group ">
+							<strong> * Hora S.:</strong>
+							<input type="time" name="hora_salida" id="hora_salida" class="form-control" value="">
+						</div>
+					</div>
+					
 					<div class="col-xs-12 col-sm-12 col-md-12">
 						<div class="form-group ">
 							<strong>* Observaciones:</strong>
