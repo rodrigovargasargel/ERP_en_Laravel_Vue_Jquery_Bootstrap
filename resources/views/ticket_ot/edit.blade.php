@@ -15,7 +15,7 @@
 	                <a>Mantenedores</a>
 	            </li>
 	            <li class="active">
-	                <strong>Crear Nueva OT</strong>
+	                <strong>Editar Orden de Trabajo N° {{$ticket->id}}</strong>
 	            </li>
 	        </ol>
 	    </div>
@@ -62,13 +62,13 @@
 				<p> {{ @$ticket->ticket_area->nombre}} </p>
 			</div>
 			<div class="col-xs-5 col-sm-2 col-md-2">
-				<strong> Fecha Visita:</strong>
+				<strong> * Fecha Visita:</strong>
 				<div class="form-group ">
 					<input type="date" name="fecha_visita" class="form-control" value="{{ $ticket->fecha_visita }}">
 				</div>
 			</div>
 			<div class="col-xs-7 col-sm-3 col-md-3">
-				<strong> Técnico:</strong>
+				<strong> * Técnico:</strong>
 				<select name="tecnico" class="form-control tecnico_id">
 	                @foreach($tecnicos as $fila )
 	                    <option value="{{$fila->id}}" {{ ($ticket->tecnico_id == $fila->id) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
@@ -76,13 +76,28 @@
 	            </select>
 			</div>
 			<div class="col-xs-5 col-sm-2 col-md-2">
-				<strong> Estado OT:</strong>
+				<strong> * Estado OT:</strong>
 				<select name="estado_id" class="form-control estado_id">
 	                @foreach($estados as $fila )
-	                    <option value="{{$fila->id}}" {{ ($data->estado_id == $fila->id) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
+	                	@if ((($fila->id != 9) && ($data->estado_id != 9)) || (($fila->id == 9) && ($data->estado_id == 9)))
+	                    	<option value="{{$fila->id}}" {{ ($data->estado_id == $fila->id) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
+	                    @endif
 	                @endforeach
 	            </select>
 			</div>
+		</div>
+		<div class="row hidden comentario">
+			<div class="col-xs-1 col-sm-5 col-md-7" >
+
+			</div>
+			<div class="col-xs-6 col-sm-7 col-md-5" >
+				<strong> * Comentario de estado OT <span class="lbl-comments"> </span>:</strong>
+				<div class="form-group ">
+					<input type="text" name="comentario" class="form-control" value="{{ old('comentario') }}">
+				</div>
+			</div>
+		</div>
+		<div class="row">
 			<div class="col-xs-7 col-sm-12 col-md-12">
 				<strong> Observaciones:</strong>
 				<div class="form-group ">
@@ -96,7 +111,7 @@
 		@csrf
 		<div class="row">
 			<div class="col-xs-12 col-sm-6 col-md-6">
-				<p> <b> Trabajos : </b> </p>
+				<p> <b> * Trabajos : </b> </p>
 				@php ( $filas_visibles = $ot_detalle->count() )
 				@php ( $x = 0 )
 				@foreach ($ot_detalle as $value)
@@ -283,6 +298,15 @@
 	    		}
 	    	});
 
+	    	$('.estado_id').change(function(e){
+	    		if (($(this).val() == "5") || ($(this).val() == "9")) {
+	    			$('.lbl-comments').html($('.estado_id option:selected').text().replace('o', 'a'));
+		            $('.comentario').removeClass("hidden").addClass("show");
+		        } else {
+		        	$('.comentario').val("");
+		        	$('.comentario').removeClass("show").addClass("hidden");
+		        }
+	    	});
 	    });
 	</script>
 @stop

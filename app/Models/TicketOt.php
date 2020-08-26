@@ -8,6 +8,7 @@ class TicketOt extends Model
 {
     protected $table = 'ticket_ot';
     public $timestamps = true;
+    public $comentario;
 
     protected $fillable = ['ticket_id', 'usuario_id', 'path', 'estado_id', 'descripcion'];
 

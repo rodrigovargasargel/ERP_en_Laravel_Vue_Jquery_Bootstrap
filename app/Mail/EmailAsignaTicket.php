@@ -21,15 +21,18 @@ class EmailAsignaTicket extends Mailable
 
     public $ticket;
     public $tipo;
+    public $modificacion;
     public $arr_titulo = array( 
                                 1 => "Asignación Ticket de Soporte N° ", 
                                 2 => "Ásignación Orden de Trabajo para Ticket N° ",
+                                3 => "Modificación Ticket N° ", 
                             );
 
-    public function __construct(Ticket $ticket, $tipo)
+    public function __construct(Ticket $ticket, $tipo, $modificacion = " ")
     {
         $this->ticket = $ticket;
         $this->tipo = $tipo;
+        $this->modificacion = $modificacion;
     }
 
     /**
@@ -44,6 +47,7 @@ class EmailAsignaTicket extends Mailable
         ->with([
             'ticket' => $this->ticket,
             'tipo' => $this->tipo,
+            'modificacion' => $this->modificacion,
             'titulo' => $this->arr_titulo[$this->tipo].$this->ticket->id
         ]);
     }
