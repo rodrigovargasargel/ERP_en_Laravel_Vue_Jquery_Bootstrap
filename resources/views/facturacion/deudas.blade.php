@@ -54,9 +54,10 @@
                                 <tr>
 
                                     <th>Cliente</th>
-                                    <th>Num Doc</th>
-                                    <th>Fecha_Doc</th>
-                                    <th>Fecha_vencimiento</th>
+                                    <th>Num DTE</th>
+                                    <th>Tipo DTE</th>
+                                    <th>Fecha_emis_DTE</th>
+                                    <th>Fecha_venc_DTE</th>
                                     <th>Monto Total</th>
                                     <th>Monto Pagado</th>
                                     <th>Anulado</th>
@@ -100,6 +101,9 @@
                                                         <small>{{$factura->NumeroDocumento}} </small>
                                                     </td>
                                                     <td >
+                                                        <small>{{$factura->cliente->tipoClientes->nombre}} </small>
+                                                    </td>
+                                                    <td >
                                                         <small>{{$factura->FechaFacturacion}}</small>
                                                     </td>
                                                     <td >
@@ -124,13 +128,17 @@
 
                                                 </tr>
                                                 @endif
-
-
+                                        <?php
+                                        $total_saldo=$total_saldo+$saldo;
+                                        ?>
 
 
                                     @endforeach
-
-
+                                    <div>
+                                        <h4>
+                                        <span class="pull-right text-bold"  name="total_saldo" id="total_saldo" >TOTAL DEUDAS: $ {{number_format($total_saldo,0,',','.')}}</span>
+                                        </h4>
+                                    </div>
 
                                 </tbody>
 
