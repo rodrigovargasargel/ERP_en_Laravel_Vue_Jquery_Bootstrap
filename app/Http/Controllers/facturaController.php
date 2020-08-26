@@ -97,7 +97,7 @@ class facturaController extends Controller
         $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
         $UF = $UfClass->getValue($FechaFacturacion);
        //$UF = $UfClass->getValue(date('Y/m/d'));
-        $tipo_facturacion=mantenedor_tipo_factura::query()->get();
+        $tipo_facturacion=mantenedor_tipo_factura::query()->orderBy('codigo')->get();
         $clientes=Cliente::query()->with('ultima_factura')->with(['servicios' => function ($q) use ($tipo_factura) {
             $q->with('estado_servicios')->with('tipo_facturas');
             $q->where('TipoFactura',$tipo_factura)
