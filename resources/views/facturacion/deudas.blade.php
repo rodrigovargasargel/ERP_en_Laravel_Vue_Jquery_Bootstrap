@@ -100,10 +100,10 @@
                                                         <small>{{$factura->NumeroDocumento}} </small>
                                                     </td>
                                                     <td >
-                                                        <small>{{$fecha1}}</small>
+                                                        <small>{{$factura->FechaFacturacion}}</small>
                                                     </td>
                                                     <td >
-                                                        <small>{{$fecha2}}</small>
+                                                        <small>{{$factura->FechaVencimiento}}</small>
                                                     </td>
                                                     <td align="right">
                                                         <small>{{$total}} </small>
