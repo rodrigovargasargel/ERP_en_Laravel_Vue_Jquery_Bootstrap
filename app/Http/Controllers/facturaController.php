@@ -310,10 +310,7 @@ class facturaController extends Controller
             $response_array['NombrePdf'] = $urlPdf;
             $response_array['status'] = 1;
             $success=true;
-            // }else{
-            //     $response_array['Message'] = 'Error al obtener los datos '.$urlPdf. ' PdfContent '.$PdfContent;
-            //     $response_array['status'] = 5;
-            // }
+
 
         }else{
             $response_array['Message'] = $FacturaBsale['Message'];

@@ -17,6 +17,13 @@ class factura extends Model
 
     const CREATED_AT = 'create_at';
 
+    public function pagos(){
+    return  $this->hasMany(Factura_Pago::class, 'FacturaId', 'Id');
+}
+    public function pagos2(){
+        return  $this->hasMany(\App\factura_pago::class, 'FacturaId', 'Id');
+    }
+
 
 
 

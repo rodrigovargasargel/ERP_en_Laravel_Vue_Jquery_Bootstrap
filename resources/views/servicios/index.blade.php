@@ -370,9 +370,20 @@
                 url: url,
                 type: 'GET',
                 success: function(data) {
+                    console.log(data)
+                    console.log('pagos: '+data.Ultima2);
                     Object.keys(data).forEach(key => $('.'+key).html(data[key]))
-                    console.log('hola'+nombrecliene);
+
+                    if((data.Ultima2["FechaPago"] != null)||(data.Ultima2["FechaPago"] != ""))
+                        var pago="<span class='text-info'>Pagado el "+data.Ultima2["FechaPago"]+"</span>";
+                    else
+                        var pago="<span class='text-danger'>No</span>"
+
+                    //console.log('hola'+nombrecliene);
                     $('.rvNombreCliente').html(nombrecliene);
+                    $('.ultimodte').html('<a href="'+data.Ultima["UrlPdfBsale"]+'" target="_blank"><i  class="fa fa-file-pdf-o"></i>  '+data.Ultima["NumeroDocumento"]+'</a>');
+                    $('.fechaultimodte').html(data.Ultima["FechaFacturacion"]);
+                    $('.dtepagado').html(pago);
                     $('.tipos').hide();
                     $('.serv-'+tipoServ).show()
 

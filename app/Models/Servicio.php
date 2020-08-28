@@ -92,7 +92,8 @@ class Servicio extends Model
         return $this->hasOne(TraficoGenerado::class, 'IdServicio', 'Id');
     }
     public function ultima_factura(){
-        return $this->hasOne(\Factura::class, 'Rut','Rut')->latest();
+        //return $this->hasOne(\Factura::class, 'Rut','Rut')->latest();
+        return $this->hasOne(Factura::class, 'Rut','Rut')->where('EstatusFacturacion','!=',0)->latest();
        // return $this->hasOne(\App\factura::getConnection,'Rut','Rut')->orderBy('create_at', 'desc')->first();
       //  return factura::query()->where('Rut','=',$this->Rut)->orderBy('create_at', 'desc')->first();
     }

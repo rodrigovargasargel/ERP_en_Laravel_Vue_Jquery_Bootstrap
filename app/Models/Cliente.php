@@ -49,6 +49,7 @@ class Cliente extends Model
         //  return factura::query()->where('Rut','=',$this->Rut)->orderBy('create_at', 'desc')->first();
     }
 
+
     public function contacto(){
         return $this->hasMany(Contacto::class, 'rut', 'rut');
     }
