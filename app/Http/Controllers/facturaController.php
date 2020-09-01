@@ -78,8 +78,8 @@ class facturaController extends Controller
        // $FechaUfApi = $run->fechaApiSbif($FechaUF);
         $FechaFacturacion = explode('/', $FechaUF);
         $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
-        $UF = $UfClass->getValue($FechaFacturacion);
-        //$UF = $UfClass->getValue(date('Y/m/d'));
+       // $UF = $UfClass->getValue($FechaFacturacion);
+       $UF = $UfClass->getValue(date('Y/m/d'));
         $tipo_facturacion=mantenedor_tipo_factura::query()->orderBy('codigo')->get();
         $consulta = "No hay registros";
         $clientes=Cliente::all();
@@ -95,8 +95,8 @@ class facturaController extends Controller
         // $FechaUfApi = $run->fechaApiSbif($FechaUF);
         $FechaFacturacion = explode('/', $FechaUF);
         $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
-        $UF = $UfClass->getValue($FechaFacturacion);
-       //$UF = $UfClass->getValue(date('Y/m/d'));
+       // $UF = $UfClass->getValue($FechaFacturacion);
+       $UF = $UfClass->getValue(date('Y/m/d'));
         $tipo_facturacion=mantenedor_tipo_factura::query()->orderBy('codigo')->get();
         $clientes=Cliente::query()->with('ultima_factura')->with(['servicios' => function ($q) use ($tipo_factura) {
             $q->with('estado_servicios')->with('tipo_facturas');
