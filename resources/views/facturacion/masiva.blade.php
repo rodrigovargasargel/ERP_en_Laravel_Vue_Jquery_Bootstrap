@@ -11,6 +11,7 @@
         $old="";
     }
     use Carbon\Carbon;
+    Carbon::setLocale('es');
     //$carbon = new \Carbon\Carbon();
             $ufr=round( $uf, 0, PHP_ROUND_HALF_UP);
     $fecha1=Carbon::parse($fecha_uf);

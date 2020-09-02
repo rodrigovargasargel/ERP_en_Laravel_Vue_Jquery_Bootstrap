@@ -623,6 +623,10 @@ class facturaController extends Controller
     public function facturar_masiva(Request $request){
         $modo=2;
         $rv_estado=0;
+        Carbon::setLocale('es');
+      $date = Carbon::now();
+      $mes_actual= $date->format('F'); // July
+      $mes_anterior= $date->subMonth()->format('F'); // June
        // dd($request->factura['rut']);
        // $servicio=Servicio::query()->with('clientes')->where('id','=',$servicio)->first();
         //dd($servicio);
@@ -685,7 +689,7 @@ class facturaController extends Controller
                 foreach($Detalles as $Detalle) {
 
                     $Detalle['tipo_pago_bsale']=15; //20 dias
-                    $Concepto = $Detalle["Codigo"].' '.$Detalle["Conexion"].' '.$Detalle["Descripcion"]. "Mes Agosto";
+                    $Concepto = $Detalle["Codigo"].' '.$Detalle["Conexion"].' '.$Detalle["Descripcion"]. " ".$mes_anterior;
                     $Cantidad = 1;
                     $Descuento = $Detalle['Descuento'];
                     $Valor = $Descuento*$UF;
@@ -742,6 +746,11 @@ class facturaController extends Controller
 
     public function sendFacturaBsaleFromMasiva($Cliente,$Detalles,$UF,$Tipo,$TipoToken,$getRegCity){
         // si se quiere enviar datos de prueba a la api usar el token 2 para pruebas
+        Carbon::setLocale('es');
+        $date = Carbon::now();
+        $mes_actual= $date->format('F'); // July
+        $mes_anterior= $date->subMonth()->format('F'); // June
+
         $TipoToken = $TipoToken;
         // $run = new Method;
         //dd($Detalles);
@@ -818,7 +827,7 @@ class facturaController extends Controller
       //  $Detalle = $Detalles;
        // dd($Detalles);
             $Detalle['tipo_pago_bsale']=15; //20 dias
-            $Concepto = $Detalle["Codigo"].' '.$Detalle["Conexion"].' '.$Detalle["Descripcion"]. "Mes Agosto";
+            $Concepto = $Detalle["Codigo"].' '.$Detalle["Conexion"].' '.$Detalle["Descripcion"]. "Mes ".$mes_anterior;
             $Cantidad = 1;
             $Descuento = $Detalle['Descuento'];
             $Valor = $Detalle["Valor"]*$UF;
