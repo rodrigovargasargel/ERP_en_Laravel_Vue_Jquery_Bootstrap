@@ -14,7 +14,13 @@
     //$carbon = new \Carbon\Carbon();
             $ufr=round( $uf, 0, PHP_ROUND_HALF_UP);
     $fecha1=Carbon::parse($fecha_uf);
+    $mes_actual= $fecha1->format('F');
     $fecha1=$fecha1->format('d-m-Y');
+
+    //$date = \Carbon\Carbon::now();
+    //$mes_actual= $fecha1->format('F'); // July
+    //echo $date->subMonth()->format('F'); // June
+
 
     ?>
 
@@ -30,7 +36,7 @@
                     <a>Facturacion</a>
                 </li>
                 <li class="active">
-                    <strong>Facturación Masiva</strong>
+                    <strong>Facturación Masiva</strong> {{$mes_actual}}
                 </li>
             </ol>
         </div>
@@ -45,10 +51,10 @@
                         <div class="col-lg-5">
 
                           <li>
-                            <label> Fecha próxima Facturación:</label> {{$fecha1}}
+                            <label> Fecha  Facturación:</label> {{$fecha1}}
                           </li>
                             <li>
-                                <label> Valor  UF para entonces: </label> ${{number_format($ufr,0,',','.')}}
+                                <label> Valor  UF para Hoy: </label> ${{number_format($ufr,0,',','.')}}
                             </li>
                             
 
@@ -79,10 +85,7 @@
                                     <th>Detalle de Servicios</th>
                                     <th>Valor Total en UF</th>
                                     <th>Valor Total en pesos</th>
-
                                     <th>Acciones</th>
-
-
                                 </thead>
                                 <tbody>
                                 @if($consulta != "No hay registros")
@@ -92,7 +95,7 @@
                                             $valorpesos=$ufr * $cliente->servicios->sum('Valor');
                                                     ?>
                                            <tr>
-                                               <td>{{@$cliente->nombre}}</td>
+                                               <td>{{@$cliente->nombre}} - {{$index}}</td>
                                                <td>{{@$cliente->ultima_factura->create_at}}</td>
                                                <td><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a> </td>
                                                <td>{{@$cliente->servicios->count()}}</td>
@@ -102,11 +105,19 @@
                                                    @endforeach</td>
                                                <td>{{@$cliente->servicios->sum('Valor')}}</td>
                                                <td>{{round( $valorpesos, 0, PHP_ROUND_HALF_UP)}}</td>
-                                               @if($servicio->tipo_facturas->codigo != "FSMOC")
-                                               <td><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div></td>
-                                                @else
-                                                   <td><div id="factura{{$index}}"><a href="#" data-toggle="modal" data-target="#myModal2"><i class="fa fa-file"></i> (+)OC/HES</a> </div></td>
-                                               @endif
+                                               <?php
+                                               $date = Carbon::parse($cliente->ultima_factura->create_at);
+                                               $mes_facturacion= $date->format('F'); // July
+                                               ?>
+                                               @if ($mes_facturacion==$mes_actual)
+                                                   <td><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a></td>
+                                               @else
+                                                   @if($servicio->tipo_facturas->codigo != "FSMOC")
+                                                   <td><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div></td>
+                                                    @else
+                                                       <td><div id="factura{{$index}}"><a href="#" data-toggle="modal" id="{{$index}}" data-target="#myModal2" onclick="set_id(this)"><i class="fa fa-file"></i> (+)OC/HES</a> </div></td>
+                                                   @endif
+                                                @endif
                                            </tr>
                                          @endif
 
@@ -146,8 +157,8 @@
 
                                     </thead>
                                     <tbody id="tabla_oc">
-                                    <td><input type="text" class="form-control" name="num_oc"> </td>
-                                    <td><input type="date" class="form-control" name="fecha_oc"> </td>
+                                    <td><input type="text" class="form-control" name="num_oc" id="num_oc" value=""> </td>
+                                    <td><input type="date" class="form-control" name="fecha_oc" id="fecha_oc"  value=""> </td>
                                     </tbody>
                                 </table>
                             </div>
@@ -162,22 +173,28 @@
 
                                     </thead>
                                     <tbody id="tabla_hes">
+                                    <input type="hidden" name="id_factura" id="id_factura" value="">
                                     <tr>
-                                    <td><input type="text" class="form-control" name="hes1"> </td>
-                                    <td><input type="date" class="form-control" name="fecha_hes1"> </td>
+                                    <td><input type="text" class="form-control" name="num_hes1" id="num_hes1" value=""> </td>
+                                    <td><input type="date" class="form-control" name="fecha_hes1" id="fecha_hes1"  value=""> </td>
                                     </tr>
                                     <tr>
-                                    <td><input type="text" class="form-control" name="hes2"> </td>
-                                    <td><input type="date" class="form-control" name="fecha_hes2"> </td>
+                                    <td><input type="text" class="form-control" name="num_hes2" value="" id="num_hes2"> </td>
+                                    <td><input type="date" class="form-control" name="fecha_hes2"  id="fecha_hes2"  value=""> </td>
                                     </tr>
                                     <tr>
-                                    <td><input type="text" class="form-control" name="hes3"> </td>
-                                    <td><input type="date" class="form-control" name="fecha_hes3"> </td>
+                                    <td><input type="text" class="form-control" name="num_hes3" value="" id="num_hes3"> </td>
+                                    <td><input type="date" class="form-control" name="fecha_hes3" value="" id="fecha_hes3"> </td>
                                     </tr>
                                     <tr>
-                                    <td><input type="text" class="form-control" name="hes4"> </td>
-                                    <td><input type="date" class="form-control" name="fecha_hes4"> </td>
+                                    <td><input type="text" class="form-control" name="num_hes4" value="" id="num_hes4"> </td>
+                                    <td><input type="date" class="form-control" name="fecha_hes4" value="" id="fecha_hes4"> </td>
                                     </tr>
+                                    <tr>
+                                        <td><input type="text" class="form-control" name="num_hes5" value="" id="num_hes5"> </td>
+                                        <td><input type="date" class="form-control" name="fecha_hes5" value="" id="fecha_hes5">  </td>
+                                    </tr>
+
                                     </tbody>
                                 </table>
                             </div>
@@ -185,7 +202,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
-                        <!--<button type="button" class="btn btn-primary">Save changes</button>-->
+                     <button type="button" class="btn btn-primary" onclick="agrega_hes()">Agregar</button>
                     </div>
                 </div>
             </div>
@@ -193,16 +210,114 @@
         @endsection
         @section('mijava')
             <script>
+                var jsn_oc=[];
+                var jsn_hes=[];
+                var arr_facturas=[];
+                var id_fila_seleccionada=0;
 
+
+                function set_id(e){
+                    $('#id_factura').val(e.id);
+                    id_fila_seleccionada=e.id;
+                    console.log('******* Fila seleccionada: '+ id_fila_seleccionada + '***************************');
+                }
+
+
+                function agrega_hes() {
+                    var tempArray = <?php echo json_encode($clientes); ?>;
+                    console.log(tempArray[id_fila_seleccionada]);
+                    var factura=tempArray[id_fila_seleccionada];
+                    var i = 0;
+                    var bandera_hes=0;
+                    //alert('num oc' + $('#num_oc').val())
+
+                    if (($('#num_oc').val() === null)||($('#num_oc').val() === "") ){
+                        swal('ERROR', 'Debes ingresar el Número de OC', 'error')
+
+                    } else {
+                        if (($('#fecha_oc').val() === null)||($('#fecha_oc').val() === "")) {
+                            swal('ERROR', 'Debes ingresar la fecha de OC', 'error')
+                        }
+                        else {
+
+                            jsn_oc.push({id:factura.id, num_oc: $('#num_oc').val(), fecha_oc: $('#fecha_oc').val()});
+                           // factura.push(jsn_oc);
+                            factura.oc=jsn_oc;
+                            console.log(factura);
+
+                            for (i = 1; i <= 5; i++) {
+
+                                //primero pregunto si el hes viene con algun valor
+                                if (($('#num_hes' + i).val() === null) || ($('#num_hes' + i).val() === "")) {
+                                    console.log('falta hes ' + i)
+
+                                }
+                                else {
+                                    bandera_hes=1;
+                                    console.log('num hes ' + i + ' ' + $('#num_hes' + i).val())
+                                    console.log('fecha hes ' +i+ ' ' + $('#fecha_hes' + i).val())
+                                    //entonces tambien pregunto si venir su respectiva fecha con valor
+                                    if (($('#fecha_hes' + i).val() === null) || ($('#fecha_hes' + i).val() === "")) {
+                                        swal('ERROR', 'Debes ingresar la fecha de HES ' + $('#num_hes' + i).val(), 'error')
+                                    }
+                                    else {
+                                        //aki inserto el aray hes en el cliente y la factura
+                                        jsn_hes.push({id:factura.id,num_hes:$('#num_hes' + i).val(), fecha_hes:$('#fecha_hes' + i).val()})
+                                        factura.hes=jsn_hes;
+                                        console.log(jsn_hes);
+                                       // swal('OK','Muy bien :)','success')
+
+                                    }
+                                }
+                            }
+
+                            if (bandera_hes===0){ //estp quiere decir que solo va la OC
+                                console.log('listo con OC solamente');
+                                console.log(factura);
+                                factura.hes=jsn_hes;
+                                arr_facturas[id_fila_seleccionada]=factura;
+                                var link='<input type="button" class="btn btn-danger" name="check_oc" id="'+id_fila_seleccionada+'"   onclick="check_factura(this)" value="Emitir DTE">';
+                                $("#factura"+id_fila_seleccionada).html(link)
+                                swal('OK','Muy bien :) sólo con OC','success')
+                                $('#myModal2').modal('toggle');
+
+                            }
+                            else{
+                                console.log('listo con HES y OC');
+                                console.log(factura);
+                                arr_facturas[id_fila_seleccionada]=factura;
+                                var link='<input type="button" class="btn btn-danger" name="check_oc" id="'+id_fila_seleccionada+'"   onclick="check_factura(this)" value="Emitir DTE">';
+                                $("#factura"+id_fila_seleccionada).html(link)
+                                swal('OK','Muy bien, con Hes y OC :D ','success')
+                                $('#myModal2').modal('toggle');
+                            }
+
+
+                        }
+
+                    }
+                }
                 function check_factura(e){
                 var html='<span class="text-muted loading circle fa-2x"></span>';
                     // MAGIA: atrapo collection desde blade que viene del bakend
-                    console.log(e.id);
+                    console.log('cliente oc?: '+e.name);
+
                     var index=e.id;
                     $("#factura"+index).html(html);
                     var tempArray = <?php echo json_encode($clientes); ?>;
-                    console.log(tempArray[e.id]);
-                    var factura=tempArray[e.id];
+                    if (e.name==="check_oc"){
+                        console.log(arr_facturas[e.id]);
+                        console.log(tempArray[e.id]);
+                        var factura=arr_facturas[e.id];
+                    }
+                    else{
+                        console.log(tempArray[e.id]);
+                        var factura=tempArray[e.id];
+                    }
+
+                    console.log('factura que se va al bakend: ');
+                    console.log(factura);
+
                         $.ajax("/facturacion/facturar_masiva", {
                             type: 'POST',
                             dataType: "JSON",
@@ -232,30 +347,7 @@
 
                             }
                         });
-                    /*
-                    var servicio=$(e).attr('id');
-                    var cliente=$(e).attr('contador');
-                    $("#factura"+servicio).html(html);
-                    //swal('Espere','Se va a generar una vista previa del documento','warning')
-                    $.get("/facturacion/facturar_masiva/"+servicio+"/"+cliente+"/2", function (response) {
-                        if (response.success===true)
-                        {
-                           // swal('OK',response.msg + ' url: '+response.url,'success')
-                            var link='<a href="'+response.url+'" target="_blank"  ><i class="fa fa-file-pdf-o"></i></a>'
-                            $("#factura"+servicio).html(link)
-                        }
-                        else{
-                           // swal('ERROR',response.msg,'error')
-                            $("#factura"+servicio).html(response.msg)
-                        }
-                            // ->json(["success"=>true,'msg'=>$mensaje,'url'=>$FacturaBsale->urlPdf]);
-                            // console.log(response.arr);
-                           // var win = window.open(response.url, '_blank');
-                          //  win.focus();
-                        // $(dis).closest('tr').remove();
-                    });
 
-                    */
                 }
 
                 $(document).ready(function() {

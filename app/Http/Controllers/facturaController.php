@@ -72,9 +72,9 @@ class facturaController extends Controller
     public function masiva_index(){
 
         $UfClass = new Uf();
-        $FechaUF = date('Y/m/01');
+        $FechaUF = date('Y/m/d');
         //sumo 1 mes
-        $FechaUF = date("Y/m/01",strtotime($FechaUF."+ 1 month"));
+        //$FechaUF = date("Y/m/01",strtotime($FechaUF."+ 1 month"));
        // $FechaUfApi = $run->fechaApiSbif($FechaUF);
         $FechaFacturacion = explode('/', $FechaUF);
         $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
@@ -89,9 +89,9 @@ class facturaController extends Controller
     public function masiva_get(Request $request){
         $tipo_factura=$request->tipo_factura;
         $UfClass = new Uf();
-        $FechaUF = date('Y/m/01');
+        $FechaUF = date('Y/m/d');
         //sumo 1 mes
-        $FechaUF = date("Y/m/01",strtotime($FechaUF."+ 1 month"));
+       // $FechaUF = date("Y/m/01",strtotime($FechaUF."+ 1 month"));
         // $FechaUfApi = $run->fechaApiSbif($FechaUF);
         $FechaFacturacion = explode('/', $FechaUF);
         $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
@@ -638,6 +638,91 @@ class facturaController extends Controller
         $FacturaBsale = $this->sendFacturaBsaleFromMasiva($Cliente,$Detalles,$UF,$Tipo,$modo,$getRegCity);
         $FacturaBsale['urlPdf'] .= '&123456';
         $urlPdf = $FacturaBsale['urlPdf'];
+        $UrlPdf = $FacturaBsale['urlPdf'];
+        $DocumentoId = $FacturaBsale['id'];
+        $informedSii = $FacturaBsale['informedSii'];
+        $responseMsgSii = $FacturaBsale['responseMsgSii'];
+        $NumeroDocumento = $FacturaBsale['number'];
+        // $expirationDate = date('Y-m-d', $FacturaBsale['expirationDate']);
+        $expirationDate = gmdate("Y-m-d", $FacturaBsale['expirationDate']);
+
+        if ($modo==1){
+            //  Insertar Factura
+            $sql=new factura();
+            $sql->Rut=$Cliente['rut'];;
+            $sql->Grupo=1;
+            $sql->TipoFactura=$Cliente['tipo_cliente']; //en el ERP antiguo este llega como parametro, no se en que se diferencia con  TipoDocumento
+            $sql->EstatusFacturacion=1;
+            $sql->DocumentoIdBsale=$DocumentoId;
+            $sql->NumeroDocumento=$NumeroDocumento;
+            $sql->UrlPdfBsale=$UrlPdf;
+            $sql->informedSiiBsale=$informedSii;
+            $sql->responseMsgSiiBsale=$responseMsgSii;
+            $sql->FechaFacturacion=NOW();
+            $sql->HoraFacturacion=NOW();
+            $sql->TipoDocumento=$Tipo;//en el ERP sntiguo este llega del array cliente[tipo_cliente]
+            $sql->FechaVencimiento=$expirationDate;
+            $sql->IVA=0.19;
+            if(isset($Cliente['oc'])){
+                $sql->NumeroOC=$Cliente['oc'][0]['num_oc'];
+                $sql->FechaOC=$Cliente['oc'][0]['fecha_oc'];
+            }else{
+                $sql->NumeroOC=null;
+                $sql->FechaOC=null;
+            }
+
+            $sql->Referencia=null;
+            $sql->deleted_at=null;
+            $sql->IdUsuarioSession= Auth::user()->id;
+            $sql->CountDTE=0;
+            $sql->create_at=NOW();
+            $sql->update_at=NOW();
+            $sql->NumeroHES=null;
+            $sql->FechaHES=null;
+
+            if ($sql->save()){
+
+                foreach($Detalles as $Detalle) {
+
+                    $Detalle['tipo_pago_bsale']=15; //20 dias
+                    $Concepto = $Detalle["Codigo"].' '.$Detalle["Conexion"].' '.$Detalle["Descripcion"]. "Mes Agosto";
+                    $Cantidad = 1;
+                    $Descuento = $Detalle['Descuento'];
+                    $Valor = $Descuento*$UF;
+                    $Descuento_real=$Valor*$Descuento;
+                    $sql_detalle = new factura_detalle();
+                    //$iva=($Detalle['total']*0.19);
+                    $total_con_iva=($Detalle['Valor']*0.19)-$Descuento;
+                    $sql_detalle->FacturaId=$sql->id;
+                    $sql_detalle->Concepto=$Concepto;
+
+                        $sql_detalle->Valor=$Valor;
+                    $sql_detalle->Descuento=$Descuento;
+                    $sql_detalle->Cantidad=$Cantidad;
+                    $sql_detalle->Total=$total_con_iva;
+                    $sql_detalle->IdServicio=$Detalle["Id"];
+                    $sql_detalle->Codigo=$Detalle["Codigo"];
+                    $sql_detalle->documentDetailIdBsale=null;
+                    $sql_detalle->create_at=NOW();
+                    $sql_detalle->update_at=NOW();
+                    $sql_detalle->delete_at=null;
+                    $sql_detalle->FacturaIdTmp=null;
+
+                    $sql_detalle->save();
+
+
+
+
+                }
+
+
+                $rv_estado=1; //se emitio documento real
+
+
+
+
+            }
+        }
        // dd($urlPdf);
 
         if ($urlPdf != ""){
@@ -733,7 +818,7 @@ class facturaController extends Controller
       //  $Detalle = $Detalles;
        // dd($Detalles);
             $Detalle['tipo_pago_bsale']=15; //20 dias
-            $Concepto = $Detalle["Codigo"];
+            $Concepto = $Detalle["Codigo"].' '.$Detalle["Conexion"].' '.$Detalle["Descripcion"]. "Mes Agosto";
             $Cantidad = 1;
             $Descuento = $Detalle['Descuento'];
             $Valor = $Detalle["Valor"]*$UF;
@@ -758,16 +843,39 @@ class facturaController extends Controller
 
         $references = array();
 
-        if(isset($Detalle['numero_oc'])){
-            $NumeroOC = $Detalle['numero_oc'];
-            if($NumeroOC){
-                $FechaOC = $Detalle['fecha_oc'];
-                $fecha1=Carbon::parse($FechaOC);
-                $FechaOC=$fecha1->format('U');
 
 
-                $reference = array("number" => $NumeroOC, "referenceDate" => $FechaOC, "reason" => "Orden de Compra " . $NumeroOC, "codeSii" => 801);
-                array_push($references,$reference);
+        if(isset($Cliente['oc'])){
+            $OC = $Cliente['oc'];
+            foreach ($Cliente['oc'] as $oc) {
+                $idOC = $oc['id'];
+                if ($idOC==$Cliente["id"]) {
+                    $NumeroOC = $oc['num_oc'];
+                    $FechaOC = $oc['fecha_oc'];
+                    $fecha1 = Carbon::parse($FechaOC);
+                    $FechaOC = $fecha1->format('U');
+
+                    $reference = array("number" => $NumeroOC, "referenceDate" => $FechaOC, "reason" => "Orden de Compra " . $NumeroOC, "codeSii" => 801);
+                    array_push($references, $reference);
+                }
+            }
+        }
+        if(isset($Cliente['hes'])){
+
+            foreach ($Cliente['hes'] as $hes)
+            {
+                $idges=$hes["id"];
+
+                if($idges==$Cliente['id']){
+                    $NumeroHES = $hes['num_hes'];
+                    $FechaHES = $hes['fecha_hes'];
+                    $fecha1=Carbon::parse($FechaHES);
+                    $FechaHES=$fecha1->format('U');
+                    //$FechaHES = $FechaHES->format('U');
+                    // $FechaHES = $dateTime->format('U');
+                    $reference = array("number" => $NumeroHES, "referenceDate" => $FechaHES, "reason" => "Hoja Entrada de servicio " . $NumeroHES, "codeSii" => "HES");
+                    array_push($references,$reference);
+                }
             }
         }
 
