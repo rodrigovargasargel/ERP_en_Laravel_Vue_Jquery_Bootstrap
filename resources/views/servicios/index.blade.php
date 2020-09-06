@@ -370,11 +370,36 @@
                 url: url,
                 type: 'GET',
                 success: function(data) {
+                    console.log(data)
+                    console.log('pagos: '+data.Ultima2);
                     Object.keys(data).forEach(key => $('.'+key).html(data[key]))
-                    console.log('hola'+nombrecliene);
-                    $('.rvNombreCliente').html(nombrecliene);
-                    $('.tipos').hide();
-                    $('.serv-'+tipoServ).show()
+
+                    if((data.Ultima2 === null)) //si tiene pagada su factura
+                    {
+                        var pago="<span class='text-danger'>No</span>"
+
+                        $('.dtepagado').html(pago);
+                    }
+                    else
+                        {
+                        var pago="<span class='text-info'>Pagado el "+data.Ultima2["FechaPago"]+"</span>";
+
+
+                        $('.dtepagado').html(pago);
+                        }
+                     if (data.Ultima === null){  // si tiene factura
+                         $('.ultimodte').html('No Tiene');
+                         $('.fechaultimodte').html("No Tiene");
+                     }
+                     else{
+
+                         $('.ultimodte').html('<a href="'+data.Ultima["UrlPdfBsale"]+'" target="_blank"><i  class="fa fa-file-pdf-o"></i>  '+data.Ultima["NumeroDocumento"]+'</a>');
+                         $('.fechaultimodte').html(data.Ultima["FechaFacturacion"]);
+
+                     }
+                         $('.rvNombreCliente').html(nombrecliene);
+                        $('.tipos').hide();
+                        $('.serv-'+tipoServ).show()
 
                 },
                 error:function (jqXHR, exception) {

@@ -74,10 +74,7 @@
 											<td class="text-right odd"> Plan : &nbsp;</td>
 											<td class="plancitoh" ></td>
 										</tr>
-										<tr>
-										<td class="text-right odd"> Tipo de Cobro : &nbsp;</td>
-										<td class="TipoFactura" width="58%"></td>
-										</tr>
+
 										<tr>
 											<td class="text-right odd"> Valor: &nbsp;</td>
 											<td class="Valor"></td>
@@ -86,18 +83,23 @@
 											<td class="text-right odd"> Estado Servicio : &nbsp;</td>
 											<td class="EstatusServicio" width="58%"></td>
 										</tr>
-										<!--<tr>
-											<td class="text-right odd"> Fecha Inicio Desactivación : &nbsp;</td>
-											<td class="FechaInicioDesactivacion" width="58%"></td>
+										<hr>
+										<tr>
+											<td class="text-right odd"> Tipo de Cobro : &nbsp;</td>
+											<td class="TipoFactura" width="58%"></td>
 										</tr>
 										<tr>
-											<td class="text-right odd"> Fecha Final Desactivación : &nbsp;</td>
-											<td class="FechaFinalDesactivacion" width="58%"></td>
+											<td class="text-right odd"> Último DTE : &nbsp;</td>
+											<td class="ultimodte" width="58%"></td>
 										</tr>
 										<tr>
-											<td class="text-right odd"> Fecha Ultimo Cobro : &nbsp;</td>
-											<td class="FechaUltimoCobro" width="58%"></td>
-										</tr>-->
+											<td class="text-right odd"> Fecha Último DTE : &nbsp;</td>
+											<td class="fechaultimodte" width="58%"></td>
+										</tr>
+										<tr>
+											<td class="text-right odd"> DTE Pagado : &nbsp;</td>
+											<td class="dtepagado" width="58%"></td>
+										</tr>
 									</tbody>
 								</table>
 						</div>
