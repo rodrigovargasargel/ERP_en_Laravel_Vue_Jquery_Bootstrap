@@ -73,21 +73,26 @@
         $(".nro_ot").html(tkt);
 
         var url = "{{ url('ots/trabajos') }}/"+id;
-        tablita = $('#tabla_ver_trabajos').DataTable({
-        	"autoWidth": false,
-        	"destroy": true,
-        	"paging": true,
-    		"searching": true,
-	        "processing": true,
-	        "serverSide": false,
-	        "order": [[1, 'asc']],
-	        "ajax": url,
-	        "columns": [
-	                    { data: 'nombre', name: 'nombre', width: '80% !important' },
-	                    { data: 'estado', name: 'estado', width: '20% !important'},
-	                 ],
-	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
-	    });
+        try{
+            tablita = $('#tabla_ver_trabajos').DataTable({
+                "autoWidth": false,
+                "destroy": true,
+                "paging": true,
+                "searching": true,
+                "processing": true,
+                "serverSide": false,
+                "order": [[1, 'asc']],
+                "ajax": url,
+                "columns": [
+                            { data: 'nombre', name: 'nombre', width: '80% !important' },
+                            { data: 'estado', name: 'estado', width: '20% !important'},
+                         ],
+                "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+            });
+        } catch (e){
+            console.error(e);
+        }
+            
     });
 
 
@@ -123,21 +128,25 @@
         $(".nro_ot").html(tkt);
 
         var url = "{{ url('ots/equipos') }}/"+id;
-        tablita = $('#tabla_ver_equipos').DataTable({
-        	"autoWidth": false,
-        	"destroy": true,
-        	"paging": true,
-    		"searching": true,
-	        "processing": true,
-	        "serverSide": false,
-	        "order": [[1, 'asc']],
-	        "ajax": url,
-	        "columns": [
-	                    { data: 'cantidad', name: 'cantidad', width: '80% !important' },
-	                    { data: 'equipo_id', name: 'equipo_id', width: '20% !important'},
-	                 ],
-	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
-	    });
+        try{
+            tablita = $('#tabla_ver_equipos').DataTable({
+            	"autoWidth": false,
+            	"destroy": true,
+            	"paging": true,
+        		"searching": true,
+    	        "processing": true,
+    	        "serverSide": false,
+    	        "order": [[1, 'asc']],
+    	        "ajax": url,
+    	        "columns": [
+    	                    { data: 'cantidad', name: 'cantidad', width: '80% !important' },
+    	                    { data: 'equipo_id', name: 'equipo_id', width: '20% !important'},
+    	                 ],
+    	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+    	    });
+        } catch (e){
+            console.error(e);
+        }
     });
 
     $(document).on('click', '.fa-comments', function() {
@@ -154,7 +163,7 @@
     		"searching": true,
 	        "processing": true,
 	        "serverSide": false,
-	        "order": [[0, 'desc']],
+	        "order": [[0, 'asc']],
 	        "ajax": url,
 	        "columns": [
 	                    { data: 'fecha', name: 'fecha', width: '15% !important' },
