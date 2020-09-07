@@ -156,6 +156,9 @@
 
             })
 
+            // esto hace que el menú lateral inicialice minimizado
+            // $('.navbar-minimalize').trigger("click");
+
         });
 
         $( document ).on( "idle.idleTimer", function(event, elem, obj){
