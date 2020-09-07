@@ -409,15 +409,19 @@ class TicketOtController extends Controller
     public function comentarios($id)
     {
         $comentarios = TicketComentario::with('usuario')->select('usuarios_id', 'comentario', 'fecha')->where('tickets_id', $id);
-        $comentarios = TicketAuditoria::selectRaw('"Sistema" AS usuario, comentario, created_at AS fecha')->where('tickets_id', $id)->union($comentarios)->orderBy('fecha')->get();
+        $comentarios = TicketAuditoria::selectRaw("'Sistema' AS usuarios_id, comentario, created_at AS fecha")->where('tickets_id', $id)->union($comentarios)->orderBy('fecha')->get();
 
         return DataTables::of($comentarios)->editColumn('fecha', function ($t) {
                         return @date("d-m-Y H:i", @strtotime($t->fecha));
                 })->editColumn('usuarios_id', function ($t) {
+                    if ($t->usuarios_id != 'Sistema') {
                         return @$t->usuario->nombre;
+                    } else {
+                        return 'Sistema';
+                    }
+                        
                 })->make(true);
     }
 
-    
 
 }
