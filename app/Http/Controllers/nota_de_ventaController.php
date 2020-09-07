@@ -49,7 +49,7 @@ class nota_de_ventaController extends Controller
         $ufi = new Uf;
         $uf = $ufi->getValue();
         //$uf=$ufi->getValue();
-        //$uf=28493;
+        $uf=28682;
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         $tipo_pago_bsale = mantenedor_tipo_pago_bsale::query()->where('activo', '=', 1)->get();
         return view('facturacion.nota_de_venta_nuevo', ['clientes' => $clientes, 'tipo_pago_bsale' => $tipo_pago_bsale, 'uf' => $uf]);

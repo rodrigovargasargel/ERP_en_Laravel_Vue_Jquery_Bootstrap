@@ -539,7 +539,7 @@
 
             $.ajax({
 
-                url: '/inventarios/get_movimientos_mac/'+mac_serie+'/'+bodega_id,
+                url: '/inventarios/get_movimientos_mac/'+mac_serie+'/'+producto_id,
                 type: "GET",
                 dataType: "JSON",
                 // data:  new FormData(this),
@@ -565,11 +565,11 @@
                         if (data.mac[i].e_s === 'a')
                             badge="<span class='badge badge-danger pull-left'  title='"+data.mac[i].obs+"'><i class='fa fa-wrench'></i> Ajuste</span> ";
                         if (i===0) {
-                            rv_html = '<strong>Movimiento Histórico</strong><ul class="list-group-item"><li class="list-group-item fist-item">'+badge+ ' <small> ' +data.mac[i].tipo_movimiento+ ' '+data.mac[i].bodega_destino.nombre+'</small><span class="pull-right "><small>'+data.mac[i].fecha+'</small></span></li>';
+                            rv_html = '<strong>Movimiento Histórico</strong><ul class="list-group-item"><li class="list-group-item fist-item">'+badge+ ' <small> ' +data.mac[i].bodega_destino.nombre+ ' '+data.mac[i].tipo_movimiento+'</small><span class="pull-right "><small>'+data.mac[i].fecha+'</small></span></li>';
                         }
 
                         else {
-                            rv_html = rv_html + ' <li class="list-group-item">'+badge+ ' <small>'  +data.mac[i].tipo_movimiento+ ' '+data.mac[i].bodega_destino.nombre+'</small><span class="pull-right "><small>'+data.mac[i].fecha+'</small></span></li>';
+                            rv_html = rv_html + ' <li class="list-group-item">'+badge+ ' <small>'  +data.mac[i].bodega_destino.nombre+ ' '+data.mac[i].tipo_movimiento+'</small><span class="pull-right "><small>'+data.mac[i].fecha+'</small></span></li>';
                         }
 
 

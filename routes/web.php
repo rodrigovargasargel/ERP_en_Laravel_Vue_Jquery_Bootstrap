@@ -75,7 +75,7 @@ Route::group(['middleware' => ['auth']], function () {
 
         Route::get('/clientes/docs_extras/{cliente}', 'ClienteServicioController@filtrarDocsExtras');
         Route::get('/clientes/docs_pagados/{cliente}', 'ClienteServicioController@filtrarDocPagados');
-        Route::get('/clientes/docs_emitidos/{cliente}', 'ClienteServicioController@filtrarFacturas');
+        Route::get('/clientes/docget_movimientos_macs_emitidos/{cliente}', 'ClienteServicioController@filtrarFacturas');
 
         Route::get('/contactos/lista/{cliente}', 'ContactoController@getContactos');
         Route::get('/contactos/lista2/{cliente}', 'ContactoController@getContactos2');
@@ -190,6 +190,7 @@ Route::group(['middleware' => ['auth']], function () {
 
 
        Route::get('/inventarios/entrega_equipo', 'existencias_trasladoController@entrega_equipo')->name('/inventarios/entrega_equipo');
+       Route::get('/inventarios/devolucion_equipo', 'existencias_trasladoController@devolucion_equipo')->name('/inventarios/devolucion_equipo');
        Route::get('/inventarios/carga_stock/{id_bodega}', 'existencias_trasladoController@carga_inventarios')->name('/inventarios/carga_stock');
        Route::get('/inventarios/cargar_servicios/{id_cliente}', 'existencias_trasladoController@cargar_servicios')->name('/inventarios/cargar_servicios');
        Route::post('/inventarios/entrega_equipos_guardar', 'existencias_trasladoController@entrega_equipos_guardar')->name('/inventarios/entrega_equipos_guardar');
@@ -216,12 +217,15 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/facturacion/rpt_pagos', 'facturaController@rpt_pagos')->name('/facturacion/rpt_pagos');
     Route::post('/facturacion/rpt_pagos_filtro/', 'facturaController@rpt_pagos_filtro')->name('/facturacion/rpt_pagos_filtro');
 
-    Route::get('/facturacion/masiva', 'facturaController@masiva_index')->name('/facturacion/masiva');
-     Route::post('/facturacion/masiva_get/', 'facturaController@masiva_get')->name('/facturacion/masiva_get');
 
     Route::get('/facturacion/deudas', 'deudas2Controller@show')->name('/facturacion/deudas');
-
     Route::post('/facturacion/guardar_nc', 'facturaController@guardar_nc')->name('/facturacion/guardar_nc');
+
+    //*******masiva ******
+    Route::get('/facturacion/masiva', 'facturaController@masiva_index')->name('/facturacion/masiva');
+    Route::post('/facturacion/masiva_get/', 'facturaController@masiva_get')->name('/facturacion/masiva_get');
+    Route::post('/facturacion/facturar_masiva', 'facturaController@facturar_masiva')->name('/facturacion/facturar_masiva');
+
 
 
 
