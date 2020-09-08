@@ -53,6 +53,11 @@ Route::group(['middleware' => ['auth']], function () {
         Route::resource('comentarios','ComentarioController');
         Route::resource('usuarios','Usuario_Controller');
         Route::resource('comentarios_factibilidades','Comentario_FactibilidadController');
+        Route::resource('preventa_factibilidades','PreventaFactibilidadController');
+        Route::resource('estados_contrato','EstadoContratoController');
+
+
+        Route::get('estados/tipo/{tipo}','EstadoController@estado_por_tipo');
 
         /**============================ TICKETS =================================== */
         Route::resource('tickets','TicketController');

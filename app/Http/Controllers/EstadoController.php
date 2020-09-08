@@ -21,6 +21,16 @@ class EstadoController extends Controller
     }
 
     /**
+     * Devuelve los estados de factibilidades por tipo
+     */
+    public function estado_por_tipo($tipo){
+        $estados = Estado::where('tipo_estado',$tipo)->orderBy('estado')->get();
+        return response()->json([
+            'data'=>$estados->toArray()
+        ], 200);
+    }
+
+    /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
