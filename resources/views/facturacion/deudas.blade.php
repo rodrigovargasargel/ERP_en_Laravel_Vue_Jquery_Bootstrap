@@ -51,22 +51,22 @@
 
                             <table class="table  table-bordered table-striped dataTables-example "  id="dataTables-example" >
                                 <thead>
-                                <tr>
+                                    <tr>
 
-                                    <th>Cliente</th>
-                                    <th>Num Doc</th>
-                                    <th>Fecha_Doc</th>
-                                    <th>Fecha_vencimiento</th>
-                                    <th>Monto Total</th>
-                                    <th>Monto Pagado</th>
-                                    <th>Anulado</th>
-                                    <th>Total Deuda</th>
+                                        <th>Cliente</th>
+                                        <th>Num DTE</th>
+                                        <th>Tipo DTE</th>
+                                        <th>Fecha_Emis DTE</th>
+                                        <th>Fecha_Venc DTE</th>
+                                        <th>Monto Total</th>
+                                        <th>Monto Pagado</th>
+                                        <th>Anulado</th>
+                                        <th>Total Deuda</th>
 
 
-                                </tr>
+                                    </tr>
                                 </thead>
                                 <tbody>
-
 
                                     @foreach($facturas as $index=>$factura)
 
@@ -100,10 +100,13 @@
                                                         <small>{{$factura->NumeroDocumento}} </small>
                                                     </td>
                                                     <td >
-                                                        <small>{{$fecha1}}</small>
+                                                        <small>{{$factura->cliente->tipoClientes->nombre}} </small>
                                                     </td>
                                                     <td >
-                                                        <small>{{$fecha2}}</small>
+                                                        <small>{{$factura->FechaFacturacion}}</small>
+                                                    </td>
+                                                    <td >
+                                                        <small>{{$factura->FechaVencimiento}}</small>
                                                     </td>
                                                     <td align="right">
                                                         <small>{{$total}} </small>
@@ -124,28 +127,25 @@
 
                                                 </tr>
                                                 @endif
-
-
+                                        <?php
+                                        $total_saldo=$total_saldo+$saldo;
+                                        ?>
 
 
                                     @endforeach
-
-
-
+                                    <div>
+                                        <h4>
+                                        <span class="pull-right text-bold"  name="total_saldo" id="total_saldo" >MONTO TOTAL VENCIDOS: $ {{number_format($total_saldo,0,',','.')}}</span>
+                                        </h4>
+                                    </div>
                                 </tbody>
-
-
                             </table>
-
-
-
-
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        @endsection
+    @endsection
         @section('mijava')
             <script>
                 $(document).ready(function() {
@@ -176,4 +176,4 @@
 
 
             </script>
-@endsection
+        @endsection

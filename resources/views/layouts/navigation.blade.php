@@ -86,22 +86,29 @@
                     <ul class="nav nav-second-level collapse">
                         @if (@Auth::user()->tipo_usuario !=4)
                             <li>
-                                <a href="{{ url('/facturacion/nota_de_venta_nuevo') }}" id="toggleSpinners"><i class="fa fa-plus-circle"> </i>Nueva Nota de Venta <span class="nav-label"></span> </a>
+                                <a href="{{ url('/facturacion/nota_de_venta_nuevo') }}" id="toggleSpinners"><i class="fa fa-plus-circle"> </i>DTE Manual (NV) <span class="nav-label"></span> </a>
                             </li>
                             <li>
-                                <a href="{{ url('/facturacion/nota_de_venta') }}" id="toggleSpinners"><i class="glyphicon glyphicon-list-alt"> </i> Ver Notas de Venta <span class="nav-label"></span> </a>
+                                <a href="{{ url('/facturacion/nota_de_venta') }}" id="toggleSpinners"><i class="glyphicon glyphicon-list-alt"> </i> Emision/Lista DTE Manual <span class="nav-label"></span> </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('/facturacion/masiva') }}"><i class="fa fa-dollar text-info"> </i> </i><span class="nav-label text-info">DTE Automatica (Masiva)  </span> </a>
                             </li>
                         @endif
                         <li>
 
-                            <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2"><i class="fa fa-files-o text-success"> </i> <span class="nav-label text-success">Documentos Emitidos</span> </a>
+                            <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2"><i class="fa fa-files-o text-success"> </i> <span class="nav-label text-success">Gestión de DTE Emitidos</span> </a>
                         </li>
                         @if (@Auth::user()->tipo_usuario !=4)
                             <li>
-                            <!--<li>
+               <li>
             <a href="{{ url('/facturacion/masiva') }}"><i class="fa fa-dollar text-info"> </i> </i><span class="nav-label text-info">Facturación Masiva  </span> </a>
-        </li>-->
-                         <!--   <li>
+        </li>
+
+
+
+                            <li>
+
                                 <a href="{{ url('/facturacion/deudas') }}" onclick="$('#toggleSpinners').click();"><i class="fa fa-bell"> </i>Cobranzas <span class="nav-label"></span> </a>
                             </li>
                             <li>

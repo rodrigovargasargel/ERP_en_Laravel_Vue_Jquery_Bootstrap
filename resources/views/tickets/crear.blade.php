@@ -110,9 +110,6 @@
 
                                 <div class="col-lg-4">
                                     <div class="form-group">
-
-                                        <label for="">Servicio</label>
-                                    <select name="servicios_id" value="{{old('servicio_id')}}" class="form-control" id="select_servicios">
                                         
 
                                         <label for="">Nivel</label>
@@ -127,17 +124,17 @@
                                     </div>
                                 </div>
                                 
-                                {{-- <div class="col-lg-4">
+                               <div class="col-lg-4" style="visibility: hidden;">
                                     <div class="form-group">
                                         <label for="">Prioridad</label>
                                         <select name="prioridad_id" class="form-control" value="{{old('prioridad_id')}}">
-                                            <option value="">Seleccione Prioridad</option>
+
                                             @foreach ($prioridades as $p)
                                                 <option {{old('prioridad_id')==$p->id?'selected':''}} value="{{$p->id}}">{{$p->nombre}}</option>
                                             @endforeach
                                         </select>
                                     </div>
-                                </div> --}}
+                                </div>
                                 <div class="col-lg-4 hidden" id="tecnico">
                                     <div class="form-group">
                                             <label for="">Técnico</label>

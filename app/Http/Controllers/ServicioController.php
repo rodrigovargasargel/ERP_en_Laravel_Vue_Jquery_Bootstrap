@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\factura_pago;
 use DataTables;
 
 use App\mantenedor_bodega;
@@ -91,8 +92,8 @@ class ServicioController extends Controller
         $serv = Servicio::find($servicio->Id);
         $servicio->plancitoh = $serv->plan_nombre;
         $servicio->Direccion= @$servicio->clientes->direccion;
-        //$servicio->Grupo = @$servicio->servicios->Nombre;
-       // $servicio->Rut = $servicio->Rut;
+        $servicio->Ultima = @$servicio->clientes->ultima_factura;
+        $servicio->Ultima2 = factura_pago::query()->where('FacturaId','=',@$servicio->clientes->ultima_factura->Id)->first();
         $servicio->Valor = @$servicio->Valor." UF";
         $servicio->EstatusServicio = @$servicio->estado_servicios->nombre;
         $servicio->TipoFactura = @$servicio->tipo_facturas->descripcion;

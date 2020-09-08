@@ -30,7 +30,7 @@
 
                 </li>
                 <li class="active">
-                    <strong>Documentos Emitidos</strong>
+                    <strong>Documentos Emitidosss</strong>
                 </li>
             </ol>
         </div>
@@ -210,9 +210,15 @@
                                          <td>
                                              <small> <a href="{{$factura->UrlPdfBsale}}" title="ver documento" target="_blank"><i class="fa fa-file-pdf-o"></i> {{$factura->NumeroDocumento}}</a></small>
                                              @if ($factura->devoluciones != null)
-                                               |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small><small class="text-muted">-${{ number_format($factura->devoluciones->DevolucionAmount,0,',','.')}} </small>
+                                                 @if ($factura->devoluciones->DevolucionAnulada == '1')
+                                                     |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small> NC Anulada
 
+                                                 @else
+
+                                               |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small><small class="text-muted">-${{ number_format($factura->devoluciones->DevolucionAmount,0,',','.')}} - {{$factura->devoluciones->DevolucionAnulada}} </small>
+                                                 @endif
                                              @endif
+
                                          </td>
                                         <td>
                                             @if($factura->EstatusFacturacion!=2) <!--  cuando no tiene NC-->
@@ -230,7 +236,7 @@
                                                     <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" cliente="{{$factura->Rut}}" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i> </a>
                                                     @else
                                                      <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Dédito" onclick="emitir_nd({{$factura->Id}})"><i class="fa fa-mail-forward"> </i></a>
-                                                    @endif
+                                                @endif
                                             @endif
 
 

@@ -25,6 +25,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Mail\DemoEmail;
 use Illuminate\Support\Facades\Mail;
 use stdClass;
+use Illuminate\Support\Collection as RV_coleccion;
 
 
 
@@ -71,40 +72,53 @@ class facturaController extends Controller
     public function masiva_index(){
 
         $UfClass = new Uf();
-        $FechaUF = date('Y/m/01');
+        $FechaUF = date('Y/m/d');
         //sumo 1 mes
-        $FechaUF = date("Y/m/01",strtotime($FechaUF."+ 1 month"));
+        //$FechaUF = date("Y/m/01",strtotime($FechaUF."+ 1 month"));
        // $FechaUfApi = $run->fechaApiSbif($FechaUF);
         $FechaFacturacion = explode('/', $FechaUF);
         $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
-        $UF = $UfClass->getValue($FechaFacturacion);
-        //$UF = $UfClass->getValue(date('Y/m/d'));
-        $tipo_facturacion=mantenedor_tipo_factura::query()->get();
+       // $UF = $UfClass->getValue($FechaFacturacion);
+       $UF = $UfClass->getValue(date('Y/m/d'));
+        $tipo_facturacion=mantenedor_tipo_factura::query()->orderBy('codigo')->get();
         $consulta = "No hay registros";
-        return view('facturacion.masiva',['mantenedor_tipo_factura'=>$tipo_facturacion,'consulta'=>$consulta,'uf'=>$UF,'fecha_uf'=>$FechaUF]);
+        $clientes=Cliente::all();
+        return view('facturacion.masiva',['mantenedor_tipo_factura'=>$tipo_facturacion,'consulta'=>$consulta,'uf'=>$UF,'fecha_uf'=>$FechaUF, 'clientes'=>$clientes]);
     }
 
     public function masiva_get(Request $request){
-
+        $tipo_factura=$request->tipo_factura;
         $UfClass = new Uf();
-        $FechaUF = date('Y/m/01');
+        $FechaUF = date('Y/m/d');
         //sumo 1 mes
-        $FechaUF = date("Y/m/01",strtotime($FechaUF."+ 1 month"));
+       // $FechaUF = date("Y/m/01",strtotime($FechaUF."+ 1 month"));
         // $FechaUfApi = $run->fechaApiSbif($FechaUF);
         $FechaFacturacion = explode('/', $FechaUF);
         $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
-        $UF = $UfClass->getValue($FechaFacturacion);
-        //$UF = $UfClass->getValue(date('Y/m/d'));
-        $tipo_facturacion=mantenedor_tipo_factura::query()->get();
-        $servicios=Servicio::query()->with('clientes')->with('tipo_servicios')->with('tipo_facturas')->with('estado_servicios')->with('servicios')->where('TipoFactura','=',$request->tipo_factura)->where(function($q) {
+       // $UF = $UfClass->getValue($FechaFacturacion);
+       $UF = $UfClass->getValue(date('Y/m/d'));
+        $tipo_facturacion=mantenedor_tipo_factura::query()->orderBy('codigo')->get();
+        $clientes=Cliente::query()->with('ultima_factura')->with(['servicios' => function ($q) use ($tipo_factura) {
+            $q->with('estado_servicios')->with('tipo_facturas');
+            $q->where('TipoFactura',$tipo_factura)
+                ->where(function ($query) {
+                    $query->where('EstatusServicio', 1)
+                        ->orWhere('EstatusServicio', 3)
+                        ->orWhere('EstatusServicio', 5);
+                });
+            /*$q->where('TipoFactura',$tipo_factura);
             $q->where('EstatusServicio', 1)
                 ->orWhere('EstatusServicio', 3)
-                ->orWhere('EstatusServicio', 5);
-        })->orderBy('Rut', 'asc')->get();
-       // dd($servicios);
+                ->orWhere('EstatusServicio', 5);*/
+
+
+        }])->get();
+
+
         $tipo_factura_old=$request->tipo_factura;
-        $consulta = $servicios;
-        return view('facturacion.masiva',['mantenedor_tipo_factura'=>$tipo_facturacion,'consulta'=>$consulta,'uf'=>$UF,'fecha_uf'=>$FechaUF,'servicios'=>$servicios, 'tipo_factura_old'=>$tipo_factura_old]);
+       //$servicios=$clientes;
+        $consulta = $clientes;
+        return view('facturacion.masiva',['mantenedor_tipo_factura'=>$tipo_facturacion,'consulta'=>$consulta,'uf'=>$UF,'fecha_uf'=>$FechaUF,'clientes'=>$clientes, 'tipo_factura_old'=>$tipo_factura_old]);
     }
 
     public function rpt_pagos(){
@@ -276,10 +290,7 @@ class facturaController extends Controller
             $response_array['NombrePdf'] = $urlPdf;
             $response_array['status'] = 1;
             $success=true;
-            // }else{
-            //     $response_array['Message'] = 'Error al obtener los datos '.$urlPdf. ' PdfContent '.$PdfContent;
-            //     $response_array['status'] = 5;
-            // }
+
 
         }else{
             $response_array['Message'] = $FacturaBsale['Message'];
@@ -588,6 +599,334 @@ class facturaController extends Controller
         return $FacturaBsale;
     }
 
+
+    public function facturar_masiva(Request $request){
+        $modo=2;
+        $rv_estado=0;
+        Carbon::setLocale('es');
+      $date = Carbon::now();
+      $mes_actual= $date->format('F'); // July
+      $mes_anterior= $date->subMonth()->format('F'); // June
+       // dd($request->factura['rut']);
+       // $servicio=Servicio::query()->with('clientes')->where('id','=',$servicio)->first();
+        //dd($servicio);
+        $Cliente=$request->factura;
+        //dd($Cliente);
+        $getRegCity=Cliente::query()->with('regiones')->with('ciudades')->where('rut','=',$request->factura['rut'])->first();
+
+        $Tipo=$Cliente['tipo_cliente'];
+        $ufi = new Uf;
+        $UF = $ufi->getValue();
+        $Detalles=$request->factura['servicios'];
+        //dd($Detalles);
+        $FacturaBsale = $this->sendFacturaBsaleFromMasiva($Cliente,$Detalles,$UF,$Tipo,$modo,$getRegCity);
+        $FacturaBsale['urlPdf'] .= '&123456';
+        $urlPdf = $FacturaBsale['urlPdf'];
+        $UrlPdf = $FacturaBsale['urlPdf'];
+        $DocumentoId = $FacturaBsale['id'];
+        $informedSii = $FacturaBsale['informedSii'];
+        $responseMsgSii = $FacturaBsale['responseMsgSii'];
+        $NumeroDocumento = $FacturaBsale['number'];
+        // $expirationDate = date('Y-m-d', $FacturaBsale['expirationDate']);
+        $expirationDate = gmdate("Y-m-d", $FacturaBsale['expirationDate']);
+
+        if ($modo==1){
+            //  Insertar Factura
+            $sql=new factura();
+            $sql->Rut=$Cliente['rut'];;
+            $sql->Grupo=1;
+            $sql->TipoFactura=$Cliente['tipo_cliente']; //en el ERP antiguo este llega como parametro, no se en que se diferencia con  TipoDocumento
+            $sql->EstatusFacturacion=1;
+            $sql->DocumentoIdBsale=$DocumentoId;
+            $sql->NumeroDocumento=$NumeroDocumento;
+            $sql->UrlPdfBsale=$UrlPdf;
+            $sql->informedSiiBsale=$informedSii;
+            $sql->responseMsgSiiBsale=$responseMsgSii;
+            $sql->FechaFacturacion=NOW();
+            $sql->HoraFacturacion=NOW();
+            $sql->TipoDocumento=$Tipo;//en el ERP sntiguo este llega del array cliente[tipo_cliente]
+            $sql->FechaVencimiento=$expirationDate;
+            $sql->IVA=0.19;
+            if(isset($Cliente['oc'])){
+                $sql->NumeroOC=$Cliente['oc'][0]['num_oc'];
+                $sql->FechaOC=$Cliente['oc'][0]['fecha_oc'];
+            }else{
+                $sql->NumeroOC=null;
+                $sql->FechaOC=null;
+            }
+
+            $sql->Referencia=null;
+            $sql->deleted_at=null;
+            $sql->IdUsuarioSession= Auth::user()->id;
+            $sql->CountDTE=0;
+            $sql->create_at=NOW();
+            $sql->update_at=NOW();
+            $sql->NumeroHES=null;
+            $sql->FechaHES=null;
+
+            if ($sql->save()){
+
+                foreach($Detalles as $Detalle) {
+
+                    $Detalle['tipo_pago_bsale']=15; //20 dias
+                    $Concepto = $Detalle["Codigo"].' '.$Detalle["Conexion"].' '.$Detalle["Descripcion"]. " ".$mes_anterior;
+                    $Cantidad = 1;
+                    $Descuento = $Detalle['Descuento'];
+                    $Valor = $Descuento*$UF;
+                    $Descuento_real=$Valor*$Descuento;
+                    $sql_detalle = new factura_detalle();
+                    //$iva=($Detalle['total']*0.19);
+                    $total_con_iva=($Detalle['Valor']*0.19)-$Descuento;
+                    $sql_detalle->FacturaId=$sql->id;
+                    $sql_detalle->Concepto=$Concepto;
+
+                        $sql_detalle->Valor=$Valor;
+                    $sql_detalle->Descuento=$Descuento;
+                    $sql_detalle->Cantidad=$Cantidad;
+                    $sql_detalle->Total=$total_con_iva;
+                    $sql_detalle->IdServicio=$Detalle["Id"];
+                    $sql_detalle->Codigo=$Detalle["Codigo"];
+                    $sql_detalle->documentDetailIdBsale=null;
+                    $sql_detalle->create_at=NOW();
+                    $sql_detalle->update_at=NOW();
+                    $sql_detalle->delete_at=null;
+                    $sql_detalle->FacturaIdTmp=null;
+
+                    $sql_detalle->save();
+
+
+
+
+                }
+
+
+                $rv_estado=1; //se emitio documento real
+
+
+
+
+            }
+        }
+       // dd($urlPdf);
+
+        if ($urlPdf != ""){
+            $mensaje="Factura Emitida";
+            return response()
+                ->json(["success"=>true,'msg'=>$mensaje,'url'=>$urlPdf]);
+        }
+        else{
+            $mensaje="Factura Fallida";
+            return response()
+                ->json(["success"=>false,'msg'=>$mensaje ]);
+        }
+        //dd($FacturaBsale);
+
+    }
+
+
+    public function sendFacturaBsaleFromMasiva($Cliente,$Detalles,$UF,$Tipo,$TipoToken,$getRegCity){
+        // si se quiere enviar datos de prueba a la api usar el token 2 para pruebas
+        Carbon::setLocale('es');
+        $date = Carbon::now();
+        $mes_actual= $date->format('F'); // July
+        $mes_anterior= $date->subMonth()->format('F'); // June
+
+        $TipoToken = $TipoToken;
+        // $run = new Method;
+        //dd($Detalles);
+        $token=variables_globales::query()->first();
+        if($TipoToken == 1){
+
+            $access_token =$token->token_produccion ;
+        }else{
+            $access_token = $token->token_prueba;
+        }
+
+        $clientId = null;
+
+        if($getRegCity['regiones']){
+            $Provincia = $getRegCity['regiones']['nombre'];
+        }else{
+            $Provincia = 'Llanquihue';
+        }
+
+        if($getRegCity['ciudades']){
+            $Ciudad = $getRegCity['ciudades']['nombre'];
+        }else{
+            $Ciudad = 'Puerto Varas';
+        }
+
+        $clientId = null;
+        if($Cliente['tipo_cliente'] == "1"){
+            $Cliente['contacto'] = $Cliente['nombre'];
+        }
+        $client = array(
+            "code"          => $Cliente['rut'].'-'.$Cliente['dv'],
+            "firstName"     => $Cliente['contacto'],
+            "lastName"      => "",
+            "email"         => $Cliente['correo'],
+            "phone"         => $Cliente['telefono'],
+            "address"       => $Cliente['direccion'],
+            "company"       => $Cliente['nombre'],
+            "city"          => $Provincia,
+            "municipality"  => $Ciudad,
+            "activity"      => $Cliente['giro']
+        );
+        //     }
+        // }
+
+        //CREACION DE LA FACTURA
+
+        $url='https://api.bsale.cl/v1/documents.json';
+
+        // Inicia cURL
+        $session = curl_init($url);
+
+        // Indica a cURL que retorne data
+        curl_setopt($session, CURLOPT_RETURNTRANSFER, true);
+        // Activa SSL
+        // curl_setopt($handle, CURLOPT_SSL_VERIFYHOST, true);
+
+        // Configura cabeceras
+        $headers = array(
+            'access_token: ' . $access_token,
+            'Accept: application/json',
+            'Content-Type: application/json'
+        );
+        curl_setopt($session, CURLOPT_HTTPHEADER, $headers);
+
+        // Indica que se va ser una petición POST
+        curl_setopt($session, CURLOPT_POST, true);
+
+        //CONSTRUCCION DEL ARRAY DE DETALLE
+
+        $details = array();
+        $Total = 0;
+        $Detalle="";
+       foreach ($Detalles as $Detalle){
+      //  $Detalle = $Detalles;
+       // dd($Detalles);
+            $Detalle['tipo_pago_bsale']=15; //20 dias
+            $Concepto = $Detalle["Codigo"].' '.$Detalle["Conexion"].' '.$Detalle["Descripcion"]. "Mes ".$mes_anterior;
+            $Cantidad = 1;
+            $Descuento = $Detalle['Descuento'];
+            $Valor = $Detalle["Valor"]*$UF;
+
+            $detail = array("netUnitValue" => $Valor, "quantity" => $Cantidad, "taxId" => "[1]", "comment" => $Concepto, "discount" => $Descuento);
+
+            array_push($details,$detail);
+            $Total += $Valor;
+        }
+        $Detalle = $Detalles;
+        if(isset($Detalle['Referencia'])){
+            $Referencia = $Detalle['Referencia'];
+            if($Referencia){
+                $last_index = count($details) - 1;
+                $details[$last_index]['comment'] .= PHP_EOL . ' ' . $Referencia;
+            }
+        }
+
+        $payments = array();
+        $payment = array("paymentTypeId" => 15, "amount" => $Total, "recordDate" => time());
+        array_push($payments,$payment);
+
+        $references = array();
+
+
+
+        if(isset($Cliente['oc'])){
+            $OC = $Cliente['oc'];
+            foreach ($Cliente['oc'] as $oc) {
+                $idOC = $oc['id'];
+                if ($idOC==$Cliente["id"]) {
+                    $NumeroOC = $oc['num_oc'];
+                    $FechaOC = $oc['fecha_oc'];
+                    $fecha1 = Carbon::parse($FechaOC);
+                    $FechaOC = $fecha1->format('U');
+
+                    $reference = array("number" => $NumeroOC, "referenceDate" => $FechaOC, "reason" => "Orden de Compra " . $NumeroOC, "codeSii" => 801);
+                    array_push($references, $reference);
+                }
+            }
+        }
+        if(isset($Cliente['hes'])){
+
+            foreach ($Cliente['hes'] as $hes)
+            {
+                $idges=$hes["id"];
+
+                if($idges==$Cliente['id']){
+                    $NumeroHES = $hes['num_hes'];
+                    $FechaHES = $hes['fecha_hes'];
+                    $fecha1=Carbon::parse($FechaHES);
+                    $FechaHES=$fecha1->format('U');
+                    //$FechaHES = $FechaHES->format('U');
+                    // $FechaHES = $dateTime->format('U');
+                    $reference = array("number" => $NumeroHES, "referenceDate" => $FechaHES, "reason" => "Hoja Entrada de servicio " . $NumeroHES, "codeSii" => "HES");
+                    array_push($references,$reference);
+                }
+            }
+        }
+
+
+
+
+        if($Cliente['tipo_cliente'] == "2"){
+            $documentTypeId = 5;
+        }else{
+            $documentTypeId = 22;
+        }
+
+        $expirationDate = time() + (20 * 24 * 60 * 60);
+
+
+        $array = array(
+            "documentTypeId"    => $documentTypeId,
+            // "priceListId"       => 18,
+            "emissionDate"      => time(),
+            "expirationDate"    => $expirationDate,
+            "declareSii"        => 1,
+            "details"           => $details,
+            "payments"          => $payments
+        );
+
+        if(isset($references)){
+            $array['references'] = $references;
+        }
+
+        if($clientId){
+            $array['clientId'] = $clientId;
+        }else{
+            $array['client'] = $client;
+        }
+        // Parsea a JSON
+        $data = json_encode($array);
+
+        // Agrega parámetros
+        curl_setopt($session, CURLOPT_POSTFIELDS, $data);
+
+        // Ejecuta cURL
+        $response = curl_exec($session);
+
+        // // Cierra la sesión cURL
+        curl_close($session);
+
+        //Esto es sólo para poder visualizar lo que se está retornando
+        $FacturaBsale = json_decode($response, true);
+
+        $UrlPdf = isset($FacturaBsale['urlPublicViewOriginal']) ? trim($FacturaBsale['urlPublicViewOriginal']) : "";
+        if($UrlPdf){
+            $FacturaBsale['status'] = 1;
+        }else{
+            $Message = $FacturaBsale['error'];
+            $FacturaBsale = array();
+            $FacturaBsale['Message'] = $Message;
+            $FacturaBsale['status'] = 0;
+        }
+        // print_r($FacturaBsale); exit;
+        return $FacturaBsale;
+    }
+
     public function morosidades(){
        // $morosidades= morosidades::query()->where('Deuda','>',1)->get();
         $morosidades=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('FechaVencimiento','<=',now())->orderBy('Id','Asc')->get();
@@ -599,7 +938,7 @@ class facturaController extends Controller
     /// ********* NC devolucionesss **********************************
     ///
 
-      public function guardar_nc(Request $request){
+    public function guardar_nc(Request $request){
 
           // echo 'Dentro de sendDevolucionBsale DetallesSeleccionados es '.$DetallesSeleccionados; echo "\n";
           $rut=$request->rut_cliente;
@@ -700,7 +1039,7 @@ class facturaController extends Controller
 
       }  //sendDevolucionBsale ()
 
-      public function sendDevolucionBsale($Cliente,$DocumentoIdBsale,$Motivo,$TipoToken, $tipoNotaCredito , $DetallesSeleccionados = false) {
+    public function sendDevolucionBsale($Cliente,$DocumentoIdBsale,$Motivo,$TipoToken, $tipoNotaCredito , $DetallesSeleccionados = false) {
 
 
         $TipoToken=2;
