@@ -3083,15 +3083,19 @@ var buscar = function buscar(items, term) {
         visible: true,
         ocultable: false
       }, {
-        titulo: 'Fecha Cotización',
-        tipo: 'fecha',
-        path: 'fecha_cotizacion',
-        input: 'fecha',
-        key: 'fecha_cotizacion',
+        titulo: 'Tipo Cliente',
+        tipo: 'columna',
+        path: 'tipo_cliente.nombre',
+        input: 'select',
+        key: 'mantenedor_tipo_cliente_id',
+        opciones: [],
+        path_opcion: 'nombre',
         ancho: 'mediano',
         visible: true,
         ocultable: false
-      }, {
+      },
+      /* {titulo:'Fecha Cotización',tipo:'fecha',path:'fecha_cotizacion',input:'fecha',key:'fecha_cotizacion',ancho:'mediano',visible:true,ocultable:false}, */
+      {
         titulo: 'Nombre',
         tipo: 'columna',
         path: 'nombre',
@@ -3124,6 +3128,17 @@ var buscar = function buscar(items, term) {
         path: 'telefono',
         input: 'texto',
         key: 'telefono',
+        ancho: 'mediano',
+        visible: true,
+        ocultable: false
+      }, {
+        titulo: 'Pre-venta',
+        tipo: 'columna',
+        path: 'preventa_factibilidad.nombre',
+        input: 'select',
+        key: 'preventa_factibilidades_id',
+        opciones: [],
+        path_opcion: 'nombre',
         ancho: 'mediano',
         visible: true,
         ocultable: false
@@ -3164,22 +3179,20 @@ var buscar = function buscar(items, term) {
         visible: true,
         ocultable: false
       }, {
+        titulo: 'Estaciones de Prueba',
+        tipo: 'columna',
+        path: 'estaciones_de_prueba',
+        input: 'texto',
+        key: 'estaciones_de_prueba',
+        ancho: 'mediano',
+        visible: true,
+        ocultable: false
+      }, {
         titulo: 'Distancia',
         tipo: 'columna',
         path: 'distancia',
         input: 'texto',
         key: 'distancia',
-        ancho: 'mediano',
-        visible: true,
-        ocultable: false
-      }, {
-        titulo: 'Tipo Cliente',
-        tipo: 'columna',
-        path: 'tipo_cliente.nombre',
-        input: 'select',
-        key: 'mantenedor_tipo_cliente_id',
-        opciones: [],
-        path_opcion: 'nombre',
         ancho: 'mediano',
         visible: true,
         ocultable: false
@@ -3195,7 +3208,7 @@ var buscar = function buscar(items, term) {
         visible: true,
         ocultable: false
       }, {
-        titulo: 'Estado',
+        titulo: 'Estado 1',
         tipo: 'columna',
         path: 'estado.estado',
         input: 'select',
@@ -3207,6 +3220,15 @@ var buscar = function buscar(items, term) {
         ocultable: false
       }, // {titulo:'Plan',tipo:'columna',path:'plan.nombre',input:'select',key:'planes_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
       {
+        titulo: 'Fecha de Respuesta',
+        tipo: 'fecha',
+        path: 'fecha_respuesta',
+        input: 'fecha',
+        key: 'fecha_respuesta',
+        ancho: 'mediano',
+        visible: true,
+        ocultable: false
+      }, {
         titulo: 'Comentario',
         tipo: 'columna',
         path: 'comentario_factibilidad.comentario',
@@ -3214,6 +3236,82 @@ var buscar = function buscar(items, term) {
         key: 'comentarios_factibilidades_id',
         opciones: [],
         path_opcion: 'comentario',
+        ancho: 'mediano',
+        visible: true,
+        ocultable: false
+      }, {
+        titulo: 'Contrato',
+        tipo: 'columna',
+        path: 'estado_contrato.estado',
+        input: 'select',
+        key: 'estado_contrato_factibilidades_id',
+        opciones: [],
+        path_opcion: 'estado',
+        ancho: 'mediano',
+        visible: true,
+        ocultable: false
+      }, {
+        titulo: 'N° de Servicio',
+        tipo: 'columna',
+        path: 'nro_servicio',
+        input: 'texto',
+        key: 'nro_servicio',
+        ancho: 'mediano',
+        visible: true,
+        ocultable: false
+      }, {
+        titulo: 'Plan Inicial',
+        tipo: 'columna',
+        path: 'plan_inicial',
+        input: 'texto',
+        key: 'plan_inicial',
+        ancho: 'mediano',
+        visible: true,
+        ocultable: false
+      }, {
+        titulo: 'Habilitación',
+        tipo: 'columna',
+        path: 'habilitacion',
+        input: 'texto',
+        key: 'habilitacion',
+        ancho: 'mediano',
+        visible: true,
+        ocultable: false
+      }, {
+        titulo: 'N° Documentos',
+        tipo: 'columna',
+        path: 'nro_documentos',
+        input: 'texto',
+        key: 'nro_documentos',
+        ancho: 'mediano',
+        visible: true,
+        ocultable: false
+      }, {
+        titulo: 'Estado 2',
+        tipo: 'columna',
+        path: 'estado_2.estado',
+        input: 'select',
+        key: 'estados_id_2',
+        opciones: [],
+        path_opcion: 'estado',
+        ancho: 'mediano',
+        visible: true,
+        ocultable: false
+      }, {
+        titulo: 'Fecha Instalación',
+        tipo: 'fecha',
+        path: 'fecha_instalacion',
+        input: 'fecha',
+        key: 'fecha_instalacion',
+        ancho: 'mediano',
+        visible: true,
+        ocultable: false
+      }, {
+        titulo: 'Fecha Activación',
+        tipo: 'fecha',
+        path: 'fecha_activacion',
+        input: 'fecha',
+        key: 'fecha_activacion',
         ancho: 'mediano',
         visible: true,
         ocultable: false
@@ -3245,6 +3343,8 @@ var buscar = function buscar(items, term) {
       ],
       factibilidades: [],
       estados: [],
+      estados_2: [],
+      estados_contrato: [],
       // planes:[],
       usuarios: [],
       comentarios_factibilidades: [],
@@ -3259,8 +3359,11 @@ var buscar = function buscar(items, term) {
   mounted: function mounted() {
     this.cargarTipoClientes();
     this.cargarEstados();
+    this.cargarEstados2();
     this.cargarTorres(); // this.cargarPlanes();
 
+    this.cargarPreventa();
+    this.cargarEstadosContrato();
     this.cargarComentarioFactibilidades();
     this.cargarUsuarios();
     this.cargarFactibilidades();
@@ -3283,7 +3386,7 @@ var buscar = function buscar(items, term) {
                 _context.next = 2;
                 return this.axios.get('/tipo_clientes').then(function (res) {
                   _this.tipo_clientes = res.data.data;
-                  _this.cabeceras[13].opciones = _this.tipo_clientes;
+                  _this.cabeceras[3].opciones = _this.tipo_clientes;
                   console.log('tipo_clientes', _this.tipo_clientes);
                 })["catch"](function (error) {
                   console.log('error', error);
@@ -3314,9 +3417,9 @@ var buscar = function buscar(items, term) {
             switch (_context2.prev = _context2.next) {
               case 0:
                 _context2.next = 2;
-                return this.axios.get('/estados').then(function (res) {
+                return this.axios.get('/estados/tipo/1').then(function (res) {
                   _this2.estados = res.data.data;
-                  _this2.cabeceras[15].opciones = _this2.estados;
+                  _this2.cabeceras[16].opciones = res.data.data;
                   console.log('estados', _this2.estados);
                 })["catch"](function (error) {
                   console.log('error', error);
@@ -3336,8 +3439,8 @@ var buscar = function buscar(items, term) {
 
       return cargarEstados;
     }(),
-    cargarTorres: function () {
-      var _cargarTorres = _asyncToGenerator(
+    cargarEstados2: function () {
+      var _cargarEstados2 = _asyncToGenerator(
       /*#__PURE__*/
       _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
         var _this3 = this;
@@ -3347,10 +3450,10 @@ var buscar = function buscar(items, term) {
             switch (_context3.prev = _context3.next) {
               case 0:
                 _context3.next = 2;
-                return this.axios.get('/torres').then(function (res) {
-                  _this3.torres = res.data.data;
-                  _this3.cabeceras[14].opciones = _this3.torres;
-                  console.log('torres', _this3.torres);
+                return this.axios.get('/estados/tipo/2').then(function (res) {
+                  _this3.estados_2 = res.data.data;
+                  _this3.cabeceras[24].opciones = _this3.estados_2;
+                  console.log('estados', _this3.estados_2);
                 })["catch"](function (error) {
                   console.log('error', error);
                 });
@@ -3363,14 +3466,14 @@ var buscar = function buscar(items, term) {
         }, _callee3, this);
       }));
 
-      function cargarTorres() {
-        return _cargarTorres.apply(this, arguments);
+      function cargarEstados2() {
+        return _cargarEstados2.apply(this, arguments);
       }
 
-      return cargarTorres;
+      return cargarEstados2;
     }(),
-    cargarPlanes: function () {
-      var _cargarPlanes = _asyncToGenerator(
+    cargarEstadosContrato: function () {
+      var _cargarEstadosContrato = _asyncToGenerator(
       /*#__PURE__*/
       _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
         var _this4 = this;
@@ -3380,10 +3483,10 @@ var buscar = function buscar(items, term) {
             switch (_context4.prev = _context4.next) {
               case 0:
                 _context4.next = 2;
-                return this.axios.get('/planes').then(function (res) {
-                  _this4.planes = res.data.data;
-                  _this4.cabeceras[15].opciones = _this4.planes;
-                  console.log('planes', _this4.planes);
+                return this.axios.get('/estados_contrato').then(function (res) {
+                  _this4.estados_contrato = res.data.data;
+                  _this4.cabeceras[19].opciones = res.data.data;
+                  console.log('estados', _this4.estados_contrato);
                 })["catch"](function (error) {
                   console.log('error', error);
                 });
@@ -3396,14 +3499,14 @@ var buscar = function buscar(items, term) {
         }, _callee4, this);
       }));
 
-      function cargarPlanes() {
-        return _cargarPlanes.apply(this, arguments);
+      function cargarEstadosContrato() {
+        return _cargarEstadosContrato.apply(this, arguments);
       }
 
-      return cargarPlanes;
+      return cargarEstadosContrato;
     }(),
-    cargarComentarioFactibilidades: function () {
-      var _cargarComentarioFactibilidades = _asyncToGenerator(
+    cargarTorres: function () {
+      var _cargarTorres = _asyncToGenerator(
       /*#__PURE__*/
       _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
         var _this5 = this;
@@ -3413,9 +3516,10 @@ var buscar = function buscar(items, term) {
             switch (_context5.prev = _context5.next) {
               case 0:
                 _context5.next = 2;
-                return this.axios.get('/comentarios_factibilidades').then(function (res) {
-                  _this5.comentarios_factibilidades = res.data.data;
-                  _this5.cabeceras[16].opciones = _this5.comentarios_factibilidades;
+                return this.axios.get('/torres').then(function (res) {
+                  _this5.torres = res.data.data;
+                  _this5.cabeceras[15].opciones = _this5.torres;
+                  console.log('torres', _this5.torres);
                 })["catch"](function (error) {
                   console.log('error', error);
                 });
@@ -3428,6 +3532,104 @@ var buscar = function buscar(items, term) {
         }, _callee5, this);
       }));
 
+      function cargarTorres() {
+        return _cargarTorres.apply(this, arguments);
+      }
+
+      return cargarTorres;
+    }(),
+    cargarPreventa: function () {
+      var _cargarPreventa = _asyncToGenerator(
+      /*#__PURE__*/
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
+        var _this6 = this;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
+          while (1) {
+            switch (_context6.prev = _context6.next) {
+              case 0:
+                _context6.next = 2;
+                return this.axios.get('/preventa_factibilidades').then(function (res) {
+                  _this6.preventas = res.data.data;
+                  _this6.cabeceras[8].opciones = _this6.preventas;
+                  console.log('preventas', _this6.preventas);
+                })["catch"](function (error) {
+                  console.log('error', error);
+                });
+
+              case 2:
+              case "end":
+                return _context6.stop();
+            }
+          }
+        }, _callee6, this);
+      }));
+
+      function cargarPreventa() {
+        return _cargarPreventa.apply(this, arguments);
+      }
+
+      return cargarPreventa;
+    }(),
+    cargarPlanes: function () {
+      var _cargarPlanes = _asyncToGenerator(
+      /*#__PURE__*/
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee7() {
+        var _this7 = this;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee7$(_context7) {
+          while (1) {
+            switch (_context7.prev = _context7.next) {
+              case 0:
+                _context7.next = 2;
+                return this.axios.get('/planes').then(function (res) {
+                  _this7.planes = res.data.data;
+                  _this7.cabeceras[17].opciones = _this7.planes;
+                  console.log('planes', _this7.planes);
+                })["catch"](function (error) {
+                  console.log('error', error);
+                });
+
+              case 2:
+              case "end":
+                return _context7.stop();
+            }
+          }
+        }, _callee7, this);
+      }));
+
+      function cargarPlanes() {
+        return _cargarPlanes.apply(this, arguments);
+      }
+
+      return cargarPlanes;
+    }(),
+    cargarComentarioFactibilidades: function () {
+      var _cargarComentarioFactibilidades = _asyncToGenerator(
+      /*#__PURE__*/
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee8() {
+        var _this8 = this;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee8$(_context8) {
+          while (1) {
+            switch (_context8.prev = _context8.next) {
+              case 0:
+                _context8.next = 2;
+                return this.axios.get('/comentarios_factibilidades').then(function (res) {
+                  _this8.comentarios_factibilidades = res.data.data;
+                  _this8.cabeceras[18].opciones = _this8.comentarios_factibilidades;
+                })["catch"](function (error) {
+                  console.log('error', error);
+                });
+
+              case 2:
+              case "end":
+                return _context8.stop();
+            }
+          }
+        }, _callee8, this);
+      }));
+
       function cargarComentarioFactibilidades() {
         return _cargarComentarioFactibilidades.apply(this, arguments);
       }
@@ -3437,41 +3639,41 @@ var buscar = function buscar(items, term) {
     cargarFactibilidades: function () {
       var _cargarFactibilidades = _asyncToGenerator(
       /*#__PURE__*/
-      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee7() {
-        var _this6 = this;
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee10() {
+        var _this9 = this;
 
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee7$(_context7) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee10$(_context10) {
           while (1) {
-            switch (_context7.prev = _context7.next) {
+            switch (_context10.prev = _context10.next) {
               case 0:
-                _context7.next = 2;
+                _context10.next = 2;
                 return this.axios.get('/contacto_factibilidad').then(
                 /*#__PURE__*/
                 function () {
                   var _ref = _asyncToGenerator(
                   /*#__PURE__*/
-                  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6(res) {
-                    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
+                  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee9(res) {
+                    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee9$(_context9) {
                       while (1) {
-                        switch (_context6.prev = _context6.next) {
+                        switch (_context9.prev = _context9.next) {
                           case 0:
-                            _this6.factibilidades = res.data.data; //formula a usar para los select
+                            _this9.factibilidades = res.data.data; //formula a usar para los select
                             // this.factibilidades[0]['email'] = 1;
 
-                            _this6.searched = _this6.factibilidades;
-                            _this6.progreso_1 = false; // this.searched.forEach(item => {
+                            _this9.searched = _this9.factibilidades;
+                            _this9.progreso_1 = false; // this.searched.forEach(item => {
                             // vue set se puede usar para agregar un nuevo key y valor a un objeto
                             //     Vue.set(item, 'edicion', false)
                             // });
 
-                            console.log('factibilidades searched', _this6.searched);
+                            console.log('factibilidades searched', _this9.searched);
 
                           case 4:
                           case "end":
-                            return _context6.stop();
+                            return _context9.stop();
                         }
                       }
-                    }, _callee6);
+                    }, _callee9);
                   }));
 
                   return function (_x) {
@@ -3479,15 +3681,15 @@ var buscar = function buscar(items, term) {
                   };
                 }())["catch"](function (error) {
                   console.log('error', error);
-                  _this6.progreso_1 = false;
+                  _this9.progreso_1 = false;
                 });
 
               case 2:
               case "end":
-                return _context7.stop();
+                return _context10.stop();
             }
           }
-        }, _callee7, this);
+        }, _callee10, this);
       }));
 
       function cargarFactibilidades() {
@@ -3499,20 +3701,20 @@ var buscar = function buscar(items, term) {
     actualizar_item: function () {
       var _actualizar_item = _asyncToGenerator(
       /*#__PURE__*/
-      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee8(datos) {
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee8$(_context8) {
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee11(datos) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee11$(_context11) {
           while (1) {
-            switch (_context8.prev = _context8.next) {
+            switch (_context11.prev = _context11.next) {
               case 0:
                 console.log('actualizar item', datos);
                 Vue.set(this.searched, datos.index, datos.item);
 
               case 2:
               case "end":
-                return _context8.stop();
+                return _context11.stop();
             }
           }
-        }, _callee8, this);
+        }, _callee11, this);
       }));
 
       function actualizar_item(_x2) {
@@ -3524,13 +3726,13 @@ var buscar = function buscar(items, term) {
     guardar: function () {
       var _guardar = _asyncToGenerator(
       /*#__PURE__*/
-      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee9(item, index) {
-        var _this7 = this;
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee12(item, index) {
+        var _this10 = this;
 
         var dividir, body;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee9$(_context9) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee12$(_context12) {
           while (1) {
-            switch (_context9.prev = _context9.next) {
+            switch (_context12.prev = _context12.next) {
               case 0:
                 console.log('guardando item', item);
 
@@ -3546,18 +3748,18 @@ var buscar = function buscar(items, term) {
                 //     body[k]=item[k];
                 // });
 
-                _context9.next = 6;
+                _context12.next = 6;
                 return this.axios.put("/contacto_factibilidad/".concat(item.id), item).then(function (res) {
                   console.log('item actualizado', res);
                   var actualizado = res.data.data; //actualizar el item del array de objetos para que quede reactivo
 
-                  Vue.set(_this7.searched, index, actualizado); // this.searched.$set(index, actualizado);
+                  Vue.set(_this10.searched, index, actualizado); // this.searched.$set(index, actualizado);
                   // this.searched[index]=res.data.data;
 
-                  _this7.progreso_2 = false;
+                  _this10.progreso_2 = false;
                 })["catch"](function (error) {
                   console.log('error', error);
-                  _this7.progreso_2 = false;
+                  _this10.progreso_2 = false;
                 });
 
               case 6:
@@ -3567,10 +3769,10 @@ var buscar = function buscar(items, term) {
 
               case 7:
               case "end":
-                return _context9.stop();
+                return _context12.stop();
             }
           }
-        }, _callee9, this);
+        }, _callee12, this);
       }));
 
       function guardar(_x3, _x4) {
@@ -3589,39 +3791,39 @@ var buscar = function buscar(items, term) {
     cargarUsuarios: function () {
       var _cargarUsuarios = _asyncToGenerator(
       /*#__PURE__*/
-      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee11() {
-        var _this8 = this;
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee14() {
+        var _this11 = this;
 
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee11$(_context11) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee14$(_context14) {
           while (1) {
-            switch (_context11.prev = _context11.next) {
+            switch (_context14.prev = _context14.next) {
               case 0:
-                _context11.next = 2;
+                _context14.next = 2;
                 return this.axios.get("/usuarios").then(
                 /*#__PURE__*/
                 function () {
                   var _ref2 = _asyncToGenerator(
                   /*#__PURE__*/
-                  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee10(res) {
-                    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee10$(_context10) {
+                  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee13(res) {
+                    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee13$(_context13) {
                       while (1) {
-                        switch (_context10.prev = _context10.next) {
+                        switch (_context13.prev = _context13.next) {
                           case 0:
-                            _this8.usuarios = res.data.data;
-                            _context10.next = 3;
-                            return _this8.usuarios.forEach(function (u) {
+                            _this11.usuarios = res.data.data;
+                            _context13.next = 3;
+                            return _this11.usuarios.forEach(function (u) {
                               u.usuario = "@".concat(u.usuario);
                             });
 
                           case 3:
-                            console.log('usuarios', _this8.usuarios);
+                            console.log('usuarios', _this11.usuarios);
 
                           case 4:
                           case "end":
-                            return _context10.stop();
+                            return _context13.stop();
                         }
                       }
-                    }, _callee10);
+                    }, _callee13);
                   }));
 
                   return function (_x5) {
@@ -3633,10 +3835,10 @@ var buscar = function buscar(items, term) {
 
               case 2:
               case "end":
-                return _context11.stop();
+                return _context14.stop();
             }
           }
-        }, _callee11, this);
+        }, _callee14, this);
       }));
 
       function cargarUsuarios() {
@@ -3693,36 +3895,36 @@ var buscar = function buscar(items, term) {
     generarExcel: function () {
       var _generarExcel = _asyncToGenerator(
       /*#__PURE__*/
-      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee13() {
-        var _this9 = this;
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee16() {
+        var _this12 = this;
 
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee13$(_context13) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee16$(_context16) {
           while (1) {
-            switch (_context13.prev = _context13.next) {
+            switch (_context16.prev = _context16.next) {
               case 0:
                 this.progreso_2 = true;
                 console.log('fechas excel', this.fechas_excel);
-                _context13.next = 4;
+                _context16.next = 4;
                 return this.axios.get("/contacto_factibilidades/excel/".concat(this.fechas_excel[0], "/").concat(this.fechas_excel[1])).then(
                 /*#__PURE__*/
                 function () {
                   var _ref3 = _asyncToGenerator(
                   /*#__PURE__*/
-                  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee12(res) {
-                    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee12$(_context12) {
+                  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee15(res) {
+                    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee15$(_context15) {
                       while (1) {
-                        switch (_context12.prev = _context12.next) {
+                        switch (_context15.prev = _context15.next) {
                           case 0:
                             // console.log('excel',res);
                             window.location.href = res.data.url;
-                            _this9.progreso_2 = false;
+                            _this12.progreso_2 = false;
 
                           case 2:
                           case "end":
-                            return _context12.stop();
+                            return _context15.stop();
                         }
                       }
-                    }, _callee12);
+                    }, _callee15);
                   }));
 
                   return function (_x6) {
@@ -3730,15 +3932,15 @@ var buscar = function buscar(items, term) {
                   };
                 }())["catch"](function (error) {
                   console.log('error', error);
-                  _this9.progreso_2 = false;
+                  _this12.progreso_2 = false;
                 });
 
               case 4:
               case "end":
-                return _context13.stop();
+                return _context16.stop();
             }
           }
-        }, _callee13, this);
+        }, _callee16, this);
       }));
 
       function generarExcel() {
@@ -3750,12 +3952,12 @@ var buscar = function buscar(items, term) {
     eliminar: function () {
       var _eliminar = _asyncToGenerator(
       /*#__PURE__*/
-      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee15(item) {
-        var _this10 = this;
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee18(item) {
+        var _this13 = this;
 
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee15$(_context15) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee18$(_context18) {
           while (1) {
-            switch (_context15.prev = _context15.next) {
+            switch (_context18.prev = _context18.next) {
               case 0:
                 // Use sweetalert2
                 this.$swal({
@@ -3774,23 +3976,23 @@ var buscar = function buscar(items, term) {
                 function () {
                   var _ref4 = _asyncToGenerator(
                   /*#__PURE__*/
-                  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee14(resultado) {
-                    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee14$(_context14) {
+                  _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee17(resultado) {
+                    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee17$(_context17) {
                       while (1) {
-                        switch (_context14.prev = _context14.next) {
+                        switch (_context17.prev = _context17.next) {
                           case 0:
                             console.log('resultado', resultado);
 
                             if (!resultado.value) {
-                              _context14.next = 4;
+                              _context17.next = 4;
                               break;
                             }
 
-                            _context14.next = 4;
-                            return _this10.axios["delete"]("/contacto_factibilidad/".concat(item.id)).then(function (res) {
-                              _this10.cargarFactibilidades();
+                            _context17.next = 4;
+                            return _this13.axios["delete"]("/contacto_factibilidad/".concat(item.id)).then(function (res) {
+                              _this13.cargarFactibilidades();
 
-                              _this10.$swal({
+                              _this13.$swal({
                                 title: "Factibilidad N\xB0 ".concat(item.id, " Eliminada"),
                                 icon: "success",
                                 showCancelButton: false,
@@ -3805,10 +4007,10 @@ var buscar = function buscar(items, term) {
 
                           case 4:
                           case "end":
-                            return _context14.stop();
+                            return _context17.stop();
                         }
                       }
-                    }, _callee14);
+                    }, _callee17);
                   }));
 
                   return function (_x8) {
@@ -3818,10 +4020,10 @@ var buscar = function buscar(items, term) {
 
               case 1:
               case "end":
-                return _context15.stop();
+                return _context18.stop();
             }
           }
-        }, _callee15, this);
+        }, _callee18, this);
       }));
 
       function eliminar(_x7) {
