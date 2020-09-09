@@ -17,7 +17,7 @@ class Contacto_FactibilidadController extends Controller
      */
     public function index()
     {
-        $factibilidades = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','tipo_formulario','comentario_factibilidad'])
+        $factibilidades = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','tipo_formulario','comentario_factibilidad','preventa_factibilidad','estado_contrato','estado_2'])
         ->orderBy('id','desc')
         ->get();
         return response()->json([
@@ -105,8 +105,23 @@ class Contacto_FactibilidadController extends Controller
         $contacto->mantenedor_site_id = $input['mantenedor_site_id'];
         $contacto->mantenedor_tipo_cliente_id = $input['mantenedor_tipo_cliente_id'];
         $contacto->comentarios_factibilidades_id = $input['comentarios_factibilidades_id'];
+        /**campos nuevos */
+        $contacto->preventa_factibilidades_id = $input['preventa_factibilidades_id'];
+        $contacto->estaciones_de_prueba = $input['estaciones_de_prueba'];
+        $contacto->fecha_respuesta = $input['fecha_respuesta'];
+        $contacto->estado_contrato_factibilidades_id = $input['estado_contrato_factibilidades_id'];
+        $contacto->nro_servicio = $input['nro_servicio'];
+        $contacto->plan_inicial = $input['plan_inicial'];
+        $contacto->habilitacion = $input['habilitacion'];
+        $contacto->nro_documentos = $input['nro_documentos'];
+        $contacto->estados_id_2 = $input['estados_id_2'];
+        $contacto->fecha_instalacion = $input['fecha_instalacion'];
+        $contacto->fecha_activacion = $input['fecha_activacion'];
+
+
+
         $contacto->save();
-        $actualizado = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','comentario_factibilidad'])->find($id);
+        $actualizado = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','comentario_factibilidad','preventa_factibilidad','estado_contrato','estado_2'])->find($id);
         return response()->json([
             'data'=>$actualizado->toArray(),
             'mensaje'=>'Actualización Realizada'

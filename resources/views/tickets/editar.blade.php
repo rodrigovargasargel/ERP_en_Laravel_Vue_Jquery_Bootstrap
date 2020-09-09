@@ -225,7 +225,14 @@
                                 <div class="col-lg-12">
                                     <div class="form-group">
                                         <label for="">Descripción</label>
-                                        <textarea name="descripcion" value="{{$ticket->descripcion}}" id="" cols="30" rows="5" class="form-control">{{$ticket->descripcion}}</textarea>
+                                        <p>{{$ticket->descripcion}}</p>
+                                        <textarea name="descripcion" value="{{$ticket->descripcion}}" id="" cols="30" rows="5" class="form-control hidden">{{$ticket->descripcion}}</textarea>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <label for="">Comentario</label>
+                                        <textarea name="comentario" value="" id="" cols="30" rows="5" class="form-control"></textarea>
                                     </div>
                                 </div>
                             </div>
