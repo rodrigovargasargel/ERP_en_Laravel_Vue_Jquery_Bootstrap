@@ -25,7 +25,7 @@
     },
     "dependencies": {
         "bootstrap-select": "^1.13.12",
-        "moment": "^2.24.0",
+        "moment": "^2.27.0",
         "vue-axios": "^2.1.5",
         "vue-cal": "^3.6.4",
         "vue-material": "^1.0.0-beta-11",
