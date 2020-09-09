@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 use App\User;
+use App\mantenedor_site;
 
 class Ticket extends Model
 {
@@ -65,6 +66,10 @@ class Ticket extends Model
     public function ticket_auditorias()
     {
         return $this->hasMany(TicketAuditoria::class, 'tickets_id', 'id');
+    }
+    public function estacion()
+    {
+        return $this->belongsTo(mantenedor_site::class, 'estacion_id');
     }
 
     public function comentarios_tickets()
