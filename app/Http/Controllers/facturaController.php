@@ -285,9 +285,6 @@ class facturaController extends Controller
 
                             $sql_detalle->save();
 
-
-
-
                         }
 
                         $nota_venta->estatus_facturacion=1;
@@ -295,17 +292,12 @@ class facturaController extends Controller
                         $nota_venta->save();
                         $rv_estado=1; //se emitio documento real
 
-
-
-
                     }
             }
             else{
                 $rv_estado=0; //se emite documento preview
 
             }
-
-
 
             $response_array['NombrePdf'] = $urlPdf;
             $response_array['status'] = 1;
