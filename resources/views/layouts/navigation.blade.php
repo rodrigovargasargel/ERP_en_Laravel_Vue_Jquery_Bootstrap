@@ -29,15 +29,16 @@
                 @endif
             </li>
             <li>
-                @if ((@Auth::user()->tipo_usuario ==1))
+
                     <a href="#" title="Tickets"><i class="fa fa-ticket"></i> <span class="nav-label">TICKETS</span><span class="fa arrow"></span> </a>
                     <ul class="nav nav-second-level collapse">
                         <li>
-                            <a href="{{ route('tickets.index') }}"><i class="glyphicon glyphicon-list-alt"> </i>Lista <span class="nav-label"></span> </a>
-                        </li>
-                        <li>
                             <a href="{{ route('tickets.create') }}"><i class="fa fa-plus-circle"> </i>Crear Ticket <span class="nav-label"></span> </a>
                         </li>
+                        <li>
+                            <a href="{{ route('tickets.index') }}"><i class="glyphicon glyphicon-list-alt"> </i>Lista <span class="nav-label"></span> </a>
+                        </li>
+
                         <li>
                             <a href="{{ route('tickets.calendario') }}"><i class="glyphicon glyphicon-calendar"> </i>Calendario <span class="nav-label"></span> </a>
                         </li>
@@ -45,7 +46,7 @@
                             <a href="{{ url('/ots') }}"><i class="fa fa-th"> OTs</i> <span class="nav-label"></span> </a>
                         </li>
                     </ul>
-                @endif
+
             </li>
            <!-- <li>
 
