@@ -9,7 +9,7 @@ use App\mantenedor_site;
 class mantenedor_siteController extends Controller
 {
     public function index(){
-        $mantenedor_sites = mantenedor_site::all();
+        $mantenedor_sites = mantenedor_site::orderBy('nombre')->get();
         return response()->json([
             'data'=> $mantenedor_sites->toArray()
         ], 200);

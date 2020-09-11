@@ -25,10 +25,10 @@
             <h2>Teledata ERP</h2>
             <ol class="breadcrumb">
                 <li>
-                    <a href="">Home</a>
+                    <a href="{{ url('/') }}">Home</a>
                 </li>
                 <li>
-                    <a>Servicios</a>{{ url('/') }}
+                    <a>Servicios</a>
                 </li>
                 <li class="active">
                     <strong>Crear</strong>

@@ -26,7 +26,7 @@ Route::group(['middleware' => ['auth']], function () {
 
     Route::get('/','HomeController@index' )->name('home');
 
-// RUTAS PARA CLIENTES
+        // RUTAS PARA CLIENTES, SERVICIOS y OTS
 
         Route::resources([
             'clientes'      => 'ClienteController',
@@ -34,8 +34,16 @@ Route::group(['middleware' => ['auth']], function () {
             'contactos'     => 'ContactoController',
             'servicios'     => 'ServicioController',
             'planes'        => 'PlanController',
-            'correos'       => 'MotivoCorreoController'
+            'correos'       => 'MotivoCorreoController',
+            'ots'           => 'TicketOtController'
         ]);
+        
+        Route::get('/ots_tickets', 'TicketOtController@tickets')->name('ots.tickets');
+        Route::get('/ots/crear/{ticket}', 'TicketOtController@create_from_ticket')->name('ots.crear');
+        Route::get('/ots/trabajos/{id}', 'TicketOtController@trabajos')->name('ots.trabajos');
+        Route::get('/ots/equipos/{id}', 'TicketOtController@equipos')->name('ots.equipos');
+        Route::get('/ots/comentarios/{id}', 'TicketOtController@comentarios')->name('ots.comentarios');
+        Route::post('/ots/cierre/{id}', 'TicketOtController@cierre_ot')->name('ots.cierre');
         
         /**============================ RUTAS FERMIN ============================== */
         Route::resource('contacto_factibilidad', 'Contacto_FactibilidadController');
@@ -45,6 +53,22 @@ Route::group(['middleware' => ['auth']], function () {
         Route::resource('comentarios','ComentarioController');
         Route::resource('usuarios','Usuario_Controller');
         Route::resource('comentarios_factibilidades','Comentario_FactibilidadController');
+        Route::resource('preventa_factibilidades','PreventaFactibilidadController');
+        Route::resource('estados_contrato','EstadoContratoController');
+
+
+        Route::get('estados/tipo/{tipo}','EstadoController@estado_por_tipo');
+
+        /**============================ TICKETS =================================== */
+        Route::resource('tickets','TicketController');
+        Route::resource('ticket_estado','TicketEstadoController');
+        Route::get('/calendario','TicketController@calendario')->name('tickets.calendario');
+        Route::get('/eventos/calendario','TicketController@tickets_fecha_evento')->name('tickets.eventos.calendario');
+        Route::get('/usuarios/nivel_usuario/{nivel_id}','Usuario_Controller@usuarios_nivel')->name('usuarios.nivel');
+        Route::put('/ticket/{id}/actualizar','TicketController@actualizar')->name('tickets.actualizar');
+        Route::get('/ticket/{id}/resumen_historico','TicketController@resumen_historico');
+        /**============================ TICKETS =================================== */
+
         /**============================ RUTAS FERMIN ============================== */
 
          Route::get('/UpdateMasiva', 'UpdateMasivaController@update_detalles')->name('UpdateMasiva');
@@ -218,6 +242,7 @@ Route::group(['middleware' => ['auth']], function () {
        Route::get('/contacto_factibilidades/{id}/comentarios','Contacto_FactibilidadController@comentarios');
        Route::get('/contacto_factibilidades/excel/{desde}/{hasta}','Contacto_FactibilidadController@excel');
        /**=========== Rutas Fermin ============ */
+
 
 
 });

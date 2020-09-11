@@ -16,7 +16,9 @@ class Contacto_Factibilidad extends Model
     public $timestamps = true;
 
     protected $fillable = ['rut','dv','fecha_cotizacion','nombre','email','telefono','mensaje','ubicacion','latitud','longitud','distancia',
-    'ip','tipo_formulario_id','estados_id','planes_id','mantenedor_site_id','mantenedor_tipo_cliente_id','comentarios_factibilidades_id'];
+    'ip','tipo_formulario_id','estados_id','planes_id','mantenedor_site_id','mantenedor_tipo_cliente_id','comentarios_factibilidades_id','estaciones_de_prueba',
+    'tipo_cliente_factibilidades_id','preventa_factibilidades_id','estado_contrato_factibilidades_id','nro_servicio','plan_inicial','habilitacion',
+    'nro_documentos','estados_id_2','fecha_instalacion','fecha_activacion','fecha_respuesta'];
 
     protected $appends = ['rut_completo','nombre_estado','edicion','cantidad_comentarios','fecha_solicitud'];
 
@@ -56,6 +58,26 @@ class Contacto_Factibilidad extends Model
     public function comentario_factibilidad()
     {
         return $this->belongsTo(Comentario_Factibilidad::class, 'comentarios_factibilidades_id');
+    }
+
+    public function tipo_cliente_factibilidad()
+    {
+        return $this->belongsTo(TipoClienteFactibilidad::class, 'tipo_cliente_factibilidades_id');
+    }
+
+    public function preventa_factibilidad()
+    {
+        return $this->belongsTo(PreventaFactibilidad::class, 'preventa_factibilidades_id');
+    }
+
+    public function estado_contrato()
+    {
+        return $this->belongsTo(EstadoContrato::class, 'estado_contrato_factibilidades_id');
+    }
+
+    public function estado_2()
+    {
+        return $this->belongsTo(Estado::class,'estados_id_2');
     }
 
     public function getRutCompletoAttribute(){

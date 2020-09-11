@@ -115,26 +115,6 @@ class facturaController extends Controller
         }])->get();
 
 
-        /*foreach ($clientes as $cliente){
-            $servicios=$servicios.$cliente->servicios->where('TipoFactura','=',$request->tipo_factura)->where(function($q) {
-                $q->where('EstatusServicio', 1)
-                    ->orWhere('EstatusServicio', 3)
-                    ->orWhere('EstatusServicio', 5);
-            })->orderby('Rut')->get();
-        }*/
-
-      /*$servicios=Servicio::query()->with('clientes')->with('tipo_servicios')->with('tipo_facturas')->with('estado_servicios')->with('servicios')->with('ultima_factura')->where('TipoFactura','=',$request->tipo_factura)->where(function($q) {
-            $q->where('EstatusServicio', 1)
-                ->orWhere('EstatusServicio', 3)
-                ->orWhere('EstatusServicio', 5);
-        })->orderby('Rut')->groupBy('Rut')->get();
-       // dd($servicios);
-
-        $servicios=Servicio::query()->selectsum('Valor')->where('TipoFactura','=',$request->tipo_factura)->where(function($q) {
-            $q->where('EstatusServicio', 1)
-                ->orWhere('EstatusServicio', 3)
-                ->orWhere('EstatusServicio', 5);
-        })->orderby('Rut')->groupBy('Rut')->get();*/
         $tipo_factura_old=$request->tipo_factura;
        //$servicios=$clientes;
         $consulta = $clientes;

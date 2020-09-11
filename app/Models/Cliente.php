@@ -43,6 +43,10 @@ class Cliente extends Model
         return $this->hasMany(\App\factura::class, 'Rut', 'rut');
     }
 
+    public function tickets(){
+        return $this->hasMany(\App\Models\Ticket::class, 'cliente_id', 'rut');
+    }
+    
     public function ultima_factura(){
         return $this->hasOne(Factura::class, 'Rut','rut')->where('EstatusFacturacion','!=',0)->latest();
         // return $this->hasOne(\App\factura::getConnection,'Rut','Rut')->orderBy('create_at', 'desc')->first();
@@ -53,5 +57,6 @@ class Cliente extends Model
     public function contacto(){
         return $this->hasMany(Contacto::class, 'rut', 'rut');
     }
+
 
 }

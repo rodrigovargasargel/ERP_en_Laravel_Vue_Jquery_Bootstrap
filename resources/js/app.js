@@ -15,7 +15,8 @@ Vue.use(VueAxios, axios)
 
 // moment
 import moment from 'moment'
-Vue.prototype.moment = moment
+Vue.prototype.moment = moment;
+window.moment = require('moment');
 
 //vue-multiselect
 import Multiselect from 'vue-multiselect'
@@ -31,6 +32,16 @@ Vue.use(VueMaterial)
 Vue.filter('formatearFecha', function (valor) {
     if (!valor) return ''
     return moment(valor).format("DD-MM-YYYY");
+})
+
+Vue.filter('formatearHora', function (valor) {
+    if (!valor) return ''
+    return moment(valor).format("HH:mm");
+})
+
+Vue.filter('fechaCompleta', function (valor) {
+    if (!valor) return ''
+    return moment(valor).format("DD-MM-YYYY HH:mm");
 })
 
 /**sweet alert 2 */
@@ -53,6 +64,7 @@ Vue.use(VueSweetalert2);
 Vue.component('example-component', require('./components/ExampleComponent.vue').default);
 Vue.component('modal-comentario', require('./components/ModalComentario.vue').default);
 Vue.component('modal-factibilidad', require('./components/Modal_Factibilidad.vue').default);
+Vue.component('calendario', require('./vistas/calendario.vue').default);
 
 
 

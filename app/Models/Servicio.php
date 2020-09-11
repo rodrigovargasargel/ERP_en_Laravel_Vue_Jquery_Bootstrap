@@ -72,7 +72,9 @@ class Servicio extends Model
     public function tecnico_instalador(){
         return $this->belongsTo(\App\User::class, 'InstaladoPor', 'id');
     }
-
+    public function estaciones(){
+        return $this->belongsTo(\App\mantenedor_site::class, 'EstacionFinal', 'id');
+    }
     public function arriendo_equipos(){   // 1
         return $this->hasOne(ArriendoEquiposDato::class, 'IdServicio', 'Id');
     }
@@ -90,6 +92,9 @@ class Servicio extends Model
     }
     public function trafico_generado(){  // 6
         return $this->hasOne(TraficoGenerado::class, 'IdServicio', 'Id');
+    }
+    public function tickets()  {
+        return $this->hasMany(Ticket::class, 'servicios_id', 'Id');
     }
     public function ultima_factura(){
         //return $this->hasOne(\Factura::class, 'Rut','Rut')->latest();
