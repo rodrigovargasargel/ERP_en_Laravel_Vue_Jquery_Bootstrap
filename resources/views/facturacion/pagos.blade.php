@@ -67,10 +67,12 @@
                                 <thead>
                                 <tr>
 
-                                    <th width="15%">Cliente</th>
-                                    <th>Num Doc</th>
-                                    <th>Fecha_Doc</th>
+                                    <th width="15%">Nombre Cliente</th>
+                                    <th>Numero DTE</th>
+                                    <th>Tipo DTE</th>
+                                    <th>Fecha_DTE</th>
                                     <th>Fecha_Pago</th>
+                                    <th>Dias Diferencia</th>
                                     <th>Año</th>
                                     <th>Mes</th>
                                     <th>Total Doc</th>
@@ -96,6 +98,8 @@
                                                    //$mes=$fecha->monthName;
                                                     $mes = $fecha2->month;
                                                     //$mes = $mes->formatLocalized('%B');
+
+                                                    $diff_dias = $fecha1->diffInDays($fecha2);
                                                     $pagos=0;
                                                     $neto=0;
                                                     $total=0;
@@ -167,10 +171,17 @@
                                                             <small>{{@$factura->NumeroDocumento}}</small>
                                                         </td>
                                                         <td class="{{$estilo}}">
+                                                            <small>{{@$factura->cliente->tipoClientes->nombre}}</small>
+                                                        </td>
+                                                       
+                                                        <td class="{{$estilo}}">
                                                             <small>{{$fecha1}}</small>
                                                         </td>
                                                         <td class="{{$estilo}}">
                                                             <small>{{$fecha2}}</small>
+                                                        </td>
+                                                        <td class="{{$estilo}}">
+                                                            <small>{{$diff_dias}}</small>
                                                         </td>
                                                         <td>
                                                             <small>{{$date}}</small>
@@ -216,7 +227,7 @@
                                                 @endforeach
                                             @endif
                                         @endforeach
-                                       
+
 
                                      @else
                                      <tr><td colspan="5">{{$facturas}}</td></tr>
