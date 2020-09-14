@@ -11,6 +11,8 @@
         $clienteold="";
     }
     use Carbon\Carbon;
+    setlocale(LC_ALL,"es_ES");
+    Carbon::setLocale('es');
     $total_saldo=0;
     $total_afavor=0;
     $total_facturado=0;
@@ -50,6 +52,7 @@
                                 {{csrf_field()}}
                                 <select class="selectpicker form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="this.form.submit()" >
                                     <option value="">-Digite y Seleccione Cliente-</option>
+                                    <option value="-1">-TODOS-</option>
                                     @foreach($clientes as $cliente)
                                         <option value="{{$cliente->rut}}" rut="{{$cliente->rut}}">{{$cliente->nombre}} - {{$cliente->rut}}</option>
                                     @endforeach
@@ -68,8 +71,8 @@
                                     <th>Num Doc</th>
                                     <th>Fecha_Doc</th>
                                     <th>Fecha_Pago</th>
-                                    <th>Glosa</th>
-
+                                    <th>Año</th>
+                                    <th>Mes</th>
                                     <th>Total Doc</th>
                                     <th>Pagos</th>
                                     <th>Saldo</th>
@@ -84,10 +87,15 @@
                                             @if($factura->pagos != null)
                                                 @foreach($factura->pagos as $fpagos)
                                                     <?php
+                                                   // setlocale(LC_ALL, 'es_ES');
                                                     $fecha1=Carbon::parse($factura->FechaFacturacion);
-                                                    $fecha1=$fecha1->format('d-m-Y');
+                                                   // $fecha1=$fecha1->format('d-m-Y');
                                                     $fecha2=Carbon::parse($fpagos->FechaPago);
-                                                    $fecha2=$fecha2->format('d-m-Y');
+                                                    //$fecha2=$fecha2->format('d-m-Y');
+                                                    $date = $fecha2->year; //con esto revise que el lenguaje fuera es
+                                                   //$mes=$fecha->monthName;
+                                                    $mes = $fecha2->month;
+                                                    //$mes = $mes->formatLocalized('%B');
                                                     $pagos=0;
                                                     $neto=0;
                                                     $total=0;
@@ -153,10 +161,10 @@
                                                     <tr class="  {{$estilo}}">
 
                                                         <td class="{{$estilo}}">
-                                                            <small>{{$factura->cliente->nombre}}</small>
+                                                            <small>{{@$factura->cliente->nombre}}</small>
                                                         </td>
                                                         <td class="{{$estilo}}">
-                                                            <small>{{$factura->NumeroDocumento}}</small>
+                                                            <small>{{@$factura->NumeroDocumento}}</small>
                                                         </td>
                                                         <td class="{{$estilo}}">
                                                             <small>{{$fecha1}}</small>
@@ -165,7 +173,10 @@
                                                             <small>{{$fecha2}}</small>
                                                         </td>
                                                         <td>
-                                                            <small>{{$fpagos->Detalle}} </small>
+                                                            <small>{{$date}}</small>
+                                                        </td>
+                                                        <td>
+                                                            <small>{{@$mes}} </small>
                                                         </td>
                                                         <td class="{{$estilo}}" align="right">
                                                             <small>{{$total}} </small>
@@ -205,7 +216,7 @@
                                                 @endforeach
                                             @endif
                                         @endforeach
-                                        <tr><td></td><td></td><td></td><td></td><td id="tot_neto">Totales </td><td id="tot_tot" align="right"><label>{{$total_facturado}}</label></td><td align="right" id="tot_pago"><label>{{$total_pagos}}</label></td><td id="tot_saldo" align="right"><label>{{$total_saldo}}</label></td><td align="right"><label>{{$total_afavor}}</label></td></tr>
+                                       
 
                                      @else
                                      <tr><td colspan="5">{{$facturas}}</td></tr>

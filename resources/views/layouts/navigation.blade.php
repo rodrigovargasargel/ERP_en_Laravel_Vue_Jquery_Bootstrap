@@ -38,13 +38,14 @@
                         <li>
                             <a href="{{ route('tickets.index') }}"><i class="glyphicon glyphicon-list-alt"> </i>Lista <span class="nav-label"></span> </a>
                         </li>
-
+                        <!--
                         <li>
                             <a href="{{ route('tickets.calendario') }}"><i class="glyphicon glyphicon-calendar"> </i>Calendario <span class="nav-label"></span> </a>
                         </li>
                         <li>
                             <a href="{{ url('/ots') }}"><i class="fa fa-th"> OTs</i> <span class="nav-label"></span> </a>
                         </li>
+                        -->
                     </ul>
 
             </li>
@@ -68,19 +69,23 @@
                              <li>
                                  <a href="{{ route('clientes.create') }}"><i class="fa fa-group"> Crear Cliente</i> <span class="nav-label"></span> </a>
                              </li>
-                             <li>
-                                 <a href="{{ route('servicios.create') }}"><i class="fa fa-share"> Crear Servicio</i> <span class="nav-label"></span> </a>
-                             </li>
+                         @endif
 
-                        @endif
+
+
                          <li>
                              <a href="{{ route('servicios.index') }}"><i class="fa fa-eye"> Ver Servicios</i> <span class="nav-label"></span> </a>
                          </li>
+                         @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
+                             <li>
+                                 <a href="{{ route('servicios.create') }}"><i class="fa fa-share"> Crear Servicio</i> <span class="nav-label"></span> </a>
+                             </li>
+                         @endif
 
       </ul>
   </li>
 @endif
-           <!--  **** block mod facturacion
+
             <li>
                 @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0) || (@Auth::user()->tipo_usuario ==4) )
                     <a href="#" title="Facturacion"><i class="fa fa-dollar"></i> <span class="nav-label">FACTURACION</span><span class="fa arrow"></span> </a>
@@ -119,7 +124,7 @@
                     </ul>
 
                 @endif
-            </li>-->
+            </li>
 
             @if ((@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==0)|| (@Auth::user()->tipo_usuario ==3))
 <li>

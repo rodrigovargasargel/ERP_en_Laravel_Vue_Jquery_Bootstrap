@@ -131,7 +131,13 @@ class facturaController extends Controller
     public function rpt_pagos_filtro(Request $request){
 
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
-        $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Rut','=',$request->cliente)->orderBy('Id','Desc')->get();
+        if ($request->cliente == -1){
+            $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('FechaFacturacion','>=','2020-01-01')->orderBy('Id','Desc')->get();
+        }
+            else{
+                $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Rut','=',$request->cliente)->orderBy('Id','Desc')->get();
+            }
+
         $cliente_old=$request->cliente;
         // dd($facturas);
         return view('facturacion.pagos',['facturas'=>$facturas,'clientes'=>$clientes, 'cliente_old'=>$cliente_old]);
