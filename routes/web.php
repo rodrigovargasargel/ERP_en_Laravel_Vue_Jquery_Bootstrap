@@ -58,6 +58,8 @@ Route::group(['middleware' => ['auth']], function () {
 
 
         Route::get('estados/tipo/{tipo}','EstadoController@estado_por_tipo');
+        
+        Route::get('contacto_factibilidad/{desde}/{hasta}','Contacto_FactibilidadController@cargar_factibilidades');
 
         /**============================ TICKETS =================================== */
         Route::resource('tickets','TicketController');
