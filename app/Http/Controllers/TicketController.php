@@ -524,7 +524,7 @@ class TicketController extends Controller
         return response()->json([
             'comentarios' => $comentarios->count()>0?$comentarios->toArray():[],
             'auditorias' => $auditorias->count()>0?$auditorias->toArray():[]
-        ], 200,);
+        ], 200);
 
     }
 }
