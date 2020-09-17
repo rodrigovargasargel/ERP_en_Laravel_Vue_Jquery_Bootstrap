@@ -25,6 +25,10 @@
                         <li>
                             <a href="{{ url('factibilidades') }}"><i class="glyphicon glyphicon-list-alt"> </i>Ver Listado  <span class="nav-label"></span> </a>
                         </li>
+
+                        <li>
+                            <a href="{{ url('dashboard/factibilidades') }}"><i class="fa fa-dashboard"> </i>Dashboard  <span class="nav-label"></span> </a>
+                        </li>
                     </ul>
                 @endif
             </li>
