@@ -49,6 +49,8 @@ class Contacto_FactibilidadController extends Controller
         $input = $request->all();
         //por defecto el tipo de formulario es el 1 (formulario de factibilidad)
         $input['tipo_formulario_id'] = 1;
+        //por defecto el estado es 8 (Sin Estado)
+        $input['estados_id'] = 8;
         $factibilidad = Contacto_Factibilidad::create($input);
         $factibilidad->save();
         return response()->json([
@@ -67,6 +69,22 @@ class Contacto_FactibilidadController extends Controller
         $factibilidad = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','tipo_formulario','comentarios','comentarios.usuario'])->find($id);
         return response()->json([
             'data'=>$factibilidad->toArray()
+        ], 200);
+    }
+
+    /**
+     * Retorna las factibilidades por rango de fecha
+     */
+    public function cargar_factibilidades($desde,$hasta){
+        $desde = $desde.' 00:00:00';
+        $hasta = $hasta.' 23:59:59';
+        $factibilidades = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','tipo_formulario','comentario_factibilidad','preventa_factibilidad','estado_contrato','estado_2'])
+        ->whereBetween('created_at',[$desde,$hasta])
+        ->orderBy('id','desc')
+        ->get();
+        //dd($factibilidades);
+        return response()->json([
+            'data'=>$factibilidades->toArray()
         ], 200);
     }
 

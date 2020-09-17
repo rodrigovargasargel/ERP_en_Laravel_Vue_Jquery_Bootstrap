@@ -418,10 +418,31 @@ export default {
             });
         },
 
-        async cargarFactibilidades(){
+        /* async cargarFactibilidades(){
             await this.axios.get('/contacto_factibilidad').then(async(res)=>{
                 this.factibilidades = res.data.data;
                 
+                //formula a usar para los select
+                // this.factibilidades[0]['email'] = 1;
+                this.searched = this.factibilidades;
+                this.progreso_1 = false;
+                // this.searched.forEach(item => {
+                // vue set se puede usar para agregar un nuevo key y valor a un objeto
+                //     Vue.set(item, 'edicion', false)
+                // });
+                console.log('factibilidades searched',this.searched);
+            }).catch((error)=>{
+                console.log('error',error);
+                this.progreso_1 = false;
+            })
+        }, */
+        async cargarFactibilidades(){
+            let hasta = this.moment().format('YYYY-MM-DD');
+            let desde = this.moment(hasta).subtract(30, 'days').format('YYYY-MM-DD');
+            console.log(desde,hasta);
+            await this.axios.get(`/contacto_factibilidad/${desde}/${hasta}`).then(async(res)=>{
+                this.factibilidades = res.data.data;
+                console.log('factibilidades',res.data.data);
                 //formula a usar para los select
                 // this.factibilidades[0]['email'] = 1;
                 this.searched = this.factibilidades;
