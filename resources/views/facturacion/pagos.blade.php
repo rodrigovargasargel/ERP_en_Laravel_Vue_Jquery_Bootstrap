@@ -61,7 +61,7 @@
                         </div>
 
 
-                        <div class="ibox-content table-responsive">
+                        g<div class="ibox-content table-responsive">
 
                             <table class="table  table-bordered table-striped dataTables-example "  id="dataTables-example" >
                                 <thead>
