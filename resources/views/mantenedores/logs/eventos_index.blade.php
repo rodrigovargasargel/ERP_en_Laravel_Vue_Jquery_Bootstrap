@@ -55,16 +55,16 @@
                                             {{$row->tipo_evento}}
                                         </td>
                                         <td>
-                                            {{$row->usuarios->nombre}}
+                                            {{@$row->usuarios->nombre}}
                                         </td>
                                         <td>
-                                            {{$row->servicio->clientes->nombre}}
+                                            {{@$row->servicio->clientes->nombre}}
                                         </td>
                                         <td>
-                                            {{$row->servicio->tipo_servicios->servicio}} {{$row->servicio->Descripcion}}  {{$row->servicio->Conexion}}
+                                            {{@$row->servicio->tipo_servicios->servicio}} {{@$row->servicio->Descripcion}}  {{@$row->servicio->Conexion}}
                                         </td>
                                         <td>
-                                            {{$row->detalle}}
+                                            {{@$row->detalle}}
                                         </td>
                                     </tr>
                                 @endforeach

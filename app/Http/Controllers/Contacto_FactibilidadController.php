@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Estado;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Models\Contacto_Factibilidad;
 use App\Models\Comentario;
 
 use App\Helpers\FactibilidadExcel;
+use Illuminate\Support\Facades\DB;
 
 class Contacto_FactibilidadController extends Controller
 {
@@ -171,5 +174,20 @@ class Contacto_FactibilidadController extends Controller
             'url'=>$url,
             'mensaje'=>'Archivo Generado Correctamente'
         ], 200);
+    }
+
+    public function dashboard(){
+        $sql=DB::table('contacto_factibilidades')->select(DB::raw('MONTH(contacto_factibilidades.created_at) as mes' ),'estados_id' , 'estados.estado as estado',DB::raw('count(*) as total'))
+           ->where('estados_id','!=',null)
+           ->join('estados','estados.id','=','contacto_factibilidades.estados_id')
+            ->groupBy(DB::raw('MONTH(contacto_factibilidades.created_at)'))->groupBy('estados_id')->get();
+       $estados=Estado::query()->where('tipo_estado','!=',2)->get();
+
+        return view('factibilidad.dashboard',['estados'=>$estados,'sql'=>$sql]);
+
+        /*  $query=DB::table('contacto_factibilidades')->select('estados_id', DB::raw('count(*) as total'))
+             ->groupBy('estados_id')->get();*/
+
+     //   dd($query);
     }
 }

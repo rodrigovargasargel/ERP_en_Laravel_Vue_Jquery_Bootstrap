@@ -233,7 +233,10 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('/facturacion/facturar_masiva', 'facturaController@facturar_masiva')->name('/facturacion/facturar_masiva');
 
 
+    /**=========== DASGHBOARD ============ */
 
+    Route::get('/dashboard/factibilidades', 'Contacto_FactibilidadController@dashboard')->name('/dashboard/factibilidades');
+    /**=========== DASGHBOARD ============ */
 
     /**=========== Rutas Fermin ============ */
        Route::get('/factibilidades', 'Contacto_FactibilidadController@vista')->name('factibilidades');
