@@ -79,6 +79,7 @@
                                     <th>Pagos</th>
                                     <th>Saldo</th>
                                     <th>A favor</th>
+                                    
 
                                 </tr>
                                 </thead>
@@ -173,9 +174,7 @@
                                                         <td class="{{$estilo}}">
                                                             <small>{{@$factura->cliente->tipoClientes->nombre}}</small>
                                                         </td>
-                                                        <td class="{{$estilo}}">
-                                                            <small>{{@$factura->cliente->nombre}}</small>
-                                                        </td>
+
                                                         <td class="{{$estilo}}">
                                                             <small>{{$fecha1}}</small>
                                                         </td>
