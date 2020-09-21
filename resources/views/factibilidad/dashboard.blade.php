@@ -35,9 +35,11 @@
         <hr>
 
         <div class="row">
-           <div class="col-lg-8">
+           <div class="col-lg-7">
             <div class="table-responsive">
-                <table class="table table-striped table-bordered dataTables-example">
+                <div><span class="pull-right"><button onclick="exportTableToExcel('tblnum')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button></div>
+                <table border="1" id="tblnum" class="table table-striped table-bordered">
+
                     <thead>
                     <th>Estado/MES</th>
                     <th>Ene</th>
@@ -142,6 +144,112 @@
                 </table>
              </div>
            </div>
+            <div class="col-lg-5"></div>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-lg-7">
+                <div class="table-responsive">
+                    <div><span class="pull-right"><button onclick="exportTableToExcel('tblData')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button></div>
+                    <table  id="tblData" class="table table-striped table-bordered " border="1">
+                        <thead>
+                        <th>Estado/MES</th>
+                        <th>Ene</th>
+                        <th>Feb</th>
+                        <th>Mar</th>
+                        <th>Abr</th>
+                        <th>May</th>
+                        <th>Jun</th>
+                        <th>Jul</th>
+                        <th>Ago</th>
+                        <th>Sep</th>
+                        <th>Oct</th>
+                        <th>Nov</th>
+                        <th>Dic</th>
+                        </thead>
+                        <tbody>
+                        @foreach($estados as $estado)
+                            <?php $bandera=0;
+                            $contador_columna=1;
+                            $porc=0;
+
+
+                            ?>
+                            <tr>
+                                <td>{{$estado->estado}}</td>
+                                @foreach($sql as $index=>$consulta)
+
+
+                                    @if($estado->id==$consulta->estados_id)
+                                        <?php
+                                        if ($bandera==0){
+                                            for ($i=1; $i<$consulta->mes; $i++){
+                                                echo '<td></td>';
+                                                $contador_columna++;
+                                            }
+                                            $bandera=1;
+                                        }
+                                        ?>
+                                        <?php
+                                        if ($consulta->mes == 1)
+                                            $porc=($consulta->total/$ene)*100;
+
+                                        if ($consulta->mes == 2)
+                                            $porc=($consulta->total/$feb)*100;
+                                        if ($consulta->mes == 3)
+                                            $porc=($consulta->total/$mar)*100;
+                                        if ($consulta->mes == 4)
+                                            $porc=($consulta->total/$abr)*100;
+
+                                        if ($consulta->mes == 5)
+                                            $porc=($consulta->total/$may)*100;
+                                        if ($consulta->mes == 6)
+                                            $porc=($consulta->total/$jun)*100;
+                                        if ($consulta->mes == 7)
+                                            $porc=($consulta->total/$jul)*100;
+                                        if ($consulta->mes == 8)
+                                            $porc=($consulta->total/$ago)*100;
+
+                                        if ($consulta->mes == 9)
+                                            $porc=($consulta->total/$sep)*100;
+                                        if ($consulta->mes == 10)
+                                            $porc=($consulta->total/$oct)*100;
+                                        if ($consulta->mes == 11)
+                                            $porc=($consulta->total/$nov)*100;
+                                        if ($consulta->mes == 12)
+                                            $porc=($consulta->total/$dic)*100;
+                                        ?>
+                                        <td >{{number_format($porc,0,',','.')}}%</td>
+                                        <?php $contador_columna++;?>
+                                    @endif
+
+
+                                @endforeach
+                                <?php
+
+                                if ($contador_columna<12){
+                                    for($i=$contador_columna;$i<=12;$i++){
+                                        echo '<td></td>';
+                                    }
+                                }
+                                ?>
+
+                            </tr>
+                        @endforeach
+                        <tr>
+                            @foreach($sql as $index=>$consulta)
+
+                            @endforeach
+                            <td> </td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+                        </tbody>
+
+
+                    </table>
+                </div>
+
+            </div>
+            <div class="col-lg-5"></div>
         </div>
 
 
@@ -176,7 +284,63 @@
                 ]
 
             });
+            $('.dataTables-example2').DataTable({
+                pageLength: 25,
+                responsive: true,
+                dom: '<"html5buttons"B>lTfgitp',
+                buttons: [
+
+                    {extend: 'excel', title: 'Estadisticas de Factibilidades'},
+                    {extend: 'pdf', title: 'Estadisticas de Factibilidades'},
+
+                    {extend: 'print',
+                        customize: function (win){
+                            $(win.document.body).addClass('white-bg');
+                            $(win.document.body).css('font-size', '10px');
+
+                            $(win.document.body).find('table')
+                                .addClass('compact')
+                                .css('font-size', 'inherit');
+                        }
+                    }
+                ]
+
+            });
 
         });
+
+
+        function exportTableToExcel(tableID){
+
+            var  filename = 'tabla';
+            var downloadLink;
+            var dataType = 'application/vnd.ms-excel';
+            var tableSelect = document.getElementById(tableID);
+            var tableHTML = tableSelect.outerHTML.replace(/ /g, '%20');
+
+            // Specify file name
+            filename = filename?filename+'.xls':'excel_data.xls';
+
+            // Create download link element
+            downloadLink = document.createElement("a");
+
+            document.body.appendChild(downloadLink);
+
+            if(navigator.msSaveOrOpenBlob){
+                var blob = new Blob(['\ufeff', tableHTML], {
+                    type: dataType
+                });
+                navigator.msSaveOrOpenBlob( blob, filename);
+            }else{
+                // Create a link to the file
+                downloadLink.href = 'data:' + dataType + ', ' + tableHTML;
+
+                // Setting the file name
+                downloadLink.download = filename;
+
+                //triggering the function
+                downloadLink.click();
+            }
+        }
      </script>
 @endsection
