@@ -201,7 +201,14 @@ class Contacto_FactibilidadController extends Controller
             ->groupBy(DB::raw('MONTH(contacto_factibilidades.created_at)'))->groupBy('estados_id')->get();
        $estados=Estado::query()->where('tipo_estado','!=',2)->orderBy('id')->get();
 
-        return view('factibilidad.dashboard',['estados'=>$estados,'sql'=>$sql]);
+        $sql2=DB::table('servicios')->select(DB::raw('MONTH(servicios.create_at) as mes' ), DB::raw('count(*) as cantidad' ))
+            ->where('EstatusServicio','=',1)
+            ->where (DB::raw('YEAR(servicios.create_at)'),'=','2020')
+            ->groupBy(DB::raw('MONTH(servicios.create_at)'))->get();
+
+        //dd($sql2);
+
+        return view('factibilidad.dashboard',['estados'=>$estados,'sql'=>$sql, 'cont_servicios'=>$sql2]);
 
         /*  $query=DB::table('contacto_factibilidades')->select('estados_id', DB::raw('count(*) as total'))
              ->groupBy('estados_id')->get();*/

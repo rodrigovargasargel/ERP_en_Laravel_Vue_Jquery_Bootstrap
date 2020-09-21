@@ -37,7 +37,7 @@
         <div class="row">
            <div class="col-lg-7">
             <div class="table-responsive">
-                <div><span class="pull-right"><button onclick="exportTableToExcel('tblnum')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button></div>
+                <div><strong>Cantidad Mensual de Factibilidades según estado</strong><span class="pull-right"><button onclick="exportTableToExcel('tblnum')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button></div>
                 <table border="1" id="tblnum" class="table table-striped table-bordered">
 
                     <thead>
@@ -144,13 +144,76 @@
                 </table>
              </div>
            </div>
-            <div class="col-lg-5"></div>
+            <div class="col-lg-5">
+                <div class="table-responsive">
+                    <div><strong>Cantidad Mensual de Factibilidades a Servicio Activo</strong><span class="pull-right"><button onclick="exportTableToExcel('tblsrv')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button></div>
+                    <table id="tblsrv" border="1" title="Cantidad Mensual de Factibilidades a Servicio Activo" class="table table-bordered">
+                        <thead>
+                        <th>Mes</th>
+                        <th>Cantidad</th>
+                        </thead>
+                        <tbody>
+                        <?php
+                        $sumCantidad=0;
+                        ?>
+                        @foreach($cont_servicios as $cont)
+                            <?php
+                            if ($cont->mes == 1)
+                                $nomes="Enero";
+                            if ($cont->mes == 2)
+                                $nomes="Febrero";
+                            if ($cont->mes == 3)
+                                $nomes="Marzo";
+                            if ($cont->mes == 4)
+                                $nomes="Abril";
+
+                            if ($cont->mes == 5)
+                                $nomes="Mayo";
+                            if ($cont->mes == 6)
+                                $nomes="Junio";
+                            if ($cont->mes == 7)
+                                $nomes="Julio";
+                            if ($cont->mes == 8)
+                                $nomes="Agosto";
+
+                            if ($cont->mes == 9)
+                                $nomes="Septiembre";
+                            if ($cont->mes == 10)
+                                $nomes="Octubre";
+                            if ($cont->mes == 11)
+                                $nomes="Noviembre";
+                            if ($cont->mes == 12)
+                                $nomes="Diciembre";
+                            ?>
+
+                            <tr>
+                                <td>{{$nomes}}</td>
+                                <td>{{$cont->cantidad}}</td>
+                            </tr>
+
+                            <?php
+                            $sumCantidad=$sumCantidad+$cont->cantidad;
+                            ?>
+                        @endforeach
+                        </tbody>
+                        <tfoot>
+                        <th>
+                            Total
+                        </th>
+                        <th>
+                            {{$sumCantidad}}
+                        </th>
+                        </tfoot>
+                    </table>
+                </div>
+
+            </div>
         </div>
         <hr>
         <div class="row">
             <div class="col-lg-7">
                 <div class="table-responsive">
-                    <div><span class="pull-right"><button onclick="exportTableToExcel('tblData')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button></div>
+                    <div> <strong>Proporción Mensual de Factibilidades según estado</strong><span class="pull-right"><button onclick="exportTableToExcel('tblData')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button>  </span></div>
                     <table  id="tblData" class="table table-striped table-bordered " border="1">
                         <thead>
                         <th>Estado/MES</th>
@@ -249,7 +312,32 @@
                 </div>
 
             </div>
-            <div class="col-lg-5"></div>
+            <div class="col-lg-5">
+                <div class="table-responsive">
+                    <div> <strong>Tasa de Conversión Mensual de Factibilidades</strong><span class="pull-right"><button onclick="exportTableToExcel('tblconversion')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button>  </span></div>
+                    <table border="1" class="table table-bordered" id="tblconversion">
+                        <thead>
+                        <th>Mes</th>
+                        <th>Indicador</th>
+                        </thead>
+                        <tbody>
+                        <tr><td>Enero</td><td>@if ($ene > 0) {{number_format((@$cont_servicios[0]->cantidad/$ene) * 100,0,',','.')}}% @endif</td></tr>
+                        <tr><td>Febrero</td><td>@if ($feb > 0) {{number_format((@$cont_servicios[1]->cantidad/$feb) * 100,0,',','.')}}% @endif</td></tr>
+                        <tr><td>Marzo</td><td>@if ($mar > 0) {{number_format((@$cont_servicios[2]->cantidad/$mar) * 100,0,',','.')}}% @endif</td></tr>
+                        <tr><td>Abril</td><td>@if ($abr > 0) {{number_format((@$cont_servicios[3]->cantidad/$abr) * 100,0,',','.')}}% @endif</td></tr>
+                        <tr><td>Mayo</td><td>@if ($may > 0) {{number_format((@$cont_servicios[4]->cantidad/$may) * 100,0,',','.')}}% @endif</td></tr>
+                        <tr><td>Junio</td><td>@if ($jun > 0) {{number_format((@$cont_servicios[5]->cantidad/$jun) * 100,0,',','.')}}% @endif</td></tr>
+                        <tr><td>Julio</td><td>@if ($jul> 0) {{number_format((@$cont_servicios[6]->cantidad/$jul) * 100,0,',','.')}}% @endif</td></tr>
+                        <tr><td>Agosto</td><td>@if ($ago > 0) {{number_format((@$cont_servicios[7]->cantidad/$ago) * 100,0,',','.')}}% @endif</td></tr>
+                        <tr><td>Septiembre</td><td>@if ($sep > 0) {{number_format((@$cont_servicios[8]->cantidad/$sep) * 100,0,',','.')}}% @endif</td></tr>
+                        <tr><td>Octubre</td><td>@if ($oct > 0) {{number_format((@$cont_servicios[9]->cantidad/$oct) * 100,0,',','.')}}% @endif</td></tr>
+                        <tr><td>Noviembre</td><td>@if ($nov > 0) {{number_format((@$cont_servicios[10]->cantidad/$nov) * 100,0,',','.')}}% @endif</td></tr>
+                        <tr><td>Diciembre</td><td>@if ($dic > 0) {{number_format((@$cont_servicios[11]->cantidad/$dic) * 100,0,',','.')}}% @endif</td></tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
 
 
@@ -262,52 +350,12 @@
     <script>
 
         $(document).ready(function(){
-            $('.dataTables-example').DataTable({
-                pageLength: 25,
-                responsive: true,
-                dom: '<"html5buttons"B>lTfgitp',
-                buttons: [
 
-                    {extend: 'excel', title: 'Estadisticas de Factibilidades'},
-                    {extend: 'pdf', title: 'Estadisticas de Factibilidades'},
 
-                    {extend: 'print',
-                        customize: function (win){
-                            $(win.document.body).addClass('white-bg');
-                            $(win.document.body).css('font-size', '10px');
-
-                            $(win.document.body).find('table')
-                                .addClass('compact')
-                                .css('font-size', 'inherit');
-                        }
-                    }
-                ]
-
-            });
-            $('.dataTables-example2').DataTable({
-                pageLength: 25,
-                responsive: true,
-                dom: '<"html5buttons"B>lTfgitp',
-                buttons: [
-
-                    {extend: 'excel', title: 'Estadisticas de Factibilidades'},
-                    {extend: 'pdf', title: 'Estadisticas de Factibilidades'},
-
-                    {extend: 'print',
-                        customize: function (win){
-                            $(win.document.body).addClass('white-bg');
-                            $(win.document.body).css('font-size', '10px');
-
-                            $(win.document.body).find('table')
-                                .addClass('compact')
-                                .css('font-size', 'inherit');
-                        }
-                    }
-                ]
-
-            });
 
         });
+
+
 
 
         function exportTableToExcel(tableID){
