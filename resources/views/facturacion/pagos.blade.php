@@ -68,17 +68,19 @@
                                 <tr>
 
                                     <th width="15%">Nombre Cliente</th>
+                                    <th >RUT</th>
                                     <th>Numero DTE</th>
                                     <th>Tipo DTE</th>
+                                    <th>Glosa</th>
                                     <th>Fecha_DTE</th>
                                     <th>Fecha_Pago</th>
-                                    <th>Dias Diferencia</th>
+                                    <th>Diff</th>
                                     <th>Año</th>
                                     <th>Mes</th>
                                     <th>Total Doc</th>
                                     <th>Pagos</th>
-                                    <th>Saldo</th>
-                                    <th>A favor</th>
+                                   <!-- <th>Saldo</th>
+                                    <th>A favor</th>-->
                                     
 
                                 </tr>
@@ -169,10 +171,16 @@
                                                             <small>{{@$factura->cliente->nombre}}</small>
                                                         </td>
                                                         <td class="{{$estilo}}">
+                                                            <small>{{@$factura->cliente->rut}}-{{@$factura->cliente->dv}}</small>
+                                                        </td>
+                                                        <td class="{{$estilo}}">
                                                             <small>{{@$factura->NumeroDocumento}}</small>
                                                         </td>
                                                         <td class="{{$estilo}}">
                                                             <small>{{@$factura->cliente->tipoClientes->nombre}}</small>
+                                                        </td>
+                                                        <td class="{{$estilo}}">
+                                                            <small>{{@$factura->detalle[0]->Concepto}}</small>
                                                         </td>
 
                                                         <td class="{{$estilo}}">
@@ -199,7 +207,7 @@
                                                                 <small>{{$pagos}} </small>
 
                                                         </td>
-                                                        <td class="{{$estilo}}" align="right">
+                                                      <!--  <td class="{{$estilo}}" align="right">
                                                             @if($saldo != 0)
                                                                 <small>{{$saldo}} </small>
                                                             @else
@@ -212,7 +220,7 @@
                                                             @else
                                                                 <small>{{$afavor}}</small>
                                                             @endif
-                                                        </td>
+                                                        </td>-->
 
                                                     </tr>
 
