@@ -15,7 +15,8 @@ Vue.use(VueAxios, axios)
 
 // moment
 import moment from 'moment'
-Vue.prototype.moment = moment
+Vue.prototype.moment = moment;
+window.moment = require('moment');
 
 //vue-multiselect
 import Multiselect from 'vue-multiselect'

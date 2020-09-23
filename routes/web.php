@@ -53,6 +53,13 @@ Route::group(['middleware' => ['auth']], function () {
         Route::resource('comentarios','ComentarioController');
         Route::resource('usuarios','Usuario_Controller');
         Route::resource('comentarios_factibilidades','Comentario_FactibilidadController');
+        Route::resource('preventa_factibilidades','PreventaFactibilidadController');
+        Route::resource('estados_contrato','EstadoContratoController');
+
+
+        Route::get('estados/tipo/{tipo}','EstadoController@estado_por_tipo');
+        
+        Route::get('contacto_factibilidad/{desde}/{hasta}','Contacto_FactibilidadController@cargar_factibilidades');
 
         /**============================ TICKETS =================================== */
         Route::resource('tickets','TicketController');
@@ -61,6 +68,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/eventos/calendario','TicketController@tickets_fecha_evento')->name('tickets.eventos.calendario');
         Route::get('/usuarios/nivel_usuario/{nivel_id}','Usuario_Controller@usuarios_nivel')->name('usuarios.nivel');
         Route::put('/ticket/{id}/actualizar','TicketController@actualizar')->name('tickets.actualizar');
+        Route::get('/ticket/{id}/resumen_historico','TicketController@resumen_historico');
         /**============================ TICKETS =================================== */
 
         /**============================ RUTAS FERMIN ============================== */
@@ -75,7 +83,7 @@ Route::group(['middleware' => ['auth']], function () {
 
         Route::get('/clientes/docs_extras/{cliente}', 'ClienteServicioController@filtrarDocsExtras');
         Route::get('/clientes/docs_pagados/{cliente}', 'ClienteServicioController@filtrarDocPagados');
-        Route::get('/clientes/docs_emitidos/{cliente}', 'ClienteServicioController@filtrarFacturas');
+        Route::get('/clientes/docget_movimientos_macs_emitidos/{cliente}', 'ClienteServicioController@filtrarFacturas');
 
         Route::get('/contactos/lista/{cliente}', 'ContactoController@getContactos');
         Route::get('/contactos/lista2/{cliente}', 'ContactoController@getContactos2');
@@ -190,6 +198,7 @@ Route::group(['middleware' => ['auth']], function () {
 
 
        Route::get('/inventarios/entrega_equipo', 'existencias_trasladoController@entrega_equipo')->name('/inventarios/entrega_equipo');
+       Route::get('/inventarios/devolucion_equipo', 'existencias_trasladoController@devolucion_equipo')->name('/inventarios/devolucion_equipo');
        Route::get('/inventarios/carga_stock/{id_bodega}', 'existencias_trasladoController@carga_inventarios')->name('/inventarios/carga_stock');
        Route::get('/inventarios/cargar_servicios/{id_cliente}', 'existencias_trasladoController@cargar_servicios')->name('/inventarios/cargar_servicios');
        Route::post('/inventarios/entrega_equipos_guardar', 'existencias_trasladoController@entrega_equipos_guardar')->name('/inventarios/entrega_equipos_guardar');
@@ -216,14 +225,20 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/facturacion/rpt_pagos', 'facturaController@rpt_pagos')->name('/facturacion/rpt_pagos');
     Route::post('/facturacion/rpt_pagos_filtro/', 'facturaController@rpt_pagos_filtro')->name('/facturacion/rpt_pagos_filtro');
 
-    Route::get('/facturacion/masiva', 'facturaController@masiva_index')->name('/facturacion/masiva');
-     Route::post('/facturacion/masiva_get/', 'facturaController@masiva_get')->name('/facturacion/masiva_get');
 
     Route::get('/facturacion/deudas', 'deudas2Controller@show')->name('/facturacion/deudas');
-
     Route::post('/facturacion/guardar_nc', 'facturaController@guardar_nc')->name('/facturacion/guardar_nc');
 
+    //*******masiva ******
+    Route::get('/facturacion/masiva', 'facturaController@masiva_index')->name('/facturacion/masiva');
+    Route::post('/facturacion/masiva_get/', 'facturaController@masiva_get')->name('/facturacion/masiva_get');
+    Route::post('/facturacion/facturar_masiva', 'facturaController@facturar_masiva')->name('/facturacion/facturar_masiva');
 
+
+    /**=========== DASGHBOARD ============ */
+
+    Route::get('/dashboard/factibilidades', 'Contacto_FactibilidadController@dashboard')->name('/dashboard/factibilidades');
+    /**=========== DASGHBOARD ============ */
 
     /**=========== Rutas Fermin ============ */
        Route::get('/factibilidades', 'Contacto_FactibilidadController@vista')->name('factibilidades');

@@ -32,26 +32,39 @@
                             <table class="table table-striped table-bordered table-hover dataTables-example" >
                                 <thead>
                                 <tr>
-                                    <th>Fecha</th>
+                                    <th>Id</th>
+                                    <th>TimeStamp_del_Evento</th>
                                     <th>Evento</th>
                                     <th>Usuario</th>
-                                    <th>Detalle</th>
+                                    <th>Cliente</th>
+                                    <th>Descripción</th>
+                                    <th>Servicio Detalle</th>
                                 </tr>
                                 </thead>
                                 <tbody>
                                 @foreach($logs as $row)
                                     <tr>
                                         <td>
+                                            {{$row->id}}
+                                        </td>
+                                        <td>
                                             {{$row->created_at}}
                                         </td>
+
                                         <td>
                                             {{$row->tipo_evento}}
                                         </td>
                                         <td>
-                                            {{$row->usuarios->nombre}}
+                                            {{@$row->usuarios->nombre}}
                                         </td>
                                         <td>
-                                            {{$row->detalle}}
+                                            {{@$row->servicio->clientes->nombre}}
+                                        </td>
+                                        <td>
+                                            {{@$row->servicio->tipo_servicios->servicio}} {{@$row->servicio->Descripcion}}  {{@$row->servicio->Conexion}}
+                                        </td>
+                                        <td>
+                                            {{@$row->detalle}}
                                         </td>
                                     </tr>
                                 @endforeach
@@ -72,6 +85,7 @@
             $('.dataTables-example').DataTable({
                 pageLength: 25,
                 responsive: true,
+                "order": [[ 1, "desc" ]],
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [
 

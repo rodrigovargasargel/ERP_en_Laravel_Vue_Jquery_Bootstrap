@@ -25,27 +25,33 @@
                         <li>
                             <a href="{{ url('factibilidades') }}"><i class="glyphicon glyphicon-list-alt"> </i>Ver Listado  <span class="nav-label"></span> </a>
                         </li>
+
+                        <li>
+                            <a href="{{ url('dashboard/factibilidades') }}"><i class="fa fa-dashboard"> </i>Dashboard  <span class="nav-label"></span> </a>
+                        </li>
                     </ul>
                 @endif
             </li>
             <li>
-                @if ((@Auth::user()->tipo_usuario ==1))
+
                     <a href="#" title="Tickets"><i class="fa fa-ticket"></i> <span class="nav-label">TICKETS</span><span class="fa arrow"></span> </a>
                     <ul class="nav nav-second-level collapse">
                         <li>
-                            <a href="{{ route('tickets.index') }}"><i class="glyphicon glyphicon-list-alt"> </i>Lista <span class="nav-label"></span> </a>
-                        </li>
-                        <li>
                             <a href="{{ route('tickets.create') }}"><i class="fa fa-plus-circle"> </i>Crear Ticket <span class="nav-label"></span> </a>
                         </li>
+                        <li>
+                            <a href="{{ route('tickets.index') }}"><i class="glyphicon glyphicon-list-alt"> </i>Lista <span class="nav-label"></span> </a>
+                        </li>
+                        <!--
                         <li>
                             <a href="{{ route('tickets.calendario') }}"><i class="glyphicon glyphicon-calendar"> </i>Calendario <span class="nav-label"></span> </a>
                         </li>
                         <li>
                             <a href="{{ url('/ots') }}"><i class="fa fa-th"> OTs</i> <span class="nav-label"></span> </a>
                         </li>
+                        -->
                     </ul>
-                @endif
+
             </li>
            <!-- <li>
 
@@ -67,14 +73,18 @@
                              <li>
                                  <a href="{{ route('clientes.create') }}"><i class="fa fa-group"> Crear Cliente</i> <span class="nav-label"></span> </a>
                              </li>
-                             <li>
-                                 <a href="{{ route('servicios.create') }}"><i class="fa fa-share"> Crear Servicio</i> <span class="nav-label"></span> </a>
-                             </li>
+                         @endif
 
-                        @endif
+
+
                          <li>
                              <a href="{{ route('servicios.index') }}"><i class="fa fa-eye"> Ver Servicios</i> <span class="nav-label"></span> </a>
                          </li>
+                         @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
+                             <li>
+                                 <a href="{{ route('servicios.create') }}"><i class="fa fa-share"> Crear Servicio</i> <span class="nav-label"></span> </a>
+                             </li>
+                         @endif
 
       </ul>
   </li>
@@ -86,22 +96,29 @@
                     <ul class="nav nav-second-level collapse">
                         @if (@Auth::user()->tipo_usuario !=4)
                             <li>
-                                <a href="{{ url('/facturacion/nota_de_venta_nuevo') }}" id="toggleSpinners"><i class="fa fa-plus-circle"> </i>Nueva Nota de Venta <span class="nav-label"></span> </a>
+                                <a href="{{ url('/facturacion/nota_de_venta_nuevo') }}" id="toggleSpinners"><i class="fa fa-plus-circle"> </i>DTE Manual (NV) <span class="nav-label"></span> </a>
                             </li>
                             <li>
-                                <a href="{{ url('/facturacion/nota_de_venta') }}" id="toggleSpinners"><i class="glyphicon glyphicon-list-alt"> </i> Ver Notas de Venta <span class="nav-label"></span> </a>
+                                <a href="{{ url('/facturacion/nota_de_venta') }}" id="toggleSpinners"><i class="glyphicon glyphicon-list-alt"> </i> Emision/Lista DTE Manual <span class="nav-label"></span> </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('/facturacion/masiva') }}"><i class="fa fa-dollar text-info"> </i> </i><span class="nav-label text-info">DTE Automatica (Masiva)  </span> </a>
                             </li>
                         @endif
                         <li>
 
-                            <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2"><i class="fa fa-files-o text-success"> </i> <span class="nav-label text-success">Documentos Emitidos</span> </a>
+                            <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2"><i class="fa fa-files-o text-success"> </i> <span class="nav-label text-success">Gestión de DTE Emitidos</span> </a>
                         </li>
                         @if (@Auth::user()->tipo_usuario !=4)
                             <li>
-                            <!--<li>
+               <li>
             <a href="{{ url('/facturacion/masiva') }}"><i class="fa fa-dollar text-info"> </i> </i><span class="nav-label text-info">Facturación Masiva  </span> </a>
-        </li>-->
+        </li>
+
+
+
                             <li>
+
                                 <a href="{{ url('/facturacion/deudas') }}" onclick="$('#toggleSpinners').click();"><i class="fa fa-bell"> </i>Cobranzas <span class="nav-label"></span> </a>
                             </li>
                             <li>
@@ -134,9 +151,12 @@
         <li>
             <a href="{{ url('/inventarios/stock_inicial') }}"><i class="fa fa-check-square-o"> Stock Inicial</i> <span class="nav-label"> </span> </a>
         <li>
-@endif
         <li>
-<a href="{{ url('/inventarios/entrega_equipo') }}"><i class="fa fa-drivers-license"> Entrega de Equipos</i> <span class="nav-label"> </span> </a>
+            <a href="{{ url('/inventarios/devolucion_equipo') }}"><i class="fa fa-backward text-danger"></i><text class="text-primary" > Devolución de Equipos</text> <span class="nav-label"> </span> </a>
+        <li>
+@endif
+      <li>
+<a href="{{ url('/inventarios/entrega_equipo') }}"><i class="fa fa-forward text-info"></i> Entrega de Equipos <span class="nav-label"> </span> </a>
 <li>
 
 

@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Estado;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Models\Contacto_Factibilidad;
 use App\Models\Comentario;
 
 use App\Helpers\FactibilidadExcel;
+use Illuminate\Support\Facades\DB;
 
 class Contacto_FactibilidadController extends Controller
 {
@@ -17,7 +20,7 @@ class Contacto_FactibilidadController extends Controller
      */
     public function index()
     {
-        $factibilidades = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','tipo_formulario','comentario_factibilidad'])
+        $factibilidades = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','tipo_formulario','comentario_factibilidad','preventa_factibilidad','estado_contrato','estado_2'])
         ->orderBy('id','desc')
         ->get();
         return response()->json([
@@ -46,6 +49,8 @@ class Contacto_FactibilidadController extends Controller
         $input = $request->all();
         //por defecto el tipo de formulario es el 1 (formulario de factibilidad)
         $input['tipo_formulario_id'] = 1;
+        //por defecto el estado es 8 (Sin Estado)
+        $input['estados_id'] = 8;
         $factibilidad = Contacto_Factibilidad::create($input);
         $factibilidad->save();
         return response()->json([
@@ -64,6 +69,22 @@ class Contacto_FactibilidadController extends Controller
         $factibilidad = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','tipo_formulario','comentarios','comentarios.usuario'])->find($id);
         return response()->json([
             'data'=>$factibilidad->toArray()
+        ], 200);
+    }
+
+    /**
+     * Retorna las factibilidades por rango de fecha
+     */
+    public function cargar_factibilidades($desde,$hasta){
+        $desde = $desde.' 00:00:00';
+        $hasta = $hasta.' 23:59:59';
+        $factibilidades = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','tipo_formulario','comentario_factibilidad','preventa_factibilidad','estado_contrato','estado_2'])
+        ->whereBetween('created_at',[$desde,$hasta])
+        ->orderBy('id','desc')
+        ->get();
+        //dd($factibilidades);
+        return response()->json([
+            'data'=>$factibilidades->toArray()
         ], 200);
     }
 
@@ -105,8 +126,23 @@ class Contacto_FactibilidadController extends Controller
         $contacto->mantenedor_site_id = $input['mantenedor_site_id'];
         $contacto->mantenedor_tipo_cliente_id = $input['mantenedor_tipo_cliente_id'];
         $contacto->comentarios_factibilidades_id = $input['comentarios_factibilidades_id'];
+        /**campos nuevos */
+        $contacto->preventa_factibilidades_id = $input['preventa_factibilidades_id'];
+        $contacto->estaciones_de_prueba = $input['estaciones_de_prueba'];
+        $contacto->fecha_respuesta = $input['fecha_respuesta'];
+        $contacto->estado_contrato_factibilidades_id = $input['estado_contrato_factibilidades_id'];
+        $contacto->nro_servicio = $input['nro_servicio'];
+        $contacto->plan_inicial = $input['plan_inicial'];
+        $contacto->habilitacion = $input['habilitacion'];
+        $contacto->nro_documentos = $input['nro_documentos'];
+        $contacto->estados_id_2 = $input['estados_id_2'];
+        $contacto->fecha_instalacion = $input['fecha_instalacion'];
+        $contacto->fecha_activacion = $input['fecha_activacion'];
+
+
+
         $contacto->save();
-        $actualizado = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','comentario_factibilidad'])->find($id);
+        $actualizado = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','comentario_factibilidad','preventa_factibilidad','estado_contrato','estado_2'])->find($id);
         return response()->json([
             'data'=>$actualizado->toArray(),
             'mensaje'=>'Actualización Realizada'
@@ -156,5 +192,27 @@ class Contacto_FactibilidadController extends Controller
             'url'=>$url,
             'mensaje'=>'Archivo Generado Correctamente'
         ], 200);
+    }
+
+    public function dashboard(){
+        $sql=DB::table('contacto_factibilidades')->select(DB::raw('MONTH(contacto_factibilidades.created_at) as mes' ),'estados_id' , 'estados.estado as estado',DB::raw('count(*) as total'))
+           ->where('estados_id','!=',null)
+           ->join('estados','estados.id','=','contacto_factibilidades.estados_id')
+            ->groupBy(DB::raw('MONTH(contacto_factibilidades.created_at)'))->groupBy('estados_id')->get();
+       $estados=Estado::query()->where('tipo_estado','!=',2)->orderBy('id')->get();
+
+        $sql2=DB::table('servicios')->select(DB::raw('MONTH(servicios.create_at) as mes' ), DB::raw('count(*) as cantidad' ))
+            ->where('EstatusServicio','=',1)
+            ->where (DB::raw('YEAR(servicios.create_at)'),'=','2020')
+            ->groupBy(DB::raw('MONTH(servicios.create_at)'))->get();
+
+        //dd($sql2);
+
+        return view('factibilidad.dashboard',['estados'=>$estados,'sql'=>$sql, 'cont_servicios'=>$sql2]);
+
+        /*  $query=DB::table('contacto_factibilidades')->select('estados_id', DB::raw('count(*) as total'))
+             ->groupBy('estados_id')->get();*/
+
+     //   dd($query);
     }
 }

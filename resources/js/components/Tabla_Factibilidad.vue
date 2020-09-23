@@ -279,21 +279,35 @@ export default {
             {titulo:'F',tipo:'no_modificable',key:'tipo_formulario_id',ancho:'chico',visible:true,ocultable:false},
             {titulo:'N°',tipo:'no_modificable',path:'id',input:'texto',key:'id',ancho:'chico',visible:true,ocultable:false},
             {titulo:'Fecha',tipo:'no_modificable',path:'created_at',input:'fecha',key:'created_at',ancho:'mediano',visible:true,ocultable:false},
-            {titulo:'Fecha Cotización',tipo:'fecha',path:'fecha_cotizacion',input:'fecha',key:'fecha_cotizacion',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Tipo Cliente',tipo:'columna',path:'tipo_cliente.nombre',input:'select',key:'mantenedor_tipo_cliente_id',opciones:[],path_opcion:'nombre',ancho:'mediano',visible:true,ocultable:false},
+            /* {titulo:'Fecha Cotización',tipo:'fecha',path:'fecha_cotizacion',input:'fecha',key:'fecha_cotizacion',ancho:'mediano',visible:true,ocultable:false}, */
             {titulo:'Nombre',tipo:'columna',path:'nombre',input:'texto',key:'nombre',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Rut',tipo:'columna',path:'rut_completo',input:'texto',key:'rut_completo',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Email',tipo:'columna',path:'email',input:'texto',key:'email',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Teléfono',tipo:'columna',path:'telefono',input:'texto',key:'telefono',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Pre-venta',tipo:'columna',path:'preventa_factibilidad.nombre',input:'select',key:'preventa_factibilidades_id',opciones:[],path_opcion:'nombre',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Mensaje',tipo:'columna',path:'mensaje',input:'texto',key:'mensaje',ancho:'muy_grande',visible:true,ocultable:true},
             {titulo:'Ubicación',tipo:'columna',path:'ubicacion',input:'texto',key:'ubicacion',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Latitud',tipo:'columna',path:'latitud',input:'texto',key:'latitud',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Longitud',tipo:'columna',path:'longitud',input:'texto',key:'longitud',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Estaciones de Prueba',tipo:'columna',path:'estaciones_de_prueba',input:'texto',key:'estaciones_de_prueba',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Distancia',tipo:'columna',path:'distancia',input:'texto',key:'distancia',ancho:'mediano',visible:true,ocultable:false},
-            {titulo:'Tipo Cliente',tipo:'columna',path:'tipo_cliente.nombre',input:'select',key:'mantenedor_tipo_cliente_id',opciones:[],path_opcion:'nombre',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Torre',tipo:'columna',path:'torre.nombre',input:'select',key:'mantenedor_site_id',opciones:[],path_opcion:'nombre',ancho:'mediano',visible:true,ocultable:false},
-            {titulo:'Estado',tipo:'columna',path:'estado.estado',input:'select',key:'estados_id',opciones:[],path_opcion:'estado',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Estado 1',tipo:'columna',path:'estado.estado',input:'select',key:'estados_id',opciones:[],path_opcion:'estado',ancho:'mediano',visible:true,ocultable:false},
             // {titulo:'Plan',tipo:'columna',path:'plan.nombre',input:'select',key:'planes_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
+            {titulo:'Fecha de Respuesta',tipo:'fecha',path:'fecha_respuesta',input:'fecha',key:'fecha_respuesta',ancho:'mediano',visible:true,ocultable:false},
+
             {titulo:'Comentario',tipo:'columna',path:'comentario_factibilidad.comentario',input:'select',key:'comentarios_factibilidades_id',opciones:[],path_opcion:'comentario',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Contrato',tipo:'columna',path:'estado_contrato.estado',input:'select',key:'estado_contrato_factibilidades_id',opciones:[],path_opcion:'estado',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'N° de Servicio',tipo:'columna',path:'nro_servicio',input:'texto',key:'nro_servicio',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Plan Inicial',tipo:'columna',path:'plan_inicial',input:'texto',key:'plan_inicial',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Habilitación',tipo:'columna',path:'habilitacion',input:'texto',key:'habilitacion',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'N° Documentos',tipo:'columna',path:'nro_documentos',input:'texto',key:'nro_documentos',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Estado 2',tipo:'columna',path:'estado_2.estado',input:'select',key:'estados_id_2',opciones:[],path_opcion:'estado',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Fecha Instalación',tipo:'fecha',path:'fecha_instalacion',input:'fecha',key:'fecha_instalacion',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Fecha Activación',tipo:'fecha',path:'fecha_activacion',input:'fecha',key:'fecha_activacion',ancho:'mediano',visible:true,ocultable:false},
+
+
             {titulo: 'Comentarios',tipo:'comentario',ancho:'chico',visible:true,ocultable:false},
             {titulo: 'Editar',tipo:'editar',ancho:'chico',visible:true,ocultable:false},
             {titulo:'Guardar',tipo:'guardar',ancho:'chico',visible:true,ocultable:false},
@@ -302,6 +316,8 @@ export default {
         ],
         factibilidades:[],
         estados:[],
+        estados_2:[],
+        estados_contrato:[],
         // planes:[],
         usuarios:[],
         comentarios_factibilidades:[],
@@ -315,8 +331,11 @@ export default {
     mounted(){
         this.cargarTipoClientes();
         this.cargarEstados();
+        this.cargarEstados2();
         this.cargarTorres();
         // this.cargarPlanes();
+        this.cargarPreventa();
+        this.cargarEstadosContrato();
         this.cargarComentarioFactibilidades();
         this.cargarUsuarios()
         this.cargarFactibilidades();
@@ -329,17 +348,35 @@ export default {
         async cargarTipoClientes(){
             await this.axios.get('/tipo_clientes').then((res)=>{
                 this.tipo_clientes = res.data.data;
-                this.cabeceras[13].opciones = this.tipo_clientes;
+                this.cabeceras[3].opciones = this.tipo_clientes;
                 console.log('tipo_clientes',this.tipo_clientes);
             }).catch((error)=>{
                 console.log('error',error);
             })
         },
         async cargarEstados(){
-            await this.axios.get('/estados').then((res)=>{
+            await this.axios.get('/estados/tipo/1').then((res)=>{
                 this.estados = res.data.data;
-                this.cabeceras[15].opciones = this.estados;
+                this.cabeceras[16].opciones = res.data.data;
                 console.log('estados',this.estados);
+            }).catch((error)=>{
+                console.log('error',error);
+            });
+        },
+        async cargarEstados2(){
+            await this.axios.get('/estados/tipo/2').then((res)=>{
+                this.estados_2 = res.data.data;
+                this.cabeceras[24].opciones = this.estados_2;
+                console.log('estados',this.estados_2);
+            }).catch((error)=>{
+                console.log('error',error);
+            });
+        },
+        async cargarEstadosContrato(){
+            await this.axios.get('/estados_contrato').then((res)=>{
+                this.estados_contrato = res.data.data;
+                this.cabeceras[19].opciones = res.data.data;
+                console.log('estados',this.estados_contrato);
             }).catch((error)=>{
                 console.log('error',error);
             });
@@ -347,8 +384,17 @@ export default {
         async cargarTorres(){
             await this.axios.get('/torres').then((res)=>{
                 this.torres = res.data.data;
-                this.cabeceras[14].opciones = this.torres;
+                this.cabeceras[15].opciones = this.torres;
                 console.log('torres',this.torres);
+            }).catch((error)=>{
+                console.log('error',error);
+            });
+        },
+        async cargarPreventa(){
+            await this.axios.get('/preventa_factibilidades').then((res)=>{
+                this.preventas = res.data.data;
+                this.cabeceras[8].opciones = this.preventas;
+                console.log('preventas',this.preventas);
             }).catch((error)=>{
                 console.log('error',error);
             });
@@ -356,7 +402,7 @@ export default {
         async cargarPlanes(){
             await this.axios.get('/planes').then((res)=>{
                 this.planes = res.data.data;
-                this.cabeceras[15].opciones = this.planes;
+                this.cabeceras[17].opciones = this.planes;
                 console.log('planes',this.planes);
             }).catch((error)=>{
                 console.log('error',error);
@@ -366,16 +412,37 @@ export default {
         async cargarComentarioFactibilidades(){
             await this.axios.get('/comentarios_factibilidades').then((res)=>{
                 this.comentarios_factibilidades = res.data.data;
-                this.cabeceras[16].opciones = this.comentarios_factibilidades;
+                this.cabeceras[18].opciones = this.comentarios_factibilidades;
             }).catch((error)=>{
                 console.log('error',error);
             });
         },
 
-        async cargarFactibilidades(){
+        /* async cargarFactibilidades(){
             await this.axios.get('/contacto_factibilidad').then(async(res)=>{
                 this.factibilidades = res.data.data;
                 
+                //formula a usar para los select
+                // this.factibilidades[0]['email'] = 1;
+                this.searched = this.factibilidades;
+                this.progreso_1 = false;
+                // this.searched.forEach(item => {
+                // vue set se puede usar para agregar un nuevo key y valor a un objeto
+                //     Vue.set(item, 'edicion', false)
+                // });
+                console.log('factibilidades searched',this.searched);
+            }).catch((error)=>{
+                console.log('error',error);
+                this.progreso_1 = false;
+            })
+        }, */
+        async cargarFactibilidades(){
+            let hasta = this.moment().format('YYYY-MM-DD');
+            let desde = this.moment(hasta).subtract(30, 'days').format('YYYY-MM-DD');
+            console.log(desde,hasta);
+            await this.axios.get(`/contacto_factibilidad/${desde}/${hasta}`).then(async(res)=>{
+                this.factibilidades = res.data.data;
+                console.log('factibilidades',res.data.data);
                 //formula a usar para los select
                 // this.factibilidades[0]['email'] = 1;
                 this.searched = this.factibilidades;

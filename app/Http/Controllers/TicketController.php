@@ -7,6 +7,7 @@ use App\Models\TicketOrigen;
 use App\Models\TicketTipo;
 use App\Models\TicketArea;
 use App\Models\TicketEstado;
+use App\Models\TicketComentario;
 use App\Models\TicketNivel;
 use App\Models\TicketPrioridad;
 use App\Models\Cliente;
@@ -78,6 +79,7 @@ class TicketController extends Controller
     {
         //$request->flash();
         $inputs = $request->all();
+        $inputs['estado_id'] = 1; //por defecto estado creado
         $inputs['usuarios_id'] = Auth::user()->id;
         //dd($inputs);
         $mensajes = [
@@ -88,7 +90,7 @@ class TicketController extends Controller
             'descripcion.required'=>'La Descripción es obligatoria'
 
         ];
-        $validator = Validator::make($request->all(), [
+        $validator = Validator::make($inputs, [
             'origen_id' => 'required',
             'tipo_id' => 'required',
             'area_id' => 'required',
@@ -207,7 +209,8 @@ class TicketController extends Controller
             'tipo_id.required'=>'El Tipo es obligatorio',
             'area_id.required'=>'El Area es obligatoria',
             'estado_id.required'=>'El Estado es obligatorio',
-            'descripcion.required'=>'La Descripción es obligatoria'
+            //'descripcion.required'=>'La Descripción es obligatoria'
+            'comentario.required' => 'Debe proporcionar un comentario de modificación'
 
         ];
         $validator = Validator::make($request->all(), [
@@ -215,7 +218,8 @@ class TicketController extends Controller
             'tipo_id' => 'required',
             'area_id' => 'required',
             'estado_id' => 'required',
-            'descripcion'=>'required'
+            'comentario' => 'required'
+            //'descripcion'=>'required'
 
         ],$mensajes);
 
@@ -253,10 +257,10 @@ class TicketController extends Controller
                 $modificaciones.= ", servicios";
 
             }
-            if($ticket->prioridad_id != $inputs['prioridad_id']){
+            /* if($ticket->prioridad_id != $inputs['prioridad_id']){
                 $ticket->prioridad_id = $inputs['prioridad_id'];
                 $modificaciones.= ", prioridad";
-            }
+            } */
             if($ticket->tecnico_id != $inputs['tecnico_id']){
                 $ticket->tecnico_id = $inputs['tecnico_id'];
                 $modificaciones.= ", tecnico asignado";
@@ -288,6 +292,15 @@ class TicketController extends Controller
                 'usuarios_id'=>Auth::user()->id
             ]);
             $ticket->save();
+
+            /**agregando comentario de motivo de modificación */
+            if($inputs['comentario']!=null){
+                $comentario = TicketComentario::create([
+                    'usuarios_id' => Auth::user()->id,
+                    'comentario' => $inputs['comentario'],
+                    'tickets_id' => $ticket->id
+                ]);
+            }
 
             $msge_email = 'No se encontraron modificaciones en ticket'; // ENVIO CORREO SI HAY CAMBIOS
             if ($modificaciones != " ") {
@@ -499,5 +512,19 @@ class TicketController extends Controller
                 'errors' => $th->getMessage()
             ], 200);
         }
+    }
+
+    public function resumen_historico($id){
+        $ticket = Ticket::find($id);
+        $ids_comentarios = $ticket->comentarios_tickets->pluck('id');
+        $comentarios = TicketComentario::with(['usuario'])->whereIn('id',$ids_comentarios)->get();
+        //dd($comentarios);
+        $ids_audi = $ticket->ticket_auditorias->pluck('id');
+        $auditorias  = TicketAuditoria::with(['usuario','ticket_auditoria_evento'])->whereIn('id',$ids_audi)->get();
+        return response()->json([
+            'comentarios' => $comentarios->count()>0?$comentarios->toArray():[],
+            'auditorias' => $auditorias->count()>0?$auditorias->toArray():[]
+        ], 200);
+
     }
 }

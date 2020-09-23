@@ -39,9 +39,14 @@
                             <table class="table table-striped table-bordered table-hover dataTables-example" >
                                 <thead>
                                 <tr>
+                                    <th>Id</th>
                                     <th>Origen</th>
                                     <th>Tipo</th>
                                     <th>Estado</th>
+                                    <th>Cliente</th>
+                                    <th>Servicio</th>
+                                    <th>Estacion</th>
+                                    <th>Area</th>
                                     <th>Accion(s)</th>
                                     <th>OT</th>
                                 </tr>
@@ -49,6 +54,9 @@
                                 <tbody>
                                 @foreach($tickets as $key=>$ticket)
                                     <tr>
+                                        <td>
+                                            {{$ticket->id}}
+                                        </td>
                                         <td>
                                             {{$ticket->ticket_origen->nombre}}
                                         </td>
@@ -59,7 +67,21 @@
                                             {{$ticket->ticket_estado->nombre}}
                                         </td>
                                         <td>
+                                            {{$ticket->clientes?$ticket->clientes->nombre:''}}
+                                        </td>
+                                        <td>
+                                            {{$ticket->servicios?$ticket->servicios->Codigo:''}}
+                                        </td>
+                                        <td>
+                                            {{$ticket->estacion?$ticket->estacion->nombre:''}}
+                                        </td>
+                                        <td>
+                                            {{$ticket->ticket_area?$ticket->ticket_area->nombre:''}}
+                                        </td>
+                                        <td>
                                             <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit" title="Editar Ticket"></i></a>
+                                            <button class="btn btn-success" onclick="cargarComentarios({{$ticket->id}})"><i class="fa fa-comment" title="Comentarios"></i></button>
+                                            
                                         </td>
                                         <td>
                                             @if (($ticket->ticket_ot->count() > 0) && ($ticket->nivel_id == 3))
@@ -80,6 +102,38 @@
             </div>
         </div>
     </div>
+  
+  <!-- Modal -->
+  <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          <h4 class="modal-title" id="myModalLabel">Historial Ticket</h4>
+        </div>
+        <div class="modal-body">
+        <h3 style="width: 100%;background-color:#4CAF50;color:#fff;padding:0.1em;">Comentarios</h3>
+          <div class="row">
+              <div class="col-md-12">
+                  <div id="tabla_comentarios"></div>
+              </div>
+          </div>
+          <h3 style="width: 100%;background-color:#03A9F4;color:#fff;padding:0.1em;">Eventos</h3>
+          <div class="row">
+            <div class="col-md-12">
+                <div id="tabla_auditoria"></div>
+            </div>
+        </div>
+        </div>
+        {{-- <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Save changes</button>
+        </div> --}}
+      </div>
+    </div>
+  </div>
+  
+  
 @endsection
 @section('mijava')
     <script>
@@ -88,6 +142,7 @@
             $('.dataTables-example').DataTable({
                 pageLength: 25,
                 responsive: true,
+                order: [[0, "desc"]],
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [
 
@@ -155,6 +210,77 @@
                     }
                 });
         });
+
+        function cargarComentarios(id){
+            console.log('id',id);
+            $.ajax({
+                type:'GET',
+                dataType:'json',
+                url:`/ticket/${id}/resumen_historico`,
+
+                success:function(data){
+
+                    let comentarios = data.comentarios;
+                    let auditorias = data.auditorias;
+
+                    let tabla_comentarios = `
+                    <div class="table-responsive">
+                    <table class="table table-bordered">
+                                <th>
+                                    Fecha
+                                </th>
+                                <th>
+                                    Usuario
+                                </th>
+                                <th>
+                                    Comentario
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+                            comentarios.forEach(c => {
+                                tabla_comentarios += `<tr><td>${c.created_at}</td><td>${c.usuario.nombre}</td><td>${c.comentario}</td></tr>`;
+                            });
+                    tabla_comentarios += `</tbody></table></div>`;
+
+                    $('#tabla_comentarios').html(tabla_comentarios);
+
+
+                    /*tabla auditoria*/
+                    let tabla_auditoria = `
+                    <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Fecha
+                                </th>
+                                <th>
+                                    Evento
+                                </th>
+                                <th>
+                                    Usuario
+                                </th>
+                                <th>
+                                    Comentario
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+                            auditorias.forEach(c => {
+                                tabla_auditoria += `<tr><td>${c.created_at}</td><td>${c.ticket_auditoria_evento.nombre}</td><td>${c.usuario.nombre}</td><td>${c.comentario}</td></tr>`;
+                            });
+                            tabla_auditoria += `</tbody></table></div>`;
+
+                    $('#tabla_auditoria').html(tabla_auditoria);
+
+                     $('#myModal').modal('show');
+
+
+                }
+
+            });
+        };
 
     </script>
 @endsection
