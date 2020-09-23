@@ -61,8 +61,64 @@
                         </div>
 
 
-                        g<div class="ibox-content table-responsive">
+                        <div class="ibox-content table-responsive">
+                            @if($pagos != "na")
+                                <div class="row">
+                                  <div class="table-responsive">
+                                    <table class="table  table-bordered table-striped dataTables-example "  id="dataTables-example" >
+                                        <thead>
+                                        <th>Cliente</th>
+                                        <th>RUT</th>
+                                        <th>N° DTE</th>
+                                        <th>Tipo DTE</th>
+                                        <th>Glosa DTE</th>
+                                        <th>Fecha DTE</th>
+                                        <th>Fecha Pago</th>
+                                        <th>Mes Pago</th>
+                                        <th>Monto DTE</th>
+                                        <th>Monto Pago</th>
+                                        <th>Saldo</th>
+                                        </thead>
 
+                                            @foreach($pagos as $pago)
+                                                    <tr>
+                                                        <?php
+                                                        if ($pago->factura->detalle != null){
+
+                                                            $glosa="";
+                                                            $neto=$pago->factura->detalle->sum('Valor');
+                                                            $total=$pago->factura->detalle->sum('Total');
+                                                            $total=round( $total, 0, PHP_ROUND_HALF_UP);
+
+
+                                                        }
+                                                        $fecha2=Carbon::parse($pago->FechaPago);
+
+                                                        $ano = $fecha2->year;
+                                                        $mes = $fecha2->month;
+                                                       // $diff_dias = $fecha1->diffInDays($fecha2);
+                                                         ?>
+
+
+                                                        <td>{{@$pago->factura->cliente->nombre}}</td>
+                                                        <td>{{@$pago->factura->cliente->rut}}-{{@$pago->factura->cliente->dv}}</td>
+                                                        <td>{{@$pago->factura->NumeroDocumento}}</td>
+                                                        <td>{{@$pago->factura->cliente->tipoClientes->nombre}}</td>
+                                                        <td>{{@$pago->factura->detalle[0]->Concepto}}</td>
+                                                            <td>{{@$pago->factura->FechaFacturacion}}</td>
+                                                        <td>{{$pago->FechaPago}}</td>
+                                                            <td>{{$mes}}</td>
+                                                            <td>{{$total}}</td>
+                                                        <td>{{$pago->Monto}}</td>
+                                                        <td>{{($total-$pago->Monto)}}</td>
+                                                    </tr>
+                                            @endforeach
+
+                                    </table>
+
+                                  </div>
+                                </div>
+                            @endif
                             <table class="table  table-bordered table-striped dataTables-example "  id="dataTables-example" >
                                 <thead>
                                 <tr>
@@ -266,7 +322,7 @@
             $('.dataTables-example').DataTable({
 
             pageLength: 25,
-            order: [[0, "desc"]],
+            order: [[0, "asc"]],
             responsive: true,
             dom: '<"html5buttons"B>lTfgitp',
             sum: 5,

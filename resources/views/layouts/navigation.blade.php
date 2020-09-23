@@ -110,12 +110,6 @@
                             <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2"><i class="fa fa-files-o text-success"> </i> <span class="nav-label text-success">Gestión de DTE Emitidos</span> </a>
                         </li>
                         @if (@Auth::user()->tipo_usuario !=4)
-                            <li>
-               <li>
-            <a href="{{ url('/facturacion/masiva') }}"><i class="fa fa-dollar text-info"> </i> </i><span class="nav-label text-info">Facturación Masiva  </span> </a>
-        </li>
-
-
 
                             <li>
 

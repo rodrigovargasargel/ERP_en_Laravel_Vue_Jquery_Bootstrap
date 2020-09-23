@@ -125,22 +125,26 @@ class facturaController extends Controller
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
        // $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('facturas_pagos.Monto','!=',null)->orderBy('Id','Desc')->get();
         //dd($facturas);
-        return view('facturacion.pagos',['clientes'=>$clientes,'facturas'=>'Seleccione Cliente en la lista de arriba a la derecha...' ]);
+        return view('facturacion.pagos',['clientes'=>$clientes,'facturas'=>'Seleccione Cliente en la lista de arriba a la derecha...' , 'pagos'=>'na']);
     }
 
     public function rpt_pagos_filtro(Request $request){
 
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         if ($request->cliente == -1){
-            $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('FechaFacturacion','>=','2020-01-01')->orderBy('Id','Desc')->get();
+            //$facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('FechaFacturacion','>=','2020-09-01')->orderBy('Id','Desc')->get();
+            $facturas="Seleccione Cliente en la lista de arriba a la derecha...";
+            set_time_limit(0);
+            $pagos=factura_pago::query()->with('factura')->where('FechaPago','>=','2020-01-01')->get();
         }
             else{
+            $pagos="na";
                 $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Rut','=',$request->cliente)->orderBy('Id','Desc')->get();
             }
 
         $cliente_old=$request->cliente;
         // dd($facturas);
-        return view('facturacion.pagos',['facturas'=>$facturas,'clientes'=>$clientes, 'cliente_old'=>$cliente_old]);
+        return view('facturacion.pagos',['facturas'=>$facturas,'clientes'=>$clientes, 'cliente_old'=>$cliente_old, 'pagos'=>$pagos]);
     }
 
     public function guardar_pago($id_factura, $monto, $fecha_pago, $tipo_pago){
