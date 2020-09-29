@@ -38,9 +38,12 @@ class facturaController extends Controller
         //$sesenta_dias_antes=$endDate->toDateString();
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         $tipo_pago= mantenedor_tipo_pago::query()->get();
+       //25
         $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->orderBy('Id','Desc')->take(25)->get();
+       //todas
+        $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->orderBy('Id','Desc')->get();
 
-         //dd($facturas[0]->pagos[0]->nombre_pago);
+        //dd($facturas[0]->pagos[0]->nombre_pago);
         return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes, 'tipo_pago'=>$tipo_pago]);
 
     }
