@@ -33,6 +33,7 @@ class facturaController extends Controller
 {
 
     public function show(){
+        set_time_limit(0);
        // $date = Carbon::now();
        // $endDate = $date->subdays(15); //resto 61 dias a la fecha actual
         //$sesenta_dias_antes=$endDate->toDateString();
