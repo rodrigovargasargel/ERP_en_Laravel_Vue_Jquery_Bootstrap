@@ -114,9 +114,9 @@
                                     <th style="width:15% !important">Conexión Descripción Referencia</th>
                                     <th style="width:8% !important">Fecha Instalación</th>
                                     <th style="width:5% !important">Valor UF</th>
-                                    <th style="width:5% !important">Plan</th>
-                                    <th style="width:7% !important">Estado</th>
-                                    <th style="width:8% !important">Accion(s)</th>
+                                    <th style="width:8% !important">Plan</th>
+                                    <th style="width:5% !important">Estado</th>
+                                    <th style="width:5% !important">Accion(s)</th>
                                 </tr>
                                 </thead>
                                 <tbody>
