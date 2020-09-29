@@ -214,5 +214,7 @@ class Contacto_FactibilidadController extends Controller
              ->groupBy('estados_id')->get();*/
 
      //   dd($query);
+
+
     }
 }

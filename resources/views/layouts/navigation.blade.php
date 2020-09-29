@@ -42,14 +42,16 @@
                         <li>
                             <a href="{{ route('tickets.index') }}"><i class="glyphicon glyphicon-list-alt"> </i>Lista <span class="nav-label"></span> </a>
                         </li>
-                        <!--
+
                         <li>
                             <a href="{{ route('tickets.calendario') }}"><i class="glyphicon glyphicon-calendar"> </i>Calendario <span class="nav-label"></span> </a>
                         </li>
                         <li>
                             <a href="{{ url('/ots') }}"><i class="fa fa-th"> OTs</i> <span class="nav-label"></span> </a>
                         </li>
-                        -->
+                           <li>
+
+                           </li>
                     </ul>
 
             </li>
