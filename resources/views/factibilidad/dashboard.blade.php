@@ -33,7 +33,48 @@
 
 
         <hr>
+        <div class="modal inmodal " id="modal" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content animated bounceInRight">
+                    <div class="modal-header">
+                        <h2> <i class="fa fa-eye"> Detalle de Servicios</i></h2>
+                    </div>
+                    <div class="modal-body">
+                        <div> <strong>Tabla de servicios activados 2020</strong><span class="pull-right"><button onclick="exportTableToExcel('tblData2')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button>  </span></div>
+                        <table border="1" class="table table-bordered" id="tblData2">
+                            <thead>
+                                <th>Contador</th>
+                                <th>Cliente</th>
+                                <th>Codigo</th>
+                                <th>Tipo</th>
+                                <th>Plan</th>
+                                <th>Renta Mensual</th>
+                                <th>Creado</th>
+                                <th>Instalado</th>
+                                <th>Estado</th>
+                            </thead>
+                            <tbody>
+                            @foreach($sabana as $index=>$activados)
+                                <tr>
+                                    <td>{{$index+1}}</td>
+                                    <td>{{$activados->clientes->nombre}}</td>
+                                    <td>{{$activados->Codigo}}</td>
+                                    <td>{{$activados->tipo_servicios->servicio}}</td>
+                                    <td>{{$activados->plan_nombre}}</td>
+                                    <td>{{$activados->Valor}}</td>
+                                    <td>{{$activados->create_at}}</td>
+                                    <td>{{$activados->FechaInstalacion}}</td>
+                                    <td>{{$activados->estado_servicios->nombre}}</td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
+                    </div>
 
+
+                </div>
+            </div>
+        </div>
         <div class="row">
            <div class="col-lg-7">
             <div class="table-responsive">
@@ -146,7 +187,8 @@
            </div>
             <div class="col-lg-5">
                 <div class="table-responsive">
-                    <div><strong>Cantidad Mensual de Factibilidades a Servicio Activo</strong><span class="pull-right"><button onclick="exportTableToExcel('tblsrv')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button></div>
+                    <div><strong>Cantidad Mensual de Factibilidades a Servicio Activo</strong><span class="pull-right"><button onclick="exportTableToExcel('tblsrv')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button>
+                    <a href="#" class="open-Modal"  title="Ver Detalle" data-toggle="modal" data-target="#modal" ><i class="fa fa-eye"> </i></a></div>
                     <table id="tblsrv" border="1" title="Cantidad Mensual de Factibilidades a Servicio Activo" class="table table-bordered">
                         <thead>
                         <th>Mes</th>
