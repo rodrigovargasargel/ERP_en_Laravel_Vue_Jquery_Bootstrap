@@ -7,6 +7,7 @@ use Barryvdh\DomPDF\Facade as PDF;
 
 use App\User;
 use App\producto;
+use App\Models\Cliente;
 use App\Models\Ticket;
 use App\Models\TicketOt;
 use App\Models\MotivoCorreo;
@@ -17,6 +18,11 @@ use App\Models\TicketOtDetalle;
 use App\Models\TicketAuditoria;
 use App\Models\TicketComentario;
 
+use App\existencia;
+use App\mantenedor_site;
+use App\mantenedor_bodega;
+use Illuminate\Support\Collection as RV_coleccion;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -26,7 +32,7 @@ use Illuminate\Support\Facades\Mail;
 
 class TicketOtController extends Controller
 {
-    private $enviar_email = true ;  //  DEJAR TRUE PARA ENVIAR CORREOS
+    private $enviar_email = false ;  //  DEJAR TRUE PARA ENVIAR CORREOS
      /**
      * Display a listing of tickets.
      *
@@ -47,9 +53,37 @@ class TicketOtController extends Controller
      */
     public function index()
     {
+        $coleccion_detalle="";
+        if ((Auth::user()->tipo_usuario <= 2)){
+            $bodegas = mantenedor_bodega::query()->where('principal', '2')->get(); // 2 = tecnico, 1=cliene 0 =pricipal 3 = rma y transicion
+        }  else {
+            $bodegas = mantenedor_bodega::query()->where('personal_id', Auth::user()->id)->where('principal','!=','3')->get();
+        }
+        $cliente = Cliente::query()->orderBy('nombre','asc')->get();
+        //dd($cliente);
+            //*** CARGA INVENTARIOS ***** //
+        $consulta = existencia::with('producto')->where("bodega_id","=",$bodegas[0]->id)->orderBy('id','desc')->get();
+        //dd($consulta->count());
+        if($consulta->count() > 0 ) {
+            for($i=0; $i < $consulta->count(); $i++)
+            {
+                $producto = collect($consulta[$i]->producto);
+                $tipo = collect($consulta[$i]->producto->tipo_producto);
+                $marca = collect($consulta[$i]->producto->marca);
+                $modelo = collect($consulta[$i]->producto->modelo);
+                //  $mac=collect($consulta[$i]->producto->detalle_mac);
+                $coleccion_detalle = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo);
+            }
+        } else {
+            $coleccion_detalle='No hay Productos en esta bodega';
+        }
+        // 0 = central, 1=cliente 3 = rma y transicion, 2 = tecnico
+        $bodegas2 = mantenedor_bodega::query()->where('principal','=','1')->get();
+        $estaciones = mantenedor_site::query()->get();
+
         $data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])->latest()->paginate(20);
 
-        return view('ticket_ot.index',compact('data'))
+        return view('ticket_ot.index',['data' => $data,'bodega_origen' => $bodegas,'bodega_destino' => $bodegas2, 'existencias' => $coleccion_detalle, 'clientes' => $cliente, 'estaciones' => $estaciones])
             ->with('i', (request()->input('page', 1) - 1) * 20);
     }
 
@@ -400,10 +434,17 @@ class TicketOtController extends Controller
 
     public function equipos($id)
     {
-        $equipos = TicketOtEquipo::with('equipos')->select('equipo_id', 'cantidad')->where('ticket_ot_id', $id)->get();
-        return DataTables::of($equipos)->editColumn('equipo_id', function ($t) {
+        $equipos = TicketOtEquipo::select('id', 'equipo_id', 'cantidad', 'entregado')->where('ticket_ot_id', $id)->get();
+        return DataTables::of($equipos)
+                    ->editColumn('equipo_id', function ($t) {
                         return @$t->equipos->marca->nombre." " .@$t->equipos->modelo->nombre;
-                })->make(true);
+                })->editColumn('entregado', function ($t) {
+                    if ($t->entregado == 0) {
+                        return '<input class="toggle-check" type="checkbox" checked data-toggle="toggle" data-on="Entregado" data-off="Pendiente" data-onstyle="success" data-offstyle="danger" attr="'.$t->id.'">';
+                    } else {
+                        return '<input class="toggle-check" type="checkbox" data-toggle="toggle" data-on="Entregado" data-off="Pendiente" data-onstyle="success" data-offstyle="danger" attr="'.$t->id.'">';
+                    }
+                })->rawColumns(['entregado'])->make(true);
     }
 
     public function comentarios($id)

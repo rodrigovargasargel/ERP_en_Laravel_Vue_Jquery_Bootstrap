@@ -401,7 +401,7 @@
 
                         $.ajax({
 
-                            url: '/inventarios/cargar_servicios/'+rut,
+                            url: "{{url('/inventarios/cargar_servicios')}}/"+rut,
                             //type: $(dis).attr("method"),
                             dataType: "JSON",
                             //data: new FormData(this),

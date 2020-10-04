@@ -18,6 +18,7 @@
 	@include('ticket_ot.modal_equipos')
 	@include('ticket_ot.modal_comentarios')
 	@include('ticket_ot.modal_cierre_ot')
+    @include('ticket_ot.entregas.form_equipos')
 
 	<table class="table table-bordered dataTabless">
         <thead>
@@ -42,7 +43,7 @@
     			<td> {{ @$row->tickets->fecha_visita }} </td>
     			<td> {{ @$row->tickets->tecnico->nombre }} </td>
     			<td> {{ @$row->ticket_ot_detalle->count() }} <i class="detalle fa fa-eye" tkt="{{@$row->tickets->id}}" attr="{{ $row->id }}"></i> </td>
-    			<td> {{ @$row->ticket_ot_equipo->count() }} <i class="equipos fa fa-eye" tkt="{{@$row->tickets->id}}" attr="{{ $row->id }}"></i> </td>
+    			<td> {{ @$row->ticket_ot_equipo->count() }} <i class="equipos fa fa-eye" tkt="{{@$row->tickets->id}}" attr="{{ $row->id }}"></i> &nbsp; &nbsp; <span class="btn btn-success btn-xs fa fa-forward text-info" tecnico="{{ @$row->tickets->tecnico_id }}" cliente="{{ @$row->tickets->cliente_id }}" serv="{{ @$row->tickets->servicios_id }}" title="Entrega de Equipos"></span></td>
     			<td class="ot-{{ $row->id }}"> {{ @$row->ticket_estado->nombre }} </td>
     			<td>
     				<a class="btn btn-info btn-sm fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
@@ -117,6 +118,8 @@
             ],
             language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
         });
+
+        var l = $( '.ladda-button' ).ladda();
     });
 
 
@@ -139,8 +142,9 @@
     	        "order": [[1, 'asc']],
     	        "ajax": url,
     	        "columns": [
-    	                    { data: 'cantidad', name: 'cantidad', width: '80% !important' },
-    	                    { data: 'equipo_id', name: 'equipo_id', width: '20% !important'},
+    	                    { data: 'cantidad', name: 'cantidad', width: '10% !important' },
+    	                    { data: 'equipo_id', name: 'equipo_id', width: '75% !important'},
+                            { data: 'entregado', name: 'entregado', width: '15% !important'},
     	                 ],
     	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
     	    });
@@ -179,6 +183,39 @@
         $("#nro_ot").val($(this).attr('ot'));
         $("#id_tkt").val($(this).attr('attr'));
         $('#modal-cierre-ot').modal('show');
+    });
+
+    $(document).on('click', '.toggle-check', function() {
+        var url = "{{ url('ots/entregas') }}"
+        var form = {
+            _method: "POST",
+            _token: "{{ csrf_token() }}",
+            usuario: "{{ @Auth::user()->id }}",
+            fila: $(this).attr('attr'),
+        };
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: form,
+            success: function(response) {
+                var data = JSON.parse(response)
+                if (( data.estado != null) && (data.estado == "OK")) {
+                    
+                    bootbox.alert(data.msge);
+                } else {
+                    bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
+                }
+            },
+            error:function (jqXHR, exception) {
+                let errores = "";
+                obj = jqXHR.responseJSON.errors;
+                Object.keys(obj).forEach(function(key) {
+                  errores += obj[key];
+                })
+                bootbox.alert('Ha ocurrido un error :-( '+ errores );
+            }
+        });
     });
 
     $('body').on('click', '#graba-cierre', function() {
@@ -222,5 +259,57 @@
         });
     });
 
+    $(document).on('click', '.fa-forward', function() {
+        $('#modal-entrega-eq').modal('show');
+        var tecnico = {{ @Auth::user()->id }};
+        var cliente = $(this).attr("cliente");
+        var servicio = $(this).attr("serv");
+        var estacion = $(this).attr("estacion");
+        $("#bodega_origen option[value="+ tecnico +"]").attr("selected",true);
+        $('#bodega_origen').trigger("change");
+        if (cliente != null) {
+            $("#bodega_destino option[value=13]").attr("selected",true);
+            $('#bodega_destino').trigger("change");
+            $("#cliente option[value="+ cliente +"]").attr("selected",true);
+            $('#cliente').trigger("change");
+        } else if (estacion != null) {
+            $("#bodega_destino option[value=18]").attr("selected",true);
+            $('#bodega_destino').trigger("change");
+            $("#estacion option[value="+ estacion +"]").attr("selected",true);
+            $('#estacion').trigger("change");
+        }
+        if (servicio != null) {
+            $("#servicio option[value="+ servicio +"]").attr("selected",true);
+        }
+        console.log("clicked");
+        // parametros para armar la data table
+       /* var id = $(this).attr('attr');
+        var tkt = $(this).attr('tkt');
+        $(".nro_ot").html(tkt);
+
+        var url = "{{ url('ots/trabajos') }}/"+id;
+        try{
+            tablita = $('#tabla_ver_trabajos').DataTable({
+                "autoWidth": false,
+                "destroy": true,
+                "paging": true,
+                "searching": true,
+                "processing": true,
+                "serverSide": false,
+                "order": [[1, 'asc']],
+                "ajax": url,
+                "columns": [
+                            { data: 'nombre', name: 'nombre', width: '80% !important' },
+                            { data: 'estado', name: 'estado', width: '20% !important'},
+                         ],
+                "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+            });
+        } catch (e){
+            console.error(e);
+        }*/
+            
+    });
+
 </script>
+@include('ticket_ot.entregas.jss')
 @stop
