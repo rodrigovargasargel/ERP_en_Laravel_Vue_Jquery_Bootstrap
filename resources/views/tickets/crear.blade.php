@@ -190,9 +190,19 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-4 hidden" id="hora">
-                                    <div class="form-group">
+                                    {{-- <div class="form-group">
                                         <label for="">Hora Visita</label>
                                         <input type="time" class="form-control" name="hora_visita" value="{{old('hora_visita')}}">
+                                    </div> --}}
+                                    <div class="form-group">
+                                        <label for="">Horario</label>
+                                        <select value="{{old('ticket_horarios_id')}}" class="col-sm-10 form-control" name="ticket_horarios_id" id="ticket_horario">
+                                            <option value="">Seleccione Bloque</option>
+                                            @foreach($ticket_horarios as $h)
+                                        <option value="{{$h->id}}" {{old('ticket_horarios_id')==$h->id?'selected':''}}>{{ date('H:i', strtotime($h->hora_desde))}} - {{ date('H:i',strtotime($h->hora_hasta))}}</option>
+                                            @endforeach
+
+                                        </select>
                                     </div>
                                 </div>
                             </div>

@@ -10,6 +10,7 @@ use App\Models\TicketEstado;
 use App\Models\TicketComentario;
 use App\Models\TicketNivel;
 use App\Models\TicketPrioridad;
+use App\Models\TicketHorario;
 use App\Models\Cliente;
 //use App\Models\Servicio;
 use App\mantenedor_servicio;
@@ -55,6 +56,7 @@ class TicketController extends Controller
         $tecnicos = User::where('tipo_usuario',3)->orderBy('nombre')->get();
         $tickets_estados = TicketEstado::all();
         $ticket_niveles = TicketNivel::all();
+        $ticket_horarios = TicketHorario::all();
 
         return view('tickets.crear',[
             'origenes'=> $ticket_origen,
@@ -65,7 +67,8 @@ class TicketController extends Controller
             'estaciones'=>$estaciones,
             'tecnicos'=>$tecnicos,
             'estados'=>$tickets_estados,
-            'niveles'=>$ticket_niveles
+            'niveles'=>$ticket_niveles,
+            'ticket_horarios' => $ticket_horarios
         ]);
     }
 
@@ -172,6 +175,7 @@ class TicketController extends Controller
         $tickets_estados = TicketEstado::all();
         $ticket_niveles = TicketNivel::all();
         $ticket = Ticket::find($id);
+        $ticket_horarios = TicketHorario::all();
         
         if($ticket->nivel_id == 2 || $ticket->nivel_id == 3){
             $tecnicos = User::where('tipo_usuario',$ticket->nivel_id)->orderBy('nombre')->get();
@@ -187,7 +191,8 @@ class TicketController extends Controller
             'tecnicos'=>$tecnicos,
             'estados'=>$tickets_estados,
             'niveles'=>$ticket_niveles,
-            'ticket'=>$ticket
+            'ticket'=>$ticket,
+            'ticket_horarios'=>$ticket_horarios
         ]);
         
     }

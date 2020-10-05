@@ -12,7 +12,7 @@ class Ticket extends Model
     protected $table = 'tickets';
     public $timestamps = true;
 
-    protected $fillable = ['origen_id', 'tipo_id', 'area_id', 'nivel_id','prioridad_id','cliente_id','servicios_id','estacion_id','tecnico_id','fecha_visita','hora_visita','estado_id','descripcion','usuarios_id','fecha_evento','hora_evento'];
+    protected $fillable = ['origen_id', 'tipo_id', 'area_id', 'nivel_id','prioridad_id','cliente_id','servicios_id','estacion_id','tecnico_id','fecha_visita','hora_visita','estado_id','descripcion','usuarios_id','fecha_evento','hora_evento','ticket_horarios_id'];
 
     public function ticket_ot() {
         return $this->hasMany(TicketOt::class);
@@ -80,6 +80,11 @@ class Ticket extends Model
     public function ticket_cierre()
     {
         return $this->hasOne(TicketCierre::class, 'id', 'ticket_id');
+    }
+
+    public function ticket_horario()
+    {
+        return $this->belongsTo(TicketHorario::class, 'ticket_horarios_id');
     }
 
 }
