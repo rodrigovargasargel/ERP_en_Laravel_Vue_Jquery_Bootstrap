@@ -70,6 +70,7 @@
                                     @foreach($mantenedor_tipo_factura as $tipo)
                                         <option value="{{$tipo->id}}" {{ $old ==$tipo->id ? 'selected' : '' }} >{{$tipo->codigo}} - {{$tipo->descripcion}}</option>
                                     @endforeach
+                                        <option value="">-Todos-</option>
 
                                 </select>
                             </form>
