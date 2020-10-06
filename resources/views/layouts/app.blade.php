@@ -158,7 +158,7 @@
             })
 
             // esto hace que el menú lateral inicialice minimizado
-            // $('.navbar-minimalize').trigger("click");
+             $('.navbar-minimalize').trigger("click");
 
         });
 

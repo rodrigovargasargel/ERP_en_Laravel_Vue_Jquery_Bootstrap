@@ -97,22 +97,37 @@ class facturaController extends Controller
         $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
        // $UF = $UfClass->getValue($FechaFacturacion);
        $UF = $UfClass->getValue(date('Y/m/d'));
+
         $tipo_facturacion=mantenedor_tipo_factura::query()->orderBy('codigo')->get();
-        $clientes=Cliente::query()->with('ultima_factura')->with(['servicios' => function ($q) use ($tipo_factura) {
-            $q->with('estado_servicios')->with('tipo_facturas');
-            $q->where('TipoFactura',$tipo_factura)
-                ->where(function ($query) {
-                    $query->where('EstatusServicio', 1)
-                        ->orWhere('EstatusServicio', 3)
-                        ->orWhere('EstatusServicio', 5);
-                });
-            /*$q->where('TipoFactura',$tipo_factura);
-            $q->where('EstatusServicio', 1)
-                ->orWhere('EstatusServicio', 3)
-                ->orWhere('EstatusServicio', 5);*/
+
+        if ($tipo_factura== "todos"){
+            $clientes=Cliente::query()->with('ultima_factura')->with(['servicios' => function ($q) use ($tipo_factura) {
+                $q->with('estado_servicios')->with('tipo_facturas');
+                $q->where(function ($query) {
+                        $query->where('EstatusServicio', 1)
+                            ->orWhere('EstatusServicio', 3)
+                            ->orWhere('EstatusServicio', 5);
+                    });
 
 
-        }])->get();
+
+            }])->get();
+
+        }else{
+            $clientes=Cliente::query()->with('ultima_factura')->with(['servicios' => function ($q) use ($tipo_factura) {
+                $q->with('estado_servicios')->with('tipo_facturas');
+                $q->where('TipoFactura',$tipo_factura)
+                    ->where(function ($query) {
+                        $query->where('EstatusServicio', 1)
+                            ->orWhere('EstatusServicio', 3)
+                            ->orWhere('EstatusServicio', 5);
+                    });
+
+
+
+            }])->get();
+
+        }
 
 
         $tipo_factura_old=$request->tipo_factura;
@@ -972,7 +987,7 @@ class facturaController extends Controller
 
                   if($Cliente){
                       // echo 'Dentro de storeDevolucion DetallesSeleccionados es '.$DetallesSeleccionados; echo "\n";
-                      $DevolucionBsale = $this->sendDevolucionBsale($Cliente,$DocumentoIdBsale,$request->motive,1, $tipoNotaCredito, $details);
+                      $DevolucionBsale = $this->sendDevolucionBsale($Cliente,$DocumentoIdBsale,$request->motive,2, $tipoNotaCredito, $details);
 
                       if($DevolucionBsale['status'] == 1){
                           $DevolucionIdBsale = $DevolucionBsale['id'];
@@ -1041,7 +1056,7 @@ class facturaController extends Controller
 
     public function sendDevolucionBsale($Cliente,$DocumentoIdBsale,$Motivo,$TipoToken, $tipoNotaCredito , $DetallesSeleccionados = false) {
 
-
+        dd($DocumentoIdBsale);
         $TipoToken=2;
 
         $variables_globales=variables_globales::query()->get();
