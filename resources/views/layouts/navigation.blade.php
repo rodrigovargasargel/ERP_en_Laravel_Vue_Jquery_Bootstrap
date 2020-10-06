@@ -45,13 +45,11 @@
 
                         <li>
                             <a href="{{ route('tickets.calendario') }}"><i class="glyphicon glyphicon-calendar"> </i>Calendario <span class="nav-label"></span> </a>
-                        </li>
+                        </li>-->
                         <li>
                             <a href="{{ url('/ots') }}"><i class="fa fa-th"> OTs</i> <span class="nav-label"></span> </a>
                         </li>
-                           <li>
 
-                           </li>
                     </ul>
 
             </li>
@@ -104,21 +102,20 @@
                                 <a href="{{ url('/facturacion/nota_de_venta') }}" id="toggleSpinners"><i class="glyphicon glyphicon-list-alt"> </i> Emision/Lista DTE Manual <span class="nav-label"></span> </a>
                             </li>
                             <li>
-                                <a href="{{ url('/facturacion/masiva') }}"><i class="fa fa-dollar text-info"> </i> </i><span class="nav-label text-info">DTE Automatica (Masiva)  </span> </a>
+                                <a href="{{ url('/facturacion/masiva') }}"><i class="fa fa-dollar text-info"> </i> </i>DTE Automatica (Masiva)<span class="nav-label text-info">  </span> </a>
                             </li>
                         @endif
                         <li>
 
-                            <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2"><i class="fa fa-files-o text-success"> </i> <span class="nav-label text-success">Gestión de DTE Emitidos</span> </a>
-                        </li>
+                            <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2"><i class="fa fa-files-o text-success"> </i> Gestión de DTE Emitidos</span> </a>
+                        </li> <span class="nav-label text-success">
                         @if (@Auth::user()->tipo_usuario !=4)
 
-                            <li>
 
                                 <a href="{{ url('/facturacion/deudas') }}" onclick="$('#toggleSpinners').click();"><i class="fa fa-bell"> </i>Cobranzas <span class="nav-label"></span> </a>
                             </li>
                             <li>
-                                <a href="{{ url('/facturacion/rpt_pagos') }}"><i class="fa fa-money"> </i><span class="nav-label"> Ver Pagos </span> </a>
+                                <a href="{{ url('/facturacion/rpt_pagos') }}"><i class="fa fa-money"> </i>Ver Pagos<span class="nav-label">  </span> </a>
                             </li>
                         @endif
                     </ul>

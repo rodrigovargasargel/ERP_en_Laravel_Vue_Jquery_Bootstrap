@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Mail;
 use Validator;
 class TicketController extends Controller
 {
-    private $enviar_email = true ;  //  DEJAR TRUE PARA ENVIAR CORREOS
+    private $enviar_email = false ;  //  DEJAR TRUE PARA ENVIAR CORREOS
     /**
      * Display a listing of the resource.
      *

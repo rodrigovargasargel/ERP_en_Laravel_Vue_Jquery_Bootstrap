@@ -218,7 +218,7 @@
                                                |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small><small class="text-muted">-${{ number_format($factura->devoluciones->DevolucionAmount,0,',','.')}} - {{$factura->devoluciones->DevolucionAnulada}} </small>
                                                  @endif
                                              @endif
-
+                                             {{$factura->DocumentoIdBsale}}
                                          </td>
                                         <td>
                                             @if($factura->EstatusFacturacion!=2) <!--  cuando no tiene NC-->

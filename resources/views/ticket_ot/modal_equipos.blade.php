@@ -11,8 +11,9 @@
 						<table class="table table-responsive table-striped" id="tabla_ver_equipos" width="100%">
 						    <thead>
 						        <tr>
-						            <th style="width:20% !important">Cant</th>
-						            <th style="width:80% !important">Equipo</th>
+						            <th style="width:10% !important">Cant</th>
+						            <th style="width:75% !important">Equipo</th>
+						            <th style="width:15% !important">Recibido</th>
 						        </tr>
 						    </thead>
 						    <tbody></tbody>

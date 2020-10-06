@@ -67,7 +67,9 @@
                                 {{csrf_field()}}
                                 <select class="form-control" style="border-color: green;" name="tipo_factura" id="tipo_factura" data-live-search="true" onchange="this.form.submit()" >
                                     <option value="">- Seleccione Tipo de Facturación-</option>
+                                    <option value="todos">-Todos-</option>
                                     @foreach($mantenedor_tipo_factura as $tipo)
+
                                         <option value="{{$tipo->id}}" {{ $old ==$tipo->id ? 'selected' : '' }} >{{$tipo->codigo}} - {{$tipo->descripcion}}</option>
                                     @endforeach
                                         <option value="">-Todos-</option>
@@ -85,8 +87,10 @@
                                     <th>URL último DTE</th>
                                     <th>Items</th>
                                     <th>Detalle de Servicios</th>
+                                    <th>Grupo</th>
                                     <th>Valor Total en UF</th>
                                     <th>Valor Total en pesos</th>
+
                                     <th>Acciones</th>
                                 </thead>
                                 <tbody>
@@ -95,6 +99,7 @@
                                         @if($cliente->servicios->count()!=0)
                                             <?php
                                             $valorpesos=$ufr * $cliente->servicios->sum('Valor');
+                                            $totalpesos=$valorpesos+($valorpesos*0.19)
                                                     ?>
                                            <tr>
                                                <td>{{@$cliente->nombre}} - {{$index}}</td>
@@ -105,8 +110,9 @@
                                                        <?php echo $servicio->Codigo . " | ".$servicio->tipo_facturas->codigo." | ".$servicio->Valor."UF | ".$servicio->estado_servicios->nombre. "</br>";
                                                        ?>
                                                    @endforeach</td>
+                                               <td>{{$servicio->tipo_facturas->codigo}}</td>
                                                <td>{{@$cliente->servicios->sum('Valor')}}</td>
-                                               <td>{{round( $valorpesos, 0, PHP_ROUND_HALF_UP)}}</td>
+                                               <td>{{round( $totalpesos, 0, PHP_ROUND_HALF_UP)}}</td>
                                                <?php
                                                $date = Carbon::parse($cliente->ultima_factura->create_at);
                                                $mes_facturacion= $date->format('F'); // July
