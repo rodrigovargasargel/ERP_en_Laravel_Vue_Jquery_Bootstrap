@@ -228,6 +228,7 @@ Route::group(['middleware' => ['auth']], function () {
 
     Route::get('/facturacion/deudas', 'deudas2Controller@show')->name('/facturacion/deudas');
     Route::post('/facturacion/guardar_nc', 'facturaController@guardar_nc')->name('/facturacion/guardar_nc');
+    Route::get('/facturacion/guardar_nd/{id_devolucion}', 'facturaController@guardar_nd')->name('/facturacion/guardar_nd');
 
     //*******masiva ******
     Route::get('/facturacion/masiva', 'facturaController@masiva_index')->name('/facturacion/masiva');

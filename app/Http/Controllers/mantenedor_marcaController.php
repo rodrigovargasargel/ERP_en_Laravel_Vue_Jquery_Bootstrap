@@ -64,7 +64,7 @@ class mantenedor_marcaController extends Controller
             return response()->json('error');
          $sql=mantenedor_marca::find($id_marca);
 
-         dd($sql->modelo->count());
+         //dd($sql->modelo->count());
 
          if (($sql->modelo->count() ==0 && $sql->producto->count() ==0))
              $sql->delete();
