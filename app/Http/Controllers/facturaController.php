@@ -975,6 +975,9 @@ class facturaController extends Controller
 
                   $details = array();
                   $cont=0;
+              if($tipoNotaCredito==2){
+
+
                   foreach($request->nuevo_valor as $nuevo_monto){
 
                           $detail = array(
@@ -984,8 +987,9 @@ class facturaController extends Controller
                           array_push($details,$detail);
                           $cont=$cont+1;
                       }
+              }
 
-              $response_array = array();
+        $response_array = array();
 
               $Factura = factura::query()->where('Id','=',$request->fid)->first();
 
