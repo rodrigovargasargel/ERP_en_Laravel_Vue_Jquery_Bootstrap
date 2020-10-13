@@ -1391,44 +1391,34 @@ class facturaController extends Controller
                     if($DocumentoBsale['status'] == 1){
                         $UrlPdf = $DocumentoBsale['urlPdf'];
                         $NumeroDocumento = $DocumentoBsale['number'];
-                        }else{
-                            $response_array['Message'] = $DocumentoBsale['Message'];
-                            $response_array['status'] = 'Documento';
-                            return response()
-                                ->json(["response_array"=>$response_array ]);
-                        }
 
-                    $DevolucionId= new anulaciones();
-                    $DevolucionId->DevolucionId =$Id;
-                    $DevolucionId->AnulacionIdBsale =$AnulacionIdBsale;
-                    $DevolucionId->DocumentoIdBsale =$DocumentoIdBsale;
-                    $DevolucionId->UrlPdfBsale =$UrlPdf;
-                    $DevolucionId->FechaAnulacion =NOW();
-                    $DevolucionId->HoraAnulacion =NOW();
-                    $DevolucionId->NumeroDocumento =$NumeroDocumento;
+                        $DevolucionId= new anulaciones();
+                        $DevolucionId->DevolucionId =$Id;
+                        $DevolucionId->AnulacionIdBsale =$AnulacionIdBsale;
+                        $DevolucionId->DocumentoIdBsale =$DocumentoIdBsale;
+                        $DevolucionId->UrlPdfBsale =$UrlPdf;
+                        $DevolucionId->FechaAnulacion =NOW();
+                        $DevolucionId->HoraAnulacion =NOW();
+                        $DevolucionId->NumeroDocumento =$NumeroDocumento;
+                        $DevolucionId->save();
 
-                    if($DevolucionId->save()){
+                        $up_factura = DB::table('facturas')
+                            ->where('Id', $rvfacturaId)
+                            ->update(['EstatusFactu$requestracion' => 2]);
 
-                        $rvdevoluciones=devoluciones::query()->where('Id','=',$Id)->first();
-                        $rvdevoluciones->DevolucionAnulada=1;
-                        $rvdevoluciones->FechaDevolucion=NOW();
-                        if($rvdevoluciones->save()){
-                            $factura=factura::query()->where('Id','=',$rvfacturaId)->first();
-                            if($factura){
-                                $factura->EstatusFacturacion=3;
-                                $factura->save();
-                                $response_array['Message']=" Proceso de Anulación Exitoso :)" . $factura->EstatusFacturacion;
-                            }
-                            else{
-                                $response_array['Message']="Se emitió la ND, y se guardó, pero no se actualizo el registro en la Factura ID: ".$rvfacturaId;
-                            }
-                        }
-                        else{
+                        if ($up_factura)
+                            $response_array['Message']=$response_array['Message']. "Cambió EstatusFacturacion =3 ";
+                        else
+                            $response_array['Message']=$response_array['Message']. "No se Cambió EstatusFacturacion";
 
-                            $response_array['Message']="Se emitió la ND, y se guardó, pero no se actualizo el registro en la Devolucion ID: ".$Devoluciones->Id;
+                        $rvdevoluciones= DB::table('devoluciones')
+                            ->where('Id','=',$Id)
+                            ->update(['DevolucionAnulada' => 1 , 'FechaDevolucion' => NOW()]);
 
-                        }
-
+                        if ($rvdevoluciones)
+                            $response_array['Message']=$response_array['Message']. "Cambió Devolucion anulada =1 ";
+                        else
+                            $response_array['Message']=$response_array['Message']. "No se Cambió Devolucion anulada";
 
 
 
@@ -1436,11 +1426,16 @@ class facturaController extends Controller
                         $response_array['UrlPdf'] = $UrlPdf;
                         $response_array['status'] = 1;
 
-                    }
-                    else{
-                        $response_array['Message'] = 'Error Anulacion, Se Emitió pero no se guardó, consultar en Bsale';
-                        $response_array['status'] = 0;
-                    }
+
+
+                    }else{
+                            $response_array['Message'] = $DocumentoBsale['Message'];
+                            $response_array['status'] = 'Documento';
+                            return response()
+                                ->json(["response_array"=>$response_array ]);
+                        }
+
+
 
 
                 }else{
