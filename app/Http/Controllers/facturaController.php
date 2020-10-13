@@ -26,6 +26,7 @@ use App\Helpers\uf;
 use Illuminate\Support\Facades\Auth;
 
 use App\Mail\DemoEmail;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use stdClass;
 use Illuminate\Support\Collection as RV_coleccion;
@@ -68,7 +69,7 @@ class facturaController extends Controller
     }
     public function lista_filtro2($rut_cliente){
 
-        if (($rut_cliente ==null) || ($rut_cliente==""))
+        if (($rut_cliente =="") || ($rut_cliente=="0"))
             $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->orderBy('Id','Desc')->take(25)->get();
         else
             $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Rut','=',$rut_cliente)->orderBy('Id','Desc')->get();
@@ -1012,7 +1013,16 @@ class facturaController extends Controller
                               $UrlPdf = $DocumentoBsale['urlPdf'];
                               $NumeroDocumento = $DocumentoBsale['number'];
                               $response_array['status'] = 1;
-                              $response_array['Message'] ="El documento se generó : ".$UrlPdf;
+                              $response_array['Message'] ="Nota de Credito se Generó con Exito : ";
+
+                              $up_factura = DB::table('facturas')
+                                  ->where('Id', $request->fid)
+                                  ->update(['EstatusFacturacion' => 2]);
+
+                              if ($up_factura)
+                                  $response_array['Message']=$response_array['Message']. "Cambió EstatusFacturacion =2 ";
+                              else
+                                  $response_array['Message']=$response_array['Message']. "No se Cambió EstatusFacturacion";
                           }else{
                               $response_array['Message'] = 'se hizo el proceso pero no tengo nada para mostrar '. $DocumentoBsale['Message'];
                               $response_array['status'] = 'Documento';
@@ -1039,13 +1049,11 @@ class facturaController extends Controller
                           $devoluciones->DevolucionAmount=$DevolucionAmount;
                           $devoluciones->priceAdjustment=$priceAdjustment;
                           $devoluciones->editTexts=$editTexts;
+                          $devoluciones->save();
 
-                          if($devoluciones->save()){
+                          $LastInsertId = $devoluciones->Id;
 
-                            //  $up_factura=factura::find($request->fid);
 
-                              $Factura->EstatusFacturacion=2;
-                              $Factura->save();
 
                               $espacios2 = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
                               $espacios = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
@@ -1058,7 +1066,6 @@ class facturaController extends Controller
                               $Factura["UrlPdfBsale"]=$UrlPdf;
 
                               Mail::to("rvargas@teledata.cl")->cc($cc)->bcc($usermail)->send(new envia_nc($Factura));
-                          }
 
 
 

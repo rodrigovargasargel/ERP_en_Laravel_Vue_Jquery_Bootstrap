@@ -8,7 +8,7 @@
                 $clienteold=$cliente_old;
             }
             else{
-                $clienteold="";
+                $clienteold="0";
             }
     use Carbon\Carbon;
     $total_saldo=0;
