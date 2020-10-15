@@ -4,7 +4,7 @@
 <div class="container-fluid">
 	<div class="row">
 		<div class="col-lg-9">
-			<h2 class="text-center">Listado de Órdenes de Trabajo</h2>
+			<h2 class="text-center">Listado de Órdenes de Trabajooooo!!</h2>
 		</div>
 		<div class="col-lg-3">
 
