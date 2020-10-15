@@ -18,6 +18,7 @@ use App\mantenedor_site;
 use App\User;
 use App\Models\Ticket;
 use App\Models\TicketAuditoria;
+Use App\Models\Checklist;
 use Auth;
 
 use App\Models\MotivoCorreo;
@@ -84,6 +85,11 @@ class TicketController extends Controller
         $inputs = $request->all();
         $inputs['estado_id'] = 1; //por defecto estado creado
         $inputs['usuarios_id'] = Auth::user()->id;
+        
+        if($inputs['ticket_horarios_id'] != null){
+            $ticket_horario = TicketHorario::find($inputs['ticket_horarios_id']);
+            $inputs['hora_visita'] = $ticket_horario->hora_desde;
+        }
         //dd($inputs);
         $mensajes = [
             'origen_id.required'=>'El Origen es obligatorio',
@@ -154,7 +160,10 @@ class TicketController extends Controller
      */
     public function show($id)
     {
-        //
+        $ticket = Ticket::find($id);
+        $checklists = Checklist::with(['secciones','secciones.parametros'])->get();
+        //dd($checklists);
+        return view('tickets.detalle',['ticket'=>$ticket,'checklists'=>$checklists]);
     }
 
     /**
