@@ -217,9 +217,9 @@ export default {
                 this.eventos.push({
                     id:ticket.id,
                     cliente:ticket.clientes?ticket.clientes.nombre:null,
-                    servicio:ticket.servicios.Codigo,
+                    servicio:ticket.servicios?ticket.servicios.Codigo:null,
                     start:this.moment(`${ticket.fecha_visita} ${ticket.hora_visita}`).format('YYYY-MM-DD HH:mm'),
-                    end:this.moment(`${ticket.fecha_visita} ${ticket.hora_visita}`).add(1,'hours').format('YYYY-MM-DD HH:mm'),
+                    end:this.moment(`${ticket.fecha_visita} ${ticket.hora_visita}`).add(2,'hours').format('YYYY-MM-DD HH:mm'),
                     title:ticket.clientes?ticket.clientes.nombre:null,
                     class:'ticket',
                     content: `<button onclick="verDetalle(${ticket.id})" type="button" class="btn btn-naranjo" data-dismiss="modal"><i class="glyphicon glyphicon-eye-open" style="cursor:pointer;color:#fff;" ></i></button>`,
