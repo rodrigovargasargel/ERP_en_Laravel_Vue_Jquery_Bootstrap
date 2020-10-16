@@ -51,7 +51,16 @@
 
                     <div class="ibox-content">
                         
+                        <div class="row">
+                            <div class="col-md-12" id="tabs_checklist">
+                                
+                            </div>
+                        </div>
+
                         
+
+                        <div id="test"></div>
+                        <div id="tabs_contenido"></div>
                     </div>
                 </div>
             </div>
@@ -65,7 +74,73 @@
         @section('mijava')
             <script>
                 var checklists = {!! json_encode($checklists->toArray()) !!};
-                console.log('checklists',checklists);
+
+                function armarChecklist(){
+                    let tabs = `<ul class="nav nav-tabs" role="tablist">`;
+                    let tab_contenido = `<div class="tab-content">`;
+                    checklists.forEach((check,index) => {
+                        tabs += `<li role="presentation" class="${check.id == 1?'active':''}"><a href="#${check.id}" aria-controls="${check.id}" role="tab" data-toggle="tab">${check.nombre}</a></li>`;
+                        let secciones = ``;
+                        check.secciones.forEach(seccion => {
+                            let tabla = `<table class="table table-bordered"><tbody><tr><td style="background-color:#CFD8DC;">${seccion.nombre}</td>`;
+                            seccion.parametros.forEach(p => {
+                                let input = ``;
+                                if(p.tipo == 'texto'){
+                                    input += `<input style="width:100%;" type="text" id="${check.id}-${seccion.id}${p.id}"/>`;
+                                }
+                                if(p.tipo == 'numero'){
+                                    input += `<input style="width:100%;" type="number" id="${check.id}-${seccion.id}${p.id}"/>`
+                                }
+                                if(p.tipo == 'radio'){
+                                    input = ` <label class="radio-inline"><input type="radio" name="${check.id}-${seccion.id}${p.id}">Si</label>
+                                            <label class="radio-inline"><input type="radio" name="${check.id}-${seccion.id}${p.id}">No</label> `
+                                }
+                                if(p.tipo == 'archivo'){
+                                    input = `<input type="file" id="${check.id}-${seccion.id}${p.id}" name="${check.id}-${seccion.id}${p.id}">`;
+                                }
+                                tabla +=    `<td>
+                                                <table class="table table-bordered">
+                                                    
+                                                            <tr><td>${p.nombre}</td></tr>
+                                                            <tr><td>${input}</td></tr>
+                                                    
+                                                </table>
+                                            </td>`;
+                            });
+                            tabla += `</table>`;
+                            secciones += tabla;
+                        });
+                        
+                        //let inputs = `<table></table>`;
+                        let boton = `<div class="row">
+                        <div class="col-md-12">
+                        <button class="btn btn-success" onclick="guardarChecklist(${check.id},${index})">Guardar</button>
+                        </div>
+                        </div>`;
+                        tab_contenido += `
+                        
+                              <div role="tabpanel" class="tab-pane ${check.id == 1?'active':''}" id="${check.id}">${secciones}${boton}</div>
+                              
+                        `;
+
+                        
+                    });
+                    tabs += `</ul>`;
+                    tab_contenido += `</div>`;
+
+                    
+                    //$('#tabs_checklist').html(tabs);
+                    $('#tabs_contenido').html(tab_contenido);
+                    $('#test').html(tabs);
+                }
+
+                armarChecklist();
+
+    function guardarChecklist(id,index){
+        console.log('guardar checklist',id);
+        console.log('check',checklists[index]);
+    }
+                //console.log('checklists',checklists);
                 $(document).ready(function() {
 
                     /*marcando por defecto estado creado*/
