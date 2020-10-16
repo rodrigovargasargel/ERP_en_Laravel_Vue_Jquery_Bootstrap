@@ -138,7 +138,7 @@
 
     function guardarChecklist(id,index){
         console.log('guardar checklist',id);
-        console.log('check',checklists[index]);
+        console.log('check',checklists[index]); 
     }
                 //console.log('checklists',checklists);
                 $(document).ready(function() {
