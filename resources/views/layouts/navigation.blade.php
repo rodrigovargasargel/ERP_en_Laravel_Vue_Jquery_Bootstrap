@@ -110,6 +110,7 @@
                                 <a href="{{ url('/facturacion/rpt_pagos') }}"><i class="fa fa-money"> </i><span class="nav-label"> Ver Pagos </span> </a>
                             </li>
                         @endif
+                        <li><a href="{{ url('/facturacion/rpt_dte') }}"><i class="fa fa-list-ul"> </i><span class="nav-label"> Informe de DTE </span> </a></li>
                     </ul>
 
                 @endif
