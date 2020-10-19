@@ -39,6 +39,7 @@
                             <table class="table table-striped table-bordered table-hover dataTables-example" >
                                 <thead>
                                 <tr>
+                                    <th>ID</th>
                                     <th>Origen</th>
                                     <th>Tipo</th>
                                     <th>Estado</th>
@@ -53,6 +54,9 @@
                                 <tbody>
                                 @foreach($tickets as $key=>$ticket)
                                     <tr>
+                                        <td>
+                                            {{$ticket->id}}
+                                        </td>
                                         <td>
                                             {{$ticket->ticket_origen->nombre}}
                                         </td>
