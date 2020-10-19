@@ -18,8 +18,12 @@ use App\mantenedor_site;
 use App\User;
 use App\Models\Ticket;
 use App\Models\TicketAuditoria;
-Use App\Models\Checklist;
+use App\Models\Checklist;
+use App\Models\ChecklistRespuesta;
+use App\Models\TicketChecklist;
+
 use Auth;
+use DB;
 
 use App\Models\MotivoCorreo;
 use App\Mail\EmailAsignaTicket;
@@ -161,9 +165,12 @@ class TicketController extends Controller
     public function show($id)
     {
         $ticket = Ticket::find($id);
+        $ticket_checklist = TicketChecklist::where('tickets_id',$ticket->id)->pluck('id');
+        $respuestas = DB::table('checklist_respuestas')->whereIn('checklists_id',$ticket_checklist)->get();
+        //dd($ticket_checklist,$respuestas);
         $checklists = Checklist::with(['secciones','secciones.parametros'])->get();
         //dd($checklists);
-        return view('tickets.detalle',['ticket'=>$ticket,'checklists'=>$checklists]);
+        return view('tickets.detalle',['ticket'=>$ticket,'checklists'=>$checklists,'respuestas'=>$respuestas]);
     }
 
     /**
@@ -540,5 +547,86 @@ class TicketController extends Controller
             'auditorias' => $auditorias->count()>0?$auditorias->toArray():[]
         ], 200);
 
+    }
+
+    public function checklist(Request $request,$id){
+        $inputs = $request->all();
+        //dd($inputs);
+        $checkeo = TicketChecklist::where('tickets_id',$id)->where('ticket_checklists_id',$inputs['checklists_id'])->first();
+        if($checkeo == null){
+            $checkeo = TicketChecklist::create([
+                'tickets_id' => $id,
+                'ticket_checklists_id' => $inputs['checklists_id']
+            ]);
+        }
+        /**indica el checklist a llenar o actualizar */
+        $checklist = Checklist::find($inputs['checklists_id']);
+        foreach ($checklist->secciones as $key => $seccion) {
+            //dd($seccion->parametros);
+            foreach ($seccion->parametros as $key => $par) {
+                $secc_par = DB::table('seccion_checklist_has_parametro')
+                ->where('parametro_id',$par->id)
+                ->where('seccion_checklist_id',$seccion->id)
+                ->first();
+
+                if($request->has(''.$secc_par->id.'') || $request->hasFile(''.$secc_par->id.'')){
+                    if($inputs[''.$secc_par->id.''] != null && $inputs[''.$secc_par->id.''] != 'undefined'){
+
+                        $respuesta = ChecklistRespuesta::where('checklists_id',$checkeo->id)
+                        ->where('seccion_checklist_has_parametro_id',$secc_par->id)
+                        ->first();
+                        if($respuesta == null){
+                            $respuesta = ChecklistRespuesta::create([
+                                'checklists_id' => $checkeo->id,
+                                'seccion_checklist_has_parametro_id' => $secc_par->id
+                            ]);
+                        }
+                        
+                        
+                        if($par->tipo == 'archivo'){
+                            
+                                $file = $request->file(''.$secc_par->id.'');
+        
+                                //you also need to keep file extension as well
+                                //$name = $file->getClientOriginalName().'.'.$file->getClientOriginalExtension();
+                                $name = $file->getClientOriginalName();
+                                //using the array instead of object
+                                $image['filePath'] = $name;
+                                $file->move(public_path().'/archivos/tickets/', $name);
+                                
+                                $respuesta->respuesta_texto = $name;
+                            
+                        }
+    
+                        if($par->tipo == 'texto' ){
+                            $respuesta->respuesta_texto = $inputs[''.$secc_par->id.''];
+                        }
+                        if($par->tipo == 'numero' ){
+                            $respuesta->respuesta_numerica = $inputs[''.$secc_par->id.''];
+                        }
+
+                        if($par->tipo == 'radio' ){
+                            $respuesta->respuesta_numerica = $inputs[''.$secc_par->id.''];
+                        }
+
+                        $respuesta->save();
+    
+                    }
+                }
+
+                
+
+                
+                //dd($par->pivot_id);
+                //dd('prueba',$par->pivot_id);
+                
+                //dd($par->pivot->id);
+            }
+        }
+        return response()->json([
+            'data' => $checkeo,
+            'success' => true
+        ], 200);
+        //dd($request->all());
     }
 }
