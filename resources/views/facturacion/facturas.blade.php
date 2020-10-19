@@ -177,10 +177,10 @@
                                             <small>{{$fecha2}}</small>
                                         </td>
                                         <td class="{{$estilo}}">
-                                            <small>{{$factura->cliente->tipoClientes->nombre}}</small>
+                                            <small>{{@$factura->cliente->tipoClientes->nombre}}</small>
                                         </td>
                                         <td class="{{$estilo}}">
-                                            <small>{{$factura->cliente->nombre}}</small>
+                                            <small>{{@$factura->cliente->nombre}}</small>
                                         </td>
 
                                        <td>

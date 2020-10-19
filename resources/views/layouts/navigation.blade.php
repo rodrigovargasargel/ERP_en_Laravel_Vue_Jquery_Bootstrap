@@ -121,18 +121,13 @@
                                 @endif
 
 
-                            <li>
-                                <a href="{{ url('/facturacion/deudas') }}" onclick="$('#toggleSpinners').click();"><i class="fa fa-bell"> </i>Cobranzas <span class="nav-label"></span> </a>
-                            </li>
-                            <li>
-                                <a href="{{ url('/facturacion/rpt_pagos') }}"><i class="fa fa-money"> </i><span class="nav-label"> Ver Pagos </span> </a>
-                            </li>
+
                         @endif
-                        <li><a href="{{ url('/facturacion/rpt_dte') }}"><i class="fa fa-list-ul"> </i><span class="nav-label"> Informe de DTE </span> </a></li>
+                        <li><a href="{{ url('/facturacion/rpt_dte') }}"><i class="fa fa-list-ul"> </i> Informe de DTE </a></li>
 
                     </ul>
 
-                @endif
+
             </li>
 
             @if ((@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==0)|| (@Auth::user()->tipo_usuario ==3))

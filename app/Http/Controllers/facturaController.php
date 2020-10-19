@@ -1541,5 +1541,39 @@ class facturaController extends Controller
         dd($morosidades);
     }
 
+    //*******  ******************REPORTES DASHBOARDS ****************************************
+    //------------------------------------------------------------------------------------------------
+
+    public function rpt_dte(){
+       //$clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
+        // $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('facturas_pagos.Monto','!=',null)->orderBy('Id','Desc')->get();
+        //dd($facturas);
+        return view('facturacion.rpt_dte', ["facturas"=>"Seleccione un Rango de fechas"]);
+    }
+
+    public function rpt_dte_filtro(Request $request){
+        $request->validate([
+            'fecha_inicio'=>'required|date',
+            'fecha_fin'=>'required|date',
+        ]);
+            $fecha_ini=\Carbon\Carbon::parse($request->fecha_incio)->format('Y-m-d');
+           $fecha_fin=\Carbon\Carbon::parse($request->fecha_fin)->format('Y-m-d');
+        $from    = Carbon::parse($request->fecha_incio)
+            ->startOfDay()        // 2018-09-29 00:00:00.000000
+            ->toDateTimeString(); // 2018-09-29 00:00:00
+
+        $to      = Carbon::parse($request->fecha_fin)
+            ->endOfDay()          // 2018-09-29 23:59:59.000000
+            ->toDateTimeString(); //
+          // dd($fecha_fin);
+            $facturas=factura::query()->with('detalle')->with('cliente')->with('devoluciones')
+                ->where('EstatusFacturacion','!=',0)
+                ->whereBetween('FechaFacturacion', [$from, $to])
+                ->orderBy('Id','Desc')->get();
+
+         dd($facturas);
+        return view('facturacion.rpt_dte',['facturas'=>$facturas]);
+    }
+
 
 }
