@@ -40,31 +40,37 @@
 		<table width="100%">
 			<thead>
 				<tr>
-					<th class="text-right" width="15%"> Tkt Origen : </th>
-					<td class="borde-abajo" width="25%"> {{ @$data->tickets->id }} </td>
+					<th class="text-right" width="15%"> Tipo Ticket : </th>
+					<td class="borde-abajo" width="25%"> {{ @$data->tickets->ticket_tipo->nombre }} </td>
 					<th class="text-right" width="15%"> Servicio : </th>
 					<td class="borde-abajo" width="45%"> {{ @$data->tickets->servicios->Codigo }} </td>
 				</tr>
 				<tr>
-					<th class="text-right"> Tipo Ticket : </th>
-					<td class="borde-abajo"> {{ @$data->tickets->ticket_tipo->nombre }} </td>
+					<th class="text-right"> Area : </th>
+					<td class="borde-abajo"> {{ @$data->tickets->ticket_area->nombre }} </td>
 					<th class="text-right"> Cliente : </th>
 					<td class="borde-abajo"> {{ @$data->tickets->clientes->nombre }} </td>
 				</tr>
 				<tr>
-					<th class="text-right"> Area : </th>
-					<td class="borde-abajo"> {{ @$data->tickets->ticket_area->nombre }} </td>
-					<th class="text-right"> Estación : </th>
-					<td class="borde-abajo"> {{ @$data->tickets->servicios->estaciones->nombre }} </td>
-				</tr>
-				<tr>
 					<th class="text-right"> Fecha Visita : </th>
 					<td class="borde-abajo"> {{ @$data->tickets->fecha_visita }} </td>
-					<th class="text-right"> Técnico : </th>
-					<td class="borde-abajo"> {{ @$data->tickets->tecnico->nombre }} </td>
+					<th class="text-right"> Contacto : </th>
+					<td class="borde-abajo"> {{ @$data->tickets->servicios->Contacto }} </td>
 				</tr>
 				<tr>
-					<th class="text-right"> Observaciones : </th>
+					<th class="text-right"> Horario Visita : </th>
+					<td class="borde-abajo"> {{ @$data->tickets->fecha_visita }} </td>
+					<th class="text-right"> Dirección : </th>
+					<td class="borde-abajo"> {{ @$data->tickets->servicios->Direccion }} </td>
+				</tr>
+				<tr>
+					<th class="text-right"> Técnico: </th>
+					<td class="borde-abajo"> {{ @$data->tickets->tecnico->nombre }} </td>
+					<th class="text-right"> Estación : </th>
+					<td class="borde-abajo"> {{ @$data->tickets->servicios->estaciones->nombre}} </td>
+				</tr>
+				<tr>
+					<th class="text-right" > Observaciones : </th>
 					<td class="borde-abajo" colspan="3"> {{ @$data->descripcion }} </td>
 				</tr>
 			</thead>
