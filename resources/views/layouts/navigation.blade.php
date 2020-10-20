@@ -123,7 +123,7 @@
 
 
                         @endif
-                        <li><a href="{{ url('/facturacion/rpt_dte') }}"><i class="fa fa-list-ul"> </i> Informe de DTE </a></li>
+                        <li><a href="{{ url('/facturacion/rpt_dte') }}"><i class="fa fa-book"> </i> LIBRO DE VENTAS </a></li>
 
                     </ul>
 

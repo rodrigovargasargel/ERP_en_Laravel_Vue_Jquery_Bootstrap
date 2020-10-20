@@ -26,7 +26,7 @@
                     <a>Facturacion</a>
                 </li>
                 <li class="active">
-                    <strong>Informe de DTE emitidos</strong>
+                    <strong>Informe de DTE emitidos Libro de Ventas</strong>
                 </li>
             </ol>
         </div>
@@ -39,7 +39,7 @@
 
                     <div class="ibox-title">
                         <div class="col-lg-5">
-                            <h5><i class="fa fa-money"></i>  DTE emitidos</h5>
+                            <h5><i class="fa fa-money"></i> Libro de Ventas - DTE emitidos</h5>
                         </div>
 
                         <div class="col-lg-7">
@@ -72,31 +72,85 @@
                                     <div class="table-responsive">
                                         <table class="table  table-bordered table-striped dataTables-example "  id="dataTables-example" >
                                             <thead>
+
                                             <th>Cliente</th>
                                             <th>RUT</th>
-                                            <th>N° DTE</th>
                                             <th>Tipo DTE</th>
-
+                                            <th>N° DTE</th>
                                             <th>Fecha DTE</th>
-                                            <th>Fecha Venc</th>
-                                            <th>Monto DTE</th>
-
+                                            <th>Monto Neto </th>
+                                            <th>Iva </th>
+                                            <th>Total </th>
+                                             <?php
+                                                $total_neto=0;
+                                                $total_iva=0;
+                                                $total_total=0;
+                                             ?>
                                             </thead>
                                             <tbody>
                                                 @foreach($facturas as $factura)
                                                     <tr>
                                                         <td>{{@$factura->cliente->nombre}}</td>
-                                                        <td>{{@$factura->Rut}}</td>
+                                                        <td>{{@$factura->Rut}}-{{@$factura->cliente->dv}}</td>
+                                                        <td>{{@$factura->cliente->tipoClientes->nombre}}</td>
                                                         <td>{{@$factura->NumeroDocumento}}</td>
-                                                        <td>{{@$factura->TipoFactura}}</td>
                                                         <td>{{@$factura->FechaFacturacion}}</td>
-                                                        <td>{{@$factura->FechaVencimiento}}</td>
-                                                        <td>{{@$factura->detalle->sum('Total')}}</td>
+                                                        <td>{{round( @$factura->detalle->sum('Valor'), 0, PHP_ROUND_HALF_UP)}}</td>
+                                                        <td>{{round( @$factura->detalle->sum('Valor') *0.19, 0, PHP_ROUND_HALF_UP) }}</td>
+                                                        <td>{{round( @$factura->detalle->sum('Total'), 0, PHP_ROUND_HALF_UP)}}</td>
 
 
                                                     </tr>
-                                                    @endforeach
+                                                            @if($factura->EstatusFacturacion==2)
+                                                               @if(@$factura->devoluciones->DevolucionAnulada==0)
+                                                                   <tr>
+                                                                    <td class="text-danger">{{@$factura->cliente->nombre}}</td>
+                                                                    <td class="text-danger">{{@$factura->Rut}}</td>
+                                                                       <td class="text-danger">Nota de Crédito</td>
+                                                                    <td class="text-danger">{{@$factura->devoluciones->NumeroDocumento}}</td>
+
+                                                                    <td class="text-danger">{{@$factura->create_at}}</td>
+                                                                    <td class="text-danger">{{round((round(@$factura->devoluciones->DevolucionAmount, 0, PHP_ROUND_HALF_UP)/1.19)) * -1}}</td>
+                                                                       <td class="text-danger">{{(round(@$factura->devoluciones->DevolucionAmount) - round(@$factura->devoluciones->DevolucionAmount/1.19 ))*-1 }}</td>
+                                                                    <td class="text-danger">{{round( @$factura->devoluciones->DevolucionAmount, 0, PHP_ROUND_HALF_UP) * -1}}</td>
+                                                                   </tr>
+                                                                   <?php
+                                                                   $total_neto=$total_neto-($factura->devoluciones->DevolucionAmount/1.19);
+                                                                   $total_iva=$total_iva-($factura->devoluciones->DevolucionAmount - (round($factura->devoluciones->DevolucionAmount/1.19 )));
+                                                                   $total_total=$total_total-$factura->devoluciones->DevolucionAmount;
+                                                                   ?>
+                                                                @endif
+                                                             @endif
+                                                        <?php
+                                                            $total_neto=$total_neto+$factura->detalle->sum('Valor');
+                                                            $total_iva=$total_iva+($factura->detalle->sum('Valor')*0.19);
+                                                            $total_total=$total_total+$factura->detalle->sum('Total');
+                                                          ?>
+                                                @endforeach
                                             </tbody>
+                                            <tfoot>
+                                                    <tr>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td>Total Neto</td>
+                                                        <td>Total IVA</td>
+                                                        <td>Total</td>
+                                                    </tr>
+                                                    <tr>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td>{{number_format($total_neto,0,',','.')}}</td>
+                                                    <td>{{number_format($total_iva,0,',','.')}}</td>
+                                                    <td>{{number_format($total_total,0,',','.')}}</td>
+                                                    </tr>
+                                            </tfoot>
+
 
                                         </table>
 
@@ -131,8 +185,8 @@
                         sum: 5,
                         buttons: [
 
-                            {extend: 'excel', title: 'Documentos Pagados'},
-                            {extend: 'pdf', title: 'Documentos Pagados'},
+                            {extend: 'excel', title: 'Libro de Ventas'},
+                            {extend: 'pdf', title: 'Libro de Ventas'},
 
 
                         ],

@@ -1556,9 +1556,11 @@ class facturaController extends Controller
             'fecha_inicio'=>'required|date',
             'fecha_fin'=>'required|date',
         ]);
-            $fecha_ini=\Carbon\Carbon::parse($request->fecha_incio)->format('Y-m-d');
-           $fecha_fin=\Carbon\Carbon::parse($request->fecha_fin)->format('Y-m-d');
-        $from    = Carbon::parse($request->fecha_incio)
+
+        //dd($request->fecha_inicio);
+       //     $fecha_ini=\Carbon\Carbon::parse($request->fecha_inicio)->format('Y-m-d');
+       //    $fecha_fin=\Carbon\Carbon::parse($request->fecha_fin)->format('Y-m-d');
+        $from    = Carbon::parse($request->fecha_inicio)
             ->startOfDay()        // 2018-09-29 00:00:00.000000
             ->toDateTimeString(); // 2018-09-29 00:00:00
 
@@ -1571,7 +1573,7 @@ class facturaController extends Controller
                 ->whereBetween('FechaFacturacion', [$from, $to])
                 ->orderBy('Id','Desc')->get();
 
-         dd($facturas);
+       //  dd('hola'. $from .' '. $to.' ' .$facturas);
         return view('facturacion.rpt_dte',['facturas'=>$facturas]);
     }
 
