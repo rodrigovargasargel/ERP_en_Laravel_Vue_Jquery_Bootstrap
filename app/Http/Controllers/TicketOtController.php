@@ -13,6 +13,7 @@ use App\Models\TicketOt;
 use App\Models\MotivoCorreo;
 use App\Models\TicketCierre;
 use App\Models\TicketEstado;
+use App\Models\TicketHorario;
 use App\Models\TicketOtEquipo;
 use App\Models\TicketOtDetalle;
 use App\Models\TicketAuditoria;
@@ -110,7 +111,8 @@ class TicketOtController extends Controller
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
         $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->get();
         $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
-        return view('ticket_ot.create', compact('ticket', 'estados', 'equipos', 'tecnicos', 'trabajos_ot'));
+        $horarios = TicketHorario::select('id', 'hora_desde', 'hora_hasta')->get();
+        return view('ticket_ot.create', compact('ticket', 'estados', 'equipos', 'tecnicos', 'trabajos_ot', 'horarios'));
     }
 
     /**
@@ -153,6 +155,12 @@ class TicketOtController extends Controller
                                        'estado_id' => 1,
                                        'descripcion' => $request->descripcion ]);
 
+        TicketComentario::create([  'usuarios_id' => Auth::user()->id,
+                                    'comentario' => $request->descripcion,
+                                    'fecha'     => date('Y-m-d H:i:s'),
+                                    'tickets_id' => $request->ticket_id
+                                ]);
+
         $trabajos = $this->grabarTrabajos($request, $new_ot);
 
         $equipos = $this->grabarEquipos($request, $new_ot);
@@ -162,12 +170,13 @@ class TicketOtController extends Controller
         $tokencito = false;
         $ticket = Ticket::find($request->ticket_id);
         if ($ticket->tecnico_id != $request->tecnico ) {
-            $ticket->tecnico_id = $request->tecnico;
-            $tokencito = true;
+            $ticket->tecnico_id = $request->tecnico; $tokencito = true;
         }
         if ($ticket->fecha_visita != $request->fecha_visita ) {
-            $ticket->fecha_visita = $request->fecha_visita;
-            $tokencito = true;
+            $ticket->fecha_visita = $request->fecha_visita; $tokencito = true;
+        }
+        if ($ticket->ticket_horarios_id != $request->ticket_horarios_id ) {
+            $ticket->ticket_horarios_id = $request->ticket_horarios_id; $tokencito = true;
         }
         if ($tokencito) $ticket->save();
 
@@ -226,8 +235,9 @@ class TicketOtController extends Controller
         $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->get();
         $ot_detalle = TicketOtDetalle::where('ticket_ot_id', $id)->get();
         $ot_equipos = TicketOtEquipo::where('ticket_ot_id', $id)->get();
+        $horarios = TicketHorario::select('id', 'hora_desde', 'hora_hasta')->get();
 
-        return view('ticket_ot.edit', compact('data', 'ticket', 'estados', 'equipos', 'tecnicos', 'trabajos_ot', 'ot_detalle', 'ot_equipos'));
+        return view('ticket_ot.edit', compact('data', 'ticket', 'estados', 'equipos', 'tecnicos', 'trabajos_ot', 'ot_detalle', 'ot_equipos', 'horarios'));
     }
 
     /**
@@ -246,6 +256,7 @@ class TicketOtController extends Controller
             'nombre' => 'required',
             'equipo' => 'required',
             'cantidad' => 'required',
+            'descripcion' => 'required'            
         ]);
 
         //valido que haya al menos 1 trabajo y 1 equipo
@@ -265,6 +276,14 @@ class TicketOtController extends Controller
         if (!$token1) request()->validate(['trabajos' => 'required']);
         //if (!$token2) request()->validate(['equipos_a_utilizar' => 'required']);
 
+        if ( isset($request->descripcion) && ($request->descripcion != "") && ($request->descripcion != $ot->descripcion) ) {
+            TicketComentario::create([  'usuarios_id' => Auth::user()->id,
+                                        'comentario' => $ot->descripcion,
+                                        'fecha'     => date('Y-m-d H:i:s'),
+                                        'tickets_id' => $ot->ticket_id
+                                    ]);
+        }
+
             ///****  GRABO EL NOMBRE
         $upd_ot = TicketOt::find($ot->id)->update([   'usuario_id' => Auth::user()->id,
                                                        'estado_id' => $request->estado_id,
@@ -274,12 +293,13 @@ class TicketOtController extends Controller
         $tokencito = false;
         $ticket = Ticket::find($ot->ticket_id);
         if ($ticket->tecnico_id != $request->tecnico ) {
-            $ticket->tecnico_id = $request->tecnico;
-            $tokencito = true;
+            $ticket->tecnico_id = $request->tecnico; $tokencito = true;
         }
         if ($ticket->fecha_visita != $request->fecha_visita ) {
-            $ticket->fecha_visita = $request->fecha_visita;
-            $tokencito = true;
+            $ticket->fecha_visita = $request->fecha_visita; $tokencito = true;
+        }
+        if ($ticket->ticket_horarios_id != $request->ticket_horarios_id ) {
+            $ticket->ticket_horarios_id = $request->ticket_horarios_id; $tokencito = true;
         }
         if ($tokencito) $ticket->save();
 
@@ -294,6 +314,8 @@ class TicketOtController extends Controller
                                         'tickets_id' => $ot->ticket_id
                                     ]);
         }
+
+
 
         //auditoría
         $upd_ot = TicketOt::find($ot->id);
@@ -453,7 +475,7 @@ class TicketOtController extends Controller
         $comentarios = TicketAuditoria::selectRaw("'Sistema' AS usuarios_id, comentario, created_at AS fecha")->where('tickets_id', $id)->union($comentarios)->orderBy('fecha')->get();
 
         return DataTables::of($comentarios)->editColumn('fecha', function ($t) {
-                        return @date("d-m-Y H:i", @strtotime($t->fecha));
+                        return @date("Y-m-d H:i", @strtotime($t->fecha));
                 })->editColumn('usuarios_id', function ($t) {
                     if ($t->usuarios_id != 'Sistema') {
                         return @$t->usuario->nombre;

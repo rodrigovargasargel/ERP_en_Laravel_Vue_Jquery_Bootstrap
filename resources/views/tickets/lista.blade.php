@@ -216,7 +216,7 @@
             $.ajax({
                 type:'GET',
                 dataType:'json',
-                url:`/ticket/${id}/resumen_historico`,
+                url:`{{ url('/') }}/ticket/${id}/resumen_historico`,
 
                 success:function(data){
 
