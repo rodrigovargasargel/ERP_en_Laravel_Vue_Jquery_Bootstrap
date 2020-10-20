@@ -42,13 +42,14 @@
                         <li>
                             <a href="{{ route('tickets.index') }}"><i class="glyphicon glyphicon-list-alt"> </i>Lista <span class="nav-label"></span> </a>
                         </li>
-                        <!--
+
                         <li>
                             <a href="{{ route('tickets.calendario') }}"><i class="glyphicon glyphicon-calendar"> </i>Calendario <span class="nav-label"></span> </a>
-                        </li>-->
+                        </li>
                         <li>
                             <a href="{{ url('/ots') }}"><i class="fa fa-th"> OTs</i> <span class="nav-label"></span> </a>
                         </li>
+
                     </ul>
 
             </li>
@@ -101,29 +102,24 @@
                                 <a href="{{ url('/facturacion/nota_de_venta') }}" id="toggleSpinners"><i class="glyphicon glyphicon-list-alt"> </i> Emision/Lista DTE Manual <span class="nav-label"></span> </a>
                             </li>
                             <li>
-                                <a href="{{ url('/facturacion/masiva') }}"><i class="fa fa-dollar text-info"> </i> </i><span class="nav-label text-info">DTE Automatica (Masiva)  </span> </a>
+                                <a href="{{ url('/facturacion/masiva') }}" class="text-info"><i class="fa fa-dollar text-info"> </i> DTE Automatica (Masiva) </a>
                             </li>
                         @endif
                         <li>
 
-                            <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2"><i class="fa fa-files-o text-success"> </i> <span class="nav-label text-success">Gestión de DTE Emitidos</span> </a>
+                            <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2" class="text-success"><i class="fa fa-files-o text-success"> </i> Gestión de DTE Emitidos</span> </a>
                         </li>
-                        @if (@Auth::user()->tipo_usuario !=4)
-                            <li>
-               <li>
-            <a href="{{ url('/facturacion/masiva') }}"><i class="fa fa-dollar text-info"> </i> </i><span class="nav-label text-info">Facturación Masiva  </span> </a>
-        </li>
 
+                                @if (@Auth::user()->tipo_usuario !=4 )
+                                     <li>
 
+                                        <a href="{{ url('/facturacion/deudas') }}" onclick="$('#toggleSpinners').click();"><i class="fa fa-bell"> </i>Cobranzas <span class="nav-label"></span> </a>
+                                    </li>
+                                    <li>
+                                        <a href="{{ url('/facturacion/rpt_pagos') }}"><i class="fa fa-money"> </i>Ver Pagos </a>
+                                    </li>
+                                @endif
 
-                            <li>
-
-                                <a href="{{ url('/facturacion/deudas') }}" onclick="$('#toggleSpinners').click();"><i class="fa fa-bell"> </i>Cobranzas <span class="nav-label"></span> </a>
-                            </li>
-                            <li>
-                                <a href="{{ url('/facturacion/rpt_pagos') }}"><i class="fa fa-money"> </i><span class="nav-label"> Ver Pagos </span> </a>
-                            </li>
-                        @endif
                     </ul>
 
                 @endif

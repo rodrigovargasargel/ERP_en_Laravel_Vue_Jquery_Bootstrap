@@ -8,7 +8,7 @@
                 $clienteold=$cliente_old;
             }
             else{
-                $clienteold="";
+                $clienteold="0";
             }
     use Carbon\Carbon;
     $total_saldo=0;
@@ -30,7 +30,7 @@
 
                 </li>
                 <li class="active">
-                    <strong>Documentos Emitidosss</strong>
+                    <strong>Documentos Emitidos</strong>
                 </li>
             </ol>
         </div>
@@ -157,6 +157,12 @@
                                         $estilo='text-dark';
                                     }
 
+                                    if($factura->EstatusFacturacion==3){
+                                        $estilo='text-warning';
+
+
+                                    }
+
 
                                     ?>
                                     <tr class="  {{$estilo}}">
@@ -211,17 +217,23 @@
                                              <small> <a href="{{$factura->UrlPdfBsale}}" title="ver documento" target="_blank"><i class="fa fa-file-pdf-o"></i> {{$factura->NumeroDocumento}}</a></small>
                                              @if ($factura->devoluciones != null)
                                                  @if ($factura->devoluciones->DevolucionAnulada == '1')
-                                                     |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small> NC Anulada
+                                                     |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small>
+                                                     | <a target="_blank" href="{{$factura->devoluciones->anulaciones->UrlPdfBsale}}">ND{{$factura->devoluciones->anulaciones->NumeroDocumento}}</a>
 
                                                  @else
-
-                                               |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small><small class="text-muted">-${{ number_format($factura->devoluciones->DevolucionAmount,0,',','.')}} - {{$factura->devoluciones->DevolucionAnulada}} </small>
+                                                     @if($factura->devoluciones->priceAdjustment == 1)
+                                                        |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small><small class="text-muted">-${{ number_format($factura->devoluciones->DevolucionAmount,0,',','.')}}  </small>
+                                                      @else
+                                                         |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small></small>
+                                                     @endif
                                                  @endif
+
+
                                              @endif
 
                                          </td>
                                         <td>
-                                            @if($factura->EstatusFacturacion!=2) <!--  cuando no tiene NC-->
+                                            @if($factura->EstatusFacturacion==1) <!--  cuando no tiene NC-->
                                             <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{$factura->Id}})" class="badge badge-success" > <i class="fa fa-send-o"></i></a>
 
                                                 @if($saldo >1)
@@ -231,12 +243,27 @@
 
                                                 @endif
                                             @else   <!--  cuando si tiene NC-->
-                                                @if ($saldo > 2)
 
-                                                    <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" cliente="{{$factura->Rut}}" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i> </a>
+                                                @if($factura->EstatusFacturacion==2) <!--//Cuando no tiende nd anulacion -->
+                                                    @if ($saldo > 2)
+
+                                                        <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" cliente="{{$factura->Rut}}" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i> </a>
+                                                        <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Dédito" onclick="emitir_nd({{$factura->devoluciones->Id}})"><i class="fa fa-mail-forward"> </i></a>
                                                     @else
-                                                     <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Dédito" onclick="emitir_nd({{$factura->Id}})"><i class="fa fa-mail-forward"> </i></a>
+                                                         <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Dédito" onclick="emitir_nd({{$factura->devoluciones->Id}})"><i class="fa fa-mail-forward"> </i></a>
+                                                    @endif
+                                                 @else  <!-- si estatus es 3, que tiene nd anulacion -->
+                                                <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{$factura->Id}})" class="badge badge-success" > <i class="fa fa-send-o"></i></a>
+
+                                                @if($saldo >1)
+                                                    <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i></a>
+                                                    <a href="#" class="badge badge-mint text-danger open-Modal"  id="{{$index}}"  title="Generar Nota de Crédito" data-toggle="modal" onclick="carga_nc(this)" data-target="#myModalnc" monto="{{$saldo}}" cliente="{{$factura->Rut}}" monto="{{$saldo}}" data-id="{{$factura->Id}}"><i class="fa fa-reply"> </i></a>
+                                                @else
+
                                                 @endif
+
+
+                                                 @endif
                                             @endif
 
 
@@ -360,6 +387,7 @@
                                                 <hr>
 
                                                 <div class="dropbox">
+
                                                     <input type="hidden" name="referenceDocumentId" id="referenceDocumentId" value="">
                                                     <input type="hidden" name="rut_cliente" id="rut_cliente" value=""  >
                                                     <input type="hidden" name="fid" id="fid" value=""  >
@@ -471,7 +499,9 @@
             tempArray[e.id].detalle.forEach(function(entry) {
 
                 $("#tb_nc_detalle").append('<tr><td>'+tempArray[e.id].detalle[[cont]].Concepto+'</td><td align="right">'+tempArray[e.id].detalle[[cont]].Cantidad+'</td>' +
-                    '<td align="right">'+tempArray[e.id].detalle[[cont]].Valor+'</td><td><input type="text" name="nuevo_valor[]" id="nuevo_valor'+cont+'"><input type="hidden" name="id_item[]" id="id_item'+cont+'"> </td>')
+                    '<td align="right">'+tempArray[e.id].detalle[[cont]].Valor+'</td><td><input type="text" name="nuevo_valor[]" id="nuevo_valor'+cont+'"><input type="hidden" name="id_item[]" id="id_item'+cont+'">' +
+                    '<input type="hidden" name="documentDetailIdBsale[]" id="documentDetailIdBsale'+cont+'" value="'+tempArray[e.id].detalle[[cont]].documentDetailIdBsale+'">  ' +
+                    '<input type="hidden" name="quantity[]" id="quantity'+cont+'" value="'+tempArray[e.id].detalle[[cont]].Cantidad+'"> </td>')
 
                 cont=cont+1;
             }, this);
@@ -493,6 +523,8 @@
                 swal('Error','Debes agregar un  motivo','error');
             }
             else{
+
+                swal('OK, espere un momento','Se está generando una Nota de Crédito','warning')
                 $.ajax({
 
                     url: '/facturacion/guardar_nc',
@@ -504,8 +536,18 @@
 
                     success: function (data) {
 
-                       console.log(data.response_array);
-                       swal('success','exito'+data.response_array,'success');
+                       console.log(data.response_array.status);
+                        if(data.response_array.status ==1)
+                        {
+                            console.log('nc return:' +data.nc_documento)
+                            swal('success','exito'+data.response_array.Message,'success');
+                            window.location.href = "{{ url('facturacion/lista_filtro2/'.$clienteold) }}";
+                        }
+                        else{
+                            console.log(data.response_array.Message);
+                            swal('error',data.response_array.Message,'error');
+                        }
+
 
                     },
                     error: function (data) {
@@ -716,7 +758,7 @@
         function emitir_nd(id){
 
             var rvid=id;
-
+                console.log('devolucionId: '+rvid);
             swal({
                     title: "¿Emitir Nota Débito?",
                     text: "Se hará un documento en SII",
@@ -729,6 +771,40 @@
                     closeOnCancel: false },
                 function (isConfirm) {
                     if (isConfirm) {
+
+                        swal('OK, espere un momento','Se está generando una Nota de Débito','warning')
+                        $.ajax({
+
+                            url: '/facturacion/guardar_nd/'+rvid,
+                            type: "GET",
+                            dataType: "JSON",
+
+                            processData: false,
+                            contentType: false,
+
+                            success: function (data) {
+
+                                console.log(data.response_array.status);
+                                if(data.response_array.status ==1)
+                                {
+                                    console.log('nc return:' +data.response_array.Message)
+                                    swal('success',data.response_array.Message,'success');
+                                    window.location.href = "{{ url('facturacion/lista_filtro2/'.$clienteold) }}";
+                                }
+                                else{
+                                    console.log(data.response_array.Message);
+                                    swal('error',data.response_array.Message,'error');
+                                }
+
+
+                            },
+                            error: function (data) {
+                                //console.log(data)
+                                swal("Ups!", "Hubo problema lógico con base de datos!", "error");
+
+
+                            }
+                        })
 
 
                     } else {
