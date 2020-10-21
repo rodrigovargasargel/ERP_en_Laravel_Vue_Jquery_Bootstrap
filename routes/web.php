@@ -142,6 +142,8 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/nuevo_tipo_producto/{id}', 'productoController@nuevo_tipo_producto')->name('nuevo_tipo_producto');
         Route::get('/nueva_marca_producto/{id}', 'productoController@nueva_marca_producto')->name('nueva_marca_producto');
         Route::get('/nuevo_modelo_producto/{id}/{nombre}', 'productoController@nuevo_modelo_producto')->name('nuevo_modelo_producto');
+        Route::get('/mantenedores/productos_stock_critico/{id}/{valor}', 'productoController@stock_critico')->name('mantenedores/productos_stock_critico');
+
 
         Route::get('/mantenedores/marcas', 'mantenedor_marcaController@show')->name('mantenedores/marcas');
         Route::get('/mantenedores/marcas_nuevo', 'mantenedor_marcaController@nuevo')->name('mantenedores/marcas_nuevo');

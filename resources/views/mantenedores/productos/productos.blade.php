@@ -48,6 +48,7 @@
                                     <th>Descripcion</th>
                                     <th>Unico</th>
                                     <th>Proveedor</th>
+                                    <th>Stock Crítico</th>
                                     <th>Foto /Ficha</th>
                                     <th>Accion(s)</th>
                                 </tr>
@@ -85,6 +86,11 @@
                                         </td>
                                         <td><small>
                                             {{$producto->proveedor->nombre}}
+                                            </small>
+                                        </td>
+                                        <td><small>
+                                                <input type="number" name="{{$producto->id}}" id="{{$producto->id}}"  value="{{$producto->stock_critico}}"  onblur="guarda_stock_critico(this)" style="width:50px;height:15px"  >
+                                                <div id="div{{$producto->id}}"></div>
                                             </small>
                                         </td>
                                         <td>
@@ -238,6 +244,44 @@
             });
 
         });
+
+        function guarda_stock_critico(e){
+            //alert(e.value);
+
+            var id_producto=e.id;
+            var valor=e.value;
+            if ((valor != "")&&(valor!=null)){
+                $('#div'+id_producto).html('Guardando..');
+                $.ajax({
+
+                    url: '/mantenedores/productos_stock_critico/'+id_producto+'/'+valor,
+                    type: "GET",
+
+                    processData: false,
+                    contentType: false,
+                    dataType: 'json',
+                    success: function (data) {
+                       console.log(data.Success);
+                       // $('#form_archivos').trigger("reset");
+                      //  swal("OK", "Registro Guardado", "success");
+                        if (data.Success===true)
+                        $('#div'+id_producto).html('OK');
+                        else
+                            $('#div'+id_producto).html('Err');
+                      //  location.reload();
+
+                    },
+                    error: function (data) {
+
+                        swal("ERROR", "NO se guardo stock critico!", "error");
+                        $('#div'+id_producto).html('Error');
+
+                    }
+                })
+            }
+           /**/
+
+        }
 
         $('.del').click(function () { //RV Dice: SWAL para eliminar informes
 
