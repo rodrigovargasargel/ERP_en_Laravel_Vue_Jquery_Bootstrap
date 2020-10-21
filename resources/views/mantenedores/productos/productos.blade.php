@@ -89,7 +89,7 @@
                                             </small>
                                         </td>
                                         <td><small>
-                                                <input type="number" name="{{$producto->id}}" id="{{$producto->id}}"  value="{{$producto->stock_critico}}"  onblur="guarda_stock_critico(this)" style="width:50px;height:15px"  >
+                                                <input type="number" name="{{$producto->id}}" id="{{$producto->id}}"  value="{{$producto->stock_critico}}"  onblur="guarda_stock_critico(this)" style="width:50px;height:20px"  >
                                                 <div id="div{{$producto->id}}"></div>
                                             </small>
                                         </td>
