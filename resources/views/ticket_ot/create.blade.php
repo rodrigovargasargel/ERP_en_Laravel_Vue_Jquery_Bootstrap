@@ -38,7 +38,11 @@
 				<p> {{ $ticket->id }} </p>
 				<input type="hidden" name="ticket_id" value="{{$ticket->id }}"/>
 			</div>
-			<div class="col-xs-8 col-sm-4 col-md-4">
+			<div class="col-xs-4 col-sm-2 col-md-2">
+				<strong> Tipo de Ticket:</strong>
+				<p> {{ @$ticket->ticket_tipo->nombre }} </p>
+			</div>
+			<div class="col-xs-4 col-sm-2 col-md-2">
 				<strong> Estación:</strong>
 				<p> {{ @$ticket->servicios->estaciones->nombre }} </p>
 			</div>
@@ -53,19 +57,33 @@
 		</div>
 		<hr>
 		<div class="row">
-			<div class="col-xs-6 col-sm-2 col-md-2">
-				<strong> Tipo de Ticket:</strong>
-				<p> {{ @$ticket->ticket_tipo->nombre }} </p>
-			</div>
-			<div class="col-xs-6 col-sm-3 col-md-3">
+			
+			<div class="col-xs-5 col-sm-2 col-md-2">
 				<strong> Area:</strong>
 				<p> {{ @$ticket->ticket_area->nombre}} </p>
 			</div>
-			<div class="col-xs-5 col-sm-3 col-md-3">
+			
+			<div class="col-xs-7 col-sm-3 col-md-3">
 				<strong> * Fecha Visita:</strong>
 				<div class="form-group ">
 					<input type="date" name="fecha_visita" class="form-control" value="{{ $ticket->fecha_visita }}">
 				</div>
+			</div>
+			<div class="col-xs-5 col-sm-3 col-md-3">
+				<strong> * Horario:</strong>
+				<select name="ticket_horarios_id" class="form-control ticket_horarios_id">
+	                @foreach($horarios as $fila )
+	                    <option value="{{$fila->id}}" 
+	                    	@if (collect(old('ticket_horarios_id'))->contains($fila->id))
+	                    		selected
+	                    	@else
+	                    		{{ @$ticket->ticket_horarios_id == $fila->id ? 'selected' : '' }} 
+	                    	@endif
+	                    > 
+	                    	{{ @date("H:i", @strtotime($fila->hora_desde)) }} - {{ @date("H:i", @strtotime($fila->hora_hasta)) }} 
+	                    </option>
+	                @endforeach
+	            </select>
 			</div>
 			<div class="col-xs-7 col-sm-4 col-md-4">
 				<strong> * Técnico:</strong>

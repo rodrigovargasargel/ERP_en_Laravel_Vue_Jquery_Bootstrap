@@ -8,7 +8,7 @@ use App\User;
 class TicketComentario extends Model
 {
     protected $table = 'comentarios_tickets';
-    protected $fillable = ['comentario','tickets_id','usuarios_id'];
+    protected $fillable = ['comentario', 'fecha', 'tickets_id', 'usuarios_id'];
 
     public function ticket()
     {

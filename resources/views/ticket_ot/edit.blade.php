@@ -39,7 +39,11 @@
 				<p> {{ $ticket->id }} </p>
 				<input type="hidden" name="ticket_id" value="{{$ticket->id }}"/>
 			</div>
-			<div class="col-xs-8 col-sm-3 col-md-3">
+			<div class="col-xs-4 col-sm-2 col-md-2">
+				<strong> Tipo de Ticket:</strong>
+				<p> {{ @$ticket->ticket_tipo->nombre }} </p>
+			</div>
+			<div class="col-xs-4 col-sm-2 col-md-2">
 				<strong> Estación:</strong>
 				<p> {{ @$ticket->servicios->estaciones->nombre }} </p>
 			</div>
@@ -47,31 +51,53 @@
 				<strong> Servicio:</strong>
 				<p> {{ @$ticket->servicios->Codigo }} </p>
 			</div>
-			<div class="col-xs-8 col-sm-5 col-md-5">
+			<div class="col-xs-8 col-sm-5 col-md-4">
 				<strong> Cliente:</strong>
 				<p> {{ @$ticket->clientes->nombre}} </p>
 			</div>
 		</div>
 		<div class="row">
-			<div class="col-xs-6 col-sm-2 col-md-2">
-				<strong> Tipo de Ticket:</strong>
-				<p> {{ @$ticket->ticket_tipo->nombre }} </p>
-			</div>
-			<div class="col-xs-6 col-sm-3 col-md-3">
+			
+			<div class="col-xs-4 col-sm-2 col-md-2">
 				<strong> Area:</strong>
 				<p> {{ @$ticket->ticket_area->nombre}} </p>
 			</div>
-			<div class="col-xs-5 col-sm-2 col-md-2">
+			<div class="col-xs-4 col-sm-2 col-md-2">
 				<strong> * Fecha Visita:</strong>
 				<div class="form-group ">
-					<input type="date" name="fecha_visita" class="form-control" value="{{ $ticket->fecha_visita }}">
+					<input type="date" name="fecha_visita" class="form-control" value="{{ (old('fecha_visita') != null) ? old('fecha_visita') : $ticket->fecha_visita }}">
 				</div>
 			</div>
+			<div class="col-xs-4 col-sm-3 col-md-3">
+				<strong> * Horario:</strong>
+				<select name="ticket_horarios_id" class="form-control ticket_horarios_id">
+	                @foreach($horarios as $fila )
+	                    <option value="{{$fila->id}}" 
+	                    	@if (collect(old('ticket_horarios_id'))->contains($fila->id))
+	                    		selected
+	                    	@else
+	                    		{{ @$ticket->ticket_horarios_id == $fila->id ? 'selected' : '' }} 
+	                    	@endif
+	                    > 
+	                    	{{ @date("H:i", @strtotime($fila->hora_desde)) }} - {{ @date("H:i", @strtotime($fila->hora_hasta)) }} 
+	                    </option>
+	                @endforeach
+	            </select>
+			</div>
+
 			<div class="col-xs-7 col-sm-3 col-md-3">
 				<strong> * Técnico:</strong>
 				<select name="tecnico" class="form-control tecnico_id">
 	                @foreach($tecnicos as $fila )
-	                    <option value="{{$fila->id}}" {{ ($ticket->tecnico_id == $fila->id) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
+	                    <option value="{{$fila->id}}" 
+	                    	@if (collect(old('tecnico'))->contains($fila->id))
+	                    		selected
+	                    	@else
+	                    		{{ ($ticket->tecnico_id == $fila->id ) ? 'selected' : '' }} 
+	                    	@endif
+	                    > 
+	                    	{{ $fila->nombre }} 
+	                    </option>
 	                @endforeach
 	            </select>
 			</div>
@@ -80,7 +106,16 @@
 				<select name="estado_id" class="form-control estado_id">
 	                @foreach($estados as $fila )
 	                	@if ((($fila->id != 9) && ($data->estado_id != 9)) || (($fila->id == 9) && ($data->estado_id == 9)))
-	                    	<option value="{{$fila->id}}" {{ ($data->estado_id == $fila->id) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
+	                    	<option value="{{$fila->id}}" 
+	                    		@if (collect(old('estado_id'))->contains($fila->id))
+		                    		selected
+		                    	@else
+		                    		{{ ($data->estado_id == $fila->id) ? 'selected' : '' }}
+		                    	@endif
+	                    		
+	                    	> 
+	                    		{{ $fila->nombre }} 
+	                    	</option>
 	                    @endif
 	                @endforeach
 	            </select>
