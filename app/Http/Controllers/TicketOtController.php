@@ -150,9 +150,17 @@ class TicketOtController extends Controller
         //if (!$token2) request()->validate(['equipos_a_utilizar' => 'required']);
 
             ///****  GRABO EL NOMBRE
+        $estado = 1;
+        if (isset($request->tecnico) && ($request->tecnico != null)){
+            $estado = 2;
+            if (isset($request->fecha_visita)){
+                $estado = 3;
+            }
+        }
+
         $new_ot = TicketOt::create([   'ticket_id' => $request->ticket_id,
                                        'usuario_id' => Auth::user()->id,
-                                       'estado_id' => 1,
+                                       'estado_id' => $estado,
                                        'descripcion' => $request->descripcion ]);
 
         TicketComentario::create([  'usuarios_id' => Auth::user()->id,
@@ -169,6 +177,9 @@ class TicketOtController extends Controller
         //reviso si hay q actualizar el ticket
         $tokencito = false;
         $ticket = Ticket::find($request->ticket_id);
+        if ($ticket->estado_id < $estado) {
+            $ticket->estado_id = $estado; $tokencito = true;
+        }        
         if ($ticket->tecnico_id != $request->tecnico ) {
             $ticket->tecnico_id = $request->tecnico; $tokencito = true;
         }
@@ -263,14 +274,14 @@ class TicketOtController extends Controller
         $token1 = false;
         foreach ($request->nombre as $value) {    ///****  VALIDO QUE HAYAN TRABAJOS
             if (($value != null) && (trim($value) != "")) {
-                 $token1 = true;
+                $token1 = true;
             }
         }
         $token2 = false;
         for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
             if (($request->equipo[$i] != null) && (trim($request->equipo[$i] ) != "") && 
                ($request->cantidad[$i] != null) && (trim($request->cantidad[$i] ) != "")) {
-                 $token2 = true;
+                $token2 = true;
             }
         }                           ///****  SI NO HAY ALGUNO DEVUELVO ERRORES
         if (!$token1) request()->validate(['trabajos' => 'required']);
@@ -285,13 +296,27 @@ class TicketOtController extends Controller
         }
 
             ///****  GRABO EL NOMBRE
+        $estado = 1; // si tiene técnico y fecha reviso que se actualice el estado
+        if (isset($request->tecnico) && ($request->tecnico != null)){
+            $estado = 2;
+            if (isset($request->fecha_visita)){
+                $estado = 3;
+            }
+        }
+        if  ($request->estado_id > $estado)  {
+            $estado = $request->estado_id;
+        }
         $upd_ot = TicketOt::find($ot->id)->update([   'usuario_id' => Auth::user()->id,
-                                                       'estado_id' => $request->estado_id,
-                                                       'descripcion' => $request->descripcion ]);
+                                                       'estado_id' => $estado,
+                                                       'descripcion' => $request->descripcion 
+                                                   ]);
 
         //reviso si hay q actualizar el ticket
         $tokencito = false;
         $ticket = Ticket::find($ot->ticket_id);
+        if ($ticket->estado_id < $estado) {
+            $ticket->estado_id = $estado; $tokencito = true;
+        }
         if ($ticket->tecnico_id != $request->tecnico ) {
             $ticket->tecnico_id = $request->tecnico; $tokencito = true;
         }
@@ -309,7 +334,7 @@ class TicketOtController extends Controller
 
         if (isset($request->comentario) &&  ($request->comentario != "") ) {
             TicketComentario::create([  'usuarios_id' => Auth::user()->id,
-                                        'comentario' => $request->equipo[$i],
+                                        'comentario' => $request->comentario,
                                         'fecha'     => date('Y-m-d H:i:s'),
                                         'tickets_id' => $ot->ticket_id
                                     ]);

@@ -215,12 +215,12 @@
 						</div>
 						<div class="col-xs-2 col-sm-3 col-md-3">
 							<div class="form-group sin-bottom">
-								<input type="text" name="cantidad[{{ $x }}]" value="{{ $value->cantidad }}" class="form-control" placeholder="00">
+								<input type="text" id="cantidad_{{ $x }}" name="cantidad[{{ $x }}]" value="{{ $value->cantidad }}" class="form-control" placeholder="1" title="Debe ingresar cantidad de equipos, si deja vacío se eliminará la fila">
 							</div>
 						</div>
 						<div class="col-xs-2 col-sm-2 col-md-1">
 						@if ( ( $x + 1 ) >= $filas_visibles )
-							<div class="btn btn-success mas2" id="mas_{{$x}}" fila="{{$x}}">
+							<div class="btn btn-success btn-sm mas2" id="mas_{{$x}}" fila="{{$x}}">
 								+
 							</div>
 						@endif
@@ -244,11 +244,11 @@
 						</div>
 						<div class="col-xs-2 col-sm-3 col-md-3">
 							<div class="form-group sin-bottom">
-								<input type="text" name="cantidad[{{ $i }}]" value="{{ old('cantidad.'.$i) }}" class="form-control" placeholder="00">
+								<input type="text" id="cantidad_{{ $i }}" name="cantidad[{{ $i }}]" value="{{ old('cantidad.'.$i) }}" class="form-control" placeholder="00">
 							</div>
 						</div>
 						<div class="col-xs-2 col-sm-2 col-md-1">
-							<div class="btn btn-success mas2" id="mas_{{$i}}" fila="{{$i}}">
+							<div class="btn btn-success btn-sm mas2" id="mas_{{$i}}" fila="{{$i}}">
 								+
 							</div>
 						</div>
@@ -324,6 +324,7 @@
 	    		let campo2 = document.getElementById('filita_'+sigue);
 	    		let campo3 = document.getElementById('mas_'+sigue);
 	    		$(this).removeClass("show").addClass("hidden");
+	    		$('#cantidad_'+sigue).val("1");
 	    		campo2.classList.remove("hidden");
 		    	campo2.classList.add("show");
 		    	console.log(sigue);
