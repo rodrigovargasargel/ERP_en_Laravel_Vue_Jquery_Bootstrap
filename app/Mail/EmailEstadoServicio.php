@@ -7,6 +7,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Support\Facades\Auth;
 
 class EmailEstadoServicio extends Mailable
 {
@@ -18,6 +19,7 @@ class EmailEstadoServicio extends Mailable
      * @return void
      */
 
+    public $usuario;
     public $servicio;
     public $tipo;
     public $arr_titulo = array( 
@@ -28,6 +30,7 @@ class EmailEstadoServicio extends Mailable
     {
         $this->servicio = $servicio;
         $this->tipo = $tipo;
+        $this->usuario = Auth::user()->nombre;
     }
 
     /**
@@ -42,7 +45,8 @@ class EmailEstadoServicio extends Mailable
         ->with([
             'servicio' => $this->servicio,
             'tipo' => $this->tipo,
-            'titulo' => $this->arr_titulo[$this->tipo]
+            'titulo' => $this->arr_titulo[$this->tipo],
+            'usuario' => $this->usuario
         ]);
     }
 }

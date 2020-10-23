@@ -204,8 +204,8 @@ class ServicioController extends Controller
             }
         }
 
-        $logg = LogEvento::create(['tabla'=>'servicios',                'id_tabla'=>$servicios_id,
-                                    'usuarios_id'=>Auth::user()->id,    'tipo_evento'=>'crea servicio',
+        $logg = LogEvento::create(['tabla'=>'servicios', 'id_tabla'=>$servicios_id,
+                                    'usuarios_id'=>Auth::user()->id, 'tipo_evento'=>'crea servicio',
                                     'detalle'=>$model->Codigo]);
 
         switch ($request->IdServicio) {
@@ -429,8 +429,8 @@ class ServicioController extends Controller
 
             if ($old_estado != $servicio->EstatusServicio) {
                 $nuevo_estado = EstadoServicio::find($servicio->EstatusServicio);
-                $logg = LogEvento::create(['tabla'=>'servicios',                'id_tabla'=>$servicio->Id,
-                                            'usuarios_id'=>Auth::user()->id,    'tipo_evento'=>'modifica servicio',
+                $logg = LogEvento::create(['tabla'=>'servicios', 'id_tabla'=>$servicio->Id,
+                                            'usuarios_id'=>Auth::user()->id, 'tipo_evento'=>'modifica servicio',
                                             'detalle'=>" Código Servicio: ".$servicio->Codigo." estado previo = ".$estado_previo." nuevo estado = ". @$nuevo_estado->nombre]);
 
 
@@ -520,6 +520,11 @@ class ServicioController extends Controller
                     $model->Plan       = $el_plan->nombre;
                     $model->IdOrigen = 0; $model->IdProducto = 0; $model->TipoDestino = 0;
                     $model->save();
+                    $logg = LogEvento::create([ 'tabla'=>'servicios', 
+                                                'id_tabla'=>$model->IdServicio,
+                                                'usuarios_id'=>Auth::user()->id,    
+                                                'tipo_evento'=>'modifica servicio',
+                                                'detalle'=>'Plan:'.$el_plan->nombre.' velocidad:'.$el_plan->velocidad_subida."x".$el_plan->velocidad_bajada ]);
                 }
 
             } elseif ($servicio->IdServicio == 3) {
