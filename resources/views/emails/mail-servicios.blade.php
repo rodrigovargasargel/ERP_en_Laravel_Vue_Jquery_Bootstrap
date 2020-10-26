@@ -109,6 +109,7 @@
     <h4 class="sub-titulo">Comentario: <span class="parrafo">{{ $servicio->Comentario }}</span></h4>
   @endif
 
+  <h5 class="sub-titulo">( Usuario: <span class="parrafo">{{$usuario}}</span>)</h5>
 </div>
   <div class="footer">
     E-mail generado de forma automática por el sistema Teledata ERP.
