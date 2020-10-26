@@ -102,20 +102,31 @@
                                             $totalpesos=$valorpesos+($valorpesos*0.19)
                                                     ?>
                                            <tr>
-                                               <td>{{@$cliente->nombre}} - {{$index}}</td>
+                                               <td>{{@$cliente->nombre}} </td>
                                                <td>{{@$cliente->ultima_factura->create_at}}</td>
-                                               <td><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a> </td>
+                                               @if(isset($cliente->ultima_factura->UrlPdfBsale ))
+                                                    <td><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a> </td>
+                                               @else
+                                                   <td></td>
+                                               @endif
                                                <td>{{@$cliente->servicios->count()}}</td>
                                                <td> @foreach(@$cliente->servicios as $index2=>$servicio)
-                                                       <?php echo $servicio->Codigo . " | ".$servicio->tipo_facturas->codigo." | ".$servicio->Valor."UF | ".$servicio->estado_servicios->nombre. "</br>";
+                                                       <?php echo $servicio->estado_servicios->nombre. " | ". $servicio->tipo_servicios->servicio . " ".$servicio->Conexion. " ".$servicio->Descripcion . " " . $servicio->Direccion. " ".$servicio->Referencia .    "</br>";
                                                        ?>
                                                    @endforeach</td>
                                                <td>{{$servicio->tipo_facturas->codigo}}</td>
-                                               <td>{{@$cliente->servicios->sum('Valor')}}</td>
+                                               <td>{{@$cliente->servicios->sum('Valor')}}  UF</td>
                                                <td>{{round( $totalpesos, 0, PHP_ROUND_HALF_UP)}}</td>
                                                <?php
-                                               $date = Carbon::parse($cliente->ultima_factura->create_at);
-                                               $mes_facturacion= $date->format('F'); // July
+                                                   if(isset($cliente->ultima_factura->create_at))
+                                                       {
+                                                       $date = Carbon::parse($cliente->ultima_factura->create_at);
+                                                       $mes_facturacion= $date->format('F'); // July
+                                                       }
+                                                       else{
+                                                           $mes_facturacion="0";
+                                                       }
+
                                                ?>
                                                @if ($mes_facturacion==$mes_actual)
                                                    <td><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a></td>

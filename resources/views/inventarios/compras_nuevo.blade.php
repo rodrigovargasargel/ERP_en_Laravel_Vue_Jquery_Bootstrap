@@ -65,6 +65,23 @@
                                                                     <input type="number" name="num_doc" id="num_doc" class="form-control" value="{{old('num_doc')}}">
                                                                 </div>
 
+                                                        <div class="form-group">
+                                                            <label >RUT Proveedor </label>
+                                                            <div class="input-group">
+                                                                <select name="proveedor" class="form-control">
+                                                                    <option value="">-RUT-</option>
+                                                                    @foreach($proveedores as $proveedor )
+                                                                        <option value="{{$proveedor->id}}" {{ old('proveedor') == $proveedor->id ? 'selected' : '' }}>{{$proveedor->nombre}}</option>
+                                                                    @endforeach
+                                                                </select>
+                                                                <span class="input-group-btn">
+                                                                                <!--<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">
+                                                                                <i class="fa fa-plus"></i>
+                                                                                </button>-->
+                                                                    </span>
+                                                            </div>
+
+                                                        </div>
                                                                 <div class="form-group">
                                                                     <label>Fecha Emision o Fecha de Compra</label>
                                                                     <input type="date" name="fecha_emision" id="fecha_emision" class="form-control" value="{{old('fecha_emision')}}">
@@ -85,26 +102,10 @@
 
                                                     <div class="col-lg-6">
 
-                                                            <div class="form-group">
-                                                                <label >Proveedor </label>
-                                                                <div class="input-group">
-                                                                    <select name="proveedor" class="form-control">
-                                                                        <option value="">-Seleccione-</option>
-                                                                        @foreach($proveedores as $proveedor )
-                                                                            <option value="{{$proveedor->id}}" {{ old('proveedor') == $proveedor->id ? 'selected' : '' }}>{{$proveedor->nombre}}</option>
-                                                                        @endforeach
-                                                                    </select>
-                                                                    <span class="input-group-btn">
-                                                                                <!--<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">
-                                                                                <i class="fa fa-plus"></i>
-                                                                                </button>-->
-                                                                    </span>
-                                                                </div>
 
-                                                            </div>
 
                                                             <div class="form-group">
-                                                                <label >Centro de Costo</label>
+                                                                <label >Cuenta Contable</label>
                                                                 <div class="input-group">
                                                                     <select name="costo" id="costo" class="form-control">
                                                                         <option value="">-Seleccione-</option>
