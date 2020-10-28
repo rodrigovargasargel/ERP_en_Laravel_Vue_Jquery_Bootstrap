@@ -76,6 +76,7 @@
 
                                     </div>
                                 </div>
+
                                 <div class="col-lg-4 hidden" id="tipo">
                                     <div class="form-group">
                                         <label for="">Tipo</label>
@@ -90,7 +91,25 @@
                                 </div>
                                 
                             </div>
+                            <div class="row">
+                                <div class="col-lg-4" id="div_nombre_solicitante">
+                                    <div class="form-group">
+                                        <label for="">Nombre Solicitante</label>
+                                        <input type="text" name="nombre_solicitante" id="nombre_solicitante" class="form-control">
 
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-4" id="div_nombre_solicitante">
+                                    <div class="form-group">
+                                        <label for="">Contacto Solicitante (Mail/Telefono)</label>
+                                        <input type="text" name="contacto_solicitante" id="contacto_solicitante" class="form-control">
+
+                                    </div>
+                                </div>
+                            </div>
                             <div class="row">
                                 <div class="col-lg-4">
                                     <div class="form-group">
@@ -108,7 +127,7 @@
 
                             <div class="row">
 
-                                <div class="col-lg-4">
+                                <div class="col-lg-4 hidden">
                                     <div class="form-group">
                                         
 
@@ -308,7 +327,7 @@
                                 $("#select_servicios").empty();
                                 for(var i=0; i<data.servicios.length; i++){
                                 // console.log('servicios2: '+data.servicios);
-                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'>"+data.servicios[i].Codigo+"</option>")
+                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].mantenedor_servicios.servicio +" "+data.servicios[i].Descripcion+" "+data.servicios[i].Conexion+"</option>")
                                 }
 
                                 $("#select_servicios option[value='"+servicios_id+"']").prop('selected', true);
@@ -337,6 +356,7 @@
                                 $('#tecnico').removeClass('hidden');
                                 $('#estacion').removeClass('hidden');
                             }
+
                         }else{
                             $("#nivel_id option[value='1']").prop('selected', true);
                             $( "#fecha" ).addClass( "hidden" );
@@ -345,6 +365,10 @@
                             $('#tipo').addClass('hidden');
                             $('#tecnico').addClass('hidden');
                             $('#estacion').addClass('hidden');
+                        }
+
+                        if(id==2){
+                            $("#nivel_id option[value='2']").prop('selected', true);
                         }
                     })
 
@@ -424,7 +448,7 @@
                                 $("#select_servicios").empty();
                                 for(var i=0; i<data.servicios.length; i++){
                                 // console.log('servicios2: '+data.servicios);
-                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'>"+data.servicios[i].Codigo+"</option>")
+                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].mantenedor_servicios.servicio +" "+data.servicios[i].Descripcion+" "+data.servicios[i].Conexion+""+data.servicios[i].Direccion+"</option>")
                                 }
 
                             },

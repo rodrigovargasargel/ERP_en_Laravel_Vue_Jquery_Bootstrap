@@ -1064,12 +1064,18 @@ class facturaController extends Controller
                               $Factura["espacios"]=$espacios;
                               $Factura["espacios2"]=$espacios2;
                               $usermail=Auth::user()->email;
-                              $cc="varas.argel@gmail.com";
+
+                                  if (($usermail=="")||($usermail==null))
+                                      $correo_destino2='teledatadte@teledata.cl';
+                                  else
+                                      $correo_destino2=$usermail;
+
+                              $cc="fpezzuto@teledata.cl";
                               $Factura["nombreusuario"]=Auth::user()->nombre;
                               $Factura["NumeroDocumento"]=$NumeroDocumento;
                               $Factura["UrlPdfBsale"]=$UrlPdf;
 
-                              Mail::to("rvargas@teledata.cl")->cc($cc)->bcc($usermail)->send(new envia_nc($Factura));
+                              Mail::to("rvargas@teledata.cl")->cc($cc)->bcc($correo_destino2)->send(new envia_nc($Factura));
 
 
 

@@ -94,7 +94,7 @@
 	            </select>
 			</div>
 			<div class="col-xs-12 col-sm-12 col-md-12">
-				<strong> Observaciones:</strong>
+				<strong> Datos de Contacto (Nombre, teléfono, direccion):</strong>
 				<div class="form-group ">
 					<input type="text" name="descripcion" class="form-control" value="{{ old('descripcion') }}">
 				</div>

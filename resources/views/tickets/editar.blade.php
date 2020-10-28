@@ -242,7 +242,7 @@
                                 <div class="col-lg-12">
                                     <div class="form-group">
                                         <label for="">Comentario</label>
-                                        <textarea name="comentario" value="" id="" cols="30" rows="5" class="form-control"></textarea>
+                                        <textarea name="comentario" value="{{old('comentario')}}" id="" cols="30" rows="5" class="form-control"></textarea>
                                     </div>
                                 </div>
                             </div>
@@ -310,7 +310,7 @@
                                 $("#select_servicios").empty();
                                 for(var i=0; i<data.servicios.length; i++){
                                 // console.log('servicios2: '+data.servicios);
-                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'>"+data.servicios[i].Codigo+"</option>")
+                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].mantenedor_servicios.servicio +" "+data.servicios[i].Descripcion+" "+data.servicios[i].Conexion+"</option>")
                                 }
 
                                 $("#select_servicios option[value='"+servicios_id+"']").prop('selected', true);

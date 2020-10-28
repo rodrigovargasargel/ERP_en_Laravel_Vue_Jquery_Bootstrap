@@ -36,7 +36,7 @@ class TicketController extends Controller
      */
     public function index()
     {
-        $tickets = Ticket::with(['ticket_origen'])->orderby('id','desc')->get();
+        $tickets = Ticket::with(['ticket_origen'])->with('usuario')->orderby('id','desc')->get();
         return view('tickets.lista',['tickets'=>$tickets]);
 
     }
@@ -133,7 +133,7 @@ class TicketController extends Controller
             $msge_email = 'Ticket Creado Correctamente';
             if ( isset($emilios->correo_usuarios) && $this->enviar_email ) { // siempre se envia email && isset($ticket->nivel_id) && (($ticket->nivel_id) > 1 ) && isset($ticket->tecnico_id)){
                 $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
-                $cc = 'teledatadte@teledata.cl';
+                $cc = 'varas.argel@gmail.com';
                 if (strlen($user_crea->email) > 5 ) {
                     $cc = $user_crea->email;
                 }
@@ -146,7 +146,8 @@ class TicketController extends Controller
                 }
             }
 
-            return redirect()->back()->withInput(array('msg' => $msge_email));
+
+            return redirect()->route('tickets.index')->withInput(array('msg' => $msge_email));
         } catch (\Throwable $th) {
             return redirect()->back()->withErrors($th->getMessage())->withInput();
         }
@@ -247,7 +248,7 @@ class TicketController extends Controller
             $modificaciones = " ";
             if($ticket->origen_id != $inputs['origen_id']){
                 $ticket->origen_id = $inputs['origen_id'];
-                $modificaciones.= ", origen";
+                $modificaciones.= ", origen ";
             }
             if($ticket->tipo_id != $inputs['tipo_id']){
                 $ticket->tipo_id = $inputs['tipo_id'];
@@ -259,7 +260,7 @@ class TicketController extends Controller
             }
             if($ticket->area_id != $inputs['area_id']){
                 $ticket->area_id = $inputs['area_id'];
-                $modificaciones.= ", area";
+                $modificaciones.= ", area a " .  $inputs['area_id'];
             }
             if($ticket->cliente_id != $inputs['cliente_id']){
                 $ticket->cliente_id = $inputs['cliente_id'];
@@ -287,9 +288,9 @@ class TicketController extends Controller
                 $ticket->fecha_visita = $inputs['fecha_visita'];
                 $modificaciones.= ", fecha visita";
             }
-            if($ticket->hora_visita != $inputs['hora_visita']){
-                $ticket->hora_visita = $inputs['hora_visita'];
-                $modificaciones.= ", hora visita";
+            if($ticket->ticket_horarios_id != $inputs['ticket_horarios_id']){
+                $ticket->ticket_horarios_id = $inputs['ticket_horarios_id'];
+                $modificaciones.= ", hora visita ";
             }
             if($ticket->estado_id != $inputs['estado_id']){
                 $ticket->estado_id = $inputs['estado_id'];

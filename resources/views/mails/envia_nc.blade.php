@@ -314,9 +314,9 @@
                                 <tr>
                                     <td>
                                         <p>Estimado Usuario  {{@$email_content->nombreusuario}}</p>
-                                        La Nota de Crédito # {{@$email_content->NumeroDocumento}} {{@$email_content->Cliente->nombre}}se generó con éxito y ha sido adjuntada en este correo.
+                                        La Nota de Crédito # {{@$email_content->NumeroDocumento}} {{@$email_content->Cliente->nombre}} se generó con éxito y ha sido adjuntada en este correo.
                                         <br><br>
-                                        Puede visualizar o descargar el documento haciendo click en el boton DESCARGUE EL DOCUMENTO AQUÍ<br>
+                                        Puede visualizar o descargar el documento haciendo click en el siguiente enlace:<br>
                                         <br>
                                         <a href="{{@$email_content->UrlPdfBsale}}" class='btn btn-primary btn-lg' role='button'>DESCARGUE EL DOCUMENTO AQUÍ</a>
                                         </b><br><br>

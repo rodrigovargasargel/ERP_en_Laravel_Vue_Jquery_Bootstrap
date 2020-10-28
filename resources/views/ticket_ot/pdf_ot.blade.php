@@ -70,7 +70,7 @@
 					<td class="borde-abajo"> {{ @$data->tickets->servicios->estaciones->nombre}} </td>
 				</tr>
 				<tr>
-					<th class="text-right" > Observaciones : </th>
+					<th class="text-right" > Información de Contacto  : </th>
 					<td class="borde-abajo" colspan="3"> {{ @$data->descripcion }} </td>
 				</tr>
 			</thead>
