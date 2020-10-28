@@ -24,6 +24,13 @@
                 <a href="{{ url('/tickets/create') }}" class="btn btn-info pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
             </div>
         </div>
+        <div class="row col-lg-12">
+        @if(old('msg'))
+            <div class="alert alert-success">
+                {{old('msg')}}
+            </div>
+        @endif
+        </div>
     </div>
     <div class="wrapper wrapper-content animated fadeInRight">
         <div class="row">
