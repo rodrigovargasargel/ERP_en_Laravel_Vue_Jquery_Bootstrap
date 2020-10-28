@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\Mail;
 use Validator;
 class TicketController extends Controller
 {
-    private $enviar_email = false ;  //  DEJAR TRUE PARA ENVIAR CORREOS
+    private $enviar_email = true ;  //  DEJAR TRUE PARA ENVIAR CORREOS
     /**
      * Display a listing of the resource.
      *
@@ -124,9 +124,10 @@ class TicketController extends Controller
 
             // ENVIO DE EMAIL
             //PARA DESACTIVAR ENVIO DE EMAIL PONER variable $envio EN FALSO
-            $destino_email = 'tkt-area-tecnic';
-            if ($ticket->area_id == 2) $destino_email = 'tkt-area-comerc';
+            $destino_email = 'tkt-area-tec1';
+            if ($ticket->area_id == 2) $destino_email = 'tkt-area-tec2';
             if ($ticket->area_id == 3) $destino_email = 'tkt-area-logist';
+            if ($ticket->area_id == 4) $destino_email = 'tkt-area-comerc';
 
             $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', $destino_email)->first();
             $user_crea = User::find(Auth::user()->id);
@@ -320,9 +321,10 @@ class TicketController extends Controller
             $msge_email = 'No se encontraron modificaciones en ticket'; // ENVIO CORREO SI HAY CAMBIOS
             if ($modificaciones != " ") {
                 $msge_email = 'Ticket modificado Correctamente';
-                $destino_email = 'tkt-area-tecnic';
-                if ($ticket->area_id == 2) $destino_email = 'tkt-area-comerc';
+                $destino_email = 'tkt-area-tec1';
+                if ($ticket->area_id == 2) $destino_email = 'tkt-area-tec2';
                 if ($ticket->area_id == 3) $destino_email = 'tkt-area-logist';
+                if ($ticket->area_id == 4) $destino_email = 'tkt-area-comerc';
 
                 $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', $destino_email)->first();
                 $user_crea = User::find(Auth::user()->id);
