@@ -27,6 +27,7 @@ use App\Models\DireccionIPFija;
 
 use App\User;
 use App\Models\MotivoCorreo;
+use App\Models\Ticket;
 use  App\Mail\EmailServicio;
 use App\Mail\EmailEstadoServicio;
 use App\Rules\TipoServicioRule;
@@ -147,6 +148,7 @@ class ServicioController extends Controller
             'Valor'=>'required|numeric',
             'IdServicio' => ['required', new TipoServicioRule($request->all())]
         ]);
+        $msje_nv = ""; $msge_email = ""; $msge_ticket = "";
 
         //'Rut', 'Grupo', 'TipoFactura', 'Valor', 'Descuento', 'IdServicio', 'Codigo', 'Descripcion', 'EstatusInstalacion', 'FechaInstalacion', 'InstaladoPor', 'Comentario', 'UsuarioPppoe', 'Conexion', 'IdUsuarioSession', 'Direccion', 'Latitud', 'Longitud', 'Referencia', 'Contacto', 'Fono', 'FechaComprometidaInstalacion', 'PosibleEstacion', 'Equipamiento', 'SenalTeorica','IdUsuarioAsignado','SenalFinal', 'EstacionFinal', 'EstatusFacturacion', 'CostoInstalacion', 'FacturarSinInstalacion', 'CostoInstalacionDescuento', 'UsuarioPppoeTeorico', 'FechaFacturacion', 'FechaInicioDesactivacion', 'FechaFinalDesactivacion', 'FechaUltimoCobro', 'NombreServicioExtra', 'EstatusServicio', 'tipo_moneda', 'create_at', 'update_at', 'CostoInstalacionBackup', 'descuentoTemporal'
         //dd($request->all());
@@ -269,7 +271,6 @@ class ServicioController extends Controller
         }
 
         // si viene costo de instalación lo  grabo en notas de venta 
-        $msje_nv = ""; $msge_email = "";
         if (( $request->BooleanCostoInstalacion == 1 ) && ( $request->CostoInstalacion > 0 )) {
                 $ufi = new Uf;
                 $uf = $ufi->getValue();
@@ -318,12 +319,14 @@ class ServicioController extends Controller
             }
 
         }
+        //crea_ticket_envia_mail($origen, $area, $tipo, $estado, $nivel, $tecnico, $cliente, $servicio, $descripcion)
+        $msge_ticket = Ticket::crea_ticket_envia_mail(3, 3, 7, 1, 3, $model->IdUsuarioAsignado,  $dv->id, $servicios_id, "Ticket creado de forma automática al crear el servicio ". $model->Codigo . " para el cliente ".$dv->nombre);
 
         if (($msje_nv = "") && ($msge_email = "")) {
-            \Session::flash('success', 'Servicio creado correctamente...');
+            \Session::flash('success', 'Servicio creado correctamente...'.$msge_ticket);
             return redirect()->route('servicios.index');
         } else {
-            \Session::flash('warning', $msge_email.$msje_nv);
+            \Session::flash('warning', $msge_email.$msje_nv.$msge_ticket);
             return redirect()->route('servicios.index');
         }
     }
