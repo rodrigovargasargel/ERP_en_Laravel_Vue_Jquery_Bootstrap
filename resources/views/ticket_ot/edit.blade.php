@@ -105,7 +105,7 @@
 				<strong> * Estado OT:</strong>
 				<select name="estado_id" class="form-control estado_id">
 	                @foreach($estados as $fila )
-	                	@if ((($fila->id != 9) && ($data->estado_id != 9)) || (($fila->id == 9) && ($data->estado_id == 9)))
+	                	@if ((($fila->id != 8) && ($data->estado_id != 8)) || (($fila->id == 8) && ($data->estado_id == 8)))
 	                    	<option value="{{$fila->id}}" 
 	                    		@if (collect(old('estado_id'))->contains($fila->id))
 		                    		selected
@@ -335,7 +335,7 @@
 	    	});
 
 	    	$('.estado_id').change(function(e){
-	    		if (($(this).val() == "5") || ($(this).val() == "9")) {
+	    		if (($(this).val() == "5") || ($(this).val() == "8")) {
 	    			$('.lbl-comments').html($('.estado_id option:selected').text().replace('o', 'a'));
 		            $('.comentario').removeClass("hidden").addClass("show");
 		        } else {

@@ -377,10 +377,10 @@ class TicketOtController extends Controller
         $cierre->save();
 
         // CIERRE DEL TICKET
-        $ticket = Ticket::find( $request->ticket_id )->update([ 'estado_id' => 9]);
+        $ticket = Ticket::find( $request->ticket_id )->update([ 'estado_id' => 8]);
         $ticket = Ticket::find( $request->ticket_id );
         // CIERRE DE LA OT
-        $la_ot = TicketOt::where('ticket_id',$request->ticket_id)->first()->update([ 'estado_id' => 9]);
+        $la_ot = TicketOt::where('ticket_id',$request->ticket_id)->first()->update([ 'estado_id' => 8]);
         //envio de email por cierre
         $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', 'cierre-ticket')->first();
 
