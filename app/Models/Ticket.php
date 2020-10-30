@@ -128,7 +128,7 @@ class Ticket extends Model
             $user_crea = User::find(Auth::user()->id);
             if ( isset($emilios->correo_usuarios) ) { // siempre se envia email && isset($ticket->nivel_id) && (($ticket->nivel_id) > 1 ) && isset($ticket->tecnico_id)){
                 $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
-                $cc = 'teledatadte@teledata.cl';
+                $cc = Auth::user()->email;
                 if (strlen($user_crea->email) > 5 ) {
                     $cc = $user_crea->email;
                 }
