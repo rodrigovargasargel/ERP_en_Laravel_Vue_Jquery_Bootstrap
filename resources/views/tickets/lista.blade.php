@@ -24,6 +24,13 @@
                 <a href="{{ url('/tickets/create') }}" class="btn btn-info pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
             </div>
         </div>
+        <div class="row col-lg-12">
+        @if(old('msg'))
+            <div class="alert alert-success">
+                {{old('msg')}}
+            </div>
+        @endif
+        </div>
     </div>
     <div class="wrapper wrapper-content animated fadeInRight">
         <div class="row">
@@ -40,13 +47,15 @@
                                 <thead>
                                 <tr>
                                     <th>Id</th>
+                                    <th>Fecha Hora</th>
                                     <th>Origen</th>
-                                    <th>Tipo</th>
-                                    <th>Estado</th>
+                                    <th>Solicitante</th>
+                                    <th>Contacto</th>
+                                    <th>Area</th>
                                     <th>Cliente</th>
                                     <th>Servicio</th>
-                                    <th>Estacion</th>
-                                    <th>Area</th>
+                                    <th>Creado Por</th>
+                                    <th>Estado</th>
                                     <th>Accion(s)</th>
                                     <th>OT</th>
                                 </tr>
@@ -55,32 +64,41 @@
                                 @foreach($tickets as $key=>$ticket)
                                     <tr>
                                         <td>
-                                            {{$ticket->id}}
+                                            {{@$ticket->id}}
                                         </td>
                                         <td>
-                                            {{$ticket->ticket_origen->nombre}}
+                                            {{@$ticket->created_at}}
                                         </td>
                                         <td>
-                                            {{$ticket->ticket_tipo->nombre}}
+                                            {{@$ticket->ticket_origen->nombre}}
                                         </td>
                                         <td>
-                                            {{$ticket->ticket_estado->nombre}}
+                                            {{@$ticket->nombre_solicitante}}
                                         </td>
                                         <td>
-                                            {{$ticket->clientes?$ticket->clientes->nombre:''}}
+                                            {{@$ticket->contacto_solicitante}}
                                         </td>
                                         <td>
-                                            {{$ticket->servicios?$ticket->servicios->Codigo:''}}
+                                            {{@$ticket->ticket_area?$ticket->ticket_area->nombre:''}}
+                                        </td>
+
+                                        <td>
+                                            {{@$ticket->clientes?$ticket->clientes->nombre:''}}
                                         </td>
                                         <td>
-                                            {{$ticket->estacion?$ticket->estacion->nombre:''}}
+                                            {{@$ticket->servicios?$ticket->servicios->Codigo:''}}  {{$ticket->servicios?$ticket->servicios->Direccion:''}} {{$ticket->servicios?$ticket->servicios->Descripcion:''}}  {{$ticket->servicios?$ticket->servicios->Conexion:''}}
                                         </td>
                                         <td>
-                                            {{$ticket->ticket_area?$ticket->ticket_area->nombre:''}}
+                                            {{@$ticket->usuario->nombre}}
                                         </td>
+
+                                        <td>
+                                            {{@$ticket->ticket_estado->nombre}}
+                                        </td>
+
                                         <td>
                                             <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit" title="Editar Ticket"></i></a>
-                                            <button class="btn btn-success" onclick="cargarComentarios({{$ticket->id}})"><i class="fa fa-comment" title="Comentarios"></i></button>
+                                            <button class="btn btn-success" onclick="cargarComentarios({{$ticket}})"><i class="fa fa-comment" title="Comentarios"></i></button>
                                             
                                         </td>
                                         <td>
@@ -211,12 +229,12 @@
                 });
         });
 
-        function cargarComentarios(id){
-            console.log('id',id);
+        function cargarComentarios(ticket){
+            console.log('idtiket: ',ticket);
             $.ajax({
                 type:'GET',
                 dataType:'json',
-                url:`{{ url('/') }}/ticket/${id}/resumen_historico`,
+                url:`{{ url('/') }}/ticket/${ticket.id}/resumen_historico`,
 
                 success:function(data){
 
@@ -238,6 +256,7 @@
                             </tr>
                         </thead>
                         <tbody>`;
+                    tabla_comentarios += '<tr><td>'+ticket.created_at+'</td><td>'+ticket.usuario.nombre+'</td><td>'+ticket.descripcion+'</td></tr>'
                             comentarios.forEach(c => {
                                 tabla_comentarios += `<tr><td>${c.created_at}</td><td>${c.usuario.nombre}</td><td>${c.comentario}</td></tr>`;
                             });

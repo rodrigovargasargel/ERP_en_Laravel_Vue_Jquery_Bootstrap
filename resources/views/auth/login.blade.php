@@ -20,7 +20,7 @@ margin: 0px;
 }
 
 .portada{
-background: url({!! asset('img/torre.jpeg') !!}) no-repeat fixed center;
+background: url({!! asset('img/torre.mp4') !!}) no-repeat fixed center;
 -webkit-background-size: cover;
 -moz-background-size: cover;
 -o-background-size: cover;
@@ -36,9 +36,20 @@ padding: 10px;
 background: rgba(0,0,0,0.5);
 display: inline-block;
 }
+
+#myVideo {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+}
 </style>
 <body class="text-center justify-content-center">
-<div class="portada text-center justify-content-center">
+<video autoplay muted loop id="myVideo">
+    <source src="{!! asset('img/torredrone.mp4')  !!}" type="video/mp4">
+</video>
+<div class=" text-center justify-content-center">
     <div class="loginscreen animated fadeInRight text-center justify-content-center" >
         <div class="row text-center justify-content-center">
             <div class=" text-center col-lg-6 col-lg-offset-2 justify-content-center" style="opacity: 0.6; padding-top: 100px;">
@@ -46,6 +57,7 @@ display: inline-block;
                     <div class="ibox-title">
                         <span><img  src="{!! asset('img/logo_blanco.png')  !!}"> <h3 style="color: #0a0a0a;"><strong>TELEDATA ERP</strong> </h3></span>
                     </div>
+
                     <div class= "ibox-content text-center justify-content-center"  >
                        <!-- <div class="text-center loginscreen animated fadeInDown" >
                             <div class="row justify-content-center">
@@ -119,6 +131,7 @@ display: inline-block;
 
 <script type="text/javascript">
     var path_base = "{{env('MIX_URL')}}";
+    var video = document.getElementById("myVideo");
 </script>
 <script src="{!! asset('js/jquery-3.1.1.min.js') !!}"></script>
 <script src="{!! asset('plugins/datatables/media/js/jquery.dataTables.js') !!}"></script>

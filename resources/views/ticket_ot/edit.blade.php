@@ -134,7 +134,7 @@
 		</div>
 		<div class="row">
 			<div class="col-xs-7 col-sm-12 col-md-12">
-				<strong> Observaciones:</strong>
+				<strong> Datos de Contacto (Nombre, teléfono, direccion):</strong>
 				<div class="form-group ">
 					<input type="text" name="descripcion" class="form-control" value="{{ $data->descripcion }}">
 				</div>
@@ -259,7 +259,7 @@
 		<hr>
 		<div class="row">
 			<div class="col-xs-12 col-sm-12 col-md-12 text-center">
-				<button type="submit" class="btn btn-primary">Grabar</button>
+				<button type="submit" class="ladda-button btn btn-primary"  data-style="expand-left">Grabar</button>
 			</div>
 		</div>
 	</form>
@@ -343,6 +343,45 @@
 		        	$('.comentario').removeClass("show").addClass("hidden");
 		        }
 	    	});
+
+
+            //************************* spinner button ****************************
+
+            // Bind normal buttons
+            Ladda.bind( '.ladda-button',{ timeout: 20000 });
+
+            // Bind progress buttons and simulate loading progress
+            Ladda.bind( '.progress-demo .ladda-button',{
+                callback: function( instance ){
+                    var progress = 0;
+                    var interval = setInterval( function(){
+                        progress = Math.min( progress + Math.random() * 0.1, 1 );
+                        instance.setProgress( progress );
+
+                        if( progress === 1 ){
+                            instance.stop();
+                            clearInterval( interval );
+                        }
+                    }, 20000 );
+                }
+            });
+
+
+            var l = $( '.ladda-button-demo' ).ladda();
+
+            l.click(function(){
+                // Start loading
+                l.ladda( 'start' );
+
+                // Timeout example
+                // Do something in backend and then stop ladda
+                setTimeout(function(){
+                    l.ladda('stop');
+                },120000)
+
+
+            });
+
 	    });
 	</script>
 @stop

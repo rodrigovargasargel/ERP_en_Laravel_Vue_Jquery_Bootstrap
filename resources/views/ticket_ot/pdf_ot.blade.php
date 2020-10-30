@@ -97,7 +97,8 @@
 					<td class="borde-abajo"> * {{ @$data->tickets->clientes->correo }} </td>
 				</tr>
 				<tr>
-					<th class="text-right" > Información de Contacto : </th>
+					<th class="text-right" > Información de Contacto  : </th>
+
 					<td class="borde-abajo" colspan="3"> {{ @$data->descripcion }} </td>
 				</tr>
 			</thead>
