@@ -76,6 +76,7 @@
 
                                     </div>
                                 </div>
+
                                 <div class="col-lg-4 hidden" id="tipo">
                                     <div class="form-group">
                                         <label for="">Tipo</label>
@@ -90,7 +91,25 @@
                                 </div>
                                 
                             </div>
+                            <div class="row">
+                                <div class="col-lg-4" id="div_nombre_solicitante">
+                                    <div class="form-group">
+                                        <label for="">Nombre Solicitante</label>
+                                        <input type="text" name="nombre_solicitante" id="nombre_solicitante" class="form-control">
 
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-4" id="div_nombre_solicitante">
+                                    <div class="form-group">
+                                        <label for="">Contacto Solicitante (Mail/Telefono)</label>
+                                        <input type="text" name="contacto_solicitante" id="contacto_solicitante" class="form-control">
+
+                                    </div>
+                                </div>
+                            </div>
                             <div class="row">
                                 <div class="col-lg-4">
                                     <div class="form-group">
@@ -108,7 +127,7 @@
 
                             <div class="row">
 
-                                <div class="col-lg-4">
+                                <div class="col-lg-4 hidden">
                                     <div class="form-group">
                                         
 
@@ -240,7 +259,7 @@
                             <div class="row">
                                 <div class="col-lg-12">
                                     <div class="form-group">
-                                        <button class="btn btn-primary" type="submit" onclick=""><i class="fa fa-save"></i> Crear</button>
+                                        <button  class="ladda-button btn btn-primary"  data-style="expand-left"  type="submit" onclick=""><i class="fa fa-save"></i> Crear</button>
                                     </div>
                                 </div>
                             </div>
@@ -308,7 +327,7 @@
                                 $("#select_servicios").empty();
                                 for(var i=0; i<data.servicios.length; i++){
                                 // console.log('servicios2: '+data.servicios);
-                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'>"+data.servicios[i].Codigo+"</option>")
+                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].mantenedor_servicios.servicio +" "+data.servicios[i].Descripcion+" "+data.servicios[i].Conexion+"</option>")
                                 }
 
                                 $("#select_servicios option[value='"+servicios_id+"']").prop('selected', true);
@@ -337,6 +356,7 @@
                                 $('#tecnico').removeClass('hidden');
                                 $('#estacion').removeClass('hidden');
                             }
+
                         }else{
                             $("#nivel_id option[value='1']").prop('selected', true);
                             $( "#fecha" ).addClass( "hidden" );
@@ -345,6 +365,10 @@
                             $('#tipo').addClass('hidden');
                             $('#tecnico').addClass('hidden');
                             $('#estacion').addClass('hidden');
+                        }
+
+                        if(id==2){
+                            $("#nivel_id option[value='2']").prop('selected', true);
                         }
                     })
 
@@ -424,7 +448,7 @@
                                 $("#select_servicios").empty();
                                 for(var i=0; i<data.servicios.length; i++){
                                 // console.log('servicios2: '+data.servicios);
-                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'>"+data.servicios[i].Codigo+"</option>")
+                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].mantenedor_servicios.servicio +" "+data.servicios[i].Descripcion+" "+data.servicios[i].Conexion+""+data.servicios[i].Direccion+"</option>")
                                 }
 
                             },
@@ -461,6 +485,42 @@
 
                     });*/
 
+                    //************************* spinner button ****************************
+
+                    // Bind normal buttons
+                    Ladda.bind( '.ladda-button',{ timeout: 20000 });
+
+                    // Bind progress buttons and simulate loading progress
+                    Ladda.bind( '.progress-demo .ladda-button',{
+                        callback: function( instance ){
+                            var progress = 0;
+                            var interval = setInterval( function(){
+                                progress = Math.min( progress + Math.random() * 0.1, 1 );
+                                instance.setProgress( progress );
+
+                                if( progress === 1 ){
+                                    instance.stop();
+                                    clearInterval( interval );
+                                }
+                            }, 20000 );
+                        }
+                    });
+
+
+                    var l = $( '.ladda-button-demo' ).ladda();
+
+                    l.click(function(){
+                        // Start loading
+                        l.ladda( 'start' );
+
+                        // Timeout example
+                        // Do something in backend and then stop ladda
+                        setTimeout(function(){
+                            l.ladda('stop');
+                        },120000)
+
+
+                    });
 
                 });
 
