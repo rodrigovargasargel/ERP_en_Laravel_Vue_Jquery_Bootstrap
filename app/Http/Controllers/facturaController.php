@@ -231,7 +231,7 @@ class facturaController extends Controller
                     foreach ($Detalles as $Detalle) {
 
                         $Detalle['tipo_pago_bsale']=15; //20 dias->->
-                        $Concepto = $Detalle["tipo_servicios"]["servicio"].' '.$Detalle["Conexion"].' '.$Detalle["Descripcion"]. " ".$Detalle["Direccion"]." ".$Detalle["Valor"]. " Mes ".$mes_anterior . "uf: ".$UF;
+                        $Concepto = $Detalle["tipo_servicios"]["servicio"].' '.$Detalle["Conexion"].' '.$Detalle["Descripcion"]. " ".$Detalle["Direccion"]. " Mes ".$mes_anterior;
                         $Cantidad = 1;
                         $Descuento = $Detalle['Descuento'];
                         $Valor = $Detalle["Valor"]*$UF;
