@@ -386,7 +386,7 @@
                     // $('.footable2').footable();
 
                     $('.dataTables-example').DataTable({
-                        pageLength: 50,
+                        pageLength: 500,
                        // order: [[ 0, "desc" ]],
                         responsive: true,
                         dom: '<"html5buttons"B>lTfgitp',
