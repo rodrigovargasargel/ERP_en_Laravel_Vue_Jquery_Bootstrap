@@ -18,6 +18,10 @@ class factura extends Model
 
     const CREATED_AT = 'create_at';
 
+    public function clasificacion(){
+        return  $this->belongsTo(factura_clasificacion::class, 'factura_clasificacion_id','id');
+    }
+
     public function nota_venta(){
         return  $this->hasOne('App\nota_de_venta', 'factura_id','Id');
     }

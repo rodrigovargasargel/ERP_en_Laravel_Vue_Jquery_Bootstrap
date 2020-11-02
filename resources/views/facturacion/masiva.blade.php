@@ -99,24 +99,32 @@
                                         @if($cliente->servicios->count()!=0)
                                             <?php
                                             $valorpesos=$ufr * $cliente->servicios->sum('Valor');
-                                            $totalpesos=$valorpesos+($valorpesos*0.19)
+                                            $totalpesos=$valorpesos+($valorpesos*0.19);
+                                            if (isset($cliente->ultima_factura->create_at))
+                                             $DeferenceInDays = Carbon::parse(Carbon::now())->diffInDays($cliente->ultima_factura->create_at);
+                                            else
+                                            $DeferenceInDays=0;
+                                            if ($DeferenceInDays<27 &&($DeferenceInDays >1))
+                                                $clase="text-warning";
+                                                else
+                                                    $clase="text-primary";
                                                     ?>
                                            <tr>
-                                               <td>{{@$cliente->nombre}} </td>
-                                               <td>{{@$cliente->ultima_factura->create_at}}</td>
+                                               <td class="{{$clase}}">{{@$cliente->nombre}} </td>
+                                               <td class="{{$clase}}">{{@$cliente->ultima_factura->create_at}} <text class="text-muted text-small">Hace {{$DeferenceInDays}} días</text></td>
                                                @if(isset($cliente->ultima_factura->UrlPdfBsale ))
                                                     <td><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a> </td>
                                                @else
                                                    <td></td>
                                                @endif
-                                               <td>{{@$cliente->servicios->count()}}</td>
-                                               <td> @foreach(@$cliente->servicios as $index2=>$servicio)
+                                               <td class="{{$clase}}">{{@$cliente->servicios->count()}}</td>
+                                               <td class="{{$clase}}"> @foreach(@$cliente->servicios as $index2=>$servicio)
                                                        <?php echo $servicio->estado_servicios->nombre. " | ". $servicio->tipo_servicios->servicio . " ".$servicio->Conexion. " ".$servicio->Descripcion . " " . $servicio->Direccion. " ".$servicio->Referencia .    "</br>";
                                                        ?>
                                                    @endforeach</td>
-                                               <td>{{$servicio->tipo_facturas->codigo}}</td>
-                                               <td>{{@$cliente->servicios->sum('Valor')}}  UF</td>
-                                               <td>{{round( $totalpesos, 0, PHP_ROUND_HALF_UP)}}</td>
+                                               <td class="{{$clase}}">{{$servicio->tipo_facturas->codigo}}</td>
+                                               <td class="{{$clase}}">{{@$cliente->servicios->sum('Valor')}}  UF</td>
+                                               <td class="{{$clase}}">{{round( $totalpesos, 0, PHP_ROUND_HALF_UP)}}</td>
                                                <?php
                                                    if(isset($cliente->ultima_factura->create_at))
                                                        {
@@ -129,10 +137,10 @@
 
                                                ?>
                                                @if ($mes_facturacion==$mes_actual)
-                                                   <td><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a></td>
+                                                   <td class="{{$clase}}"><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a></td>
                                                @else
                                                    @if($servicio->tipo_facturas->codigo != "FSMOC")
-                                                   <td><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div></td>
+                                                   <td class="{{$clase}}"><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3 {{$clase}}' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div></td>
                                                     @else
                                                        <td><div id="factura{{$index}}"><a href="#" data-toggle="modal" id="{{$index}}" data-target="#myModal2" onclick="set_id(this)"><i class="fa fa-file"></i> (+)OC/HES</a> </div></td>
                                                    @endif
@@ -349,7 +357,7 @@
                                 if (response.success===true)
                                 {
                                     // swal('OK',response.msg + ' url: '+response.url,'success')
-                                    var link='<a href="'+response.url+'" target="_blank"  ><i class="fa fa-file-pdf-o"></i></a>'
+                                    var link='<a href="'+response.url+'" target="_blank"  ><i class="fa fa-file-pdf-o"></i>'+response.msg+'</a>'
                                     $("#factura"+index).html(link)
                                 }
                                 else{

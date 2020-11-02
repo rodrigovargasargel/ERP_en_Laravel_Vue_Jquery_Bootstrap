@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 //use App\Cliente;
 use App\factura;
+use App\factura_clasificacion;
 use App\mantenedor_tipo_pago_bsale;
 use App\Models\Cliente;
 use App\nota_de_venta;
@@ -26,7 +27,7 @@ class nota_de_ventaController extends Controller
         $sesenta_dias_antes=$endDate->toDateString();
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         //$tipo_pago= mantenedor_tipo_pago::query()->get();
-        $consulta = nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('hes')->with('factura')->where('fecha','>=',$sesenta_dias_antes)->orderBy('id', 'desc')->get();
+        $consulta = nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('hes')->with('factura')->with('clasificacion')->where('fecha','>=',$sesenta_dias_antes)->orderBy('id', 'desc')->get();
 
         //  dd($consulta[0]);
         return view('facturacion.nota_de_venta', ['consulta' => $consulta,'clientes'=>$clientes]);
@@ -37,7 +38,7 @@ class nota_de_ventaController extends Controller
 
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         //$facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->->orderBy('Id','Desc')->get();
-        $consulta = nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('hes')->with('factura')->where('rut','=',$request->cliente)->orderBy('id', 'desc')->get();
+        $consulta = nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('hes')->with('factura')->with('clasificacion')->where('rut','=',$request->cliente)->orderBy('id', 'desc')->get();
 
 
         return view('facturacion.nota_de_venta', ['consulta' => $consulta,'clientes'=>$clientes]);
@@ -48,11 +49,12 @@ class nota_de_ventaController extends Controller
     {
         $ufi = new Uf;
         $uf = $ufi->getValue();
+        $clasificacion=factura_clasificacion::query()->get();
        // $uf=$ufi->getValue();
        // $uf=28688;
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         $tipo_pago_bsale = mantenedor_tipo_pago_bsale::query()->where('activo', '=', 1)->get();
-        return view('facturacion.nota_de_venta_nuevo', ['clientes' => $clientes, 'tipo_pago_bsale' => $tipo_pago_bsale, 'uf' => $uf]);
+        return view('facturacion.nota_de_venta_nuevo', ['clientes' => $clientes, 'tipo_pago_bsale' => $tipo_pago_bsale, 'uf' => $uf, 'clasificacion'=>$clasificacion]);
 
     }
 
@@ -71,7 +73,7 @@ class nota_de_ventaController extends Controller
             //********primero la cabecita **************
 
             $id_nota = DB::table('nota_venta')->insertGetId(
-                ['rut' => $request->cabecera[0]['cliente'], 'fecha' => $request->cabecera[0]['fecha_emision'], 'numero_oc' => $request->cabecera[0]['numero_oc'], 'fecha_oc' => $request->cabecera[0]['fecha_oc'], 'solicitado_por' => Auth::user()->id, 'estatus_facturacion' => 0, 'factura_id' => null, 'numero_hes' => $request->cabecera[0]['cont_hes'], 'fecha_hes' => null, 'tipo_pago_bsale'=>$request->cabecera[0]['tipo_pago_bsale'],'neto'=>$request->pie[0]['neto'],'iva'=>$request->pie[0]['iva'],'total'=>$request->pie[0]['total'],'created_at'=>$hoy]
+                ['rut' => $request->cabecera[0]['cliente'], 'fecha' => $request->cabecera[0]['fecha_emision'], 'numero_oc' => $request->cabecera[0]['numero_oc'], 'fecha_oc' => $request->cabecera[0]['fecha_oc'], 'solicitado_por' => Auth::user()->id, 'estatus_facturacion' => 0, 'factura_id' => null, 'numero_hes' => $request->cabecera[0]['cont_hes'], 'fecha_hes' => null, 'tipo_pago_bsale'=>$request->cabecera[0]['tipo_pago_bsale'],'neto'=>$request->pie[0]['neto'],'iva'=>$request->pie[0]['iva'],'total'=>$request->pie[0]['total'],'created_at'=>$hoy,'factura_clasificacion_id'=> $request->cabecera[0]['clasificacion']]
             );
 
             //******* ahora el cuerpo *********************
