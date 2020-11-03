@@ -44,7 +44,7 @@ class facturaController extends Controller
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         $tipo_pago= mantenedor_tipo_pago::query()->get();
        //25
-       $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->orderBy('Id','Desc')->take(25)->get();
+       $facturas=factura::query()->with('clasificacion')->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->orderBy('Id','Desc')->take(25)->get();
        //todas
         //$facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('FechaFacturacion','>=','2020-01-01')->orderBy('Id','Desc')->get();
 
@@ -55,11 +55,11 @@ class facturaController extends Controller
     public function lista_filtro(Request $request){
 
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
-        $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Rut','=',$request->cliente)->orderBy('Id','Desc')->get();
+        $facturas=factura::query()->with('clasificacion')->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Rut','=',$request->cliente)->orderBy('Id','Desc')->get();
         $tipo_pago= mantenedor_tipo_pago::query()->get();
         $cliente_old=$request->cliente;
         if (($request->num_doc != null) && ($request->num_doc != "")){
-            $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('NumeroDocumento','=',$request->num_doc)->orderBy('Id','Desc')->get();
+            $facturas=factura::query()->with('clasificacion')->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('NumeroDocumento','=',$request->num_doc)->orderBy('Id','Desc')->get();
             $cliente_old=null;
         }
 
@@ -70,9 +70,9 @@ class facturaController extends Controller
     public function lista_filtro2($rut_cliente){
 
         if (($rut_cliente =="") || ($rut_cliente=="0"))
-            $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->orderBy('Id','Desc')->take(25)->get();
+            $facturas=factura::query()->with('clasificacion')->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->orderBy('Id','Desc')->take(25)->get();
         else
-            $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Rut','=',$rut_cliente)->orderBy('Id','Desc')->get();
+            $facturas=factura::query()->with('clasificacion')->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Rut','=',$rut_cliente)->orderBy('Id','Desc')->get();
 
 
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
@@ -92,7 +92,9 @@ class facturaController extends Controller
         $FechaFacturacion = explode('/', $FechaUF);
         $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
        // $UF = $UfClass->getValue($FechaFacturacion);
-       $UF = $UfClass->getValue(date('Y/m/d'));
+      // $UF = $UfClass->getValue(date('Y/m/d'));
+        $ufi = new Uf;
+        $UF = $ufi->getValue();
         $tipo_facturacion=mantenedor_tipo_factura::query()->orderBy('codigo')->get();
         $consulta = "No hay registros";
         $clientes=Cliente::all();
@@ -109,7 +111,9 @@ class facturaController extends Controller
         $FechaFacturacion = explode('/', $FechaUF);
         $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
        // $UF = $UfClass->getValue($FechaFacturacion);
-       $UF = $UfClass->getValue(date('Y/m/d'));
+      // $UF = $UfClass->getValue(date('Y/m/d'));
+        $ufi = new Uf;
+        $UF = $ufi->getValue();
 
         $tipo_facturacion=mantenedor_tipo_factura::query()->orderBy('codigo')->get();
 
@@ -151,12 +155,15 @@ class facturaController extends Controller
 
 
     public function facturar_masiva(Request $request){
-        $modo=2;
+        $mensaje="";
+        $modo=1;
         $rv_estado=0;
         Carbon::setLocale('es');
         $date = Carbon::now();
         $mes_actual= $date->format('F'); // July
         $mes_anterior= $date->subMonth()->format('F'); // June
+        $mes_actual="Noviembre";
+        $mes_anterior="Octubre";
         // dd($request->factura['rut']);
         // $servicio=Servicio::query()->with('clientes')->where('id','=',$servicio)->first();
         //dd($servicio);
@@ -170,106 +177,113 @@ class facturaController extends Controller
         $Detalles=$request->factura['servicios'];
         //dd($Detalles);
         $FacturaBsale = $this->sendFacturaBsaleFromMasiva($Cliente,$Detalles,$UF,$Tipo,$modo,$getRegCity);
-        $FacturaBsale['urlPdf'] .= '&123456';
-        $urlPdf = $FacturaBsale['urlPdf'];
-        $UrlPdf = $FacturaBsale['urlPdf'];
-        $DocumentoId = $FacturaBsale['id'];
-        $informedSii = $FacturaBsale['informedSii'];
-        $responseMsgSii = $FacturaBsale['responseMsgSii'];
-        $NumeroDocumento = $FacturaBsale['number'];
-        // $expirationDate = date('Y-m-d', $FacturaBsale['expirationDate']);
-        $expirationDate = gmdate("Y-m-d", $FacturaBsale['expirationDate']);
 
-        if ($modo==1){
-            //  Insertar Factura
-            $sql=new factura();
-            $sql->Rut=$Cliente['rut'];;
-            $sql->Grupo=1;
-            $sql->TipoFactura=$Cliente['tipo_cliente']; //en el ERP antiguo este llega como parametro, no se en que se diferencia con  TipoDocumento
-            $sql->EstatusFacturacion=1;
-            $sql->DocumentoIdBsale=$DocumentoId;
-            $sql->NumeroDocumento=$NumeroDocumento;
-            $sql->UrlPdfBsale=$UrlPdf;
-            $sql->informedSiiBsale=$informedSii;
-            $sql->responseMsgSiiBsale=$responseMsgSii;
-            $sql->FechaFacturacion=NOW();
-            $sql->HoraFacturacion=NOW();
-            $sql->TipoDocumento=$Tipo;//en el ERP sntiguo este llega del array cliente[tipo_cliente]
-            $sql->FechaVencimiento=$expirationDate;
-            $sql->IVA=0.19;
-            if(isset($Cliente['oc'])){
-                $sql->NumeroOC=$Cliente['oc'][0]['num_oc'];
-                $sql->FechaOC=$Cliente['oc'][0]['fecha_oc'];
-            }else{
-                $sql->NumeroOC=null;
-                $sql->FechaOC=null;
-            }
+        if($FacturaBsale['status'] == 1) {
+            $FacturaBsale['urlPdf'] .= '&123456';
+            $urlPdf = $FacturaBsale['urlPdf'];
+            $UrlPdf = $FacturaBsale['urlPdf'];
+            $DocumentoId = $FacturaBsale['id'];
+            $informedSii = $FacturaBsale['informedSii'];
+            $responseMsgSii = $FacturaBsale['responseMsgSii'];
+            $NumeroDocumento = $FacturaBsale['number'];
+            // $expirationDate = date('Y-m-d', $FacturaBsale['expirationDate']);
+            $expirationDate = gmdate("Y-m-d", $FacturaBsale['expirationDate']);
 
-            $sql->Referencia=null;
-            $sql->deleted_at=null;
-            $sql->IdUsuarioSession= Auth::user()->id;
-            $sql->CountDTE=0;
-            $sql->create_at=NOW();
-            $sql->update_at=NOW();
-            $sql->NumeroHES=null;
-            $sql->FechaHES=null;
+            if ($modo == 1) {
+                //  Insertar Factura
+                $sql = new factura();
+                $sql->Rut = $Cliente['rut'];;
+                $sql->Grupo = 1;
+                $sql->TipoFactura = $Cliente['tipo_cliente']; //en el ERP antiguo este llega como parametro, no se en que se diferencia con  TipoDocumento
+                $sql->EstatusFacturacion = 1;
+                $sql->DocumentoIdBsale = $DocumentoId;
+                $sql->NumeroDocumento = $NumeroDocumento;
+                $sql->UrlPdfBsale = $UrlPdf;
+                $sql->informedSiiBsale = $informedSii;
+                $sql->responseMsgSiiBsale = $responseMsgSii;
+                $sql->FechaFacturacion = NOW();
+                $sql->HoraFacturacion = NOW();
+                $sql->TipoDocumento = $Tipo;//en el ERP sntiguo este llega del array cliente[tipo_cliente]
+                $sql->FechaVencimiento = $expirationDate;
+                $sql->IVA = 0.19;
+                if (isset($Cliente['oc'])) {
+                    $sql->NumeroOC = $Cliente['oc'][0]['num_oc'];
+                    $sql->FechaOC = $Cliente['oc'][0]['fecha_oc'];
+                } else {
+                    $sql->NumeroOC = null;
+                    $sql->FechaOC = null;
+                }
 
-            if ($sql->save()){
+                $sql->Referencia = null;
+                $sql->deleted_at = null;
+                $sql->IdUsuarioSession = Auth::user()->id;
+                $sql->CountDTE = 0;
+                $sql->create_at = NOW();
+                $sql->update_at = NOW();
+                $sql->NumeroHES = null;
+                $sql->FechaHES = null;
+                $sql->factura_clasificacion_id = 2;
 
-                foreach($Detalles as $Detalle) {
+                if ($sql->save()) {
 
-                    $Detalle['tipo_pago_bsale']=15; //20 dias
-                    $Concepto = $Detalle["Codigo"].' '.$Detalle["Conexion"].' '.$Detalle["Descripcion"]. " ".$mes_anterior;
-                    $Cantidad = 1;
-                    $Descuento = $Detalle['Descuento'];
-                    $Valor = $Descuento*$UF;
-                    $Descuento_real=$Valor*$Descuento;
-                    $sql_detalle = new factura_detalle();
-                    //$iva=($Detalle['total']*0.19);
-                    $total_con_iva=($Detalle['Valor']*0.19)-$Descuento;
-                    $sql_detalle->FacturaId=$sql->id;
-                    $sql_detalle->Concepto=$Concepto;
+                   $enviomail= $this->enviar_documento($sql->id);
 
-                    $sql_detalle->Valor=$Valor;
-                    $sql_detalle->Descuento=$Descuento;
-                    $sql_detalle->Cantidad=$Cantidad;
-                    $sql_detalle->Total=$total_con_iva;
-                    $sql_detalle->IdServicio=$Detalle["Id"];
-                    $sql_detalle->Codigo=$Detalle["Codigo"];
-                    $sql_detalle->documentDetailIdBsale=null;
-                    $sql_detalle->create_at=NOW();
-                    $sql_detalle->update_at=NOW();
-                    $sql_detalle->delete_at=null;
-                    $sql_detalle->FacturaIdTmp=null;
+                    foreach ($Detalles as $Detalle) {
 
-                    $sql_detalle->save();
+                        $Detalle['tipo_pago_bsale']=15; //20 dias->->
+                        $Concepto = $Detalle["tipo_servicios"]["servicio"].' '.$Detalle["Conexion"].' '.$Detalle["Descripcion"]. " ".$Detalle["Direccion"]. " Mes ".$mes_anterior;
+                        $Cantidad = 1;
+                        $Descuento = $Detalle['Descuento'];
+                        $Valor = $Detalle["Valor"]*$UF;
+                        $Descuento = $Detalle['Descuento'];
+                        //$Valor = $Descuento * $UF;
+                        $Descuento_real = $Valor * $Descuento;
+                        $iva=($Valor*0.19);
+                        $total_con_iva = ($Valor + $iva)-$Descuento_real;
+
+                        $sql_detalle = new factura_detalle();
+                        $sql_detalle->FacturaId = $sql->id;
+                        $sql_detalle->Concepto = $Concepto;
+
+                        $sql_detalle->Valor = $Valor;
+                        $sql_detalle->Descuento = $Descuento;
+                        $sql_detalle->Cantidad = $Cantidad;
+                        $sql_detalle->Total =$total_con_iva;
+                        $sql_detalle->IdServicio = $Detalle["Id"];
+                        $sql_detalle->Codigo = $Detalle["Codigo"];
+                        $sql_detalle->documentDetailIdBsale = null;
+                        $sql_detalle->create_at = NOW();
+                        $sql_detalle->update_at = NOW();
+                        $sql_detalle->delete_at = null;
+                        $sql_detalle->FacturaIdTmp = null;
+
+                        $sql_detalle->save();
 
 
+                    }
+
+
+                    $rv_estado = 1; //se emitio documento real
 
 
                 }
+                else{
+                    $mensaje="No se guardó en ERP, No se envió correo ";
+                }
 
 
-                $rv_estado=1; //se emitio documento real
 
-
-
-
+                $mensaje =$mensaje. " OK, DTE ".$NumeroDocumento;
+                return response()
+                    ->json(["success" => true, 'msg' => $mensaje, 'url' => $urlPdf]);
             }
-        }
-        // dd($urlPdf);
 
-        if ($urlPdf != ""){
-            $mensaje="Factura Emitida";
-            return response()
-                ->json(["success"=>true,'msg'=>$mensaje,'url'=>$urlPdf]);
         }
         else{
-            $mensaje="Factura Fallida";
+            $mensaje = "DTE  Fallido :(";
             return response()
-                ->json(["success"=>false,'msg'=>$mensaje ]);
+                ->json(["success" => false, 'msg' => $mensaje,'url' => '']);
         }
-        //dd($FacturaBsale);
 
     }
 
@@ -280,6 +294,9 @@ class facturaController extends Controller
         $date = Carbon::now();
         $mes_actual= $date->format('F'); // July
         $mes_anterior= $date->subMonth()->format('F'); // June
+
+        $mes_actual="Noviembre";
+        $mes_anterior="Octubre";
 
         $TipoToken = $TipoToken;
         // $run = new Method;
@@ -489,7 +506,7 @@ class facturaController extends Controller
         $UF = $ufi->getValue();
         $Detalles=$nota_venta;
         $FacturaBsale = $this->sendFacturaBsale($Cliente,$Detalles,$UF,$Tipo,$modo,$getRegCity);
-        //dd($FacturaBsale);
+       // dd($FacturaBsale['status'] );
         if($FacturaBsale['status'] == 1){
 
             //1=boleta 2=factura, les voy a setear un grupo tal como lo hace el erp antiguo en la tabla facturas
@@ -534,6 +551,7 @@ class facturaController extends Controller
                 $sql->update_at=NOW();
                 $sql->NumeroHES=$Detalles['numero_hes'];
                 $sql->FechaHES=$Detalles['fecha_hes'];
+                $sql->factura_clasificacion_id=$nota_venta->factura_clasificacion_id;
 
                 if ($sql->save()){
 

@@ -13,6 +13,10 @@ class nota_de_venta extends Model
 
     use SoftDeletes;
 
+    public function clasificacion(){
+        return  $this->belongsTo(factura_clasificacion::class, 'factura_clasificacion_id','id');
+    }
+
     public function nota_venta_detalle(){
        return  $this->hasMany(nota_venta_detalle::class, 'nota_venta_id');
     }

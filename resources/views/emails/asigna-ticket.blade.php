@@ -22,7 +22,7 @@
   </div>
   <div class="mensaje">
     @if ( $tipo == 3 )
-        <h4 class="sub-titulo">Modificaciones realizadas<span class="parrafo">{{ $modificacion }}</span></h4>
+        <h4 class="sub-titulo">Se ha Modificado el ticket N° {{ $ticket->id}}, Esta es la nueva información del ticket<span class="parrafo"></span></h4>
     @endif
 
     <h4 class="sub-titulo">Ticket N°: 
@@ -84,7 +84,10 @@
       Nivel: <span class="parrafo">{{ @$ticket->ticket_nivel->nombre }}</span>-->
 
     </h4>
+
       <hr>
+
+
       <h4 class="sub-titulo">Solicitante: <span class="parrafo">{{ @$ticket->nombre_solicitante }}</span></h4>
       <h4 class="sub-titulo">Contacto: <span class="parrafo">{{ @$ticket->contacto_solicitante }}</span></h4>
     <h4 class="sub-titulo">Cliente: <span class="parrafo">{{ @$ticket->clientes->nombre }}</span></h4>
@@ -107,6 +110,12 @@
 
 
     <h4 class="sub-titulo">Descripción: <span class="parrafo">{{ @$ticket->descripcion }}</span></h4>
+      @if ( $tipo == 3 )
+        <hr>
+        <h4 class="sub-titulo">Fecha Modificación: <span class="parrafo">{{ @$ticket->updated_at }}</span></h4>
+        <h4 class="sub-titulo">Campos Modificados: <span class="parrafo">{{ @$modificacion }}</span></h4>
+        <h4 class="sub-titulo">Usuario Responsable: <span class="parrafo">{{ @$ticket->usuario->nombre }}</span></h4>
+      @endif
 
     @if ( $tipo == 2 )
       <hr>
