@@ -18,6 +18,7 @@ use App\Models\TicketOtEquipo;
 use App\Models\TicketOtDetalle;
 use App\Models\TicketAuditoria;
 use App\Models\TicketComentario;
+use App\Models\TicketOtImagen;
 
 use App\existencia;
 use App\mantenedor_site;
@@ -381,6 +382,34 @@ class TicketOtController extends Controller
         $ticket = Ticket::find( $request->ticket_id );
         // CIERRE DE LA OT
         $la_ot = TicketOt::where('ticket_id',$request->ticket_id)->first()->update([ 'estado_id' => 8]);
+
+        // SUBIR LOS FILES
+        $form = $request->all();
+        $no_permitidos = 0 ;
+        foreach(TicketOtImagen::tipoImagenLista() as $key => $tipo){
+            if (isset($form['archivos'.$key])) {
+                foreach ($form['archivos'.$key] as $file) {
+                    $extension = $file->extension();
+                    $permitidas = ['jpeg', 'jpg', 'png', 'pdf'];
+                    if ( in_array($extension, $permitidas) ) {
+                        $filename = $file->store('public/ots-images');
+                        $path = str_replace('public/', '/', $filename);
+                        TicketOtImagen::create([
+                            'ticket_ot_id' => $form['ot_id'],
+                            'tipo_imagen' => $key,
+                            'usuarios_id' => $user_cierre->id,
+                            'path' => $path,
+                            'extension' => $file->extension(),
+                            'nombre' => $file->getClientOriginalName(),
+                            'observaciones' => null
+                        ]);
+                    } else { 
+                        // EXTENSION NO PERMITIDA
+                        $no_permitidos ++;
+                    }
+                }
+            }
+        }
         //envio de email por cierre
         $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', 'cierre-ticket')->first();
 
@@ -511,5 +540,11 @@ class TicketOtController extends Controller
                 })->make(true);
     }
 
+
+    public function imagenes_ot(TicketOt $ot)
+    {
+        $imagenes = TicketOtImagen::select('tipo_imagen', 'path', 'extension', 'nombre')->where('ticket_ot_id', $ot->id)->get();
+        return view('ticket_ot.modal_imagenes', compact('imagenes', 'ot'));
+    }
 
 }

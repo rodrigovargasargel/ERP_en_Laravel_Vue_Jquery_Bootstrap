@@ -329,7 +329,7 @@
             console.log(dis);
             $.ajax({
 
-                url: '/mantenedores/productos_agregar_archivos',
+                url: '{{url('/')}}/mantenedores/productos_agregar_archivos',
                 type: $(dis).attr("method"),
                 dataType: "JSON",
                 data: new FormData(this),

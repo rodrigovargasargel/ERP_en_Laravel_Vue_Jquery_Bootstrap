@@ -3,10 +3,12 @@
 		<div class="modal-content">
 			<div class="modal-header">
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-				<h4 class="modal-title">Cerrar OT <span class="id_tkt"></span> -> Ticket <span class="id_tkt"></span> </h4>
+				<h4 class="modal-title text-center">Cerrar OT <span class="id_tkt"></span> -> Ticket <span class="id_tkt"></span> </h4>
 			</div>
 			<div class="modal-body">
-				<div class="row">
+			  <div class="row">
+				<form method="post" id="form-cierre" enctype="multipart">
+					{{ csrf_field() }}
 					<div class="col-xs-6 col-sm-4 col-md-4">
 						<div class="form-group ">
 							<strong> * Fecha LLegada:</strong>
@@ -41,10 +43,27 @@
 						</div>
 					</div>
 
+					<div class="col-xs-12 col-sm-12 col-md-12">
+						<h5 class="text-center">* Adjuntar Imágenes:</h5>
+						@foreach(App\Models\TicketOtImagen::tipoImagenLista() as $key => $tipo)
+							<div class="col-xs-6 col-sm-4 col-md-3">
+								<div class="form-group ">
+									<strong>* {{$tipo}}:</strong>
+									<div class="fileinput fileinput-new " data-provides="fileinput">
+                                        <span class="btn btn-default btn-file "><text class="text-success" >(Puede seleccionar varios)</text>
+                                        	<input type="file" class="form-control archivitos" name="archivos{{$key}}[]" multiple/>
+                                        </span>
+                                    </div>
+								</div>
+							</div>
+						@endforeach
+					</div>
+
 					<div class="col-xs-4 col-sm-3 col-md-2 text-center">
 						<button type="button" id="graba-cierre" class="btn btn-primary">Grabar</button>
 					</div>
-				</div>
+				</form>
+			  </div>
 			</div>
 		</div>
 	</div>
