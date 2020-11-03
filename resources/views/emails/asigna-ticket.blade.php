@@ -41,6 +41,35 @@
       Fecha Visita:
       <span class="parrafo">{{ @date("d-m-Y", @strtotime($ticket->fecha_visita)) }} {{ @date("H:i", @strtotime($ticket->hora_visita)) }}</span>-->
 
+
+      <span class="parrafo">{{ @$ticket->prioridad_id }} </span>
+    </h4>
+    <h4 class="sub-titulo">Fecha Evento: 
+      <span class="parrafo">
+        @if (($ticket->fecha_evento != null) && ($ticket->fecha_evento != ""))
+          {{ @date("d-m-Y", @strtotime($ticket->fecha_evento)) }} {{ @date("H:i", @strtotime($ticket->hora_evento)) }}
+        @else
+          -
+        @endif        
+
+      </span>
+      &nbsp;&nbsp;&nbsp;&nbsp; |  &nbsp; &nbsp; &nbsp;
+      Fecha Visita:
+      <span class="parrafo">
+        @if (($ticket->fecha_visita != null) && ($ticket->fecha_visita != ""))
+          {{ @date("d-m-Y", @strtotime($ticket->fecha_visita)) }} {{ @date("H:i", @strtotime($ticket->hora_visita)) }}
+        @else
+          No Agendado
+        @endif
+      </span>
+      <span class="parrafo">{{ @$ticket->prioridad_id}}</span>-->
+    </h4>
+    <h4 class="sub-titulo">Fecha Creación:
+      <span class="parrafo">{{ @date("d-m-Y", @strtotime($ticket->created_at)) }} {{ @date("H:i", @strtotime($ticket->created_at)) }}</span>
+      <!--&nbsp;&nbsp; |  &nbsp; &nbsp; &nbsp;
+      Fecha Visita:
+      <span class="parrafo">{{ @date("d-m-Y", @strtotime($ticket->fecha_visita)) }} {{ @date("H:i", @strtotime($ticket->hora_visita)) }}</span>-->
+
     </h4>
     <h4 class="sub-titulo">Origen:
       <span class="parrafo">{{ @$ticket->ticket_origen->nombre }}</span>
@@ -61,7 +90,21 @@
     <h4 class="sub-titulo">Cliente: <span class="parrafo">{{ @$ticket->clientes->nombre }}</span></h4>
     <h4 class="sub-titulo">Servicio: <span class="parrafo">{{ @$ticket->servicios->Codigo }}</span></h4>
 
+
     <!--<h4 class="sub-titulo">Estación: <span class="parrafo">{{ @$ticket->servicios->estaciones->nombre }}</span></h4>  -->
+
+
+    <h4 class="sub-titulo">Estación: <span class="parrafo">{{ @$ticket->servicios->estaciones->nombre }}</span></h4>
+    <h4 class="sub-titulo">Técnico: <span class="parrafo">
+      @if ( ($ticket->tecnico_id != null) && (isset($ticket->tecnico->nombre)))
+        {{ @$ticket->tecnico->nombre }}
+      @else
+        No Asignado
+      @endif
+
+    </span></h4>
+    <!--<h4 class="sub-titulo">Estación: <span class="parrafo">{{ @$ticket->servicios->estaciones->nombre }}</span></h4>  -->
+
 
     <h4 class="sub-titulo">Descripción: <span class="parrafo">{{ @$ticket->descripcion }}</span></h4>
 
