@@ -1,6 +1,12 @@
 @extends('layouts.app')
 @section('title', 'Listado de OTs')
 @section('content')
+<link href="{{ asset('css/plugins/carousel/owl.carousel.css') }}" rel="stylesheet">
+<link href="{{ asset('css/plugins/carousel/owl.theme.css') }}" rel="stylesheet">
+<link href="{{ asset('css/plugins/carousel/magnific-popup.css') }}" rel="stylesheet" media="screen">
+<link href="{{ asset('css/plugins/carousel/animate.css') }}" rel="stylesheet">
+<!-- <link href="{{ asset('css/plugins/carousel/style.css') }}" rel="stylesheet">  -->
+
 <div class="container-fluid">
 	<div class="row">
 		<div class="col-lg-9">
@@ -51,6 +57,8 @@
     				<a class="btn btn-warning btn-sm fa fa-edit" href="{{ route('ots.edit', $row->id) }}" title="EDITAR"></a>
     				@if ($row->estado_id != 8)
     					<a class="btn btn-warning btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ @$row->tickets->id }}" ot="{{ $row->id }}"  title="CERRAR OT"></a>
+                    @else
+                        <a class="btn btn-info btn-sm fa fa-file-image-o images" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
     				@endif
     			</td>
     		</tr>
@@ -64,7 +72,13 @@
 @endsection
 
 @section('mijava')
+<script src="{{ asset('js/plugins/carousel/owl.carousel.js') }}"></script>
+<script src="{{ asset('js/plugins/carousel/jquery.magnific-popup.min.js') }}"></script>
+<script src="{{ asset('js/plugins/carousel/jquery.easing.1.3.js') }}"></script>
+<script src="{{ asset('js/plugins/carousel/custom.js') }}"></script>
+
 <script type="text/javascript">
+
 //ver servicios del modulo /clientes/listaCliente.blade.php
     $(document).on('click', '.detalle', function() {
         $('#modal-trabajos').modal('show');
@@ -121,6 +135,14 @@
         });
 
         var l = $( '.ladda-button' ).ladda();
+
+        $('.modal:has(.carousel)').on('shown', function() {
+          var $carousel = $(this).find('.carousel');
+
+          if ($carousel.data('carousel') && $carousel.data('carousel').sliding) {
+            $carousel.find('.active').trigger($.support.transition.end);
+          }
+        })
     });
 
 
@@ -185,6 +207,49 @@
         $("#id_tkt").val($(this).attr('attr'));
         $('#modal-cierre-ot').modal('show');
     });
+/*
+    $(document).on('click', '.images', function() {
+        tkt = $(this).attr('attr');
+        img = $(this).attr('ot');
+        $(".id_tkt").html(tkt);
+        $.ajax({
+            url: "{{ url('ots/imagenes') }}/"+img,
+            type: 'GET',
+            dataType:'json',
+            success: function(data) {
+                //var data = JSON.parse(response)
+                var htmls = ''
+                var pdff = ''
+                if (( data.status != null) && (data.status == true)) {
+                    Object.entries(data.imagenes).forEach(([key, value]) => {
+                        console.log(value.tipo_imagen + " {{url("/")}}/storage" + value.path + " " + value.extension) 
+                        if (value.extension == 'jpeg' || value.extension == 'jpg' || value.extension == 'png') {
+                            htmls = htmls + '<div class="item"><a class="lightbox" href="{{url("/")}}' + '/storage'+value.path+'"><img src="{{url("/")}}'+'/storage'+value.path+'" alt="" class="img-responsive" style="max-width:300px"></a></div>';
+
+                        } else if (value.extension == 'pdf'){
+                            pdff = pdff + '<p><a class="lightbox" href={{url("/")}}"' + "/storage"+value.path+'">'+value.nombre+'</a></p>';
+                        }
+                    })
+                    $('#shoots').html(htmls);
+                    $('#pdfs').html(pdff);
+
+                    //bootbox.alert(data.status);
+                } else {
+                    bootbox.alert('Ha ocurrido un error :-(  No se pueden mostrar imágenes');
+                }
+            },
+            error:function (jqXHR, exception) {
+                let errores = "";
+                obj = jqXHR.responseJSON.errors;
+                Object.keys(obj).forEach(function(key) {
+                  errores += obj[key];
+                })
+                bootbox.alert('Ha ocurrido un error :-( '+ errores );
+            }
+        });
+
+        $('#modal-imagen-ot').modal('show');
+    });*/
 
     $(document).on('click', '.toggle-check', function() {
         var url = "{{ url('ots/entregas') }}"
@@ -222,22 +287,24 @@
     $('body').on('click', '#graba-cierre', function() {
         var id = $('#nro_ot').val();
         var url = "{{ url('ots/cierre') }}/"+id
-        var csrf_token = "{{ csrf_token() }}";
-        var form = {
-            _method: "POST",
-            _token: csrf_token,
-            ticket_id: $('#id_tkt').val(),
-            fecha_salida: $('#fecha_salida').val(),
-            hora_salida: $('#hora_salida').val(),
-            fecha_llegada: $('#fecha_llegada').val(),
-            hora_llegada: $('#hora_llegada').val(),
-            observaciones: $('#observaciones').val(),
-        };
+        var formElement = document.getElementById("form-cierre");
+        var formData = new FormData(formElement);
+        /*formData.append('_token', "{{ csrf_token() }}");
+        formData.append('ticket_id', $('#id_tkt').val());
+        formData.append('fecha_salida', $('#fecha_salida').val());
+        formData.append('hora_salida', $('#hora_salida').val());
+        formData.append('fecha_llegada', $('#fecha_llegada').val());
+        formData.append('hora_llegada', $('#hora_llegada').val());
+        formData.append('observaciones', $('#observaciones').val());
+        formData.append('archivos', $('.archivitos').prop('files')[0]);*/
 
         $.ajax({
             url: url,
             type: 'POST',
-            data: form,
+            data: formData,
+            processData: false,
+            contentType: false,
+            cache:false,
             success: function(response) {
                 var data = JSON.parse(response)
                 if (( data.estado != null) && (data.estado == "OK")) {
@@ -283,31 +350,6 @@
             $("#servicio option[value="+ servicio +"]").attr("selected",true);
         }
         console.log("clicked");
-        // parametros para armar la data table
-       /* var id = $(this).attr('attr');
-        var tkt = $(this).attr('tkt');
-        $(".nro_ot").html(tkt);
-
-        var url = "{{ url('ots/trabajos') }}/"+id;
-        try{
-            tablita = $('#tabla_ver_trabajos').DataTable({
-                "autoWidth": false,
-                "destroy": true,
-                "paging": true,
-                "searching": true,
-                "processing": true,
-                "serverSide": false,
-                "order": [[1, 'asc']],
-                "ajax": url,
-                "columns": [
-                            { data: 'nombre', name: 'nombre', width: '80% !important' },
-                            { data: 'estado', name: 'estado', width: '20% !important'},
-                         ],
-                "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
-            });
-        } catch (e){
-            console.error(e);
-        }*/
             
     });
 

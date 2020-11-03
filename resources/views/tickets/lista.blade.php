@@ -102,10 +102,10 @@
                                             
                                         </td>
                                         <td>
-                                            @if (($ticket->ticket_ot->count() > 0) && ($ticket->nivel_id == 3))
+                                            @if (($ticket->ticket_ot->count() > 0) && ($ticket->area_id == 3))
                                                 @php ($fila = $ticket->ticket_ot->first())
                                                 <a target="_blank" class="fa fa-eye" title="VER OT" href="{{ route('ots.show', $fila->id) }}"></a>
-                                            @elseif ($ticket->nivel_id == 3)
+                                            @elseif ($ticket->area_id == 3)
                                                 <a class="fa fa-copy" title="CREAR OT" href="{{ route('ots.crear',$ticket->id) }}"></a>
                                             @endif
                                         </td>
