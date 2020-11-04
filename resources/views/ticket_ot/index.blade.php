@@ -61,10 +61,9 @@
     			<td>
                     @if (($lat_serv != null) && ($lat_serv != ''))
                         <a class="btn btn-info btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_serv}},{{$long_serv}}" target=”_blank” title="COORDENADAS"></a>
-                    @elseif (($lat_fact != null) && ($lat_fact != ''))                    
-                        <a class="btn btn-info btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_fact}},{{$long_fact}}" target=”_blank” title="COORDENADAS"></a>
+                    @elseif (($lat_fact != null) && ($lat_fact != ''))
+                        <a class="btn btn-success btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_fact}},{{$long_fact}}" target=”_blank” title="COORDENADAS"></a>
                     @endif
-    				
 
     				<a class="btn btn-success btn-sm fa fa-comments" attr="{{ $row->tickets->id }}" title="COMENTARIOS"></a>
 

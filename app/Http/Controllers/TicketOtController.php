@@ -382,6 +382,12 @@ class TicketOtController extends Controller
         $ticket = Ticket::find( $request->ticket_id );
         // CIERRE DE LA OT
         $la_ot = TicketOt::where('ticket_id',$request->ticket_id)->first()->update([ 'estado_id' => 8]);
+        //GRABAR EL COMENTARIO
+        TicketComentario::create([  'usuarios_id' => $user_cierre->id,
+                                    'comentario' => $request->observaciones,
+                                    'fecha'     => date('Y-m-d H:i:s'),
+                                    'tickets_id' => $request->ticket_id
+                                ]);
 
         // SUBIR LOS FILES
         $form = $request->all();

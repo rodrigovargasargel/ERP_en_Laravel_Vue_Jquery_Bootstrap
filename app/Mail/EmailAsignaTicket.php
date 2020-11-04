@@ -8,6 +8,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Support\Facades\Auth;
 
 class EmailAsignaTicket extends Mailable
 {
@@ -22,6 +23,7 @@ class EmailAsignaTicket extends Mailable
     public $ticket;
     public $tipo;
     public $modificacion;
+    public $usuario;
     public $arr_titulo = array( 
                                 1 => "Asignación Ticket de Soporte N° ", 
                                 2 => "Ásignación Orden de Trabajo para Ticket N° ",
@@ -32,6 +34,7 @@ class EmailAsignaTicket extends Mailable
     {
         $this->ticket = $ticket;
         $this->tipo = $tipo;
+        $this->usuario = Auth::user()->nombre;
         $this->modificacion = $modificacion;
     }
 
@@ -48,6 +51,7 @@ class EmailAsignaTicket extends Mailable
             'ticket' => $this->ticket,
             'tipo' => $this->tipo,
             'modificacion' => $this->modificacion,
+            'usuario' => $this->usuario,
             'titulo' => $this->arr_titulo[$this->tipo].$this->ticket->id
         ]);
     }
