@@ -25,8 +25,8 @@
 	@include('ticket_ot.modal_comentarios')
 	@include('ticket_ot.modal_cierre_ot')
     @include('ticket_ot.entregas.form_equipos')
-
-	<table class="table table-bordered dataTabless">
+    <div  class="table-responsive">
+	    <table class="table table-bordered dataTabless">
         <thead>
     		<tr>
     			<th> N° OT </th>
@@ -78,6 +78,7 @@
 		@endforeach
         </tbody>
 	</table>
+    </div>
 	{!! $data->links() !!}
 	<p class="text-center text-primary"><small> -- . -- </small></p>
 

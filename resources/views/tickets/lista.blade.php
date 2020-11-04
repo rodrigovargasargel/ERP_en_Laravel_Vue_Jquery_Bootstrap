@@ -3,6 +3,16 @@
     Tickets
 @endsection
 @section('content')
+    <?php
+    if (isset($area_old)){
+        $areaold=$area_old;
+    }
+    else{
+        $areaold="0";
+    }
+    use Carbon\Carbon;
+
+    ?>
 
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-10">
@@ -37,7 +47,30 @@
             <div class="col-lg-12">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
-                        <h5>Lista de Tickets</h5>
+                        <div class="col-lg-4">
+                            <h5><i class="fa fa-files-o"></i>  Tickets Emitidos</h5>
+                        </div>
+
+                        <div class="col-lg-8 ">
+                            <form name="filtro" id="filtro" method="put" action="{{ url('tickets/show') }}">
+                                {{csrf_field()}} {{ method_field('PUT') }}
+                                <div class="col-lg-3 pull-left" >
+
+                                </div>
+                                <div class="col-lg-9">
+                                    <select class="selectpicker form-control " style="border-color: green;" name="area" id="area" data-live-search="true" onchange="$('#toggleSpinners').click(); this.form.submit()" >
+                                        <option value=0>-Todas las Areas-</option>
+                                        @foreach($areas as $area)
+                                            <option value="{{$area->id}}" {{ $areaold ==$area->id ? 'selected' : '' }} id="{{$area->id}}">{{$area->nombre}} </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+
+                            </form>
+
+                        </div>
+
+
 
                     </div>
                     <div class="ibox-content">

@@ -71,6 +71,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::put('/ticket/{id}/actualizar','TicketController@actualizar')->name('tickets.actualizar');
         Route::get('/ticket/{id}/resumen_historico','TicketController@resumen_historico');
         Route::post('/ticket/subir_archivos','TicketController@subir_archivos')->name('ticket/subir_archivos');
+        Route::put('/ticket/show', 'TicketController@lista_filtro')->name("/ticket/show");
         /**============================ TICKETS =================================== */
 
         /**============================ RUTAS FERMIN ============================== */
