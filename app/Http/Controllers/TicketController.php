@@ -328,7 +328,8 @@ class TicketController extends Controller
                 if ($ticket->area_id == 4) $destino_email = 'tkt-area-comerc';
 
 
-               
+                $ticket->rvcomentario=$inputs['comentario'];
+                $ticket->usuariomodifica=Auth::user()->nombre;
                 $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', $destino_email)->first();
                 $user_crea = User::find(Auth::user()->id);
                 if ( isset($emilios->correo_usuarios) && $this->enviar_email ) {

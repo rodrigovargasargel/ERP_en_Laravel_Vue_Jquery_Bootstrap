@@ -250,8 +250,8 @@
                                 
                                 <div class="col-lg-12">
                                     <div class="form-group">
-                                        <label for="">Descripción</label>
-                                        <textarea name="descripcion" value="{{old('descripcion')}}" id="" cols="30" rows="5" class="form-control">{{old('descripcion')}}</textarea>
+                                        <label for="">Descripción <small>(Máx. 1500 caracteres)</small></label>
+                                        <textarea maxlength="1500" name="descripcion" value="{{old('descripcion')}}" id="" cols="30" rows="5" class="form-control">{{old('descripcion')}}</textarea>
                                     </div>
                                 </div>
                             </div>

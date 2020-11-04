@@ -241,8 +241,8 @@
                                 </div>
                                 <div class="col-lg-12">
                                     <div class="form-group">
-                                        <label for="">Comentario</label>
-                                        <textarea name="comentario" value="{{old('comentario')}}" id="" cols="30" rows="5" class="form-control"></textarea>
+                                        <label for="">Comentario <small>(Máx. 1500 caracteres)</small></label>
+                                        <textarea maxlength="1500"  name="comentario" value="{{old('comentario')}}" id="" cols="30" rows="5" class="form-control"></textarea>
                                     </div>
                                 </div>
                             </div>
