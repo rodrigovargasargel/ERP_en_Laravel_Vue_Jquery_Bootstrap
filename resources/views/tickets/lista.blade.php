@@ -178,7 +178,7 @@
                     </div>
                     <div class="modal-body">
 
-                        <input type="text" name="id_report" id="id_report" value="">
+                        <input type="hidden" name="id_report" id="id_report" value="">
                         <div class="ibox-content">
                             <div class="row">
 
