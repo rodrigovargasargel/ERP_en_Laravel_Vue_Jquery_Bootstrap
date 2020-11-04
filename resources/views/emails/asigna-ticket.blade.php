@@ -114,7 +114,7 @@
         <hr>
         <h4 class="sub-titulo">Fecha Modificación: <span class="parrafo">{{ @$ticket->updated_at }}</span></h4>
         <h4 class="sub-titulo">Campos Modificados: <span class="parrafo">{{ @$modificacion }}</span></h4>
-        <h4 class="sub-titulo">Usuario Responsable: <span class="parrafo">{{ @$ticket->usuario->nombre }}</span></h4>
+        <h4 class="sub-titulo">Usuario Responsable: <span class="parrafo">{{ @$usuario }}</span></h4>
       @endif
 
     @if ( $tipo == 2 )
