@@ -86,7 +86,8 @@
                                 <th>Saldo</th>
                                 <th>A favor</th>
                                 <th>Num Docs</th>
-                                <th>Acciones</th>
+                                <th>Clasificacion</th>
+                                <th>Opciones</th>
                                 <!--<th>Responsable</th>
                                <th>Numero_hes</th>
                                <th>Acciones</th>-->
@@ -232,6 +233,9 @@
                                              @endif
 
                                          </td>
+                                        <td>
+                                            {{@$factura->clasificacion->nombre}}
+                                        </td>
                                         <td>
                                             @if($factura->EstatusFacturacion==1) <!--  cuando no tiene NC-->
                                             <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{$factura->Id}})" class="badge badge-success" > <i class="fa fa-send-o"></i></a>

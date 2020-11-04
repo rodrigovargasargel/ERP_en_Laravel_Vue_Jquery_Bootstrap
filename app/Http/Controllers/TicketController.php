@@ -134,7 +134,7 @@ class TicketController extends Controller
             $msge_email = 'Ticket Creado Correctamente';
             if ( isset($emilios->correo_usuarios) && $this->enviar_email ) { // siempre se envia email && isset($ticket->nivel_id) && (($ticket->nivel_id) > 1 ) && isset($ticket->tecnico_id)){
                 $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
-                $cc = 'varas.argel@gmail.com';
+                $cc = Auth::user()->email;
                 if (strlen($user_crea->email) > 5 ) {
                     $cc = $user_crea->email;
                 }
@@ -261,7 +261,7 @@ class TicketController extends Controller
             }
             if($ticket->area_id != $inputs['area_id']){
                 $ticket->area_id = $inputs['area_id'];
-                $modificaciones.= ", area a " .  $inputs['area_id'];
+                $modificaciones.= ", area " ;
             }
             if($ticket->cliente_id != $inputs['cliente_id']){
                 $ticket->cliente_id = $inputs['cliente_id'];
@@ -330,7 +330,7 @@ class TicketController extends Controller
                 $user_crea = User::find(Auth::user()->id);
                 if ( isset($emilios->correo_usuarios) && $this->enviar_email ) {
                     $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
-                    $cc = 'teledatadte@teledata.cl';
+                    $cc =Auth::user()->email;
                     if (strlen($user_crea->email) > 5 ) $cc = $user_crea->email;
 
                     $usuarios = User::select('email')->whereIn('id', $users_ids)->get();

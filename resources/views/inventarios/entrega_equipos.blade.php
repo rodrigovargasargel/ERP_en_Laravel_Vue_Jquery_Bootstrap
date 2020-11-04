@@ -156,7 +156,7 @@
                                                             @endif
                                                         </td>
                                                             <td>{{$detalle->producto->codigo_barra}}</td>
-                                                        <td><small>{{$mac_serie_con_formato}}</small></td>
+                                                        <td><small>{{ $detalle->mac_serie}}</small></td>
                                                         <td> <small>{{@$detalle->producto->tipo_producto->nombre}} {{@$detalle->producto->marca->nombre}} {{@$detalle->producto->modelo->nombre}}</small></td>
 
                                                     </tr>
@@ -173,7 +173,7 @@
                                             </tfoot>
                                         </table>
                                         <div class="form-group">
-                                            <textarea class="form-control" name="observaciones" id="observaciones" placeholder="Observaciones: Escribe algo aqui..."  rows="5"></textarea>
+                                            <textarea class="form-control" name="observaciones" id="observaciones" placeholder="Observaciones: Escribe algo aqui..."  rows="5"> OT N°:  </textarea>
                                         </div>
                                         <div class="hr-line-dashed"  style="border: 1px solid;  border-color: #5cb85c;"></div>
                                         <div class="form-group">
