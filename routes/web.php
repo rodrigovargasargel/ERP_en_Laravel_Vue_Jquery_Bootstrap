@@ -70,6 +70,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/usuarios/nivel_usuario/{nivel_id}','Usuario_Controller@usuarios_nivel')->name('usuarios.nivel');
         Route::put('/ticket/{id}/actualizar','TicketController@actualizar')->name('tickets.actualizar');
         Route::get('/ticket/{id}/resumen_historico','TicketController@resumen_historico');
+        Route::post('/ticket/subir_archivos','TicketController@subir_archivos')->name('ticket/subir_archivos');
         /**============================ TICKETS =================================== */
 
         /**============================ RUTAS FERMIN ============================== */

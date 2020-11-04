@@ -21,6 +21,11 @@ class Ticket extends Model
         return $this->hasMany(TicketOt::class);
     }
 
+    public function archivos()
+    {
+        return $this->hasMany(ticket_archivo::class, 'ticket_id', 'id');
+    }
+
     public function ticket_tipo() {
         return $this->belongsTo(TicketTipo::class, 'tipo_id', 'id');
     }

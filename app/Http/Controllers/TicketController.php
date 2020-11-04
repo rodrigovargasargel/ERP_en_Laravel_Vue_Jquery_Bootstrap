@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ticket_archivo;
 use Illuminate\Http\Request;
 use App\Models\TicketOrigen;
 use App\Models\TicketTipo;
@@ -36,7 +37,7 @@ class TicketController extends Controller
      */
     public function index()
     {
-        $tickets = Ticket::with(['ticket_origen'])->with('usuario')->orderby('id','desc')->get();
+        $tickets = Ticket::with(['ticket_origen'])->with('usuario')->with('archivos')->orderby('id','desc')->get();
         return view('tickets.lista',['tickets'=>$tickets]);
 
     }
@@ -326,6 +327,8 @@ class TicketController extends Controller
                 if ($ticket->area_id == 3) $destino_email = 'tkt-area-logist';
                 if ($ticket->area_id == 4) $destino_email = 'tkt-area-comerc';
 
+
+               
                 $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', $destino_email)->first();
                 $user_crea = User::find(Auth::user()->id);
                 if ( isset($emilios->correo_usuarios) && $this->enviar_email ) {
@@ -543,5 +546,35 @@ class TicketController extends Controller
             'auditorias' => $auditorias->count()>0?$auditorias->toArray():[]
         ], 200);
 
+    }
+
+    public function  subir_archivos(Request $request)
+    {
+        // dd('hola');
+        $request->validate([
+            //  'archivo'=>'required',
+            'id_report' => 'required',
+        ]);
+
+        $id_report = $request->id_report;
+        $hoy = date('Y-m-d H:i:s');
+        // dd($request->archivo);
+        if (($request->archivo != null) || ($request->archivo != "")) {
+            foreach ($request->archivo as $photo) {
+                $filename = $photo->store('public/archivos');
+                $path = str_replace('public/', '/', $filename);
+                $sql2 = New ticket_archivo();
+                $sql2->ticket_id = $id_report;
+                $sql2->path = $path;
+                $sql2->save();
+
+            }
+            return response()
+                ->json(["Success" => "True"]);
+
+        } else {
+            return response()
+                ->json(["Success" => "False"]);
+        }
     }
 }

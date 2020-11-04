@@ -69,7 +69,7 @@
 			<p> {{ @$ot->ticket_estado->nombre}} </p>
 		</div>
 	</div>
-
+	<hr>
 	<div class="col-lg-12">
 		<div class="row">
 			<div class="col-lg-12"> <h3> Imágenes </h3> </div>

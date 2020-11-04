@@ -53,10 +53,10 @@
                                     <th>Contacto</th>
                                     <th>Area</th>
                                     <th>Cliente</th>
-                                    <th>Servicio</th>
                                     <th>Creado Por</th>
                                     <th>Estado</th>
-                                    <th>Accion(s)</th>
+                                    <th>Archivos</th>
+                                    <th>Opciones</th>
                                     <th>OT</th>
                                 </tr>
                                 </thead>
@@ -85,9 +85,9 @@
                                         <td>
                                             {{@$ticket->clientes?$ticket->clientes->nombre:''}}
                                         </td>
-                                        <td>
+                                       <!-- <td>
                                             {{@$ticket->servicios?$ticket->servicios->Codigo:''}}  {{$ticket->servicios?$ticket->servicios->Direccion:''}} {{$ticket->servicios?$ticket->servicios->Descripcion:''}}  {{$ticket->servicios?$ticket->servicios->Conexion:''}}
-                                        </td>
+                                        </td>-->
                                         <td>
                                             {{@$ticket->usuario->nombre}}
                                         </td>
@@ -97,9 +97,42 @@
                                         </td>
 
                                         <td>
-                                            <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit" title="Editar Ticket"></i></a>
-                                            <button class="btn btn-success" onclick="cargarComentarios({{$ticket}})"><i class="fa fa-comment" title="Comentarios"></i></button>
-                                            
+                                            @if(@$ticket->archivos->count() !=0)
+                                                @foreach($ticket->archivos as $file)
+
+                                                    <?php
+                                                    $archivo=explode('.',$file->path);
+                                                    // echo $archivo[1];
+                                                    if(($archivo[1]=='png') ||($archivo[1]=='jpg')||($archivo[1]=='jpeg')||($archivo[1]=='gif'))
+                                                    {
+                                                    ?>
+                                                    <a data-toggle="modal" data-target="#myModal3"  data-id="{{$file->path}}" class="open-Modal"> <i class="text-warning fa fa-file-image-o "></i></a>
+                                                    <?php
+                                                    }
+                                                    if ($archivo[1]=='pdf')
+                                                    {
+                                                    ?>
+
+
+                                                    <a  target="_blank"  href="{{'/storage/'}}{{$file->path}}" > <i class="text-danger fa fa-file-pdf-o "></i></a>
+                                                    <?php  }
+                                                    if(($archivo[1]=='doc')||($archivo[1]=='docx')||($archivo[1]=='xls')||($archivo[1]=='xlsx'))
+                                                    {
+                                                    ?>
+
+                                                    <a  target="_blank"  href="{{'/storage/'}}{{$file->path}}" > <i class="text-info fa fa-file-archive-o "></i></a>
+                                                    <?php  } ?>
+                                                @endforeach
+
+                                            @endif
+                                        </td>
+
+
+                                        <td>
+
+                                            <a href="#" onclick="cargarComentarios({{$ticket}})"><i class="fa fa-comment" title="Comentarios"></i></a> |
+                                            <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit" title="Editar Ticket"></i></a> |
+                                            <a data-toggle="modal" data-target="#myModal2"  data-id="{{@$ticket->id}}" class="open-Modal2"> <i class="fa fa-upload text-primary " title="Adjuntar Imagen o Ficha"></i></a>
                                         </td>
                                         <td>
                                             @if (($ticket->ticket_ot->count() > 0) && ($ticket->area_id == 3))
@@ -122,6 +155,81 @@
     </div>
   
   <!-- Modal -->
+                <!-- subida de archivos-->
+    <div class="modal inmodal" id="myModal2" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog">
+            <form name="form_archivos" id="form_archivos" enctype="multipart/form-data" class="form-horizontal" method="post">
+                {{csrf_field()}}
+                <div class="modal-content animated bounceInRight">
+                    <div class="modal-header">
+                        <h4 class="modal-title">Subir Imagen o archicos  del Ticket  <i class="fa fa-upload"></i></h4>
+                        <div>
+                            @if (count($errors)>0)
+                                <div class="alert alert-danger">
+                                    <ul>
+                                        @foreach($errors->all() as $error)
+                                            <li>{{$error}}
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="modal-body">
+
+                        <input type="text" name="id_report" id="id_report" value="">
+                        <div class="ibox-content">
+                            <div class="row">
+
+                                <div class="col-lg-12">
+                                    <div class="fileinput fileinput-new " data-provides="fileinput">
+                                                                                             <span class="btn btn-default btn-file "><text class="text-success" >Puede Seleccionar varios a la vez</text>
+                                                                                             <input type="file" class="form-control" id="archivo[]" name="archivo[]" multiple/>
+                                                                                             </span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-success" >Subir Archivo(s)</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!--show archivos adjuntos-->
+    <div class="modal inmodal" id="myModal3" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content animated bounceInRight">
+                <!-- <div class="modal-header">
+                     <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                     <i class="fa fa-laptop modal-icon"></i>
+                     <h4 class="modal-title">Modal title</h4>
+                     <small class="font-bold">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</small>
+                 </div>-->
+                <div class="modal-body">
+
+                    <div class="dropbox">
+                        <img  id="imageBox"  class="img-responsive img-thumbnail" >
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- historial -->
   <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
@@ -300,6 +408,54 @@
 
             });
         };
+
+
+        // abrir modal para ver cargar archivos en compra finalizada.
+
+        $(document).on("click", ".open-Modal2", function () {
+            var myDNI = $(this).data('id');
+            document.getElementById('id_report').value =  myDNI ;
+        });
+
+        //********************************************************** subir y guardar archivos desde la modal ********************************
+
+        $('#form_archivos').on('submit',function(e) {
+            e.preventDefault(e);
+            var dis=this;
+            // console.log( id_report);
+            console.log(dis);
+            $.ajax({
+
+                url: '{{url('/')}}/ticket/subir_archivos',
+                type: $(dis).attr("method"),
+                dataType: "JSON",
+                data: new FormData(this),
+                processData: false,
+                contentType: false,
+
+                //dataType: 'json',
+                success: function (data) {
+                    //console.log(data);
+                    $('#form_archivos').trigger("reset");
+                    swal("OK", "Registro Guardado", "success");
+                    $('#myModal2').hide(); //cierre de modal
+                    location.reload();
+
+                },
+                error: function (data) {
+                    $('#form_archivos').trigger("reset");
+                    swal("ERROR", "NO seleccionaste ningun archivo!", "error");
+                    $('.modal-backdrop').remove();//eliminamos el backdrop del modal
+
+                }
+            })
+
+        });
+        // abrir modal para ver archivos adjuntos
+        $(document).on("click", ".open-Modal", function () {
+            var myDNI = $(this).data('id');
+            document.getElementById('imageBox').src = '{{'../storage/'}}' + myDNI ;
+        });
 
     </script>
 @endsection
