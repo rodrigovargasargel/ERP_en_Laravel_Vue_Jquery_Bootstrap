@@ -162,7 +162,7 @@
                 {{csrf_field()}}
                 <div class="modal-content animated bounceInRight">
                     <div class="modal-header">
-                        <h4 class="modal-title">Subir Imagen o archicos  del Ticket  <i class="fa fa-upload"></i></h4>
+                        <h4 class="modal-title">Subir Imagen o Archivos  del Ticket  <i class="fa fa-upload"></i></h4>
                         <div>
                             @if (count($errors)>0)
                                 <div class="alert alert-danger">
