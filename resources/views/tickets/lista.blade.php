@@ -62,41 +62,51 @@
                                 </thead>
                                 <tbody>
                                 @foreach($tickets as $key=>$ticket)
+                                    <?php
+                                            if($ticket->estado_id==8){
+                                                $clase="text-muted xs";
+                                                $badge="badge";
+                                            }
+                                            else{
+                                                $clase="text-success";
+                                                $badge="badge badge-success";
+                                            }
+                                             ?>
                                     <tr>
-                                        <td>
+                                        <td class="{{$clase}}" >
                                             {{@$ticket->id}}
                                         </td>
-                                        <td>
+                                        <td class="{{$clase}}">
                                             {{@$ticket->created_at}}
                                         </td>
-                                        <td>
+                                        <td class="{{$clase}}">
                                             {{@$ticket->ticket_origen->nombre}}
                                         </td>
-                                        <td>
+                                        <td class="{{$clase}}">
                                             {{@$ticket->nombre_solicitante}}
                                         </td>
-                                        <td>
+                                        <td class="{{$clase}}">
                                             {{@$ticket->contacto_solicitante}}
                                         </td>
-                                        <td>
+                                        <td class="{{$clase}}">
                                             {{@$ticket->ticket_area?$ticket->ticket_area->nombre:''}}
                                         </td>
 
-                                        <td>
+                                        <td class="{{$clase}}">
                                             {{@$ticket->clientes?$ticket->clientes->nombre:''}}
                                         </td>
                                        <!-- <td>
                                             {{@$ticket->servicios?$ticket->servicios->Codigo:''}}  {{$ticket->servicios?$ticket->servicios->Direccion:''}} {{$ticket->servicios?$ticket->servicios->Descripcion:''}}  {{$ticket->servicios?$ticket->servicios->Conexion:''}}
                                         </td>-->
-                                        <td>
+                                        <td class="{{$clase}}">
                                             {{@$ticket->usuario->nombre}}
                                         </td>
 
-                                        <td>
-                                            {{@$ticket->ticket_estado->nombre}}
+                                        <td class="{{$clase}}">
+                                           <span class="{{$badge}}"> {{@$ticket->ticket_estado->nombre}}</span>
                                         </td>
 
-                                        <td>
+                                        <td class="{{$clase}}">
                                             @if(@$ticket->archivos->count() !=0)
                                                 @foreach($ticket->archivos as $file)
 
@@ -106,7 +116,7 @@
                                                     if(($archivo[1]=='png') ||($archivo[1]=='jpg')||($archivo[1]=='jpeg')||($archivo[1]=='gif'))
                                                     {
                                                     ?>
-                                                    <a data-toggle="modal" data-target="#myModal3"  data-id="{{$file->path}}" class="open-Modal"> <i class="text-warning fa fa-file-image-o "></i></a>
+                                                    <a data-toggle="modal" data-target="#myModal3"  data-id="{{$file->path}}" class="open-Modal"> <i class="{{$clase}} fa fa-file-image-o "></i></a>
                                                     <?php
                                                     }
                                                     if ($archivo[1]=='pdf')
@@ -114,13 +124,13 @@
                                                     ?>
 
 
-                                                    <a  target="_blank"  href="{{'/storage/'}}{{$file->path}}" > <i class="text-danger fa fa-file-pdf-o "></i></a>
+                                                    <a  target="_blank"  href="{{'/storage/'}}{{$file->path}}" > <i class="{{$clase}} fa fa-file-pdf-o "></i></a>
                                                     <?php  }
                                                     if(($archivo[1]=='doc')||($archivo[1]=='docx')||($archivo[1]=='xls')||($archivo[1]=='xlsx'))
                                                     {
                                                     ?>
 
-                                                    <a  target="_blank"  href="{{'/storage/'}}{{$file->path}}" > <i class="text-info fa fa-file-archive-o "></i></a>
+                                                    <a  target="_blank"  href="{{'/storage/'}}{{$file->path}}" > <i class="{{$clase}} fa fa-file-archive-o "></i></a>
                                                     <?php  } ?>
                                                 @endforeach
 
@@ -128,18 +138,20 @@
                                         </td>
 
 
-                                        <td>
+                                        <td class="{{$clase}}">
 
-                                            <a href="#" onclick="cargarComentarios({{$ticket}})"><i class="fa fa-comment" title="Comentarios"></i></a> |
-                                            <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit" title="Editar Ticket"></i></a> |
-                                            <a data-toggle="modal" data-target="#myModal2"  data-id="{{@$ticket->id}}" class="open-Modal2"> <i class="fa fa-upload text-primary " title="Adjuntar Imagen o Ficha"></i></a>
+                                            <a href="#" onclick="cargarComentarios({{$ticket}})"><i class="fa fa-comment  {{$clase}}" title="Comentarios"></i></a> |
+                                                @if ($ticket->estado_id != 8)
+                                                <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit {{$clase}}" title="Editar Ticket"></i></a> |
+                                               @endif
+                                            <a data-toggle="modal" data-target="#myModal2"  data-id="{{@$ticket->id}}" class="open-Modal2"> <i class="fa fa-upload {{$clase}} " title="Adjuntar Imagen o Ficha"></i></a>
                                         </td>
-                                        <td>
+                                        <td class="{{$clase}}" >
                                             @if (($ticket->ticket_ot->count() > 0) && ($ticket->area_id == 3))
                                                 @php ($fila = $ticket->ticket_ot->first())
-                                                <a target="_blank" class="fa fa-eye" title="VER OT" href="{{ route('ots.show', $fila->id) }}"></a>
+                                                <a target="_blank" class="fa fa-eye {{$clase}}" title="VER OT" href="{{ route('ots.show', $fila->id) }}"></a>
                                             @elseif ($ticket->area_id == 3)
-                                                <a class="fa fa-copy" title="CREAR OT" href="{{ route('ots.crear',$ticket->id) }}"></a>
+                                                <a class="fa fa-copy {{$clase}}" title="CREAR OT" href="{{ route('ots.crear',$ticket->id) }}"></a>
                                             @endif
                                         </td>
                                     </tr>
@@ -266,7 +278,7 @@
 
         $(document).ready(function(){
             $('.dataTables-example').DataTable({
-                pageLength: 25,
+                pageLength: 100,
                 responsive: true,
                 order: [[0, "desc"]],
                 dom: '<"html5buttons"B>lTfgitp',
