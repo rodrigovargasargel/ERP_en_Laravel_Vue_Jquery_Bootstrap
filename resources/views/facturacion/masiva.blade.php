@@ -367,9 +367,9 @@
 
                             },
                             error: function (response) {
-                                //console.log(data)
-                                swal("Ups!", "Hubo problema lógico con base de datos!", "error");
-
+                                console.log('hola: '+response);
+                                $("#factura"+index).html("Error en el envio de correo, revisar contacto de cliente");
+                                //swal("Ups!", "Hubo problema lógico con base de datos!", "error");
 
                             }
                         });

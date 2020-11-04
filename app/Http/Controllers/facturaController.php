@@ -156,7 +156,7 @@ class facturaController extends Controller
 
     public function facturar_masiva(Request $request){
         $mensaje="";
-        $modo=1;
+        $modo=2;
         $rv_estado=0;
         Carbon::setLocale('es');
         $date = Carbon::now();
@@ -189,7 +189,7 @@ class facturaController extends Controller
             // $expirationDate = date('Y-m-d', $FacturaBsale['expirationDate']);
             $expirationDate = gmdate("Y-m-d", $FacturaBsale['expirationDate']);
 
-            if ($modo == 1) {
+            if ($modo == 2) {
                 //  Insertar Factura
                 $sql = new factura();
                 $sql->Rut = $Cliente['rut'];;
@@ -226,7 +226,7 @@ class facturaController extends Controller
 
                 if ($sql->save()) {
 
-                   $enviomail= $this->enviar_documento($sql->id);
+                 //
 
                     foreach ($Detalles as $Detalle) {
 
@@ -263,9 +263,11 @@ class facturaController extends Controller
                     }
 
 
-                    $rv_estado = 1; //se emitio documento real
-
-
+                   if( !$this->enviar_documento($sql->id)) {
+                        $mensaje="Error al enviar el correo";
+                       return response()
+                           ->json(["success" => false, 'msg' => $mensaje,'url' => '']);
+                   }
                 }
                 else{
                     $mensaje="No se guardó en ERP, No se envió correo ";
@@ -989,7 +991,7 @@ class facturaController extends Controller
           $TipoToken=1;
           $tipoNotaCredito = $request->tipoNotaCredito;
           $DetallesSeleccionados=false;
-          $Cliente=Cliente::query()->where('rut','=',$rut)->first();
+          $Cliente=Cliente::query()->with('contacto')->where('rut','=',$rut)->first();
 
                   $details = array();
                   $cont=0;
@@ -1093,7 +1095,30 @@ class facturaController extends Controller
                               $Factura["NumeroDocumento"]=$NumeroDocumento;
                               $Factura["UrlPdfBsale"]=$UrlPdf;
 
-                              Mail::to("rvargas@teledata.cl")->cc($cc)->bcc($correo_destino2)->send(new envia_nc($Factura));
+                          if (($Cliente->correo=="")||($Cliente->correo==null))
+                              $correo_destino='fpezzuto@teledata.cl';
+                          else
+                              $correo_destino=$Cliente->correo; //. ','.$factura->cliente->correo;
+
+                          $contactos=Contacto::query()->where('rut', $Cliente->rut)->get();
+                          if ($contactos){
+                              $contactList = [];
+                              $i=0;
+
+                              // Fill the array element
+                              foreach($contactos as $contact){
+                                  $contactList[$i] = $contact->correo;
+                                  $i++;
+                              }
+
+                              array_push($contactList, "rvargas@teledata.cl");
+                              array_push($contactList, "fpezzuto@teledata.cl");
+
+                              $cc=$contactList;
+
+                          }
+
+                              Mail::to($correo_destino)->cc($cc)->bcc($correo_destino2)->send(new envia_nc($Factura));
 
 
 
