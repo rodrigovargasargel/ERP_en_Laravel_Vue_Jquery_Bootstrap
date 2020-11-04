@@ -29,7 +29,7 @@
 	<table class="table table-bordered dataTabless">
         <thead>
     		<tr>
-    			<th> Ticket </th>
+    			<th> N° OT </th>
     			<th> Cliente </th>
     			<th> Servicio </th>
     			<th> Fecha Visita </th>
@@ -42,8 +42,15 @@
         </thead>
         <tbody>
 		@foreach ($data as $row)
+            @php($lat_serv  = @$row->tickets->servicios->Latitud)
+            @php($long_serv = @$row->tickets->servicios->Longitud)
+            @php($lat_fact  = @$row->tickets->servicios->factibilidad->latitud)
+            @php($long_fact = @$row->tickets->servicios->factibilidad->longitud)
+
     		<tr>
-    			<td> {{ @$row->tickets->id }} </td>
+    			<td> {{ @$row->tickets->id }} 
+                    <a class="btn btn-info btn-sm fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
+                </td>
     			<td> {{ @$row->tickets->clientes->nombre }} </td>
     			<td> {{ @$row->tickets->servicios->Codigo }} </td>
     			<td> {{ @$row->tickets->fecha_visita }} </td>
@@ -52,7 +59,13 @@
     			<td> {{ @$row->ticket_ot_equipo->count() }} <i class="equipos fa fa-eye" tkt="{{@$row->tickets->id}}" attr="{{ $row->id }}"></i> &nbsp; &nbsp; <span class="btn btn-success btn-xs fa fa-forward text-info" tecnico="{{ @$row->tickets->tecnico_id }}" cliente="{{ @$row->tickets->cliente_id }}" serv="{{ @$row->tickets->servicios_id }}" title="Entrega de Equipos"></span></td>
     			<td class="ot-{{ $row->id }}"> {{ @$row->ticket_estado->nombre }} </td>
     			<td>
-    				<a class="btn btn-info btn-sm fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
+                    @if (($lat_serv != null) && ($lat_serv != ''))
+                        <a class="btn btn-info btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_serv}},{{$long_serv}}" target=”_blank” title="COORDENADAS"></a>
+                    @elseif (($lat_fact != null) && ($lat_fact != ''))                    
+                        <a class="btn btn-info btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_fact}},{{$long_fact}}" target=”_blank” title="COORDENADAS"></a>
+                    @endif
+    				
+
     				<a class="btn btn-success btn-sm fa fa-comments" attr="{{ $row->tickets->id }}" title="COMENTARIOS"></a>
     				<a class="btn btn-warning btn-sm fa fa-edit" href="{{ route('ots.edit', $row->id) }}" title="EDITAR"></a>
     				@if ($row->estado_id != 8)
@@ -207,49 +220,6 @@
         $("#id_tkt").val($(this).attr('attr'));
         $('#modal-cierre-ot').modal('show');
     });
-/*
-    $(document).on('click', '.images', function() {
-        tkt = $(this).attr('attr');
-        img = $(this).attr('ot');
-        $(".id_tkt").html(tkt);
-        $.ajax({
-            url: "{{ url('ots/imagenes') }}/"+img,
-            type: 'GET',
-            dataType:'json',
-            success: function(data) {
-                //var data = JSON.parse(response)
-                var htmls = ''
-                var pdff = ''
-                if (( data.status != null) && (data.status == true)) {
-                    Object.entries(data.imagenes).forEach(([key, value]) => {
-                        console.log(value.tipo_imagen + " {{url("/")}}/storage" + value.path + " " + value.extension) 
-                        if (value.extension == 'jpeg' || value.extension == 'jpg' || value.extension == 'png') {
-                            htmls = htmls + '<div class="item"><a class="lightbox" href="{{url("/")}}' + '/storage'+value.path+'"><img src="{{url("/")}}'+'/storage'+value.path+'" alt="" class="img-responsive" style="max-width:300px"></a></div>';
-
-                        } else if (value.extension == 'pdf'){
-                            pdff = pdff + '<p><a class="lightbox" href={{url("/")}}"' + "/storage"+value.path+'">'+value.nombre+'</a></p>';
-                        }
-                    })
-                    $('#shoots').html(htmls);
-                    $('#pdfs').html(pdff);
-
-                    //bootbox.alert(data.status);
-                } else {
-                    bootbox.alert('Ha ocurrido un error :-(  No se pueden mostrar imágenes');
-                }
-            },
-            error:function (jqXHR, exception) {
-                let errores = "";
-                obj = jqXHR.responseJSON.errors;
-                Object.keys(obj).forEach(function(key) {
-                  errores += obj[key];
-                })
-                bootbox.alert('Ha ocurrido un error :-( '+ errores );
-            }
-        });
-
-        $('#modal-imagen-ot').modal('show');
-    });*/
 
     $(document).on('click', '.toggle-check', function() {
         var url = "{{ url('ots/entregas') }}"

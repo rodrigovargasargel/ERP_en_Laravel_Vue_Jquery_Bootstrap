@@ -80,6 +80,10 @@ class Contacto_Factibilidad extends Model
         return $this->belongsTo(Estado::class,'estados_id_2');
     }
 
+    public function servicios(){
+        return $this->hasOne(Servicio::class, 'id', 'contacto_factibilidades_id');
+    }
+
     public function getRutCompletoAttribute(){
         $valor = "";
         if($this->rut && $this->dv){
