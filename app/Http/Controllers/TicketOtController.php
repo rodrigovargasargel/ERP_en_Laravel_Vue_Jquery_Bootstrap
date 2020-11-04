@@ -544,7 +544,8 @@ class TicketOtController extends Controller
     public function imagenes_ot(TicketOt $ot)
     {
         $imagenes = TicketOtImagen::select('tipo_imagen', 'path', 'extension', 'nombre')->where('ticket_ot_id', $ot->id)->get();
-        return view('ticket_ot.modal_imagenes', compact('imagenes', 'ot'));
+        $ticket = Ticket::find($ot->ticket_id);
+        return view('ticket_ot.modal_imagenes', compact('imagenes', 'ot', 'ticket'));
     }
 
 }
