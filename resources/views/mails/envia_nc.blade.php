@@ -313,7 +313,7 @@
                             <table role="presentation" border="0" cellpadding="0" cellspacing="0">
                                 <tr>
                                     <td>
-                                        <p>Estimado Clienye:  {{@$email_content->Cliente->nombre}} </p>
+                                        <p>Estimado Cliente:  {{@$email_content->Cliente->nombre}} </p>
                                         La Nota de Crédito # {{@$email_content->NumeroDocumento}}  se generó con éxito y ha sido adjuntada en este correo.
                                         <br><br>
                                         Puede visualizar o descargar el documento haciendo click en el siguiente enlace:<br>
