@@ -93,7 +93,24 @@
 	                @endforeach
 	            </select>
 			</div>
-			<div class="col-xs-12 col-sm-12 col-md-12">
+		</div>
+		<div class="row">
+			<div class="col-xs-6 col-sm-3 col-md-2">
+				<strong> Latitud:</strong>
+				<div class="form-group ">
+					<input type="text" name="latitud" id="latitud" class="form-control coordenaditas" value="{{ $ticket->latitud }}">
+					<input type="hidden" name="latitudh" id="latitudh" value="{{ $ticket->latitud }}">
+					<input type="hidden" name="servicio" id="servicio" value="{{ @$ticket->servicios->Id }}">
+				</div>
+			</div>
+			<div class="col-xs-6 col-sm-3 col-md-2">
+				<strong> Longitud:</strong>
+				<div class="form-group ">
+					<input type="text" name="longitud" id="longitud" class="form-control coordenaditas" value="{{ $ticket->longitud }}">
+					<input type="hidden" name="longitudh"  id="longitudh" value="{{ $ticket->longitud }}">
+				</div>
+			</div>
+			<div class="col-xs-12 col-sm-6 col-md-8">
 				<strong> Datos de Contacto (Nombre, teléfono, direccion):</strong>
 				<div class="form-group ">
 					<input type="text" name="descripcion" class="form-control" value="{{ old('descripcion') }}">
@@ -280,5 +297,56 @@
 
 
         });
+
+        $('.coordenaditas').on('blur', function(event) {
+	        var lat = $('#latitud').val();
+	        var longi = $('#longitud').val();
+	        var olat = $('#latitudh').val();
+	        var olong = $('#longitudh').val(); 
+	        var servicio = $('#servicio').val();
+
+	        if (lat != olat){
+	        	var form = {
+		        	latitud: lat,
+		        	servicio: servicio,
+		            _token: "{{ csrf_token() }}"
+		        };
+
+		        $.ajax({
+		            type: "POST",
+		            data: form,
+		            url: "{{ url('/set_latitud_servicio') }}",
+		            success: function(response) {
+		                if (response == "true") {
+		                	$('#latitudh').val(lat);
+			                console.log("latitud modificada");
+			            } else {
+			            	console.log("latitud no modificada");
+			            }
+		            }
+		        });
+	        } else if (longi != olong){
+	        	var form = {
+		        	longitud: longi,
+		        	servicio: servicio,
+		            _token: "{{ csrf_token() }}"
+		        };
+
+		        $.ajax({
+		            type: "POST",
+		            data: form,
+		            url: "{{ url('/set_longitud_servicio') }}",
+		            success: function(response) {
+		                if (response == "true") {
+		                	$('#longitudh').val(longi);
+			                console.log("longitud modificada");
+			            } else {
+			            	console.log("longitud no modificada");
+			            }
+		            }
+		        });
+	        }
+	        
+	    });
 	</script>
 @stop

@@ -72,6 +72,8 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/ticket/{id}/resumen_historico','TicketController@resumen_historico');
         Route::post('/ticket/subir_archivos','TicketController@subir_archivos')->name('ticket/subir_archivos');
         Route::put('/ticket/show', 'TicketController@lista_filtro')->name("/ticket/show");
+        Route::post('/set_latitud_servicio', 'ServicioController@set_latitud_servicio');
+        Route::post('/set_longitud_servicio', 'ServicioController@set_longitud_servicio');
         /**============================ TICKETS =================================== */
 
         /**============================ RUTAS FERMIN ============================== */
@@ -80,7 +82,9 @@ Route::group(['middleware' => ['auth']], function () {
 
         Route::get('/get_clientes', 'ClienteController@getClientes')->name('get_clientes');
         Route::get('/clientes/servicios/{cliente}', 'ClienteServicioController@servicios');
+        Route::post('/guardar_cliente', 'ClienteController@storeAjax');
         Route::get('/clientes/ciudad/{region}', 'ClienteController@getCiudades');
+        Route::get('/clientes_load', 'ClienteController@getClienteSelect');
         Route::get('/clientes/existe/{rut}', 'ClienteController@buscaCliente');
         Route::get('/clientes/resumen/{cliente}', 'ClienteController@resumen')->name('clientes_resumen');
 

@@ -24,6 +24,14 @@ use App\Models\PuertoPublico;
 use App\Models\MantencionRed;
 use App\Models\TraficoGenerado;
 use App\Models\DireccionIPFija;
+use App\Models\Contacto_Factibilidad;
+
+use App\Models\Giro;
+use App\Models\Region;
+use App\clase_cliente;
+use App\mantenedor_tipo_cliente;
+use App\Models\MantenedorTipoPagoBsale;
+use App\Models\MantenedorTipoContacto;
 
 use App\User;
 use App\Models\MotivoCorreo;
@@ -130,14 +138,28 @@ class ServicioController extends Controller
 
         $estados = EstadoServicio::orderBy('nombre')->get();
         $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();
-
         $usuarios = collect([]);
         if (isset($emilios->correo_usuarios))
             $usuarios = User::select('email')->whereIn('id', ($emilios->correo_usuarios->pluck('usuarios_id')->toArray()))->get();
 
+        //factibilidades
+        $facts = Servicio::where('contacto_factibilidades_id', '!=', null)->select('contacto_factibilidades_id')->distinct('contacto_factibilidades_id')->get()->toArray();
+        $esta2 = array(2,3);
+        $factibilidades = Contacto_Factibilidad::select('id','rut','dv','nombre','email','ubicacion','telefono','latitud','longitud', \DB::raw('(SELECT nombre FROM mantenedor_site WHERE id = mantenedor_site_id) AS torre'),'created_at')->whereIn('estados_id', $esta2)->whereNotIn('id', $facts)->get();
 
-        return view('servicios.create', ['select_clientes'=>$select_clientes, 'grupos'=>$grupos, 'estados'=>$estados, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones, 'pendientes'=>$pendientes, 'tecnicos'=>$tecnicos, 'usuarios'=>$usuarios]);
+        //para modal clientes
+        $tipos_cliente = mantenedor_tipo_cliente::orderBy('nombre')->get();
+        $tipos_pago = MantenedorTipoPagoBsale::where('activo', 1)->orderBy('nombre')->get();
+        $clase_cliente = clase_cliente::orderBy('nombre')->get();
+        $giros = Giro::orderBy('nombre')->get();
+        $regiones = Region::orderBy('nombre')->get(); 
+        $tipo_contactos = MantenedorTipoContacto::orderBy('nombre')->get();
+
+
+        return view('servicios.create', ['select_clientes'=>$select_clientes, 'grupos'=>$grupos, 'estados'=>$estados, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones, 'pendientes'=>$pendientes, 'tecnicos'=>$tecnicos, 'usuarios'=>$usuarios, 'factibilidades'=>$factibilidades,
+            'tipos_cliente'=>$tipos_cliente, 'tipos_pago'=>$tipos_pago, 'clase_cliente'=>$clase_cliente, 'giros'=>$giros, 'regiones'=>$regiones, 'tipo_contactos'=>$tipo_contactos]);
     }
+
 
     public function store(Request $request){
         $request->validate([
@@ -663,6 +685,30 @@ class ServicioController extends Controller
         $user = $request->ppoe;
         $ppoe = Servicio::where('UsuarioPppoeTeorico', $user)->first();
         if (isset($ppoe->Id)) {
+            return "true";
+        } else {
+            return "false";
+        }
+    }
+
+    public function set_latitud_servicio(Request $request)
+    {
+        $serv = Servicio::find($request->servicio);
+        if (isset($serv->Latitud)) {
+            $serv->Latitud = $request->latitud;
+            $serv->save();
+            return "true";
+        } else {
+            return "false";
+        }
+    }
+
+    public function set_longitud_servicio(Request $request)
+    {
+        $serv = Servicio::find($request->servicio);
+        if (isset($serv->Longitud)) {
+            $serv->Longitud = $request->longitud;
+            $serv->save();
             return "true";
         } else {
             return "false";

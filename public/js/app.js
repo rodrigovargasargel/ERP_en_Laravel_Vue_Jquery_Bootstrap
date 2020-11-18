@@ -3047,7 +3047,7 @@ var toLower = function toLower(text) {
 var buscar = function buscar(items, term) {
   if (term) {
     return items.filter(function (item) {
-      return toLower(item.id).includes(toLower(term)) || toLower(item.fecha_solicitud ? item.fecha_solicitud : "").includes(toLower(term)) || toLower(item.nombre).includes(toLower(term)) || toLower(item.email).includes(toLower(term)) || toLower(item.distancia ? item.distancia : "").includes(toLower(term)) || toLower(item.ubicacion ? item.ubicacion : "").includes(toLower(term)) || toLower(item.rut_completo).includes(toLower(term)) || toLower(item.estado ? item.estado.estado : "").includes(toLower(term)) || toLower(item.torre ? item.torre.nombre : "").includes(toLower(term)) || toLower(item.plan ? item.plan.nombre : "").includes(toLower(term));
+      return toLower(item.id).includes(toLower(term)) || toLower(item.fecha_solicitud ? item.fecha_solicitud : "").includes(toLower(term)) || toLower(item.nombre).includes(toLower(term)) || toLower(item.email).includes(toLower(term)) || toLower(item.distancia ? item.distancia : "").includes(toLower(term)) || toLower(item.ubicacion ? item.ubicacion : "").includes(toLower(term)) || toLower(item.codigo_servicio).includes(toLower(term)) || toLower(item.rut_completo).includes(toLower(term)) || toLower(item.estado ? item.estado.estado : "").includes(toLower(term)) || toLower(item.torre ? item.torre.nombre : "").includes(toLower(term)) || toLower(item.plan ? item.plan.nombre : "").includes(toLower(term));
     });
   }
 
@@ -3318,6 +3318,15 @@ var buscar = function buscar(items, term) {
       }, {
         titulo: 'Comentarios',
         tipo: 'comentario',
+        ancho: 'chico',
+        visible: true,
+        ocultable: false
+      }, {
+        titulo: 'Cod. Servicio',
+        tipo: 'no_modificable',
+        path: 'codigo_servicio',
+        input: 'texto',
+        key: 'codigo_servicio',
         ancho: 'chico',
         visible: true,
         ocultable: false
@@ -83348,7 +83357,7 @@ var __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;var _typeof="fun
 /*! no static exports found */
 /***/ (function(module, exports) {
 
-(("undefined"!==typeof self?self:this)["webpackJsonpvuecal"]=("undefined"!==typeof self?self:this)["webpackJsonpvuecal"]||[]).push([[9],{3541:function(e){e.exports=JSON.parse('{"weekDays":["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],"months":["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],"years":"Años","year":"Año","month":"Mes","week":"Semana","day":"Día","today":"Hoy","noEvent":"No hay eventos","allDay":"Todo el día","deleteEvent":"Borrar","createEvent":"Crear un evento","dateFormat":"dddd D MMMM YYYY"}')}}]);
+(("undefined"!==typeof self?self:this)["webpackJsonpvuecal"]=("undefined"!==typeof self?self:this)["webpackJsonpvuecal"]||[]).push([[9],{3541:function(e){e.exports=JSON.parse('{"weekDays":["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],"months":["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],"years":"Años","year":"Año","month":"Mes","week":"Semana","day":"Día","today":"Hoy","noEvent":"No hay evento","allDay":"Todo el día","deleteEvent":"Borrar","createEvent":"Crear un evento","dateFormat":"dddd D MMMM YYYY"}')}}]);
 
 /***/ }),
 
@@ -145913,8 +145922,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! /home/jano/Escritorio/extras/teledata_erp/resources/js/app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! /home/jano/Escritorio/extras/teledata_erp/resources/sass/app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! /var/www/html/teledata2020/resources/js/app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! /var/www/html/teledata2020/resources/sass/app.scss */"./resources/sass/app.scss");
 
 
 /***/ })
