@@ -76,6 +76,7 @@
 
                                     </div>
                                 </div>
+
                                 <div class="col-lg-4 hidden" id="tipo">
                                     <div class="form-group">
                                         <label for="">Tipo</label>
@@ -90,7 +91,25 @@
                                 </div>
                                 
                             </div>
+                            <div class="row">
+                                <div class="col-lg-4" id="div_nombre_solicitante">
+                                    <div class="form-group">
+                                        <label for="">Nombre Solicitante</label>
+                                        <input type="text" name="nombre_solicitante" id="nombre_solicitante" class="form-control">
 
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-4" id="div_nombre_solicitante">
+                                    <div class="form-group">
+                                        <label for="">Contacto Solicitante (Mail/Telefono)</label>
+                                        <input type="text" name="contacto_solicitante" id="contacto_solicitante" class="form-control">
+
+                                    </div>
+                                </div>
+                            </div>
                             <div class="row">
                                 <div class="col-lg-4">
                                     <div class="form-group">
@@ -108,34 +127,37 @@
 
                             <div class="row">
 
-                                <div class="col-lg-4">
+                                <div class="col-lg-4 hidden">
                                     <div class="form-group">
+                                        
+
                                         <label for="">Nivel</label>
                                         <select name="nivel_id" id="nivel_id" value="{{old('nivel_id')}}" class="form-control">
                                             <option value="">Seleccione Nivel</option>
                                             @foreach ($niveles as $n)
                                                 <option value="{{$n->id}}" {{old('nivel_id')==$n->id?'selected':''}}>{{$n->nombre}}</option>
                                             @endforeach
+
                                         </select>
 
                                     </div>
                                 </div>
                                 
-                                {{-- <div class="col-lg-4">
+                               <div class="col-lg-4" style="visibility: hidden;">
                                     <div class="form-group">
                                         <label for="">Prioridad</label>
                                         <select name="prioridad_id" class="form-control" value="{{old('prioridad_id')}}">
-                                            <option value="">Seleccione Prioridad</option>
+
                                             @foreach ($prioridades as $p)
                                                 <option {{old('prioridad_id')==$p->id?'selected':''}} value="{{$p->id}}">{{$p->nombre}}</option>
                                             @endforeach
                                         </select>
                                     </div>
-                                </div> --}}
+                                </div>
                                 <div class="col-lg-4 hidden" id="tecnico">
                                     <div class="form-group">
                                             <label for="">Técnico</label>
-                                            <select value="{{old('tecnico_id')}}" name="tecnico_id" id="select_tecnicos" class="form-control">
+                                            <select value="{{old('tecnico_id')}}" name="tecnico_id" id="select_tecnicos" class="form-control" >
                                                 <option value="">Seleccione Técnico</option>
                                                 @foreach ($tecnicos as $t)
                                                     <option value="{{$t->id}}" {{old('tecnico_id')==$t->id?'selected':''}}>{{$t->nombre}}</option>
@@ -162,7 +184,7 @@
                                 <div class="col-lg-4">
                                     <div class="form-group">
                                         <label for="">Cliente</label>
-                                        <select value="{{old('cliente_id')}}" class="col-sm-10 form-control" name="cliente_id" id="select_cliente">
+                                        <select value="{{old('cliente_id')}}"  style="border-color: green;" class="selectpicker col-sm-10 form-control" name="cliente_id" id="select_cliente"   data-live-search="true">
                                             <option value="">Seleccione Cliente</option>
                                             @foreach($clientes as $c)
                                                 <option value="{{$c->id}}" rut="{{$c->rut}}" {{old('cliente_id')==$c->id?'selected':''}}>{{$c->nombre}}</option>
@@ -228,8 +250,8 @@
                                 
                                 <div class="col-lg-12">
                                     <div class="form-group">
-                                        <label for="">Descripción</label>
-                                        <textarea name="descripcion" value="{{old('descripcion')}}" id="" cols="30" rows="5" class="form-control">{{old('descripcion')}}</textarea>
+                                        <label for="">Descripción <small>(Máx. 1500 caracteres)</small></label>
+                                        <textarea maxlength="1500" name="descripcion" value="{{old('descripcion')}}" id="" cols="30" rows="5" class="form-control">{{old('descripcion')}}</textarea>
                                     </div>
                                 </div>
                             </div>
@@ -237,7 +259,7 @@
                             <div class="row">
                                 <div class="col-lg-12">
                                     <div class="form-group">
-                                        <button class="btn btn-primary" type="submit" onclick=""><i class="fa fa-save"></i> Crear</button>
+                                        <button  class="ladda-button btn btn-primary"  data-style="expand-left"  type="submit" onclick=""><i class="fa fa-save"></i> Crear</button>
                                     </div>
                                 </div>
                             </div>
@@ -305,7 +327,7 @@
                                 $("#select_servicios").empty();
                                 for(var i=0; i<data.servicios.length; i++){
                                 // console.log('servicios2: '+data.servicios);
-                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'>"+data.servicios[i].Codigo+"</option>")
+                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].mantenedor_servicios.servicio +" "+data.servicios[i].Descripcion+" "+data.servicios[i].Conexion+"</option>")
                                 }
 
                                 $("#select_servicios option[value='"+servicios_id+"']").prop('selected', true);
@@ -334,6 +356,7 @@
                                 $('#tecnico').removeClass('hidden');
                                 $('#estacion').removeClass('hidden');
                             }
+
                         }else{
                             $("#nivel_id option[value='1']").prop('selected', true);
                             $( "#fecha" ).addClass( "hidden" );
@@ -342,6 +365,10 @@
                             $('#tipo').addClass('hidden');
                             $('#tecnico').addClass('hidden');
                             $('#estacion').addClass('hidden');
+                        }
+
+                        if(id==2){
+                            $("#nivel_id option[value='2']").prop('selected', true);
                         }
                     })
 
@@ -408,7 +435,7 @@
 
                         $.ajax({
 
-                            url: '/inventarios/cargar_servicios/'+rut,
+                            url: "{{url('/inventarios/cargar_servicios')}}/"+rut,
                             //type: $(dis).attr("method"),
                             dataType: "JSON",
                             //data: new FormData(this),
@@ -421,7 +448,7 @@
                                 $("#select_servicios").empty();
                                 for(var i=0; i<data.servicios.length; i++){
                                 // console.log('servicios2: '+data.servicios);
-                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'>"+data.servicios[i].Codigo+"</option>")
+                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].mantenedor_servicios.servicio +" "+data.servicios[i].Descripcion+" "+data.servicios[i].Conexion+""+data.servicios[i].Direccion+"</option>")
                                 }
 
                             },
@@ -458,6 +485,42 @@
 
                     });*/
 
+                    //************************* spinner button ****************************
+
+                    // Bind normal buttons
+                    Ladda.bind( '.ladda-button',{ timeout: 20000 });
+
+                    // Bind progress buttons and simulate loading progress
+                    Ladda.bind( '.progress-demo .ladda-button',{
+                        callback: function( instance ){
+                            var progress = 0;
+                            var interval = setInterval( function(){
+                                progress = Math.min( progress + Math.random() * 0.1, 1 );
+                                instance.setProgress( progress );
+
+                                if( progress === 1 ){
+                                    instance.stop();
+                                    clearInterval( interval );
+                                }
+                            }, 20000 );
+                        }
+                    });
+
+
+                    var l = $( '.ladda-button-demo' ).ladda();
+
+                    l.click(function(){
+                        // Start loading
+                        l.ladda( 'start' );
+
+                        // Timeout example
+                        // Do something in backend and then stop ladda
+                        setTimeout(function(){
+                            l.ladda('stop');
+                        },120000)
+
+
+                    });
 
                 });
 

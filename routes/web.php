@@ -44,6 +44,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/ots/equipos/{id}', 'TicketOtController@equipos')->name('ots.equipos');
         Route::get('/ots/comentarios/{id}', 'TicketOtController@comentarios')->name('ots.comentarios');
         Route::post('/ots/cierre/{id}', 'TicketOtController@cierre_ot')->name('ots.cierre');
+        Route::get('/ots/imagenes/{ot}', 'TicketOtController@imagenes_ot')->name('ots.imagenes');
         
         /**============================ RUTAS FERMIN ============================== */
         Route::resource('contacto_factibilidad', 'Contacto_FactibilidadController');
@@ -70,6 +71,8 @@ Route::group(['middleware' => ['auth']], function () {
         Route::put('/ticket/{id}/actualizar','TicketController@actualizar')->name('tickets.actualizar');
         Route::get('/ticket/{id}/resumen_historico','TicketController@resumen_historico');
         Route::post('/ticket/checklist/{id}','TicketController@checklist');
+        Route::post('/ticket/subir_archivos','TicketController@subir_archivos')->name('ticket/subir_archivos');
+        Route::put('/ticket/show', 'TicketController@lista_filtro')->name("/ticket/show");
         /**============================ TICKETS =================================== */
 
         /**============================ RUTAS FERMIN ============================== */
@@ -143,6 +146,8 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/nuevo_tipo_producto/{id}', 'productoController@nuevo_tipo_producto')->name('nuevo_tipo_producto');
         Route::get('/nueva_marca_producto/{id}', 'productoController@nueva_marca_producto')->name('nueva_marca_producto');
         Route::get('/nuevo_modelo_producto/{id}/{nombre}', 'productoController@nuevo_modelo_producto')->name('nuevo_modelo_producto');
+        Route::get('/mantenedores/productos_stock_critico/{id}/{valor}', 'productoController@stock_critico')->name('mantenedores/productos_stock_critico');
+
 
         Route::get('/mantenedores/marcas', 'mantenedor_marcaController@show')->name('mantenedores/marcas');
         Route::get('/mantenedores/marcas_nuevo', 'mantenedor_marcaController@nuevo')->name('mantenedores/marcas_nuevo');
@@ -226,9 +231,13 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/facturacion/rpt_pagos', 'facturaController@rpt_pagos')->name('/facturacion/rpt_pagos');
     Route::post('/facturacion/rpt_pagos_filtro/', 'facturaController@rpt_pagos_filtro')->name('/facturacion/rpt_pagos_filtro');
 
+    Route::get('/facturacion/rpt_dte', 'facturaController@rpt_dte')->name('/facturacion/rpt_dte');
+    Route::post('/facturacion/rpt_dte_filtro/', 'facturaController@rpt_dte_filtro')->name('/facturacion/rpt_dte_filtro');
+
 
     Route::get('/facturacion/deudas', 'deudas2Controller@show')->name('/facturacion/deudas');
     Route::post('/facturacion/guardar_nc', 'facturaController@guardar_nc')->name('/facturacion/guardar_nc');
+    Route::get('/facturacion/guardar_nd/{id_devolucion}', 'facturaController@guardar_nd')->name('/facturacion/guardar_nd');
 
     //*******masiva ******
     Route::get('/facturacion/masiva', 'facturaController@masiva_index')->name('/facturacion/masiva');
@@ -236,7 +245,10 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('/facturacion/facturar_masiva', 'facturaController@facturar_masiva')->name('/facturacion/facturar_masiva');
 
 
+    /**=========== DASGHBOARD ============ */
 
+    Route::get('/dashboard/factibilidades', 'Contacto_FactibilidadController@dashboard')->name('/dashboard/factibilidades');
+    /**=========== DASGHBOARD ============ */
 
     /**=========== Rutas Fermin ============ */
        Route::get('/factibilidades', 'Contacto_FactibilidadController@vista')->name('factibilidades');

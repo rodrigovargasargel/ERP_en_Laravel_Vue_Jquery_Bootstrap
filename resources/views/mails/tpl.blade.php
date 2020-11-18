@@ -316,12 +316,12 @@
                                         <p>Estimado Cliente  {{$email_content->cliente->nombre}}</p>
                                         La {{$email_content->TipoDocumento }} # {{$email_content->NumeroDocumento}} se generó con éxito y ha sido adjuntada en este correo.
                                         <br><br>
-                                        Puede visualizar o descargar el documento haciendo click en el boton DESCARGUE EL DOCUMENTO AQUÍ<br>
+                                        Puede visualizar o descargar el documento haciendo click en el siguiente link: <br>
                                         <br>
                                         <a href="{{$email_content->UrlPdfBsale}}" class='btn btn-primary btn-lg' role='button'>DESCARGUE EL DOCUMENTO AQUÍ</a>
                                         </b><br><br>
 
-
+                                        <hr>
                                         <b>Para transferencia o depósitos, los datos de nuestra cuenta son:</b><br><br>
                                         RAZÓN SOCIAL:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>TELEDATA CHILE SPA.</b><br>
                                         RUT:              &nbsp; <b>76.722.248-3</b><br>
@@ -329,6 +329,7 @@
                                         TIPO DE CUENTA:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>CUENTA CORRIENTE</b><br>
                                         NUMERO DE CUENTA:&nbsp;       <b>268-04500-03</b><br>
                                         CORREO:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b><a href='mailto:pagos@teledata.cl'>pagos@teledata.cl</a></b><br><br><p></p>
+                                       <hr>
                                         Este e-mail fue generado por un sistema automático, por favor no responder. Para dudas o consultas escribir a <b><a href='mailto:pagos@teledata.cl'>pagos@teledata.cl</a></b><br><br>
 
                                     </td>

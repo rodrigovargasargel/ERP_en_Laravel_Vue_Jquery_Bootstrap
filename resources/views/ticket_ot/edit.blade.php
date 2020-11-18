@@ -39,7 +39,11 @@
 				<p> {{ $ticket->id }} </p>
 				<input type="hidden" name="ticket_id" value="{{$ticket->id }}"/>
 			</div>
-			<div class="col-xs-8 col-sm-3 col-md-3">
+			<div class="col-xs-4 col-sm-2 col-md-2">
+				<strong> Tipo de Ticket:</strong>
+				<p> {{ @$ticket->ticket_tipo->nombre }} </p>
+			</div>
+			<div class="col-xs-4 col-sm-2 col-md-2">
 				<strong> Estación:</strong>
 				<p> {{ @$ticket->servicios->estaciones->nombre }} </p>
 			</div>
@@ -47,31 +51,53 @@
 				<strong> Servicio:</strong>
 				<p> {{ @$ticket->servicios->Codigo }} </p>
 			</div>
-			<div class="col-xs-8 col-sm-5 col-md-5">
+			<div class="col-xs-8 col-sm-5 col-md-4">
 				<strong> Cliente:</strong>
 				<p> {{ @$ticket->clientes->nombre}} </p>
 			</div>
 		</div>
 		<div class="row">
-			<div class="col-xs-6 col-sm-2 col-md-2">
-				<strong> Tipo de Ticket:</strong>
-				<p> {{ @$ticket->ticket_tipo->nombre }} </p>
-			</div>
-			<div class="col-xs-6 col-sm-3 col-md-3">
+			
+			<div class="col-xs-4 col-sm-2 col-md-2">
 				<strong> Area:</strong>
 				<p> {{ @$ticket->ticket_area->nombre}} </p>
 			</div>
-			<div class="col-xs-5 col-sm-2 col-md-2">
+			<div class="col-xs-4 col-sm-2 col-md-2">
 				<strong> * Fecha Visita:</strong>
 				<div class="form-group ">
-					<input type="date" name="fecha_visita" class="form-control" value="{{ $ticket->fecha_visita }}">
+					<input type="date" name="fecha_visita" class="form-control" value="{{ (old('fecha_visita') != null) ? old('fecha_visita') : $ticket->fecha_visita }}">
 				</div>
 			</div>
+			<div class="col-xs-4 col-sm-3 col-md-3">
+				<strong> * Horario:</strong>
+				<select name="ticket_horarios_id" class="form-control ticket_horarios_id">
+	                @foreach($horarios as $fila )
+	                    <option value="{{$fila->id}}" 
+	                    	@if (collect(old('ticket_horarios_id'))->contains($fila->id))
+	                    		selected
+	                    	@else
+	                    		{{ @$ticket->ticket_horarios_id == $fila->id ? 'selected' : '' }} 
+	                    	@endif
+	                    > 
+	                    	{{ @date("H:i", @strtotime($fila->hora_desde)) }} - {{ @date("H:i", @strtotime($fila->hora_hasta)) }} 
+	                    </option>
+	                @endforeach
+	            </select>
+			</div>
+
 			<div class="col-xs-7 col-sm-3 col-md-3">
 				<strong> * Técnico:</strong>
 				<select name="tecnico" class="form-control tecnico_id">
 	                @foreach($tecnicos as $fila )
-	                    <option value="{{$fila->id}}" {{ ($ticket->tecnico_id == $fila->id) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
+	                    <option value="{{$fila->id}}" 
+	                    	@if (collect(old('tecnico'))->contains($fila->id))
+	                    		selected
+	                    	@else
+	                    		{{ ($ticket->tecnico_id == $fila->id ) ? 'selected' : '' }} 
+	                    	@endif
+	                    > 
+	                    	{{ $fila->nombre }} 
+	                    </option>
 	                @endforeach
 	            </select>
 			</div>
@@ -79,8 +105,17 @@
 				<strong> * Estado OT:</strong>
 				<select name="estado_id" class="form-control estado_id">
 	                @foreach($estados as $fila )
-	                	@if ((($fila->id != 9) && ($data->estado_id != 9)) || (($fila->id == 9) && ($data->estado_id == 9)))
-	                    	<option value="{{$fila->id}}" {{ ($data->estado_id == $fila->id) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
+	                	@if ((($fila->id != 8) && ($data->estado_id != 8)) || (($fila->id == 8) && ($data->estado_id == 8)))
+	                    	<option value="{{$fila->id}}" 
+	                    		@if (collect(old('estado_id'))->contains($fila->id))
+		                    		selected
+		                    	@else
+		                    		{{ ($data->estado_id == $fila->id) ? 'selected' : '' }}
+		                    	@endif
+	                    		
+	                    	> 
+	                    		{{ $fila->nombre }} 
+	                    	</option>
 	                    @endif
 	                @endforeach
 	            </select>
@@ -99,7 +134,7 @@
 		</div>
 		<div class="row">
 			<div class="col-xs-7 col-sm-12 col-md-12">
-				<strong> Observaciones:</strong>
+				<strong> Datos de Contacto (Nombre, teléfono, direccion):</strong>
 				<div class="form-group ">
 					<input type="text" name="descripcion" class="form-control" value="{{ $data->descripcion }}">
 				</div>
@@ -180,12 +215,12 @@
 						</div>
 						<div class="col-xs-2 col-sm-3 col-md-3">
 							<div class="form-group sin-bottom">
-								<input type="text" name="cantidad[{{ $x }}]" value="{{ $value->cantidad }}" class="form-control" placeholder="00">
+								<input type="text" id="cantidad_{{ $x }}" name="cantidad[{{ $x }}]" value="{{ $value->cantidad }}" class="form-control" placeholder="1" title="Debe ingresar cantidad de equipos, si deja vacío se eliminará la fila">
 							</div>
 						</div>
 						<div class="col-xs-2 col-sm-2 col-md-1">
 						@if ( ( $x + 1 ) >= $filas_visibles )
-							<div class="btn btn-success mas2" id="mas_{{$x}}" fila="{{$x}}">
+							<div class="btn btn-success btn-sm mas2" id="mas_{{$x}}" fila="{{$x}}">
 								+
 							</div>
 						@endif
@@ -209,11 +244,11 @@
 						</div>
 						<div class="col-xs-2 col-sm-3 col-md-3">
 							<div class="form-group sin-bottom">
-								<input type="text" name="cantidad[{{ $i }}]" value="{{ old('cantidad.'.$i) }}" class="form-control" placeholder="00">
+								<input type="text" id="cantidad_{{ $i }}" name="cantidad[{{ $i }}]" value="{{ old('cantidad.'.$i) }}" class="form-control" placeholder="00">
 							</div>
 						</div>
 						<div class="col-xs-2 col-sm-2 col-md-1">
-							<div class="btn btn-success mas2" id="mas_{{$i}}" fila="{{$i}}">
+							<div class="btn btn-success btn-sm mas2" id="mas_{{$i}}" fila="{{$i}}">
 								+
 							</div>
 						</div>
@@ -224,7 +259,7 @@
 		<hr>
 		<div class="row">
 			<div class="col-xs-12 col-sm-12 col-md-12 text-center">
-				<button type="submit" class="btn btn-primary">Grabar</button>
+				<button type="submit" class="ladda-button btn btn-primary"  data-style="expand-left">Grabar</button>
 			</div>
 		</div>
 	</form>
@@ -289,6 +324,7 @@
 	    		let campo2 = document.getElementById('filita_'+sigue);
 	    		let campo3 = document.getElementById('mas_'+sigue);
 	    		$(this).removeClass("show").addClass("hidden");
+	    		$('#cantidad_'+sigue).val("1");
 	    		campo2.classList.remove("hidden");
 		    	campo2.classList.add("show");
 		    	console.log(sigue);
@@ -299,7 +335,7 @@
 	    	});
 
 	    	$('.estado_id').change(function(e){
-	    		if (($(this).val() == "5") || ($(this).val() == "9")) {
+	    		if (($(this).val() == "5") || ($(this).val() == "8")) {
 	    			$('.lbl-comments').html($('.estado_id option:selected').text().replace('o', 'a'));
 		            $('.comentario').removeClass("hidden").addClass("show");
 		        } else {
@@ -307,6 +343,45 @@
 		        	$('.comentario').removeClass("show").addClass("hidden");
 		        }
 	    	});
+
+
+            //************************* spinner button ****************************
+
+            // Bind normal buttons
+            Ladda.bind( '.ladda-button',{ timeout: 20000 });
+
+            // Bind progress buttons and simulate loading progress
+            Ladda.bind( '.progress-demo .ladda-button',{
+                callback: function( instance ){
+                    var progress = 0;
+                    var interval = setInterval( function(){
+                        progress = Math.min( progress + Math.random() * 0.1, 1 );
+                        instance.setProgress( progress );
+
+                        if( progress === 1 ){
+                            instance.stop();
+                            clearInterval( interval );
+                        }
+                    }, 20000 );
+                }
+            });
+
+
+            var l = $( '.ladda-button-demo' ).ladda();
+
+            l.click(function(){
+                // Start loading
+                l.ladda( 'start' );
+
+                // Timeout example
+                // Do something in backend and then stop ladda
+                setTimeout(function(){
+                    l.ladda('stop');
+                },120000)
+
+
+            });
+
 	    });
 	</script>
 @stop

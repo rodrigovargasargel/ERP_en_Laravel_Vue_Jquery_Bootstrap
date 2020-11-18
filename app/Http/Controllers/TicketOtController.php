@@ -7,15 +7,23 @@ use Barryvdh\DomPDF\Facade as PDF;
 
 use App\User;
 use App\producto;
+use App\Models\Cliente;
 use App\Models\Ticket;
 use App\Models\TicketOt;
 use App\Models\MotivoCorreo;
 use App\Models\TicketCierre;
 use App\Models\TicketEstado;
+use App\Models\TicketHorario;
 use App\Models\TicketOtEquipo;
 use App\Models\TicketOtDetalle;
 use App\Models\TicketAuditoria;
 use App\Models\TicketComentario;
+use App\Models\TicketOtImagen;
+
+use App\existencia;
+use App\mantenedor_site;
+use App\mantenedor_bodega;
+use Illuminate\Support\Collection as RV_coleccion;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -26,7 +34,7 @@ use Illuminate\Support\Facades\Mail;
 
 class TicketOtController extends Controller
 {
-    private $enviar_email = true ;  //  DEJAR TRUE PARA ENVIAR CORREOS
+    private $enviar_email = false ;  //  DEJAR TRUE PARA ENVIAR CORREOS
      /**
      * Display a listing of tickets.
      *
@@ -47,28 +55,41 @@ class TicketOtController extends Controller
      */
     public function index()
     {
+        $coleccion_detalle="";
+        if ((Auth::user()->tipo_usuario <= 2)){
+            $bodegas = mantenedor_bodega::query()->where('principal', '2')->get(); // 2 = tecnico, 1=cliene 0 =pricipal 3 = rma y transicion
+        }  else {
+            $bodegas = mantenedor_bodega::query()->where('personal_id', Auth::user()->id)->where('principal','!=','3')->get();
+        }
+        $cliente = Cliente::query()->orderBy('nombre','asc')->get();
+        //dd($cliente);
+            //*** CARGA INVENTARIOS ***** //
+        $consulta = existencia::with('producto')->where("bodega_id","=",$bodegas[0]->id)->orderBy('id','desc')->get();
+        //dd($consulta->count());
+        if($consulta->count() > 0 ) {
+            for($i=0; $i < $consulta->count(); $i++)
+            {
+                $producto = collect($consulta[$i]->producto);
+                $tipo = collect($consulta[$i]->producto->tipo_producto);
+                $marca = collect($consulta[$i]->producto->marca);
+                $modelo = collect($consulta[$i]->producto->modelo);
+                //  $mac=collect($consulta[$i]->producto->detalle_mac);
+                $coleccion_detalle = RV_coleccion::make($consulta, $producto,  $tipo, $marca, $modelo);
+            }
+        } else {
+            $coleccion_detalle='No hay Productos en esta bodega';
+        }
+        // 0 = central, 1=cliente 3 = rma y transicion, 2 = tecnico
+        $bodegas2 = mantenedor_bodega::query()->where('principal','=','1')->get();
+        $estaciones = mantenedor_site::query()->get();
+
         $data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])->latest()->paginate(20);
 
-        return view('ticket_ot.index',compact('data'))
+        return view('ticket_ot.index',['data' => $data,'bodega_origen' => $bodegas,'bodega_destino' => $bodegas2, 'existencias' => $coleccion_detalle, 'clientes' => $cliente, 'estaciones' => $estaciones])
             ->with('i', (request()->input('page', 1) - 1) * 20);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
 
-    }
-
-
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create_from_ticket($id)
     {
         $ticket = Ticket::find($id);
@@ -76,7 +97,8 @@ class TicketOtController extends Controller
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
         $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->get();
         $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
-        return view('ticket_ot.create', compact('ticket', 'estados', 'equipos', 'tecnicos', 'trabajos_ot'));
+        $horarios = TicketHorario::select('id', 'hora_desde', 'hora_hasta')->get();
+        return view('ticket_ot.create', compact('ticket', 'estados', 'equipos', 'tecnicos', 'trabajos_ot', 'horarios'));
     }
 
     /**
@@ -114,10 +136,24 @@ class TicketOtController extends Controller
         //if (!$token2) request()->validate(['equipos_a_utilizar' => 'required']);
 
             ///****  GRABO EL NOMBRE
+        $estado = 1;
+        if (isset($request->tecnico) && ($request->tecnico != null)){
+            $estado = 2;
+            if (isset($request->fecha_visita)){
+                $estado = 3;
+            }
+        }
+
         $new_ot = TicketOt::create([   'ticket_id' => $request->ticket_id,
                                        'usuario_id' => Auth::user()->id,
-                                       'estado_id' => 1,
+                                       'estado_id' => $estado,
                                        'descripcion' => $request->descripcion ]);
+
+        TicketComentario::create([  'usuarios_id' => Auth::user()->id,
+                                    'comentario' => $request->descripcion,
+                                    'fecha'     => date('Y-m-d H:i:s'),
+                                    'tickets_id' => $request->ticket_id
+                                ]);
 
         $trabajos = $this->grabarTrabajos($request, $new_ot);
 
@@ -127,13 +163,17 @@ class TicketOtController extends Controller
         //reviso si hay q actualizar el ticket
         $tokencito = false;
         $ticket = Ticket::find($request->ticket_id);
+        if ($ticket->estado_id < $estado) {
+            $ticket->estado_id = $estado; $tokencito = true;
+        }        
         if ($ticket->tecnico_id != $request->tecnico ) {
-            $ticket->tecnico_id = $request->tecnico;
-            $tokencito = true;
+            $ticket->tecnico_id = $request->tecnico; $tokencito = true;
         }
         if ($ticket->fecha_visita != $request->fecha_visita ) {
-            $ticket->fecha_visita = $request->fecha_visita;
-            $tokencito = true;
+            $ticket->fecha_visita = $request->fecha_visita; $tokencito = true;
+        }
+        if ($ticket->ticket_horarios_id != $request->ticket_horarios_id ) {
+            $ticket->ticket_horarios_id = $request->ticket_horarios_id; $tokencito = true;
         }
         if ($tokencito) $ticket->save();
 
@@ -147,6 +187,7 @@ class TicketOtController extends Controller
             $usuarios = User::select('email')->where('id', $ticket->tecnico_id)->get();
             Mail::to($usuarios)
             ->cc($cc)
+
             ->send(new EmailAsignaTicket($ticket, 2));
             if (Mail::failures()) {
                 $msge_email = " OT registrada correctamente, pero hubo error al enviar emails a persona asignada en OT... ";
@@ -192,8 +233,9 @@ class TicketOtController extends Controller
         $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->get();
         $ot_detalle = TicketOtDetalle::where('ticket_ot_id', $id)->get();
         $ot_equipos = TicketOtEquipo::where('ticket_ot_id', $id)->get();
+        $horarios = TicketHorario::select('id', 'hora_desde', 'hora_hasta')->get();
 
-        return view('ticket_ot.edit', compact('data', 'ticket', 'estados', 'equipos', 'tecnicos', 'trabajos_ot', 'ot_detalle', 'ot_equipos'));
+        return view('ticket_ot.edit', compact('data', 'ticket', 'estados', 'equipos', 'tecnicos', 'trabajos_ot', 'ot_detalle', 'ot_equipos', 'horarios'));
     }
 
     /**
@@ -212,40 +254,64 @@ class TicketOtController extends Controller
             'nombre' => 'required',
             'equipo' => 'required',
             'cantidad' => 'required',
+            'descripcion' => 'required'            
         ]);
 
         //valido que haya al menos 1 trabajo y 1 equipo
         $token1 = false;
         foreach ($request->nombre as $value) {    ///****  VALIDO QUE HAYAN TRABAJOS
             if (($value != null) && (trim($value) != "")) {
-                 $token1 = true;
+                $token1 = true;
             }
         }
         $token2 = false;
         for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
             if (($request->equipo[$i] != null) && (trim($request->equipo[$i] ) != "") && 
                ($request->cantidad[$i] != null) && (trim($request->cantidad[$i] ) != "")) {
-                 $token2 = true;
+                $token2 = true;
             }
         }                           ///****  SI NO HAY ALGUNO DEVUELVO ERRORES
         if (!$token1) request()->validate(['trabajos' => 'required']);
         //if (!$token2) request()->validate(['equipos_a_utilizar' => 'required']);
 
+        if ( isset($request->descripcion) && ($request->descripcion != "") && ($request->descripcion != $ot->descripcion) ) {
+            TicketComentario::create([  'usuarios_id' => Auth::user()->id,
+                                        'comentario' => $ot->descripcion,
+                                        'fecha'     => date('Y-m-d H:i:s'),
+                                        'tickets_id' => $ot->ticket_id
+                                    ]);
+        }
+
             ///****  GRABO EL NOMBRE
+        $estado = 1; // si tiene técnico y fecha reviso que se actualice el estado
+        if (isset($request->tecnico) && ($request->tecnico != null)){
+            $estado = 2;
+            if (isset($request->fecha_visita)){
+                $estado = 3;
+            }
+        }
+        if  ($request->estado_id > $estado)  {
+            $estado = $request->estado_id;
+        }
         $upd_ot = TicketOt::find($ot->id)->update([   'usuario_id' => Auth::user()->id,
-                                                       'estado_id' => $request->estado_id,
-                                                       'descripcion' => $request->descripcion ]);
+                                                       'estado_id' => $estado,
+                                                       'descripcion' => $request->descripcion 
+                                                   ]);
 
         //reviso si hay q actualizar el ticket
         $tokencito = false;
         $ticket = Ticket::find($ot->ticket_id);
+        if ($ticket->estado_id < $estado) {
+            $ticket->estado_id = $estado; $tokencito = true;
+        }
         if ($ticket->tecnico_id != $request->tecnico ) {
-            $ticket->tecnico_id = $request->tecnico;
-            $tokencito = true;
+            $ticket->tecnico_id = $request->tecnico; $tokencito = true;
         }
         if ($ticket->fecha_visita != $request->fecha_visita ) {
-            $ticket->fecha_visita = $request->fecha_visita;
-            $tokencito = true;
+            $ticket->fecha_visita = $request->fecha_visita; $tokencito = true;
+        }
+        if ($ticket->ticket_horarios_id != $request->ticket_horarios_id ) {
+            $ticket->ticket_horarios_id = $request->ticket_horarios_id; $tokencito = true;
         }
         if ($tokencito) $ticket->save();
 
@@ -255,11 +321,13 @@ class TicketOtController extends Controller
 
         if (isset($request->comentario) &&  ($request->comentario != "") ) {
             TicketComentario::create([  'usuarios_id' => Auth::user()->id,
-                                        'comentario' => $request->equipo[$i],
+                                        'comentario' => $request->comentario,
                                         'fecha'     => date('Y-m-d H:i:s'),
                                         'tickets_id' => $ot->ticket_id
                                     ]);
         }
+
+
 
         //auditoría
         $upd_ot = TicketOt::find($ot->id);
@@ -296,10 +364,44 @@ class TicketOtController extends Controller
         $cierre->save();
 
         // CIERRE DEL TICKET
-        $ticket = Ticket::find( $request->ticket_id )->update([ 'estado_id' => 9]);
+        $ticket = Ticket::find( $request->ticket_id )->update([ 'estado_id' => 8]);
         $ticket = Ticket::find( $request->ticket_id );
         // CIERRE DE LA OT
-        $la_ot = TicketOt::where('ticket_id',$request->ticket_id)->first()->update([ 'estado_id' => 9]);
+        $la_ot = TicketOt::where('ticket_id',$request->ticket_id)->first()->update([ 'estado_id' => 8]);
+        //GRABAR EL COMENTARIO
+        TicketComentario::create([  'usuarios_id' => $user_cierre->id,
+                                    'comentario' => $request->observaciones,
+                                    'fecha'     => date('Y-m-d H:i:s'),
+                                    'tickets_id' => $request->ticket_id
+                                ]);
+
+        // SUBIR LOS FILES
+        $form = $request->all();
+        $no_permitidos = 0 ;
+        foreach(TicketOtImagen::tipoImagenLista() as $key => $tipo){
+            if (isset($form['archivos'.$key])) {
+                foreach ($form['archivos'.$key] as $file) {
+                    $extension = $file->extension();
+                    $permitidas = ['jpeg', 'jpg', 'png', 'pdf'];
+                    if ( in_array($extension, $permitidas) ) {
+                        $filename = $file->store('public/ots-images');
+                        $path = str_replace('public/', '/', $filename);
+                        TicketOtImagen::create([
+                            'ticket_ot_id' => $form['ot_id'],
+                            'tipo_imagen' => $key,
+                            'usuarios_id' => $user_cierre->id,
+                            'path' => $path,
+                            'extension' => $file->extension(),
+                            'nombre' => $file->getClientOriginalName(),
+                            'observaciones' => null
+                        ]);
+                    } else { 
+                        // EXTENSION NO PERMITIDA
+                        $no_permitidos ++;
+                    }
+                }
+            }
+        }
         //envio de email por cierre
         $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', 'cierre-ticket')->first();
 
@@ -400,22 +502,42 @@ class TicketOtController extends Controller
 
     public function equipos($id)
     {
-        $equipos = TicketOtEquipo::with('equipos')->select('equipo_id', 'cantidad')->where('ticket_ot_id', $id)->get();
-        return DataTables::of($equipos)->editColumn('equipo_id', function ($t) {
+        $equipos = TicketOtEquipo::select('id', 'equipo_id', 'cantidad', 'entregado')->where('ticket_ot_id', $id)->get();
+        return DataTables::of($equipos)
+                    ->editColumn('equipo_id', function ($t) {
                         return @$t->equipos->marca->nombre." " .@$t->equipos->modelo->nombre;
-                })->make(true);
+                })->editColumn('entregado', function ($t) {
+                    if ($t->entregado == 0) {
+                        return '<input class="toggle-check" type="checkbox" checked data-toggle="toggle" data-on="Entregado" data-off="Pendiente" data-onstyle="success" data-offstyle="danger" attr="'.$t->id.'">';
+                    } else {
+                        return '<input class="toggle-check" type="checkbox" data-toggle="toggle" data-on="Entregado" data-off="Pendiente" data-onstyle="success" data-offstyle="danger" attr="'.$t->id.'">';
+                    }
+                })->rawColumns(['entregado'])->make(true);
     }
 
     public function comentarios($id)
     {
-        $comentarios = TicketComentario::with('usuario')->select('usuarios_id', 'comentario', 'fecha')->where('tickets_id', $id)->orderByDesc('fecha')->get();
+        $comentarios = TicketComentario::with('usuario')->select('usuarios_id', 'comentario', 'fecha')->where('tickets_id', $id);
+        $comentarios = TicketAuditoria::selectRaw("'Sistema' AS usuarios_id, comentario, created_at AS fecha")->where('tickets_id', $id)->union($comentarios)->orderBy('fecha')->get();
+
         return DataTables::of($comentarios)->editColumn('fecha', function ($t) {
-                        return @date("d-m-Y H:i", @strtotime($t->fecha));
+                        return @date("Y-m-d H:i", @strtotime($t->fecha));
                 })->editColumn('usuarios_id', function ($t) {
+                    if ($t->usuarios_id != 'Sistema') {
                         return @$t->usuario->nombre;
+                    } else {
+                        return 'Sistema';
+                    }
+                        
                 })->make(true);
     }
 
-    
+
+    public function imagenes_ot(TicketOt $ot)
+    {
+        $imagenes = TicketOtImagen::select('tipo_imagen', 'path', 'extension', 'nombre')->where('ticket_ot_id', $ot->id)->get();
+        $ticket = Ticket::find($ot->ticket_id);
+        return view('ticket_ot.modal_imagenes', compact('imagenes', 'ot', 'ticket'));
+    }
 
 }

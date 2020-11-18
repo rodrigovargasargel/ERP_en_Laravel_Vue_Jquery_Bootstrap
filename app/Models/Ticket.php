@@ -6,16 +6,24 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\User;
 use App\mantenedor_site;
+use App\Mail\EmailAsignaTicket;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Auth;
 
 class Ticket extends Model
 {
     protected $table = 'tickets';
     public $timestamps = true;
 
-    protected $fillable = ['origen_id', 'tipo_id', 'area_id', 'nivel_id','prioridad_id','cliente_id','servicios_id','estacion_id','tecnico_id','fecha_visita','hora_visita','estado_id','descripcion','usuarios_id','fecha_evento','hora_evento','ticket_horarios_id'];
+    protected $fillable = ['origen_id', 'tipo_id', 'area_id', 'nivel_id','prioridad_id','cliente_id','servicios_id','estacion_id','tecnico_id','fecha_visita','hora_visita','estado_id','descripcion','usuarios_id','fecha_evento','hora_evento','ticket_horarios_id','nombre_solicitante','contacto_solicitante'];
 
     public function ticket_ot() {
         return $this->hasMany(TicketOt::class);
+    }
+
+    public function archivos()
+    {
+        return $this->hasMany(ticket_archivo::class, 'ticket_id', 'id');
     }
 
     public function ticket_tipo() {
@@ -82,9 +90,66 @@ class Ticket extends Model
         return $this->hasOne(TicketCierre::class, 'id', 'ticket_id');
     }
 
-    public function ticket_horario()
+
+    public function ticket_horarios()
     {
-        return $this->belongsTo(TicketHorario::class, 'ticket_horarios_id');
+        return $this->belongsTo(TicketHorario::class, 'ticket_horarios_id', 'id');
+
+    }
+
+    public static function crea_ticket_envia_mail($origen, $area, $tipo, $estado, $nivel, $tecnico, $cliente, $servicio, $descripcion){
+        try {
+
+            $msge_email = '. Ticket NO creado Error:';
+
+            $ticket = Ticket::create([
+                        'origen_id' => $origen,
+                        'area_id' => $area,
+                        'tipo_id' => $tipo,
+                        'usuarios_id' => Auth::user()->id,
+                        'estado_id' => $estado,
+                        'nivel_id' => $nivel,
+                        'tecnico_id' => $tecnico,
+                        'cliente_id' => $cliente,
+                        'servicios_id' => $servicio,
+                        'descripcion' => $descripcion
+                    ]);
+            $msge_email = '. Ticket Creado Correctamente';
+
+            $ticket_auditoria = TicketAuditoria::create([
+                'comentario' => 'El sistema ha creado el ticket con id '.$ticket->id. '. Creación de servicio por el usuario '.Auth::user()->nombre,
+                'evento_id' => 1,
+                'tickets_id' => $ticket->id,
+                'usuarios_id' => Auth::user()->id
+            ]);
+
+            // ENVIO DE EMAIL
+            //PARA DESACTIVAR ENVIO DE EMAIL PONER variable $envio EN FALSO
+            $destino_email = 'tkt-area-tecnic';
+            if ($ticket->area_id == 2) $destino_email = 'tkt-area-comerc';
+            if ($ticket->area_id == 3) $destino_email = 'tkt-area-logist';
+
+            $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', $destino_email)->first();
+            $user_crea = User::find(Auth::user()->id);
+            if ( isset($emilios->correo_usuarios) ) { // siempre se envia email && isset($ticket->nivel_id) && (($ticket->nivel_id) > 1 ) && isset($ticket->tecnico_id)){
+                $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
+                $cc = Auth::user()->email;
+                if (strlen($user_crea->email) > 5 ) {
+                    $cc = $user_crea->email;
+                }
+                $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
+                Mail::to($usuarios)->cc($cc)->send(new EmailAsignaTicket($ticket, 1));  // el 1 es para tickets ... el 2 es cuando tiene OT
+                if (Mail::failures()) {
+                    $msge_email = ".  Ticket registrado correctamente, pero hubo error al enviar emails a persona asignada ... ";
+                } else {
+                    $msge_email = '. Ticket registrado correctamente. E-mail enviado a '.$usuarios->implode('email', ', ');
+                }
+            }
+
+            return  $msge_email;
+        } catch (\Throwable $th) {
+            return $msge_email.' '.$th->getMessage();
+        }
     }
 
 }

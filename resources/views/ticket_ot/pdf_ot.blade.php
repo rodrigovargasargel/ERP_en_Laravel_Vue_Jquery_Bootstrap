@@ -40,31 +40,67 @@
 		<table width="100%">
 			<thead>
 				<tr>
-					<th class="text-right" width="15%"> Tkt Origen : </th>
-					<td class="borde-abajo" width="25%"> {{ @$data->tickets->id }} </td>
+					<th class="text-right" width="15%"> Tarea : </th>
+					<td class="borde-abajo" width="25%"> {{ @$data->tickets->ticket_tipo->nombre }} </td>
 					<th class="text-right" width="15%"> Servicio : </th>
 					<td class="borde-abajo" width="45%"> {{ @$data->tickets->servicios->Codigo }} </td>
 				</tr>
 				<tr>
-					<th class="text-right"> Tipo Ticket : </th>
-					<td class="borde-abajo"> {{ @$data->tickets->ticket_tipo->nombre }} </td>
+					<th class="text-right"> Area : </th>
+					<td class="borde-abajo"> {{ @$data->tickets->ticket_area->nombre }} </td>
 					<th class="text-right"> Cliente : </th>
 					<td class="borde-abajo"> {{ @$data->tickets->clientes->nombre }} </td>
 				</tr>
 				<tr>
-					<th class="text-right"> Area : </th>
-					<td class="borde-abajo"> {{ @$data->tickets->ticket_area->nombre }} </td>
 					<th class="text-right"> Estación : </th>
 					<td class="borde-abajo"> {{ @$data->tickets->servicios->estaciones->nombre }} </td>
+					<th class="text-right"> Contacto :  </th>
+					<td class="borde-abajo"> 
+						@if(isset($data->tickets->servicios->Contacto) && ($data->tickets->servicios->Contacto != null) && ($data->tickets->servicios->Contacto != ''))
+							{{ @$data->tickets->servicios->Contacto }}
+						@else 
+							* {{ @$data->tickets->clientes->contacto }}
+						@endif </td>
 				</tr>
 				<tr>
 					<th class="text-right"> Fecha Visita : </th>
 					<td class="borde-abajo"> {{ @$data->tickets->fecha_visita }} </td>
-					<th class="text-right"> Técnico : </th>
-					<td class="borde-abajo"> {{ @$data->tickets->tecnico->nombre }} </td>
+					<th class="text-right"> Dirección : </th>
+					<td class="borde-abajo"> 
+						@if(isset($data->tickets->servicios->Direccion) && 
+						($data->tickets->servicios->Direccion != null) && 
+						($data->tickets->servicios->Direccion != ''))
+							{{ @$data->tickets->servicios->Direccion }} 
+						@else 
+							* {{ @$data->tickets->clientes->direccion }}
+						@endif
+					</td>
 				</tr>
 				<tr>
-					<th class="text-right"> Observaciones : </th>
+					<th class="text-right"> Horario Visita : </th>
+					<td class="borde-abajo"> {{ @$data->tickets->ticket_horarios->hora_desde != null ? @date("H:i", strtotime(@$data->tickets->ticket_horarios->hora_desde)) : " " }} - {{ @$data->tickets->ticket_horarios->hora_hasta != null ? @date("H:i", strtotime(@$data->tickets->ticket_horarios->hora_hasta)) : " " }} </td>
+					<th class="text-right"> Teléfono : </th>
+					<td class="borde-abajo"> 
+						@if(isset($data->tickets->servicios->Fono) && 
+						($data->tickets->servicios->Fono != null) && 
+						($data->tickets->servicios->Fono != ''))
+							{{ @$data->tickets->servicios->Fono }} 
+						@else 
+							* {{ @$data->tickets->clientes->telefono }}
+						@endif
+					</td>
+				</tr>
+				<tr>
+					<th class="text-right"> Técnico: </th>
+					<td class="borde-abajo"> {{ @$data->tickets->tecnico->nombre }} </td>
+					<th class="text-right"> Email : </th>
+					<td class="borde-abajo"> * {{ @$data->tickets->clientes->correo }} </td>
+				</tr>
+				<tr>
+
+					<th class="text-right" > Información de Contacto  : </th>
+
+
 					<td class="borde-abajo" colspan="3"> {{ @$data->descripcion }} </td>
 				</tr>
 			</thead>
@@ -109,9 +145,9 @@
 			<tbody>
 				<tr>
 					<td width="30%"> </td> 
-					<td width="20%" class="borde-top"> Firma Persona 01 </td>
+					<td width="20%" class="borde-top"> Firma Técnico </td>
 					<td width="30%"> </td> 
-					<td width="20%" class="borde-top"> Firma Persona 02 </td></tr>
+					<td width="20%" class="borde-top"> Firma Cliente </td></tr>
 			</tbody>
 		</table>
 		<br> &nbsp;

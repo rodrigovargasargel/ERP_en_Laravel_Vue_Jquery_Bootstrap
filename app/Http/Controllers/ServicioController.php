@@ -27,6 +27,7 @@ use App\Models\DireccionIPFija;
 
 use App\User;
 use App\Models\MotivoCorreo;
+use App\Models\Ticket;
 use  App\Mail\EmailServicio;
 use App\Mail\EmailEstadoServicio;
 use App\Rules\TipoServicioRule;
@@ -147,6 +148,7 @@ class ServicioController extends Controller
             'Valor'=>'required|numeric',
             'IdServicio' => ['required', new TipoServicioRule($request->all())]
         ]);
+        $msje_nv = ""; $msge_email = ""; $msge_ticket = "";
 
         //'Rut', 'Grupo', 'TipoFactura', 'Valor', 'Descuento', 'IdServicio', 'Codigo', 'Descripcion', 'EstatusInstalacion', 'FechaInstalacion', 'InstaladoPor', 'Comentario', 'UsuarioPppoe', 'Conexion', 'IdUsuarioSession', 'Direccion', 'Latitud', 'Longitud', 'Referencia', 'Contacto', 'Fono', 'FechaComprometidaInstalacion', 'PosibleEstacion', 'Equipamiento', 'SenalTeorica','IdUsuarioAsignado','SenalFinal', 'EstacionFinal', 'EstatusFacturacion', 'CostoInstalacion', 'FacturarSinInstalacion', 'CostoInstalacionDescuento', 'UsuarioPppoeTeorico', 'FechaFacturacion', 'FechaInicioDesactivacion', 'FechaFinalDesactivacion', 'FechaUltimoCobro', 'NombreServicioExtra', 'EstatusServicio', 'tipo_moneda', 'create_at', 'update_at', 'CostoInstalacionBackup', 'descuentoTemporal'
         //dd($request->all());
@@ -204,8 +206,8 @@ class ServicioController extends Controller
             }
         }
 
-        $logg = LogEvento::create(['tabla'=>'servicios',                'id_tabla'=>$servicios_id,
-                                    'usuarios_id'=>Auth::user()->id,    'tipo_evento'=>'crea servicio',
+        $logg = LogEvento::create(['tabla'=>'servicios', 'id_tabla'=>$servicios_id,
+                                    'usuarios_id'=>Auth::user()->id, 'tipo_evento'=>'crea servicio',
                                     'detalle'=>$model->Codigo]);
 
         switch ($request->IdServicio) {
@@ -220,6 +222,9 @@ class ServicioController extends Controller
                     'IdProducto' => 0,
                     'TipoDestino' => 0
                 ]);
+                $logg = LogEvento::create(['tabla'=>'servicios', 'id_tabla'=>$servicios_id,
+                                    'usuarios_id'=>Auth::user()->id, 'tipo_evento'=>'crea servicio',
+                                    'detalle'=>$model->Codigo . ' Plan:'.$plan->nombre.' Velocidad:'.$plan->velocidad_subida."x".$plan->velocidad_bajada]);
                 break;
             case 2:
                 $plan = Plan::find($request->planes_id);
@@ -232,6 +237,9 @@ class ServicioController extends Controller
                     'IdProducto' => 0,
                     'TipoDestino' => 0
                 ]);
+                $logg = LogEvento::create(['tabla'=>'servicios', 'id_tabla'=>$servicios_id,
+                                    'usuarios_id'=>Auth::user()->id, 'tipo_evento'=>'crea servicio',
+                                    'detalle'=>$model->Codigo . ' Plan:'.$plan->nombre.' Velocidad:'.$plan->velocidad_subida."x".$plan->velocidad_bajada]);
                 break;
             case 3:
                 $model2 = new PuertoPublico;
@@ -263,7 +271,6 @@ class ServicioController extends Controller
         }
 
         // si viene costo de instalación lo  grabo en notas de venta 
-        $msje_nv = ""; $msge_email = "";
         if (( $request->BooleanCostoInstalacion == 1 ) && ( $request->CostoInstalacion > 0 )) {
                 $ufi = new Uf;
                 $uf = $ufi->getValue();
@@ -312,12 +319,14 @@ class ServicioController extends Controller
             }
 
         }
+        //crea_ticket_envia_mail($origen, $area, $tipo, $estado, $nivel, $tecnico, $cliente, $servicio, $descripcion)
+        $msge_ticket = Ticket::crea_ticket_envia_mail(4, 3, 3, 1, 3, $model->IdUsuarioAsignado,  $dv->id, $servicios_id, "Ticket creado de forma automática al crear el servicio ". $model->Codigo . " para el cliente ".$dv->nombre);
 
         if (($msje_nv = "") && ($msge_email = "")) {
-            \Session::flash('success', 'Servicio creado correctamente...');
+            \Session::flash('success', 'Servicio creado correctamente...'.$msge_ticket);
             return redirect()->route('servicios.index');
         } else {
-            \Session::flash('warning', $msge_email.$msje_nv);
+            \Session::flash('warning', $msge_email.$msje_nv.$msge_ticket);
             return redirect()->route('servicios.index');
         }
     }
@@ -429,8 +438,8 @@ class ServicioController extends Controller
 
             if ($old_estado != $servicio->EstatusServicio) {
                 $nuevo_estado = EstadoServicio::find($servicio->EstatusServicio);
-                $logg = LogEvento::create(['tabla'=>'servicios',                'id_tabla'=>$servicio->Id,
-                                            'usuarios_id'=>Auth::user()->id,    'tipo_evento'=>'modifica servicio',
+                $logg = LogEvento::create(['tabla'=>'servicios', 'id_tabla'=>$servicio->Id,
+                                            'usuarios_id'=>Auth::user()->id, 'tipo_evento'=>'modifica servicio',
                                             'detalle'=>" Código Servicio: ".$servicio->Codigo." estado previo = ".$estado_previo." nuevo estado = ". @$nuevo_estado->nombre]);
 
 
@@ -480,8 +489,10 @@ class ServicioController extends Controller
 
             if ($old_estado != $servicio->EstatusServicio) {  //LOG DE CAMBIO DE EVENTOS
                 $nuevo_estado = EstadoServicio::find($servicio->EstatusServicio);
-                $logg = LogEvento::create(['tabla'=>'servicios',                'id_tabla'=>$servicio->Id,
-                                            'usuarios_id'=>Auth::user()->id,    'tipo_evento'=>'modifica servicio',
+                $logg = LogEvento::create(['tabla'=>'servicios',
+                                            'id_tabla'=>$servicio->Id,
+                                            'usuarios_id'=>Auth::user()->id,
+                                            'tipo_evento'=>'modifica servicio',
                                             'detalle'=>" Código Servicio: ".$servicio->Codigo." estado previo = ".$estado_previo." nuevo estado = ". @$nuevo_estado->nombre]);
             }
 
@@ -520,6 +531,11 @@ class ServicioController extends Controller
                     $model->Plan       = $el_plan->nombre;
                     $model->IdOrigen = 0; $model->IdProducto = 0; $model->TipoDestino = 0;
                     $model->save();
+                    $logg = LogEvento::create([ 'tabla'=>'servicios', 
+                                                'id_tabla'=>$model->IdServicio,
+                                                'usuarios_id'=>Auth::user()->id,    
+                                                'tipo_evento'=>'modifica servicio',
+                                                'detalle'=>' Código Servicio:'.$servicio->Codigo.' - Plan:'.$el_plan->nombre.' velocidad:'.$el_plan->velocidad_subida."x".$el_plan->velocidad_bajada ]);
                 }
 
             } elseif ($servicio->IdServicio == 3) {

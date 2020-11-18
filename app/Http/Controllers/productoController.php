@@ -147,4 +147,21 @@ class productoController extends Controller
                 ->json(["Success" => "False"]);
         }
     }
+
+    public function stock_critico($id_producto, $valor){
+
+        $sql= producto::find($id_producto);
+
+        $sql->stock_critico=$valor;
+
+       if($sql->update()){
+           return response()
+               ->json(["Success" => True]);
+       }
+       else{
+           return response()
+               ->json(["Success" => False]);
+       }
+
+    }
 }

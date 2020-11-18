@@ -8,7 +8,9 @@ class TicketHorario extends Model
 {
     protected $table = 'ticket_horarios';
 
+
     protected $fillable = ['hora_desde','hora_hasta'];
+
 
     public function tickets()
     {

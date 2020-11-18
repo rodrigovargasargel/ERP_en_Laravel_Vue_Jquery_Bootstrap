@@ -67,9 +67,12 @@
                                 {{csrf_field()}}
                                 <select class="form-control" style="border-color: green;" name="tipo_factura" id="tipo_factura" data-live-search="true" onchange="this.form.submit()" >
                                     <option value="">- Seleccione Tipo de Facturación-</option>
+                                    <option value="todos">-Todos-</option>
                                     @foreach($mantenedor_tipo_factura as $tipo)
+
                                         <option value="{{$tipo->id}}" {{ $old ==$tipo->id ? 'selected' : '' }} >{{$tipo->codigo}} - {{$tipo->descripcion}}</option>
                                     @endforeach
+                                        <option value="">-Todos-</option>
 
                                 </select>
                             </form>
@@ -84,8 +87,10 @@
                                     <th>URL último DTE</th>
                                     <th>Items</th>
                                     <th>Detalle de Servicios</th>
+                                    <th>Grupo</th>
                                     <th>Valor Total en UF</th>
                                     <th>Valor Total en pesos</th>
+
                                     <th>Acciones</th>
                                 </thead>
                                 <tbody>
@@ -94,27 +99,48 @@
                                         @if($cliente->servicios->count()!=0)
                                             <?php
                                             $valorpesos=$ufr * $cliente->servicios->sum('Valor');
+                                            $totalpesos=$valorpesos+($valorpesos*0.19);
+                                            if (isset($cliente->ultima_factura->create_at))
+                                             $DeferenceInDays = Carbon::parse(Carbon::now())->diffInDays($cliente->ultima_factura->create_at);
+                                            else
+                                            $DeferenceInDays=0;
+                                            if ($DeferenceInDays<27 &&($DeferenceInDays >1))
+                                                $clase="text-warning";
+                                                else
+                                                    $clase="text-primary";
                                                     ?>
                                            <tr>
-                                               <td>{{@$cliente->nombre}} - {{$index}}</td>
-                                               <td>{{@$cliente->ultima_factura->create_at}}</td>
-                                               <td><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a> </td>
-                                               <td>{{@$cliente->servicios->count()}}</td>
-                                               <td> @foreach(@$cliente->servicios as $index2=>$servicio)
-                                                       <?php echo $servicio->Codigo . " | ".$servicio->tipo_facturas->codigo." | ".$servicio->Valor."UF | ".$servicio->estado_servicios->nombre. "</br>";
+                                               <td class="{{$clase}}">{{@$cliente->nombre}} </td>
+                                               <td class="{{$clase}}">{{@$cliente->ultima_factura->create_at}} <text class="text-muted text-small">Hace {{$DeferenceInDays}} días</text></td>
+                                               @if(isset($cliente->ultima_factura->UrlPdfBsale ))
+                                                    <td><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a> </td>
+                                               @else
+                                                   <td></td>
+                                               @endif
+                                               <td class="{{$clase}}">{{@$cliente->servicios->count()}}</td>
+                                               <td class="{{$clase}}"> @foreach(@$cliente->servicios as $index2=>$servicio)
+                                                       <?php echo $servicio->estado_servicios->nombre. " | ". $servicio->tipo_servicios->servicio . " ".$servicio->Conexion. " ".$servicio->Descripcion . " " . $servicio->Direccion. " ".$servicio->Referencia .    "</br>";
                                                        ?>
                                                    @endforeach</td>
-                                               <td>{{@$cliente->servicios->sum('Valor')}}</td>
-                                               <td>{{round( $valorpesos, 0, PHP_ROUND_HALF_UP)}}</td>
+                                               <td class="{{$clase}}">{{$servicio->tipo_facturas->codigo}}</td>
+                                               <td class="{{$clase}}">{{@$cliente->servicios->sum('Valor')}}  UF</td>
+                                               <td class="{{$clase}}">{{round( $totalpesos, 0, PHP_ROUND_HALF_UP)}}</td>
                                                <?php
-                                               $date = Carbon::parse($cliente->ultima_factura->create_at);
-                                               $mes_facturacion= $date->format('F'); // July
+                                                   if(isset($cliente->ultima_factura->create_at))
+                                                       {
+                                                       $date = Carbon::parse($cliente->ultima_factura->create_at);
+                                                       $mes_facturacion= $date->format('F'); // July
+                                                       }
+                                                       else{
+                                                           $mes_facturacion="0";
+                                                       }
+
                                                ?>
                                                @if ($mes_facturacion==$mes_actual)
-                                                   <td><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a></td>
+                                                   <td class="{{$clase}}"><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a></td>
                                                @else
                                                    @if($servicio->tipo_facturas->codigo != "FSMOC")
-                                                   <td><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div></td>
+                                                   <td class="{{$clase}}"><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3 {{$clase}}' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div></td>
                                                     @else
                                                        <td><div id="factura{{$index}}"><a href="#" data-toggle="modal" id="{{$index}}" data-target="#myModal2" onclick="set_id(this)"><i class="fa fa-file"></i> (+)OC/HES</a> </div></td>
                                                    @endif
@@ -331,7 +357,7 @@
                                 if (response.success===true)
                                 {
                                     // swal('OK',response.msg + ' url: '+response.url,'success')
-                                    var link='<a href="'+response.url+'" target="_blank"  ><i class="fa fa-file-pdf-o"></i></a>'
+                                    var link='<a href="'+response.url+'" target="_blank"  ><i class="fa fa-file-pdf-o"></i>'+response.msg+'</a>'
                                     $("#factura"+index).html(link)
                                 }
                                 else{
@@ -341,9 +367,9 @@
 
                             },
                             error: function (response) {
-                                //console.log(data)
-                                swal("Ups!", "Hubo problema lógico con base de datos!", "error");
-
+                                console.log('hola: '+response);
+                                $("#factura"+index).html("Error en el envio de correo, revisar contacto de cliente");
+                                //swal("Ups!", "Hubo problema lógico con base de datos!", "error");
 
                             }
                         });
@@ -360,7 +386,7 @@
                     // $('.footable2').footable();
 
                     $('.dataTables-example').DataTable({
-                        pageLength: 50,
+                        pageLength: 500,
                        // order: [[ 0, "desc" ]],
                         responsive: true,
                         dom: '<"html5buttons"B>lTfgitp',

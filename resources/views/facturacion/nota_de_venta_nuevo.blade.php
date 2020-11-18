@@ -101,6 +101,15 @@
                                                         @endforeach
                                                     </select>
                                                 </div>
+
+                                                <div class="form-group">
+                                                    <label>Clasificación</label>
+                                                    <select  name="clasificacion" id="clasificacion" class="form-control" >
+                                                    @foreach($clasificacion as $clase)
+                                                        <option value="{{$clase->id}}" >{{$clase->nombre}}</option>
+                                                    @endforeach
+                                                    </select>
+                                                </div>
                                             </div>
 
                                 </div>
@@ -784,10 +793,11 @@
                     console.log('netoo: '+neto);
                     $('#btn_guardar').attr("disabled", true);
                     var formulario = {"cabecera":[
-                        {"cliente":$('select[id=cliente]').val(),"fecha_emision":$('#fecha_emision').val(),"numero_oc":$('#oc').val(),"fecha_oc":$('#fecha_oc').val(),"cont_hes":$('select[id=cont_hes]').val(),"tipo_pago_bsale":$('select[id=tipo_pago_bsale]').val()}],
+                        {"cliente":$('select[id=cliente]').val(),"fecha_emision":$('#fecha_emision').val(),"numero_oc":$('#oc').val(),"fecha_oc":$('#fecha_oc').val(),"cont_hes":$('select[id=cont_hes]').val(),"tipo_pago_bsale":$('select[id=tipo_pago_bsale]').val(),"clasificacion":$('select[id=clasificacion]').val()}],
                         "detalle":[{detalle}],
                         "pie":[{"neto":neto,"iva":iva,"total":total}],
                         "hes":[{hes}],
+
                         "csrfToken":[$('meta[name="csrf-token"]').attr('content')]
                     };
 

@@ -110,11 +110,13 @@
                                     <th style="width:15% !important">Tipo Servicio</th>
                                     <th style="width:20% !important">Cliente</th>
                                     <th style="width:6% !important">Código</th>
-                                    <th style="width:17% !important">Direccion</th>
-                                    <th style="width:15% !important">Detalle</th>
-                                    <th style="width:8% !important">Compromiso Instalación</th>
-                                    <th style="width:7% !important">Estado</th>
-                                    <th style="width:8% !important">Accion(s)</th>
+                                    <th style="width:7% !important">Direccion</th>
+                                    <th style="width:15% !important">Conexión Descripción Referencia</th>
+                                    <th style="width:8% !important">Fecha Instalación</th>
+                                    <th style="width:5% !important">Valor UF</th>
+                                    <th style="width:8% !important">Plan</th>
+                                    <th style="width:5% !important">Estado</th>
+                                    <th style="width:5% !important">Accion(s)</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -136,11 +138,15 @@
                                             {{ $row->Direccion }}
                                         </td>
                                         <td>
-                                            {{ $row->Descripcion }}
+                                            {{ $row->Conexion }}  {{ $row->Descripcion }} {{ $row->Comentario }} {{ $row->Referencia }}
                                         </td>
                                         <td>
-                                            {{ $row->FechaComprometidaInstalacion }}
+                                            {{ $row->FechaInstalacion }}
                                         </td>
+                                        <td>
+                                            {{ $row->Valor }}
+                                        </td>
+                                        <td>{{$row->plan_nombre}}</td>
                                         <td class="estado-servicio" cod="{{ $row->Codigo }}" status="{{ $row->EstatusServicio }}" finid="{{ $row->FechaInicioDesactivacion }}" ffind="{{ $row->FechaFinalDesactivacion }}" attr="{{ $row->Id }}">
                                             {{ @$row->estado_servicios->nombre }}
                                         </td>

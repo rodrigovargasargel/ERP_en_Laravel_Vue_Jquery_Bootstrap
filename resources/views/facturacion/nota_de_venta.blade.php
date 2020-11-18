@@ -67,7 +67,8 @@
                                 <th>Numero_oc</th>
                                 <th>Responsable</th>
                                 <th>Numero_hes</th>
-                                <th>Acciones</th>
+                                <th>Clasificacion</th>
+                                <th>Opciones</th>
 
                             </tr>
                             </thead>
@@ -86,7 +87,7 @@
                                     ?>
                                     <tr>
                                         <td>
-                                            <small> {{$compra->id}}</small>
+                                            <small> {{@$compra->id}}</small>
                                         </td>
                                         <td>
                                             <small>{{$fecha1}}</small>
@@ -101,10 +102,10 @@
                                             <small>{{number_format($total,0,',','.')}}</small>
                                         </td>
                                         <td>
-                                            <small>{{$compra->numero_oc}}</small>
+                                            <small>{{@$compra->numero_oc}}</small>
                                         </td>
                                         <td>
-                                            <small>{{$compra->responsable->nombre}}</small>
+                                            <small>{{@$compra->responsable->nombre}}</small>
                                         </td>
 
                                         <td>
@@ -120,6 +121,9 @@
                                                     @endforeach
 
                                                 @endif
+                                        </td>
+                                        <td>
+                                            {{@$compra->clasificacion->nombre}}
                                         </td>
 
                                         <td>

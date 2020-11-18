@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ticket_archivo;
 use Illuminate\Http\Request;
 use App\Models\TicketOrigen;
 use App\Models\TicketTipo;
@@ -40,8 +41,26 @@ class TicketController extends Controller
      */
     public function index()
     {
-        $tickets = Ticket::with(['ticket_origen'])->orderby('id','desc')->get();
-        return view('tickets.lista',['tickets'=>$tickets]);
+        $tickets = Ticket::with(['ticket_origen'])->with('usuario')->with('archivos')->orderby('id','desc')->get();
+        $areas = TicketArea::all();
+        return view('tickets.lista',['tickets'=>$tickets, 'areas'=>$areas]);
+
+    }
+
+
+
+    public function show(Request $request)
+    {
+        if ($request->area !=0)
+        $tickets = Ticket::with(['ticket_origen'])->with('usuario')->with('archivos')->where('area_id','=',$request->area)->orderby('id','desc')->get();
+        else
+            $tickets = Ticket::with(['ticket_origen'])->with('usuario')->with('archivos')->orderby('id','desc')->get();
+        $areas = TicketArea::all();
+        $area_old=$request->area;
+
+
+       // dd($tickets);
+        return view('tickets.lista',['tickets'=>$tickets, 'areas'=>$areas, 'area_old'=>$area_old]);
 
     }
 
@@ -128,16 +147,17 @@ class TicketController extends Controller
 
             // ENVIO DE EMAIL
             //PARA DESACTIVAR ENVIO DE EMAIL PONER variable $envio EN FALSO
-            $destino_email = 'tkt-area-tecnic';
-            if ($ticket->area_id == 2) $destino_email = 'tkt-area-comerc';
+            $destino_email = 'tkt-area-tec1';
+            if ($ticket->area_id == 2) $destino_email = 'tkt-area-tec2';
             if ($ticket->area_id == 3) $destino_email = 'tkt-area-logist';
+            if ($ticket->area_id == 4) $destino_email = 'tkt-area-comerc';
 
             $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', $destino_email)->first();
             $user_crea = User::find(Auth::user()->id);
             $msge_email = 'Ticket Creado Correctamente';
             if ( isset($emilios->correo_usuarios) && $this->enviar_email ) { // siempre se envia email && isset($ticket->nivel_id) && (($ticket->nivel_id) > 1 ) && isset($ticket->tecnico_id)){
                 $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
-                $cc = 'teledatadte@teledata.cl';
+                $cc = Auth::user()->email;
                 if (strlen($user_crea->email) > 5 ) {
                     $cc = $user_crea->email;
                 }
@@ -150,7 +170,8 @@ class TicketController extends Controller
                 }
             }
 
-            return redirect()->back()->withInput(array('msg' => $msge_email));
+
+            return redirect()->route('tickets.index')->withInput(array('msg' => $msge_email));
         } catch (\Throwable $th) {
             return redirect()->back()->withErrors($th->getMessage())->withInput();
         }
@@ -162,6 +183,7 @@ class TicketController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
+<<<<<<< HEAD
     public function show($id)
     {
         $ticket = Ticket::find($id);
@@ -172,6 +194,9 @@ class TicketController extends Controller
         //dd($checklists);
         return view('tickets.detalle',['ticket'=>$ticket,'checklists'=>$checklists,'respuestas'=>$respuestas]);
     }
+=======
+
+>>>>>>> master
 
     /**
      * Show the form for editing the specified resource.
@@ -254,7 +279,7 @@ class TicketController extends Controller
             $modificaciones = " ";
             if($ticket->origen_id != $inputs['origen_id']){
                 $ticket->origen_id = $inputs['origen_id'];
-                $modificaciones.= ", origen";
+                $modificaciones.= ", origen ";
             }
             if($ticket->tipo_id != $inputs['tipo_id']){
                 $ticket->tipo_id = $inputs['tipo_id'];
@@ -266,7 +291,7 @@ class TicketController extends Controller
             }
             if($ticket->area_id != $inputs['area_id']){
                 $ticket->area_id = $inputs['area_id'];
-                $modificaciones.= ", area";
+                $modificaciones.= ", area " ;
             }
             if($ticket->cliente_id != $inputs['cliente_id']){
                 $ticket->cliente_id = $inputs['cliente_id'];
@@ -294,9 +319,9 @@ class TicketController extends Controller
                 $ticket->fecha_visita = $inputs['fecha_visita'];
                 $modificaciones.= ", fecha visita";
             }
-            if($ticket->hora_visita != $inputs['hora_visita']){
-                $ticket->hora_visita = $inputs['hora_visita'];
-                $modificaciones.= ", hora visita";
+            if($ticket->ticket_horarios_id != $inputs['ticket_horarios_id']){
+                $ticket->ticket_horarios_id = $inputs['ticket_horarios_id'];
+                $modificaciones.= ", hora visita ";
             }
             if($ticket->estado_id != $inputs['estado_id']){
                 $ticket->estado_id = $inputs['estado_id'];
@@ -326,15 +351,19 @@ class TicketController extends Controller
             $msge_email = 'No se encontraron modificaciones en ticket'; // ENVIO CORREO SI HAY CAMBIOS
             if ($modificaciones != " ") {
                 $msge_email = 'Ticket modificado Correctamente';
-                $destino_email = 'tkt-area-tecnic';
-                if ($ticket->area_id == 2) $destino_email = 'tkt-area-comerc';
+                $destino_email = 'tkt-area-tec1';
+                if ($ticket->area_id == 2) $destino_email = 'tkt-area-tec2';
                 if ($ticket->area_id == 3) $destino_email = 'tkt-area-logist';
+                if ($ticket->area_id == 4) $destino_email = 'tkt-area-comerc';
 
+
+                $ticket->rvcomentario=$inputs['comentario'];
+                $ticket->usuariomodifica=Auth::user()->nombre;
                 $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', $destino_email)->first();
                 $user_crea = User::find(Auth::user()->id);
                 if ( isset($emilios->correo_usuarios) && $this->enviar_email ) {
                     $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
-                    $cc = 'teledatadte@teledata.cl';
+                    $cc =Auth::user()->email;
                     if (strlen($user_crea->email) > 5 ) $cc = $user_crea->email;
 
                     $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
@@ -549,6 +578,7 @@ class TicketController extends Controller
 
     }
 
+<<<<<<< HEAD
     public function checklist(Request $request,$id){
         $inputs = $request->all();
         //dd($inputs);
@@ -628,5 +658,35 @@ class TicketController extends Controller
             'success' => true
         ], 200);
         //dd($request->all());
+=======
+    public function  subir_archivos(Request $request)
+    {
+        // dd('hola');
+        $request->validate([
+            //  'archivo'=>'required',
+            'id_report' => 'required',
+        ]);
+
+        $id_report = $request->id_report;
+        $hoy = date('Y-m-d H:i:s');
+        // dd($request->archivo);
+        if (($request->archivo != null) || ($request->archivo != "")) {
+            foreach ($request->archivo as $photo) {
+                $filename = $photo->store('public/archivos');
+                $path = str_replace('public/', '/', $filename);
+                $sql2 = New ticket_archivo();
+                $sql2->ticket_id = $id_report;
+                $sql2->path = $path;
+                $sql2->save();
+
+            }
+            return response()
+                ->json(["Success" => "True"]);
+
+        } else {
+            return response()
+                ->json(["Success" => "False"]);
+        }
+>>>>>>> master
     }
 }

@@ -54,8 +54,10 @@
                                     <tr>
 
                                         <th>Cliente</th>
+                                        <th>RUT</th>
                                         <th>Num DTE</th>
                                         <th>Tipo DTE</th>
+                                        <th>Glosa</th>
                                         <th>Fecha_Emis DTE</th>
                                         <th>Fecha_Venc DTE</th>
                                         <th>Monto Total</th>
@@ -96,11 +98,17 @@
                                                     <td>
                                                         <small>{{$factura->cliente->nombre}}</small>
                                                     </td>
+                                                    <td>
+                                                        <small>{{$factura->cliente->rut}}-{{$factura->cliente->dv}}</small>
+                                                    </td>
                                                     <td >
                                                         <small>{{$factura->NumeroDocumento}} </small>
                                                     </td>
                                                     <td >
                                                         <small>{{$factura->cliente->tipoClientes->nombre}} </small>
+                                                    </td>
+                                                    <td >
+                                                        <small>{{$factura->detalle[0]->Concepto}}</small>
                                                     </td>
                                                     <td >
                                                         <small>{{$factura->FechaFacturacion}}</small>

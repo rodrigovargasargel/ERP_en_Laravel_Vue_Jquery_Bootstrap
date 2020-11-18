@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Estado;
+use App\Models\Servicio;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Models\Contacto_Factibilidad;
 use App\Models\Comentario;
 
 use App\Helpers\FactibilidadExcel;
+use Illuminate\Support\Facades\DB;
 
 class Contacto_FactibilidadController extends Controller
 {
@@ -189,5 +193,48 @@ class Contacto_FactibilidadController extends Controller
             'url'=>$url,
             'mensaje'=>'Archivo Generado Correctamente'
         ], 200);
+    }
+
+    public function dashboard(){
+        $sql=DB::table('contacto_factibilidades')->select(DB::raw('MONTH(contacto_factibilidades.created_at) as mes' ),'estados_id' , 'estados.estado as estado',DB::raw('count(*) as total'))
+           ->where('estados_id','!=',null)
+           ->join('estados','estados.id','=','contacto_factibilidades.estados_id')
+            ->groupBy(DB::raw('MONTH(contacto_factibilidades.created_at)'))->groupBy('estados_id')->get();
+       $estados=Estado::query()->where('tipo_estado','!=',2)->orderBy('id')->get();
+
+        $sql2=DB::table('servicios')->select(DB::raw('MONTH(servicios.create_at) as mes' ), DB::raw('count(*) as cantidad' ))
+            ->where('EstatusServicio','=',1)
+            ->where (DB::raw('YEAR(servicios.create_at)'),'=','2020')
+            ->groupBy(DB::raw('MONTH(servicios.create_at)'))->get();
+
+        $sabana=Servicio::query()->with('clientes')
+            ->where (DB::raw('YEAR(servicios.create_at)'),'=','2020')->where('EstatusServicio','=','1')->get();
+
+        $servicios_activados=DB::table('servicios')->select(DB::raw('MONTH(servicios.create_at) as mes' ), DB::raw('count(*) as cantidad' ))
+            ->where('EstatusServicio','=',1)
+            ->where (DB::raw('YEAR(servicios.create_at)'),'=','2020')
+            ->where (DB::raw('MONTH(servicios.FechaInstalacion)'),'=','mes')
+            ->where(DB::raw('servicios.UrlGraficos'),'!=',null)
+            ->groupBy(DB::raw('MONTH(servicios.create_at)'))->get();
+        $act_enero=DB::table('servicios')->select(DB::raw('MONTH(servicios.create_at) as mes' ), DB::raw('count(*) as cantidad' ))
+            ->where('EstatusServicio','=',1)
+            ->where (DB::raw('YEAR(servicios.create_at)'),'=','2020')
+            ->where (DB::raw('MONTH(servicios.create_at)'),'=','7')
+            ->where (DB::raw('MONTH(servicios.FechaInstalacion)'),'=','7')
+            ->where(DB::raw('servicios.UrlGraficos'),'!=',null)
+            ->groupBy(DB::raw('MONTH(servicios.create_at)'))->get();
+
+
+
+        //dd($sql2);
+
+        return view('factibilidad.dashboard',['estados'=>$estados,'sql'=>$sql, 'cont_servicios'=>$sql2, 'sabana'=>$sabana]);
+
+        /*  $query=DB::table('contacto_factibilidades')->select('estados_id', DB::raw('count(*) as total'))
+             ->groupBy('estados_id')->get();*/
+
+     //   dd($query);
+
+
     }
 }

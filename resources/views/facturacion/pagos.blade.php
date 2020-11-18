@@ -11,6 +11,8 @@
         $clienteold="";
     }
     use Carbon\Carbon;
+    setlocale(LC_ALL,"es_ES");
+    Carbon::setLocale('es');
     $total_saldo=0;
     $total_afavor=0;
     $total_facturado=0;
@@ -50,6 +52,7 @@
                                 {{csrf_field()}}
                                 <select class="selectpicker form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="this.form.submit()" >
                                     <option value="">-Digite y Seleccione Cliente-</option>
+                                    <option value="-1">-TODOS-</option>
                                     @foreach($clientes as $cliente)
                                         <option value="{{$cliente->rut}}" rut="{{$cliente->rut}}">{{$cliente->nombre}} - {{$cliente->rut}}</option>
                                     @endforeach
@@ -59,21 +62,82 @@
 
 
                         <div class="ibox-content table-responsive">
+                            @if($pagos != "na")
+                                <div class="row">
+                                  <div class="table-responsive">
+                                    <table class="table  table-bordered table-striped dataTables-example "  id="dataTables-example" >
+                                        <thead>
+                                        <th>Cliente</th>
+                                        <th>RUT</th>
+                                        <th>N° DTE</th>
+                                        <th>Tipo DTE</th>
+                                        <th>Glosa DTE</th>
+                                        <th>Fecha DTE</th>
+                                        <th>Fecha Pago</th>
+                                        <th>Mes Pago</th>
+                                        <th>Monto DTE</th>
+                                        <th>Monto Pago</th>
+                                        <th>Saldo</th>
+                                        </thead>
 
+                                            @foreach($pagos as $pago)
+                                                    <tr>
+                                                        <?php
+                                                        if ($pago->factura->detalle != null){
+
+                                                            $glosa="";
+                                                            $neto=$pago->factura->detalle->sum('Valor');
+                                                            $total=$pago->factura->detalle->sum('Total');
+                                                            $total=round( $total, 0, PHP_ROUND_HALF_UP);
+
+
+                                                        }
+                                                        $fecha2=Carbon::parse($pago->FechaPago);
+
+                                                        $ano = $fecha2->year;
+                                                        $mes = $fecha2->month;
+                                                       // $diff_dias = $fecha1->diffInDays($fecha2);
+                                                         ?>
+
+
+                                                        <td>{{@$pago->factura->cliente->nombre}}</td>
+                                                        <td>{{@$pago->factura->cliente->rut}}-{{@$pago->factura->cliente->dv}}</td>
+                                                        <td>{{@$pago->factura->NumeroDocumento}}</td>
+                                                        <td>{{@$pago->factura->cliente->tipoClientes->nombre}}</td>
+                                                        <td>{{@$pago->factura->detalle[0]->Concepto}}</td>
+                                                            <td>{{@$pago->factura->FechaFacturacion}}</td>
+                                                        <td>{{$pago->FechaPago}}</td>
+                                                            <td>{{$mes}}</td>
+                                                            <td>{{$total}}</td>
+                                                        <td>{{$pago->Monto}}</td>
+                                                        <td>{{($total-$pago->Monto)}}</td>
+                                                    </tr>
+                                            @endforeach
+
+                                    </table>
+
+                                  </div>
+                                </div>
+                            @endif
                             <table class="table  table-bordered table-striped dataTables-example "  id="dataTables-example" >
                                 <thead>
                                 <tr>
 
-                                    <th width="15%">Cliente</th>
-                                    <th>Num Doc</th>
-                                    <th>Fecha_Doc</th>
-                                    <th>Fecha_Pago</th>
+                                    <th width="15%">Nombre Cliente</th>
+                                    <th >RUT</th>
+                                    <th>Numero DTE</th>
+                                    <th>Tipo DTE</th>
                                     <th>Glosa</th>
-
+                                    <th>Fecha_DTE</th>
+                                    <th>Fecha_Pago</th>
+                                    <th>Diff</th>
+                                    <th>Año</th>
+                                    <th>Mes</th>
                                     <th>Total Doc</th>
                                     <th>Pagos</th>
-                                    <th>Saldo</th>
-                                    <th>A favor</th>
+                                   <!-- <th>Saldo</th>
+                                    <th>A favor</th>-->
+                                    
 
                                 </tr>
                                 </thead>
@@ -84,10 +148,17 @@
                                             @if($factura->pagos != null)
                                                 @foreach($factura->pagos as $fpagos)
                                                     <?php
+                                                   // setlocale(LC_ALL, 'es_ES');
                                                     $fecha1=Carbon::parse($factura->FechaFacturacion);
-                                                    $fecha1=$fecha1->format('d-m-Y');
+                                                   // $fecha1=$fecha1->format('d-m-Y');
                                                     $fecha2=Carbon::parse($fpagos->FechaPago);
-                                                    $fecha2=$fecha2->format('d-m-Y');
+                                                    //$fecha2=$fecha2->format('d-m-Y');
+                                                    $date = $fecha2->year; //con esto revise que el lenguaje fuera es
+                                                   //$mes=$fecha->monthName;
+                                                    $mes = $fecha2->month;
+                                                    //$mes = $mes->formatLocalized('%B');
+
+                                                    $diff_dias = $fecha1->diffInDays($fecha2);
                                                     $pagos=0;
                                                     $neto=0;
                                                     $total=0;
@@ -153,19 +224,35 @@
                                                     <tr class="  {{$estilo}}">
 
                                                         <td class="{{$estilo}}">
-                                                            <small>{{$factura->cliente->nombre}}</small>
+                                                            <small>{{@$factura->cliente->nombre}}</small>
                                                         </td>
                                                         <td class="{{$estilo}}">
-                                                            <small>{{$factura->NumeroDocumento}}</small>
+                                                            <small>{{@$factura->cliente->rut}}-{{@$factura->cliente->dv}}</small>
                                                         </td>
+                                                        <td class="{{$estilo}}">
+                                                            <small>{{@$factura->NumeroDocumento}}</small>
+                                                        </td>
+                                                        <td class="{{$estilo}}">
+                                                            <small>{{@$factura->cliente->tipoClientes->nombre}}</small>
+                                                        </td>
+                                                        <td class="{{$estilo}}">
+                                                            <small>{{@$factura->detalle[0]->Concepto}}</small>
+                                                        </td>
+
                                                         <td class="{{$estilo}}">
                                                             <small>{{$fecha1}}</small>
                                                         </td>
                                                         <td class="{{$estilo}}">
                                                             <small>{{$fecha2}}</small>
                                                         </td>
+                                                        <td class="{{$estilo}}">
+                                                            <small>{{$diff_dias}}</small>
+                                                        </td>
                                                         <td>
-                                                            <small>{{$fpagos->Detalle}} </small>
+                                                            <small>{{$date}}</small>
+                                                        </td>
+                                                        <td>
+                                                            <small>{{@$mes}} </small>
                                                         </td>
                                                         <td class="{{$estilo}}" align="right">
                                                             <small>{{$total}} </small>
@@ -176,7 +263,7 @@
                                                                 <small>{{$pagos}} </small>
 
                                                         </td>
-                                                        <td class="{{$estilo}}" align="right">
+                                                      <!--  <td class="{{$estilo}}" align="right">
                                                             @if($saldo != 0)
                                                                 <small>{{$saldo}} </small>
                                                             @else
@@ -189,7 +276,7 @@
                                                             @else
                                                                 <small>{{$afavor}}</small>
                                                             @endif
-                                                        </td>
+                                                        </td>-->
 
                                                     </tr>
 
@@ -205,7 +292,7 @@
                                                 @endforeach
                                             @endif
                                         @endforeach
-                                        <tr><td></td><td></td><td></td><td></td><td id="tot_neto">Totales </td><td id="tot_tot" align="right"><label>{{$total_facturado}}</label></td><td align="right" id="tot_pago"><label>{{$total_pagos}}</label></td><td id="tot_saldo" align="right"><label>{{$total_saldo}}</label></td><td align="right"><label>{{$total_afavor}}</label></td></tr>
+
 
                                      @else
                                      <tr><td colspan="5">{{$facturas}}</td></tr>
@@ -235,7 +322,7 @@
             $('.dataTables-example').DataTable({
 
             pageLength: 25,
-            order: [[0, "desc"]],
+            order: [[0, "asc"]],
             responsive: true,
             dom: '<"html5buttons"B>lTfgitp',
             sum: 5,

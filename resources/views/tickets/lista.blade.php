@@ -3,6 +3,16 @@
     Tickets
 @endsection
 @section('content')
+    <?php
+    if (isset($area_old)){
+        $areaold=$area_old;
+    }
+    else{
+        $areaold="0";
+    }
+    use Carbon\Carbon;
+
+    ?>
 
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-10">
@@ -24,13 +34,43 @@
                 <a href="{{ url('/tickets/create') }}" class="btn btn-info pull-right"><i class="fa fa-plus"></i> Nuevo Registro </a>
             </div>
         </div>
+        <div class="row col-lg-12">
+        @if(old('msg'))
+            <div class="alert alert-success">
+                {{old('msg')}}
+            </div>
+        @endif
+        </div>
     </div>
     <div class="wrapper wrapper-content animated fadeInRight">
         <div class="row">
             <div class="col-lg-12">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
-                        <h5>Lista de Tickets</h5>
+                        <div class="col-lg-4">
+                            <h5><i class="fa fa-files-o"></i>  Tickets Emitidos</h5>
+                        </div>
+
+                        <div class="col-lg-8 ">
+                            <form name="filtro" id="filtro" method="put" action="{{ url('tickets/show') }}">
+                                {{csrf_field()}} {{ method_field('PUT') }}
+                                <div class="col-lg-3 pull-left" >
+
+                                </div>
+                                <div class="col-lg-9">
+                                    <select class="selectpicker form-control " style="border-color: green;" name="area" id="area" data-live-search="true" onchange="$('#toggleSpinners').click(); this.form.submit()" >
+                                        <option value=0>-Todas las Areas-</option>
+                                        @foreach($areas as $area)
+                                            <option value="{{$area->id}}" {{ $areaold ==$area->id ? 'selected' : '' }} id="{{$area->id}}">{{$area->nombre}} </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+
+                            </form>
+
+                        </div>
+
+
 
                     </div>
                     <div class="ibox-content">
@@ -39,56 +79,124 @@
                             <table class="table table-striped table-bordered table-hover dataTables-example" >
                                 <thead>
                                 <tr>
+<<<<<<< HEAD
                                     <th>ID</th>
+=======
+                                    <th>Id</th>
+                                    <th>Fecha Hora</th>
+>>>>>>> master
                                     <th>Origen</th>
-                                    <th>Tipo</th>
-                                    <th>Estado</th>
-                                    <th>Cliente</th>
-                                    <th>Servicio</th>
-                                    <th>Estacion</th>
+                                    <th>Solicitante</th>
+                                    <th>Contacto</th>
                                     <th>Area</th>
-                                    <th>Accion(s)</th>
+                                    <th>Cliente</th>
+                                    <th>Creado Por</th>
+                                    <th>Estado</th>
+                                    <th>Archivos</th>
+                                    <th>Opciones</th>
                                     <th>OT</th>
                                 </tr>
                                 </thead>
                                 <tbody>
                                 @foreach($tickets as $key=>$ticket)
+                                    <?php
+                                            if($ticket->estado_id==8){
+                                                $clase="text-muted xs";
+                                                $badge="badge";
+                                            }
+                                            else{
+                                                $clase="text-success";
+                                                $badge="badge badge-success";
+                                            }
+                                             ?>
                                     <tr>
+<<<<<<< HEAD
                                         <td>
                                             {{$ticket->id}}
                                         </td>
                                         <td>
                                             {{$ticket->ticket_origen->nombre}}
+=======
+                                        <td class="{{$clase}}" >
+                                            {{@$ticket->id}}
                                         </td>
-                                        <td>
-                                            {{$ticket->ticket_tipo->nombre}}
+                                        <td class="{{$clase}}">
+                                            {{@$ticket->created_at}}
+>>>>>>> master
                                         </td>
-                                        <td>
-                                            {{$ticket->ticket_estado->nombre}}
+                                        <td class="{{$clase}}">
+                                            {{@$ticket->ticket_origen->nombre}}
                                         </td>
-                                        <td>
-                                            {{$ticket->clientes?$ticket->clientes->nombre:''}}
+                                        <td class="{{$clase}}">
+                                            {{@$ticket->nombre_solicitante}}
                                         </td>
-                                        <td>
-                                            {{$ticket->servicios?$ticket->servicios->Codigo:''}}
+                                        <td class="{{$clase}}">
+                                            {{@$ticket->contacto_solicitante}}
                                         </td>
-                                        <td>
-                                            {{$ticket->estacion?$ticket->estacion->nombre:''}}
+                                        <td class="{{$clase}}">
+                                            {{@$ticket->ticket_area?$ticket->ticket_area->nombre:''}}
                                         </td>
-                                        <td>
-                                            {{$ticket->ticket_area?$ticket->ticket_area->nombre:''}}
+
+                                        <td class="{{$clase}}">
+                                            {{@$ticket->clientes?$ticket->clientes->nombre:''}}
                                         </td>
-                                        <td>
-                                            <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit" title="Editar Ticket"></i></a>
-                                            <button class="btn btn-success" onclick="cargarComentarios({{$ticket->id}})"><i class="fa fa-comment" title="Comentarios"></i></button>
-                                            
+                                       <!-- <td>
+                                            {{@$ticket->servicios?$ticket->servicios->Codigo:''}}  {{$ticket->servicios?$ticket->servicios->Direccion:''}} {{$ticket->servicios?$ticket->servicios->Descripcion:''}}  {{$ticket->servicios?$ticket->servicios->Conexion:''}}
+                                        </td>-->
+                                        <td class="{{$clase}}">
+                                            {{@$ticket->usuario->nombre}}
                                         </td>
-                                        <td>
-                                            @if (($ticket->ticket_ot->count() > 0) && ($ticket->nivel_id == 3))
+
+                                        <td class="{{$clase}}">
+                                           <span class="{{$badge}}"> {{@$ticket->ticket_estado->nombre}}</span>
+                                        </td>
+
+                                        <td class="{{$clase}}">
+                                            @if(@$ticket->archivos->count() !=0)
+                                                @foreach($ticket->archivos as $file)
+
+                                                    <?php
+                                                    $archivo=explode('.',$file->path);
+                                                    // echo $archivo[1];
+                                                    if(($archivo[1]=='png') ||($archivo[1]=='jpg')||($archivo[1]=='jpeg')||($archivo[1]=='gif'))
+                                                    {
+                                                    ?>
+                                                    <a data-toggle="modal" data-target="#myModal3"  data-id="{{$file->path}}" class="open-Modal"> <i class="{{$clase}} fa fa-file-image-o "></i></a>
+                                                    <?php
+                                                    }
+                                                    if ($archivo[1]=='pdf')
+                                                    {
+                                                    ?>
+
+
+                                                    <a  target="_blank"  href="{{'/storage/'}}{{$file->path}}" > <i class="{{$clase}} fa fa-file-pdf-o "></i></a>
+                                                    <?php  }
+                                                    if(($archivo[1]=='doc')||($archivo[1]=='docx')||($archivo[1]=='xls')||($archivo[1]=='xlsx'))
+                                                    {
+                                                    ?>
+
+                                                    <a  target="_blank"  href="{{'/storage/'}}{{$file->path}}" > <i class="{{$clase}} fa fa-file-archive-o "></i></a>
+                                                    <?php  } ?>
+                                                @endforeach
+
+                                            @endif
+                                        </td>
+
+
+                                        <td class="{{$clase}}">
+
+                                            <a href="#" onclick="cargarComentarios({{$ticket}})"><i class="fa fa-comment  {{$clase}}" title="Comentarios"></i></a> |
+                                                @if ($ticket->estado_id != 8)
+                                                <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit {{$clase}}" title="Editar Ticket"></i></a> |
+                                               @endif
+                                            <a data-toggle="modal" data-target="#myModal2"  data-id="{{@$ticket->id}}" class="open-Modal2"> <i class="fa fa-upload {{$clase}} " title="Adjuntar Imagen o Ficha"></i></a>
+                                        </td>
+                                        <td class="{{$clase}}" >
+                                            @if (($ticket->ticket_ot->count() > 0) && ($ticket->area_id == 3))
                                                 @php ($fila = $ticket->ticket_ot->first())
-                                                <a target="_blank" class="fa fa-eye" title="VER OT" href="{{ route('ots.show', $fila->id) }}"></a>
-                                            @elseif ($ticket->nivel_id == 3)
-                                                <a class="fa fa-copy" title="CREAR OT" href="{{ route('ots.crear',$ticket->id) }}"></a>
+                                                <a target="_blank" class="fa fa-eye {{$clase}}" title="VER OT" href="{{ route('ots.show', $fila->id) }}"></a>
+                                            @elseif ($ticket->area_id == 3)
+                                                <a class="fa fa-copy {{$clase}}" title="CREAR OT" href="{{ route('ots.crear',$ticket->id) }}"></a>
                                             @endif
                                         </td>
                                     </tr>
@@ -104,6 +212,81 @@
     </div>
   
   <!-- Modal -->
+                <!-- subida de archivos-->
+    <div class="modal inmodal" id="myModal2" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog">
+            <form name="form_archivos" id="form_archivos" enctype="multipart/form-data" class="form-horizontal" method="post">
+                {{csrf_field()}}
+                <div class="modal-content animated bounceInRight">
+                    <div class="modal-header">
+                        <h4 class="modal-title">Subir Imagen o Archivos  del Ticket  <i class="fa fa-upload"></i></h4>
+                        <div>
+                            @if (count($errors)>0)
+                                <div class="alert alert-danger">
+                                    <ul>
+                                        @foreach($errors->all() as $error)
+                                            <li>{{$error}}
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="modal-body">
+
+                        <input type="hidden" name="id_report" id="id_report" value="">
+                        <div class="ibox-content">
+                            <div class="row">
+
+                                <div class="col-lg-12">
+                                    <div class="fileinput fileinput-new " data-provides="fileinput">
+                                                                                             <span class="btn btn-default btn-file "><text class="text-success" >Puede Seleccionar varios a la vez</text>
+                                                                                             <input type="file" class="form-control" id="archivo[]" name="archivo[]" multiple/>
+                                                                                             </span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-success" >Subir Archivo(s)</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!--show archivos adjuntos-->
+    <div class="modal inmodal" id="myModal3" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content animated bounceInRight">
+                <!-- <div class="modal-header">
+                     <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                     <i class="fa fa-laptop modal-icon"></i>
+                     <h4 class="modal-title">Modal title</h4>
+                     <small class="font-bold">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</small>
+                 </div>-->
+                <div class="modal-body">
+
+                    <div class="dropbox">
+                        <img  id="imageBox"  class="img-responsive img-thumbnail" >
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- historial -->
   <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
@@ -140,8 +323,9 @@
 
         $(document).ready(function(){
             $('.dataTables-example').DataTable({
-                pageLength: 25,
+                pageLength: 100,
                 responsive: true,
+                order: [[0, "desc"]],
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [
 
@@ -210,12 +394,12 @@
                 });
         });
 
-        function cargarComentarios(id){
-            console.log('id',id);
+        function cargarComentarios(ticket){
+            console.log('idtiket: ',ticket);
             $.ajax({
                 type:'GET',
                 dataType:'json',
-                url:`/ticket/${id}/resumen_historico`,
+                url:`{{ url('/') }}/ticket/${ticket.id}/resumen_historico`,
 
                 success:function(data){
 
@@ -237,6 +421,7 @@
                             </tr>
                         </thead>
                         <tbody>`;
+                    tabla_comentarios += '<tr><td>'+ticket.created_at+'</td><td>'+ticket.usuario.nombre+'</td><td>'+ticket.descripcion+'</td></tr>'
                             comentarios.forEach(c => {
                                 tabla_comentarios += `<tr><td>${c.created_at}</td><td>${c.usuario.nombre}</td><td>${c.comentario}</td></tr>`;
                             });
@@ -280,6 +465,54 @@
 
             });
         };
+
+
+        // abrir modal para ver cargar archivos en compra finalizada.
+
+        $(document).on("click", ".open-Modal2", function () {
+            var myDNI = $(this).data('id');
+            document.getElementById('id_report').value =  myDNI ;
+        });
+
+        //********************************************************** subir y guardar archivos desde la modal ********************************
+
+        $('#form_archivos').on('submit',function(e) {
+            e.preventDefault(e);
+            var dis=this;
+            // console.log( id_report);
+            console.log(dis);
+            $.ajax({
+
+                url: '{{url('/')}}/ticket/subir_archivos',
+                type: $(dis).attr("method"),
+                dataType: "JSON",
+                data: new FormData(this),
+                processData: false,
+                contentType: false,
+
+                //dataType: 'json',
+                success: function (data) {
+                    //console.log(data);
+                    $('#form_archivos').trigger("reset");
+                    swal("OK", "Registro Guardado", "success");
+                    $('#myModal2').hide(); //cierre de modal
+                    location.reload();
+
+                },
+                error: function (data) {
+                    $('#form_archivos').trigger("reset");
+                    swal("ERROR", "NO seleccionaste ningun archivo!", "error");
+                    $('.modal-backdrop').remove();//eliminamos el backdrop del modal
+
+                }
+            })
+
+        });
+        // abrir modal para ver archivos adjuntos
+        $(document).on("click", ".open-Modal", function () {
+            var myDNI = $(this).data('id');
+            document.getElementById('imageBox').src = '{{'../storage/'}}' + myDNI ;
+        });
 
     </script>
 @endsection
