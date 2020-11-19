@@ -9,10 +9,12 @@ use App\mantenedor_bodega;
 use App\producto;
 use App\Helpers\uf;
 use App\Models\Plan;
+
 use App\Models\Cliente;
 use App\Models\Servicio;
 use App\Models\LogEvento;
 use App\mantenedor_site;   // Estaciones
+use App\Models\PlanCambio;
 use App\Models\TipoFactura;
 use App\Models\TipoServicio;
 use App\Models\GrupoServicio;
@@ -322,6 +324,14 @@ class ServicioController extends Controller
                 }
         }
 
+        if ($request->has('contacto_factibilidades_id') && ($request->contacto_factibilidades_id != NULL)) {
+            $facti = Contacto_Factibilidad::find($request->contacto_factibilidades_id);
+            if (isset($facti->estados_id)){
+                $facti->estados_id = 4;
+                $facti->save();
+            }
+        }
+
         $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'crea-servicio')->first();
 
         if (isset($emilios->correo_usuarios)){
@@ -409,7 +419,12 @@ class ServicioController extends Controller
         }
         $servicio = Servicio::with('tipo_servicios')->where('Id', $servicio->Id)->first();
 
-        return view('servicios.edit', ['cliente'=>$cliente, 'servicio'=>$servicio, 'grupos'=>$grupos, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones, 'tecnicos'=>$tecnicos, 'planes'=>$planes, 'productos'=>$prods]);
+        //factibilidades
+        $facts = Servicio::where('contacto_factibilidades_id', '!=', null)->where('Id', '!=', $servicio->Id)->select('contacto_factibilidades_id')->distinct('contacto_factibilidades_id')->get()->toArray();
+        $esta2 = array(2,3);
+        $factibilidades = Contacto_Factibilidad::select('id','rut','dv','nombre','email','ubicacion','telefono','latitud','longitud', \DB::raw('(SELECT nombre FROM mantenedor_site WHERE id = mantenedor_site_id) AS torre'),'created_at')->whereIn('estados_id', $esta2)->whereNotIn('id', $facts)->get();
+
+        return view('servicios.edit', ['cliente'=>$cliente, 'servicio'=>$servicio, 'grupos'=>$grupos, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones, 'tecnicos'=>$tecnicos, 'planes'=>$planes, 'productos'=>$prods, 'factibilidades'=>$factibilidades]);
 
     }
 
@@ -421,6 +436,7 @@ class ServicioController extends Controller
         $old_estado = $servicio->EstatusServicio;
         $estado_previo = @$servicio->estado_servicios->nombre;
 
+        //este es cuando se asigna técnico desde el index
         if ( ($request->has('IdUsuarioAsignado')) && ($request->missing('ModificarServ'))) {
            // \DB::connection()->enableQueryLog();
             $servicio->IdUsuarioAsignado = $request->IdUsuarioAsignado;
@@ -449,6 +465,7 @@ class ServicioController extends Controller
                     $msge['email']  = " ( ".$servicio->tecnico_asignado->email. " )";
                 }
             }
+                // esto es cuando viene del cliente
         } elseif ($request->has('cambioEstado')) {
 
             $servicio->EstatusServicio = $request->cambioEstado;
@@ -486,7 +503,7 @@ class ServicioController extends Controller
                         }
                     }
                 }
-            }
+            }                                           // este es del edit tradicional
         } elseif (($request->has('actualizaFecha')) || ($request->has('ModificarServ'))) {
 
             if ( $request->has('ModificarServ') ){
@@ -535,17 +552,29 @@ class ServicioController extends Controller
                         $servicio->save();
                     }
                 }
-                if ($request->planes_id != 0) {
+                if (($request->planes_id != 0) && ($request->planes_id != null) ) {
                     $el_plan = Plan::find($request->planes_id);
+                    $plan_anterior = null;
+                    $plan_anterior_txt = null;
+                    
                     $model = new Plan;
                     if ($servicio->IdServicio == 1){
                         $model = ArriendoEquiposDato::where('IdServicio', $servicio->Id)->first();
-                        if (!isset($model->IdServicio))
+                        if (!isset($model->IdServicio)){
                             $model = new ArriendoEquiposDato;
+                        } else {
+                            $plan_anterior = $model->planes_id ;
+                            $plan_anterior_txt = $model->Velocidad." x ".$model->Plan;
+                        }
+
                     } elseif ($servicio->IdServicio == 2){
                         $model = ServicioInternet::where('IdServicio', $servicio->Id)->first();
-                        if (!isset($model->IdServicio))
+                        if (!isset($model->IdServicio)){
                             $model = new ServicioInternet;
+                        }  else {
+                            $plan_anterior = $model->planes_id ;
+                            $plan_anterior_txt = $model->Velocidad." x ".$model->Plan;
+                        }
                     }
                     $model->IdServicio = $servicio->Id;
                     $model->planes_id  = $request->planes_id;
@@ -558,6 +587,16 @@ class ServicioController extends Controller
                                                 'usuarios_id'=>Auth::user()->id,    
                                                 'tipo_evento'=>'modifica servicio',
                                                 'detalle'=>' Código Servicio:'.$servicio->Codigo.' - Plan:'.$el_plan->nombre.' velocidad:'.$el_plan->velocidad_subida."x".$el_plan->velocidad_bajada ]);
+
+                    //Registro de cambio de planes
+                    $plan_new = new PlanCambio;
+                    $plan_new->usuarios_id = Auth::user()->id;
+                    $plan_new->rut = $servicio->Rut;
+                    $plan_new->servicios_id = $model->IdServicio;
+                    $plan_new->plan_anterior = $plan_anterior;
+                    $plan_new->plan_anterior_txt = $plan_anterior_txt;
+                    $plan_new->plan_nuevo = $request->planes_id;
+                    $plan_new->save();
                 }
 
             } elseif ($servicio->IdServicio == 3) {
