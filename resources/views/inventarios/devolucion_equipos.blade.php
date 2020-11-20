@@ -258,12 +258,12 @@
                                         }
                                     }
 
-                                    $("#tabla_detalle2").append("<tr><div class='form-group'><td><div id='div_cantidad" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "' style='"+estilo+"'><select class='form-control' name='cantidad" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "' id='cantidad" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "'></select></div>")
+                                    $("#tabla_detalle2").append("<tr><div class='form-group'><td>"+data.coleccion[i].id+"<div id='div_cantidad" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "' style='"+estilo+"'><select class='form-control' name='cantidad" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "' id='cantidad" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "'></select></div>")
 
                                     $("#tabla_detalle2").append("<input type='checkbox' class='js-switch_3' name='check[]' id='check" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "'   value='" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "' cantidad='" + data.coleccion[i].cantidad + "' mac_serie='" + data.coleccion[i].mac_serie + "'  onchange='check_equipo(this)'>");
 
                                     $("#tabla_detalle2").append("</td></div>" +
-                                        "<td>x" + data.coleccion[i].producto.codigo_barra + "</td>" +
+                                        "<td>" + data.coleccion[i].producto.codigo_barra + "</td>" +
                                         "<td>" + mac_serie_con_formato + "</td><td><small>" + data.coleccion[i].producto.tipo_producto.nombre + " " + data.coleccion[i].producto.marca.nombre + " " + data.coleccion[i].producto.modelo.nombre + "</small></td></tr>")
 
                                 }
