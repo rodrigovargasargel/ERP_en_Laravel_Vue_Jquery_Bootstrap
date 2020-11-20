@@ -137,7 +137,7 @@
                                                 </tr>
                                                 </tfoot>
                                             </table>
-                                            @if($existencias != 'No hay Productos en esta bodega')
+
                                                 <div class="form-group">
                                                     <textarea class="form-control" name="observaciones" id="observaciones" placeholder="Observaciones: Escribe algo aqui..."  rows="5"></textarea>
                                                 </div>
@@ -145,7 +145,7 @@
                                                 <div class="form-group">
                                                     <button class="ladda-button btn btn-active-primary" data-style="expand-right" name="btn_entregar" id="btn_entregar" ><i class="fa fa-backward"></i> Ejecutar Devolucion</button>
                                                 </div>
-                                             @endif
+
                                         </div>
 
 
