@@ -247,6 +247,8 @@
                                     var mac_serie = data.coleccion[i].mac_serie;
                                     var mac_serie_con_formato = "";
 
+                                    console.log('Productito: '+data.coleccion[i].producto.codigo_barra);
+
                                     for (var x = 0; x < mac_serie.length; x++) {
                                         mac_serie_con_formato = mac_serie_con_formato + mac_serie[x];
                                         if ((x % 2 != 0) && (x != (mac_serie.length - 1))) {
@@ -261,7 +263,7 @@
                                     $("#tabla_detalle").append("<input type='checkbox' class='js-switch_3' name='check[]' id='check" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "'   value='" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "' cantidad='" + data.coleccion[i].cantidad + "' mac_serie='" + data.coleccion[i].mac_serie + "'  onchange='check_equipo(this)'>");
 
                                     $("#tabla_detalle").append("</td></div>" +
-                                        "<td>" + data.coleccion[i].producto.codigo_barra + "</td>" +
+                                        "<td>x" + data.coleccion[i].producto.codigo_barra + "</td>" +
                                         "<td>" + mac_serie_con_formato + "</td><td><small>" + data.coleccion[i].producto.tipo_producto.nombre + " " + data.coleccion[i].producto.marca.nombre + " " + data.coleccion[i].producto.modelo.nombre + "</small></td></tr>")
 
                                 }
