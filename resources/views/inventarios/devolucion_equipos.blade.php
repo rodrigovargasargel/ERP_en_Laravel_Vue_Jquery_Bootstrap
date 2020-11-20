@@ -89,6 +89,7 @@
                                                 $total_detalle=0;
                                                 $contador=0;
                                                 ?>
+                                               <!--
                                                 @if($existencias != 'No hay Productos en esta bodega')
                                                         @foreach($existencias as $detalle)
                                                             <?php
@@ -105,13 +106,7 @@
 
                                                             ?>
                                                             <tr>
-                                                            <!--
-                                                                                    @if($detalle->producto->unico == 0)
-                                                                <td  > <span  class="badge badge-primary">{{$detalle->cantidad}}</span></td>
-                                                                                    @else
-                                                                <td ><span  class="badge badge-success"> {{$detalle->cantidad}}</span></td>
-                                                                                    @endif
-                                                                    -->
+
                                                                 <td ><input type="checkbox" class="js-switch_3" name="check[]" id="check{{$detalle->producto_id}}-{{$detalle->mac_serie}}" value="{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}" mac_serie="{{$detalle->mac_serie}}" producto_id="{{$detalle->producto_id}}" cantidad="{{$detalle->cantidad}}" onchange="check_equipo(this)">
                                                                     @if ($detalle->mac_serie == 0)
                                                                         <div id="div_cantidad{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}" style="visibility: hidden">
@@ -128,6 +123,8 @@
                                                             <?php $contador=$contador+1; ?>
                                                         @endforeach
                                                 @endif
+
+                                                -->
                                                 </tbody>
                                                 <tfoot>
                                                 <tr>
@@ -143,7 +140,7 @@
                                                 </div>
                                                 <div class="hr-line-dashed" style="border: 1px solid;  border-color: #ff6363;"></div>
                                                 <div class="form-group">
-                                                    <button class="ladda-button btn btn-active-primary" data-style="expand-right" name="btn_entregar" id="btn_entregar" ><i class="fa fa-backward"></i> Ejecutar Devolucion</button>
+                                                    <button class="ladda-button btn btn-active-primary" data-style="expand-right" name="btn_entregar" id="btn_entregar" disabled="true" ><i class="fa fa-backward"></i> Ejecutar Devolucion</button>
                                                 </div>
 
                                         </div>
@@ -278,6 +275,7 @@
                                 });
 
                                 $('#btn_entregar').attr("disabled", false);
+                                $('#btn_entregar').prop('disabled', false);
 
 
                             }
