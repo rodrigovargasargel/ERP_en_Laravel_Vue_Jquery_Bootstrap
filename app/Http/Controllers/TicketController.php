@@ -49,7 +49,7 @@ class TicketController extends Controller
 
 
 
-    public function show(Request $request)
+    /* public function show(Request $request)
     {
         if ($request->area !=0)
         $tickets = Ticket::with(['ticket_origen'])->with('usuario')->with('archivos')->where('area_id','=',$request->area)->orderby('id','desc')->get();
@@ -62,7 +62,7 @@ class TicketController extends Controller
        // dd($tickets);
         return view('tickets.lista',['tickets'=>$tickets, 'areas'=>$areas, 'area_old'=>$area_old]);
 
-    }
+    } */
 
     /**
      * Show the form for creating a new resource.
@@ -183,7 +183,6 @@ class TicketController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-<<<<<<< HEAD
     public function show($id)
     {
         $ticket = Ticket::find($id);
@@ -194,9 +193,7 @@ class TicketController extends Controller
         //dd($checklists);
         return view('tickets.detalle',['ticket'=>$ticket,'checklists'=>$checklists,'respuestas'=>$respuestas]);
     }
-=======
 
->>>>>>> master
 
     /**
      * Show the form for editing the specified resource.
@@ -331,13 +328,21 @@ class TicketController extends Controller
                 $ticket->descripcion = $inputs['descripcion'];
                 $modificaciones.= ", descripcion";
             }
+            if($ticket->nombre_solicitante != $inputs['nombre_solicitante']){
+                $ticket->nombre_solicitante = $inputs['nombre_solicitante'];
+                $modificaciones.= ", nombre solicitante";
+            }
+            if($ticket->contacto_solicitante != $inputs['contacto_solicitante']){
+                $ticket->contacto_solicitante = $inputs['contacto_solicitante'];
+                $modificaciones.= ", contacto solicitante";
+            }
             $ticket_auditoria = TicketAuditoria::create([
                 'comentario'=>'El usuario '.Auth::user()->nombre.' ha editado el Ticket con id '.$ticket->id.' en los campos'.$modificaciones,
                 'evento_id'=>2,
                 'tickets_id'=> $ticket->id,
                 'usuarios_id'=>Auth::user()->id
             ]);
-            $ticket->save();
+            $ticket->save(); 
 
             /**agregando comentario de motivo de modificación */
             if($inputs['comentario']!=null){
@@ -401,7 +406,7 @@ class TicketController extends Controller
     /**retorna todos los tickets de nivel 3 */
     public function tickets_fecha_evento(){
         //dd('algo');
-        $tickets = Ticket::with(['clientes','servicios','ticket_estado'])
+        $tickets = Ticket::with(['clientes','servicios','ticket_estado','ticket_horario'])
                         ->where('nivel_id',3)
                         ->get();
         //dd($tickets);
@@ -578,7 +583,6 @@ class TicketController extends Controller
 
     }
 
-<<<<<<< HEAD
     public function checklist(Request $request,$id){
         $inputs = $request->all();
         //dd($inputs);
@@ -658,7 +662,8 @@ class TicketController extends Controller
             'success' => true
         ], 200);
         //dd($request->all());
-=======
+    }
+
     public function  subir_archivos(Request $request)
     {
         // dd('hola');
@@ -687,6 +692,5 @@ class TicketController extends Controller
             return response()
                 ->json(["Success" => "False"]);
         }
->>>>>>> master
     }
 }

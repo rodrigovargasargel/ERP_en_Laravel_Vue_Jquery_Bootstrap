@@ -214,20 +214,28 @@ export default {
         async formatearEventos(){
             this.eventos = [];
             await this.tickets.forEach(ticket => {
-                this.eventos.push({
-                    id:ticket.id,
-                    cliente:ticket.clientes?ticket.clientes.nombre:null,
-                    servicio:ticket.servicios?ticket.servicios.Codigo:null,
-                    start:this.moment(`${ticket.fecha_visita} ${ticket.hora_visita}`).format('YYYY-MM-DD HH:mm'),
-                    end:this.moment(`${ticket.fecha_visita} ${ticket.hora_visita}`).add(2,'hours').format('YYYY-MM-DD HH:mm'),
-                    title:ticket.clientes?ticket.clientes.nombre:null,
-                    class:'ticket',
-                    content: `<button onclick="verDetalle(${ticket.id})" type="button" class="btn btn-naranjo" data-dismiss="modal"><i class="glyphicon glyphicon-eye-open" style="cursor:pointer;color:#fff;" ></i></button>`,
-                    estado_id:ticket.estado_id,
-                    tecnico_id:ticket.tecnico_id,
-                    fecha_visita:ticket.fecha_visita,
-                    hora_visita:ticket.hora_visita
-                })
+                
+                if(ticket.ticket_horario){
+                    let cliente = ticket.clientes?ticket.clientes.nombre:null;
+                    let servicio = ticket.servicios?ticket.servicios.Codigo:null;
+                    this.eventos.push({
+                        id:ticket.id,
+                        cliente:ticket.clientes?ticket.clientes.nombre:null,
+                        servicio:servicio,
+                        start:this.moment(`${ticket.fecha_visita} ${ticket.ticket_horario.hora_desde}`).format('YYYY-MM-DD HH:mm'),
+                        end:this.moment(`${ticket.fecha_visita} ${ticket.ticket_horario.hora_hasta}`).format('YYYY-MM-DD HH:mm'),
+                        title:cliente,
+                        class:'ticket',
+                        content: `
+                        <p style="margin:4px;">${servicio}</p>
+                        <button onclick="verDetalle(${ticket.id})" type="button" class="btn btn-naranjo" data-dismiss="modal"><i class="glyphicon glyphicon-eye-open" style="cursor:pointer;color:#fff;" ></i></button>`,
+                        estado_id:ticket.estado_id,
+                        tecnico_id:ticket.tecnico_id,
+                        fecha_visita:ticket.fecha_visita,
+                        hora_visita:ticket.hora_visita
+                    });
+                }
+                
             });
             console.log('eventos',this.eventos);
         },

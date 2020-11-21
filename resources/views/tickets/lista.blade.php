@@ -79,12 +79,8 @@
                             <table class="table table-striped table-bordered table-hover dataTables-example" >
                                 <thead>
                                 <tr>
-<<<<<<< HEAD
-                                    <th>ID</th>
-=======
                                     <th>Id</th>
                                     <th>Fecha Hora</th>
->>>>>>> master
                                     <th>Origen</th>
                                     <th>Solicitante</th>
                                     <th>Contacto</th>
@@ -110,19 +106,11 @@
                                             }
                                              ?>
                                     <tr>
-<<<<<<< HEAD
-                                        <td>
-                                            {{$ticket->id}}
-                                        </td>
-                                        <td>
-                                            {{$ticket->ticket_origen->nombre}}
-=======
                                         <td class="{{$clase}}" >
                                             {{@$ticket->id}}
                                         </td>
                                         <td class="{{$clase}}">
                                             {{@$ticket->created_at}}
->>>>>>> master
                                         </td>
                                         <td class="{{$clase}}">
                                             {{@$ticket->ticket_origen->nombre}}

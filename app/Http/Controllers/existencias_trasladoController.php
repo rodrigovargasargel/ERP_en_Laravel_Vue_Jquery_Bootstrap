@@ -462,6 +462,14 @@ class existencias_trasladoController extends Controller
             ->json(["servicios"=>$servicios]);
     }
 
+    public function cargar_servicios_2($rut){
+        $servicios=servicio::with('mantenedor_servicios')->where('Rut',$rut)->get();
+       // dd($servicios);
+       return response()->json(['servicios'=>$servicios->toArray()], 200);
+        /* return response()
+            ->json(["servicios"=>$servicios]); */
+    }
+
     public function entrega_equipos_guardar( Request $request){
         $hoy = date('Y-m-d H:i:s');
         $msg="";
