@@ -94,13 +94,13 @@
                     });
 
                     $('#btn_entregar').attr("disabled", false);
-
+                    document.getElementById("observacion_eq").style.display = 'block';
                 }
                 else{
                     $('#tabla_detalle').empty();
                     $('#tabla_detalle').html("<h5 class='text-danger'>"+data.coleccion+"</h5>");
                     $('#btn_entregar').attr("disabled", true);
-
+                    document.getElementById("observacion_eq").style.display = 'none';
                 }
 
             },
