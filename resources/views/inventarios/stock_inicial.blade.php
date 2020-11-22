@@ -54,7 +54,7 @@
                                         <select class="selectpicker form-control" name="codigo_producto" id="codigo_producto" data-live-search="true" onchange="busca_producto(this.value)" >
                                             <option value="">-Digite y Seleccione-</option>
                                             @foreach($productos as $producto)
-                                                <option value="{{$producto->codigo_barra}}" descripcion="{{$producto->descripcion}}">{{$producto->codigo_barra}} - {{$producto->marca->nombre}}- {{$producto->modelo->nombre}}</option>
+                                                <option value="{{$producto->codigo_barra}}" descripcion="{{$producto->descripcion}}">{{$producto->codigo_barra}} - {{$producto->descripcion}}</option>
                                             @endforeach
                                         </select>
 

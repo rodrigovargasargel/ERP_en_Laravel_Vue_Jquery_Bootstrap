@@ -41,6 +41,7 @@
 
                                     <div class="col-sm-10">
                                         <select class="col-sm-10 form-control" name="bodega_origen" id="bodega_origen" onchange="carga_stock(this)">
+                                            <option value="">-Seleccione Bodega Movil de Origen-</option>
                                             @foreach($bodega_origen as $bodega1)
                                                 <option value="{{$bodega1->id}}">{{$bodega1->nombre}}</option>
                                             @endforeach
@@ -67,11 +68,11 @@
                                     <div class="hr-line-dashed" style="border: 1px solid;  border-color: #ff6363" ></div>
 
                                     <h3><label class="form-actions text-primary">Equipos para Devolver: </label> <label id="lbl_num_equipos">0</label></h3>
-                                    @if($existencias != 'No hay Productos en esta bodega')
+
 
                                         <div class="col-lg-12 table-responsive">
 
-                                            <table class=" table table-stripped  table-bordered " >
+                                            <table class="table table-stripped  table-bordered" >
                                                 <thead >
                                                 <tr >
 
@@ -83,50 +84,47 @@
                                                     <!--<th data-hide="all"></th>-->
                                                 </tr>
                                                 </thead>
-                                                <tbody id="tabla_detalle">
+                                                <tbody id="tabla_detalle2">
                                                 <?php
                                                 $total_detalle=0;
                                                 $contador=0;
                                                 ?>
+                                               <!--
+                                                @if($existencias != 'No hay Productos en esta bodega')
+                                                        @foreach($existencias as $detalle)
+                                                            <?php
+                                                            $mac_serie=  $detalle->mac_serie;
+                                                            $mac_serie_con_formato="";
+                                                            for($i=0;$i<strlen($mac_serie);$i++){
+                                                                $mac_serie_con_formato=$mac_serie_con_formato."".$mac_serie[$i];
+                                                                if (($i%2!=0)&&($i!=(strlen($mac_serie)-1))){
+                                                                    //$detalle->mac_serie[$i];
+                                                                    $mac_serie_con_formato=$mac_serie_con_formato.':';
+                                                                    // la condicion x!=(mac_serie.length-1 es para que no dibuje los dos puntitos al final de la cadena.
+                                                                }
+                                                            }
 
-                                                @foreach($existencias as $detalle)
-                                                    <?php
-                                                    $mac_serie=  $detalle->mac_serie;
-                                                    $mac_serie_con_formato="";
-                                                    for($i=0;$i<strlen($mac_serie);$i++){
-                                                        $mac_serie_con_formato=$mac_serie_con_formato."".$mac_serie[$i];
-                                                        if (($i%2!=0)&&($i!=(strlen($mac_serie)-1))){
-                                                            //$detalle->mac_serie[$i];
-                                                            $mac_serie_con_formato=$mac_serie_con_formato.':';
-                                                            // la condicion x!=(mac_serie.length-1 es para que no dibuje los dos puntitos al final de la cadena.
-                                                        }
-                                                    }
+                                                            ?>
+                                                            <tr>
 
-                                                    ?>
-                                                    <tr>
-                                                    <!--
-                                                                            @if($detalle->producto->unico == 0)
-                                                        <td  > <span  class="badge badge-primary">{{$detalle->cantidad}}</span></td>
-                                                                            @else
-                                                        <td ><span  class="badge badge-success"> {{$detalle->cantidad}}</span></td>
-                                                                            @endif
-                                                            -->
-                                                        <td ><input type="checkbox" class="js-switch_3" name="check[]" id="check{{$detalle->producto_id}}-{{$detalle->mac_serie}}" value="{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}" mac_serie="{{$detalle->mac_serie}}" producto_id="{{$detalle->producto_id}}" cantidad="{{$detalle->cantidad}}" onchange="check_equipo(this)">
-                                                            @if ($detalle->mac_serie == 0)
-                                                                <div id="div_cantidad{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}" style="visibility: hidden">
-                                                                    <select class="form-control" name="cantidad{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}" id="cantidad{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}"></select>
-                                                                </div>
-                                                            @endif
-                                                        </td>
-                                                        <td>{{$detalle->producto->codigo_barra}}</td>
-                                                        <td><small>{{$mac_serie_con_formato}}</small></td>
-                                                        <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}}</small></td>
+                                                                <td ><input type="checkbox" class="js-switch_3" name="check[]" id="check{{$detalle->producto_id}}-{{$detalle->mac_serie}}" value="{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}" mac_serie="{{$detalle->mac_serie}}" producto_id="{{$detalle->producto_id}}" cantidad="{{$detalle->cantidad}}" onchange="check_equipo(this)">
+                                                                    @if ($detalle->mac_serie == 0)
+                                                                        <div id="div_cantidad{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}" style="visibility: hidden">
+                                                                            <select class="form-control" name="cantidad{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}" id="cantidad{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}"></select>
+                                                                        </div>
+                                                                    @endif
+                                                                </td>
+                                                                <td>{{$detalle->producto->codigo_barra}}</td>
+                                                                <td><small>{{$mac_serie_con_formato}}</small></td>
+                                                                <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}}</small></td>
 
 
-                                                    </tr>
-                                                    <?php $contador=$contador+1; ?>
-                                                @endforeach
+                                                            </tr>
+                                                            <?php $contador=$contador+1; ?>
+                                                        @endforeach
+                                                @endif
 
+                                                -->
                                                 </tbody>
                                                 <tfoot>
                                                 <tr>
@@ -136,16 +134,18 @@
                                                 </tr>
                                                 </tfoot>
                                             </table>
-                                            <div class="form-group">
-                                                <textarea class="form-control" name="observaciones" id="observaciones" placeholder="Observaciones: Escribe algo aqui..."  rows="5"></textarea>
-                                            </div>
-                                            <div class="hr-line-dashed" style="border: 1px solid;  border-color: #ff6363;"></div>
-                                            <div class="form-group">
-                                                <button class="ladda-button btn btn-active-primary" data-style="expand-right" name="btn_entregar" id="btn_entregar" ><i class="fa fa-backward"></i> Ejecutar Devolucion</button>
-                                            </div>
+
+                                                <div class="form-group">
+                                                    <textarea class="form-control" name="observaciones" id="observaciones" placeholder="Observaciones: Escribe algo aqui..."  rows="5"></textarea>
+                                                </div>
+                                                <div class="hr-line-dashed" style="border: 1px solid;  border-color: #ff6363;"></div>
+                                                <div class="form-group">
+                                                    <button class="ladda-button btn btn-active-primary" data-style="expand-right" name="btn_entregar" id="btn_entregar" disabled="true" ><i class="fa fa-backward"></i> Ejecutar Devolucion</button>
+                                                </div>
+
                                         </div>
 
-                                    @endif
+
 
 
                                 </div>
@@ -240,12 +240,14 @@
                         success: function (data) {
                             //console.log(data.msg)
                             if (data.Success===true){
-                                $('#tabla_detalle').empty();
+                                $('#tabla_detalle2').empty();
                                 var i;
                                 var estilo="visibility: hidden";
                                 for (i=0;i<=data.coleccion.length-1; i++) {
                                     var mac_serie = data.coleccion[i].mac_serie;
                                     var mac_serie_con_formato = "";
+
+                                    console.log('Productito: '+data.coleccion[i].producto.codigo_barra);
 
                                     for (var x = 0; x < mac_serie.length; x++) {
                                         mac_serie_con_formato = mac_serie_con_formato + mac_serie[x];
@@ -256,11 +258,11 @@
                                         }
                                     }
 
-                                    $("#tabla_detalle").append("<tr><div class='form-group'><td><div id='div_cantidad" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "' style='"+estilo+"'><select class='form-control' name='cantidad" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "' id='cantidad" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "'></select></div>")
+                                    $("#tabla_detalle2").append("<tr><div class='form-group'><td><div id='div_cantidad" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "' style='"+estilo+"'><select class='form-control' name='cantidad" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "' id='cantidad" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "'></select></div>")
 
-                                    $("#tabla_detalle").append("<input type='checkbox' class='js-switch_3' name='check[]' id='check" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "'   value='" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "' cantidad='" + data.coleccion[i].cantidad + "' mac_serie='" + data.coleccion[i].mac_serie + "'  onchange='check_equipo(this)'>");
+                                    $("#tabla_detalle2").append("<input type='checkbox' class='js-switch_3' name='check[]' id='check" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "'   value='" + data.coleccion[i].id + "-" + data.coleccion[i].producto_id + "-" + data.coleccion[i].mac_serie + "' cantidad='" + data.coleccion[i].cantidad + "' mac_serie='" + data.coleccion[i].mac_serie + "'  onchange='check_equipo(this)'>");
 
-                                    $("#tabla_detalle").append("</td></div>" +
+                                    $("#tabla_detalle2").append("</td></div>" +
                                         "<td>" + data.coleccion[i].producto.codigo_barra + "</td>" +
                                         "<td>" + mac_serie_con_formato + "</td><td><small>" + data.coleccion[i].producto.tipo_producto.nombre + " " + data.coleccion[i].producto.marca.nombre + " " + data.coleccion[i].producto.modelo.nombre + "</small></td></tr>")
 
@@ -273,12 +275,13 @@
                                 });
 
                                 $('#btn_entregar').attr("disabled", false);
+                                $('#btn_entregar').prop('disabled', false);
 
 
                             }
                             else{
-                                $('#tabla_detalle').empty();
-                                $('#tabla_detalle').html("<h5 class='text-danger'>"+data.coleccion+"</h5>");
+                                $('#tabla_detalle2').empty();
+                                $('#tabla_detalle2').html("<h5 class='text-danger'>"+data.coleccion+"</h5>");
                                 $('#btn_entregar').attr("disabled", true);
 
                             }

@@ -89,22 +89,7 @@ class TicketOtController extends Controller
             ->with('i', (request()->input('page', 1) - 1) * 20);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
 
-    }
-
-
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create_from_ticket($id)
     {
         $ticket = Ticket::find($id);
@@ -204,6 +189,7 @@ class TicketOtController extends Controller
             $usuarios = User::select('email')->where('id', $ticket->tecnico_id)->get();
             Mail::to($usuarios)
             ->cc($cc)
+
             ->send(new EmailAsignaTicket($ticket, 2));
             if (Mail::failures()) {
                 $msge_email = " OT registrada correctamente, pero hubo error al enviar emails a persona asignada en OT... ";
