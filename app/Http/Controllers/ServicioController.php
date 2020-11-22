@@ -7,7 +7,7 @@ use DataTables;
 
 use App\mantenedor_bodega;
 use App\producto;
-use App\Helpers\uf;
+use App\Helpers\Uf;
 use App\Models\Plan;
 
 use App\Models\Cliente;
@@ -126,6 +126,9 @@ class ServicioController extends Controller
     }
 
     public function create(){
+        $ufi = new Uf;
+        $uf = $ufi->getValue();
+
         $clientes = Cliente::with('tipoClientes')->orderBy('nombre')->get();
         $select_clientes = $clientes->where('tipoClientes.id','!=', 3)->map(function($cliente){
                                 return $cliente->only(['id', 'rut', 'nombre', 'telefono', 'contacto', 'tipo_cliente', 'tipoClientes']);
@@ -158,7 +161,7 @@ class ServicioController extends Controller
         $tipo_contactos = MantenedorTipoContacto::orderBy('nombre')->get();
 
 
-        return view('servicios.create', ['select_clientes'=>$select_clientes, 'grupos'=>$grupos, 'estados'=>$estados, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones, 'pendientes'=>$pendientes, 'tecnicos'=>$tecnicos, 'usuarios'=>$usuarios, 'factibilidades'=>$factibilidades,
+        return view('servicios.create', ['select_clientes'=>$select_clientes, 'grupos'=>$grupos, 'estados'=>$estados, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones, 'pendientes'=>$pendientes, 'tecnicos'=>$tecnicos, 'usuarios'=>$usuarios, 'factibilidades'=>$factibilidades, 'uf' => $uf, 
             'tipos_cliente'=>$tipos_cliente, 'tipos_pago'=>$tipos_pago, 'clase_cliente'=>$clase_cliente, 'giros'=>$giros, 'regiones'=>$regiones, 'tipo_contactos'=>$tipo_contactos]);
     }
 
@@ -299,7 +302,7 @@ class ServicioController extends Controller
                 $ufi = new Uf;
                 $uf = $ufi->getValue();
                 $hoy = date('Y-m-d H:i:s');
-
+                $precio = $request->CostoInstalacion;
                 $valorsh = $request->CostoInstalacion;
                 if ($request->tipo_moneda == 2) {
                     $valorsh = $request->CostoInstalacion * $uf;
@@ -310,11 +313,11 @@ class ServicioController extends Controller
                 DB::beginTransaction();
                 try {
                     $id_nota = DB::table('nota_venta')->insertGetId(
-                        ['rut' => $request->Rut, 'fecha' => $hoy, 'numero_oc' => null, 'fecha_oc' => null, 'solicitado_por' => Auth::user()->id, 'estatus_facturacion' => 0, 'factura_id' => null, 'numero_hes' => '0', 'fecha_hes' => null, 'tipo_pago_bsale'=>$bsale->tipo_pago_bsale_id,'neto'=>null,'iva'=>null,'total'=>null,'created_at'=>$hoy]
+                        ['rut' => $request->Rut, 'fecha' => $hoy, 'numero_oc' => null, 'fecha_oc' => null, 'solicitado_por' => Auth::user()->id, 'estatus_facturacion' => 0, 'factura_id' => null, 'numero_hes' => '0', 'fecha_hes' => null, 'tipo_pago_bsale'=>$bsale->tipo_pago_bsale_id,'neto'=>null,'iva'=>null,'total'=>null,'created_at'=>$hoy,'factura_clasificacion_id'=>1]
                     );
                     if ($id_nota) {
                             DB::table('nota_venta_detalle')->insertGetId(
-                                ['nota_venta_id' => $id_nota, 'concepto' => $request->DescripcionNV, 'valor' => $valorsh, 'cantidad' => 1, 'precio' => $valorsh , 'fdescuento' => 0, 'descuento' => '0', 'subtotal' => $valorsh, 'ivva' => $iva, 'total' => ( $valorsh + $iva )]
+                                ['nota_venta_id' => $id_nota, 'concepto' => $request->DescripcionNV, 'valor' => $valorsh, 'cantidad' => 1, 'precio' => $precio , 'fdescuento' => 0, 'descuento' => '0', 'subtotal' => $valorsh, 'iva' => $iva, 'total' => ( $valorsh + $iva ), 'servicio_id' => null]
                             );
                         DB::commit();
                     }

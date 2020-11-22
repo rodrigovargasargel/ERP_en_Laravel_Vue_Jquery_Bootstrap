@@ -34,7 +34,7 @@ use Illuminate\Support\Facades\Mail;
 
 class TicketOtController extends Controller
 {
-    private $enviar_email = false ;  //  DEJAR TRUE PARA ENVIAR CORREOS
+    private $enviar_email = true ;  //  DEJAR TRUE PARA ENVIAR CORREOS
      /**
      * Display a listing of tickets.
      *

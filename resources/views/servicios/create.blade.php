@@ -281,6 +281,7 @@
 												<option value="1" {{ old('tipo_moneda') == 1 ? 'selected' : '' }}>Pesos</option>
 												<option value="2" {{ old('tipo_moneda') == 2 ? 'selected' : '' }}>UF</option>
 											</select>
+											<input type="hidden" name="uf" id="uf" value="{{$uf}}">
 										</div>
 										<div class="col-md-12 form-group">
 											<label> Descripción del Servicio | Adjunto en el Doc enviado al SII</label>
@@ -913,38 +914,79 @@
 	});
 
     $('#insertCliente').on('submit',function(e) {
-            e.preventDefault(e);
-            var dis = this;
-            var rut = dis.rut_c;
-             console.log( rut );
-            console.log(dis);
-            $.ajax({
+        e.preventDefault(e);
+        var dis = this;
+        var rut = dis.rut_c;
+         console.log( rut );
+        console.log(dis);
+        $.ajax({
 
-                url: "{{ url('/guardar_cliente') }}",
-                type: $(dis).attr("method"),
-                dataType: "JSON",
-                data: new FormData(this),
-                processData: false,
-                contentType: false,
+            url: "{{ url('/guardar_cliente') }}",
+            type: $(dis).attr("method"),
+            dataType: "JSON",
+            data: new FormData(this),
+            processData: false,
+            contentType: false,
 
-                //dataType: 'json',
-                success: function (data) {
-                    console.log(data);
-                    $('#insertCliente').trigger("reset");
-                    $('#modalCreaClientes').modal('hide');
-                    loadClientes();
-                    setTimeout(function(){ $('#Rut option[value="'+rut+'"]').prop('selected', true); $('#Rut').trigger('change');}, 2000);
-	    			
-                    swal("OK", "Cliente Guardado", "success");
-                },
-                error: function (data) {
-                	console.log(data);
-                    swal("ERROR", "Revise que haya completado todos los datos o contacte al administrador de sistemas", "error");
+            //dataType: 'json',
+            success: function (data) {
+                console.log(data);
+                $('#insertCliente').trigger("reset");
+                $('#modalCreaClientes').modal('hide');
+                loadClientes();
+                setTimeout(function(){ $('#Rut option[value="'+rut+'"]').prop('selected', true); $('#Rut').trigger('change');}, 2000);
+    			
+                swal("OK", "Cliente Guardado", "success");
+            },
+            error: function (data) {
+            	console.log(data);
+                swal("ERROR", "Revise que haya completado todos los datos o contacte al administrador de sistemas", "error");
 
-                }
-            })
+            }
+        })
 
-        });
+    });
+
+    $('#CostoInstalacion').on('change', function() {
+        $('#CostoInstalacionPesos').text(formatcurrency(calcularDetalleTmp()));
+        $('#CostoInstalacionIva').val($('#CostoInstalacion').val());
+    });
+
+    $('#moneda').on('change', function() {        
+        $('#CostoInstalacionPesos').text(formatcurrency(calcularDetalleTmp()));
+        $('#CostoInstalacionIva').val($('#CostoInstalacion').val());
+    });
+
+    function calcularDetalleTmp() {
+        calculaIva = 0;
+        CostoInstalacionPesos = $('#CostoInstalacion').val();
+        ValorUF = $('#uf').val();
+        iva_global = 1.19;
+        if (CostoInstalacionPesos) {
+            CostoInstalacionPesos = CostoInstalacionPesos.replace(',00', '')
+            CostoInstalacionPesos = CostoInstalacionPesos.replace('.', '')
+            CostoInstalacionPesos = parseFloat(CostoInstalacionPesos)
+        } else {
+            CostoInstalacionPesos = 0;
+        }
+        var moneda = $('#moneda').val();
+        if (moneda == 2) {    
+            CostoInstalacionPesos = CostoInstalacionPesos * ValorUF;
+        }else{
+            calculaIva = CostoInstalacionPesos * iva_global;
+            CostoInstalacionPesos = calculaIva;
+        }
+        return CostoInstalacionPesos;
+    }
+
+    function formatcurrency(total) {
+        var neg = false;
+        if(total < 0) {
+            neg = true;
+            total = Math.abs(total);
+        }
+        return (neg ? "-$" : '$') + parseFloat(total, 10).toFixed(0).replace(/(\d)(?=(\d{3})+\.)/g, "$1.").toString();
+    }
 
 </script>
 @endsection
