@@ -280,7 +280,7 @@
       <div class="modal-content">
         <div class="modal-header">
           <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-          <h4 class="modal-title" id="myModalLabel">Historial Ticket</h4>
+          <h4 class="modal-title" id="myModalLabel">Historial Ticket <div id="encabezado_ticket"></div></h4>
         </div>
         <div class="modal-body">
         <h3 style="width: 100%;background-color:#4CAF50;color:#fff;padding:0.1em;">Comentarios</h3>
@@ -391,9 +391,11 @@
 
                 success:function(data){
 
+                    let encabezado;
                     let comentarios = data.comentarios;
                     let auditorias = data.auditorias;
 
+                    $('#encabezado_ticket').html('N° '+ticket.id + ' ||  Creado Por: '+ticket.usuario.nombre + ' ||  Area: '+ticket.ticket_area.nombre + ' || Cliente: '+ticket.clientes.nombre);
                     let tabla_comentarios = `
                     <div class="table-responsive">
                     <table class="table table-bordered">
