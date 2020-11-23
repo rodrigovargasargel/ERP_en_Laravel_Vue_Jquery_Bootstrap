@@ -394,8 +394,13 @@
                     let encabezado;
                     let comentarios = data.comentarios;
                     let auditorias = data.auditorias;
+                    if (ticket.clientes !== null) {
+                        $('#encabezado_ticket').html('N° '+ticket.id + ' ||  Creado Por: '+ticket.usuario.nombre + ' ||  Area: '+ticket.ticket_area.nombre + ' || Cliente: '+ticket.clientes.nombre);
+                    }
+                    else{
+                        $('#encabezado_ticket').html('N° '+ticket.id + ' ||  Creado Por: '+ticket.usuario.nombre + ' ||  Area: '+ticket.ticket_area.nombre );
+                    }
 
-                    $('#encabezado_ticket').html('N° '+ticket.id + ' ||  Creado Por: '+ticket.usuario.nombre + ' ||  Area: '+ticket.ticket_area.nombre + ' || Cliente: '+ticket.clientes.nombre);
                     let tabla_comentarios = `
                     <div class="table-responsive">
                     <table class="table table-bordered">
