@@ -93,8 +93,8 @@ class TicketOtController extends Controller
     public function create_from_ticket($id)
     {
         $ticket = Ticket::find($id);
-        $ticket->longitud = $ticket->servicios->Longitud;
-        $ticket->latitud = $ticket->servicios->Latitud;
+        $ticket->longitud = @$ticket->servicios->Longitud;
+        $ticket->latitud = @$ticket->servicios->Latitud;
         $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->where('nombre', 'Creado')->orderBy('nombre')->get();
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
         $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->get();
@@ -229,8 +229,8 @@ class TicketOtController extends Controller
     {
         $data = TicketOt::find($id);
         $ticket = Ticket::find($data->ticket_id);
-        $ticket->longitud = $ticket->servicios->Longitud;
-        $ticket->latitud = $ticket->servicios->Latitud;
+        $ticket->longitud = @$ticket->servicios->Longitud;
+        $ticket->latitud = @$ticket->servicios->Latitud;
         $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->orderBy('id')->get();
         $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
@@ -371,10 +371,10 @@ class TicketOtController extends Controller
         $cierre->save();
 
         // CIERRE DEL TICKET
-        $ticket = Ticket::find( $request->ticket_id )->update([ 'estado_id' => 8]);
+        $ticket = Ticket::find( $request->ticket_id )->update([ 'estado_id' => 7]);
         $ticket = Ticket::find( $request->ticket_id );
         // CIERRE DE LA OT
-        $la_ot = TicketOt::where('ticket_id',$request->ticket_id)->first()->update([ 'estado_id' => 8]);
+        $la_ot = TicketOt::where('ticket_id',$request->ticket_id)->first()->update([ 'estado_id' => 7]);
         //GRABAR EL COMENTARIO
         TicketComentario::create([  'usuarios_id' => $user_cierre->id,
                                     'comentario' => $request->observaciones,
