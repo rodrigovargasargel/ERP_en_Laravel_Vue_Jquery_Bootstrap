@@ -256,6 +256,7 @@
     });
 
     $('body').on('click', '#graba-cierre', function() {
+        $('#graba-cierre').attr('disabled','disabled');
         var id = $('#nro_ot').val();
         var url = "{{ url('ots/cierre') }}/"+id
         var formElement = document.getElementById("form-cierre");
@@ -277,6 +278,7 @@
             contentType: false,
             cache:false,
             success: function(response) {
+                $('#graba-cierre').removeAttr('disabled');
                 var data = JSON.parse(response)
                 if (( data.estado != null) && (data.estado == "OK")) {
                     $('#modal-cierre-ot').modal('hide');
@@ -288,6 +290,7 @@
                 }
             },
             error:function (jqXHR, exception) {
+                $('#graba-cierre').removeAttr('disabled');
                 let errores = "";
                 obj = jqXHR.responseJSON.errors;
                 Object.keys(obj).forEach(function(key) {
