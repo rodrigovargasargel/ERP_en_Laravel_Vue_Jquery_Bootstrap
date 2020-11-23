@@ -34,7 +34,25 @@
 						</div>
 					</div>
 					
-					<div class="col-xs-12 col-sm-12 col-md-12">
+					<div class="col-xs-6 col-sm-4 col-md-2">
+						<strong> Fase:</strong>
+						<div class="form-group ">
+							<input type="text" name="fase" id="fase" class="form-control" value="">
+						</div>
+					</div>
+					<div class="col-xs-6 col-sm-4 col-md-2">
+						<strong> Neutro:</strong>
+						<div class="form-group ">
+							<input type="text" name="neutro" id="neutro" class="form-control" value="">
+						</div>
+					</div>
+					<div class="col-xs-6 col-sm-4 col-md-2">
+						<strong> Tierra:</strong>
+						<div class="form-group ">
+							<input type="text" name="tierra" id="tierra" class="form-control" value="">
+						</div>
+					</div>
+					<div class="col-xs-12 col-sm-12 col-md-6">
 						<div class="form-group ">
 							<strong>* Observaciones:</strong>
 							<input type="text" name="observaciones" id="observaciones" class="form-control" value="">

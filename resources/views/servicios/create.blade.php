@@ -74,6 +74,22 @@
 							<div class="row">
 								<form id="formServicio" name="frmServicio" method="POST" action="{{ route('servicios.store') }}">
 									@csrf
+
+									<div class="col-md-12 form-group">
+										<label class="campo-fact">Factibilidad</label>
+										<div class="input-group campo-cliente">
+											<select id="factibilidad" name="contacto_factibilidades_id" class="form-control selectpicker" data-live-search="true" data-nombre="Factibilidad">
+												<option value="">-- Seleccione --</option>
+													@foreach ($factibilidades as $row )
+	                                                    <option value="{{$row['id']}}" iid="{{$row['id']}}" rut="{{$row['rut']}}" dv="{{$row['dv']}}" nombre="{{$row['nombre']}}" email="{{$row['email']}}" ubicacion="{{$row['ubicacion']}}" fono="{{$row['telefono']}}" latitud="{{$row['latitud']}}" longitud="{{$row['longitud']}}" estacion="{{$row['torre']}}" {{ old('contacto_factibilidades_id') == $row['id'] ? 'selected' : '' }}> {{ $row['id']." - ".$row['rut']. "-" .$row['dv']." - ".$row['nombre']." - ".$row['created_at']->format('d-m-Y') }} </option>
+	                                                @endforeach
+											</select>
+											<span class="input-group-btn">
+												<a href="{{ url('factibilidades') }}" type="button" class="btn btn-primary" ><i class="fa fa-plus" aria-hidden="true"></i></a>
+											</span>
+										</div>
+									</div>
+
 									<div class="col-md-12 form-group">
 										<label class="campo-cliente">*Cliente</label>
 										<div class="input-group campo-cliente">
@@ -81,15 +97,15 @@
 												<option value="">-- Seleccione --</option>
 													@foreach ($select_clientes as $row )
 	                                                    <option class="text" nombre="{{$row['nombre']}}" iid="{{$row['id']}}" tipo="{{$row['tipo_cliente']}}" value="{{$row['rut']}}" fono="{{$row['telefono']}}" contacto="{{$row['contacto']}}" {{ old('Rut') == $row['rut'] ? 'selected' : '' }}>{{$row['rut']." - ".$row['nombre']." - ".$row['tipoClientes']['nombre']}}</option>
-														}
 	                                                @endforeach
 											</select>
-											<span class="input-group-btn">
-												<a href="{{ route('clientes.create') }}" type="button" class="btn btn-primary" data-toggle="modal"><i class="fa fa-plus" aria-hidden="true"></i></a>
+											<span class="input-group-btn show-cliente">
+												<div type="button" class="btn btn-primary show-cliente" data-toggle="modal"><i class="fa fa-plus show-cliente" aria-hidden="true"></i></div>
 											</span>
 											<input type="hidden" name="usuario" value="<?php echo $id_usuario?>"/>
 										</div>
 									</div>
+									
 									<div class="col-md-12 form-group">
 										<label class="compo-grupo">*Grupo</label>
 										<div class="input-group compo-grupo">
@@ -265,6 +281,7 @@
 												<option value="1" {{ old('tipo_moneda') == 1 ? 'selected' : '' }}>Pesos</option>
 												<option value="2" {{ old('tipo_moneda') == 2 ? 'selected' : '' }}>UF</option>
 											</select>
+											<input type="hidden" name="uf" id="uf" value="{{$uf}}">
 										</div>
 										<div class="col-md-12 form-group">
 											<label> Descripción del Servicio | Adjunto en el Doc enviado al SII</label>
@@ -409,9 +426,7 @@
 	</div>
 </div>
 @include('servicios.show')
-
-
-
+@include('clientes.modal_crea_cliente')
 
 @endsection
 
@@ -437,11 +452,78 @@
 
 	$(document).ready(function() {
         var id_serv = $('#TipoServicio').attr('id-serv');
+        const city = "{{ old('ciudad') }}";
+
         if ((id_serv !== null) && (id_serv > 0)) {
         	$('#Rut').trigger('change');
         	$('#TipoServicio').trigger('change');
         }
+
+	    if ((city != null) && (city != "")) {
+	    	$('#region').trigger("change");
+	    	setTimeout('changeCity('+city+')', 2000);
+    	}
+
     });
+
+	//ver los contactos del cliente
+    $(document).on('change', '#factibilidad', function() {
+        // parametros para armar la data table
+        var id = $('option:selected', this).attr('iid');        
+        var dv = $('option:selected', this).attr('dv');
+        var rut = $('option:selected', this).attr('rut');
+        rut = rut.replace("." , "").replace("." , "").replace("," , "").replace("," , "");
+        var fono = $('option:selected', this).attr('fono');
+        var email = $('option:selected', this).attr('email');
+        var nombre = $('option:selected', this).attr('nombre');
+        var latitud = $('option:selected', this).attr('latitud');
+        var longitud = $('option:selected', this).attr('longitud');
+        var estacion = $('option:selected', this).attr('estacion');
+        var ubicacion = $('option:selected', this).attr('ubicacion');
+
+	    $('#Rut option[value="'+rut+'"]').prop('selected', true);
+	    let el_rut = $('#Rut option:selected');
+	    console.log(el_rut);
+	    if (el_rut != rut) {
+	    	swal({
+	                title: "Cliente no se encuentra registrado",
+	                text: "Quiere completar los datos de cliente para continuar?",
+	                type: "success",
+	                showCancelButton: true,
+	                confirmButtonColor: "#58d68d",
+	                cancelButtonColor: "#5dade2",
+	                confirmButtonText: "Sí, Crear Cliente!",
+	                cancelButtonText: "No, continuar sin crear",
+	                closeOnConfirm: true,
+	                closeOnCancel: true },
+	            function (isConfirm) {
+	                if (isConfirm) {
+	                    $('#modalCreaClientes').modal('show');
+	                }
+	        	}
+	        );
+	    }
+
+	    $('#rut_c').val(rut);
+	    $('#rut_c').trigger('blur');
+	    $('#r_social').val(nombre);
+	    $('#alias').val(nombre);
+	    $('#direccion').val(ubicacion);
+	    $('#contacto').val(nombre);
+	    $('#telefono').val(fono);
+	    $('#correo').val(email);
+	    
+	    $('#Rut').trigger('change');
+	    $('#TipoServicio option[value="1"]').prop('selected', true);
+	    $('#TipoServicio').trigger('change');
+		$('#Latitud').val(latitud);
+		$('#Longitud').val(longitud);
+		$('#cli-cont').val(nombre);
+		$('#cli-fono').val(fono);
+		$('#PosibleEstacion option[value="'+estacion+'"]').prop('selected', true);
+	    $('#PosibleEstacion').trigger('change');
+    });
+
 
 	//ver los contactos del cliente
     $(document).on('change', '#Rut', function() {
@@ -753,6 +835,158 @@
             }
         });
     });
+
+
+    function loadCiudades() {
+        Region = $('#region').val();
+        if (Number(Region) > 0) {
+            $('#ciudad').load( "{{ url('/clientes/ciudad') }}/"+Region , function(data) {
+            });
+        } else {
+            $('select[name="ciudad"]').empty();
+        }
+    }
+
+    function loadClientes() {
+        $('#ciudad').load( "{{ url('/clientes_load') }}" , function(data) { });
+    }
+
+    $(document).on('change', '#region', function() {
+        loadCiudades();
+    });
+
+    $(document).on('click', '.show-cliente', function() {
+
+        $('#modalCreaClientes').modal('show');
+    });
+    
+
+    $('#rut_c').on('blur', function() {
+    	
+        rut = $(this).val();
+        input = $(this);
+        if (rut) {
+            $.get("{{ url('/clientes/existe') }}/"+rut, function(data) {
+            	let resp = data[0];
+            	$('#rut_c').val(resp.rut)            	
+                if (resp.msge == "si") {
+                    swal({
+                        title: "Este rut ya esta registrado",
+                        text: "Desea modificar información?",
+                        type: "warning",
+                        showCancelButton: true,
+                        confirmButtonColor: "#28a745",
+                        confirmButtonText: "Si",
+                        cancelButtonText: "No",
+                        closeOnConfirm: true,
+                        allowOutsideClick: false
+                    }, function(isConfirm) {
+                        if (isConfirm) {
+                        	$('#dv_c').val(resp.dv);
+                        	$('.TipoCliente option[value="'+resp.cliente.tipo_cliente+'"]').prop('selected', true);
+                        	$('.TipoPago option[value="'+resp.cliente.tipo_pago_bsale_id+'"]').prop('selected', true);
+                        	$('.ClaseCliente option[value="'+resp.cliente.clase_cliente+'"]').prop('selected', true);
+                        	if (resp.cliente.posee_pac) {
+		   						$('#pac').prop('checked', true);
+	    					} else {
+		   						$('#pac').prop('checked', false);
+	    					}
+  							if (resp.cliente.posee_prefactura) {
+	   							$('#prefactura').prop('checked', true);
+	    					} else {
+	   							$('#prefactura').prop('checked', false);
+	    					}
+                        	$('#direccion').val(resp.cliente.direccion);
+                        	$('#Giro option[value="'+resp.cliente.giro+'"]').prop('selected', true);
+                        	$('#region option[value="'+resp.cliente.region+'"]').prop('selected', true);
+                        	$('#region').trigger("change");
+	    					setTimeout(function(){ $('#ciudad option[value="'+resp.cliente.ciudad+'"]').prop('selected', true); }, 2000);	    					
+                            $('#modalCreaClientes').modal('show');
+                        } else {
+                            $('#insertCliente').trigger("reset");
+                        }
+                    });
+                } else {
+                    $('#dv_c').val(resp.dv);
+                }
+            });
+	    }
+	});
+
+    $('#insertCliente').on('submit',function(e) {
+        e.preventDefault(e);
+        var dis = this;
+        var rut = dis.rut_c;
+         console.log( rut );
+        console.log(dis);
+        $.ajax({
+
+            url: "{{ url('/guardar_cliente') }}",
+            type: $(dis).attr("method"),
+            dataType: "JSON",
+            data: new FormData(this),
+            processData: false,
+            contentType: false,
+
+            //dataType: 'json',
+            success: function (data) {
+                console.log(data);
+                $('#insertCliente').trigger("reset");
+                $('#modalCreaClientes').modal('hide');
+                loadClientes();
+                setTimeout(function(){ $('#Rut option[value="'+rut+'"]').prop('selected', true); $('#Rut').trigger('change');}, 2000);
+    			
+                swal("OK", "Cliente Guardado", "success");
+            },
+            error: function (data) {
+            	console.log(data);
+                swal("ERROR", "Revise que haya completado todos los datos o contacte al administrador de sistemas", "error");
+
+            }
+        })
+
+    });
+
+    $('#CostoInstalacion').on('change', function() {
+        $('#CostoInstalacionPesos').text(formatcurrency(calcularDetalleTmp()));
+        $('#CostoInstalacionIva').val($('#CostoInstalacion').val());
+    });
+
+    $('#moneda').on('change', function() {        
+        $('#CostoInstalacionPesos').text(formatcurrency(calcularDetalleTmp()));
+        $('#CostoInstalacionIva').val($('#CostoInstalacion').val());
+    });
+
+    function calcularDetalleTmp() {
+        calculaIva = 0;
+        CostoInstalacionPesos = $('#CostoInstalacion').val();
+        ValorUF = $('#uf').val();
+        iva_global = 1.19;
+        if (CostoInstalacionPesos) {
+            CostoInstalacionPesos = CostoInstalacionPesos.replace(',00', '')
+            CostoInstalacionPesos = CostoInstalacionPesos.replace('.', '')
+            CostoInstalacionPesos = parseFloat(CostoInstalacionPesos)
+        } else {
+            CostoInstalacionPesos = 0;
+        }
+        var moneda = $('#moneda').val();
+        if (moneda == 2) {    
+            CostoInstalacionPesos = CostoInstalacionPesos * ValorUF;
+        }else{
+            calculaIva = CostoInstalacionPesos * iva_global;
+            CostoInstalacionPesos = calculaIva;
+        }
+        return CostoInstalacionPesos;
+    }
+
+    function formatcurrency(total) {
+        var neg = false;
+        if(total < 0) {
+            neg = true;
+            total = Math.abs(total);
+        }
+        return (neg ? "-$" : '$') + parseFloat(total, 10).toFixed(0).replace(/(\d)(?=(\d{3})+\.)/g, "$1.").toString();
+    }
 
 </script>
 @endsection

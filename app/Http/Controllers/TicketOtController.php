@@ -93,6 +93,8 @@ class TicketOtController extends Controller
     public function create_from_ticket($id)
     {
         $ticket = Ticket::find($id);
+        $ticket->longitud = $ticket->servicios->Longitud;
+        $ticket->latitud = $ticket->servicios->Latitud;
         $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->where('nombre', 'Creado')->orderBy('nombre')->get();
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
         $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->get();
@@ -227,6 +229,8 @@ class TicketOtController extends Controller
     {
         $data = TicketOt::find($id);
         $ticket = Ticket::find($data->ticket_id);
+        $ticket->longitud = $ticket->servicios->Longitud;
+        $ticket->latitud = $ticket->servicios->Latitud;
         $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->orderBy('id')->get();
         $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
@@ -355,10 +359,13 @@ class TicketOtController extends Controller
         if ( !isset($cierre->id) )
             $cierre = new TicketCierre;
         $cierre->ticket_id = $request->ticket_id;
-        $cierre->fecha_salida = $request->ticket_id;
+        $cierre->fecha_salida = $request->fecha_salida;
         $cierre->hora_salida = $request->hora_salida;
         $cierre->fecha_llegada = $request->fecha_llegada;
         $cierre->hora_llegada = $request->hora_llegada;
+        $cierre->fase = $request->fase;
+        $cierre->neutro = $request->neutro;
+        $cierre->tierra = $request->tierra;
         $cierre->observaciones = $request->observaciones;
         $cierre->usuario_id = $user_cierre->id;
         $cierre->save();

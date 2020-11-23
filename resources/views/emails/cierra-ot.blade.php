@@ -67,6 +67,8 @@
       <div class="titulo2"> Detalle Orden de Trabajo </div>
       @php($ot = $ticket->ticket_ot)
       @php($ot = $ot->first())
+      <h4 class="sub-titulo">Observación : <span class="parrafo">{{ @$ot->descripcion }}</span></h4>
+      
       <h4 class="sub-titulo">Trabajos realizados: </h4>
 
       @foreach ($ot->ticket_ot_detalle as $fila)

@@ -20,9 +20,9 @@ class Contacto_Factibilidad extends Model
     'tipo_cliente_factibilidades_id','preventa_factibilidades_id','estado_contrato_factibilidades_id','nro_servicio','plan_inicial','habilitacion',
     'nro_documentos','estados_id_2','fecha_instalacion','fecha_activacion','fecha_respuesta'];
 
-    protected $appends = ['rut_completo','nombre_estado','edicion','cantidad_comentarios','fecha_solicitud'];
+    protected $appends = ['rut_completo','nombre_estado','edicion','cantidad_comentarios','fecha_solicitud','codigo_servicio'];
 
-    protected $dates = ['deleted_at'];
+    protected $dates = ['created_at', 'deleted_at'];
 
 
     public function tipo_formulario()
@@ -81,7 +81,7 @@ class Contacto_Factibilidad extends Model
     }
 
     public function servicios(){
-        return $this->hasOne(Servicio::class, 'id', 'contacto_factibilidades_id');
+        return $this->hasOne(Servicio::class, 'contacto_factibilidades_id', 'id');
     }
 
     public function getRutCompletoAttribute(){
@@ -114,5 +114,13 @@ class Contacto_Factibilidad extends Model
         }else{
             return null;
         }
+    }
+
+    public function getCodigoServicioAttribute(){
+        $valor = "-";
+        if(isset($this->servicios->Codigo)){
+            $valor = $this->servicios->Codigo;
+        }
+        return $valor;
     }
 }

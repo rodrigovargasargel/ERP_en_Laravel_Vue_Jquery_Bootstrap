@@ -265,7 +265,7 @@ const toLower = text => {
   const buscar = (items, term) => {
     if (term) {
       return items.filter(
-          item => toLower(item.id).includes(toLower(term)) || toLower(item.fecha_solicitud?item.fecha_solicitud:"").includes(toLower(term)) ||toLower(item.nombre).includes(toLower(term)) || toLower(item.email).includes(toLower(term)) || toLower(item.distancia?item.distancia:"").includes(toLower(term)) || toLower(item.ubicacion?item.ubicacion:"").includes(toLower(term)) || toLower(item.rut_completo).includes(toLower(term)) || toLower(item.estado?item.estado.estado:"").includes(toLower(term))
+          item => toLower(item.id).includes(toLower(term)) || toLower(item.fecha_solicitud?item.fecha_solicitud:"").includes(toLower(term)) ||toLower(item.nombre).includes(toLower(term)) || toLower(item.email).includes(toLower(term)) || toLower(item.distancia?item.distancia:"").includes(toLower(term)) || toLower(item.ubicacion?item.ubicacion:"").includes(toLower(term)) || toLower(item.codigo_servicio).includes(toLower(term)) || toLower(item.rut_completo).includes(toLower(term)) || toLower(item.estado?item.estado.estado:"").includes(toLower(term))
           || toLower(item.torre?item.torre.nombre:"").includes(toLower(term)) || toLower(item.plan?item.plan.nombre:"").includes(toLower(term))
         )
     }
@@ -299,7 +299,7 @@ export default {
 
             {titulo:'Comentario',tipo:'columna',path:'comentario_factibilidad.comentario',input:'select',key:'comentarios_factibilidades_id',opciones:[],path_opcion:'comentario',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Contrato',tipo:'columna',path:'estado_contrato.estado',input:'select',key:'estado_contrato_factibilidades_id',opciones:[],path_opcion:'estado',ancho:'mediano',visible:true,ocultable:false},
-            {titulo:'N° de Servicio',tipo:'columna',path:'nro_servicio',input:'texto',key:'nro_servicio',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'N° de Servicio',tipo:'columna',path:'nro_servicio',input:'texto',key:'nro_servicio',ancho:'mediano',visible:true,ocultable:false},            
             {titulo:'Plan Inicial',tipo:'columna',path:'plan_inicial',input:'texto',key:'plan_inicial',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Habilitación',tipo:'columna',path:'habilitacion',input:'texto',key:'habilitacion',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'N° Documentos',tipo:'columna',path:'nro_documentos',input:'texto',key:'nro_documentos',ancho:'mediano',visible:true,ocultable:false},
@@ -307,8 +307,8 @@ export default {
             {titulo:'Fecha Instalación',tipo:'fecha',path:'fecha_instalacion',input:'fecha',key:'fecha_instalacion',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Fecha Activación',tipo:'fecha',path:'fecha_activacion',input:'fecha',key:'fecha_activacion',ancho:'mediano',visible:true,ocultable:false},
 
-
             {titulo: 'Comentarios',tipo:'comentario',ancho:'chico',visible:true,ocultable:false},
+            {titulo:'Cod. Servicio',tipo:'no_modificable',path:'codigo_servicio',input:'texto',key:'codigo_servicio',ancho:'chico',visible:true,ocultable:false},
             {titulo: 'Editar',tipo:'editar',ancho:'chico',visible:true,ocultable:false},
             {titulo:'Guardar',tipo:'guardar',ancho:'chico',visible:true,ocultable:false},
             {titulo:'Eliminar',tipo:'eliminar',ancho:'chico',visible:true,ocultable:false},
