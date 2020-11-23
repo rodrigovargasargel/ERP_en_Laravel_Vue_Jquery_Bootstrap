@@ -406,7 +406,7 @@ class TicketController extends Controller
     /**retorna todos los tickets de nivel 3 */
     public function tickets_fecha_evento(){
         //dd('algo');
-        $tickets = Ticket::with(['clientes','servicios','ticket_estado','ticket_horario'])
+        $tickets = Ticket::with(['clientes','servicios','ticket_estado','ticket_horario','tecnico','comentarios_tickets.usuario'])
                         ->where('nivel_id',3)
                         ->get();
         //dd($tickets);
@@ -432,7 +432,7 @@ class TicketController extends Controller
             'estado_id.required'=>'El Estado es obligatorio',
             'tecnico_id.required'=>'El Tecnico es obligatorio',
             'fecha_visita.required'=>'La Fecha de Visita es obligatoria',
-            'hora_visita.required'=>'La Hora de Visita es obligatoria'
+            'ticket_horarios_id.required'=>'El Bloque Horario es Obligatorio'
             //'descripcion.required'=>'La Descripción es obligatoria'
 
         ];
@@ -443,7 +443,7 @@ class TicketController extends Controller
             'estado_id' => 'required',
             'tecnico_id' => 'required',
             'fecha_visita' => 'required',
-            'hora_visita' => 'required'
+            'ticket_horarios_id' => 'required'
             //'descripcion'=>'required'
 
         ],$mensajes);
@@ -510,9 +510,9 @@ class TicketController extends Controller
                 $ticket->fecha_visita = $inputs['fecha_visita'];
                 $modificaciones.= ", fecha visita";
             }
-            if($ticket->hora_visita != $inputs['hora_visita']){
-                $ticket->hora_visita = $inputs['hora_visita'];
-                $modificaciones.= ", hora visita";
+            if($ticket->ticket_horarios_id != $inputs['ticket_horarios_id']){
+                $ticket->ticket_horarios_id = $inputs['ticket_horarios_id'];
+                $modificaciones.= ", bloque horario";
             }
             if($ticket->estado_id != $inputs['estado_id']){
                 $ticket->estado_id = $inputs['estado_id'];
@@ -692,5 +692,24 @@ class TicketController extends Controller
             return response()
                 ->json(["Success" => "False"]);
         }
+    }
+
+    public function bloques_horarios(){
+        $ticket_horarios = TicketHorario::all();
+        return response()->json(['data' => $ticket_horarios->toArray()], 200);
+    }
+
+    /**Agrega un comentario al ticket (usado en calendario)*/
+    public function agregar_comentario(Request $request, $ticket_id){
+        $inputs = $request->all();
+
+        $comentario = TicketComentario::create([
+            'usuarios_id' => Auth::user()->id,
+            'comentario' => $inputs['comentario'],
+            'tickets_id' => $ticket_id
+        ]);
+
+        $comentarios = TicketComentario::with(['usuario'])->where('tickets_id',$ticket_id)->orderBy('created_at')->get();
+        return response()->json(['data' => $comentarios->toArray()], 200);
     }
 }

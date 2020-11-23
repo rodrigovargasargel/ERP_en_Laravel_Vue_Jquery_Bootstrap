@@ -4084,6 +4084,51 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -4104,24 +4149,38 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }],
       tickets: [],
       ticket_estados: [],
+      ticket_horarios: [],
       tecnicos: [],
       eventos: [],
       evento_seleccionado: {},
+      comentarios_modal: [],
       errores: [],
       mensaje: '',
       alert_actualizar: false,
-      estilo_alert: 'success'
+      estilo_alert: 'success',
+      image_src: '/img/av1.png',
+      comentario: ''
     };
   },
+  created: function created() {},
   mounted: function mounted() {
     //$('#modal_comentario').modal('show');
     this.cargarTicketEstados();
     this.cargarTecnicos();
     this.cargarTickets();
+    this.cargarTicketHorarios();
+    $('#tab_comentarios').on('click', function () {
+      console.log('yes');
+      $('#panel_comentarios').animate({
+        scrollTop: 100000 + $('#panel_comentarios').height()
+      });
+    });
   },
   methods: {
     clickEvento: function clickEvento(event, e) {
-      this.evento_seleccionado = event; //$('#modal_comentario').modal('show');
+      this.evento_seleccionado = event;
+      this.comentarios_modal = event.comentarios; //$('#panel_comentarios').animate({scrollTop: 100000 + $('#panel_comentarios').height()});
+      //$('#modal_comentario').modal('show');
 
       console.log('evento clickeado', this.evento_seleccionado); //this.showDialog = true
       // Prevent navigating to narrower view (default vue-cal behavior).
@@ -4131,21 +4190,57 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       console.log('doble click', event);
     },
     comentar: function comentar(event) {
-      console.log('comentando', event);
-    },
-    cargarTickets: function cargarTickets() {
       var _this = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        var body;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                _context.next = 2;
-                return _this.axios.get("/eventos/calendario").then(function (res) {
-                  _this.tickets = res.data.data;
+                console.log('comentando', event);
 
-                  _this.formatearEventos();
+                if (!(_this.comentario != '')) {
+                  _context.next = 5;
+                  break;
+                }
+
+                body = {
+                  comentario: _this.comentario
+                };
+                _context.next = 5;
+                return _this.axios.post("/ticket/".concat(event.id, "/comentar"), body).then(function (res) {
+                  _this.comentarios_modal = res.data.data;
+                  $('#panel_comentarios').animate({
+                    scrollTop: 100000 + $('#panel_comentarios').height()
+                  });
+                  _this.comentario = '';
+                  console.log('comentarios', res.data);
+                })["catch"](function (e) {
+                  console.log('error', e);
+                });
+
+              case 5:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
+    },
+    cargarTickets: function cargarTickets() {
+      var _this2 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                _context2.next = 2;
+                return _this2.axios.get("/eventos/calendario").then(function (res) {
+                  _this2.tickets = res.data.data;
+
+                  _this2.formatearEventos();
 
                   console.log('tickets', res.data);
                 })["catch"](function (e) {
@@ -4154,56 +4249,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
               case 2:
               case "end":
-                return _context.stop();
-            }
-          }
-        }, _callee);
-      }))();
-    },
-    formatearEventos: function formatearEventos() {
-      var _this2 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
-          while (1) {
-            switch (_context2.prev = _context2.next) {
-              case 0:
-                _this2.eventos = [];
-                _context2.next = 3;
-                return _this2.tickets.forEach(function (ticket) {
-                  if (ticket.ticket_horario) {
-                    var cliente = ticket.clientes ? ticket.clientes.nombre : null;
-                    var servicio = ticket.servicios ? ticket.servicios.Codigo : null;
-
-                    _this2.eventos.push({
-                      id: ticket.id,
-                      cliente: ticket.clientes ? ticket.clientes.nombre : null,
-                      servicio: servicio,
-                      start: _this2.moment("".concat(ticket.fecha_visita, " ").concat(ticket.ticket_horario.hora_desde)).format('YYYY-MM-DD HH:mm'),
-                      end: _this2.moment("".concat(ticket.fecha_visita, " ").concat(ticket.ticket_horario.hora_hasta)).format('YYYY-MM-DD HH:mm'),
-                      title: cliente,
-                      "class": 'ticket',
-                      content: "\n                        <p style=\"margin:4px;\">".concat(servicio, "</p>\n                        <button onclick=\"verDetalle(").concat(ticket.id, ")\" type=\"button\" class=\"btn btn-naranjo\" data-dismiss=\"modal\"><i class=\"glyphicon glyphicon-eye-open\" style=\"cursor:pointer;color:#fff;\" ></i></button>"),
-                      estado_id: ticket.estado_id,
-                      tecnico_id: ticket.tecnico_id,
-                      fecha_visita: ticket.fecha_visita,
-                      hora_visita: ticket.hora_visita
-                    });
-                  }
-                });
-
-              case 3:
-                console.log('eventos', _this2.eventos);
-
-              case 4:
-              case "end":
                 return _context2.stop();
             }
           }
         }, _callee2);
       }))();
     },
-    cargarTicketEstados: function cargarTicketEstados() {
+    cargarTicketHorarios: function cargarTicketHorarios() {
       var _this3 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
@@ -4212,8 +4264,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             switch (_context3.prev = _context3.next) {
               case 0:
                 _context3.next = 2;
-                return _this3.axios.get("/ticket_estado").then(function (res) {
-                  _this3.ticket_estados = res.data.data;
+                return _this3.axios.get("/ticket_horarios").then(function (res) {
+                  _this3.ticket_horarios = res.data.data;
+                  console.log('horarios', res.data);
                 })["catch"](function (e) {
                   console.log('error', e);
                 });
@@ -4226,7 +4279,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee3);
       }))();
     },
-    cargarTecnicos: function cargarTecnicos() {
+    formatearEventos: function formatearEventos() {
       var _this4 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
@@ -4234,14 +4287,37 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context4.prev = _context4.next) {
               case 0:
-                _context4.next = 2;
-                return _this4.axios.get("/usuarios/nivel_usuario/".concat(3)).then(function (res) {
-                  _this4.tecnicos = res.data.tecnicos;
-                })["catch"](function (e) {
-                  console.log('error', e);
+                _this4.eventos = [];
+                _context4.next = 3;
+                return _this4.tickets.forEach(function (ticket) {
+                  if (ticket.ticket_horario) {
+                    var cliente = ticket.clientes ? ticket.clientes.nombre : null;
+                    var servicio = ticket.servicios ? ticket.servicios.Codigo : null;
+                    var tecnico = ticket.tecnico ? ticket.tecnico.nombre : null;
+
+                    _this4.eventos.push({
+                      id: ticket.id,
+                      cliente: ticket.clientes ? ticket.clientes.nombre : 'Sin Técnico Asignado',
+                      servicio: servicio,
+                      start: _this4.moment("".concat(ticket.fecha_visita, " ").concat(ticket.ticket_horario.hora_desde)).format('YYYY-MM-DD HH:mm'),
+                      end: _this4.moment("".concat(ticket.fecha_visita, " ").concat(ticket.ticket_horario.hora_hasta)).format('YYYY-MM-DD HH:mm'),
+                      title: "<p><i class=\"glyphicon glyphicon-user\"></i> ".concat(cliente, "</p>"),
+                      "class": 'ticket',
+                      content: "\n                        <p style=\"margin:4px;\"><i class=\"glyphicon glyphicon-hdd\"></i> ".concat(servicio, "</p>\n                        <p style=\"margin:4px;\">T\xE9c: ").concat(tecnico, "</p>\n                        <button onclick=\"verDetalle(").concat(ticket.id, ")\" type=\"button\" class=\"btn btn-naranjo\" data-dismiss=\"modal\"><i class=\"glyphicon glyphicon-eye-open\" style=\"cursor:pointer;color:#fff;\" ></i></button>"),
+                      estado_id: ticket.estado_id,
+                      tecnico_id: ticket.tecnico_id,
+                      ticket_horarios_id: ticket.ticket_horarios_id,
+                      fecha_visita: ticket.fecha_visita,
+                      hora_visita: ticket.hora_visita,
+                      comentarios: ticket.comentarios_tickets
+                    });
+                  }
                 });
 
-              case 2:
+              case 3:
+                console.log('eventos', _this4.eventos);
+
+              case 4:
               case "end":
                 return _context4.stop();
             }
@@ -4249,45 +4325,91 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee4);
       }))();
     },
-    guardar: function guardar() {
+    cargarTicketEstados: function cargarTicketEstados() {
       var _this5 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
-        var body, url;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
           while (1) {
             switch (_context5.prev = _context5.next) {
               case 0:
-                _this5.errores = [];
-                _this5.mensaje = '';
+                _context5.next = 2;
+                return _this5.axios.get("/ticket_estado").then(function (res) {
+                  _this5.ticket_estados = res.data.data;
+                })["catch"](function (e) {
+                  console.log('error', e);
+                });
+
+              case 2:
+              case "end":
+                return _context5.stop();
+            }
+          }
+        }, _callee5);
+      }))();
+    },
+    cargarTecnicos: function cargarTecnicos() {
+      var _this6 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
+          while (1) {
+            switch (_context6.prev = _context6.next) {
+              case 0:
+                _context6.next = 2;
+                return _this6.axios.get("/usuarios/nivel_usuario/".concat(3)).then(function (res) {
+                  _this6.tecnicos = res.data.tecnicos;
+                })["catch"](function (e) {
+                  console.log('error', e);
+                });
+
+              case 2:
+              case "end":
+                return _context6.stop();
+            }
+          }
+        }, _callee6);
+      }))();
+    },
+    guardar: function guardar() {
+      var _this7 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee7() {
+        var body, url;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee7$(_context7) {
+          while (1) {
+            switch (_context7.prev = _context7.next) {
+              case 0:
+                _this7.errores = [];
+                _this7.mensaje = '';
                 body = {
-                  estado_id: _this5.evento_seleccionado.estado_id,
-                  tecnico_id: _this5.evento_seleccionado.tecnico_id,
-                  fecha_visita: _this5.evento_seleccionado.fecha_visita,
-                  hora_visita: _this5.evento_seleccionado.hora_visita
+                  estado_id: _this7.evento_seleccionado.estado_id,
+                  tecnico_id: _this7.evento_seleccionado.tecnico_id,
+                  fecha_visita: _this7.evento_seleccionado.fecha_visita,
+                  ticket_horarios_id: _this7.evento_seleccionado.ticket_horarios_id
                 };
-                url = "/ticket/".concat(_this5.evento_seleccionado.id, "/actualizar");
-                _context5.next = 6;
-                return _this5.axios.put(url, body).then(function (res) {
+                url = "/ticket/".concat(_this7.evento_seleccionado.id, "/actualizar");
+                _context7.next = 6;
+                return _this7.axios.put(url, body).then(function (res) {
                   if (res.data.success == true) {
-                    _this5.mensaje = res.data.message;
-                    _this5.estilo_alert = 'success';
+                    _this7.mensaje = res.data.message;
+                    _this7.estilo_alert = 'success';
                   } else {
-                    _this5.errores = res.data.errors;
-                    _this5.estilo_alert = 'danger';
+                    _this7.errores = res.data.errors;
+                    _this7.estilo_alert = 'danger';
                   }
 
-                  _this5.alert_actualizar = true;
+                  _this7.alert_actualizar = true;
                 })["catch"](function (e) {
                   console.log('error', e);
                 });
 
               case 6:
               case "end":
-                return _context5.stop();
+                return _context7.stop();
             }
           }
-        }, _callee5);
+        }, _callee7);
       }))();
     }
   },
@@ -8890,7 +9012,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\nbody, html {\n    font-family: Roboto,Helvetica,Arial,sans-serif;\n}\n.vuecal__now-line {display: none}\n.vuecal__event.visita {background-color: #FFAB91;border: 1px solid rgb(235, 82, 82);color: #fff;}\n.vuecal__event.ticket{\n        background-color: #FBC02D;\n        border: 1px solid #F57F17;\n        border-radius: 5px;\n        color: #000;\n}\n.vuecal__title-bar {\n        background-color:#2196F3;\n        color:#fff;\n}\n.vuecal__menu {\n        background-color: #1E88E5;\n        color:#fff;\n}\n.vuecal__cell-events-count {\n        margin-top: 3px;\n        height: 24px;\n        width: 24px;\n        line-height: 24px;\n        color: #fff;\n        background-color: #1a73e8;\n        border-radius: 50%;\n}\n.vuecal__cell--selected {\n        background-color: #ECEFF1;\n}\n.vuecal__cell--today{\n        background-color: #E3F2FD;\n}\n    /* .vuecal__time-cell {\n        height: 50px;\n    } */\n.vuecal__event-time{\n        display: none;\n}\n.sombra{\n        border-radius: 8px;\n        box-shadow: 0 24px 38px 3px rgba(0,0,0,0.14),0 9px 46px 8px rgba(0,0,0,0.12),0 11px 15px -7px rgba(0,0,0,0.2);\n}\n.modal-backdrop {\n   background-color: rgba(250, 250, 250, 0.1);\n}\n.ancho{\n    width: 400px;\n}\n\n/**estilos modal */\n.modal-content {\n    background-color: #F5F5F5;\n    border: 1px solid rgba(6, 6, 6, 0.15);\n    width: 700px;\n}\n.modal-dialog{\n       margin:0 auto;\n       display:table;\n       position: absolute;\n       left: 0;\n       right:0;\n       top: 10%; \n       /*border: 1px solid rgba(6, 6, 6, 0.15);*/\n       transform:translateY(-50%);\n}\n\n/**estilos comentario */\ntextarea.form-control {\n    height: auto;\n    border-radius: 10px;\n    resize: none;\n}\n.panel{\n    background-color: #F5F5F5;\n}\n.btn-redondeado{\n    background-color: #4cb651;\n    color: #fff;\n    border-radius: 10px;\n    padding: 0.5 em;\n}\n.btn-naranjo{\n    background-color: #BF360C;\n}\n.btn-naranjo:hover{\n    background-color: #FF8A65;\n}\n/**estilos comentario */\n\n\n/**pantallas menores a 1080px */\n@media screen and (max-height: 1080px) {\n.calendario {\n    height: 800px;\n}\n}\n@media screen and (max-height: 768px) {\n.calendario {\n    height: 500px;\n}\n}\n", ""]);
+exports.push([module.i, "\nbody, html {\n    font-family: Roboto,Helvetica,Arial,sans-serif;\n}\n.vuecal__now-line {display: none}\n.vuecal__event.visita {background-color: #FFAB91;border: 1px solid rgb(235, 82, 82);color: #fff;}\n.vuecal__event.ticket{\n        background-color: #BBDEFB;\n        border: 1px solid #82bceb;\n        border-radius: 5px;\n        color: #000;\n}\n.vuecal__title-bar {\n        background-color:#2196F3;\n        color:#fff;\n}\n.vuecal__menu {\n        background-color: #1E88E5;\n        color:#fff;\n}\n.vuecal__cell-events-count {\n        margin-top: 3px;\n        height: 24px;\n        width: 24px;\n        line-height: 24px;\n        color: #fff;\n        background-color: #1a73e8;\n        border-radius: 50%;\n}\n.vuecal__cell--selected {\n        background-color: #ECEFF1;\n}\n.vuecal__cell--today{\n        background-color: #E3F2FD;\n}\n    /* .vuecal__time-cell {\n        height: 50px;\n    } */\n.vuecal__event-time{\n        display: none;\n}\n.sombra{\n        border-radius: 8px;\n        box-shadow: 0 24px 38px 3px rgba(0,0,0,0.14),0 9px 46px 8px rgba(0,0,0,0.12),0 11px 15px -7px rgba(0,0,0,0.2);\n}\n.modal-backdrop {\n   background-color: rgba(250, 250, 250, 0.1);\n}\n.ancho{\n    width: 400px;\n}\n\n/**estilos modal */\n.modal-content {\n    background-color: #F5F5F5;\n    border: 1px solid rgba(6, 6, 6, 0.15);\n    width: 700px;\n}\n.modal-dialog{\n       margin:0 auto;\n       display:table;\n       position: absolute;\n       left: 0;\n       right:0;\n       top: 10%; \n       /*border: 1px solid rgba(6, 6, 6, 0.15);*/\n       transform:translateY(-50%);\n}\n\n/**estilos comentario */\ntextarea.form-control {\n    height: auto;\n    border-radius: 10px;\n    resize: none;\n}\n.panel{\n    background-color: #F5F5F5;\n}\n.btn-redondeado{\n    background-color: #4cb651;\n    color: #fff;\n    border-radius: 10px;\n    padding: 0.5 em;\n}\n.btn-naranjo{\n    background-color: #BF360C;\n}\n.btn-naranjo:hover{\n    background-color: #FF8A65;\n}\n/**estilos comentario */\n\n/**panel comentarios */\n.panel_comentarios{\n    width: 100%; \n    height: 380px;\n    overflow: auto;\n    /* overflow-y: scroll; */\n    padding-left:1em;\n    padding-right:1em;\n    border: 1px solid #F5F5F5;\n    margin-bottom: 1em;\n    border: solid 1px #607D8B;\n}\n.center{\n    text-align: center;\n}\n.modal-dialog{\n    width:80%;\n}\n/**panel comentarios */\n\n\n/**pantallas menores a 1080px */\n@media screen and (max-height: 1080px) {\n.calendario {\n    height: 800px;\n}\n}\n@media screen and (max-height: 768px) {\n.calendario {\n    height: 500px;\n}\n}\n", ""]);
 
 // exports
 
@@ -79340,6 +79462,7 @@ var render = function() {
                                       }
                                     ],
                                     staticClass: "form-control",
+                                    attrs: { disabled: "" },
                                     on: {
                                       change: function($event) {
                                         var $$selectedVal = Array.prototype.filter
@@ -79473,38 +79596,75 @@ var render = function() {
                             _c("div", { staticClass: "col-md-6" }, [
                               _c("div", { staticClass: "form-group" }, [
                                 _c("label", { attrs: { for: "" } }, [
-                                  _vm._v("Hora Visita")
+                                  _vm._v("Bloque Horario")
                                 ]),
                                 _vm._v(" "),
-                                _c("input", {
-                                  directives: [
-                                    {
-                                      name: "model",
-                                      rawName: "v-model",
-                                      value:
-                                        _vm.evento_seleccionado.hora_visita,
-                                      expression:
-                                        "evento_seleccionado.hora_visita"
-                                    }
-                                  ],
-                                  staticClass: "form-control",
-                                  attrs: { type: "time" },
-                                  domProps: {
-                                    value: _vm.evento_seleccionado.hora_visita
-                                  },
-                                  on: {
-                                    input: function($event) {
-                                      if ($event.target.composing) {
-                                        return
+                                _c(
+                                  "select",
+                                  {
+                                    directives: [
+                                      {
+                                        name: "model",
+                                        rawName: "v-model",
+                                        value:
+                                          _vm.evento_seleccionado
+                                            .ticket_horarios_id,
+                                        expression:
+                                          "evento_seleccionado.ticket_horarios_id"
                                       }
-                                      _vm.$set(
-                                        _vm.evento_seleccionado,
-                                        "hora_visita",
-                                        $event.target.value
-                                      )
+                                    ],
+                                    staticClass: "form-control",
+                                    on: {
+                                      change: function($event) {
+                                        var $$selectedVal = Array.prototype.filter
+                                          .call($event.target.options, function(
+                                            o
+                                          ) {
+                                            return o.selected
+                                          })
+                                          .map(function(o) {
+                                            var val =
+                                              "_value" in o ? o._value : o.value
+                                            return val
+                                          })
+                                        _vm.$set(
+                                          _vm.evento_seleccionado,
+                                          "ticket_horarios_id",
+                                          $event.target.multiple
+                                            ? $$selectedVal
+                                            : $$selectedVal[0]
+                                        )
+                                      }
                                     }
-                                  }
-                                })
+                                  },
+                                  _vm._l(_vm.ticket_horarios, function(th) {
+                                    return _c(
+                                      "option",
+                                      {
+                                        key: th.id,
+                                        domProps: { value: th.id }
+                                      },
+                                      [
+                                        _vm._v(
+                                          _vm._s(
+                                            _vm
+                                              .moment(
+                                                "2020-01-01 " + th.hora_desde
+                                              )
+                                              .format("HH:mm") +
+                                              " - " +
+                                              _vm
+                                                .moment(
+                                                  "2020-01-01 " + th.hora_hasta
+                                                )
+                                                .format("HH:mm")
+                                          )
+                                        )
+                                      ]
+                                    )
+                                  }),
+                                  0
+                                )
                               ])
                             ])
                           ]),
@@ -79541,7 +79701,116 @@ var render = function() {
                           attrs: { role: "tabpanel", id: "comentarios" }
                         },
                         [
-                          _vm._m(3),
+                          _c(
+                            "div",
+                            {
+                              staticClass: "panel_comentarios",
+                              attrs: { id: "panel_comentarios" }
+                            },
+                            _vm._l(_vm.comentarios_modal, function(item) {
+                              return _c(
+                                "md-card",
+                                { key: item.id },
+                                [
+                                  _c(
+                                    "md-card-header",
+                                    [
+                                      _c("md-avatar", [
+                                        _c("img", {
+                                          attrs: {
+                                            src: _vm.image_src,
+                                            alt: "Avatar"
+                                          }
+                                        })
+                                      ]),
+                                      _vm._v(" "),
+                                      _c("div", { staticClass: "md-title" }, [
+                                        _vm._v(_vm._s(item.usuario.nombre))
+                                      ]),
+                                      _vm._v(" "),
+                                      _c("div", { staticClass: "md-subhead" }, [
+                                        _vm._v(
+                                          _vm._s(
+                                            _vm
+                                              .moment(item.created_at)
+                                              .format("DD/MM/YYYY HH:mm")
+                                          )
+                                        )
+                                      ])
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c("md-card-content", [
+                                    _vm._v(
+                                      "\n                                        " +
+                                        _vm._s(item.comentario) +
+                                        "\n                                    "
+                                    )
+                                  ]),
+                                  _vm._v(" "),
+                                  item.correo
+                                    ? _c(
+                                        "md-card-content",
+                                        _vm._l(
+                                          item.correo.destinatarios,
+                                          function(dest) {
+                                            return _c(
+                                              "md-chip",
+                                              {
+                                                key: dest.id,
+                                                staticClass:
+                                                  "md-accent chip-verde"
+                                              },
+                                              [
+                                                _vm._v(
+                                                  "\n                                            " +
+                                                    _vm._s("@" + dest.usuario) +
+                                                    "\n                                        "
+                                                )
+                                              ]
+                                            )
+                                          }
+                                        ),
+                                        1
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            }),
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "row m-1" }, [
+                            _c("textarea", {
+                              directives: [
+                                {
+                                  name: "model",
+                                  rawName: "v-model",
+                                  value: _vm.comentario,
+                                  expression: "comentario"
+                                }
+                              ],
+                              staticClass: "form-control",
+                              attrs: {
+                                name: "",
+                                placeholder: "Comentario...",
+                                id: "",
+                                cols: "30",
+                                rows: "2"
+                              },
+                              domProps: { value: _vm.comentario },
+                              on: {
+                                input: function($event) {
+                                  if ($event.target.composing) {
+                                    return
+                                  }
+                                  _vm.comentario = $event.target.value
+                                }
+                              }
+                            })
+                          ]),
                           _vm._v(" "),
                           _c("div", { staticClass: "row m-1" }, [
                             _c("div", { staticClass: "panel panel-default" }, [
@@ -79571,7 +79840,7 @@ var render = function() {
                   ])
                 ]),
                 _vm._v(" "),
-                _vm._m(4)
+                _vm._m(3)
               ])
             ]
           )
@@ -79605,7 +79874,7 @@ var staticRenderFns = [
           )
         ]),
         _vm._v(" "),
-        _c("li", { attrs: { role: "presentation" } }, [
+        _c("li", { attrs: { role: "presentation", id: "tab_comentarios" } }, [
           _c(
             "a",
             {
@@ -79646,23 +79915,6 @@ var staticRenderFns = [
           _vm._v(" Servicio")
         ])
       ])
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "row m-1" }, [
-      _c("textarea", {
-        staticClass: "form-control",
-        attrs: {
-          name: "",
-          placeholder: "Comentario...",
-          id: "",
-          cols: "30",
-          rows: "2"
-        }
-      })
     ])
   },
   function() {

@@ -73,6 +73,8 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/ticket/checklist/{id}','TicketController@checklist');
         Route::post('/ticket/subir_archivos','TicketController@subir_archivos')->name('ticket/subir_archivos');
         Route::put('/ticket/show', 'TicketController@lista_filtro')->name("/ticket/show");
+        Route::get('/ticket_horarios','TicketController@bloques_horarios');
+        Route::post('/ticket/{ticket_id}/comentar','TicketController@agregar_comentario');
         /**============================ TICKETS =================================== */
 
         /**============================ RUTAS FERMIN ============================== */
