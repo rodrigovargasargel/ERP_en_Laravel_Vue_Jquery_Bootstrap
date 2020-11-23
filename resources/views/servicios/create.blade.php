@@ -74,14 +74,21 @@
 							<div class="row">
 								<form id="formServicio" name="frmServicio" method="POST" action="{{ route('servicios.store') }}">
 									@csrf
-
 									<div class="col-md-12 form-group">
 										<label class="campo-fact">Factibilidad</label>
 										<div class="input-group campo-cliente">
 											<select id="factibilidad" name="contacto_factibilidades_id" class="form-control selectpicker" data-live-search="true" data-nombre="Factibilidad">
 												<option value="">-- Seleccione --</option>
+
 													@foreach ($factibilidades as $row )
-	                                                    <option value="{{$row['id']}}" iid="{{$row['id']}}" rut="{{$row['rut']}}" dv="{{$row['dv']}}" nombre="{{$row['nombre']}}" email="{{$row['email']}}" ubicacion="{{$row['ubicacion']}}" fono="{{$row['telefono']}}" latitud="{{$row['latitud']}}" longitud="{{$row['longitud']}}" estacion="{{$row['torre']}}" {{ old('contacto_factibilidades_id') == $row['id'] ? 'selected' : '' }}> {{ $row['id']." - ".$row['rut']. "-" .$row['dv']." - ".$row['nombre']." - ".$row['created_at']->format('d-m-Y') }} </option>
+	                                                    <option value="{{$row['id']}}" iid="{{$row['id']}}" rut="{{$row['rut']}}" dv="{{$row['dv']}}" nombre="{{$row['nombre']}}" email="{{$row['email']}}" ubicacion="{{$row['ubicacion']}}" fono="{{$row['telefono']}}" latitud="{{$row['latitud']}}" longitud="{{$row['longitud']}}" estacion="{{$row['torre']}}"
+	                                                    @if (old('contacto_factibilidades_id') == $row['id'])
+	                                                    	selected
+	                                                    @elseif (isset($factibilidad->id) && ($row['id'] == $factibilidad->id))
+	                                                    	selected
+	                                                    @endif
+	                                                	> 
+	                                                	{{ $row['id']." - ".$row['rut']. "-" .$row['dv']." - ".$row['nombre']." - ".$row['created_at']->format('d-m-Y') }} </option>
 	                                                @endforeach
 											</select>
 											<span class="input-group-btn">
@@ -462,6 +469,12 @@
 	    if ((city != null) && (city != "")) {
 	    	$('#region').trigger("change");
 	    	setTimeout('changeCity('+city+')', 2000);
+    	}
+    	if ($('option:selected', $('#factibilidad')).attr('rut') != null ) {
+    		setTimeout($('#factibilidad').trigger("change"), 2000);
+    		console.log("hay rut");
+    	} else {
+    		console.log("no hay rut");
     	}
 
     });

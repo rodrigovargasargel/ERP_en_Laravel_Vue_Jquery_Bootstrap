@@ -3035,6 +3035,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 
 
@@ -3323,7 +3329,7 @@ var buscar = function buscar(items, term) {
         ocultable: false
       }, {
         titulo: 'Cod. Servicio',
-        tipo: 'no_modificable',
+        tipo: 'codigo_servicio',
         path: 'codigo_servicio',
         input: 'texto',
         key: 'codigo_servicio',
@@ -94999,6 +95005,35 @@ var render = function() {
                                                   "\n                                "
                                               )
                                             ])
+                                          : _vm._e(),
+                                        _vm._v(" "),
+                                        cabecera.tipo == "codigo_servicio"
+                                          ? _c(
+                                              "md-button",
+                                              { staticClass: "md-icon-button" },
+                                              [
+                                                item.codigo_servicio == " "
+                                                  ? _c("span", [
+                                                      _c(
+                                                        "a",
+                                                        {
+                                                          attrs: {
+                                                            href:
+                                                              "servicios/create/" +
+                                                              item.id
+                                                          }
+                                                        },
+                                                        [
+                                                          _c("i", {
+                                                            staticClass:
+                                                              "iconorojo glyphicon glyphicon-share"
+                                                          })
+                                                        ]
+                                                      )
+                                                    ])
+                                                  : _vm._e()
+                                              ]
+                                            )
                                           : _vm._e(),
                                         _vm._v(" "),
                                         cabecera.tipo == "editar"

@@ -154,6 +154,12 @@
                                     <!-- <md-button v-if="cabecera.tipo == 'ver'" @click="ver(item)" class="md-icon-button md-primary">
                                         <md-icon>visibility</md-icon>
                                     </md-button> -->
+                                    <md-button v-if="cabecera.tipo == 'codigo_servicio'" class="md-icon-button">
+                                        <span v-if="item.codigo_servicio == ' '">
+                                            <a :href="`servicios/create/${item.id}`" ><i class="iconorojo glyphicon glyphicon-share"> </i></a>
+                                        </span>
+                                    </md-button>
+
 
                                     <md-switch v-if="cabecera.tipo == 'editar'" v-model="item.edicion" class="md-primary"></md-switch>
 
@@ -180,7 +186,7 @@
                                     
                                     <!-- <input type="date" v-if="cabecera.tipo == 'fecha'" v-model="item[cabecera.key]"> -->
                                     <date-picker v-if="cabecera.tipo == 'fecha'" v-model="item[cabecera.key]" :first-day-of-week="0" format="DD-MM-YYYY" :default-value="item[cabecera.key]?item[cabecera.key]:moment().format('YYYY-MM-DD')" valueType="YYYY-MM-DD"></date-picker>
-                                    
+
 
                                     <md-switch v-if="cabecera.tipo == 'editar'" v-model="item.edicion" class="md-primary"></md-switch>
 
@@ -308,7 +314,7 @@ export default {
             {titulo:'Fecha Activación',tipo:'fecha',path:'fecha_activacion',input:'fecha',key:'fecha_activacion',ancho:'mediano',visible:true,ocultable:false},
 
             {titulo: 'Comentarios',tipo:'comentario',ancho:'chico',visible:true,ocultable:false},
-            {titulo:'Cod. Servicio',tipo:'no_modificable',path:'codigo_servicio',input:'texto',key:'codigo_servicio',ancho:'chico',visible:true,ocultable:false},
+            {titulo:'Cod. Servicio',tipo:'codigo_servicio',path:'codigo_servicio',input:'texto',key:'codigo_servicio',ancho:'chico',visible:true,ocultable:false},
             {titulo: 'Editar',tipo:'editar',ancho:'chico',visible:true,ocultable:false},
             {titulo:'Guardar',tipo:'guardar',ancho:'chico',visible:true,ocultable:false},
             {titulo:'Eliminar',tipo:'eliminar',ancho:'chico',visible:true,ocultable:false},

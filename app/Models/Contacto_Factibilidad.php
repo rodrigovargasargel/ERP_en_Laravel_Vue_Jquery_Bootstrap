@@ -120,6 +120,8 @@ class Contacto_Factibilidad extends Model
         $valor = "-";
         if(isset($this->servicios->Codigo)){
             $valor = $this->servicios->Codigo;
+        } elseif (($this->estados_id == 1) || ($this->estados_id == 1)) {
+            $valor = " ";
         }
         return $valor;
     }
