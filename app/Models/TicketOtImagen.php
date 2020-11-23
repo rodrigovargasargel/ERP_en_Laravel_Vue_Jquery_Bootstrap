@@ -43,5 +43,4 @@ class TicketOtImagen extends Model
         return $this->belongsTo(\App\User::class, 'usuarios_id', 'id');
     }
 
-
 }
