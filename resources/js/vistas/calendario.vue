@@ -20,7 +20,7 @@
                 <!-- Nav tabs -->
                     <ul class="nav nav-tabs" role="tablist">
                         <li role="presentation" class="active"><a href="#ticket" aria-controls="ticket" role="tab" data-toggle="tab">Ticket</a></li>
-                        <li role="presentation"><a href="#comentarios" aria-controls="comentarios" role="tab" data-toggle="tab">Comentarios</a></li>
+                        <li role="presentation" id="tab_comentarios"><a href="#comentarios" aria-controls="comentarios" role="tab" data-toggle="tab">Comentarios</a></li>
                     </ul>
             <!-- <div class="modal-header">
                 
@@ -75,7 +75,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="">Estado</label>
-                                        <select class="form-control" v-model="evento_seleccionado.estado_id">
+                                        <select class="form-control" v-model="evento_seleccionado.estado_id" disabled>
                                             <option :value="e.id" v-for="e in ticket_estados" :key="e.id">{{e.nombre}}</option>
                                         </select>
                                     </div>
@@ -100,9 +100,15 @@
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="form-group">
+                                    <!-- <div class="form-group">
                                             <label for="">Hora Visita</label>
                                             <input type="time" class="form-control" v-model="evento_seleccionado.hora_visita">
+                                    </div> -->
+                                    <div class="form-group">
+                                        <label for="">Bloque Horario</label>
+                                        <select class="form-control" v-model="evento_seleccionado.ticket_horarios_id">
+                                            <option :value="th.id" v-for="th in ticket_horarios" :key="th.id">{{`${moment(`2020-01-01 ${th.hora_desde}`).format('HH:mm')} - ${moment(`2020-01-01 ${th.hora_hasta}`).format('HH:mm')}`}}</option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
@@ -116,8 +122,47 @@
                         </div>
 
                         <div role="tabpanel" class="tab-pane" id="comentarios">
+
+                            <!-- panel de comentarios -->        
+                            <div class="panel_comentarios" id="panel_comentarios">
+                                
+                                
+                                    <md-card v-for="item in comentarios_modal" :key="item.id">
+                                        <md-card-header>
+                                            <md-avatar>
+                                            <img :src="image_src" alt="Avatar">
+                                            </md-avatar>
+
+                                            <div class="md-title">{{item.usuario.nombre}}</div>
+                                            <div class="md-subhead">{{moment(item.created_at).format('DD/MM/YYYY HH:mm')}}</div>
+                                        </md-card-header>
+
+                                        <!-- <md-card-media>
+                                            <img src="" alt="People">
+                                        </md-card-media> -->
+
+                                        <md-card-content>
+                                            {{item.comentario}}
+                                        </md-card-content>
+                                        
+                                        <md-card-content v-if="item.correo">
+                                            
+                                            <md-chip v-for="dest in item.correo.destinatarios" :key="dest.id" class="md-accent chip-verde">
+                                                {{`@${dest.usuario}`}}
+                                            </md-chip>
+                                        </md-card-content>
+
+                                        <!-- <md-card-actions>
+                                            
+                                            <md-button>Action</md-button>
+                                            <md-button>Action</md-button>
+                                        </md-card-actions> -->
+                                        
+                                    </md-card>
+                                    
+                            </div>
                             <div class="row m-1">
-                                <textarea name="" placeholder="Comentario..." id="" cols="30" rows="2" class="form-control"></textarea>
+                                <textarea name="" placeholder="Comentario..." id="" cols="30" rows="2" class="form-control" v-model="comentario"></textarea>
                             </div>
                             <div class="row m-1">
                                 <div class="panel panel-default">
@@ -171,23 +216,38 @@ export default {
         ],
         tickets:[],
         ticket_estados:[],
+        ticket_horarios:[],
         tecnicos:[],
         eventos:[],
         evento_seleccionado:{},
+        comentarios_modal:[],
         errores:[],
         mensaje:'',
         alert_actualizar:false,
-        estilo_alert:'success'
+        estilo_alert:'success',
+        image_src: '/img/av1.png',
+        comentario:''
     }),
+    created(){
+
+    },
     mounted() {
         //$('#modal_comentario').modal('show');
         this.cargarTicketEstados();
         this.cargarTecnicos();
         this.cargarTickets();
+        this.cargarTicketHorarios();
+        $('#tab_comentarios').on('click',function(){
+            console.log('yes');
+            $('#panel_comentarios').animate({scrollTop: 100000 + $('#panel_comentarios').height()});
+        })
+        
     },
     methods:{
         clickEvento (event, e) {
-            this.evento_seleccionado = event
+            this.evento_seleccionado = event;
+            this.comentarios_modal = event.comentarios;
+            //$('#panel_comentarios').animate({scrollTop: 100000 + $('#panel_comentarios').height()});
             //$('#modal_comentario').modal('show');
             console.log('evento clickeado',this.evento_seleccionado);
             //this.showDialog = true
@@ -198,8 +258,23 @@ export default {
         crearTicket(event){
             console.log('doble click',event)
         },
-        comentar(event){
+        async comentar(event){
             console.log('comentando',event);
+            if(this.comentario != ''){
+                let body = {
+                    comentario:this.comentario
+                }
+                await this.axios.post(`/ticket/${event.id}/comentar`,body).then((res)=>{
+                    this.comentarios_modal = res.data.data;
+                    $('#panel_comentarios').animate({scrollTop: 100000 + $('#panel_comentarios').height()});
+                    this.comentario = '';
+                    console.log('comentarios',res.data);
+                }).catch((e)=>{
+                    console.log('error',e);
+                });
+            }
+            
+            
         },
         async cargarTickets(){
             await this.axios.get(`/eventos/calendario`).then((res)=>{
@@ -210,24 +285,44 @@ export default {
                 console.log('error',e);
             });
         },
+        async cargarTicketHorarios(){
+            await this.axios.get(`/ticket_horarios`).then((res)=>{
+                this.ticket_horarios = res.data.data;
+                console.log('horarios',res.data);
+            }).catch((e)=>{
+                console.log('error',e);
+            });
+        },
 
         async formatearEventos(){
             this.eventos = [];
             await this.tickets.forEach(ticket => {
-                this.eventos.push({
-                    id:ticket.id,
-                    cliente:ticket.clientes?ticket.clientes.nombre:null,
-                    servicio:ticket.servicios?ticket.servicios.Codigo:null,
-                    start:this.moment(`${ticket.fecha_visita} ${ticket.hora_visita}`).format('YYYY-MM-DD HH:mm'),
-                    end:this.moment(`${ticket.fecha_visita} ${ticket.hora_visita}`).add(2,'hours').format('YYYY-MM-DD HH:mm'),
-                    title:ticket.clientes?ticket.clientes.nombre:null,
-                    class:'ticket',
-                    content: `<button onclick="verDetalle(${ticket.id})" type="button" class="btn btn-naranjo" data-dismiss="modal"><i class="glyphicon glyphicon-eye-open" style="cursor:pointer;color:#fff;" ></i></button>`,
-                    estado_id:ticket.estado_id,
-                    tecnico_id:ticket.tecnico_id,
-                    fecha_visita:ticket.fecha_visita,
-                    hora_visita:ticket.hora_visita
-                })
+                
+                if(ticket.ticket_horario){
+                    let cliente = ticket.clientes?ticket.clientes.nombre:null;
+                    let servicio = ticket.servicios?ticket.servicios.Codigo:null;
+                    let tecnico = ticket.tecnico? ticket.tecnico.nombre:null;
+                    this.eventos.push({
+                        id:ticket.id,
+                        cliente:ticket.clientes?ticket.clientes.nombre:'Sin Técnico Asignado',
+                        servicio:servicio,
+                        start:this.moment(`${ticket.fecha_visita} ${ticket.ticket_horario.hora_desde}`).format('YYYY-MM-DD HH:mm'),
+                        end:this.moment(`${ticket.fecha_visita} ${ticket.ticket_horario.hora_hasta}`).format('YYYY-MM-DD HH:mm'),
+                        title:`<p><i class="glyphicon glyphicon-user"></i> ${cliente}</p>`,
+                        class:'ticket',
+                        content: `
+                        <p style="margin:4px;"><i class="glyphicon glyphicon-hdd"></i> ${servicio}</p>
+                        <p style="margin:4px;">Téc: ${tecnico}</p>
+                        <button onclick="verDetalle(${ticket.id})" type="button" class="btn btn-naranjo" data-dismiss="modal"><i class="glyphicon glyphicon-eye-open" style="cursor:pointer;color:#fff;" ></i></button>`,
+                        estado_id:ticket.estado_id,
+                        tecnico_id:ticket.tecnico_id,
+                        ticket_horarios_id:ticket.ticket_horarios_id,
+                        fecha_visita:ticket.fecha_visita,
+                        hora_visita:ticket.hora_visita,
+                        comentarios:ticket.comentarios_tickets
+                    });
+                }
+                
             });
             console.log('eventos',this.eventos);
         },
@@ -255,7 +350,7 @@ export default {
                 estado_id:this.evento_seleccionado.estado_id,
                 tecnico_id:this.evento_seleccionado.tecnico_id,
                 fecha_visita:this.evento_seleccionado.fecha_visita,
-                hora_visita:this.evento_seleccionado.hora_visita
+                ticket_horarios_id:this.evento_seleccionado.ticket_horarios_id
             };
             let url = `/ticket/${this.evento_seleccionado.id}/actualizar`;
             await this.axios.put(url,body).then((res)=>{
@@ -288,8 +383,8 @@ body, html {
 
     .vuecal__event.visita {background-color: #FFAB91;border: 1px solid rgb(235, 82, 82);color: #fff;}
     .vuecal__event.ticket{
-        background-color: #FBC02D;
-        border: 1px solid #F57F17;
+        background-color: #BBDEFB;
+        border: 1px solid #82bceb;
         border-radius: 5px;
         color: #000;
     }
@@ -383,6 +478,27 @@ textarea.form-control {
     background-color: #FF8A65;
 }
 /**estilos comentario */
+
+/**panel comentarios */
+.panel_comentarios{
+    width: 100%; 
+    height: 380px;
+    overflow: auto;
+    /* overflow-y: scroll; */
+    padding-left:1em;
+    padding-right:1em;
+    border: 1px solid #F5F5F5;
+    margin-bottom: 1em;
+    border: solid 1px #607D8B;
+}
+
+.center{
+    text-align: center;
+}
+.modal-dialog{
+    width:80%;
+}
+/**panel comentarios */
 
 
 /**pantallas menores a 1080px */

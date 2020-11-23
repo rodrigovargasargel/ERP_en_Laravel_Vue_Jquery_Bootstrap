@@ -19,8 +19,12 @@ use App\mantenedor_site;
 use App\User;
 use App\Models\Ticket;
 use App\Models\TicketAuditoria;
-Use App\Models\Checklist;
+use App\Models\Checklist;
+use App\Models\ChecklistRespuesta;
+use App\Models\TicketChecklist;
+
 use Auth;
+use DB;
 
 use App\Models\MotivoCorreo;
 use App\Mail\EmailAsignaTicket;
@@ -45,7 +49,7 @@ class TicketController extends Controller
 
 
 
-    public function show(Request $request)
+    /* public function show(Request $request)
     {
         if ($request->area !=0)
         $tickets = Ticket::with(['ticket_origen'])->with('usuario')->with('archivos')->where('area_id','=',$request->area)->orderby('id','desc')->get();
@@ -58,7 +62,7 @@ class TicketController extends Controller
        // dd($tickets);
         return view('tickets.lista',['tickets'=>$tickets, 'areas'=>$areas, 'area_old'=>$area_old]);
 
-    }
+    } */
 
     /**
      * Show the form for creating a new resource.
@@ -179,6 +183,16 @@ class TicketController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
+    public function show($id)
+    {
+        $ticket = Ticket::find($id);
+        $ticket_checklist = TicketChecklist::where('tickets_id',$ticket->id)->pluck('id');
+        $respuestas = DB::table('checklist_respuestas')->whereIn('checklists_id',$ticket_checklist)->get();
+        //dd($ticket_checklist,$respuestas);
+        $checklists = Checklist::with(['secciones','secciones.parametros'])->get();
+        //dd($checklists);
+        return view('tickets.detalle',['ticket'=>$ticket,'checklists'=>$checklists,'respuestas'=>$respuestas]);
+    }
 
 
     /**
@@ -314,13 +328,21 @@ class TicketController extends Controller
                 $ticket->descripcion = $inputs['descripcion'];
                 $modificaciones.= ", descripcion";
             }
+            if($ticket->nombre_solicitante != $inputs['nombre_solicitante']){
+                $ticket->nombre_solicitante = $inputs['nombre_solicitante'];
+                $modificaciones.= ", nombre solicitante";
+            }
+            if($ticket->contacto_solicitante != $inputs['contacto_solicitante']){
+                $ticket->contacto_solicitante = $inputs['contacto_solicitante'];
+                $modificaciones.= ", contacto solicitante";
+            }
             $ticket_auditoria = TicketAuditoria::create([
                 'comentario'=>'El usuario '.Auth::user()->nombre.' ha editado el Ticket con id '.$ticket->id.' en los campos'.$modificaciones,
                 'evento_id'=>2,
                 'tickets_id'=> $ticket->id,
                 'usuarios_id'=>Auth::user()->id
             ]);
-            $ticket->save();
+            $ticket->save(); 
 
             /**agregando comentario de motivo de modificación */
             if($inputs['comentario']!=null){
@@ -384,7 +406,7 @@ class TicketController extends Controller
     /**retorna todos los tickets de nivel 3 */
     public function tickets_fecha_evento(){
         //dd('algo');
-        $tickets = Ticket::with(['clientes','servicios','ticket_estado'])
+        $tickets = Ticket::with(['clientes','servicios','ticket_estado','ticket_horario','tecnico','comentarios_tickets.usuario'])
                         ->where('nivel_id',3)
                         ->get();
         //dd($tickets);
@@ -410,7 +432,7 @@ class TicketController extends Controller
             'estado_id.required'=>'El Estado es obligatorio',
             'tecnico_id.required'=>'El Tecnico es obligatorio',
             'fecha_visita.required'=>'La Fecha de Visita es obligatoria',
-            'hora_visita.required'=>'La Hora de Visita es obligatoria'
+            'ticket_horarios_id.required'=>'El Bloque Horario es Obligatorio'
             //'descripcion.required'=>'La Descripción es obligatoria'
 
         ];
@@ -421,7 +443,7 @@ class TicketController extends Controller
             'estado_id' => 'required',
             'tecnico_id' => 'required',
             'fecha_visita' => 'required',
-            'hora_visita' => 'required'
+            'ticket_horarios_id' => 'required'
             //'descripcion'=>'required'
 
         ],$mensajes);
@@ -488,9 +510,9 @@ class TicketController extends Controller
                 $ticket->fecha_visita = $inputs['fecha_visita'];
                 $modificaciones.= ", fecha visita";
             }
-            if($ticket->hora_visita != $inputs['hora_visita']){
-                $ticket->hora_visita = $inputs['hora_visita'];
-                $modificaciones.= ", hora visita";
+            if($ticket->ticket_horarios_id != $inputs['ticket_horarios_id']){
+                $ticket->ticket_horarios_id = $inputs['ticket_horarios_id'];
+                $modificaciones.= ", bloque horario";
             }
             if($ticket->estado_id != $inputs['estado_id']){
                 $ticket->estado_id = $inputs['estado_id'];
@@ -561,6 +583,87 @@ class TicketController extends Controller
 
     }
 
+    public function checklist(Request $request,$id){
+        $inputs = $request->all();
+        //dd($inputs);
+        $checkeo = TicketChecklist::where('tickets_id',$id)->where('ticket_checklists_id',$inputs['checklists_id'])->first();
+        if($checkeo == null){
+            $checkeo = TicketChecklist::create([
+                'tickets_id' => $id,
+                'ticket_checklists_id' => $inputs['checklists_id']
+            ]);
+        }
+        /**indica el checklist a llenar o actualizar */
+        $checklist = Checklist::find($inputs['checklists_id']);
+        foreach ($checklist->secciones as $key => $seccion) {
+            //dd($seccion->parametros);
+            foreach ($seccion->parametros as $key => $par) {
+                $secc_par = DB::table('seccion_checklist_has_parametro')
+                ->where('parametro_id',$par->id)
+                ->where('seccion_checklist_id',$seccion->id)
+                ->first();
+
+                if($request->has(''.$secc_par->id.'') || $request->hasFile(''.$secc_par->id.'')){
+                    if($inputs[''.$secc_par->id.''] != null && $inputs[''.$secc_par->id.''] != 'undefined'){
+
+                        $respuesta = ChecklistRespuesta::where('checklists_id',$checkeo->id)
+                        ->where('seccion_checklist_has_parametro_id',$secc_par->id)
+                        ->first();
+                        if($respuesta == null){
+                            $respuesta = ChecklistRespuesta::create([
+                                'checklists_id' => $checkeo->id,
+                                'seccion_checklist_has_parametro_id' => $secc_par->id
+                            ]);
+                        }
+                        
+                        
+                        if($par->tipo == 'archivo'){
+                            
+                                $file = $request->file(''.$secc_par->id.'');
+        
+                                //you also need to keep file extension as well
+                                //$name = $file->getClientOriginalName().'.'.$file->getClientOriginalExtension();
+                                $name = $file->getClientOriginalName();
+                                //using the array instead of object
+                                $image['filePath'] = $name;
+                                $file->move(public_path().'/archivos/tickets/', $name);
+                                
+                                $respuesta->respuesta_texto = $name;
+                            
+                        }
+    
+                        if($par->tipo == 'texto' ){
+                            $respuesta->respuesta_texto = $inputs[''.$secc_par->id.''];
+                        }
+                        if($par->tipo == 'numero' ){
+                            $respuesta->respuesta_numerica = $inputs[''.$secc_par->id.''];
+                        }
+
+                        if($par->tipo == 'radio' ){
+                            $respuesta->respuesta_numerica = $inputs[''.$secc_par->id.''];
+                        }
+
+                        $respuesta->save();
+    
+                    }
+                }
+
+                
+
+                
+                //dd($par->pivot_id);
+                //dd('prueba',$par->pivot_id);
+                
+                //dd($par->pivot->id);
+            }
+        }
+        return response()->json([
+            'data' => $checkeo,
+            'success' => true
+        ], 200);
+        //dd($request->all());
+    }
+
     public function  subir_archivos(Request $request)
     {
         // dd('hola');
@@ -589,5 +692,24 @@ class TicketController extends Controller
             return response()
                 ->json(["Success" => "False"]);
         }
+    }
+
+    public function bloques_horarios(){
+        $ticket_horarios = TicketHorario::all();
+        return response()->json(['data' => $ticket_horarios->toArray()], 200);
+    }
+
+    /**Agrega un comentario al ticket (usado en calendario)*/
+    public function agregar_comentario(Request $request, $ticket_id){
+        $inputs = $request->all();
+
+        $comentario = TicketComentario::create([
+            'usuarios_id' => Auth::user()->id,
+            'comentario' => $inputs['comentario'],
+            'tickets_id' => $ticket_id
+        ]);
+
+        $comentarios = TicketComentario::with(['usuario'])->where('tickets_id',$ticket_id)->orderBy('created_at')->get();
+        return response()->json(['data' => $comentarios->toArray()], 200);
     }
 }

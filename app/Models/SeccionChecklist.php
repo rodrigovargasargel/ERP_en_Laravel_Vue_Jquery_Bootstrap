@@ -16,6 +16,7 @@ class SeccionChecklist extends Model
     }
 
     public function parametros(){
-        return $this->belongsToMany(Parametro::class, 'seccion_checklist_has_parametro', 'seccion_checklist_id', 'parametro_id');
+        return $this->belongsToMany(Parametro::class, 'seccion_checklist_has_parametro', 'seccion_checklist_id', 'parametro_id')
+        ->withPivot(['id']);
     }
 }

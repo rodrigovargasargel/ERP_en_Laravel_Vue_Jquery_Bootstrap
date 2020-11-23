@@ -70,10 +70,16 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/usuarios/nivel_usuario/{nivel_id}','Usuario_Controller@usuarios_nivel')->name('usuarios.nivel');
         Route::put('/ticket/{id}/actualizar','TicketController@actualizar')->name('tickets.actualizar');
         Route::get('/ticket/{id}/resumen_historico','TicketController@resumen_historico');
+        Route::post('/ticket/checklist/{id}','TicketController@checklist');
         Route::post('/ticket/subir_archivos','TicketController@subir_archivos')->name('ticket/subir_archivos');
         Route::put('/ticket/show', 'TicketController@lista_filtro')->name("/ticket/show");
+
         Route::post('/set_latitud_servicio', 'ServicioController@set_latitud_servicio');
         Route::post('/set_longitud_servicio', 'ServicioController@set_longitud_servicio');
+
+        Route::get('/ticket_horarios','TicketController@bloques_horarios');
+        Route::post('/ticket/{ticket_id}/comentar','TicketController@agregar_comentario');
+
         /**============================ TICKETS =================================== */
 
         /**============================ RUTAS FERMIN ============================== */
@@ -210,6 +216,7 @@ Route::group(['middleware' => ['auth']], function () {
        Route::get('/inventarios/devolucion_equipo', 'existencias_trasladoController@devolucion_equipo')->name('/inventarios/devolucion_equipo');
        Route::get('/inventarios/carga_stock/{id_bodega}', 'existencias_trasladoController@carga_inventarios')->name('/inventarios/carga_stock');
        Route::get('/inventarios/cargar_servicios/{id_cliente}', 'existencias_trasladoController@cargar_servicios')->name('/inventarios/cargar_servicios');
+       Route::get('/inventarios/servicios/{rut}', 'existencias_trasladoController@cargar_servicios_2')->name('/inventarios/servicios');
        Route::post('/inventarios/entrega_equipos_guardar', 'existencias_trasladoController@entrega_equipos_guardar')->name('/inventarios/entrega_equipos_guardar');
 
        Route::get('/inventarios/stock_inicial', 'existenciaController@stock_inicial')->name('/inventarios/stock_inicial');
