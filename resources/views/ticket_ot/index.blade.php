@@ -282,7 +282,7 @@
                 var data = JSON.parse(response)
                 if (( data.estado != null) && (data.estado == "OK")) {
                     $('#modal-cierre-ot').modal('hide');
-                    $('.ot-'+id).html('Cerrado');
+                    $('.ot-'+id).html('Ejecutado');
                     $('.cierre'+id).remove();
                     bootbox.alert(data.msge);
                 } else {
