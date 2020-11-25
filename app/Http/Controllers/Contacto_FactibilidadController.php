@@ -200,7 +200,7 @@ class Contacto_FactibilidadController extends Controller
            ->where('estados_id','!=',null)
            ->join('estados','estados.id','=','contacto_factibilidades.estados_id')
             ->groupBy(DB::raw('MONTH(contacto_factibilidades.created_at)'))->groupBy('estados_id')->get();
-       $estados=Estado::query()->where('tipo_estado','!=',2)->orderBy('id')->get();
+       $estados=Estado::query()->where('tipo_estado','!=',2)->orderBy('estado')->get();
 
         $sql2=DB::table('servicios')->select(DB::raw('MONTH(servicios.create_at) as mes' ), DB::raw('count(*) as cantidad' ))
             ->where('EstatusServicio','=',1)
