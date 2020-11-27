@@ -74,6 +74,8 @@
 
                     @if(isset($row->imagenes) && ($row->imagenes->count() > 0))
                         <a class="btn btn-info btn-sm fa fa-file-image-o images" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
+                    @else
+                        <a class="btn btn-info btn-sm fa fa-file-image-o images hidden image{{ $row->id }}" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
                     @endif
 
     			</td>
@@ -286,7 +288,9 @@
                 if (( data.estado != null) && (data.estado == "OK")) {
                     $('#modal-cierre-ot').modal('hide');
                     $('.ot-'+id).html('Ejecutado');
-                    $('.cierre'+id).remove();
+                    //$('.cierre'+id).remove();
+                    $('.image'+id).removeClass('hidden');
+                    
                     bootbox.alert(data.msge);
                 } else {
                     bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');

@@ -163,7 +163,8 @@
                                                 cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" ip="{{$row->InstaladoPor}}"
                                                 fi="{{is_null($row->FechaInstalacion) ? '' : @\DateTime::createFromFormat('Y-m-d', $row->FechaInstalacion)->format('d-m-Y')}}" 
                                                 ppt="{{$row->UsuarioPppoeTeorico}}" upp="{{$row->UsuarioPppoe}}" st="{{$row->SenalTeorica}}" sf="{{$row->SenalFinal}}"
-                                                pe="{{$row->PosibleEstacion}}" ef="{{$row->EstacionFinal}}" est="{{$row->EstatusServicio}}" com="{{$row->Comentario}}" asig="{{$row->IdUsuarioAsignado}}" lin="{{@$row->trafico_generado->LineaTelefonica}}" pto="{{@$row->puerto_publico->PuertoTCPUDP}}" ipf="{{@$row->ip_fija->DireccionIPFija}}"
+                                                pe="{{$row->PosibleEstacion}}" ef="{{$row->EstacionFinal}}" est="{{$row->EstatusServicio}}" com="{{$row->Comentario}}" asig="{{$row->IdUsuarioAsignado}}" lin="{{@$row->trafico_generado->LineaTelefonica}}" pto="{{@$row->puerto_publico->PuertoTCPUDP}}" ipf="{{@$row->ip_fija->DireccionIPFija}}" link="{{@$row->UrlGraficos}}" 
+
                                                 ></a>
                                             <span><bold> | </bold></span>                                            
 
@@ -289,6 +290,7 @@
             var arr_values = ['serv','fi','ip','ppt','upp','st','sf','pe','ef','est','com','asig','lin','pto','ipf']
 
             $('#modalTarea').modal('show');
+            $('#UrlGraficos').val($(this).attr('link'));
             $('.Codigo').html("Código servicio: " + $(this).attr('cod') + "<br> Cliente: " + $(this).attr('cli')+ "<br> Servicio: " + $(this).attr('tipo') );
             for (var i = 0; i < 15; i++) {
                 if (( i == 2 ) && ($(this).attr(arr_values[i]) == "" )) {
@@ -325,6 +327,7 @@
                 UsuarioPppoe: $('#UsuarioPppoe').val(),
                 SenalFinal: $('#SenalFinal').val(),
                 EstacionFinal: $('#EstacionFinal').val(),
+                UrlGraficos: $('#UrlGraficos').val(),
                 EstatusServicio: $('#Estatus').val(),
                 Comentario:  $('#Comentario').val(),
                 puerto: $('#puerto').val(),     //3

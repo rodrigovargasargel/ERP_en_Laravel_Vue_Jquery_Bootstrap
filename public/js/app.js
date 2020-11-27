@@ -2456,6 +2456,331 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/ModalServicio.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/ModalServicio.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      item: {
+        comentarios: {}
+      },
+      nuevo_comentario: '',
+      index: null,
+      modo_edicion: null,
+      progreso: false,
+      usuarios: [],
+      comentarios: [],
+      destinatarios: [],
+      image_src: '/img/av1.png'
+    };
+  },
+  beforeDestroy: function beforeDestroy() {
+    Event.$off('mostrar_servicios');
+  },
+  mounted: function mounted() {
+    var _this = this;
+
+    this.$parent.$on('mostrar_servicios',
+    /*#__PURE__*/
+    function () {
+      var _ref = _asyncToGenerator(
+      /*#__PURE__*/
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee(item, index, modo_edicion, usuarios) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                _this.comentarios = [];
+                _this.item = item;
+                _this.index = index;
+                _this.modo_edicion = modo_edicion;
+                _this.usuarios = usuarios;
+                _context.next = 7;
+                return _this.cargarServicios();
+
+              case 7:
+                $('#modalServicio').modal('show');
+                $('#panel_servicios').animate({
+                  scrollTop: 100000 + $('#panel_servicios').height()
+                }); // $('#panel_servicios').animate({scrollBottom: 100000 + $('#panel_servicios').height()});
+
+              case 9:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }));
+
+      return function (_x, _x2, _x3, _x4) {
+        return _ref.apply(this, arguments);
+      };
+    }());
+  },
+  methods: {
+    cargarServicios: function () {
+      var _cargarServicios = _asyncToGenerator(
+      /*#__PURE__*/
+      _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var _this2 = this;
+
+        var url, tipoServ;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                this.progreso = true;
+                url = "/servicios/".concat(this.item.servicios.Id);
+                tipoServ = "".concat(this.item.servicios.IdServicio);
+                this.axios.get(url).then(function (res) {
+                  console.log(res.data);
+                  console.log('pagos: ' + res.data.Ultima2);
+                  Object.keys(res.data).forEach(function (key) {
+                    return $('.' + key).html(res.data[key]);
+                  });
+
+                  if (res.data.Ultima2 === null) //si tiene pagada su factura
+                    {
+                      var pago = "<span class='text-danger'>No</span>";
+                      $('.dtepagado').html(pago);
+                    } else {
+                    var pago = "<span class='text-info'>Pagado el " + res.data.Ultima2["FechaPago"] + "</span>";
+                    $('.dtepagado').html(pago);
+                  }
+
+                  if (res.data.Ultima === null) {
+                    // si tiene factura
+                    $('.ultimodte').html('No Tiene');
+                    $('.fechaultimodte').html("No Tiene");
+                  } else {
+                    $('.ultimodte').html('<a style="color:black" href="' + res.data.Ultima["UrlPdfBsale"] + '" target="_blank"><i  class="fa fa-file-pdf-o" style="color:black"></i>  ' + res.data.Ultima["NumeroDocumento"] + '</a>');
+                    $('.fechaultimodte').html(res.data.Ultima["FechaFacturacion"]);
+                  }
+
+                  $('.rvNombreCliente').html(res.data.cliente_nombre);
+                  $('.tipos').hide();
+                  $('.serv-' + tipoServ).show();
+                  _this2.progreso = false;
+                  $('#panel_servicios').animate({
+                    scrollTop: 100000 + $('#panel_servicios').height()
+                  });
+                })["catch"](function (error) {
+                  console.log('error', error);
+                  _this2.progreso = false;
+                });
+
+              case 4:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, this);
+      }));
+
+      function cargarServicios() {
+        return _cargarServicios.apply(this, arguments);
+      }
+
+      return cargarServicios;
+    }()
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Modal_Factibilidad.vue?vue&type=script&lang=js&":
 /*!*****************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/Modal_Factibilidad.vue?vue&type=script&lang=js& ***!
@@ -2723,6 +3048,21 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -3266,7 +3606,7 @@ var buscar = function buscar(items, term) {
         ocultable: false
       }, {
         titulo: 'Cod. Servicio',
-        tipo: 'no_modificable',
+        tipo: 'codigo_servicio',
         path: 'codigo_servicio',
         input: 'texto',
         key: 'codigo_servicio',
@@ -3670,6 +4010,10 @@ var buscar = function buscar(items, term) {
     abrirComentarios: function abrirComentarios(item, index, modo_edicion) {
       console.log('abrir_comentarios');
       this.$emit('mostrar_comentarios', item, index, modo_edicion, this.usuarios);
+    },
+    abrirServicios: function abrirServicios(item, index, modo_edicion) {
+      console.log('abrir_servicios');
+      this.$emit('mostrar_servicios', item, index, modo_edicion, this.usuarios);
     },
     abrirModalFactibilidad: function abrirModalFactibilidad() {
       this.$emit('nueva_factibilidad');
@@ -8965,6 +9309,25 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 // module
 exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* .md-overlay{\n    z-index: 7;\n}\n.md-dialog{\n    width:800px;\n} */\n.nuevo_comentario{\n    width: 100%;\n    border: 1px solid #F5F5F5;\n    padding: 0.5em;\n}\n.panel_comentarios{\n    width: 100%; \n    height: 380px;\n    overflow: auto;\n    /* overflow-y: scroll; */\n    padding-left:1em;\n    padding-right:1em;\n    border: 1px solid #F5F5F5;\n}\n.center{\n    text-align: center;\n}\n.modal-dialog{\n    width:80%;\n}\n.input-container { /* IE10 */\n  display: flex;\n  width: 100%;\n  /* margin-bottom: 15px; */\n}\n.icon {\n  padding: 10px;\n  background: #4CAF50;\n  color: white;\n  min-width: 50px;\n  text-align: center;\n}\n.input-field {\n  width: 100%;\n  padding: 10px;\n  outline: none;\n}\n.padding-4{\n    padding: 4px 4px;\n}\n/* .btn{\n        padding: 4px 4px;\n} */\n.btn:hover{\n  background: #3e8141;\n  color: white;\n}\n.btn-blue{\n    background: #0277BD;\n    color: white;\n}\n.btn-blue:hover{\n    background: #01579B;\n    color: white;\n}\n.highlight{\n    font-weight: 900;\n    color: tomato;\n}\n.chip-verde{\nbackground-color: #41b883 !important;\ncolor: #fff !important;\n}\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/ModalServicio.vue?vue&type=style&index=1&lang=css&":
+/*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/ModalServicio.vue?vue&type=style&index=1&lang=css& ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* .md-overlay{\n    z-index: 7;\n}\n.md-dialog{\n    width:800px;\n} */\n.nuevo_comentario{\n    width: 100%;\n    border: 1px solid #F5F5F5;\n    padding: 0.5em;\n}\n.panel_servicios{\n    width: 100%; \n    height: 380px;\n    overflow: auto;\n    /* overflow-y: scroll; */\n    padding-left:1em;\n    padding-right:1em;\n    border: 1px solid #F5F5F5;\n}\n.center{\n    text-align: center;\n}\n.modal-dialog{\n    width:90%;\n}\n.input-container { /* IE10 */\n  display: flex;\n  width: 100%;\n  /* margin-bottom: 15px; */\n}\n.icon {\n  padding: 10px;\n  background: #4CAF50;\n  color: white;\n  min-width: 50px;\n  text-align: center;\n}\n.input-field {\n  width: 100%;\n  padding: 10px;\n  outline: none;\n}\n.padding-4{\n    padding: 4px 4px;\n}\n/* .btn{\n        padding: 4px 4px;\n} */\n.btn:hover{\n  background: #3e8141;\n  color: white;\n}\n.btn-blue{\n    background: #0277BD;\n    color: white;\n}\n.btn-blue:hover{\n    background: #01579B;\n    color: white;\n}\n.highlight{\n    font-weight: 900;\n    color: tomato;\n}\n.chip-verde{\nbackground-color: #41b883 !important;\ncolor: #fff !important;\n}\n", ""]);
 
 // exports
 
@@ -63297,6 +63660,36 @@ if(false) {}
 
 /***/ }),
 
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/ModalServicio.vue?vue&type=style&index=1&lang=css&":
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/ModalServicio.vue?vue&type=style&index=1&lang=css& ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../node_modules/css-loader??ref--6-1!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/src??ref--6-2!../../../node_modules/vue-loader/lib??vue-loader-options!./ModalServicio.vue?vue&type=style&index=1&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/ModalServicio.vue?vue&type=style&index=1&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
 /***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Modal_Factibilidad.vue?vue&type=style&index=0&lang=css&":
 /*!****************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/Modal_Factibilidad.vue?vue&type=style&index=0&lang=css& ***!
@@ -78306,6 +78699,570 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/ModalServicio.vue?vue&type=template&id=e7aaf670&":
+/*!****************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/ModalServicio.vue?vue&type=template&id=e7aaf670& ***!
+  \****************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _vm._m(0)
+}
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", [
+      _c(
+        "div",
+        {
+          staticClass: "modal fade",
+          attrs: {
+            role: "dialog",
+            id: "modalServicio",
+            tabindex: "-1",
+            "aria-labelledby": "myLargeModalLabel",
+            "aria-hidden": "true"
+          }
+        },
+        [
+          _c(
+            "div",
+            {
+              staticClass: "modal-dialog modal-lg",
+              attrs: { role: "document" }
+            },
+            [
+              _c(
+                "div",
+                {
+                  staticClass: "modal-content",
+                  staticStyle: { width: "100%" }
+                },
+                [
+                  _c("div", { staticClass: "modal-header" }, [
+                    _c("div", { staticClass: "col-md-10" }, [
+                      _c(
+                        "h4",
+                        { staticClass: "modal-title", attrs: { id: "titulo" } },
+                        [_vm._v("Información del Servicio")]
+                      )
+                    ]),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "col-md-2" }, [
+                      _c(
+                        "button",
+                        {
+                          staticClass: "btn btn-blue",
+                          attrs: { type: "button", "data-dismiss": "modal" }
+                        },
+                        [_vm._v("Cerrar")]
+                      )
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "modal-body" }, [
+                    _c("div", { staticClass: "row" }, [
+                      _c("div", { staticClass: "panel" }, [
+                        _c(
+                          "div",
+                          { staticClass: "callout callout-primary col-md-5" },
+                          [
+                            _c("h4", { staticClass: "text-center" }, [
+                              _vm._v("Información Comercial")
+                            ]),
+                            _vm._v(" "),
+                            _c(
+                              "table",
+                              {
+                                staticClass: "view-show table",
+                                attrs: { width: "100%" }
+                              },
+                              [
+                                _c("tbody", [
+                                  _c("tr", [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" RUT :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "Rut" })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("tr", [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Nombre :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "rvNombreCliente" })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("tr", [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Direccion :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "Direccion" })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("tr", [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Contacto Cliente:  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "Contacto" })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("tr", [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Fono Contacto :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "Fono" })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("hr"),
+                                  _vm._v(" "),
+                                  _c("tr", [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Tipo de Servicio :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", {
+                                      staticClass: "IdServicio",
+                                      attrs: { width: "58%" }
+                                    })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c(
+                                    "tr",
+                                    { staticClass: "tipos serv-1 serv-2" },
+                                    [
+                                      _c(
+                                        "td",
+                                        { staticClass: "text-right odd" },
+                                        [_vm._v(" Plan :  ")]
+                                      ),
+                                      _vm._v(" "),
+                                      _c("td", { staticClass: "plancitoh" })
+                                    ]
+                                  ),
+                                  _vm._v(" "),
+                                  _c("tr", [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Valor:  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "Valor" })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("tr", [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Estado Servicio :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", {
+                                      staticClass: "EstatusServicio",
+                                      attrs: { width: "58%" }
+                                    })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("hr"),
+                                  _vm._v(" "),
+                                  _c("tr", [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Tipo de Cobro :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", {
+                                      staticClass: "TipoFactura",
+                                      attrs: { width: "58%" }
+                                    })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("tr", [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Último DTE :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", {
+                                      staticClass: "ultimodte",
+                                      attrs: { width: "58%" }
+                                    })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("tr", [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Fecha Último DTE :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", {
+                                      staticClass: "fechaultimodte",
+                                      attrs: { width: "58%" }
+                                    })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("tr", [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" DTE Pagado :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", {
+                                      staticClass: "dtepagado",
+                                      attrs: { width: "58%" }
+                                    })
+                                  ])
+                                ])
+                              ]
+                            )
+                          ]
+                        ),
+                        _vm._v(" "),
+                        _c(
+                          "div",
+                          { staticClass: "callout callout-success col-md-6" },
+                          [
+                            _c("h4", { staticClass: "text-center" }, [
+                              _vm._v("Información Técnica")
+                            ]),
+                            _vm._v(" "),
+                            _c("table", { staticClass: "view-show table" }, [
+                              _c("tbody", [
+                                _c(
+                                  "tr",
+                                  { staticClass: "tipos serv-1 serv-2" },
+                                  [
+                                    _c(
+                                      "td",
+                                      {
+                                        staticClass: "text-right odd",
+                                        attrs: { width: "42%" }
+                                      },
+                                      [_vm._v(" Tecnico Asignado :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", {
+                                      staticClass: "TecnicoAsignado",
+                                      attrs: { width: "58%" }
+                                    })
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "tr",
+                                  { staticClass: "tipos serv-1 serv-2" },
+                                  [
+                                    _c(
+                                      "td",
+                                      {
+                                        staticClass: "text-right odd",
+                                        attrs: { width: "42%" }
+                                      },
+                                      [_vm._v(" Alias de Conexión :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", {
+                                      staticClass: "Conexion",
+                                      attrs: { width: "58%" }
+                                    })
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c("tr", { staticClass: "tipos serv-6" }, [
+                                  _c(
+                                    "td",
+                                    {
+                                      staticClass: "text-right odd",
+                                      attrs: { width: "42%" }
+                                    },
+                                    [_vm._v(" Linea Telefónica :  ")]
+                                  ),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    staticClass: "tipo_moneda",
+                                    attrs: { width: "58%" }
+                                  })
+                                ]),
+                                _vm._v(" "),
+                                _c("tr", { staticClass: "tipos serv-7" }, [
+                                  _c(
+                                    "td",
+                                    {
+                                      staticClass: "text-right odd",
+                                      attrs: { width: "42%" }
+                                    },
+                                    [_vm._v(" Nombre Servicio :  ")]
+                                  ),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    staticClass: "NombreServicioExtra",
+                                    attrs: { width: "58%" }
+                                  })
+                                ]),
+                                _vm._v(" "),
+                                _c("tr", { staticClass: "tipos serv-4" }, [
+                                  _c(
+                                    "td",
+                                    {
+                                      staticClass: "text-right odd",
+                                      attrs: { width: "42%" }
+                                    },
+                                    [_vm._v(" Dirección IP Fija :  ")]
+                                  ),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    staticClass: "tipo_moneda",
+                                    attrs: { width: "58%" }
+                                  })
+                                ]),
+                                _vm._v(" "),
+                                _c("tr", { staticClass: "tipos serv-3" }, [
+                                  _c(
+                                    "td",
+                                    {
+                                      staticClass: "text-right odd",
+                                      attrs: { width: "42%" }
+                                    },
+                                    [_vm._v(" Puerto TCP/UDP :  ")]
+                                  ),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    staticClass: "tipo_moneda",
+                                    attrs: { width: "58%" }
+                                  })
+                                ]),
+                                _vm._v(" "),
+                                _c(
+                                  "tr",
+                                  { staticClass: "tipos serv-1 serv-2" },
+                                  [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Equipamiento :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "Equipamiento" })
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "tr",
+                                  { staticClass: "tipos serv-1 serv-2" },
+                                  [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Dirección (de la antena) :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "Direccion" })
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "tr",
+                                  { staticClass: "tipos serv-1 serv-2" },
+                                  [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Referencia :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "Referencia" })
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "tr",
+                                  { staticClass: "tipos serv-1 serv-2" },
+                                  [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Coordenadas :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "Latitud" })
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "tr",
+                                  { staticClass: "tipos serv-1 serv-2" },
+                                  [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v("Estacion Teórica :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "PosibleEstacion" })
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "tr",
+                                  { staticClass: "tipos serv-1 serv-2" },
+                                  [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Usuario PPPoE Teórico :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", {
+                                      staticClass: "UsuarioPppoeTeorico"
+                                    })
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c("tr", [
+                                  _c("td", { staticClass: "text-right odd " }, [
+                                    _vm._v(" Fecha Comprometida :  ")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    staticClass: "FechaComprometidaInstalacion"
+                                  })
+                                ]),
+                                _vm._v(" "),
+                                _c("tr", [
+                                  _c("td", { staticClass: "text-right odd" }, [
+                                    _vm._v(" Fecha Instalacion :  ")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", { staticClass: "FechaInstalacion" })
+                                ]),
+                                _vm._v(" "),
+                                _c(
+                                  "tr",
+                                  { staticClass: "tipos serv-1 serv-2" },
+                                  [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Estacion Final :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "EstacionFinal" })
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "tr",
+                                  { staticClass: "tipos serv-1 serv-2" },
+                                  [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Usuario PPPoE Final :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "UsuarioPppoe" })
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "tr",
+                                  { staticClass: "tipos serv-1 serv-2" },
+                                  [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Señal Final :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "SenalFinal" })
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "tr",
+                                  { staticClass: "tipos serv-1 serv-2" },
+                                  [
+                                    _c(
+                                      "td",
+                                      { staticClass: "text-right odd" },
+                                      [_vm._v(" Link Gráficos :  ")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "UrlGraficos" })
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c("tr", [
+                                  _c(
+                                    "td",
+                                    {
+                                      staticClass: "text-right odd",
+                                      attrs: { width: "42%" }
+                                    },
+                                    [_vm._v(" Descripción :  ")]
+                                  ),
+                                  _vm._v(" "),
+                                  _c("td", {
+                                    staticClass: "Descripcion",
+                                    attrs: { width: "58%" }
+                                  })
+                                ])
+                              ])
+                            ])
+                          ]
+                        )
+                      ])
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "modal-footer" })
+                ]
+              )
+            ]
+          )
+        ]
+      )
+    ])
+  }
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Modal_Factibilidad.vue?vue&type=template&id=e274f5fa&":
 /*!*********************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/Modal_Factibilidad.vue?vue&type=template&id=e274f5fa& ***!
@@ -79009,6 +79966,78 @@ var render = function() {
                                             ])
                                           : _vm._e(),
                                         _vm._v(" "),
+                                        cabecera.tipo == "codigo_servicio"
+                                          ? _c(
+                                              "md-button",
+                                              { staticClass: "md-icon-button" },
+                                              [
+                                                item.codigo_servicio == " "
+                                                  ? _c("span", [
+                                                      _c(
+                                                        "a",
+                                                        {
+                                                          attrs: {
+                                                            href:
+                                                              "servicios/create/" +
+                                                              item.id
+                                                          }
+                                                        },
+                                                        [
+                                                          _c("i", {
+                                                            staticClass:
+                                                              "iconorojo glyphicon glyphicon-share"
+                                                          })
+                                                        ]
+                                                      )
+                                                    ])
+                                                  : _vm._e(),
+                                                _vm._v(" "),
+                                                item.codigo_servicio != " "
+                                                  ? _c("span", [
+                                                      item.codigo_servicio !=
+                                                      "-"
+                                                        ? _c(
+                                                            "span",
+                                                            [
+                                                              _c(
+                                                                "md-button",
+                                                                {
+                                                                  staticClass:
+                                                                    "md-icon-button",
+                                                                  on: {
+                                                                    click: function(
+                                                                      $event
+                                                                    ) {
+                                                                      return _vm.abrirServicios(
+                                                                        item,
+                                                                        index,
+                                                                        true
+                                                                      )
+                                                                    }
+                                                                  }
+                                                                },
+                                                                [
+                                                                  _c(
+                                                                    "md-icon",
+                                                                    [
+                                                                      _vm._v(
+                                                                        "remove_red_eye"
+                                                                      )
+                                                                    ]
+                                                                  )
+                                                                ],
+                                                                1
+                                                              )
+                                                            ],
+                                                            1
+                                                          )
+                                                        : _vm._e()
+                                                    ])
+                                                  : _vm._e()
+                                              ]
+                                            )
+                                          : _vm._e(),
+                                        _vm._v(" "),
                                         cabecera.tipo == "editar"
                                           ? _c("md-switch", {
                                               staticClass: "md-primary",
@@ -79275,6 +80304,14 @@ var render = function() {
             ])
           ])
         : _vm._e(),
+      _vm._v(" "),
+      _c("modal-servicio", {
+        on: {
+          actualizar_item: function($event) {
+            return _vm.actualizar_item($event)
+          }
+        }
+      }),
       _vm._v(" "),
       _c("modal-comentario", {
         on: {
@@ -129147,6 +130184,7 @@ Vue.use(vue_sweetalert2__WEBPACK_IMPORTED_MODULE_6__["default"]);
 
 Vue.component('example-component', __webpack_require__(/*! ./components/ExampleComponent.vue */ "./resources/js/components/ExampleComponent.vue")["default"]);
 Vue.component('modal-comentario', __webpack_require__(/*! ./components/ModalComentario.vue */ "./resources/js/components/ModalComentario.vue")["default"]);
+Vue.component('modal-servicio', __webpack_require__(/*! ./components/ModalServicio.vue */ "./resources/js/components/ModalServicio.vue")["default"]);
 Vue.component('modal-factibilidad', __webpack_require__(/*! ./components/Modal_Factibilidad.vue */ "./resources/js/components/Modal_Factibilidad.vue")["default"]);
 Vue.component('calendario', __webpack_require__(/*! ./vistas/calendario.vue */ "./resources/js/vistas/calendario.vue")["default"]);
 /**
@@ -129465,6 +130503,95 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ModalComentario_vue_vue_type_template_id_91f5a05a___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ModalComentario_vue_vue_type_template_id_91f5a05a___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/components/ModalServicio.vue":
+/*!***************************************************!*\
+  !*** ./resources/js/components/ModalServicio.vue ***!
+  \***************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _ModalServicio_vue_vue_type_template_id_e7aaf670___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ModalServicio.vue?vue&type=template&id=e7aaf670& */ "./resources/js/components/ModalServicio.vue?vue&type=template&id=e7aaf670&");
+/* harmony import */ var _ModalServicio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ModalServicio.vue?vue&type=script&lang=js& */ "./resources/js/components/ModalServicio.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var vue_multiselect_dist_vue_multiselect_min_css_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vue-multiselect/dist/vue-multiselect.min.css?vue&type=style&index=0&lang=css& */ "./node_modules/vue-multiselect/dist/vue-multiselect.min.css?vue&type=style&index=0&lang=css&");
+/* harmony import */ var _ModalServicio_vue_vue_type_style_index_1_lang_css___WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ModalServicio.vue?vue&type=style&index=1&lang=css& */ "./resources/js/components/ModalServicio.vue?vue&type=style&index=1&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_4__["default"])(
+  _ModalServicio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _ModalServicio_vue_vue_type_template_id_e7aaf670___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _ModalServicio_vue_vue_type_template_id_e7aaf670___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/ModalServicio.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/ModalServicio.vue?vue&type=script&lang=js&":
+/*!****************************************************************************!*\
+  !*** ./resources/js/components/ModalServicio.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ModalServicio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./ModalServicio.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/ModalServicio.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ModalServicio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/ModalServicio.vue?vue&type=style&index=1&lang=css&":
+/*!************************************************************************************!*\
+  !*** ./resources/js/components/ModalServicio.vue?vue&type=style&index=1&lang=css& ***!
+  \************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ModalServicio_vue_vue_type_style_index_1_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader!../../../node_modules/css-loader??ref--6-1!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/src??ref--6-2!../../../node_modules/vue-loader/lib??vue-loader-options!./ModalServicio.vue?vue&type=style&index=1&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/ModalServicio.vue?vue&type=style&index=1&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ModalServicio_vue_vue_type_style_index_1_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ModalServicio_vue_vue_type_style_index_1_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ModalServicio_vue_vue_type_style_index_1_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ModalServicio_vue_vue_type_style_index_1_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ModalServicio_vue_vue_type_style_index_1_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ "./resources/js/components/ModalServicio.vue?vue&type=template&id=e7aaf670&":
+/*!**********************************************************************************!*\
+  !*** ./resources/js/components/ModalServicio.vue?vue&type=template&id=e7aaf670& ***!
+  \**********************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ModalServicio_vue_vue_type_template_id_e7aaf670___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./ModalServicio.vue?vue&type=template&id=e7aaf670& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/ModalServicio.vue?vue&type=template&id=e7aaf670&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ModalServicio_vue_vue_type_template_id_e7aaf670___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ModalServicio_vue_vue_type_template_id_e7aaf670___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

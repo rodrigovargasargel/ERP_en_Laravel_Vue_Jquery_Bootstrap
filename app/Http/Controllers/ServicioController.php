@@ -121,11 +121,12 @@ class ServicioController extends Controller
             $servicio->tipo_moneda = @$servicio->trafico_generado->LineaTelefonica;
         }
         $servicio->IdServicio = @$servicio->tipo_servicios->servicio;
-        
+        $servicio->cliente_nombre = @$servicio->clientes->nombre;
+
         return \Response::json($servicio);
     }
 
-    public function create(){
+    public function create(Request $request){
         $ufi = new Uf;
         $uf = $ufi->getValue();
 
@@ -149,7 +150,7 @@ class ServicioController extends Controller
 
         //factibilidades
         $facts = Servicio::where('contacto_factibilidades_id', '!=', null)->select('contacto_factibilidades_id')->distinct('contacto_factibilidades_id')->get()->toArray();
-        $esta2 = array(2,3);
+        $esta2 = array(1,3);
         $factibilidades = Contacto_Factibilidad::select('id','rut','dv','nombre','email','ubicacion','telefono','latitud','longitud', \DB::raw('(SELECT nombre FROM mantenedor_site WHERE id = mantenedor_site_id) AS torre'),'created_at')->whereIn('estados_id', $esta2)->whereNotIn('id', $facts)->get();
 
         //para modal clientes
@@ -159,9 +160,12 @@ class ServicioController extends Controller
         $giros = Giro::orderBy('nombre')->get();
         $regiones = Region::orderBy('nombre')->get(); 
         $tipo_contactos = MantenedorTipoContacto::orderBy('nombre')->get();
+        $factibilidad = new Contacto_Factibilidad;
 
-
-        return view('servicios.create', ['select_clientes'=>$select_clientes, 'grupos'=>$grupos, 'estados'=>$estados, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones, 'pendientes'=>$pendientes, 'tecnicos'=>$tecnicos, 'usuarios'=>$usuarios, 'factibilidades'=>$factibilidades, 'uf' => $uf, 
+        if (isset($request->factibilidad)) {
+            $factibilidad = Contacto_Factibilidad::find($request->factibilidad);
+        }
+        return view('servicios.create', ['select_clientes'=>$select_clientes, 'grupos'=>$grupos, 'estados'=>$estados, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones, 'pendientes'=>$pendientes, 'tecnicos'=>$tecnicos, 'usuarios'=>$usuarios, 'factibilidad' => $factibilidad, 'factibilidades'=>$factibilidades, 'uf' => $uf, 
             'tipos_cliente'=>$tipos_cliente, 'tipos_pago'=>$tipos_pago, 'clase_cliente'=>$clase_cliente, 'giros'=>$giros, 'regiones'=>$regiones, 'tipo_contactos'=>$tipo_contactos]);
     }
 

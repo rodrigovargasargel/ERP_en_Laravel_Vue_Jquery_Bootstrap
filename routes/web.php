@@ -37,7 +37,9 @@ Route::group(['middleware' => ['auth']], function () {
             'correos'       => 'MotivoCorreoController',
             'ots'           => 'TicketOtController'
         ]);
-        
+
+        Route::get('servicios/create/{factibilidad?}','ServicioController@create')->name('servicios.createf');
+
         Route::get('/ots_tickets', 'TicketOtController@tickets')->name('ots.tickets');
         Route::get('/ots/crear/{ticket}', 'TicketOtController@create_from_ticket')->name('ots.crear');
         Route::get('/ots/trabajos/{id}', 'TicketOtController@trabajos')->name('ots.trabajos');
@@ -266,6 +268,7 @@ Route::group(['middleware' => ['auth']], function () {
        Route::get('/torres','mantenedor_siteController@index')->name('/torres');
        Route::get('/contacto_factibilidades/{id}/comentarios','Contacto_FactibilidadController@comentarios');
        Route::get('/contacto_factibilidades/excel/{desde}/{hasta}','Contacto_FactibilidadController@excel');
+       Route::get('/contacto_factibilidades/{codigo}/servicios','Contacto_FactibilidadController@servicios');
        /**=========== Rutas Fermin ============ */
 
 
