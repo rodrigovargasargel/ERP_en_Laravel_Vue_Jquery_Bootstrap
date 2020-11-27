@@ -526,6 +526,7 @@ class facturaController extends Controller
             $NumeroDocumento = $FacturaBsale['number'];
             // $expirationDate = date('Y-m-d', $FacturaBsale['expirationDate']);
             $expirationDate = gmdate("Y-m-d", $FacturaBsale['expirationDate']);
+            //dd($FacturaBsale);
             if ($modo==1){
                 //  Insertar Factura
                 $sql=new factura();
@@ -606,6 +607,7 @@ class facturaController extends Controller
             $response_array['status'] = 0;
             $success=false;
             $urlPdf="";
+            $NumeroDocumento=0;
         }
 
         return response()
@@ -893,7 +895,7 @@ class facturaController extends Controller
 
         //Esto es sólo para poder visualizar lo que se está retornando
         $FacturaBsale = json_decode($response, true);
-
+       // dd($FacturaBsale);
         $UrlPdf = isset($FacturaBsale['urlPublicViewOriginal']) ? trim($FacturaBsale['urlPublicViewOriginal']) : "";
         if($UrlPdf){
             $FacturaBsale['status'] = 1;
