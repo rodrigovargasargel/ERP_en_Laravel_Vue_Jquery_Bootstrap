@@ -186,6 +186,14 @@ class Contacto_FactibilidadController extends Controller
         ], 200);
     }
 
+    /**devuelve el servicio de un contacto factibilidad */
+    public function servicios($codigo){
+        $comentarios = Servicio::with(['clientes'])->where('Codigo',$codigo)->get();
+        return response()->json([
+            'data'=>$comentarios->toArray()
+        ], 200);
+    }
+
     /**genera exportacion a excel */
     public function excel($desde,$hasta){
         $url = FactibilidadExcel::Generar($desde,$hasta);

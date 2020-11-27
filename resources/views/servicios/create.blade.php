@@ -305,6 +305,13 @@
 								            @endforeach
 								        </select>
 								    </div>
+
+								    <div class="col-md-12 form-group">
+		                                <div class="form-group">
+		                                    <label class="control-label" for="UrlGraficos">Link Gráficos</label>
+		                                    <input id="UrlGraficos" name="UrlGraficos" type="text" placeholder="Link para ver los gráficos" value="{{ old('UrlGraficos') }}" class="form-control input-sm" validate="not_null" data-nombre="Link Gráficos">
+		                                </div>
+		                            </div>
 									<br>
 									<button type="submit" class="btn btn-primary guardarServ">Guardar</button>
 									
@@ -457,27 +464,7 @@
 	<script src="{!! asset('js/swalExtend.js') !!}"></script>
 <script type="text/javascript">
 
-	$(document).ready(function() {
-        var id_serv = $('#TipoServicio').attr('id-serv');
-        const city = "{{ old('ciudad') }}";
-
-        if ((id_serv !== null) && (id_serv > 0)) {
-        	$('#Rut').trigger('change');
-        	$('#TipoServicio').trigger('change');
-        }
-
-	    if ((city != null) && (city != "")) {
-	    	$('#region').trigger("change");
-	    	setTimeout('changeCity('+city+')', 2000);
-    	}
-    	if ($('option:selected', $('#factibilidad')).attr('rut') != null ) {
-    		setTimeout($('#factibilidad').trigger("change"), 2000);
-    		console.log("hay rut");
-    	} else {
-    		console.log("no hay rut");
-    	}
-
-    });
+	
 
 	//ver los contactos del cliente
     $(document).on('change', '#factibilidad', function() {
@@ -537,6 +524,32 @@
 	    $('#PosibleEstacion').trigger('change');
     });
 
+    function triggerFacti(){
+    	$('#factibilidad').trigger('change');
+    }
+
+    $(document).ready(function() {
+        var id_serv = $('#TipoServicio').attr('id-serv');
+        const city = "{{ old('ciudad') }}";
+
+        if ((id_serv !== null) && (id_serv > 0)) {
+        	$('#Rut').trigger('change');
+        	$('#TipoServicio').trigger('change');
+        }
+
+	    if ((city != null) && (city != "")) {
+	    	$('#region').trigger("change");
+	    	setTimeout('changeCity('+city+')', 3000);
+    	}
+    	if ($('option:selected', $('#factibilidad')).attr('rut') != null ) {
+    		setTimeout(triggerFacti(), 3000);
+    		console.log("hay rut");
+    	} else {
+    		console.log("no hay rut");
+    	}
+
+    });
+
 
 	//ver los contactos del cliente
     $(document).on('change', '#Rut', function() {
@@ -574,11 +587,14 @@
 	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 	    });
 
-	    $('#getTipoDoc').val(tipo);
+	    if (tipo){ $('#getTipoDoc').val(tipo); }
         setTimeout(() => { $('#getTipoDoc').selectpicker('refresh'); }, 1000);
         $("#servicio_rut_dv").val(rut);
         $("#servicio_nombre_cliente").val(nombre);
-        $('#TipoFactura').load( "{{ url('/tipo_factura/select') }}/"+tipo , function(data) { $('#TipoFactura').selectpicker('refresh'); });
+        if (tipo){
+			$('#TipoFactura').load( "{{ url('/tipo_factura/select') }}/"+tipo , function(data) { $('#TipoFactura').selectpicker('refresh'); });
+        }
+        
     });
 
 
@@ -912,11 +928,11 @@
                         	$('#direccion').val(resp.cliente.direccion);
                         	$('#Giro option[value="'+resp.cliente.giro+'"]').prop('selected', true);
                         	$('#region option[value="'+resp.cliente.region+'"]').prop('selected', true);
-                        	$('#region').trigger("change");
+                        	$('#region').trigger('change');
 	    					setTimeout(function(){ $('#ciudad option[value="'+resp.cliente.ciudad+'"]').prop('selected', true); }, 2000);	    					
                             $('#modalCreaClientes').modal('show');
                         } else {
-                            $('#insertCliente').trigger("reset");
+                            $('#insertCliente').trigger('reset');
                         }
                     });
                 } else {
@@ -929,8 +945,9 @@
     $('#insertCliente').on('submit',function(e) {
         e.preventDefault(e);
         var dis = this;
-        var rut = dis.rut_c;
-         console.log( rut );
+        var rut = $("#rut_c").val();
+        var name = $("#r_social").val();
+         console.log( rut  + " razon: " + name);
         console.log(dis);
         $.ajax({
 
@@ -944,10 +961,14 @@
             //dataType: 'json',
             success: function (data) {
                 console.log(data);
-                $('#insertCliente').trigger("reset");
+                $('#insertCliente').trigger('reset');
                 $('#modalCreaClientes').modal('hide');
-                loadClientes();
-                setTimeout(function(){ $('#Rut option[value="'+rut+'"]').prop('selected', true); $('#Rut').trigger('change');}, 2000);
+
+                $('#Rut').append($('<option>', {
+				    value: rut,   text: rut + " - " + name
+				}));
+                $('#Rut option[value="'+rut+'"]').prop('selected', true); 
+                $('#Rut').trigger('change');
     			
                 swal("OK", "Cliente Guardado", "success");
             },

@@ -261,6 +261,7 @@ Route::group(['middleware' => ['auth']], function () {
        Route::get('/torres','mantenedor_siteController@index')->name('/torres');
        Route::get('/contacto_factibilidades/{id}/comentarios','Contacto_FactibilidadController@comentarios');
        Route::get('/contacto_factibilidades/excel/{desde}/{hasta}','Contacto_FactibilidadController@excel');
+       Route::get('/contacto_factibilidades/{codigo}/servicios','Contacto_FactibilidadController@servicios');
        /**=========== Rutas Fermin ============ */
 
 

@@ -66,7 +66,7 @@
 			<div class="col-xs-7 col-sm-3 col-md-3">
 				<strong> * Fecha Visita:</strong>
 				<div class="form-group ">
-					<input type="date" name="fecha_visita" class="form-control" value="{{ $ticket->fecha_visita }}">
+					<input type="date" name="fecha_visita" class="form-control" value="{{ (old('fecha_visita') != null) ? old('fecha_visita') : $ticket->fecha_visita }}">
 				</div>
 			</div>
 			<div class="col-xs-5 col-sm-3 col-md-3">
@@ -89,7 +89,13 @@
 				<strong> * Técnico:</strong>
 				<select name="tecnico" class="form-control usuario_id">
 	                @foreach($tecnicos as $fila )
-	                    <option value="{{$fila->id}}" {{ (collect(old('tecnico'))->contains($fila->id)) ? 'selected' : '' }}> {{ $fila->nombre }} </option>
+	                    <option value="{{$fila->id}}"
+	                    	@if (collect(old('tecnico'))->contains($fila->id))
+	                    		selected
+	                    	@else
+	                    		{{ ($ticket->tecnico_id == $fila->id ) ? 'selected' : '' }} 
+	                    	@endif
+	                    > {{ $fila->nombre }} </option>
 	                @endforeach
 	            </select>
 			</div>
@@ -98,7 +104,7 @@
 			<div class="col-xs-6 col-sm-3 col-md-2">
 				<strong> Latitud:</strong>
 				<div class="form-group ">
-					<input type="text" name="latitud" id="latitud" class="form-control coordenaditas" value="{{ $ticket->latitud }}">
+					<input type="text" name="latitud" id="latitud" class="form-control coordenaditas" value="{{ (old('latitud') != null) ? old('latitud') : $ticket->latitud }}">
 					<input type="hidden" name="latitudh" id="latitudh" value="{{ $ticket->latitud }}">
 					<input type="hidden" name="servicio" id="servicio" value="{{ @$ticket->servicios->Id }}">
 				</div>
@@ -106,7 +112,7 @@
 			<div class="col-xs-6 col-sm-3 col-md-2">
 				<strong> Longitud:</strong>
 				<div class="form-group ">
-					<input type="text" name="longitud" id="longitud" class="form-control coordenaditas" value="{{ $ticket->longitud }}">
+					<input type="text" name="longitud" id="longitud" class="form-control coordenaditas" value="{{ (old('longitud') != null) ? old('longitud') : $ticket->longitud }}">
 					<input type="hidden" name="longitudh"  id="longitudh" value="{{ $ticket->longitud }}">
 				</div>
 			</div>

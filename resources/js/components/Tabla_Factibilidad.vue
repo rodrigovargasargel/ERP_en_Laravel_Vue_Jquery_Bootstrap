@@ -158,6 +158,14 @@
                                         <span v-if="item.codigo_servicio == ' '">
                                             <a :href="`servicios/create/${item.id}`" ><i class="iconorojo glyphicon glyphicon-share"> </i></a>
                                         </span>
+                                        <span v-if="item.codigo_servicio != ' '">
+                                            <span v-if="item.codigo_servicio != '-'">
+                                                <md-button @click="abrirServicios(item,index,true)" class="md-icon-button">
+                                                    <md-icon>remove_red_eye</md-icon>
+                                                </md-button>
+                                            </span>
+                                        </span>
+
                                     </md-button>
 
 
@@ -253,6 +261,7 @@
             </md-table-row>
 
         </md-table> -->
+        <modal-servicio @actualizar_item="actualizar_item($event)"></modal-servicio>
 
         <modal-comentario @actualizar_item="actualizar_item($event)"></modal-comentario>
 
@@ -503,6 +512,10 @@ export default {
         abrirComentarios(item,index,modo_edicion){
             console.log('abrir_comentarios');
             this.$emit('mostrar_comentarios',item,index,modo_edicion,this.usuarios);
+        },
+        abrirServicios(item,index,modo_edicion){
+            console.log('abrir_servicios');
+            this.$emit('mostrar_servicios',item,index,modo_edicion,this.usuarios);
         },
 
         abrirModalFactibilidad(){

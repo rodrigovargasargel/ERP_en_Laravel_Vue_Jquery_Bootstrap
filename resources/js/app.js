@@ -63,6 +63,7 @@ Vue.use(VueSweetalert2);
 
 Vue.component('example-component', require('./components/ExampleComponent.vue').default);
 Vue.component('modal-comentario', require('./components/ModalComentario.vue').default);
+Vue.component('modal-servicio', require('./components/ModalServicio.vue').default);
 Vue.component('modal-factibilidad', require('./components/Modal_Factibilidad.vue').default);
 Vue.component('calendario', require('./vistas/calendario.vue').default);
 

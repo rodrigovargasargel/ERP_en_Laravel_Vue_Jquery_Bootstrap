@@ -196,9 +196,15 @@ class TicketController extends Controller
         $clientes = Cliente::all();
         $estaciones = mantenedor_site::all();
         $tecnicos = [];
-        $tickets_estados = TicketEstado::all();
-        $ticket_niveles = TicketNivel::all();
         $ticket = Ticket::find($id);
+        
+        if ($ticket->area_id == 3){
+            $tickets_estados = TicketEstado::where('id', "!=", 8)->get();
+        } else {
+            $tickets_estados = TicketEstado::all();
+        }
+
+        $ticket_niveles = TicketNivel::all();
         $ticket_horarios = TicketHorario::all();
         
         if($ticket->nivel_id == 2 || $ticket->nivel_id == 3){

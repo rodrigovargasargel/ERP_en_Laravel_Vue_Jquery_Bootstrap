@@ -121,7 +121,8 @@ class ServicioController extends Controller
             $servicio->tipo_moneda = @$servicio->trafico_generado->LineaTelefonica;
         }
         $servicio->IdServicio = @$servicio->tipo_servicios->servicio;
-        
+        $servicio->cliente_nombre = @$servicio->clientes->nombre;
+
         return \Response::json($servicio);
     }
 
