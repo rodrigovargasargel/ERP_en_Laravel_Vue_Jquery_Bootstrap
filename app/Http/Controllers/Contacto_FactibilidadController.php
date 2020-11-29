@@ -12,6 +12,9 @@ use App\Models\Comentario;
 use App\Helpers\FactibilidadExcel;
 use Illuminate\Support\Facades\DB;
 
+use App\Mail\ClienteSinFactibilidad;
+use Illuminate\Support\Facades\Mail;
+
 class Contacto_FactibilidadController extends Controller
 {
     /**
@@ -143,7 +146,22 @@ class Contacto_FactibilidadController extends Controller
 
 
         $contacto->save();
+        //dd($input['estados_id']);
         $actualizado = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','comentario_factibilidad','preventa_factibilidad','estado_contrato','estado_2'])->find($id);
+        //Envío de Correo automático a cliente (Sin Factibilidad)
+        if($input['estados_id'] == 2){
+            try {
+                $emails = [['email'=>'fmariantecar@gmail.com','name'=>'Fermin Mariante']];
+                Mail::to($emails)->send(new ClienteSinFactibilidad($contacto));
+            } catch (\Throwable $th) {
+                return response()->json([
+                    'data' => $actualizado->toArray(),
+                    'mensaje'=> 'Actualización Realizada, No se ha podido enviar el email al solicitante',
+                    'mensaje_error' => $th->getMessage()
+                ],200);
+            }
+        }
+        
         return response()->json([
             'data'=>$actualizado->toArray(),
             'mensaje'=>'Actualización Realizada'
