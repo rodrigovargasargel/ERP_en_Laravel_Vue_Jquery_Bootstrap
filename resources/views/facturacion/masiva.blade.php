@@ -119,7 +119,7 @@
                                                @endif
                                                <td class="{{$clase}}">{{@$cliente->servicios->count()}}</td>
                                                <td class="{{$clase}}"> @foreach(@$cliente->servicios as $index2=>$servicio)
-                                                       <?php echo $servicio->estado_servicios->nombre. " | ". $servicio->tipo_servicios->servicio . " ".$servicio->Conexion. " ".$servicio->Descripcion . " " . $servicio->Direccion. " ".$servicio->Referencia .    "</br>";
+                                                       <?php echo $servicio->estado_servicios->nombre. " | ".$servicio->tipo_servicios->servicio."  ".$servicio->Conexion. " </br>";
                                                        ?>
                                                    @endforeach</td>
                                                <td class="{{$clase}}">{{$servicio->tipo_facturas->codigo}}</td>
@@ -139,8 +139,18 @@
                                                @if ($mes_facturacion==$mes_actual)
                                                    <td class="{{$clase}}"><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a></td>
                                                @else
-                                                   @if($servicio->tipo_facturas->codigo != "FSMOC")
-                                                   <td class="{{$clase}}"><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3 {{$clase}}' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div></td>
+                                                   @if($servicio->tipo_facturas->codigo != "FSMOC") <!-- si no son con OC-->
+                                                         <!-- si  son anuales-->
+                                                       @if (($servicio->tipo_facturas->codigo == "BSRA") || ($servicio->tipo_facturas->codigo == "FSRA"))
+                                                            @if($DeferenceInDays > 364 )
+                                                               <td class="{{$clase}}"><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3 {{$clase}}' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div><i class="fa fa-check"></i> Anual ok</td>
+                                                                @else
+                                                                <td><i class="fa fa-calendar"></i> Anual</td>
+                                                            @endif
+
+                                                       @else
+                                                           <td class="{{$clase}}"><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3 {{$clase}}' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div></td>
+                                                       @endif
                                                     @else
                                                        <td><div id="factura{{$index}}"><a href="#" data-toggle="modal" id="{{$index}}" data-target="#myModal2" onclick="set_id(this)"><i class="fa fa-file"></i> (+)OC/HES</a> </div></td>
                                                    @endif
@@ -392,8 +402,8 @@
                         dom: '<"html5buttons"B>lTfgitp',
                         buttons: [
 
-                            {extend: 'excel', title: 'Notas de Venta de Teledata'},
-                            {extend: 'pdf', title: 'Notas de Venta de Teledata'},
+                            {extend: 'excel', title: 'Prefacturas Teledata'},
+                            {extend: 'pdf', title: 'Prefacturas de Teledata'},
 
 
                         ]
@@ -402,61 +412,7 @@
 
                 });
 
-                function genera_factura(id) {
-                    //  alert(id);
-                    var rvid=id;
 
-                    swal({
-                            title: "Estas seguro de Facturar?",
-                            text: "se generará un documento en Bsale y en SII!",
-                            type: "warning",
-                            showCancelButton: true,
-                            confirmButtonColor: "#5cb85c",
-                            confirmButtonText: "Sí, Generar Documento!",
-                            cancelButtonText: "No, me arrepentí!",
-                            closeOnConfirm: false,
-                            closeOnCancel: false },
-                        function (isConfirm) {
-                            if (isConfirm) {
-
-
-                                //console.log('holaa: '+ (dis.name));
-                                $.get("/url/"+rvid+"/1", function (response) {
-
-                                    if (response.success===true){
-
-                                        swal("Exito!", "se ha generado el documento exitosamente.", "success");
-                                        window.location.href="{{ url('/facturacion/nota_de_venta') }}";
-                                        // console.log(response.arr);
-                                        //console.log('*******************');
-                                        //console.log(response.arr.Message);
-
-                                    }else {
-
-                                        swal("Error desde Bsale!", response.arr.Message, "success");
-                                        console.log(response.arr);
-                                        console.log('*******************');
-                                        console.log(response.arr.Message);
-                                    }
-                                });
-
-
-                            } else {
-                                swal("Cancelado", "Se conserva estado de nota de venta", "error");
-                            }
-                        });
-                }
-                function genera_factura_previa(id){
-                    var rvid=id;
-                    swal('Espere','Se va a generar una vista previa del documento','warning')
-                    $.get("/facturacion/facturar_nota_venta/"+rvid+"/2", function (response) {
-                        //  console.log(response.url);
-                        // console.log(response.arr);
-                        var win = window.open(response.url, '_blank');
-                        win.focus();
-                        // $(dis).closest('tr').remove();
-                    });
-                }
 
                 function enviar_documento(id_factura) {
 

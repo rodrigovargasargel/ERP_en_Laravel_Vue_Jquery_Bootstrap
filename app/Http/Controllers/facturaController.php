@@ -156,7 +156,7 @@ class facturaController extends Controller
 
     public function facturar_masiva(Request $request){
         $mensaje="";
-        $modo=1;
+        $modo=2;
         $rv_estado=0;
         Carbon::setLocale('es');
         $date = Carbon::now();
@@ -279,6 +279,11 @@ class facturaController extends Controller
                 return response()
                     ->json(["success" => true, 'msg' => $mensaje, 'url' => $urlPdf]);
             }
+            else{  //modo pruebas no inserta no envia mail
+                $mensaje =$mensaje. " Test, DTE ".$NumeroDocumento;
+                return response()
+                    ->json(["success" => true, 'msg' => $mensaje, 'url' => $urlPdf]);
+            }
 
         }
         else{
@@ -297,8 +302,8 @@ class facturaController extends Controller
         $mes_actual= $date->format('F'); // July
         $mes_anterior= $date->subMonth()->format('F'); // June
 
-        $mes_actual="Noviembre";
-        $mes_anterior="Octubre";
+        $mes_actual="Diciembre";
+        $mes_anterior="Noviembre";
 
         $TipoToken = $TipoToken;
         // $run = new Method;
@@ -376,7 +381,7 @@ class facturaController extends Controller
             //  $Detalle = $Detalles;
             // dd($Detalles);
             $Detalle['tipo_pago_bsale']=15; //20 dias->->
-            $Concepto = $Detalle["tipo_servicios"]["servicio"].' '.$Detalle["Conexion"].' '.$Detalle["Descripcion"]. " ".$Detalle["Direccion"]. " Mes ".$mes_anterior;
+            $Concepto = $Detalle["tipo_servicios"]["servicio"].' '.$Detalle["Conexion"].'   Mes '.$mes_anterior;
             $Cantidad = 1;
             $Descuento = $Detalle['Descuento'];
             $Valor = $Detalle["Valor"]*$UF;
