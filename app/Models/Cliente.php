@@ -44,7 +44,7 @@ class Cliente extends Model
     }
 
     public function tickets(){
-        return $this->hasMany(\App\Models\Ticket::class, 'cliente_id', 'rut');
+        return $this->hasMany(\App\Models\Ticket::class, 'cliente_id', 'id');
     }
     
     public function ultima_factura(){
