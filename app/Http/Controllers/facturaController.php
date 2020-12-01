@@ -156,7 +156,7 @@ class facturaController extends Controller
 
     public function facturar_masiva(Request $request){
         $mensaje="";
-        $modo=2;
+        $modo=1;
         $rv_estado=0;
         Carbon::setLocale('es');
         $date = Carbon::now();
