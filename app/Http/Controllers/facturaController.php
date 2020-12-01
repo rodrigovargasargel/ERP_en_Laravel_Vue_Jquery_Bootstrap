@@ -263,8 +263,14 @@ class facturaController extends Controller
                     }
 
 
-                   if( !$this->enviar_documento($sql->id)) {
-                        $mensaje="Error al enviar el correo";
+                   if( $this->enviar_documento($sql->id)) {
+
+                       $mensaje =$mensaje. " OK, DTE ".$NumeroDocumento;
+                       return response()
+                           ->json(["success" => true, 'msg' => $mensaje, 'url' => $urlPdf]);
+                   }
+                   else{
+                       $mensaje="Error al enviar el correo";
                        return response()
                            ->json(["success" => false, 'msg' => $mensaje,'url' => '']);
                    }
