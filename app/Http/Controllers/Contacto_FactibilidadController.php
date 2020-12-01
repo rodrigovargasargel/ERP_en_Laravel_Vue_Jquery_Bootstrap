@@ -12,6 +12,11 @@ use App\Models\Comentario;
 use App\Helpers\FactibilidadExcel;
 use Illuminate\Support\Facades\DB;
 
+use App\Mail\ClienteSinFactibilidad;
+use App\Mail\RespuestaAutomatica;
+
+use Illuminate\Support\Facades\Mail;
+
 class Contacto_FactibilidadController extends Controller
 {
     /**
@@ -48,12 +53,34 @@ class Contacto_FactibilidadController extends Controller
     public function store(Request $request)
     {
         $input = $request->all();
+        //dd($input);
         //por defecto el tipo de formulario es el 1 (formulario de factibilidad)
         $input['tipo_formulario_id'] = 1;
         //por defecto el estado es 8 (Sin Estado)
         $input['estados_id'] = 8;
         $factibilidad = Contacto_Factibilidad::create($input);
         $factibilidad->save();
+
+        //Correo de Respuesta Automática Solicitud
+        try {
+            if($request->has('name')){
+                $nombre = $input['name'];
+            }else if($reques->has('nombre')){
+                $nombre = $input['nombre'];
+            }else{
+                $nombre = 'Cliente';
+            }
+            $emails = [['email' => @$input['email'], 'name'=> $nombre ]];
+            $copia = [['email'=>'rvargas@teledata.cl','name'=>'Rodrigo Vargas']];
+            Mail::to($emails)->cc($copia)
+            ->send(new RespuestaAutomatica($factibilidad));
+        } catch (\Throwable $th) {
+            return response()->json([
+                'data' => $factibilidad,
+                'mensaje' => 'No se ha enviado el correo automático'
+            ], 200);
+        }
+
         return response()->json([
             'data' => $factibilidad
         ], 200);
@@ -143,7 +170,22 @@ class Contacto_FactibilidadController extends Controller
 
 
         $contacto->save();
+        //dd($input['estados_id']);
         $actualizado = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','comentario_factibilidad','preventa_factibilidad','estado_contrato','estado_2'])->find($id);
+        //Envío de Correo automático a cliente (Sin Factibilidad)
+        if($input['estados_id'] == 2){
+            try {
+                $emails = [['email'=>'fmariantecar@gmail.com','name'=>'Fermin Mariante']];
+                Mail::to($emails)->send(new ClienteSinFactibilidad($contacto));
+            } catch (\Throwable $th) {
+                return response()->json([
+                    'data' => $actualizado->toArray(),
+                    'mensaje'=> 'Actualización Realizada, No se ha podido enviar el email al solicitante',
+                    'mensaje_error' => $th->getMessage()
+                ],200);
+            }
+        }
+        
         return response()->json([
             'data'=>$actualizado->toArray(),
             'mensaje'=>'Actualización Realizada'
