@@ -71,7 +71,7 @@ class Contacto_FactibilidadController extends Controller
                 $nombre = 'Cliente';
             }
             $emails = [['email' => @$input['email'], 'name'=> $nombre ]];
-            $copia = [['email'=>'rvargas@teledata.cl','name'=>'Rodrigo Vargas']];
+            $copia = [['email'=>'factibilidades@teledata.cl','name'=>'Teledata ERP']];
             Mail::to($emails)->cc($copia)
             ->send(new RespuestaAutomatica($factibilidad));
         } catch (\Throwable $th) {
@@ -175,8 +175,12 @@ class Contacto_FactibilidadController extends Controller
         //Envío de Correo automático a cliente (Sin Factibilidad)
         if($input['estados_id'] == 2){
             try {
-                $emails = [['email'=>'fmariantecar@gmail.com','name'=>'Fermin Mariante']];
-                Mail::to($emails)->send(new ClienteSinFactibilidad($contacto));
+                $emails = [['email'=>$contacto->email,'name'=>$contacto->nombre]];
+                $copia = [
+                    ['email'=>'factibilidades@teledata.cl','name'=>'Teledata ERP'],
+                    ['email'=> Auth::user()->email,'name' => Auth::user()->nombre]
+                ];
+                Mail::to($emails)->cc($copia)->send(new ClienteSinFactibilidad($contacto));
             } catch (\Throwable $th) {
                 return response()->json([
                     'data' => $actualizado->toArray(),

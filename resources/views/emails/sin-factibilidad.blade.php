@@ -40,6 +40,7 @@
         background-color:#9E9E9E;
         max-height:50px;
         min-height: 50px;
+        width:100%;
         padding:1em;
         color:#ffffff;
       }
@@ -50,8 +51,13 @@
     Solicitud Sin Factibilidad
   </div>
   <div class="mensaje">
+    <p> 
+      “<b>Estimad@ {{@$factibilidad->nombre}}</b> , le informamos que de acuerdo a la ubicación indicada por usted, lamentablemente por el momento no podemos ofrecerle nuestros servicios.
+
+      Lo invitamos a que visite nuestro sitio web www.teledata.cl para estar al tanto de nuestros avances, mejoras de cobertura y promociones”.
+      
+    </p>
     
-    <p>Estimado {{@$factibilidad->nombre}}, le informamos que de acuerdo a los datos ingresados en su solicitud, en estos momentos nuestra empresa no cuenta con factibilidad de servicio en su sector</p>
 </div>
   <div class="footer">
     E-mail generado de forma automática por el sistema Teledata ERP.

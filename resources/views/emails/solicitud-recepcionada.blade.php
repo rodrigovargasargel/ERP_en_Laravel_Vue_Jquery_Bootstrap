@@ -40,6 +40,7 @@
         background-color:#9E9E9E;
         max-height:50px;
         min-height: 50px;
+        width:100%;
         padding:1em;
         color:#ffffff;
       }
@@ -50,8 +51,11 @@
     Solicitud Recepcionada
   </div>
   <div class="mensaje">
-    
-    <p>Estimado {{@$factibilidad->nombre}}, Hemos recibido su solicitud satisfactoriamente, dentro de poco nos contactaremos con usted.</p>
+    <p>
+      <b>Estimad@ {{@$factibilidad->nombre}}</b>, Hemos recibido satisfactoriamente su solicitud de factibilidad, 
+    en un plazo de 3 días hábiles le enviaremos el resultado de la evaluación al email indicado, 
+    en caso de dudas o consultas con respecto a la ubicación enviada nos contactaremos con usted a la brevedad posible.
+    </p>
     <p><b>Muchas Gracias,</b></p>
     <p>Teledata ERP</p>
 </div>
