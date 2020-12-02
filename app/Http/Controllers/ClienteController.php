@@ -56,7 +56,7 @@ class ClienteController extends Controller
             })
 
             ->addColumn('tickets', function ($clientes) {
-                return $clientes->tickets.' <i class="fa fa-eye verTicketsCliente" attr="'.$clientes->id.'" data-nombre="'.$clientes->nombre.'"  aria-hidden="true" title="Ver Tickets"></i> ';
+                return $clientes->tickets.' <i class="fa fa-ticket verTicketsCliente" attr="'.$clientes->id.'" data-nombre="'.$clientes->nombre.'"  aria-hidden="true" title="Ver Tickets"></i> ';
             })
             ->addColumn('action', function ($clientes) { //<i class="glyphicon glyphicon-zoom-in"><i class="glyphicon glyphicon-edit">
 

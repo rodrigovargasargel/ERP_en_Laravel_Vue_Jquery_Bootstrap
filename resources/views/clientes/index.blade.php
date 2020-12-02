@@ -53,7 +53,7 @@
 									            <th>Correo</th>
 									            <th>Telefono</th>
 									            <th>Servicios</th>
-												<th>tickets</th>
+												<th>Tickets <img src="{!! asset('img/new.gif') !!}"</th>
 									            <th>Opciones</th>
 									        </tr>
 									    </thead>
