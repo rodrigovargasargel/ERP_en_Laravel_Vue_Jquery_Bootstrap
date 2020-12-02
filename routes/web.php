@@ -90,6 +90,7 @@ Route::group(['middleware' => ['auth']], function () {
 
         Route::get('/get_clientes', 'ClienteController@getClientes')->name('get_clientes');
         Route::get('/clientes/servicios/{cliente}', 'ClienteServicioController@servicios');
+        Route::get('/clientes/tickets/{cliente}', 'ClienteServicioController@tickets');
         Route::post('/guardar_cliente', 'ClienteController@storeAjax');
         Route::get('/clientes/ciudad/{region}', 'ClienteController@getCiudades');
         Route::get('/clientes_load', 'ClienteController@getClienteSelect');

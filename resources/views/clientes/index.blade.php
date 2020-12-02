@@ -5,6 +5,7 @@
 @include('clientes.show')
 @include('clientes.modalContactos')
 @include('clientes.modalVerServicios')
+@include('clientes.modalVerTickets')
 
 <div class="row wrapper border-bottom white-bg page-heading">
 	<div class="col-lg-10">
@@ -402,7 +403,7 @@
     });
 
     $(document).on('click', '.verTicketsCliente', function() {
-        $('#modalVerServicios').modal('show');
+        $('#modalVerTickets').modal('show');
         // parametros para armar la data table
 
 
@@ -412,8 +413,8 @@
         var nombre_cliente = $(this).attr('data-nombre');
         $("#servicio_nombre_cliente").val(nombre_cliente);
         $('.modal-title-servicio').html(nombre_cliente);
-        var url = "{{ url('clientes/servicios') }}/"+id;
-        tablita = $('#tabla_ver_servicios').DataTable({
+        var url = "{{ url('clientes/tickets') }}/"+id;
+        tablita = $('#tabla_ver_tickets').DataTable({
             "autoWidth": false,
             "destroy": true,
             "paging": true,
@@ -424,16 +425,16 @@
             "dom": '<"html5buttons"B>lTfgitp',
             "ajax": url,
             "columns": [
-                { data: 'Codigo', name: 'Codigo', width: '14% !important' },
-                { data: 'Conexion', name: 'Conexion', width: '8% !important'},
-                { data: 'Valor', name: 'Valor', width: '8% !important'},
-                { data: 'Grupo', name: 'Grupo', width: '8% !important'},
-                { data: 'Fecha', name: 'Fecha', width: '10% !important'},
-                { data: 'Estado', name: 'Estado', width: '6% !important'},
-                { data: 'Tipo', name: 'Tipo', width: '24% !important'},
-                { data: 'Velocidad', name: 'Velocidad', width: '6% !important'},
-                { data: 'Plan', name: 'Plan', width: '6% !important'},
-                { data: 'action', name: 'action', orderable: false, searchable: false, width: '10% !important'}
+                { data: 'id', name: 'id' },
+                { data: 'created_at', name: 'created_at'},
+                { data: 'ticket_origen.nombre', name: 'Origen'},
+                { data: 'nombre_solicitante', name: 'Solicitante'},
+                { data: 'ticket_area.nombre', name: 'Area'},
+                { data: 'usuario.nombre', name: 'Usuario'},
+                { data: 'ticket_estado.nombre', name: 'Estado'},
+                { data: 'descripcion', name: 'descripcion'}
+
+
             ],
             "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
         });
