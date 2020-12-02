@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Ticket;
 use DataTables;
 use App\Models\Region;
 use App\Models\Ciudad;
@@ -31,12 +32,13 @@ class ClienteController extends Controller
      *  @return \Illuminate\Http\Response
      */
     public function index(){
-        $clientes = Cliente::orderBy('nombre')->get();
+        $clientes = Cliente::orderBy('nombre')->with('tickets')->get();
         $tipo_contactos = MantenedorTipoContacto::orderBy('nombre')->get();
 
         $estados = EstadoServicio::orderBy('nombre')->get();
         $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();
         $usuarios = collect([]);
+
         if (isset($emilios->correo_usuarios))
             $usuarios = User::select('email')->whereIn('id', ($emilios->correo_usuarios->pluck('usuarios_id')->toArray()))->get();
 
@@ -45,10 +47,16 @@ class ClienteController extends Controller
 
     public function getClientes()
     {
-        $clientes = DB::table('personaempresa')->select('id', DB::raw("CONCAT(rut, '-', dv) AS rut"), 'nombre', 'correo', 'telefono',DB::raw('(SELECT COUNT(s.id) FROM servicios s WHERE s.Rut = personaempresa.Rut) AS servicios'))->get();
+        $clientes = DB::table('personaempresa')->select('id', DB::raw("CONCAT(rut, '-', dv) AS rut"), 'nombre', 'correo', 'telefono',
+            DB::raw('(SELECT COUNT(s.id) FROM servicios s WHERE s.Rut = personaempresa.Rut) AS servicios'),
+        DB::raw('(SELECT COUNT(s.id) FROM tickets s WHERE s.cliente_id = personaempresa.id) AS tickets'))->get();
         return DataTables::of($clientes)->editColumn('servicios', function ($clientes) {
                 return $clientes->servicios.' <i class="fa fa-eye verServiciosCliente" attr="'.$clientes->id.'" data-nombre="'.$clientes->nombre.'" aria-hidden="true" title="Ver Servicios"></i> ';
                         
+            })
+
+            ->addColumn('tickets', function ($clientes) {
+                return $clientes->tickets.' <i class="fa fa-eye verTicketsCliente" attr="'.$clientes->id.'" data-nombre="'.$clientes->nombre.'"  aria-hidden="true" title="Ver Tickets"></i> ';
             })
             ->addColumn('action', function ($clientes) { //<i class="glyphicon glyphicon-zoom-in"><i class="glyphicon glyphicon-edit">
 
@@ -59,7 +67,7 @@ class ClienteController extends Controller
 
                         
             })
-            ->rawColumns(['servicios', 'action'])
+            ->rawColumns(['servicios', 'tickets','action'])
             ->make(true);
     }
 

@@ -52,6 +52,7 @@
 									            <th>Correo</th>
 									            <th>Telefono</th>
 									            <th>Servicios</th>
+												<th>tickets</th>
 									            <th>Opciones</th>
 									        </tr>
 									    </thead>
@@ -275,6 +276,7 @@
 	                    { data: 'correo', name: 'correo' },
 	                    { data: 'telefono', name: 'telefono' },
 	                    { data: 'servicios', name: 'servicios', orderable: false, searchable: false },
+                   		{ data: 'tickets', name: 'tickets', searchable: false },
 	                    { data: 'action', name: 'action', orderable: false, searchable: false}
 	                 ],
 	           language: {url: 'json/lenguaje_tata_table.json'},
@@ -364,7 +366,10 @@
     $(document).on('click', '.verServiciosCliente', function() {
         $('#modalVerServicios').modal('show');
         // parametros para armar la data table
+
+
         var id = $(this).attr('attr');
+        console.log(id);
         $("#servicio_rut_dv").val(id);
         var nombre_cliente = $(this).attr('data-nombre'); 
         $("#servicio_nombre_cliente").val(nombre_cliente);
@@ -394,6 +399,44 @@
 	                 ],
 	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 	    });
+    });
+
+    $(document).on('click', '.verTicketsCliente', function() {
+        $('#modalVerServicios').modal('show');
+        // parametros para armar la data table
+
+
+        var id = $(this).attr('attr');
+        console.log(id);
+        $("#servicio_rut_dv").val(id);
+        var nombre_cliente = $(this).attr('data-nombre');
+        $("#servicio_nombre_cliente").val(nombre_cliente);
+        $('.modal-title-servicio').html(nombre_cliente);
+        var url = "{{ url('clientes/servicios') }}/"+id;
+        tablita = $('#tabla_ver_servicios').DataTable({
+            "autoWidth": false,
+            "destroy": true,
+            "paging": true,
+            "searching": true,
+            "processing": true,
+            "serverSide": false,
+            "order": [[1, 'asc']],
+            "dom": '<"html5buttons"B>lTfgitp',
+            "ajax": url,
+            "columns": [
+                { data: 'Codigo', name: 'Codigo', width: '14% !important' },
+                { data: 'Conexion', name: 'Conexion', width: '8% !important'},
+                { data: 'Valor', name: 'Valor', width: '8% !important'},
+                { data: 'Grupo', name: 'Grupo', width: '8% !important'},
+                { data: 'Fecha', name: 'Fecha', width: '10% !important'},
+                { data: 'Estado', name: 'Estado', width: '6% !important'},
+                { data: 'Tipo', name: 'Tipo', width: '24% !important'},
+                { data: 'Velocidad', name: 'Velocidad', width: '6% !important'},
+                { data: 'Plan', name: 'Plan', width: '6% !important'},
+                { data: 'action', name: 'action', orderable: false, searchable: false, width: '10% !important'}
+            ],
+            "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+        });
     });
 
     $(document).on('click', '.edit-contacto', function() {
