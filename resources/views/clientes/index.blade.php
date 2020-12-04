@@ -263,7 +263,7 @@
 	$(document).ready( function () {
 	    table = $('#laravel_datatable').DataTable({
             pageLength: 50,
-            order: [[ 1, "asc" ]],
+            order: [[ 5, "desc" ]],
             responsive: true,
             dom: '<"html5buttons"B>lTfgitp',
             buttons: [
@@ -421,7 +421,7 @@
             "searching": true,
             "processing": true,
             "serverSide": false,
-            "order": [[1, 'asc']],
+            "order": [[0, 'desc']],
             "dom": '<"html5buttons"B>lTfgitp',
             "ajax": url,
             "columns": [
