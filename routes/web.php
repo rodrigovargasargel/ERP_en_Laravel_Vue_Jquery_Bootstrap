@@ -110,6 +110,9 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/servicios/filtro', 'ServicioController@lista_filtro');
         Route::post('/servicios/ppoe', 'ServicioController@usuarioPppoe');
         Route::get('/logs/eventos', 'LogEventoController@show');
+       // Route::get('/servicios/lista_informe', 'ServicioController@lista_informe')->name('/servicios/lista_informe');
+        Route::get('/informes/lista_servicios', 'ServicioController@lista_informe')->name('/informes/lista_servicios');
+
 
         Route::get('/main', 'HomeController@index')->name("main");
         Route::get('/minor', 'HomeController@index')->name("minor");
