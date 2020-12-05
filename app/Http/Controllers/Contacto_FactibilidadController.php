@@ -16,6 +16,7 @@ use App\Mail\ClienteSinFactibilidad;
 use App\Mail\RespuestaAutomatica;
 
 use Illuminate\Support\Facades\Mail;
+use Auth;
 
 class Contacto_FactibilidadController extends Controller
 {
