@@ -49,33 +49,33 @@
 
     		<tr>
     			<td> {{ @$row->tickets->id }} 
-                    <a class="btn btn-info btn-sm fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
+                    <a class="fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
                 </td>
     			<td> {{ @$row->tickets->clientes->nombre }} </td>
     			<td> {{ @$row->tickets->servicios->Codigo }} </td>
     			<td> {{ @$row->tickets->fecha_visita }} </td>
     			<td> {{ @$row->tickets->tecnico->nombre }} </td>
     			<td> {{ @$row->ticket_ot_detalle->count() }} <i class="detalle fa fa-eye" tkt="{{@$row->tickets->id}}" attr="{{ $row->id }}"></i> </td>
-    			<td> {{ @$row->ticket_ot_equipo->count() }} <i class="equipos fa fa-eye" tkt="{{@$row->tickets->id}}" attr="{{ $row->id }}"></i> &nbsp; &nbsp; <span class="btn btn-success btn-xs fa fa-forward text-info" tecnico="{{ @$row->tickets->tecnico_id }}" cliente="{{ @$row->tickets->cliente_id }}" serv="{{ @$row->tickets->servicios_id }}" title="Entrega de Equipos"></span></td>
+    			<td> {{ @$row->ticket_ot_equipo->count() }} <i class="equipos fa fa-eye" tkt="{{@$row->tickets->id}}" attr="{{ $row->id }}"></i> &nbsp; &nbsp; <span class="btn-xs fa fa-forward text-info" tecnico="{{ @$row->tickets->tecnico_id }}" cliente="{{ @$row->tickets->cliente_id }}" serv="{{ @$row->tickets->servicios_id }}" title="Entrega de Equipos"></span></td>
     			<td class="ot-{{ $row->id }}"> {{ @$row->ticket_estado->nombre }} </td>
     			<td>
                     @if (($lat_serv != null) && ($lat_serv != ''))
-                        <a class="btn btn-info btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_serv}},{{$long_serv}}" target=”_blank” title="COORDENADAS"></a>
+                        <a class="btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_serv}},{{$long_serv}}" target=”_blank” title="COORDENADAS"></a>
                     @elseif (($lat_fact != null) && ($lat_fact != ''))
-                        <a class="btn btn-success btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_fact}},{{$long_fact}}" target=”_blank” title="COORDENADAS"></a>
+                        <a class="btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_fact}},{{$long_fact}}" target=”_blank” title="COORDENADAS"></a>
                     @endif
 
-    				<a class="btn btn-success btn-sm fa fa-comments" attr="{{ $row->tickets->id }}" title="COMENTARIOS"></a>
+    				<a class="btn-sm fa fa-comments" attr="{{ $row->tickets->id }}" title="COMENTARIOS"></a>
 
     				@if ($row->estado_id != 8)
-                        <a class="btn btn-warning btn-sm fa fa-edit" href="{{ route('ots.edit', $row->id) }}" title="EDITAR"></a>
-    					<a class="btn btn-warning btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ @$row->tickets->id }}" ot="{{ $row->id }}"  title="CERRAR OT"></a>
+                        <a class="btn-sm fa fa-edit" href="{{ route('ots.edit', $row->id) }}" title="EDITAR"></a>
+    					<a class="btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ @$row->tickets->id }}" ot="{{ $row->id }}"  title="CERRAR OT"></a>
     				@endif
 
                     @if(isset($row->imagenes) && ($row->imagenes->count() > 0))
-                        <a class="btn btn-info btn-sm fa fa-file-image-o images" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
+                        <a class="btn-sm fa fa-file-image-o images" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
                     @else
-                        <a class="btn btn-info btn-sm fa fa-file-image-o images hidden image{{ $row->id }}" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
+                        <a class="btn-sm fa fa-file-image-o images hidden image{{ $row->id }}" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
                     @endif
 
     			</td>

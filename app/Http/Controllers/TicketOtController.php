@@ -64,7 +64,12 @@ class TicketOtController extends Controller
         $cliente = Cliente::query()->orderBy('nombre','asc')->get();
         //dd($cliente);
             //*** CARGA INVENTARIOS ***** //
-        $consulta = existencia::with('producto')->where("bodega_id","=",$bodegas[0]->id)->orderBy('id','desc')->get();
+        if (isset($bodegas[0]->id)) {
+            $consulta = existencia::with('producto')->where("bodega_id","=",$bodegas[0]->id)->orderBy('id','desc')->get();
+        } else {
+            $consulta = existencia::with('producto')->where("bodega_id","=",NULL)->orderBy('id','desc')->get();
+        }
+        
         //dd($consulta->count());
         if($consulta->count() > 0 ) {
             for($i=0; $i < $consulta->count(); $i++)
@@ -83,7 +88,15 @@ class TicketOtController extends Controller
         $bodegas2 = mantenedor_bodega::query()->where('principal','=','1')->get();
         $estaciones = mantenedor_site::query()->get();
 
-        $data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])->latest()->paginate(20);
+        if (Auth::user()->tipo_usuario == 3){
+            $tecnico = Auth::user()->id;
+            $data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])
+                        ->join('tickets','ticket_ot.ticket_id','=','tickets.id')
+                        ->where('tickets.tecnico_id', $tecnico)
+                        ->latest('ticket_ot.created_at')->paginate(20);
+        } else {
+            $data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])->latest()->paginate(20);
+        }
 
         return view('ticket_ot.index',['data' => $data,'bodega_origen' => $bodegas,'bodega_destino' => $bodegas2, 'existencias' => $coleccion_detalle, 'clientes' => $cliente, 'estaciones' => $estaciones])
             ->with('i', (request()->input('page', 1) - 1) * 20);
