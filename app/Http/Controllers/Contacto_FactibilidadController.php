@@ -174,6 +174,7 @@ class Contacto_FactibilidadController extends Controller
         //dd($input['estados_id']);
         $actualizado = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','comentario_factibilidad','preventa_factibilidad','estado_contrato','estado_2'])->find($id);
         //Envío de Correo automático a cliente (Sin Factibilidad)
+        $msg_correo = '';
         if($input['estados_id'] == 2){
             try {
                 $emails = [['email'=>$contacto->email,'name'=>$contacto->nombre]];
@@ -182,6 +183,7 @@ class Contacto_FactibilidadController extends Controller
                     ['email'=> Auth::user()->email,'name' => Auth::user()->nombre]
                 ];
                 Mail::to($emails)->cc($copia)->send(new ClienteSinFactibilidad($contacto));
+                $msg_correo = ', Se Ha Enviado un Correo al Cliente';
             } catch (\Throwable $th) {
                 return response()->json([
                     'data' => $actualizado->toArray(),
@@ -193,7 +195,7 @@ class Contacto_FactibilidadController extends Controller
         
         return response()->json([
             'data'=>$actualizado->toArray(),
-            'mensaje'=>'Actualización Realizada'
+            'mensaje'=>'Actualización Realizada'.$msg_correo
         ], 200);
     }
 

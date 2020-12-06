@@ -2978,6 +2978,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
 
 
 
@@ -3296,7 +3300,8 @@ var buscar = function buscar(items, term) {
       edicion: false,
       progreso_1: true,
       progreso_2: false,
-      fechas_excel: ''
+      fechas_excel: '',
+      mensaje: ''
     };
   },
   mounted: function mounted() {
@@ -3634,7 +3639,8 @@ var buscar = function buscar(items, term) {
                 _context12.next = 6;
                 return _this11.axios.put("/contacto_factibilidad/".concat(item.id), item).then(function (res) {
                   console.log('item actualizado', res);
-                  var actualizado = res.data.data; //actualizar el item del array de objetos para que quede reactivo
+                  var actualizado = res.data.data;
+                  _this11.mensaje = res.data.mensaje; //actualizar el item del array de objetos para que quede reactivo
 
                   Vue.set(_this11.searched, index, actualizado); // this.searched.$set(index, actualizado);
                   // this.searched[index]=res.data.data;
@@ -3875,6 +3881,10 @@ var buscar = function buscar(items, term) {
     },
     formatearFecha: function formatearFecha(fecha) {
       return this.moment(fecha).format('DD/MM/YYYY HH:mm');
+    },
+    cerrarAlert: function cerrarAlert() {
+      $('.close').alert();
+      this.mensaje = '';
     }
   },
   computed: {
@@ -4129,6 +4139,42 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -4159,7 +4205,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       alert_actualizar: false,
       estilo_alert: 'success',
       image_src: '/img/av1.png',
-      comentario: ''
+      comentario: '',
+      loader: false
     };
   },
   created: function created() {},
@@ -4170,7 +4217,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     this.cargarTickets();
     this.cargarTicketHorarios();
     $('#tab_comentarios').on('click', function () {
-      console.log('yes');
+      //console.log('yes');
       $('#panel_comentarios').animate({
         scrollTop: 100000 + $('#panel_comentarios').height()
       });
@@ -4181,13 +4228,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.evento_seleccionado = event;
       this.comentarios_modal = event.comentarios; //$('#panel_comentarios').animate({scrollTop: 100000 + $('#panel_comentarios').height()});
       //$('#modal_comentario').modal('show');
-
-      console.log('evento clickeado', this.evento_seleccionado); //this.showDialog = true
+      //console.log('evento clickeado',this.evento_seleccionado);
+      //this.showDialog = true
       // Prevent navigating to narrower view (default vue-cal behavior).
       //e.stopPropagation()
     },
-    crearTicket: function crearTicket(event) {
-      console.log('doble click', event);
+    crearTicket: function crearTicket(event) {//console.log('doble click',event)
     },
     comentar: function comentar(event) {
       var _this = this;
@@ -4198,7 +4244,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                console.log('comentando', event);
+                //console.log('comentando',event);
+                _this.loader = true;
 
                 if (!(_this.comentario != '')) {
                   _context.next = 5;
@@ -4215,9 +4262,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                     scrollTop: 100000 + $('#panel_comentarios').height()
                   });
                   _this.comentario = '';
-                  console.log('comentarios', res.data);
+                  _this.loader = false; //console.log('comentarios',res.data);
                 })["catch"](function (e) {
                   console.log('error', e);
+                  _this.loader = false;
                 });
 
               case 5:
@@ -4240,9 +4288,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 return _this2.axios.get("/eventos/calendario").then(function (res) {
                   _this2.tickets = res.data.data;
 
-                  _this2.formatearEventos();
+                  _this2.formatearEventos(); //console.log('tickets',res.data);
 
-                  console.log('tickets', res.data);
                 })["catch"](function (e) {
                   console.log('error', e);
                 });
@@ -4265,8 +4312,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 0:
                 _context3.next = 2;
                 return _this3.axios.get("/ticket_horarios").then(function (res) {
-                  _this3.ticket_horarios = res.data.data;
-                  console.log('horarios', res.data);
+                  _this3.ticket_horarios = res.data.data; //console.log('horarios',res.data);
                 })["catch"](function (e) {
                   console.log('error', e);
                 });
@@ -4294,6 +4340,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                     var cliente = ticket.clientes ? ticket.clientes.nombre : null;
                     var servicio = ticket.servicios ? ticket.servicios.Codigo : null;
                     var tecnico = ticket.tecnico ? ticket.tecnico.nombre : null;
+                    var ots = "";
+                    ticket.ticket_ot.forEach(function (ot) {
+                      ots += "<p>OT: <a href=\"/ots/".concat(ot.id, "\" target=\"_blank\" style=\"color:green;\"><b>").concat(ot.ticket_id, "</b></a></p>");
+                    });
 
                     _this4.eventos.push({
                       id: ticket.id,
@@ -4301,23 +4351,24 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                       servicio: servicio,
                       start: _this4.moment("".concat(ticket.fecha_visita, " ").concat(ticket.ticket_horario.hora_desde)).format('YYYY-MM-DD HH:mm'),
                       end: _this4.moment("".concat(ticket.fecha_visita, " ").concat(ticket.ticket_horario.hora_hasta)).format('YYYY-MM-DD HH:mm'),
-                      title: "<p><i class=\"glyphicon glyphicon-user\"></i> ".concat(cliente, "</p>"),
+                      title: "<button onclick=\"verDetalle(".concat(ticket.id, ")\" type=\"button\" class=\"btn btn-naranjo\" data-dismiss=\"modal\"><i class=\"glyphicon glyphicon-eye-open\" style=\"cursor:pointer;color:#fff;\" ></i></button>"),
                       "class": 'ticket',
-                      content: "\n                        <p style=\"margin:4px;\"><i class=\"glyphicon glyphicon-hdd\"></i> ".concat(servicio, "</p>\n                        <p style=\"margin:4px;\">T\xE9c: ").concat(tecnico, "</p>\n                        <button onclick=\"verDetalle(").concat(ticket.id, ")\" type=\"button\" class=\"btn btn-naranjo\" data-dismiss=\"modal\"><i class=\"glyphicon glyphicon-eye-open\" style=\"cursor:pointer;color:#fff;\" ></i></button>"),
+                      content: "\n                        <p><i class=\"glyphicon glyphicon-user\"></i> ".concat(cliente, "</p>\n                        ").concat(ots, "\n                        <p style=\"margin:4px;\">T\xE9c: ").concat(tecnico, "</p>\n                        "),
                       estado_id: ticket.estado_id,
                       tecnico_id: ticket.tecnico_id,
                       ticket_horarios_id: ticket.ticket_horarios_id,
                       fecha_visita: ticket.fecha_visita,
                       hora_visita: ticket.hora_visita,
-                      comentarios: ticket.comentarios_tickets
+                      comentarios: ticket.comentarios_tickets,
+                      ots: ticket.ticket_ot,
+                      descripcion: ticket.descripcion,
+                      usuario: ticket.usuario.nombre,
+                      fecha_ticket: ticket.created_at
                     });
                   }
                 });
 
               case 3:
-                console.log('eventos', _this4.eventos);
-
-              case 4:
               case "end":
                 return _context4.stop();
             }
@@ -4371,6 +4422,41 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee6);
       }))();
     },
+    actualizarTicketCalendario: function actualizarTicketCalendario(ticket) {
+      var index = this.eventos.findIndex(function (ev) {
+        return ev.id == ticket.id;
+      });
+      var cliente = ticket.clientes ? ticket.clientes.nombre : null;
+      var servicio = ticket.servicios ? ticket.servicios.Codigo : null;
+      var tecnico = ticket.tecnico ? ticket.tecnico.nombre : null;
+      var ots = "";
+      ticket.ticket_ot.forEach(function (ot) {
+        ots += "<p>OT: <a href=\"/ots/".concat(ot.id, "\" target=\"_blank\" style=\"color:green;\"><b>").concat(ot.ticket_id, "</b></a></p>");
+      });
+      var evento = {
+        id: ticket.id,
+        cliente: ticket.clientes ? ticket.clientes.nombre : 'Sin Técnico Asignado',
+        servicio: servicio,
+        start: this.moment("".concat(ticket.fecha_visita, " ").concat(ticket.ticket_horario.hora_desde)).format('YYYY-MM-DD HH:mm'),
+        end: this.moment("".concat(ticket.fecha_visita, " ").concat(ticket.ticket_horario.hora_hasta)).format('YYYY-MM-DD HH:mm'),
+        title: "<button onclick=\"verDetalle(".concat(ticket.id, ")\" type=\"button\" class=\"btn btn-naranjo\" data-dismiss=\"modal\"><i class=\"glyphicon glyphicon-eye-open\" style=\"cursor:pointer;color:#fff;\" ></i></button>"),
+        "class": 'ticket',
+        content: "\n                <p><i class=\"glyphicon glyphicon-user\"></i> ".concat(cliente, "</p>\n                ").concat(ots, "\n                <p style=\"margin:4px;\">T\xE9c: ").concat(tecnico, "</p>\n                "),
+        estado_id: ticket.estado_id,
+        tecnico_id: ticket.tecnico_id,
+        ticket_horarios_id: ticket.ticket_horarios_id,
+        fecha_visita: ticket.fecha_visita,
+        hora_visita: ticket.hora_visita,
+        comentarios: ticket.comentarios_tickets,
+        ots: ticket.ticket_ot,
+        descripcion: ticket.descripcion,
+        usuario: ticket.usuario.nombre,
+        fecha_ticket: ticket.created_at
+      };
+      this.evento_seleccionado.comentario = '';
+      this.comentarios_modal = ticket.comentarios_tickets;
+      this.$set(this.eventos, index, evento); //this.eventos.$set(index, evento);
+    },
     guardar: function guardar() {
       var _this7 = this;
 
@@ -4380,31 +4466,37 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context7.prev = _context7.next) {
               case 0:
+                _this7.loader = true;
                 _this7.errores = [];
                 _this7.mensaje = '';
                 body = {
                   estado_id: _this7.evento_seleccionado.estado_id,
                   tecnico_id: _this7.evento_seleccionado.tecnico_id,
                   fecha_visita: _this7.evento_seleccionado.fecha_visita,
-                  ticket_horarios_id: _this7.evento_seleccionado.ticket_horarios_id
+                  ticket_horarios_id: _this7.evento_seleccionado.ticket_horarios_id,
+                  comentario: _this7.evento_seleccionado.comentario
                 };
                 url = "/ticket/".concat(_this7.evento_seleccionado.id, "/actualizar");
-                _context7.next = 6;
+                _context7.next = 7;
                 return _this7.axios.put(url, body).then(function (res) {
                   if (res.data.success == true) {
                     _this7.mensaje = res.data.message;
                     _this7.estilo_alert = 'success';
+
+                    _this7.actualizarTicketCalendario(res.data.data);
                   } else {
                     _this7.errores = res.data.errors;
                     _this7.estilo_alert = 'danger';
                   }
 
                   _this7.alert_actualizar = true;
+                  _this7.loader = false;
                 })["catch"](function (e) {
                   console.log('error', e);
+                  _this7.loader = false;
                 });
 
-              case 6:
+              case 7:
               case "end":
                 return _context7.stop();
             }
@@ -8993,7 +9085,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\nbody{\n    color:#000;\n}\n.md-table-cell-container{\n    padding: 6px 6px;\n}\n.md-theme-default a:not(.md-button) {\n    color: #fff;\n    color: var(--md-theme-default-primary-on-background, #fff);\n}\nth {\n  background: #fff;\n  position: -webkit-sticky;\n  position: sticky;\n  padding: 0.5em 0.4em;\n  top: 0;\n  z-index:20;\n  /* min-width: 150px; */\n  height:40px;\n  /* border: 1px solid #000; */\n  box-shadow: 0 2px 2px 0px rgba(56, 55, 55, 0.4);\n}\n\n/**anchos de columna */\n.chico{\n    min-width: 60px;\n}\n.mediano{\n    min-width: 150px;\n}\n.grande{\n    min-width: 250px;\n}\n.muy_grande{\n    min-width: 300px;\n}\n/**anchos de columna */\ntd{\n    /* padding: 0.4em; */\n    /* height: 51.4px; */\n    /* background: #fff; */\n}\ntr:nth-child(even) {\n  /* background-color: #f2f2f2; */\n  border-top:1px solid #dbdbdb;\n  border-bottom: 1px solid #dbdbdb;\n  /* background-color: #f2f2f2; */\n}\n.container-tabla{\n    overflow-x:auto;\n    max-height:420px;\n    margin-top:1em;\n    border:1px solid #B0BEC5;\n}\n  /* table {\n  border-collapse: collapse;\n  width: 100%;\n}\n\ntable, th, td {\n  border: 1px solid black;\n}\ntd{\n    height: 40px;\n    max-height: 40px;\n    padding-left: 5px;\n    padding-right: 5px;\n    padding-bottom: 5px;\n}\n.md-field{\n    margin: 0px;\n}\nth{\n    padding: 0px 0px;\n    min-width: 100px;\n    max-width: 100px;\n    height: 40px;\n} */\n\n/**estilos de tabla */\na:hover, a:focus {\n    text-decoration: none;\n}\n.nav-header a {\n    color: #DFE4ED;\n}\na {\n    cursor: pointer;\n    text-decoration:none;\n    background-color: transparent;\n}\n\n/* input con icono */\n.input-container { /* IE10 */\n  display: flex;\n  width: 100%;\n  /* margin-bottom: 15px; */\n}\n.icon {\n  padding: 10px;\n  background: dodgerblue;\n  color: white;\n  min-width: 50px;\n  text-align: center;\n}\n.input-field {\n  width: 100%;\n  padding: 10px;\n  outline: none;\n}\n.btn{\n        padding: 4px 4px;\n}\n\n/**estilo de focus en fila */\n#tabla_solicitudes tbody tr:focus {\n  /* background-color: red; */\n  border: 1px solid #81D4FA;\n}\n\n/**se coloco porque al aplicar clase con color blanco no se veian las letras */\n.form-control{\n    color: #555 !important;\n}\n\n/**colores de acuerdo al estado de una solicitud */\n.verde{\n    background-color: #C8E6C9 !important;\n}\n.naranjo{\n    background-color: #FFCC80 !important;\n}\n.plomo{\n    background-color: #B0BEC5 !important;\n    /* color: #f2f2f2; */\n}\n.azul{\n    background-color: #90CAF9 !important;\n    /* color: #f2f2f2; */\n}\n/**colores de acuerdo al estado de una solicitud */\n.iconoblanco {\n    color: #fff !important;\n}\n.iconorojo {\n    color: #e04924 !important;\n}\n.iconoverde {\n    color: #43A047 !important;\n}\n\n/**color badge comentario */\n.md-badge.md-theme-default {\n    color: #fff;\n    background-color: #43A047;\n}\n.btn-verde{\n    color: #fff !important;\n    background-color: #43A047 !important;\n}\n.btn-rojo{\n    color: #fff !important;\n    background-color: #e04924 !important;\n}\n\n/**clase ocultar */\n.hidden{\n    display: none;\n}\n\n/**sobreescritura de estilos del calendario */\n.mx-table-date>thead>tr>th{\n    text-align:center;\n}\n.mx-calendar-content{\n    height: 260px;\n}\n/**sobreescritura de estilos del calendario */\n.fila {\n  display: flex;\n}\n.col-6 {\n  flex: 50%;\n  margin: 0 0.5%;\n}\n.col-1{\n    flex: 100%;\n    margin: 0 0.5%;\n}\n\n", ""]);
+exports.push([module.i, "\nbody{\n    color:#000;\n}\n.md-table-cell-container{\n    padding: 6px 6px;\n}\n.md-theme-default a:not(.md-button) {\n    color: #fff;\n    color: var(--md-theme-default-primary-on-background, #fff);\n}\nth {\n  background: #fff;\n  position: -webkit-sticky;\n  position: sticky;\n  padding: 0.5em 0.4em;\n  top: 0;\n  z-index:20;\n  /* min-width: 150px; */\n  height:40px;\n  /* border: 1px solid #000; */\n  box-shadow: 0 2px 2px 0px rgba(56, 55, 55, 0.4);\n}\n\n/**anchos de columna */\n.chico{\n    min-width: 60px;\n}\n.mediano{\n    min-width: 150px;\n}\n.grande{\n    min-width: 250px;\n}\n.muy_grande{\n    min-width: 300px;\n}\n/**anchos de columna */\ntd{\n    /* padding: 0.4em; */\n    /* height: 51.4px; */\n    /* background: #fff; */\n}\ntr:nth-child(even) {\n  /* background-color: #f2f2f2; */\n  border-top:1px solid #dbdbdb;\n  border-bottom: 1px solid #dbdbdb;\n  /* background-color: #f2f2f2; */\n}\n.container-tabla{\n    overflow-x:auto;\n    max-height:420px;\n    margin-top:1em;\n    border:1px solid #B0BEC5;\n}\n@media screen and (min-height:768px){\n.container-tabla {\n        max-height: 540px;\n}\n}\n@media screen and (min-height:960px){\n.container-tabla {\n        max-height: 750px;\n}\n}\n@media screen and (min-height:1080px){\n.container-tabla {\n        max-height: 800px;\n}\n}\n\n  /* table {\n  border-collapse: collapse;\n  width: 100%;\n}\n\ntable, th, td {\n  border: 1px solid black;\n}\ntd{\n    height: 40px;\n    max-height: 40px;\n    padding-left: 5px;\n    padding-right: 5px;\n    padding-bottom: 5px;\n}\n.md-field{\n    margin: 0px;\n}\nth{\n    padding: 0px 0px;\n    min-width: 100px;\n    max-width: 100px;\n    height: 40px;\n} */\n\n/**estilos de tabla */\na:hover, a:focus {\n    text-decoration: none;\n}\n.nav-header a {\n    color: #DFE4ED;\n}\na {\n    cursor: pointer;\n    text-decoration:none;\n    background-color: transparent;\n}\n\n/* input con icono */\n.input-container { /* IE10 */\n  display: flex;\n  width: 100%;\n  /* margin-bottom: 15px; */\n}\n.icon {\n  padding: 10px;\n  background: dodgerblue;\n  color: white;\n  min-width: 50px;\n  text-align: center;\n}\n.input-field {\n  width: 100%;\n  padding: 10px;\n  outline: none;\n}\n.btn{\n        padding: 4px 4px;\n}\n\n/**estilo de focus en fila */\n#tabla_solicitudes tbody tr:focus {\n  /* background-color: red; */\n  border: 1px solid #81D4FA;\n}\n\n/**se coloco porque al aplicar clase con color blanco no se veian las letras */\n.form-control{\n    color: #555 !important;\n}\n\n/**colores de acuerdo al estado de una solicitud */\n.verde{\n    background-color: #C8E6C9 !important;\n}\n.naranjo{\n    background-color: #FFCC80 !important;\n}\n.plomo{\n    background-color: #B0BEC5 !important;\n    /* color: #f2f2f2; */\n}\n.azul{\n    background-color: #90CAF9 !important;\n    /* color: #f2f2f2; */\n}\n/**colores de acuerdo al estado de una solicitud */\n.iconoblanco {\n    color: #fff !important;\n}\n.iconorojo {\n    color: #e04924 !important;\n}\n.iconoverde {\n    color: #43A047 !important;\n}\n\n/**color badge comentario */\n.md-badge.md-theme-default {\n    color: #fff;\n    background-color: #43A047;\n}\n.btn-verde{\n    color: #fff !important;\n    background-color: #43A047 !important;\n}\n.btn-rojo{\n    color: #fff !important;\n    background-color: #e04924 !important;\n}\n\n/**clase ocultar */\n.hidden{\n    display: none;\n}\n\n/**sobreescritura de estilos del calendario */\n.mx-table-date>thead>tr>th{\n    text-align:center;\n}\n.mx-calendar-content{\n    height: 260px;\n}\n/**sobreescritura de estilos del calendario */\n.fila {\n  display: flex;\n}\n.col-6 {\n  flex: 50%;\n  margin: 0 0.5%;\n}\n.col-1{\n    flex: 100%;\n    margin: 0 0.5%;\n}\n\n", ""]);
 
 // exports
 
@@ -9012,7 +9104,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\nbody, html {\n    font-family: Roboto,Helvetica,Arial,sans-serif;\n}\n.vuecal__now-line {display: none}\n.vuecal__event.visita {background-color: #FFAB91;border: 1px solid rgb(235, 82, 82);color: #fff;}\n.vuecal__event.ticket{\n        background-color: #BBDEFB;\n        border: 1px solid #82bceb;\n        border-radius: 5px;\n        color: #000;\n}\n.vuecal__title-bar {\n        background-color:#2196F3;\n        color:#fff;\n}\n.vuecal__menu {\n        background-color: #1E88E5;\n        color:#fff;\n}\n.vuecal__cell-events-count {\n        margin-top: 3px;\n        height: 24px;\n        width: 24px;\n        line-height: 24px;\n        color: #fff;\n        background-color: #1a73e8;\n        border-radius: 50%;\n}\n.vuecal__cell--selected {\n        background-color: #ECEFF1;\n}\n.vuecal__cell--today{\n        background-color: #E3F2FD;\n}\n    /* .vuecal__time-cell {\n        height: 50px;\n    } */\n.vuecal__event-time{\n        display: none;\n}\n.sombra{\n        border-radius: 8px;\n        box-shadow: 0 24px 38px 3px rgba(0,0,0,0.14),0 9px 46px 8px rgba(0,0,0,0.12),0 11px 15px -7px rgba(0,0,0,0.2);\n}\n.modal-backdrop {\n   background-color: rgba(250, 250, 250, 0.1);\n}\n.ancho{\n    width: 400px;\n}\n\n/**estilos modal */\n.modal-content {\n    background-color: #F5F5F5;\n    border: 1px solid rgba(6, 6, 6, 0.15);\n    width: 700px;\n}\n.modal-dialog{\n       margin:0 auto;\n       display:table;\n       position: absolute;\n       left: 0;\n       right:0;\n       top: 10%; \n       /*border: 1px solid rgba(6, 6, 6, 0.15);*/\n       transform:translateY(-50%);\n}\n\n/**estilos comentario */\ntextarea.form-control {\n    height: auto;\n    border-radius: 10px;\n    resize: none;\n}\n.panel{\n    background-color: #F5F5F5;\n}\n.btn-redondeado{\n    background-color: #4cb651;\n    color: #fff;\n    border-radius: 10px;\n    padding: 0.5 em;\n}\n.btn-naranjo{\n    background-color: #BF360C;\n}\n.btn-naranjo:hover{\n    background-color: #FF8A65;\n}\n/**estilos comentario */\n\n/**panel comentarios */\n.panel_comentarios{\n    width: 100%; \n    height: 380px;\n    overflow: auto;\n    /* overflow-y: scroll; */\n    padding-left:1em;\n    padding-right:1em;\n    border: 1px solid #F5F5F5;\n    margin-bottom: 1em;\n    border: solid 1px #607D8B;\n}\n.center{\n    text-align: center;\n}\n.modal-dialog{\n    width:80%;\n}\n/**panel comentarios */\n\n\n/**pantallas menores a 1080px */\n@media screen and (max-height: 1080px) {\n.calendario {\n    height: 800px;\n}\n}\n@media screen and (max-height: 768px) {\n.calendario {\n    height: 500px;\n}\n}\n", ""]);
+exports.push([module.i, "\nbody, html {\n    font-family: Roboto,Helvetica,Arial,sans-serif;\n}\n.vuecal__now-line {display: none}\n.vuecal__event.visita {background-color: #FFAB91;border: 1px solid rgb(235, 82, 82);color: #fff;}\n.vuecal__event.ticket{\n        background-color: #BBDEFB;\n        border: 1px solid #82bceb;\n        border-radius: 5px;\n        color: #000;\n}\n.vuecal__title-bar {\n        background-color:#2196F3;\n        color:#fff;\n}\n.vuecal__menu {\n        background-color: #1E88E5;\n        color:#fff;\n}\n.vuecal__cell-events-count {\n        margin-top: 3px;\n        height: 24px;\n        width: 24px;\n        line-height: 24px;\n        color: #fff;\n        background-color: #1a73e8;\n        border-radius: 50%;\n}\n.vuecal__cell--selected {\n        background-color: #ECEFF1;\n}\n.vuecal__cell--today{\n        background-color: #E3F2FD;\n}\n    /* .vuecal__time-cell {\n        height: 50px;\n    } */\n.vuecal__event-time{\n        display: none;\n}\n.sombra{\n        border-radius: 8px;\n        box-shadow: 0 24px 38px 3px rgba(0,0,0,0.14),0 9px 46px 8px rgba(0,0,0,0.12),0 11px 15px -7px rgba(0,0,0,0.2);\n}\n.modal-backdrop {\n   background-color: rgba(250, 250, 250, 0.1);\n}\n.ancho{\n    width: 400px;\n}\n\n/**estilos modal */\n.modal-content {\n    background-color: #F5F5F5;\n    border: 1px solid rgba(6, 6, 6, 0.15);\n    width: 700px;\n}\n.modal-dialog{\n       margin:0 auto;\n       display:table;\n       position: absolute;\n       left: 0;\n       right:0;\n       top: 10%; \n       /*border: 1px solid rgba(6, 6, 6, 0.15);*/\n       transform:translateY(-50%);\n}\n\n/**estilos comentario */\ntextarea.form-control {\n    height: auto;\n    border-radius: 10px;\n    resize: none;\n}\n.panel{\n    background-color: #F5F5F5;\n}\n.btn-redondeado{\n    background-color: #4cb651;\n    color: #fff;\n    border-radius: 10px;\n    padding: 0.5 em;\n}\n.btn-naranjo{\n    background-color: #BF360C;\n    width: 100%;\n    border-bottom-left-radius: 0%;\n    border-bottom-right-radius: 0%;\n}\n.btn-naranjo:hover{\n    background-color: #FF8A65;\n    width: 100%;\n    border-bottom-left-radius: 0%;\n    border-bottom-right-radius: 0%;\n}\n/**estilos comentario */\n\n/**panel comentarios */\n.panel_comentarios{\n    width: 100%; \n    height: 380px;\n    overflow: auto;\n    /* overflow-y: scroll; */\n    padding-left:1em;\n    padding-right:1em;\n    border: 1px solid #F5F5F5;\n    margin-bottom: 1em;\n    border: solid 1px #607D8B;\n}\n.center{\n    text-align: center;\n}\n.modal-dialog{\n    width:80%;\n}\n/**panel comentarios */\n\n\n/**pantallas menores a 1080px */\n@media screen and (max-height: 1080px) {\n.calendario {\n    height: 800px;\n}\n}\n@media screen and (max-height: 768px) {\n.calendario {\n    height: 500px;\n}\n}\n", ""]);
 
 // exports
 
@@ -78798,6 +78890,29 @@ var render = function() {
         ? _c("md-progress-bar", { attrs: { "md-mode": "indeterminate" } })
         : _vm._e(),
       _vm._v(" "),
+      _vm.mensaje
+        ? _c(
+            "div",
+            { staticClass: "alert alert-success", attrs: { role: "alert" } },
+            [
+              _c(
+                "button",
+                {
+                  staticClass: "close",
+                  attrs: { type: "button", "aria-label": "Close" },
+                  on: { click: _vm.cerrarAlert }
+                },
+                [
+                  _c("span", { attrs: { "aria-hidden": "true" } }, [
+                    _vm._v("×")
+                  ])
+                ]
+              ),
+              _vm._v("\n            " + _vm._s(_vm.mensaje) + "\n        ")
+            ]
+          )
+        : _vm._e(),
+      _vm._v(" "),
       !_vm.progreso_1
         ? _c("div", { staticClass: "container-tabla" }, [
             _c("table", { attrs: { id: "tabla_solicitudes" } }, [
@@ -79349,77 +79464,82 @@ var render = function() {
               attrs: { role: "document" }
             },
             [
-              _c("div", { staticClass: "modal-content" }, [
-                _vm._m(0),
-                _vm._v(" "),
-                _c("div", { staticClass: "modal-body" }, [
-                  _c("div", [
-                    _c("div", { staticClass: "tab-content" }, [
-                      _c(
-                        "div",
-                        {
-                          staticClass: "tab-pane active",
-                          attrs: { role: "tabpanel", id: "ticket" }
-                        },
-                        [
-                          _vm.alert_actualizar
-                            ? _c(
-                                "div",
-                                {
-                                  class: "alert alert-" + _vm.estilo_alert,
-                                  attrs: { role: "alert" }
-                                },
-                                [
-                                  _c(
-                                    "button",
-                                    {
-                                      staticClass: "close",
-                                      attrs: {
-                                        type: "button",
-                                        "aria-label": "Close"
-                                      },
-                                      on: {
-                                        click: function($event) {
-                                          _vm.alert_actualizar = !_vm.alert_actualizar
+              _c(
+                "div",
+                { staticClass: "modal-content" },
+                [
+                  _vm._m(0),
+                  _vm._v(" "),
+                  _vm.loader
+                    ? _c("md-progress-bar", {
+                        attrs: { "md-mode": "indeterminate" }
+                      })
+                    : _vm._e(),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "modal-body" }, [
+                    _c("div", [
+                      _c("div", { staticClass: "tab-content" }, [
+                        _c(
+                          "div",
+                          {
+                            staticClass: "tab-pane active",
+                            attrs: { role: "tabpanel", id: "ticket" }
+                          },
+                          [
+                            _vm.alert_actualizar
+                              ? _c(
+                                  "div",
+                                  {
+                                    class: "alert alert-" + _vm.estilo_alert,
+                                    attrs: { role: "alert" }
+                                  },
+                                  [
+                                    _c(
+                                      "button",
+                                      {
+                                        staticClass: "close",
+                                        attrs: {
+                                          type: "button",
+                                          "aria-label": "Close"
+                                        },
+                                        on: {
+                                          click: function($event) {
+                                            _vm.alert_actualizar = !_vm.alert_actualizar
+                                          }
                                         }
-                                      }
-                                    },
-                                    [
-                                      _c(
-                                        "span",
-                                        { attrs: { "aria-hidden": "true" } },
-                                        [_vm._v("×")]
-                                      )
-                                    ]
-                                  ),
-                                  _vm._v(" "),
-                                  _c("p", [_vm._v(_vm._s(_vm.mensaje))]),
-                                  _vm._v(" "),
-                                  _vm.errores.length > 0
-                                    ? _c(
-                                        "ul",
-                                        _vm._l(_vm.errores, function(error) {
-                                          return _c("li", { key: error.key }, [
-                                            _vm._v(_vm._s(error))
-                                          ])
-                                        }),
-                                        0
-                                      )
-                                    : _vm._e()
-                                ]
-                              )
-                            : _vm._e(),
-                          _vm._v(" "),
-                          _c(
-                            "div",
-                            {
-                              staticClass: "row m-1",
-                              staticStyle: { "margin-top": "10px" }
-                            },
-                            [
-                              _vm._m(1),
-                              _vm._v(" "),
-                              _c("div", { staticClass: "col-lg-5" }, [
+                                      },
+                                      [
+                                        _c(
+                                          "span",
+                                          { attrs: { "aria-hidden": "true" } },
+                                          [_vm._v("×")]
+                                        )
+                                      ]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("p", [_vm._v(_vm._s(_vm.mensaje))]),
+                                    _vm._v(" "),
+                                    _vm.errores.length > 0
+                                      ? _c(
+                                          "ul",
+                                          _vm._l(_vm.errores, function(error) {
+                                            return _c(
+                                              "li",
+                                              { key: error.key },
+                                              [_vm._v(_vm._s(error))]
+                                            )
+                                          }),
+                                          0
+                                        )
+                                      : _vm._e()
+                                  ]
+                                )
+                              : _vm._e(),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "row m-1" }, [
+                              _c("div", { staticClass: "col-md-6" }, [
+                                _vm._m(1),
+                                _vm._v(" "),
                                 _c("p", [
                                   _vm._v(
                                     _vm._s(_vm.evento_seleccionado.cliente)
@@ -79427,421 +79547,573 @@ var render = function() {
                                 ])
                               ]),
                               _vm._v(" "),
-                              _vm._m(2),
+                              _c(
+                                "div",
+                                { staticClass: "col-md-6" },
+                                [
+                                  _vm._m(2),
+                                  _vm._v(" "),
+                                  _vm._l(_vm.evento_seleccionado.ots, function(
+                                    ot
+                                  ) {
+                                    return _c("p", { key: ot.id }, [
+                                      _c(
+                                        "a",
+                                        {
+                                          staticStyle: { color: "green" },
+                                          attrs: {
+                                            href: "/ots/" + ot.id,
+                                            target: "_blank"
+                                          }
+                                        },
+                                        [_vm._v(_vm._s(ot.ticket_id))]
+                                      )
+                                    ])
+                                  })
+                                ],
+                                2
+                              )
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "row m-1" }, [
+                              _c("div", { staticClass: "col-md-6" }, [
+                                _c("div", { staticClass: "form-group" }, [
+                                  _c("label", { attrs: { for: "" } }, [
+                                    _vm._v("Estado")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c(
+                                    "select",
+                                    {
+                                      directives: [
+                                        {
+                                          name: "model",
+                                          rawName: "v-model",
+                                          value:
+                                            _vm.evento_seleccionado.estado_id,
+                                          expression:
+                                            "evento_seleccionado.estado_id"
+                                        }
+                                      ],
+                                      staticClass: "form-control",
+                                      attrs: { disabled: "" },
+                                      on: {
+                                        change: function($event) {
+                                          var $$selectedVal = Array.prototype.filter
+                                            .call(
+                                              $event.target.options,
+                                              function(o) {
+                                                return o.selected
+                                              }
+                                            )
+                                            .map(function(o) {
+                                              var val =
+                                                "_value" in o
+                                                  ? o._value
+                                                  : o.value
+                                              return val
+                                            })
+                                          _vm.$set(
+                                            _vm.evento_seleccionado,
+                                            "estado_id",
+                                            $event.target.multiple
+                                              ? $$selectedVal
+                                              : $$selectedVal[0]
+                                          )
+                                        }
+                                      }
+                                    },
+                                    _vm._l(_vm.ticket_estados, function(e) {
+                                      return _c(
+                                        "option",
+                                        {
+                                          key: e.id,
+                                          domProps: { value: e.id }
+                                        },
+                                        [_vm._v(_vm._s(e.nombre))]
+                                      )
+                                    }),
+                                    0
+                                  )
+                                ])
+                              ]),
                               _vm._v(" "),
-                              _c("div", { staticClass: "col-lg-5" }, [
-                                _c("p", [
-                                  _vm._v(
-                                    _vm._s(_vm.evento_seleccionado.servicio)
+                              _c("div", { staticClass: "col-md-6" }, [
+                                _c("div", { staticClass: "form-group" }, [
+                                  _c("label", { attrs: { for: "" } }, [
+                                    _vm._v("Técnico Asignado")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c(
+                                    "select",
+                                    {
+                                      directives: [
+                                        {
+                                          name: "model",
+                                          rawName: "v-model",
+                                          value:
+                                            _vm.evento_seleccionado.tecnico_id,
+                                          expression:
+                                            "evento_seleccionado.tecnico_id"
+                                        }
+                                      ],
+                                      staticClass: "form-control",
+                                      on: {
+                                        change: function($event) {
+                                          var $$selectedVal = Array.prototype.filter
+                                            .call(
+                                              $event.target.options,
+                                              function(o) {
+                                                return o.selected
+                                              }
+                                            )
+                                            .map(function(o) {
+                                              var val =
+                                                "_value" in o
+                                                  ? o._value
+                                                  : o.value
+                                              return val
+                                            })
+                                          _vm.$set(
+                                            _vm.evento_seleccionado,
+                                            "tecnico_id",
+                                            $event.target.multiple
+                                              ? $$selectedVal
+                                              : $$selectedVal[0]
+                                          )
+                                        }
+                                      }
+                                    },
+                                    _vm._l(_vm.tecnicos, function(t) {
+                                      return _c(
+                                        "option",
+                                        {
+                                          key: t.id,
+                                          domProps: { value: t.id }
+                                        },
+                                        [_vm._v(_vm._s(t.nombre))]
+                                      )
+                                    }),
+                                    0
                                   )
                                 ])
                               ])
-                            ]
-                          ),
-                          _vm._v(" "),
-                          _c("div", { staticClass: "row m-1" }),
-                          _vm._v(" "),
-                          _c("div", { staticClass: "row m-1" }, [
-                            _c("div", { staticClass: "col-md-6" }, [
-                              _c("div", { staticClass: "form-group" }, [
-                                _c("label", { attrs: { for: "" } }, [
-                                  _vm._v("Estado")
-                                ]),
-                                _vm._v(" "),
-                                _c(
-                                  "select",
-                                  {
-                                    directives: [
-                                      {
-                                        name: "model",
-                                        rawName: "v-model",
-                                        value:
-                                          _vm.evento_seleccionado.estado_id,
-                                        expression:
-                                          "evento_seleccionado.estado_id"
-                                      }
-                                    ],
-                                    staticClass: "form-control",
-                                    attrs: { disabled: "" },
-                                    on: {
-                                      change: function($event) {
-                                        var $$selectedVal = Array.prototype.filter
-                                          .call($event.target.options, function(
-                                            o
-                                          ) {
-                                            return o.selected
-                                          })
-                                          .map(function(o) {
-                                            var val =
-                                              "_value" in o ? o._value : o.value
-                                            return val
-                                          })
-                                        _vm.$set(
-                                          _vm.evento_seleccionado,
-                                          "estado_id",
-                                          $event.target.multiple
-                                            ? $$selectedVal
-                                            : $$selectedVal[0]
-                                        )
-                                      }
-                                    }
-                                  },
-                                  _vm._l(_vm.ticket_estados, function(e) {
-                                    return _c(
-                                      "option",
-                                      { key: e.id, domProps: { value: e.id } },
-                                      [_vm._v(_vm._s(e.nombre))]
-                                    )
-                                  }),
-                                  0
-                                )
-                              ])
                             ]),
                             _vm._v(" "),
-                            _c("div", { staticClass: "col-md-6" }, [
-                              _c("div", { staticClass: "form-group" }, [
-                                _c("label", { attrs: { for: "" } }, [
-                                  _vm._v("Técnico Asignado")
-                                ]),
-                                _vm._v(" "),
-                                _c(
-                                  "select",
-                                  {
-                                    directives: [
-                                      {
-                                        name: "model",
-                                        rawName: "v-model",
-                                        value:
-                                          _vm.evento_seleccionado.tecnico_id,
-                                        expression:
-                                          "evento_seleccionado.tecnico_id"
-                                      }
-                                    ],
-                                    staticClass: "form-control",
-                                    on: {
-                                      change: function($event) {
-                                        var $$selectedVal = Array.prototype.filter
-                                          .call($event.target.options, function(
-                                            o
-                                          ) {
-                                            return o.selected
-                                          })
-                                          .map(function(o) {
-                                            var val =
-                                              "_value" in o ? o._value : o.value
-                                            return val
-                                          })
-                                        _vm.$set(
-                                          _vm.evento_seleccionado,
-                                          "tecnico_id",
-                                          $event.target.multiple
-                                            ? $$selectedVal
-                                            : $$selectedVal[0]
-                                        )
-                                      }
-                                    }
-                                  },
-                                  _vm._l(_vm.tecnicos, function(t) {
-                                    return _c(
-                                      "option",
-                                      { key: t.id, domProps: { value: t.id } },
-                                      [_vm._v(_vm._s(t.nombre))]
-                                    )
-                                  }),
-                                  0
-                                )
-                              ])
-                            ])
-                          ]),
-                          _vm._v(" "),
-                          _c("div", { staticClass: "row" }, [
-                            _c("div", { staticClass: "col-md-6" }, [
-                              _c("div", { staticClass: "form-group" }, [
-                                _c("label", { attrs: { for: "" } }, [
-                                  _vm._v("Fecha Visita")
-                                ]),
-                                _vm._v(" "),
-                                _c("input", {
-                                  directives: [
-                                    {
-                                      name: "model",
-                                      rawName: "v-model",
-                                      value:
-                                        _vm.evento_seleccionado.fecha_visita,
-                                      expression:
-                                        "evento_seleccionado.fecha_visita"
-                                    }
-                                  ],
-                                  staticClass: "form-control",
-                                  attrs: { type: "date" },
-                                  domProps: {
-                                    value: _vm.evento_seleccionado.fecha_visita
-                                  },
-                                  on: {
-                                    input: function($event) {
-                                      if ($event.target.composing) {
-                                        return
-                                      }
-                                      _vm.$set(
-                                        _vm.evento_seleccionado,
-                                        "fecha_visita",
-                                        $event.target.value
-                                      )
-                                    }
-                                  }
-                                })
-                              ])
-                            ]),
-                            _vm._v(" "),
-                            _c("div", { staticClass: "col-md-6" }, [
-                              _c("div", { staticClass: "form-group" }, [
-                                _c("label", { attrs: { for: "" } }, [
-                                  _vm._v("Bloque Horario")
-                                ]),
-                                _vm._v(" "),
-                                _c(
-                                  "select",
-                                  {
-                                    directives: [
-                                      {
-                                        name: "model",
-                                        rawName: "v-model",
-                                        value:
-                                          _vm.evento_seleccionado
-                                            .ticket_horarios_id,
-                                        expression:
-                                          "evento_seleccionado.ticket_horarios_id"
-                                      }
-                                    ],
-                                    staticClass: "form-control",
-                                    on: {
-                                      change: function($event) {
-                                        var $$selectedVal = Array.prototype.filter
-                                          .call($event.target.options, function(
-                                            o
-                                          ) {
-                                            return o.selected
-                                          })
-                                          .map(function(o) {
-                                            var val =
-                                              "_value" in o ? o._value : o.value
-                                            return val
-                                          })
-                                        _vm.$set(
-                                          _vm.evento_seleccionado,
-                                          "ticket_horarios_id",
-                                          $event.target.multiple
-                                            ? $$selectedVal
-                                            : $$selectedVal[0]
-                                        )
-                                      }
-                                    }
-                                  },
-                                  _vm._l(_vm.ticket_horarios, function(th) {
-                                    return _c(
-                                      "option",
-                                      {
-                                        key: th.id,
-                                        domProps: { value: th.id }
-                                      },
-                                      [
-                                        _vm._v(
-                                          _vm._s(
-                                            _vm
-                                              .moment(
-                                                "2020-01-01 " + th.hora_desde
-                                              )
-                                              .format("HH:mm") +
-                                              " - " +
-                                              _vm
-                                                .moment(
-                                                  "2020-01-01 " + th.hora_hasta
-                                                )
-                                                .format("HH:mm")
-                                          )
-                                        )
-                                      ]
-                                    )
-                                  }),
-                                  0
-                                )
-                              ])
-                            ])
-                          ]),
-                          _vm._v(" "),
-                          _c("div", { staticClass: "row" }, [
-                            _c("div", { staticClass: "col-md-12" }, [
-                              _c(
-                                "button",
-                                {
-                                  staticClass: "btn btn-redondeado",
-                                  on: {
-                                    click: function($event) {
-                                      return _vm.guardar()
-                                    }
-                                  }
-                                },
-                                [
-                                  _c("i", {
-                                    staticClass:
-                                      "glyphicon glyphicon-floppy-disk"
-                                  }),
-                                  _vm._v(" Guardar")
-                                ]
-                              )
-                            ])
-                          ])
-                        ]
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "div",
-                        {
-                          staticClass: "tab-pane",
-                          attrs: { role: "tabpanel", id: "comentarios" }
-                        },
-                        [
-                          _c(
-                            "div",
-                            {
-                              staticClass: "panel_comentarios",
-                              attrs: { id: "panel_comentarios" }
-                            },
-                            _vm._l(_vm.comentarios_modal, function(item) {
-                              return _c(
-                                "md-card",
-                                { key: item.id },
-                                [
-                                  _c(
-                                    "md-card-header",
-                                    [
-                                      _c("md-avatar", [
-                                        _c("img", {
-                                          attrs: {
-                                            src: _vm.image_src,
-                                            alt: "Avatar"
-                                          }
-                                        })
-                                      ]),
-                                      _vm._v(" "),
-                                      _c("div", { staticClass: "md-title" }, [
-                                        _vm._v(_vm._s(item.usuario.nombre))
-                                      ]),
-                                      _vm._v(" "),
-                                      _c("div", { staticClass: "md-subhead" }, [
-                                        _vm._v(
-                                          _vm._s(
-                                            _vm
-                                              .moment(item.created_at)
-                                              .format("DD/MM/YYYY HH:mm")
-                                          )
-                                        )
-                                      ])
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c("md-card-content", [
-                                    _vm._v(
-                                      "\n                                        " +
-                                        _vm._s(item.comentario) +
-                                        "\n                                    "
-                                    )
+                            _c("div", { staticClass: "row" }, [
+                              _c("div", { staticClass: "col-md-6" }, [
+                                _c("div", { staticClass: "form-group" }, [
+                                  _c("label", { attrs: { for: "" } }, [
+                                    _vm._v("Fecha Visita")
                                   ]),
                                   _vm._v(" "),
-                                  item.correo
-                                    ? _c(
-                                        "md-card-content",
-                                        _vm._l(
-                                          item.correo.destinatarios,
-                                          function(dest) {
-                                            return _c(
-                                              "md-chip",
-                                              {
-                                                key: dest.id,
-                                                staticClass:
-                                                  "md-accent chip-verde"
-                                              },
-                                              [
-                                                _vm._v(
-                                                  "\n                                            " +
-                                                    _vm._s("@" + dest.usuario) +
-                                                    "\n                                        "
-                                                )
-                                              ]
+                                  _c("input", {
+                                    directives: [
+                                      {
+                                        name: "model",
+                                        rawName: "v-model",
+                                        value:
+                                          _vm.evento_seleccionado.fecha_visita,
+                                        expression:
+                                          "evento_seleccionado.fecha_visita"
+                                      }
+                                    ],
+                                    staticClass: "form-control",
+                                    attrs: { type: "date" },
+                                    domProps: {
+                                      value:
+                                        _vm.evento_seleccionado.fecha_visita
+                                    },
+                                    on: {
+                                      input: function($event) {
+                                        if ($event.target.composing) {
+                                          return
+                                        }
+                                        _vm.$set(
+                                          _vm.evento_seleccionado,
+                                          "fecha_visita",
+                                          $event.target.value
+                                        )
+                                      }
+                                    }
+                                  })
+                                ])
+                              ]),
+                              _vm._v(" "),
+                              _c("div", { staticClass: "col-md-6" }, [
+                                _c("div", { staticClass: "form-group" }, [
+                                  _c("label", { attrs: { for: "" } }, [
+                                    _vm._v("Bloque Horario")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c(
+                                    "select",
+                                    {
+                                      directives: [
+                                        {
+                                          name: "model",
+                                          rawName: "v-model",
+                                          value:
+                                            _vm.evento_seleccionado
+                                              .ticket_horarios_id,
+                                          expression:
+                                            "evento_seleccionado.ticket_horarios_id"
+                                        }
+                                      ],
+                                      staticClass: "form-control",
+                                      on: {
+                                        change: function($event) {
+                                          var $$selectedVal = Array.prototype.filter
+                                            .call(
+                                              $event.target.options,
+                                              function(o) {
+                                                return o.selected
+                                              }
                                             )
-                                          }
-                                        ),
-                                        1
+                                            .map(function(o) {
+                                              var val =
+                                                "_value" in o
+                                                  ? o._value
+                                                  : o.value
+                                              return val
+                                            })
+                                          _vm.$set(
+                                            _vm.evento_seleccionado,
+                                            "ticket_horarios_id",
+                                            $event.target.multiple
+                                              ? $$selectedVal
+                                              : $$selectedVal[0]
+                                          )
+                                        }
+                                      }
+                                    },
+                                    _vm._l(_vm.ticket_horarios, function(th) {
+                                      return _c(
+                                        "option",
+                                        {
+                                          key: th.id,
+                                          domProps: { value: th.id }
+                                        },
+                                        [
+                                          _vm._v(
+                                            _vm._s(
+                                              _vm
+                                                .moment(
+                                                  "2020-01-01 " + th.hora_desde
+                                                )
+                                                .format("HH:mm") +
+                                                " - " +
+                                                _vm
+                                                  .moment(
+                                                    "2020-01-01 " +
+                                                      th.hora_hasta
+                                                  )
+                                                  .format("HH:mm")
+                                            )
+                                          )
+                                        ]
                                       )
-                                    : _vm._e()
-                                ],
-                                1
-                              )
-                            }),
-                            1
-                          ),
-                          _vm._v(" "),
-                          _c("div", { staticClass: "row m-1" }, [
-                            _c("textarea", {
-                              directives: [
-                                {
-                                  name: "model",
-                                  rawName: "v-model",
-                                  value: _vm.comentario,
-                                  expression: "comentario"
-                                }
-                              ],
-                              staticClass: "form-control",
-                              attrs: {
-                                name: "",
-                                placeholder: "Comentario...",
-                                id: "",
-                                cols: "30",
-                                rows: "2"
-                              },
-                              domProps: { value: _vm.comentario },
-                              on: {
-                                input: function($event) {
-                                  if ($event.target.composing) {
-                                    return
-                                  }
-                                  _vm.comentario = $event.target.value
-                                }
-                              }
-                            })
-                          ]),
-                          _vm._v(" "),
-                          _c("div", { staticClass: "row m-1" }, [
-                            _c("div", { staticClass: "panel panel-default" }, [
-                              _c("div", { staticClass: "panel-body" }, [
+                                    }),
+                                    0
+                                  )
+                                ])
+                              ])
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "row" }, [
+                              _c("div", { staticClass: "col-md-12" }, [
+                                _c("div", { staticClass: "form-group" }, [
+                                  _c("label", { attrs: { for: "" } }, [
+                                    _vm._v("Comentario Modificación")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("textarea", {
+                                    directives: [
+                                      {
+                                        name: "model",
+                                        rawName: "v-model",
+                                        value:
+                                          _vm.evento_seleccionado.comentario,
+                                        expression:
+                                          "evento_seleccionado.comentario"
+                                      }
+                                    ],
+                                    staticClass: "form-control",
+                                    attrs: {
+                                      name: "",
+                                      id: "",
+                                      cols: "30",
+                                      rows: "3"
+                                    },
+                                    domProps: {
+                                      value: _vm.evento_seleccionado.comentario
+                                    },
+                                    on: {
+                                      input: function($event) {
+                                        if ($event.target.composing) {
+                                          return
+                                        }
+                                        _vm.$set(
+                                          _vm.evento_seleccionado,
+                                          "comentario",
+                                          $event.target.value
+                                        )
+                                      }
+                                    }
+                                  })
+                                ])
+                              ])
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "row" }, [
+                              _c("div", { staticClass: "col-md-12" }, [
                                 _c(
                                   "button",
                                   {
-                                    staticClass:
-                                      "btn float-right btn-redondeado",
-                                    attrs: { type: "button" },
+                                    staticClass: "btn btn-redondeado",
                                     on: {
                                       click: function($event) {
-                                        return _vm.comentar(
-                                          _vm.evento_seleccionado
-                                        )
+                                        return _vm.guardar()
                                       }
                                     }
                                   },
-                                  [_vm._v("Comentar")]
+                                  [
+                                    _c("i", {
+                                      staticClass:
+                                        "glyphicon glyphicon-floppy-disk"
+                                    }),
+                                    _vm._v(" Guardar")
+                                  ]
                                 )
                               ])
                             ])
-                          ])
-                        ]
-                      )
+                          ]
+                        ),
+                        _vm._v(" "),
+                        _c(
+                          "div",
+                          {
+                            staticClass: "tab-pane",
+                            attrs: { role: "tabpanel", id: "comentarios" }
+                          },
+                          [
+                            _c(
+                              "div",
+                              {
+                                staticClass: "panel_comentarios",
+                                attrs: { id: "panel_comentarios" }
+                              },
+                              [
+                                _c(
+                                  "md-card",
+                                  [
+                                    _c(
+                                      "md-card-header",
+                                      [
+                                        _c("md-avatar", [
+                                          _c("img", {
+                                            attrs: {
+                                              src: _vm.image_src,
+                                              alt: "Avatar"
+                                            }
+                                          })
+                                        ]),
+                                        _vm._v(" "),
+                                        _c("div", { staticClass: "md-title" }, [
+                                          _vm._v(
+                                            _vm._s(
+                                              _vm.evento_seleccionado.usuario
+                                            )
+                                          )
+                                        ]),
+                                        _vm._v(" "),
+                                        _c(
+                                          "div",
+                                          { staticClass: "md-subhead" },
+                                          [
+                                            _vm._v(
+                                              _vm._s(
+                                                _vm
+                                                  .moment(
+                                                    _vm.evento_seleccionado
+                                                      .created_at
+                                                  )
+                                                  .format("DD/MM/YYYY HH:mm")
+                                              )
+                                            )
+                                          ]
+                                        )
+                                      ],
+                                      1
+                                    ),
+                                    _vm._v(" "),
+                                    _c("md-card-content", [
+                                      _vm._v(
+                                        "\n                                        " +
+                                          _vm._s(
+                                            _vm.evento_seleccionado.descripcion
+                                          ) +
+                                          "\n                                    "
+                                      )
+                                    ])
+                                  ],
+                                  1
+                                ),
+                                _vm._v(" "),
+                                _vm._l(_vm.comentarios_modal, function(item) {
+                                  return _c(
+                                    "md-card",
+                                    { key: item.id },
+                                    [
+                                      _c(
+                                        "md-card-header",
+                                        [
+                                          _c("md-avatar", [
+                                            _c("img", {
+                                              attrs: {
+                                                src: _vm.image_src,
+                                                alt: "Avatar"
+                                              }
+                                            })
+                                          ]),
+                                          _vm._v(" "),
+                                          _c(
+                                            "div",
+                                            { staticClass: "md-title" },
+                                            [
+                                              _vm._v(
+                                                _vm._s(item.usuario.nombre)
+                                              )
+                                            ]
+                                          ),
+                                          _vm._v(" "),
+                                          _c(
+                                            "div",
+                                            { staticClass: "md-subhead" },
+                                            [
+                                              _vm._v(
+                                                _vm._s(
+                                                  _vm
+                                                    .moment(item.created_at)
+                                                    .format("DD/MM/YYYY HH:mm")
+                                                )
+                                              )
+                                            ]
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c("md-card-content", [
+                                        _vm._v(
+                                          "\n                                        " +
+                                            _vm._s(item.comentario) +
+                                            "\n                                    "
+                                        )
+                                      ]),
+                                      _vm._v(" "),
+                                      item.correo
+                                        ? _c(
+                                            "md-card-content",
+                                            _vm._l(
+                                              item.correo.destinatarios,
+                                              function(dest) {
+                                                return _c(
+                                                  "md-chip",
+                                                  {
+                                                    key: dest.id,
+                                                    staticClass:
+                                                      "md-accent chip-verde"
+                                                  },
+                                                  [
+                                                    _vm._v(
+                                                      "\n                                            " +
+                                                        _vm._s(
+                                                          "@" + dest.usuario
+                                                        ) +
+                                                        "\n                                        "
+                                                    )
+                                                  ]
+                                                )
+                                              }
+                                            ),
+                                            1
+                                          )
+                                        : _vm._e()
+                                    ],
+                                    1
+                                  )
+                                })
+                              ],
+                              2
+                            ),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "row m-1" }, [
+                              _c("textarea", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model",
+                                    value: _vm.comentario,
+                                    expression: "comentario"
+                                  }
+                                ],
+                                staticClass: "form-control",
+                                attrs: {
+                                  name: "",
+                                  placeholder: "Comentario...",
+                                  id: "",
+                                  cols: "30",
+                                  rows: "2"
+                                },
+                                domProps: { value: _vm.comentario },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.comentario = $event.target.value
+                                  }
+                                }
+                              })
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "row m-1" }, [
+                              _c(
+                                "div",
+                                { staticClass: "panel panel-default" },
+                                [
+                                  _c("div", { staticClass: "panel-body" }, [
+                                    _c(
+                                      "button",
+                                      {
+                                        staticClass:
+                                          "btn float-right btn-redondeado",
+                                        attrs: { type: "button" },
+                                        on: {
+                                          click: function($event) {
+                                            return _vm.comentar(
+                                              _vm.evento_seleccionado
+                                            )
+                                          }
+                                        }
+                                      },
+                                      [_vm._v("Comentar")]
+                                    )
+                                  ])
+                                ]
+                              )
+                            ])
+                          ]
+                        )
+                      ])
                     ])
-                  ])
-                ]),
-                _vm._v(" "),
-                _vm._m(3)
-              ])
+                  ]),
+                  _vm._v(" "),
+                  _vm._m(3)
+                ],
+                1
+              )
             ]
           )
         ]
@@ -79895,26 +80167,18 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "col-lg-1" }, [
-      _c("div", { staticClass: "form-group" }, [
-        _c("label", { attrs: { for: "" } }, [
-          _c("i", { staticClass: "glyphicon glyphicon-user" }),
-          _vm._v(" Cliente")
-        ])
-      ])
+    return _c("label", { attrs: { for: "" } }, [
+      _c("i", { staticClass: "glyphicon glyphicon-user" }),
+      _vm._v(" Cliente")
     ])
   },
   function() {
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "col-lg-1" }, [
-      _c("div", { staticClass: "form-group" }, [
-        _c("label", { attrs: { for: "" } }, [
-          _c("i", { staticClass: "glyphicon glyphicon-hdd" }),
-          _vm._v(" Servicio")
-        ])
-      ])
+    return _c("label", { attrs: { for: "" } }, [
+      _c("i", { staticClass: "glyphicon glyphicon-file" }),
+      _vm._v(" OT")
     ])
   },
   function() {

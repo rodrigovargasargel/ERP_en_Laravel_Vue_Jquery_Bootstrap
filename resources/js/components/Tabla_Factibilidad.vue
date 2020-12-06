@@ -89,6 +89,10 @@
     <md-progress-bar md-mode="indeterminate" v-if="progreso_1"></md-progress-bar>
     <md-progress-bar md-mode="indeterminate" v-if="progreso_2"></md-progress-bar>
 
+            <div class="alert alert-success" role="alert" v-if="mensaje">
+                <button type="button" class="close" @click="cerrarAlert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                {{mensaje}}
+            </div>
 
             <div class="container-tabla" v-if="!progreso_1">
                 <table class="" id="tabla_solicitudes">
@@ -326,7 +330,8 @@ export default {
         edicion:false,
         progreso_1:true,
         progreso_2:false,
-        fechas_excel:''
+        fechas_excel:'',
+        mensaje:''
     }),
     mounted(){
         this.cargarTipoClientes();
@@ -479,7 +484,7 @@ export default {
             await this.axios.put(`/contacto_factibilidad/${item.id}`,item).then((res)=>{
                 console.log('item actualizado',res);
                 let actualizado = res.data.data;
-
+                this.mensaje = res.data.mensaje;
                 //actualizar el item del array de objetos para que quede reactivo
                 Vue.set(this.searched, index,actualizado);
                 // this.searched.$set(index, actualizado);
@@ -617,6 +622,11 @@ export default {
 
         formatearFecha(fecha){
             return this.moment(fecha).format('DD/MM/YYYY HH:mm');
+        },
+
+        cerrarAlert(){
+            $('.close').alert();
+            this.mensaje = '';
         }
     },
     computed: {
@@ -707,6 +717,24 @@ tr:nth-child(even) {
     margin-top:1em;
     border:1px solid #B0BEC5;
 }
+@media screen and (min-height:768px){
+    .container-tabla {
+        max-height: 540px;
+    }
+}
+
+@media screen and (min-height:960px){
+    .container-tabla {
+        max-height: 750px;
+    }
+}
+
+@media screen and (min-height:1080px){
+    .container-tabla {
+        max-height: 800px;
+    }
+}
+
   /* table {
   border-collapse: collapse;
   width: 100%;
