@@ -72,10 +72,16 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/usuarios/nivel_usuario/{nivel_id}','Usuario_Controller@usuarios_nivel')->name('usuarios.nivel');
         Route::put('/ticket/{id}/actualizar','TicketController@actualizar')->name('tickets.actualizar');
         Route::get('/ticket/{id}/resumen_historico','TicketController@resumen_historico');
+        Route::post('/ticket/checklist/{id}','TicketController@checklist');
         Route::post('/ticket/subir_archivos','TicketController@subir_archivos')->name('ticket/subir_archivos');
         Route::put('/ticket/show', 'TicketController@lista_filtro')->name("/ticket/show");
+
         Route::post('/set_latitud_servicio', 'ServicioController@set_latitud_servicio');
         Route::post('/set_longitud_servicio', 'ServicioController@set_longitud_servicio');
+
+        Route::get('/ticket_horarios','TicketController@bloques_horarios');
+        Route::post('/ticket/{ticket_id}/comentar','TicketController@agregar_comentario');
+
         /**============================ TICKETS =================================== */
 
         /**============================ RUTAS FERMIN ============================== */
@@ -84,6 +90,7 @@ Route::group(['middleware' => ['auth']], function () {
 
         Route::get('/get_clientes', 'ClienteController@getClientes')->name('get_clientes');
         Route::get('/clientes/servicios/{cliente}', 'ClienteServicioController@servicios');
+        Route::get('/clientes/tickets/{cliente}', 'ClienteServicioController@tickets');
         Route::post('/guardar_cliente', 'ClienteController@storeAjax');
         Route::get('/clientes/ciudad/{region}', 'ClienteController@getCiudades');
         Route::get('/clientes_load', 'ClienteController@getClienteSelect');
@@ -103,6 +110,9 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/servicios/filtro', 'ServicioController@lista_filtro');
         Route::post('/servicios/ppoe', 'ServicioController@usuarioPppoe');
         Route::get('/logs/eventos', 'LogEventoController@show');
+       // Route::get('/servicios/lista_informe', 'ServicioController@lista_informe')->name('/servicios/lista_informe');
+        Route::get('/informes/lista_servicios', 'ServicioController@lista_informe')->name('/informes/lista_servicios');
+
 
         Route::get('/main', 'HomeController@index')->name("main");
         Route::get('/minor', 'HomeController@index')->name("minor");
@@ -212,6 +222,7 @@ Route::group(['middleware' => ['auth']], function () {
        Route::get('/inventarios/devolucion_equipo', 'existencias_trasladoController@devolucion_equipo')->name('/inventarios/devolucion_equipo');
        Route::get('/inventarios/carga_stock/{id_bodega}', 'existencias_trasladoController@carga_inventarios')->name('/inventarios/carga_stock');
        Route::get('/inventarios/cargar_servicios/{id_cliente}', 'existencias_trasladoController@cargar_servicios')->name('/inventarios/cargar_servicios');
+       Route::get('/inventarios/servicios/{rut}', 'existencias_trasladoController@cargar_servicios_2')->name('/inventarios/servicios');
        Route::post('/inventarios/entrega_equipos_guardar', 'existencias_trasladoController@entrega_equipos_guardar')->name('/inventarios/entrega_equipos_guardar');
 
        Route::get('/inventarios/stock_inicial', 'existenciaController@stock_inicial')->name('/inventarios/stock_inicial');

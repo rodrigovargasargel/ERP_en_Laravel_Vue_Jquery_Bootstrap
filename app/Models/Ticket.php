@@ -91,7 +91,7 @@ class Ticket extends Model
     }
 
 
-    public function ticket_horarios()
+    public function ticket_horario()
     {
         return $this->belongsTo(TicketHorario::class, 'ticket_horarios_id', 'id');
 

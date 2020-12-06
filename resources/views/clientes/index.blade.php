@@ -5,6 +5,7 @@
 @include('clientes.show')
 @include('clientes.modalContactos')
 @include('clientes.modalVerServicios')
+@include('clientes.modalVerTickets')
 
 <div class="row wrapper border-bottom white-bg page-heading">
 	<div class="col-lg-10">
@@ -52,6 +53,7 @@
 									            <th>Correo</th>
 									            <th>Telefono</th>
 									            <th>Servicios</th>
+												<th>Tickets <img src="{!! asset('img/new.gif') !!}"</th>
 									            <th>Opciones</th>
 									        </tr>
 									    </thead>
@@ -261,7 +263,7 @@
 	$(document).ready( function () {
 	    table = $('#laravel_datatable').DataTable({
             pageLength: 50,
-            order: [[ 1, "asc" ]],
+            order: [[ 5, "desc" ]],
             responsive: true,
             dom: '<"html5buttons"B>lTfgitp',
             buttons: [
@@ -275,6 +277,7 @@
 	                    { data: 'correo', name: 'correo' },
 	                    { data: 'telefono', name: 'telefono' },
 	                    { data: 'servicios', name: 'servicios', orderable: false, searchable: false },
+                   		{ data: 'tickets', name: 'tickets', searchable: false },
 	                    { data: 'action', name: 'action', orderable: false, searchable: false}
 	                 ],
 	           language: {url: 'json/lenguaje_tata_table.json'},
@@ -364,7 +367,10 @@
     $(document).on('click', '.verServiciosCliente', function() {
         $('#modalVerServicios').modal('show');
         // parametros para armar la data table
+
+
         var id = $(this).attr('attr');
+        console.log(id);
         $("#servicio_rut_dv").val(id);
         var nombre_cliente = $(this).attr('data-nombre'); 
         $("#servicio_nombre_cliente").val(nombre_cliente);
@@ -394,6 +400,44 @@
 	                 ],
 	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 	    });
+    });
+
+    $(document).on('click', '.verTicketsCliente', function() {
+        $('#modalVerTickets').modal('show');
+        // parametros para armar la data table
+
+
+        var id = $(this).attr('attr');
+        console.log(id);
+        $("#servicio_rut_dv").val(id);
+        var nombre_cliente = $(this).attr('data-nombre');
+        $("#servicio_nombre_cliente").val(nombre_cliente);
+        $('.modal-title-servicio').html(nombre_cliente);
+        var url = "{{ url('clientes/tickets') }}/"+id;
+        tablita = $('#tabla_ver_tickets').DataTable({
+            "autoWidth": false,
+            "destroy": true,
+            "paging": true,
+            "searching": true,
+            "processing": true,
+            "serverSide": false,
+            "order": [[0, 'desc']],
+            "dom": '<"html5buttons"B>lTfgitp',
+            "ajax": url,
+            "columns": [
+                { data: 'id', name: 'id' },
+                { data: 'created_at', name: 'created_at'},
+                { data: 'ticket_origen.nombre', name: 'Origen'},
+                { data: 'nombre_solicitante', name: 'Solicitante'},
+                { data: 'ticket_area.nombre', name: 'Area'},
+                { data: 'usuario.nombre', name: 'Usuario'},
+                { data: 'ticket_estado.nombre', name: 'Estado'},
+                { data: 'descripcion', name: 'descripcion'}
+
+
+            ],
+            "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+        });
     });
 
     $(document).on('click', '.edit-contacto', function() {

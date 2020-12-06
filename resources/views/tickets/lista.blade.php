@@ -250,9 +250,9 @@
     </div>
 
     <!--show archivos adjuntos-->
-    <div class="modal inmodal" id="myModal3" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal inmodal " id="myModal3" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog">
-            <div class="modal-content animated bounceInRight">
+            <div class="modal-content animated bounceInRight modal-lg">
                 <!-- <div class="modal-header">
                      <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
                      <i class="fa fa-laptop modal-icon"></i>
@@ -280,7 +280,7 @@
       <div class="modal-content">
         <div class="modal-header">
           <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-          <h4 class="modal-title" id="myModalLabel">Historial Ticket</h4>
+          <h4 class="modal-title" id="myModalLabel">Historial Ticket <div id="encabezado_ticket"></div></h4>
         </div>
         <div class="modal-body">
         <h3 style="width: 100%;background-color:#4CAF50;color:#fff;padding:0.1em;">Comentarios</h3>
@@ -391,8 +391,15 @@
 
                 success:function(data){
 
+                    let encabezado;
                     let comentarios = data.comentarios;
                     let auditorias = data.auditorias;
+                    if (ticket.clientes !== null) {
+                        $('#encabezado_ticket').html('N° '+ticket.id + ' ||  Creado Por: '+ticket.usuario.nombre + ' ||  Area: '+ticket.ticket_area.nombre + ' || Cliente: '+ticket.clientes.nombre);
+                    }
+                    else{
+                        $('#encabezado_ticket').html('N° '+ticket.id + ' ||  Creado Por: '+ticket.usuario.nombre + ' ||  Area: '+ticket.ticket_area.nombre );
+                    }
 
                     let tabla_comentarios = `
                     <div class="table-responsive">

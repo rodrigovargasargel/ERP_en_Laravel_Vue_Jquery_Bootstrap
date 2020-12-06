@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\factura_pago;
+use App\view_servicios;
 use DataTables;
 
 use App\mantenedor_bodega;
@@ -124,6 +125,13 @@ class ServicioController extends Controller
         $servicio->cliente_nombre = @$servicio->clientes->nombre;
 
         return \Response::json($servicio);
+    }
+
+    public function lista_informe(){
+        $servicios=view_servicios::query()->get();
+        //dd($servicios[0]->nombre);
+        return  view('servicios.informe', ['servicios'=>$servicios]);
+
     }
 
     public function create(Request $request){

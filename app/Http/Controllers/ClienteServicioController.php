@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Ticket;
+use App\Models\TicketComentario;
 use DataTables;
 use App\Models\Cliente;
 use App\Models\FacturasDetalle;
@@ -68,6 +70,16 @@ class ClienteServicioController extends Controller
             ->rawColumns(['servicios', 'action'])
             ->make(true);
 	}
+
+	public function tickets($id_cliente){
+
+	        $tickets=Ticket::query()->with('usuario')->with('ticket_origen')->with('ticket_area')->with('ticket_estado')->where('cliente_id','=',$id_cliente);
+            return DataTables::of($tickets)
+
+                ->rawColumns(['tickets'])
+                ->make(true);
+
+    }
 
     public function filtrarDocsExtras(Cliente $cliente){
         $startDate = $cliente->startDate;

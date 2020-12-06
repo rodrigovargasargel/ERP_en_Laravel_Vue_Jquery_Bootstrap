@@ -72,9 +72,17 @@
         @endsection
 <!-- tus funciones javascript locales -->
         @section('mijava')
+        
             <script>
+                $.ajaxSetup({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    }
+                });
                 var checklists = {!! json_encode($checklists->toArray()) !!};
-
+                var ticket = {!! json_encode($ticket->toArray())!!};
+                var respuestas = {!! json_encode($respuestas->toArray())!!};
+                console.log('respuestas',respuestas);
                 function armarChecklist(){
                     let tabs = `<ul class="nav nav-tabs" role="tablist">`;
                     let tab_contenido = `<div class="tab-content">`;
@@ -86,17 +94,31 @@
                             seccion.parametros.forEach(p => {
                                 let input = ``;
                                 if(p.tipo == 'texto'){
-                                    input += `<input style="width:100%;" type="text" id="${check.id}-${seccion.id}${p.id}"/>`;
+                                    let resp = respuestas.find(item=>{
+                                        return item.seccion_checklist_has_parametro_id == p.pivot.id
+                                    });
+                                    console.log('res',resp);
+                                    input += `<input style="width:100%;" type="text" id="${p.pivot.id}" value="${resp?resp.respuesta_texto:''}"/>`;
                                 }
                                 if(p.tipo == 'numero'){
-                                    input += `<input style="width:100%;" type="number" id="${check.id}-${seccion.id}${p.id}"/>`
+                                    let resp = respuestas.find(item=>{
+                                        return item.seccion_checklist_has_parametro_id == p.pivot.id
+                                    });
+                                    input += `<input style="width:100%;" type="number" id="${p.pivot.id}" value="${resp?resp.respuesta_numerica:''}"/>`
                                 }
                                 if(p.tipo == 'radio'){
-                                    input = ` <label class="radio-inline"><input type="radio" name="${check.id}-${seccion.id}${p.id}">Si</label>
-                                            <label class="radio-inline"><input type="radio" name="${check.id}-${seccion.id}${p.id}">No</label> `
+                                    let resp = respuestas.find(item=>{
+                                        return item.seccion_checklist_has_parametro_id == p.pivot.id
+                                    });
+                                    let valor = null;
+                                    if(resp){
+                                        valor = resp.respuesta_numerica;
+                                    }
+                                    input = ` <label class="radio-inline"><input type="radio" name="${p.pivot.id}" ${valor == 1?'checked':null} value="1">Si</label>
+                                            <label class="radio-inline"><input type="radio" name="${p.pivot.id}" ${valor == 0?'checked':null} value="0">No</label> `
                                 }
                                 if(p.tipo == 'archivo'){
-                                    input = `<input type="file" id="${check.id}-${seccion.id}${p.id}" name="${check.id}-${seccion.id}${p.id}">`;
+                                    input = `<input type="file" id="${p.pivot.id}" name="${p.pivot.id}">`;
                                 }
                                 tabla +=    `<td>
                                                 <table class="table table-bordered">
@@ -137,8 +159,55 @@
                 armarChecklist();
 
     function guardarChecklist(id,index){
+        let checklist = checklists[index];
+        let body = [];
+        var form_data = new FormData();
+        form_data.append('checklists_id',checklist.id);
+        checklist.secciones.forEach(seccion => {
+            seccion.parametros.forEach(par => {
+                
+                if(par.tipo == 'texto' || par.tipo == 'numero'){
+                    let valor = $(`#${par.pivot.id}`).val();
+                    form_data.append(`${par.pivot.id}`,valor)
+                    /* body.push({
+                        seccion_parametro_id:par.pivot.id,
+                        parametro_id:par.id,
+                        valor:valor
+                    });  */
+                }
+
+                if(par.tipo == 'radio'){
+                    let valor = $(`input[type='radio'][name='${par.pivot.id}']:checked`).val();
+                    form_data.append(`${par.pivot.id}`,valor)
+                }
+
+                if(par.tipo == 'archivo'){
+                    var file_data = $(`#${par.pivot.id}`).prop('files')[0];
+                    form_data.append(`${par.pivot.id}`, file_data);
+                }
+                
+            });
+        });
+        enviarPeticion(form_data);
+        console.log('form-data',form_data);
         console.log('guardar checklist',id);
         console.log('check',checklists[index]); 
+    }
+
+    function enviarPeticion(form_data){
+        
+        $.ajax({
+                url         : `{{url("/ticket/checklist")}}/${ticket.id}`,
+                dataType    : 'json',           // what to expect back from the PHP script, if anything
+                cache       : false,
+                contentType : false,
+                processData : false,
+                data        : form_data,                         
+                type        : 'post',
+                success     : function(output){
+                    alert(output);              // display response from the PHP script, if any
+                }
+         });
     }
                 //console.log('checklists',checklists);
                 $(document).ready(function() {
