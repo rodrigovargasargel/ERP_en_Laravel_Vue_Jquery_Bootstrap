@@ -3,7 +3,7 @@
 		<div class="modal-content">
 			<div class="modal-header">
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-				<h4 class="modal-title text-center">Cerrar OT <span class="id_tkt"></span> -> Ticket <span class="id_tkt"></span> </h4>
+				<h4 class="modal-title text-center">Finalizar OT <span class="id_tkt"></span> -> Ticket <span class="id_tkt"></span> </h4>
 			</div>
 			<div class="modal-body">
 			  <div class="row">
@@ -80,6 +80,11 @@
 					<div class="col-xs-4 col-sm-3 col-md-2 text-center">
 						<button type="button" id="graba-cierre" class="btn btn-primary">Grabar</button>
 					</div>
+					@if ((@Auth::user()->tipo_usuario == 1)|| (@Auth::user()->tipo_usuario == 0))
+						<div class="col-xs-4 col-sm-3 col-md-2 text-center">
+							<a class="btn btn-danger btn-sm btn-cerrar hidden" title="CERRAR OT"> CERRAR OT</a>
+						</div>
+					@endif
 				</form>
 			  </div>
 			</div>

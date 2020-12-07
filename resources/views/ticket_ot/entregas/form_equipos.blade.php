@@ -41,7 +41,7 @@
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label"></label>
                                     <div class="col-sm-10">
-                                        <select class="selectpicker form-control col-sm-10 form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="carga_servivio(this)">
+                                        <select class="selectpicker form-control col-sm-10 form-control" style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="carga_servivio(this)" disabled>
                                             <option value="">Seleccione Cliente</option>
                                             @foreach($clientes as $cliente)
                                                 <option value="{{$cliente->id}}" rut="{{$cliente->rut}}">{{$cliente->nombre}}-{{$cliente->rut}}</option>

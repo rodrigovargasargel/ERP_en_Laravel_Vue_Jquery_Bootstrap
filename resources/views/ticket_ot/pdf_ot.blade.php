@@ -81,7 +81,7 @@
 									<th class="text-right"> Fecha Visita : </th>
 									<td class="borde-abajo"> {{ @$data->tickets->fecha_visita }} </td>
 									<th class="text-right"> Horario : </th>
-									<td class="borde-abajo"> {{ @$data->tickets->ticket_horarios->hora_desde != null ? @date("H:i", strtotime(@$data->tickets->ticket_horarios->hora_desde)) : " " }} - {{ @$data->tickets->ticket_horarios->hora_hasta != null ? @date("H:i", strtotime(@$data->tickets->ticket_horarios->hora_hasta)) : " " }} </td>
+									<td class="borde-abajo"> {{ @$data->tickets->ticket_horario->hora_desde != null ? @date("H:i", strtotime(@$data->tickets->ticket_horario->hora_desde)) : " " }} - {{ @$data->tickets->ticket_horario->hora_hasta != null ? @date("H:i", strtotime(@$data->tickets->ticket_horario->hora_hasta)) : " " }} </td>
 								</tr>
 								<tr>
 									<th class="text-right"> Estación : </th>
@@ -162,8 +162,28 @@
 				@endforeach
 			</tbody>
 		</table>
+		<br> &nbsp;
+		<table class="bord3s" width="100%">
+			<tbody>
+				<tr>
+					<td>
+						&nbsp;
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<br> &nbsp;
+		<table  width="100%">
+			<tbody>
+				<tr>
+					<td class="borde-abajo">
+						Programado por:
+					</td>
+				</tr>
+			</tbody>
+		</table>
 
-		@for ($x = $cont; $x < 18; $x++)
+		@for ($x = $cont; $x < 15; $x++)
 			<br> &nbsp;
 		@endfor
 		<table width="100%">
@@ -212,12 +232,13 @@
 		</table>
 		<br> &nbsp;
 		<br> &nbsp;
-		<table>
+		<table width="100%">
 			<tbody>
 				<tr>
-					<td> <small> Fecha impresión : {{ date("d-m-Y") }} </small> </td>
-					<td> <small> - Fecha creación OT: {{ @date("d-m-Y", @strtotime($data->created_at)) }} </small> </td>
-					<td> <small> - Fecha ult. modificación : {{ @date("d-m-Y", @strtotime($data->updated_at)) }} </small> </td>
+					<td width="20%"> <small> Fecha impresión: {{ date("d-m-Y") }} </small> </td>
+					<td width="18%"> <small> - Creación OT: {{ @date("d-m-Y", @strtotime($data->created_at)) }} </small> </td>
+					<td width="23%"> <small> - Última modificación: {{ @date("d-m-Y", @strtotime($data->updated_at)) }} </small> </td>
+					<td width="39%"> Técnico de Soporte: ___________________________________ </td>
 				</tr>
 			</tbody>
 		</table>
