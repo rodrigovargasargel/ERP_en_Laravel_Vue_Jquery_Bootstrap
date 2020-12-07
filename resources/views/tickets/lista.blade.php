@@ -186,6 +186,14 @@
                                             @elseif ($ticket->area_id == 3)
                                                 <a class="fa fa-copy {{$clase}}" title="CREAR OT" href="{{ route('ots.crear',$ticket->id) }}"></a>
                                             @endif
+
+                                            @if (($ticket->ticket_ot->count() > 0) && ( (@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==0) ))
+                                                @php ($fila = $ticket->ticket_ot->first())
+                                                @if($fila->estado_id == 7 )
+                                                    <a class="btn-sm fa fa-cog btn-cerrar cierre{{ $fila->id }}" attr="{{ @$ticket->id }}" ot="{{ $fila->id }}" estado="{{ $fila->estado_id }}" title="CERRAR OT"></a>
+                                                @endif
+                                            @endif
+
                                         </td>
                                     </tr>
                                 @endforeach
@@ -304,7 +312,10 @@
     </div>
   </div>
   
-  
+    @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
+        @include('ticket_ot.modal_cerrar_ot')
+    @endif
+
 @endsection
 @section('mijava')
     <script>
@@ -508,6 +519,58 @@
             var myDNI = $(this).data('id');
             document.getElementById('imageBox').src = '{{'../storage/'}}' + myDNI ;
         });
+
+        $(document).on('click', '.btn-cerrar', function() {
+            $(".id_tkt").html($(this).attr('attr'));
+            $("#nro_ot2").val($(this).attr('ot'));
+            $("#id_tkt2").val($(this).attr('attr'));
+            $('#modal-cerrar-ot').modal('show');
+        });
+
+
+        $('body').on('click', '#cerrar-ot', function() {
+        $('#cerrar-ot').attr('disabled','disabled');
+        var id = $('#nro_ot2').val();
+        var url = "{{ url('ots/cerrar_ot') }}/"+id
+        var formElement = document.getElementById("form-cerrar");
+        var formData = new FormData(formElement);
+        if ($('#obs_cierre_ot').val() != "") {
+            $.ajax({
+                url: url,
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                cache:false,
+                success: function(response) {
+                    $('#cerrar-ot').removeAttr('disabled');
+                    var data = JSON.parse(response)
+                    if (( data.estado != null) && (data.estado == "OK")) {
+                        $('#modal-cerrar-ot').modal('hide');
+                        $('.cierre'+id).attr('estado',8);
+                        $('.cierre'+id).addClass('hidden');
+                        $('.ot-'+id).html('Cerrado');
+                        bootbox.alert(data.msge);
+                    } else {
+                        bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
+                    }
+                },
+                error:function (jqXHR, exception) {
+                    $('#cerrar-ot').removeAttr('disabled');
+                    let errores = "";
+                    obj = jqXHR.responseJSON.errors;
+                    Object.keys(obj).forEach(function(key) {
+                      errores += obj[key];
+                    })
+                    bootbox.alert('Ha ocurrido un error :-( '+ errores );
+                }
+            });
+        } else {
+            $('#cerrar-ot').removeAttr('disabled');
+            bootbox.alert('No puede cerrar ot sin registrar una observación');
+        }
+        
+    });
 
     </script>
 @endsection

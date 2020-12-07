@@ -81,7 +81,7 @@
 									<th class="text-right"> Fecha Visita : </th>
 									<td class="borde-abajo"> {{ @$data->tickets->fecha_visita }} </td>
 									<th class="text-right"> Horario : </th>
-									<td class="borde-abajo"> {{ @$data->tickets->ticket_horarios->hora_desde != null ? @date("H:i", strtotime(@$data->tickets->ticket_horarios->hora_desde)) : " " }} - {{ @$data->tickets->ticket_horarios->hora_hasta != null ? @date("H:i", strtotime(@$data->tickets->ticket_horarios->hora_hasta)) : " " }} </td>
+									<td class="borde-abajo"> {{ @$data->tickets->ticket_horario->hora_desde != null ? @date("H:i", strtotime(@$data->tickets->ticket_horario->hora_desde)) : " " }} - {{ @$data->tickets->ticket_horario->hora_hasta != null ? @date("H:i", strtotime(@$data->tickets->ticket_horario->hora_hasta)) : " " }} </td>
 								</tr>
 								<tr>
 									<th class="text-right"> Estación : </th>

@@ -4,6 +4,12 @@
 			<div class="modal-header">
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 				<h4 class="modal-title">Comentarios del Ticket N° <span class="nro_tkt"> </span> </h4>
+				<div class="col-md-4">Creado por:<span class="crea"></span></div>
+				<div class="col-md-3">Area:<span class="area"></span></div>
+				<div class="col-md-5">Cliente:<span class="cli"></span></div>
+				<div class="col-md-4">Estación:<span class="est"></span></div>
+				<div class="col-md-3">Fecha Visita:<span class="fecha"></span></div>
+				<div class="col-md-5">Técnico:<span class="tech"></span></div>
 			</div>
 			<div class="modal-body">
 				<div class="row">

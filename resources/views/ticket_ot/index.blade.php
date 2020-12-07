@@ -24,6 +24,11 @@
 	@include('ticket_ot.modal_equipos')
 	@include('ticket_ot.modal_comentarios')
 	@include('ticket_ot.modal_cierre_ot')
+
+    @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
+        @include('ticket_ot.modal_cerrar_ot')
+    @endif
+
     @include('ticket_ot.entregas.form_equipos')
     <div  class="table-responsive">
 	    <table class="table table-bordered dataTabless">
@@ -65,12 +70,15 @@
                         <a class="btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_fact}},{{$long_fact}}" target=”_blank” title="COORDENADAS"></a>
                     @endif
 
-    				<a class="btn-sm fa fa-comments" attr="{{ $row->tickets->id }}" title="COMENTARIOS"></a>
+    				<a class="btn-sm fa fa-comments" attr="{{ $row->tickets->id }}" title="COMENTARIOS" crea="{{ @$row->usuarios->nombre }}" area="{{ @$row->tickets->ticket_area->nombre }}" cli="{{ @$row->tickets->clientes->nombre }}" est="{{ @$row->tickets->estacion->nombre }}" fecha="{{ @$row->tickets->fecha_visita }}" tech="{{ @$row->tickets->tecnico->nombre }}" ></a>
 
-    				@if ($row->estado_id != 8)
+    				@if ($row->estado_id < 7)
                         <a class="btn-sm fa fa-edit" href="{{ route('ots.edit', $row->id) }}" title="EDITAR"></a>
-    					<a class="btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ @$row->tickets->id }}" ot="{{ $row->id }}"  title="CERRAR OT"></a>
     				@endif
+
+                    @if ($row->estado_id != 8)
+                        <a class="btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ @$row->tickets->id }}" ot="{{ $row->id }}" estado="{{ $row->estado_id }}" title="CERRAR OT"></a>
+                    @endif
 
                     @if(isset($row->imagenes) && ($row->imagenes->count() > 0))
                         <a class="btn-sm fa fa-file-image-o images" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
@@ -199,7 +207,12 @@
         $('#modal-comentarios').modal('show');
         // parametros para armar la data table
         var id = $(this).attr('attr');
-        $(".nro_tkt").html(id);
+        $(".crea").html($(this).attr('crea'));
+        $(".area").html($(this).attr('area'));
+        $(".cli").html($(this).attr('cli'));
+        $(".est").html($(this).attr('est'));
+        $(".fecha").html($(this).attr('fecha'));
+        $(".tech").html($(this).attr('tech'));
 
         var url = "{{ url('ots/comentarios') }}/"+id;
         tablita = $('#tabla_ver_comentarios').DataTable({
@@ -225,6 +238,18 @@
         $("#nro_ot").val($(this).attr('ot'));
         $("#id_tkt").val($(this).attr('attr'));
         $('#modal-cierre-ot').modal('show');
+        if ($(this).attr('estado') == 7 ) {
+            $('.btn-cerrar').removeClass('hidden');
+        } else {
+            $('.btn-cerrar').addClass('hidden');
+        }
+    });
+
+    $(document).on('click', '.btn-cerrar', function() {
+        $(".id_tkt").html($("#id_tkt").val());
+        $("#nro_ot2").val($("#nro_ot").val());
+        $("#id_tkt2").val($("#id_tkt").val());
+        $('#modal-cerrar-ot').modal('show');
     });
 
     $(document).on('click', '.toggle-check', function() {
@@ -266,14 +291,6 @@
         var url = "{{ url('ots/cierre') }}/"+id
         var formElement = document.getElementById("form-cierre");
         var formData = new FormData(formElement);
-        /*formData.append('_token', "{{ csrf_token() }}");
-        formData.append('ticket_id', $('#id_tkt').val());
-        formData.append('fecha_salida', $('#fecha_salida').val());
-        formData.append('hora_salida', $('#hora_salida').val());
-        formData.append('fecha_llegada', $('#fecha_llegada').val());
-        formData.append('hora_llegada', $('#hora_llegada').val());
-        formData.append('observaciones', $('#observaciones').val());
-        formData.append('archivos', $('.archivitos').prop('files')[0]);*/
 
         $.ajax({
             url: url,
@@ -307,6 +324,50 @@
             }
         });
     });
+
+    $('body').on('click', '#cerrar-ot', function() {
+        $('#cerrar-ot').attr('disabled','disabled');
+        var id = $('#nro_ot').val();
+        var url = "{{ url('ots/cerrar_ot') }}/"+id
+        var formElement = document.getElementById("form-cerrar");
+        var formData = new FormData(formElement);
+        if ($('#obs_cierre_ot').val() != "") {
+            $.ajax({
+                url: url,
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                cache:false,
+                success: function(response) {
+                    $('#cerrar-ot').removeAttr('disabled');
+                    var data = JSON.parse(response)
+                    if (( data.estado != null) && (data.estado == "OK")) {
+                        $('#modal-cerrar-ot').modal('hide');
+                        $('.cierre'+id).attr('estado',8);
+                        $('.ot-'+id).html('Cerrado');
+                        bootbox.alert(data.msge);
+                    } else {
+                        bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
+                    }
+                },
+                error:function (jqXHR, exception) {
+                    $('#cerrar-ot').removeAttr('disabled');
+                    let errores = "";
+                    obj = jqXHR.responseJSON.errors;
+                    Object.keys(obj).forEach(function(key) {
+                      errores += obj[key];
+                    })
+                    bootbox.alert('Ha ocurrido un error :-( '+ errores );
+                }
+            });
+        } else {
+            $('#cerrar-ot').removeAttr('disabled');
+            bootbox.alert('No puede cerrar ot sin registrar una observación');
+        }
+        
+    });
+
 
     $(document).on('click', '.fa-forward', function() {
         $('#modal-entrega-eq').modal('show');
