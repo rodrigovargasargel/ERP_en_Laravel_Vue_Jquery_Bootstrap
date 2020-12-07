@@ -56,7 +56,7 @@ class ClienteController extends Controller
             })
 
             ->addColumn('tickets', function ($clientes) {
-                return $clientes->tickets.' <i class="fa fa-eye verTicketsCliente" attr="'.$clientes->id.'" data-nombre="'.$clientes->nombre.'"  aria-hidden="true" title="Ver Tickets"></i> ';
+                return $clientes->tickets.' <i class="fa fa-ticket verTicketsCliente" attr="'.$clientes->id.'" data-nombre="'.$clientes->nombre.'"  aria-hidden="true" title="Ver Tickets"></i> ';
             })
             ->addColumn('action', function ($clientes) { //<i class="glyphicon glyphicon-zoom-in"><i class="glyphicon glyphicon-edit">
 
@@ -104,6 +104,40 @@ class ClienteController extends Controller
 
         return redirect()->route('clientes.index')->with('success', 'Cliente creado correctamente.');
     }
+
+    public function storeAjax(Request $request){
+        $request->validate([
+            'tipo_cliente'=>'required',
+            'tipo_pago_bsale_id'=>'required',
+            'rut_c'=>'required',
+            'dv_c'=>'required',
+            'clase_cliente'=>'required',
+            'nombre'=>'required',
+            'direccion'=>'required',
+            'giro'=>'required',
+            'region'=>'required',
+            'ciudad'=>'required',
+            'contacto'=>'required',
+            'telefono'=>'required',
+            'correo'=>'required|email',
+        ]);
+
+
+        $input = $request->all();
+        $input['rut'] = $input['rut_c'];
+        $input['dv'] = $input['dv_c'];
+        $cliente = Cliente::where('rut', $input['rut'])->first();
+        if(isset($cliente->rut)):
+            $el_pepe = $cliente->update($input);
+        else:
+            $cliente = Cliente::create($input);
+        endif;
+        $cliente->save();
+
+        return response()->json([ 'data' => $cliente ], 200);
+
+    }
+
 
     public function edit(Cliente $cliente){
         $tipos_cliente = mantenedor_tipo_cliente::orderBy('nombre')->get();
@@ -157,6 +191,21 @@ class ClienteController extends Controller
         return ($list);
     }
 
+    public function getClienteSelect()
+    {
+        $clientes = Cliente::select('rut', 'nombre')->get();
+        //si quiere solo las ciudades (sin option) puede devolver  array con las 2 opciones
+        $list ='<option value="">Seleccione....</option>';
+
+        if ($clientes->count() > 0) {
+            foreach ($clientes as $row) {
+                $list.= '<option value="'.$row->rut.'">'.$row->nombre.'</option>';
+            }
+        }
+
+        return ($list);
+    }
+
     public function getGiros()
     {
         $giros = Giro::orderBy('nombre')->get();
@@ -179,7 +228,7 @@ class ClienteController extends Controller
         $cliente = Cliente::where('rut', $rut)->first();
 
         if (isset($cliente->dv)){
-            array_push($retorno, ["msge" => "si", "id" => $cliente->id, "rut" => $rut]);
+            array_push($retorno, ["msge" => "si", "id" => $cliente->id, "rut" => $rut, "dv" => $cliente->dv, "cliente" => $cliente]);
         } else {
             while($rut[0] == "0") {
                 $rut = substr($rut, 1);

@@ -81,74 +81,76 @@
                                     <label class="form-actions text-primary">Equipos para Entrega: </label>
                                     <label id="lbl_num_equipos">0</label>
                                 </h3>
-                                @if($existencias != 'No hay Productos en esta bodega')
 
-                                    <div class="col-lg-12 table-responsive">
+                                <div class="col-lg-12 table-responsive">
 
-                                        <table class=" table table-stripped  table-bordered " >
-                                            <thead>
-                                                <tr>
-                                                    <th data-toggle="true">Elije</th>
-                                                    <th>Codigo</th>
-                                                    <th>MAC-Serie</th>
-                                                    <th>Descripción</th>
-                                                    <!--<th data-hide="all"></th>-->
-                                                </tr>
-                                            </thead>
-                                            <tbody id="tabla_detalle">
-                                                <?php
-                                                $total_detalle=0;
-                                                $contador=0;
-                                                ?>
-
-                                                @foreach($existencias as $detalle)
-                                                    <?php
-                                                    $mac_serie=  $detalle->mac_serie;
-                                                    $mac_serie_con_formato="";
-                                                    for($i=0;$i<strlen($mac_serie);$i++){
-                                                        $mac_serie_con_formato=$mac_serie_con_formato."".$mac_serie[$i];
-                                                        if (($i%2!=0)&&($i!=(strlen($mac_serie)-1))){
-                                                            //$detalle->mac_serie[$i];
-                                                            $mac_serie_con_formato=$mac_serie_con_formato.':';
-                                                            // la condicion x!=(mac_serie.length-1 es para que no dibuje los dos puntitos al final de la cadena.
-                                                        }
-                                                    }
-
-                                                    ?>
-                                                    <tr>
-                                                        <td ><input type="checkbox" class="js-switch_3" name="check[]" id="check{{$detalle->producto_id}}-{{$detalle->mac_serie}}" value="{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}" mac_serie="{{$detalle->mac_serie}}" producto_id="{{$detalle->producto_id}}" cantidad="{{$detalle->cantidad}}" onchange="check_equipo(this)">
-                                                            @if ($detalle->mac_serie == 0)
-                                                                <div id="div_cantidad{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}" style="visibility: hidden">
-                                                                    <select class="form-control" name="cantidad{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}" id="cantidad{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}"></select>
-                                                                </div>
-                                                            @endif
-                                                        </td>
-                                                            <td>{{$detalle->producto->codigo_barra}}</td>
-                                                        <td><small>{{$mac_serie_con_formato}}</small></td>
-                                                        <td> <small>{{@$detalle->producto->tipo_producto->nombre}} {{@$detalle->producto->marca->nombre}} {{@$detalle->producto->modelo->nombre}}</small></td>
-
-                                                    </tr>
-                                                <?php $contador=$contador+1; ?>
-                                                @endforeach
-
-                                            </tbody>
-                                            <tfoot>
+                                    <table class=" table table-stripped  table-bordered " >
+                                        <thead>
                                             <tr>
-                                                <td colspan="5">
-                                                    <ul class="pagination pull-right"></ul>
-                                                </td>
+                                                <th data-toggle="true">Elije</th>
+                                                <th>Codigo</th>
+                                                <th>MAC-Serie</th>
+                                                <th>Descripción</th>
+                                                <!--<th data-hide="all"></th>-->
                                             </tr>
-                                            </tfoot>
-                                        </table>
-                                        <div class="form-group">
-                                            <textarea class="form-control" name="observaciones" id="observaciones" placeholder="Observaciones: Escribe algo aqui..."  rows="5"></textarea>
-                                        </div>
-                                        <div class="hr-line-dashed"  style="border: 1px solid;  border-color: #5cb85c;"></div>
-                                        <div class="form-group">
-                                            <button class="ladda-button btn btn-primary" data-style="expand-right" name="btn_entregar" id="btn_entregar" >Entregar</button>
-                                        </div>
+                                        </thead>
+                                        <tbody id="tabla_detalle">
+                                        @if($existencias != 'No hay Productos en esta bodega')
+                                    
+                                            <?php
+                                            $total_detalle=0;
+                                            $contador=0;
+                                            ?>
+
+                                            @foreach($existencias as $detalle)
+                                                <?php
+                                                $mac_serie=  $detalle->mac_serie;
+                                                $mac_serie_con_formato="";
+                                                for($i=0;$i<strlen($mac_serie);$i++){
+                                                    $mac_serie_con_formato=$mac_serie_con_formato."".$mac_serie[$i];
+                                                    if (($i%2!=0)&&($i!=(strlen($mac_serie)-1))){
+                                                        //$detalle->mac_serie[$i];
+                                                        $mac_serie_con_formato=$mac_serie_con_formato.':';
+                                                        // la condicion x!=(mac_serie.length-1 es para que no dibuje los dos puntitos al final de la cadena.
+                                                    }
+                                                }
+
+                                                ?>
+                                                <tr>
+                                                    <td ><input type="checkbox" class="js-switch_3" name="check[]" id="check{{$detalle->producto_id}}-{{$detalle->mac_serie}}" value="{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}" mac_serie="{{$detalle->mac_serie}}" producto_id="{{$detalle->producto_id}}" cantidad="{{$detalle->cantidad}}" onchange="check_equipo(this)">
+                                                        @if ($detalle->mac_serie == 0)
+                                                            <div id="div_cantidad{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}" style="visibility: hidden">
+                                                                <select class="form-control" name="cantidad{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}" id="cantidad{{$detalle->id}}-{{$detalle->producto_id}}-{{$detalle->mac_serie}}"></select>
+                                                            </div>
+                                                        @endif
+                                                    </td>
+                                                        <td>{{$detalle->producto->codigo_barra}}</td>
+                                                    <td><small>{{$mac_serie_con_formato}}</small></td>
+                                                    <td> <small>{{@$detalle->producto->tipo_producto->nombre}} {{@$detalle->producto->marca->nombre}} {{@$detalle->producto->modelo->nombre}}</small></td>
+
+                                                </tr>
+                                            <?php $contador=$contador+1; ?>
+                                            @endforeach
+
+                                        @endif
+
+                                        </tbody>
+                                        <tfoot>
+                                        <tr>
+                                            <td colspan="5">
+                                                <ul class="pagination pull-right"></ul>
+                                            </td>
+                                        </tr>
+                                        </tfoot>
+                                    </table>
+                                    <div class="form-group">
+                                        <textarea class="form-control" name="observaciones" id="observacion_eq" placeholder="Observaciones: Escribe algo aqui..."  rows="5"></textarea>
                                     </div>
-                                @endif
+                                    <div class="hr-line-dashed"  style="border: 1px solid;  border-color: #5cb85c;"></div>
+                                    <div class="form-group">
+                                        <button class="ladda-button btn btn-primary" data-style="expand-right" name="btn_entregar" id="btn_entregar" >Entregar</button>
+                                    </div>
+                                </div>
                             </div>
                         </form>
                     </div>

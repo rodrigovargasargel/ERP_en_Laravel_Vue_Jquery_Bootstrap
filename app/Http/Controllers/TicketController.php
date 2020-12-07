@@ -183,15 +183,26 @@ class TicketController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Request $request)
     {
-        $ticket = Ticket::find($id);
+       /* $ticket = Ticket::find($id);
         $ticket_checklist = TicketChecklist::where('tickets_id',$ticket->id)->pluck('id');
         $respuestas = DB::table('checklist_respuestas')->whereIn('checklists_id',$ticket_checklist)->get();
         //dd($ticket_checklist,$respuestas);
         $checklists = Checklist::with(['secciones','secciones.parametros'])->get();
         //dd($checklists);
-        return view('tickets.detalle',['ticket'=>$ticket,'checklists'=>$checklists,'respuestas'=>$respuestas]);
+        return view('tickets.detalle',['ticket'=>$ticket,'checklists'=>$checklists,'respuestas'=>$respuestas]);*/
+
+        if ($request->area !=0)
+                  $tickets = Ticket::with(['ticket_origen'])->with('usuario')->with('archivos')->where('area_id','=',$request->area)->orderby('id','desc')->get();
+              else
+          $tickets = Ticket::with(['ticket_origen'])->with('usuario')->with('archivos')->orderby('id','desc')->get();
+       $areas = TicketArea::all();
+        $area_old=$request->area;
+
+
+      // dd($tickets);
+       return view('tickets.lista',['tickets'=>$tickets, 'areas'=>$areas, 'area_old'=>$area_old]);
     }
 
 
@@ -210,9 +221,15 @@ class TicketController extends Controller
         $clientes = Cliente::all();
         $estaciones = mantenedor_site::all();
         $tecnicos = [];
-        $tickets_estados = TicketEstado::all();
-        $ticket_niveles = TicketNivel::all();
         $ticket = Ticket::find($id);
+        
+        if ($ticket->area_id == 3){
+            $tickets_estados = TicketEstado::where('id', "!=", 8)->get();
+        } else {
+            $tickets_estados = TicketEstado::all();
+        }
+
+        $ticket_niveles = TicketNivel::all();
         $ticket_horarios = TicketHorario::all();
         
         if($ticket->nivel_id == 2 || $ticket->nivel_id == 3){

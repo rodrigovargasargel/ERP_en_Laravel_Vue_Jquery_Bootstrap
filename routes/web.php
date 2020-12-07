@@ -37,7 +37,9 @@ Route::group(['middleware' => ['auth']], function () {
             'correos'       => 'MotivoCorreoController',
             'ots'           => 'TicketOtController'
         ]);
-        
+
+        Route::get('servicios/create/{factibilidad?}','ServicioController@create')->name('servicios.createf');
+
         Route::get('/ots_tickets', 'TicketOtController@tickets')->name('ots.tickets');
         Route::get('/ots/crear/{ticket}', 'TicketOtController@create_from_ticket')->name('ots.crear');
         Route::get('/ots/trabajos/{id}', 'TicketOtController@trabajos')->name('ots.trabajos');
@@ -73,8 +75,13 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/ticket/checklist/{id}','TicketController@checklist');
         Route::post('/ticket/subir_archivos','TicketController@subir_archivos')->name('ticket/subir_archivos');
         Route::put('/ticket/show', 'TicketController@lista_filtro')->name("/ticket/show");
+
+        Route::post('/set_latitud_servicio', 'ServicioController@set_latitud_servicio');
+        Route::post('/set_longitud_servicio', 'ServicioController@set_longitud_servicio');
+
         Route::get('/ticket_horarios','TicketController@bloques_horarios');
         Route::post('/ticket/{ticket_id}/comentar','TicketController@agregar_comentario');
+
         /**============================ TICKETS =================================== */
 
         /**============================ RUTAS FERMIN ============================== */
@@ -83,7 +90,10 @@ Route::group(['middleware' => ['auth']], function () {
 
         Route::get('/get_clientes', 'ClienteController@getClientes')->name('get_clientes');
         Route::get('/clientes/servicios/{cliente}', 'ClienteServicioController@servicios');
+        Route::get('/clientes/tickets/{cliente}', 'ClienteServicioController@tickets');
+        Route::post('/guardar_cliente', 'ClienteController@storeAjax');
         Route::get('/clientes/ciudad/{region}', 'ClienteController@getCiudades');
+        Route::get('/clientes_load', 'ClienteController@getClienteSelect');
         Route::get('/clientes/existe/{rut}', 'ClienteController@buscaCliente');
         Route::get('/clientes/resumen/{cliente}', 'ClienteController@resumen')->name('clientes_resumen');
 
@@ -100,6 +110,9 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/servicios/filtro', 'ServicioController@lista_filtro');
         Route::post('/servicios/ppoe', 'ServicioController@usuarioPppoe');
         Route::get('/logs/eventos', 'LogEventoController@show');
+       // Route::get('/servicios/lista_informe', 'ServicioController@lista_informe')->name('/servicios/lista_informe');
+        Route::get('/informes/lista_servicios', 'ServicioController@lista_informe')->name('/informes/lista_servicios');
+
 
         Route::get('/main', 'HomeController@index')->name("main");
         Route::get('/minor', 'HomeController@index')->name("minor");
@@ -259,6 +272,7 @@ Route::group(['middleware' => ['auth']], function () {
        Route::get('/torres','mantenedor_siteController@index')->name('/torres');
        Route::get('/contacto_factibilidades/{id}/comentarios','Contacto_FactibilidadController@comentarios');
        Route::get('/contacto_factibilidades/excel/{desde}/{hasta}','Contacto_FactibilidadController@excel');
+       Route::get('/contacto_factibilidades/{codigo}/servicios','Contacto_FactibilidadController@servicios');
        /**=========== Rutas Fermin ============ */
 
 

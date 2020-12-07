@@ -263,11 +263,10 @@ class facturaController extends Controller
                     }
 
 
-                   if( !$this->enviar_documento($sql->id)) {
-                        $mensaje="Error al enviar el correo";
-                       return response()
-                           ->json(["success" => false, 'msg' => $mensaje,'url' => '']);
-                   }
+                    $this->enviar_documento($sql->id);
+
+
+
                 }
                 else{
                     $mensaje="No se guardó en ERP, No se envió correo ";
@@ -276,6 +275,11 @@ class facturaController extends Controller
 
 
                 $mensaje =$mensaje. " OK, DTE ".$NumeroDocumento;
+                return response()
+                    ->json(["success" => true, 'msg' => $mensaje, 'url' => $urlPdf]);
+            }
+            else{  //modo pruebas no inserta no envia mail
+                $mensaje =$mensaje. " Test, DTE ".$NumeroDocumento;
                 return response()
                     ->json(["success" => true, 'msg' => $mensaje, 'url' => $urlPdf]);
             }
@@ -297,8 +301,8 @@ class facturaController extends Controller
         $mes_actual= $date->format('F'); // July
         $mes_anterior= $date->subMonth()->format('F'); // June
 
-        $mes_actual="Noviembre";
-        $mes_anterior="Octubre";
+        $mes_actual="Diciembre";
+        $mes_anterior="Noviembre";
 
         $TipoToken = $TipoToken;
         // $run = new Method;
@@ -376,7 +380,7 @@ class facturaController extends Controller
             //  $Detalle = $Detalles;
             // dd($Detalles);
             $Detalle['tipo_pago_bsale']=15; //20 dias->->
-            $Concepto = $Detalle["tipo_servicios"]["servicio"].' '.$Detalle["Conexion"].' '.$Detalle["Descripcion"]. " ".$Detalle["Direccion"]. " Mes ".$mes_anterior;
+            $Concepto = $Detalle["tipo_servicios"]["servicio"].' '.$Detalle["Conexion"].'   Mes '.$mes_anterior;
             $Cantidad = 1;
             $Descuento = $Detalle['Descuento'];
             $Valor = $Detalle["Valor"]*$UF;
@@ -526,6 +530,7 @@ class facturaController extends Controller
             $NumeroDocumento = $FacturaBsale['number'];
             // $expirationDate = date('Y-m-d', $FacturaBsale['expirationDate']);
             $expirationDate = gmdate("Y-m-d", $FacturaBsale['expirationDate']);
+            //dd($FacturaBsale);
             if ($modo==1){
                 //  Insertar Factura
                 $sql=new factura();
@@ -606,6 +611,7 @@ class facturaController extends Controller
             $response_array['status'] = 0;
             $success=false;
             $urlPdf="";
+            $NumeroDocumento=0;
         }
 
         return response()
@@ -893,7 +899,7 @@ class facturaController extends Controller
 
         //Esto es sólo para poder visualizar lo que se está retornando
         $FacturaBsale = json_decode($response, true);
-
+       // dd($FacturaBsale);
         $UrlPdf = isset($FacturaBsale['urlPublicViewOriginal']) ? trim($FacturaBsale['urlPublicViewOriginal']) : "";
         if($UrlPdf){
             $FacturaBsale['status'] = 1;

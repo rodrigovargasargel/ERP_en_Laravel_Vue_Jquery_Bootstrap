@@ -70,7 +70,22 @@
 										<input type="hidden" name="usuario" value="<?php echo $id_usuario?>"/>
 									</div>
 								</div>
-								<div class="col-md-3 form-group">
+								<div class="col-md-4 form-group">
+									<label class="campo-fact">Factibilidad</label>
+									<div class="input-group campo-cliente">
+										<select id="factibilidad" name="contacto_factibilidades_id" class="form-control selectpicker" data-live-search="true" data-nombre="Factibilidad">
+											<option value="">-- Seleccione --</option>
+												@foreach ($factibilidades as $row )
+                                                    <option value="{{$row['id']}}" {{ $servicio->contacto_factibilidades_id == $row['id'] ? "selected" : "" }}> {{ $row['id']." - ".$row['rut']. "-" .$row['dv']." - ".$row['nombre']." - ".$row['created_at']->format('d-m-Y') }} </option>
+                                                @endforeach
+										</select>
+										<span class="input-group-btn">
+											<a href="{{ url('factibilidades') }}" type="button" class="btn btn-primary" ><i class="fa fa-plus" aria-hidden="true"></i></a>
+										</span>
+									</div>
+								</div>
+
+								<div class="col-md-2 form-group">
 									<label class="compo-grupo">*Grupo</label>
 									<div class="input-group campo-grupo">
 										<select name="Grupo" class="form-control" data-live-search="true" validate="not_null" data-nombre="Grupo"> 
@@ -80,7 +95,7 @@
 										</select>
 									</div>
 								</div>
-								<div class="col-md-5 form-group">
+								<div class="col-md-3 form-group">
 									<!-- aqui -->
 									<label class="campo-cobreServicio">*Tipo de Cobro de servicio</label>
 									<div class="input-group campo-cobreServicio">
@@ -267,7 +282,7 @@
 							    <div class="col-md-6 tipos">
 	                                <div class="form-group">
 	                                    <label class="control-label" for="UrlGraficos">Link Gráficos</label>
-	                                    <input id="UrlGraficos" name="UrlGraficos" type="text" placeholder="Link para ver los gráficos" value="{{ old('UrlGraficos') ?? $servicio->UrlGraficos ?? 'default' }}" class="form-control input-sm" validate="not_null" data-nombre="Link Gráficos">
+	                                    <input id="UrlGraficos" name="UrlGraficos" type="text" placeholder="Link para ver los gráficos" value="{{$servicio->UrlGraficos }}" class="form-control input-sm" validate="not_null" data-nombre="Link Gráficos">
 	                                </div>
 	                            </div>
 								<br>

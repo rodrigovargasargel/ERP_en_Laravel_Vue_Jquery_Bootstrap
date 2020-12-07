@@ -239,7 +239,10 @@
             $.get("/facturacion/facturar_nota_venta/"+rvid+"/2", function (response) {
                //  console.log(response.url);
                // console.log(response.arr);
+                if (response.url !== "")
                 var win = window.open(response.url, '_blank');
+                else
+                    swal('Error', response.arr['Message'], 'error')
                 win.focus();
                 // $(dis).closest('tr').remove();
             });

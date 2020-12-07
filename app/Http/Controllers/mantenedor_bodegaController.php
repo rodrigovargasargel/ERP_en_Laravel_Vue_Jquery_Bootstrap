@@ -20,8 +20,8 @@ class mantenedor_bodegaController extends Controller
     public function nuevo(){
 //        $consulta=mantenedor_bodegaController::query()->get();
         $responsables=User::all();
-      //  return view('mantenedores.bodegas.bodegas_nuevo',['responsables'=>$responsables]);
-        return view('facturacion.ejemplo_plantilla');
+       return view('mantenedores.bodegas.bodegas_nuevo',['responsables'=>$responsables]);
+     //   return view('facturacion.ejemplo_plantilla');
     }
 
     public function guardar(Request $request){
