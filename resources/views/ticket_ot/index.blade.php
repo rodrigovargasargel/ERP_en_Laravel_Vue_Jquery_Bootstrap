@@ -47,6 +47,7 @@
         </thead>
         <tbody>
 		@foreach ($data as $row)
+
             @php($lat_serv  = @$row->tickets->servicios->Latitud)
             @php($long_serv = @$row->tickets->servicios->Longitud)
             @php($lat_fact  = @$row->tickets->servicios->factibilidad->latitud)
@@ -54,14 +55,22 @@
 
     		<tr>
     			<td> {{ @$row->tickets->id }} 
-                    <a class="fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
+                    <a class="fa fa-eye" href="{{ route('ots.show', $row->tickets->id) }}" target=”_blank” title="VER"></a>
                 </td>
     			<td> {{ @$row->tickets->clientes->nombre }} </td>
     			<td> {{ @$row->tickets->servicios->Codigo }} </td>
     			<td> {{ @$row->tickets->fecha_visita }} </td>
     			<td> {{ @$row->tickets->tecnico->nombre }} </td>
     			<td> {{ @$row->ticket_ot_detalle->count() }} <i class="detalle fa fa-eye" tkt="{{@$row->tickets->id}}" attr="{{ $row->id }}"></i> </td>
-    			<td> {{ @$row->ticket_ot_equipo->count() }} <i class="equipos fa fa-eye" tkt="{{@$row->tickets->id}}" attr="{{ $row->id }}"></i> &nbsp; &nbsp; <span class="btn-xs fa fa-forward text-info" tecnico="{{ @$row->tickets->tecnico_id }}" cliente="{{ @$row->tickets->cliente_id }}" serv="{{ @$row->tickets->servicios_id }}" title="Entrega de Equipos"></span></td>
+
+    			<td> {{ @$row->ticket_ot_equipo->count() }} <i class="equipos fa fa-eye" tkt="{{@$row->tickets->id}}" attr="{{ $row->id }}"></i> | 
+                @if($existencias != 'No hay Productos en esta bodega')
+                    {{@$existencias->count()}}
+                    <span class="btn-xs fa fa-forward text-info" tecnico="{{ @$row->tickets->tecnico_id }}" cliente="{{ @$row->tickets->cliente_id }}" serv="{{ @$row->tickets->servicios_id }}" title="Entrega de Equipos"></span>
+                @endif
+                </td>
+
+
     			<td class="ot-{{ $row->id }}"> {{ @$row->ticket_estado->nombre }} </td>
     			<td>
                     @if (($lat_serv != null) && ($lat_serv != ''))
@@ -73,7 +82,7 @@
     				<a class="btn-sm fa fa-comments" attr="{{ $row->tickets->id }}" title="COMENTARIOS" crea="{{ @$row->usuarios->nombre }}" area="{{ @$row->tickets->ticket_area->nombre }}" cli="{{ @$row->tickets->clientes->nombre }}" est="{{ @$row->tickets->estacion->nombre }}" fecha="{{ @$row->tickets->fecha_visita }}" tech="{{ @$row->tickets->tecnico->nombre }}" ></a>
 
     				@if ($row->estado_id < 7)
-                        <a class="btn-sm fa fa-edit" href="{{ route('ots.edit', $row->id) }}" title="EDITAR"></a>
+                        <a class="btn-sm fa fa-edit" href="{{ route('ots.edit', $row->tickets->id) }}" title="EDITAR"></a>
     				@endif
 
                     @if ($row->estado_id != 8)

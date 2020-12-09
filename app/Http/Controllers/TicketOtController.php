@@ -223,7 +223,7 @@ class TicketOtController extends Controller
      */
     public function show($id)
     {
-        $data = TicketOt::find($id);
+        $data = TicketOt::where('ticket_id', $id)->first();
         $ot_detalle = TicketOtDetalle::where('ticket_ot_id', $id)->get();
         $ot_equipos = TicketOtEquipo::where('ticket_ot_id', $id)->get();
 
@@ -240,8 +240,8 @@ class TicketOtController extends Controller
      */
     public function edit($id)
     {
-        $data = TicketOt::find($id);
-        $ticket = Ticket::find($data->ticket_id);
+        $data = TicketOt::where('ticket_id', $id)->first();
+        $ticket = Ticket::find($id);
         $ticket->longitud = @$ticket->servicios->Longitud;
         $ticket->latitud = @$ticket->servicios->Latitud;
         $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->orderBy('id')->get();
