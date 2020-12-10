@@ -15,7 +15,7 @@
 	                <a>Mantenedores</a>
 	            </li>
 	            <li class="active">
-	                <strong>Crear Nueva OT</strong>
+	                <strong> Crear Nueva OT </strong>
 	            </li>
 	        </ol>
 	    </div>

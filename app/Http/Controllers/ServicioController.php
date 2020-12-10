@@ -54,7 +54,7 @@ class ServicioController extends Controller
 	public function index(){
         $clientes = Cliente::orderBy('nombre')->get();
         $servicios = Servicio::with('clientes')->OrderByDesc('Id')->limit(25)->get();
-        $tecnicos = User::select('id', 'nombre')->where('nivel', 3)->get();
+        $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->get();
         $estaciones = mantenedor_site::select('id', 'nombre')->get();
         $estados_activar = EstadoServicio::where('usar_en_pendiente', 1)->orderBy('nombre')->get();
         $estados = EstadoServicio::orderBy('nombre')->get();
@@ -71,7 +71,7 @@ class ServicioController extends Controller
     public function lista_filtro(Request $request){
         $clientes = Cliente::orderBy('nombre')->get();
         $servicios = Servicio::where('Rut', $request->cliente)->with('clientes')->OrderByDesc('Id')->get();
-        $tecnicos = User::select('id', 'nombre')->where('nivel', 3)->get();
+        $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->get();
         $estaciones = mantenedor_site::select('id', 'nombre')->get();
         $estados_activar = EstadoServicio::where('usar_en_pendiente', 1)->orderBy('nombre')->get();
         $estados = EstadoServicio::orderBy('nombre')->get();
