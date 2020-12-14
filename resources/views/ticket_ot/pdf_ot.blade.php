@@ -163,11 +163,30 @@
 			</tbody>
 		</table>
 		<br> &nbsp;
-		<table class="bord3s" width="100%">
+		<table width="100%">
 			<tbody>
 				<tr>
-					<td>
-						&nbsp;
+					<td width="5%">
+						Fase:
+					</td>
+					<td width="25%" class="borde-abajo">
+						{{ @$data->tickets->ticket_cierre->fase }}
+					</td>
+					<td width="3%">
+					</td>
+					<td width="5%">
+						Neutro:
+					</td>
+					<td width="25%" class="borde-abajo">
+						{{ @$data->tickets->ticket_cierre->neutro }}
+					</td>
+					<td width="3%">
+					</td>
+					<td width="5%">
+						Tierra:
+					</td>
+					<td width="29%" class="borde-abajo">
+						{{ @$data->tickets->ticket_cierre->tierra }}
 					</td>
 				</tr>
 			</tbody>
@@ -176,8 +195,19 @@
 		<table  width="100%">
 			<tbody>
 				<tr>
-					<td class="borde-abajo">
+					<td width="13%">
 						Programado por:
+					</td>
+					<td width="32%" class="borde-abajo">
+						
+					</td>
+					<td width="10%">
+					</td>
+					<td width="15%">
+						Técnico de Soporte:
+					</td>
+					<td width="30%" class="borde-abajo">
+						
 					</td>
 				</tr>
 			</tbody>
@@ -235,10 +265,10 @@
 		<table width="100%">
 			<tbody>
 				<tr>
-					<td width="20%"> <small> Fecha impresión: {{ date("d-m-Y") }} </small> </td>
-					<td width="18%"> <small> - Creación OT: {{ @date("d-m-Y", @strtotime($data->created_at)) }} </small> </td>
-					<td width="23%"> <small> - Última modificación: {{ @date("d-m-Y", @strtotime($data->updated_at)) }} </small> </td>
-					<td width="39%"> Técnico de Soporte: ___________________________________ </td>
+					<td width="25%"> <small> Fecha impresión: {{ date("d-m-Y") }} </small> </td>
+					<td width="25%"> <small> - Creación OT: {{ @date("d-m-Y", @strtotime($data->created_at)) }} </small> </td>
+					<td width="50%"> <small> - Última modificación: {{ @date("d-m-Y", @strtotime($data->updated_at)) }} </small> </td>
+
 				</tr>
 			</tbody>
 		</table>

@@ -87,7 +87,7 @@ class Ticket extends Model
 
     public function ticket_cierre()
     {
-        return $this->hasOne(TicketCierre::class, 'id', 'ticket_id');
+        return $this->hasOne(TicketCierre::class, 'ticket_id', 'id');
     }
 
 

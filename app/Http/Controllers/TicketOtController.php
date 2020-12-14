@@ -630,4 +630,18 @@ class TicketOtController extends Controller
         return view('ticket_ot.modal_imagenes', compact('imagenes', 'ot', 'ticket'));
     }
 
+    public function datos_cierre(Ticket $ticket){
+
+        $cierre = TicketCierre::where("ticket_id", $ticket->id)->first();
+
+        if(isset($cierre->id)) {
+            return response()
+                ->json(["success" => true, 'datos' => $cierre]);
+        } else {
+            $cierre = 'No hay datos de cierre para esta OT';
+            return response()
+                ->json(["success" => false, 'datos' => $cierre]);
+        }
+    }
+
 }

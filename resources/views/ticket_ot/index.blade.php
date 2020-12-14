@@ -243,22 +243,53 @@
     });
 
     $(document).on('click', '.fa-cog', function() {
-    	$(".id_tkt").html($(this).attr('attr'));
+        var tkt = $(this).attr('attr');
+    	$(".id_tkt").html(tkt);
         $("#nro_ot").val($(this).attr('ot'));
-        $("#id_tkt").val($(this).attr('attr'));
+        $("#id_tkt").val(tkt);
         $('#modal-cierre-ot').modal('show');
         if ($(this).attr('estado') == 7 ) {
             $('.btn-cerrar').removeClass('hidden');
         } else {
             $('.btn-cerrar').addClass('hidden');
         }
+        $("#fecha_llegada").val("");
+        $("#hora_llegada").val("");
+        $("#fecha_salida").val("");
+        $("#hora_salida").val("");
+        $("#fase").val("");
+        $("#neutro").val("");
+        $("#tierra").val("");
+        $("#observaciones").val("");
+        $.ajax({
+            url: "{{ url('ots/datos_cierre') }}/"+tkt,
+            type: "GET",
+            dataType: "JSON",
+            processData: false,
+            contentType: false,
+
+            success: function (data) {
+                if (data.success == true){
+                    $("#fecha_llegada").val(data.datos.fecha_llegada);
+                    $("#hora_llegada").val((data.datos.hora_llegada).slice(0,5));
+                    $("#fecha_salida").val(data.datos.fecha_salida);
+                    $("#hora_salida").val((data.datos.hora_salida).slice(0,5));
+                    $("#fase").val(data.datos.fase);
+                    $("#neutro").val(data.datos.neutro);
+                    $("#tierra").val(data.datos.tierra);
+                    $("#observaciones").val(data.datos.observaciones);
+                }
+            }
+        });
     });
 
     $(document).on('click', '.btn-cerrar', function() {
-        $(".id_tkt").html($("#id_tkt").val());
+        var tkt = $("#id_tkt").val();
+        $(".id_tkt").html(tkt);
         $("#nro_ot2").val($("#nro_ot").val());
-        $("#id_tkt2").val($("#id_tkt").val());
+        $("#id_tkt2").val(tkt);
         $('#modal-cerrar-ot').modal('show');
+
     });
 
     $(document).on('click', '.toggle-check', function() {
