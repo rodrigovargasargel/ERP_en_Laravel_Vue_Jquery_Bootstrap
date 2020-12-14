@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title')
-    Bodegas
+    Informe de Servicios :)
 @endsection
 @section('content')
 
@@ -46,7 +46,11 @@
                                     <th>Valor UF</th>
                                     <th>Estado</th>
                                     <th>Fecha Creación</th>
-                                    <th>Fecha Desactivación</th>
+                                    <th>Año Crea</th>
+                                    <th>Mes Crea</th>
+                                   <th>Fecha Desact</th>
+                                    <th>Año Desact</th>
+                                    <th>Mes Desact</th>
                                     <th>último Cobro</th>
                                     <th>Plan</th>
                                     <th>Velocidad</th>
@@ -80,11 +84,23 @@
                                         <td>
                                             {{$servicio->estado}}
                                         </td>
-                                        <td>
+                                      <td>
                                             {{$servicio->fecha_creacion}}
                                         </td>
                                         <td>
+                                            {{$servicio->año_creacion}}
+                                        </td>
+                                        <td>
+                                            {{$servicio->mes_creacion}}
+                                        </td>
+                                       <td>
                                             {{$servicio->FechaInicioDesactivacion}}
+                                        </td>
+                                        <td>
+                                            {{$servicio->año_desactivacion}}
+                                        </td>
+                                        <td>
+                                            {{$servicio->mes_desactivacion}}
                                         </td>
                                         <td>
                                             {{$servicio->FechaUltimoCobro}}
