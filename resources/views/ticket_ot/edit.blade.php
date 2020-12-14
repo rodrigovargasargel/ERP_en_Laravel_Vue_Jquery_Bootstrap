@@ -187,6 +187,28 @@
 					@php ( $x++ )
 				@endforeach
 
+				@if($x == 0)
+					<div class="row show" id="filita{{ $x }}">
+						<div class="col-xs-10 col-sm-9 col-md-8">
+							<div class="form-group sin-bottom">
+								<select style="width:100%" name="nombre[{{ $x }}]" class="form-control nombre">
+			                        <option value=""> -- Seleccione o Ingrese uno nuevo -- </option>
+			                        @foreach($trabajos_ot as $fila )
+			                            <option value="{{$fila->nombre}}" {{ (strtoupper(old('nombre.'.$x)) == strtoupper($fila->nombre)) ? 'selected' : '' }}>{{$fila->nombre}}</option>
+			                        @endforeach
+			                    </select>
+							</div>
+						</div>
+						<div class="col-xs-2 col-sm-2 col-md-1">
+							<div class="btn btn-success mas" id="mas-{{$x}}" fila="{{$x}}">
+								+
+							</div>
+						</div>
+					</div>
+					@php ( $x++ )
+				@endif
+
+
 				@for ($i = $x; $i < 10; $i++)
 					<div class="row hidden" id="filita{{ $i }}">
 						<div class="col-xs-10 col-sm-9 col-md-8">

@@ -55,8 +55,8 @@
 		</div>
 		<div class="col-xs-4 col-sm-3 col-md-3">
 			<strong> * Horario:</strong>
-			<p> {{ @$ticket->ticket_horarios->hora_desde != null ? @date("H:i", strtotime(@$ticket->ticket_horarios->hora_desde)) : " " }} - 
-			{{ @$ticket->ticket_horarios->hora_hasta != null ? @date("H:i", strtotime(@$ticket->ticket_horarios->hora_hasta)) : " " }}</p> 
+			<p> {{ @$ticket->ticket_horario->hora_desde != null ? @date("H:i", strtotime(@$ticket->ticket_horario->hora_desde)) : " " }} - 
+			{{ @$ticket->ticket_horario->hora_hasta != null ? @date("H:i", strtotime(@$ticket->ticket_horario->hora_hasta)) : " " }}</p> 
 		</div>
 
 		<div class="col-xs-7 col-sm-3 col-md-3">

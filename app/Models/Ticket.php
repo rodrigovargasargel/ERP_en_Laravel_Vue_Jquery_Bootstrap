@@ -87,7 +87,7 @@ class Ticket extends Model
 
     public function ticket_cierre()
     {
-        return $this->hasOne(TicketCierre::class, 'id', 'ticket_id');
+        return $this->hasOne(TicketCierre::class, 'ticket_id', 'id');
     }
 
 
@@ -100,7 +100,7 @@ class Ticket extends Model
     public static function crea_ticket_envia_mail($origen, $area, $tipo, $estado, $nivel, $tecnico, $cliente, $servicio, $descripcion){
         try {
 
-            $msge_email = '. Ticket NO creado Error:';
+            $msge_email = '. Ticket NO creado... Error:';
 
             $ticket = Ticket::create([
                         'origen_id' => $origen,
