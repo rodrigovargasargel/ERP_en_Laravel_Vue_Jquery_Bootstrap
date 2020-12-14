@@ -95,7 +95,7 @@ class TicketOtController extends Controller
                         ->where('tickets.tecnico_id', $tecnico)
                         ->latest('ticket_ot.created_at')->paginate(20);
         } else {
-            $data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])->latest()->paginate(20);
+            $data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])->latest()->paginate(200);
         }
 
         return view('ticket_ot.index',['data' => $data,'bodega_origen' => $bodegas,'bodega_destino' => $bodegas2, 'existencias' => $coleccion_detalle, 'clientes' => $cliente, 'estaciones' => $estaciones])
@@ -223,7 +223,7 @@ class TicketOtController extends Controller
      */
     public function show($id)
     {
-        $data = TicketOt::where('ticket_id', $id)->first();
+        $data = TicketOt::where('id', $id)->first();
         $ot_detalle = TicketOtDetalle::where('ticket_ot_id', $id)->get();
         $ot_equipos = TicketOtEquipo::where('ticket_ot_id', $id)->get();
 
@@ -248,8 +248,8 @@ class TicketOtController extends Controller
         $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
         $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->get();
-        $ot_detalle = TicketOtDetalle::where('ticket_ot_id', $id)->get();
-        $ot_equipos = TicketOtEquipo::where('ticket_ot_id', $id)->get();
+        $ot_detalle = TicketOtDetalle::where('ticket_ot_id', $data->id)->get();
+        $ot_equipos = TicketOtEquipo::where('ticket_ot_id', $data->id)->get();
         $horarios = TicketHorario::select('id', 'hora_desde', 'hora_hasta')->get();
 
         return view('ticket_ot.edit', compact('data', 'ticket', 'estados', 'equipos', 'tecnicos', 'trabajos_ot', 'ot_detalle', 'ot_equipos', 'horarios'));
@@ -283,9 +283,11 @@ class TicketOtController extends Controller
         }
         $token2 = false;
         for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
-            if (($request->equipo[$i] != null) && (trim($request->equipo[$i] ) != ""))
-              if (($request->cantidad[$i] != null) && (trim($request->cantidad[$i] ) != "")) {
-                $token2 = true;
+            if (isset($request->equipo[$i])) {
+                if (($request->equipo[$i] != null) && (trim($request->equipo[$i] ) != "") &&
+                   ($request->cantidad[$i] != null) && (trim($request->cantidad[$i] ) != "")) {
+                    $token2 = true;
+                }
             }
         }                           ///****  SI NO HAY ALGUNO DEVUELVO ERRORES
         if (!$token1) request()->validate(['trabajos' => 'required']);
@@ -518,7 +520,7 @@ class TicketOtController extends Controller
     public function grabarTrabajos($request, $ot){
         $trabajos = 0;
         for ($i = 0; $i < 10 ; $i++) {      ///****  GRABO LOS TRABAJOS
-            if ( !is_null($request->nombre[$i]) && (trim($request->nombre[$i] ) != "") ) {
+            if ( !is_null($request->nombre[$i]) && (trim($request->nombre[$i]) != "") ) {
                 if ( isset($request->ot_detalle[$i]) ) {
                     $det = TicketOtDetalle::find($request->ot_detalle[$i])
                             ->update([      'nombre' => $request->nombre[$i],
@@ -541,25 +543,28 @@ class TicketOtController extends Controller
 
     public function grabarEquipos($request, $ot){
         $equipos = 0;
-        for ($i = 0; $i < 15 ; $i++) {    ///****  GRABO LOS EQUIPOS
-            if ( !is_null($request->equipo[$i]) && (trim($request->equipo[$i] ) != "") && 
-               !is_null($request->cantidad[$i]) && (trim($request->cantidad[$i] ) != "")) {
-                if ( isset($request->ot_equipos[$i]) ) {
-                    $eq = TicketOtEquipo::find($request->ot_equipos[$i])
-                                ->update([   'equipo_id' => $request->equipo[$i],
-                                              'cantidad' => $request->cantidad[$i],
-                                            'usuario_id' => Auth::user()->id ]);
-                } else {
-                    $eq = TicketOtEquipo::create([ 'ticket_ot_id' => $ot->id,
-                                                   'equipo_id'    => $request->equipo[$i],
-                                                   'cantidad'     => $request->cantidad[$i],
-                                                   'usuario_id'   => Auth::user()->id
-                                                ]);
-                }
-                $equipos++;
-            } else { // si no hay datos, pero antes habia, los elimino
-                if ( isset($request->ot_equipos[$i]) ) { 
-                    $eq = TicketOtEquipo::find($request->ot_equipos[$i])->delete();
+        for ($i = 0; $i < 15 ; $i++) {
+            ///****  GRABO LOS EQUIPOS
+            if (isset($request->equipo[$i])){
+                if ( !is_null($request->equipo[$i]) && (trim($request->equipo[$i] ) != "") &&
+                   !is_null($request->cantidad[$i]) && (trim($request->cantidad[$i] ) != "")) {
+                    if ( isset($request->ot_equipos[$i]) ) {
+                        $eq = TicketOtEquipo::find($request->ot_equipos[$i])
+                                    ->update([   'equipo_id' => $request->equipo[$i],
+                                                  'cantidad' => $request->cantidad[$i],
+                                                'usuario_id' => Auth::user()->id ]);
+                    } else {
+                        $eq = TicketOtEquipo::create([ 'ticket_ot_id' => $ot->id,
+                                                       'equipo_id'    => $request->equipo[$i],
+                                                       'cantidad'     => $request->cantidad[$i],
+                                                       'usuario_id'   => Auth::user()->id
+                                                    ]);
+                    }
+                    $equipos++;
+                } else { // si no hay datos, pero antes habia, los elimino
+                    if ( isset($request->ot_equipos[$i]) ) {
+                        $eq = TicketOtEquipo::find($request->ot_equipos[$i])->delete();
+                    }
                 }
             }
         }

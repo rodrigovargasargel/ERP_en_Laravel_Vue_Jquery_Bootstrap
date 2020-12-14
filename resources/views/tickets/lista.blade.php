@@ -136,7 +136,11 @@
                                         </td>
 
                                         <td class="{{$clase}}">
+                                            @if(@$ticket->ticket_estado->nombre =="Ejecutado")
+                                                <span class="badge badge-primary"> {{@$ticket->ticket_estado->nombre}}</span>
+                                            @else
                                            <span class="{{$badge}}"> {{@$ticket->ticket_estado->nombre}}</span>
+                                            @endif
                                         </td>
 
                                         <td class="{{$clase}}">
@@ -175,12 +179,18 @@
 
                                             <a href="#" onclick="cargarComentarios({{$ticket}})"><i class="fa fa-comment  {{$clase}}" title="Comentarios"></i></a> |
                                                 @if ($ticket->estado_id != 8)
-                                                <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit {{$clase}}" title="Editar Ticket"></i></a> |
-                                               @endif
+                                                    @if(($ticket->estado_id == 7)&&($ticket->area_id == 3))
+                                                         @if($ticket->ticket_ot->count() == 0)
+                                                          <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-cog text-danger {{$clase}}" title="Cerrar Ticket"></i></a> |
+                                                          @endif
+                                                    @else
+                                                    <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit {{$clase}}" title="Editar Ticket"></i></a> |
+                                                    @endif
+                                                @endif
                                             <a data-toggle="modal" data-target="#myModal2"  data-id="{{@$ticket->id}}" class="open-Modal2"> <i class="fa fa-upload {{$clase}} " title="Adjuntar Imagen o Ficha"></i></a>
                                         </td>
                                         <td class="{{$clase}}" >
-                                            @if (($ticket->ticket_ot->count() > 0) && ($ticket->area_id == 3))
+                                            @if (($ticket->ticket_ot->count() > 0))
                                                 @php ($fila = $ticket->ticket_ot->first())
                                                 <a target="_blank" class="fa fa-eye {{$clase}}" title="VER OT" href="{{ route('ots.show', $fila->id) }}"></a>
                                             @elseif ($ticket->area_id == 3)
@@ -190,7 +200,7 @@
                                             @if (($ticket->ticket_ot->count() > 0) && ( (@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==0) ))
                                                 @php ($fila = $ticket->ticket_ot->first())
                                                 @if($fila->estado_id == 7 )
-                                                    <a class="btn-sm fa fa-cog btn-cerrar cierre{{ $fila->id }}" attr="{{ @$ticket->id }}" ot="{{ $fila->id }}" estado="{{ $fila->estado_id }}" title="CERRAR OT"></a>
+                                                    <a class="btn-sm fa fa-cog text-danger btn-cerrar cierre{{ $fila->id }}" attr="{{ @$ticket->id }}" ot="{{ $fila->id }}" estado="{{ $fila->estado_id }}" title="CERRAR OT"></a>
                                                 @endif
                                             @endif
 
@@ -551,6 +561,7 @@
                         $('.cierre'+id).addClass('hidden');
                         $('.ot-'+id).html('Cerrado');
                         bootbox.alert(data.msge);
+                        location.reload();
                     } else {
                         bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
                     }

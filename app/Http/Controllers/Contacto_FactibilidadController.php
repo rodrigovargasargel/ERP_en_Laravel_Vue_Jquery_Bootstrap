@@ -16,6 +16,7 @@ use App\Mail\ClienteSinFactibilidad;
 use App\Mail\RespuestaAutomatica;
 
 use Illuminate\Support\Facades\Mail;
+use Auth;
 
 class Contacto_FactibilidadController extends Controller
 {
@@ -71,7 +72,7 @@ class Contacto_FactibilidadController extends Controller
                 $nombre = 'Cliente';
             }
             $emails = [['email' => @$input['email'], 'name'=> $nombre ]];
-            $copia = [['email'=>'rvargas@teledata.cl','name'=>'Rodrigo Vargas']];
+            $copia = [['email'=>'factibilidades@teledata.cl','name'=>'Teledata ERP']];
             Mail::to($emails)->cc($copia)
             ->send(new RespuestaAutomatica($factibilidad));
         } catch (\Throwable $th) {
@@ -173,10 +174,16 @@ class Contacto_FactibilidadController extends Controller
         //dd($input['estados_id']);
         $actualizado = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','comentario_factibilidad','preventa_factibilidad','estado_contrato','estado_2'])->find($id);
         //Envío de Correo automático a cliente (Sin Factibilidad)
+        $msg_correo = '';
         if($input['estados_id'] == 2){
             try {
-                $emails = [['email'=>'fmariantecar@gmail.com','name'=>'Fermin Mariante']];
-                Mail::to($emails)->send(new ClienteSinFactibilidad($contacto));
+                $emails = [['email'=>$contacto->email,'name'=>$contacto->nombre]];
+                $copia = [
+                    ['email'=>'factibilidades@teledata.cl','name'=>'Teledata ERP'],
+                    ['email'=> Auth::user()->email,'name' => Auth::user()->nombre]
+                ];
+                Mail::to($emails)->cc($copia)->send(new ClienteSinFactibilidad($contacto));
+                $msg_correo = ', Se Ha Enviado un Correo al Cliente';
             } catch (\Throwable $th) {
                 return response()->json([
                     'data' => $actualizado->toArray(),
@@ -188,7 +195,7 @@ class Contacto_FactibilidadController extends Controller
         
         return response()->json([
             'data'=>$actualizado->toArray(),
-            'mensaje'=>'Actualización Realizada'
+            'mensaje'=>'Actualización Realizada'.$msg_correo
         ], 200);
     }
 

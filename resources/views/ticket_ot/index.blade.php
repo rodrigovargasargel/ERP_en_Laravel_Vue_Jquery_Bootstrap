@@ -55,7 +55,7 @@
 
     		<tr>
     			<td> {{ @$row->tickets->id }} 
-                    <a class="fa fa-eye" href="{{ route('ots.show', $row->tickets->id) }}" target=”_blank” title="VER"></a>
+                    <a class="fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
                 </td>
     			<td> {{ @$row->tickets->clientes->nombre }} </td>
     			<td> {{ @$row->tickets->servicios->Codigo }} </td>

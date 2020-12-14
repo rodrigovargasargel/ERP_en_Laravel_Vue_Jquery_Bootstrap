@@ -223,7 +223,7 @@ class TicketController extends Controller
         $tecnicos = [];
         $ticket = Ticket::find($id);
         
-        if ($ticket->area_id == 3){
+        if (($ticket->area_id == 3)&&($ticket->estado_id != 7)){
             $tickets_estados = TicketEstado::where('id', "!=", 8)->get();
         } else {
             $tickets_estados = TicketEstado::all();
@@ -423,8 +423,9 @@ class TicketController extends Controller
     /**retorna todos los tickets de nivel 3 */
     public function tickets_fecha_evento(){
         //dd('algo');
-        $tickets = Ticket::with(['clientes','servicios','ticket_estado','ticket_horario','tecnico','comentarios_tickets.usuario'])
+        $tickets = Ticket::with(['clientes','servicios','ticket_estado','ticket_horario','tecnico','comentarios_tickets.usuario','ticket_ot','usuario'])
                         ->where('nivel_id',3)
+                        ->where('estado_id',3)
                         ->get();
         //dd($tickets);
         return response()->json([
@@ -449,7 +450,8 @@ class TicketController extends Controller
             'estado_id.required'=>'El Estado es obligatorio',
             'tecnico_id.required'=>'El Tecnico es obligatorio',
             'fecha_visita.required'=>'La Fecha de Visita es obligatoria',
-            'ticket_horarios_id.required'=>'El Bloque Horario es Obligatorio'
+            'ticket_horarios_id.required'=>'El Bloque Horario es Obligatorio',
+            'comentario' => 'Debe Agregar un Comentario de Modificación'
             //'descripcion.required'=>'La Descripción es obligatoria'
 
         ];
@@ -460,7 +462,8 @@ class TicketController extends Controller
             'estado_id' => 'required',
             'tecnico_id' => 'required',
             'fecha_visita' => 'required',
-            'ticket_horarios_id' => 'required'
+            'ticket_horarios_id' => 'required',
+            'comentario'=>  'required'
             //'descripcion'=>'required'
 
         ],$mensajes);
@@ -571,6 +574,16 @@ class TicketController extends Controller
                 }
             }
 
+            //COMENTARIO DE MODIFICACION
+            $ticket_comentario = TicketComentario::create([
+                'usuarios_id' => Auth::user()->id,
+                'comentario' => $request->comentario,
+                'tickets_id' => $id
+            ]);
+            //COMENTARIO DE MODIFICACION
+
+
+            $ticket = Ticket::with(['clientes','servicios','ticket_estado','ticket_horario','tecnico','comentarios_tickets.usuario','ticket_ot','usuario'])->find($id);
 
             return response()->json([
                 'success'=>true,

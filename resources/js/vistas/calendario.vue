@@ -22,6 +22,7 @@
                         <li role="presentation" class="active"><a href="#ticket" aria-controls="ticket" role="tab" data-toggle="tab">Ticket</a></li>
                         <li role="presentation" id="tab_comentarios"><a href="#comentarios" aria-controls="comentarios" role="tab" data-toggle="tab">Comentarios</a></li>
                     </ul>
+                    <md-progress-bar md-mode="indeterminate" v-if="loader"></md-progress-bar>
             <!-- <div class="modal-header">
                 
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -46,7 +47,7 @@
                             </div>
 
 
-                            <div class="row m-1" style="margin-top:10px;">
+                            <!-- <div class="row m-1" style="margin-top:10px;">
                                 <div class="col-lg-1">
                                     <div class="form-group">
                                         <label for=""><i class="glyphicon glyphicon-user"></i> Cliente</label>
@@ -58,18 +59,26 @@
                                 </div>
                                 <div class="col-lg-1">
                                     <div class="form-group">
-                                        <label for=""><i class="glyphicon glyphicon-hdd"></i> Servicio</label>
+                                        <label for=""><i class="glyphicon glyphicon-hdd"></i> OT</label>
                                     </div>
                                     
                                 </div>
                                 <div class="col-lg-5">
-                                    <p>{{evento_seleccionado.servicio}}</p>
+                                    <p v-for=" ot in evento_seleccionado.ots" :key="ot.id">{{ot.ticket_id}}</p>
+                                </div>
+                            </div> -->
+
+                            <div class="row m-1">
+                                <div class="col-md-6">
+                                    <label for=""><i class="glyphicon glyphicon-user"></i> Cliente</label>
+                                    <p>{{evento_seleccionado.cliente}}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for=""><i class="glyphicon glyphicon-file"></i> OT</label>
+                                    <p v-for=" ot in evento_seleccionado.ots" :key="ot.id"><a :href="`/ots/${ot.id}`" target="_blank" style="color:green;">{{ot.ticket_id}}</a></p>
                                 </div>
                             </div>
 
-                            <div class="row m-1">
-                                
-                            </div>
 
                             <div class="row m-1">
                                 <div class="col-md-6">
@@ -115,6 +124,15 @@
 
                             <div class="row">
                                 <div class="col-md-12">
+                                    <div class="form-group">
+                                            <label for="">Comentario Modificación</label>
+                                            <textarea class="form-control" v-model="evento_seleccionado.comentario" name="" id="" cols="30" rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
                                     <button class="btn btn-redondeado" @click="guardar()"><i class="glyphicon glyphicon-floppy-disk"></i> Guardar</button>
                                 </div>
                             </div>
@@ -125,7 +143,25 @@
 
                             <!-- panel de comentarios -->        
                             <div class="panel_comentarios" id="panel_comentarios">
-                                
+
+                                    <!-- comentario del ticket principal (descripcion) -->
+                                    <md-card>
+                                        <md-card-header>
+                                            <md-avatar>
+                                            <img :src="image_src" alt="Avatar">
+                                            </md-avatar>
+
+                                            <div class="md-title">{{evento_seleccionado.usuario}}</div>
+                                            <div class="md-subhead">{{moment(evento_seleccionado.created_at).format('DD/MM/YYYY HH:mm')}}</div>
+                                        </md-card-header>
+
+                                        <md-card-content>
+                                            {{evento_seleccionado.descripcion}}
+                                        </md-card-content>
+                                        
+                                    </md-card>
+                                    <!-- comentario del ticket principal (descripcion) -->
+
                                 
                                     <md-card v-for="item in comentarios_modal" :key="item.id">
                                         <md-card-header>
@@ -226,7 +262,8 @@ export default {
         alert_actualizar:false,
         estilo_alert:'success',
         image_src: '/img/av1.png',
-        comentario:''
+        comentario:'',
+        loader:false
     }),
     created(){
 
@@ -238,7 +275,7 @@ export default {
         this.cargarTickets();
         this.cargarTicketHorarios();
         $('#tab_comentarios').on('click',function(){
-            console.log('yes');
+            //console.log('yes');
             $('#panel_comentarios').animate({scrollTop: 100000 + $('#panel_comentarios').height()});
         })
         
@@ -249,17 +286,18 @@ export default {
             this.comentarios_modal = event.comentarios;
             //$('#panel_comentarios').animate({scrollTop: 100000 + $('#panel_comentarios').height()});
             //$('#modal_comentario').modal('show');
-            console.log('evento clickeado',this.evento_seleccionado);
+            //console.log('evento clickeado',this.evento_seleccionado);
             //this.showDialog = true
 
             // Prevent navigating to narrower view (default vue-cal behavior).
             //e.stopPropagation()
         },
         crearTicket(event){
-            console.log('doble click',event)
+            //console.log('doble click',event)
         },
         async comentar(event){
-            console.log('comentando',event);
+            //console.log('comentando',event);
+            this.loader = true;
             if(this.comentario != ''){
                 let body = {
                     comentario:this.comentario
@@ -268,9 +306,11 @@ export default {
                     this.comentarios_modal = res.data.data;
                     $('#panel_comentarios').animate({scrollTop: 100000 + $('#panel_comentarios').height()});
                     this.comentario = '';
-                    console.log('comentarios',res.data);
+                    this.loader = false;
+                    //console.log('comentarios',res.data);
                 }).catch((e)=>{
                     console.log('error',e);
+                    this.loader = false;
                 });
             }
             
@@ -280,7 +320,7 @@ export default {
             await this.axios.get(`/eventos/calendario`).then((res)=>{
                 this.tickets = res.data.data;
                 this.formatearEventos();
-                console.log('tickets',res.data);
+                //console.log('tickets',res.data);
             }).catch((e)=>{
                 console.log('error',e);
             });
@@ -288,7 +328,7 @@ export default {
         async cargarTicketHorarios(){
             await this.axios.get(`/ticket_horarios`).then((res)=>{
                 this.ticket_horarios = res.data.data;
-                console.log('horarios',res.data);
+                //console.log('horarios',res.data);
             }).catch((e)=>{
                 console.log('error',e);
             });
@@ -296,35 +336,45 @@ export default {
 
         async formatearEventos(){
             this.eventos = [];
-            await this.tickets.forEach(ticket => {
+            await this.tickets.forEach((ticket) => {
                 
                 if(ticket.ticket_horario){
+
                     let cliente = ticket.clientes?ticket.clientes.nombre:null;
                     let servicio = ticket.servicios?ticket.servicios.Codigo:null;
                     let tecnico = ticket.tecnico? ticket.tecnico.nombre:null;
+                    let ots = ``;
+                    ticket.ticket_ot.forEach(ot => {
+                        ots +=`<p>OT: <a href="/ots/${ot.id}" target="_blank" style="color:green;"><b>${ot.ticket_id}</b></a></p>`;
+                    });
                     this.eventos.push({
                         id:ticket.id,
                         cliente:ticket.clientes?ticket.clientes.nombre:'Sin Técnico Asignado',
                         servicio:servicio,
                         start:this.moment(`${ticket.fecha_visita} ${ticket.ticket_horario.hora_desde}`).format('YYYY-MM-DD HH:mm'),
                         end:this.moment(`${ticket.fecha_visita} ${ticket.ticket_horario.hora_hasta}`).format('YYYY-MM-DD HH:mm'),
-                        title:`<p><i class="glyphicon glyphicon-user"></i> ${cliente}</p>`,
+                        title:`<button onclick="verDetalle(${ticket.id})" type="button" class="btn btn-naranjo" data-dismiss="modal"><i class="glyphicon glyphicon-eye-open" style="cursor:pointer;color:#fff;" ></i></button>`,
                         class:'ticket',
                         content: `
-                        <p style="margin:4px;"><i class="glyphicon glyphicon-hdd"></i> ${servicio}</p>
+                        <p><i class="glyphicon glyphicon-user"></i> ${cliente}</p>
+                        ${ots}
                         <p style="margin:4px;">Téc: ${tecnico}</p>
-                        <button onclick="verDetalle(${ticket.id})" type="button" class="btn btn-naranjo" data-dismiss="modal"><i class="glyphicon glyphicon-eye-open" style="cursor:pointer;color:#fff;" ></i></button>`,
+                        `,
                         estado_id:ticket.estado_id,
                         tecnico_id:ticket.tecnico_id,
                         ticket_horarios_id:ticket.ticket_horarios_id,
                         fecha_visita:ticket.fecha_visita,
                         hora_visita:ticket.hora_visita,
-                        comentarios:ticket.comentarios_tickets
+                        comentarios:ticket.comentarios_tickets,
+                        ots:ticket.ticket_ot,
+                        descripcion:ticket.descripcion,
+                        usuario:ticket.usuario.nombre,
+                        fecha_ticket:ticket.created_at
                     });
                 }
                 
             });
-            console.log('eventos',this.eventos);
+            //console.log('eventos',this.eventos);
         },
 
         async cargarTicketEstados(){
@@ -342,30 +392,74 @@ export default {
                 console.log('error',e);
             });
         },
+        actualizarTicketCalendario(ticket){
+            let index = this.eventos.findIndex(ev => ev.id == ticket.id);
 
+            let cliente = ticket.clientes?ticket.clientes.nombre:null;
+            let servicio = ticket.servicios?ticket.servicios.Codigo:null;
+            let tecnico = ticket.tecnico? ticket.tecnico.nombre:null;
+            let ots = ``;
+            ticket.ticket_ot.forEach(ot => {
+                ots +=`<p>OT: <a href="/ots/${ot.id}" target="_blank" style="color:green;"><b>${ot.ticket_id}</b></a></p>`;
+            });
+            let evento = {
+                id:ticket.id,
+                cliente:ticket.clientes?ticket.clientes.nombre:'Sin Técnico Asignado',
+                servicio:servicio,
+                start:this.moment(`${ticket.fecha_visita} ${ticket.ticket_horario.hora_desde}`).format('YYYY-MM-DD HH:mm'),
+                end:this.moment(`${ticket.fecha_visita} ${ticket.ticket_horario.hora_hasta}`).format('YYYY-MM-DD HH:mm'),
+                title:`<button onclick="verDetalle(${ticket.id})" type="button" class="btn btn-naranjo" data-dismiss="modal"><i class="glyphicon glyphicon-eye-open" style="cursor:pointer;color:#fff;" ></i></button>`,
+                class:'ticket',
+                content: `
+                <p><i class="glyphicon glyphicon-user"></i> ${cliente}</p>
+                ${ots}
+                <p style="margin:4px;">Téc: ${tecnico}</p>
+                `,
+                estado_id:ticket.estado_id,
+                tecnico_id:ticket.tecnico_id,
+                ticket_horarios_id:ticket.ticket_horarios_id,
+                fecha_visita:ticket.fecha_visita,
+                hora_visita:ticket.hora_visita,
+                comentarios:ticket.comentarios_tickets,
+                ots:ticket.ticket_ot,
+                descripcion:ticket.descripcion,
+                usuario:ticket.usuario.nombre,
+                fecha_ticket:ticket.created_at
+            };
+            this.evento_seleccionado.comentario = '';
+            this.comentarios_modal = ticket.comentarios_tickets;
+            this.$set(this.eventos, index, evento);
+            //this.eventos.$set(index, evento);
+            
+        },
         async guardar(){
+            this.loader = true;
             this.errores = [];
             this.mensaje = '';
             let body = {
                 estado_id:this.evento_seleccionado.estado_id,
                 tecnico_id:this.evento_seleccionado.tecnico_id,
                 fecha_visita:this.evento_seleccionado.fecha_visita,
-                ticket_horarios_id:this.evento_seleccionado.ticket_horarios_id
+                ticket_horarios_id:this.evento_seleccionado.ticket_horarios_id,
+                comentario:this.evento_seleccionado.comentario
             };
             let url = `/ticket/${this.evento_seleccionado.id}/actualizar`;
             await this.axios.put(url,body).then((res)=>{
+
                 if(res.data.success == true){
                     this.mensaje = res.data.message;
                     this.estilo_alert = 'success';
+                    this.actualizarTicketCalendario(res.data.data);
                 }else{
                     this.errores = res.data.errors;
                     this.estilo_alert = 'danger';
                 }
                 
                 this.alert_actualizar = true;
+                this.loader = false;
             }).catch((e)=>{
                 console.log('error',e);
-                
+                this.loader = false;
             });
         }
     },
@@ -473,9 +567,16 @@ textarea.form-control {
 }
 .btn-naranjo{
     background-color: #BF360C;
+    width: 100%;
+    border-bottom-left-radius: 0%;
+    border-bottom-right-radius: 0%;
 }
 .btn-naranjo:hover{
     background-color: #FF8A65;
+    width: 100%;
+    border-bottom-left-radius: 0%;
+    border-bottom-right-radius: 0%;
+
 }
 /**estilos comentario */
 

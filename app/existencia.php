@@ -27,4 +27,8 @@ class existencia extends Model
     public function estadoo(){ //para q no se confunda con el campo estado de la tabla existencias
         return $this->belongsTo(existencias_estado::class, 'estado');
     }
+
+    public function servicio(){
+        return $this->belongsTo(\App\Models\Servicio::class, 'servicio_id', 'Id')->with('clientes');
+    }
 }
