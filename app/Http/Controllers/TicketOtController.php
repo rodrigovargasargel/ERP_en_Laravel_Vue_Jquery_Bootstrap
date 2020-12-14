@@ -283,12 +283,12 @@ class TicketOtController extends Controller
         }
         $token2 = false;
         for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
-            //if (isset($request->equipo[$i])) {
+            if (isset($request->equipo[$i])) {
                 if (($request->equipo[$i] != null) && (trim($request->equipo[$i] ) != "") &&
                    ($request->cantidad[$i] != null) && (trim($request->cantidad[$i] ) != "")) {
                     $token2 = true;
                 }
-           // }
+            }
         }                           ///****  SI NO HAY ALGUNO DEVUELVO ERRORES
         if (!$token1) request()->validate(['trabajos' => 'required']);
         //if (!$token2) request()->validate(['equipos_a_utilizar' => 'required']);
