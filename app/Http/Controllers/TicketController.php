@@ -223,7 +223,7 @@ class TicketController extends Controller
         $tecnicos = [];
         $ticket = Ticket::find($id);
         
-        if ($ticket->area_id == 3){
+        if (($ticket->area_id == 3)&&($ticket->estado_id != 7)){
             $tickets_estados = TicketEstado::where('id', "!=", 8)->get();
         } else {
             $tickets_estados = TicketEstado::all();
