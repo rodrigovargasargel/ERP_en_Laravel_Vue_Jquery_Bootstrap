@@ -180,7 +180,9 @@
                                             <a href="#" onclick="cargarComentarios({{$ticket}})"><i class="fa fa-comment  {{$clase}}" title="Comentarios"></i></a> |
                                                 @if ($ticket->estado_id != 8)
                                                     @if(($ticket->estado_id == 7)&&($ticket->area_id == 3))
-
+                                                         @if($ticket->ticket_ot->count() == 0)
+                                                          <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-cog text-danger {{$clase}}" title="Cerrar Ticket"></i></a> |
+                                                          @endif
                                                     @else
                                                     <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit {{$clase}}" title="Editar Ticket"></i></a> |
                                                     @endif
