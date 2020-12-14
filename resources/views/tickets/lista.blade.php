@@ -190,7 +190,7 @@
                                             <a data-toggle="modal" data-target="#myModal2"  data-id="{{@$ticket->id}}" class="open-Modal2"> <i class="fa fa-upload {{$clase}} " title="Adjuntar Imagen o Ficha"></i></a>
                                         </td>
                                         <td class="{{$clase}}" >
-                                            @if (($ticket->ticket_ot->count() > 0) && ($ticket->area_id == 3))
+                                            @if (($ticket->ticket_ot->count() > 0))
                                                 @php ($fila = $ticket->ticket_ot->first())
                                                 <a target="_blank" class="fa fa-eye {{$clase}}" title="VER OT" href="{{ route('ots.show', $fila->id) }}"></a>
                                             @elseif ($ticket->area_id == 3)
