@@ -266,25 +266,25 @@
 				@endforeach
 
 				@if($x == 0)
-					<div class="row show" id="filita_{{ $i }}">
+					<div class="row show" id="filita_{{ $x }}">
 						<div class="col-xs-8 col-sm-7 col-md-8">
 
 							<div class="form-group sin-bottom">
-								<select style="width:100%" name="equipo[{{ $i }}]" class="form-control equipo">
+								<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
 			                        <option value=""> -- Escriba y/o seleccione equipo -- </option>
 			                        @foreach($equipos as $fila )
-			                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
+			                            <option value="{{$fila->id}}" {{ old('equipo.'.$x) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
 			                        @endforeach
 			                    </select>
 							</div>
 						</div>
 						<div class="col-xs-2 col-sm-3 col-md-3">
 							<div class="form-group sin-bottom">
-								<input type="text" id="cantidad_{{ $i }}" name="cantidad[{{ $i }}]" value="{{ old('cantidad.'.$i) }}" class="form-control" placeholder="00">
+								<input type="text" id="cantidad_{{ $x }}" name="cantidad[{{ $x }}]" value="{{ old('cantidad.'.$x) }}" class="form-control" placeholder="00">
 							</div>
 						</div>
 						<div class="col-xs-2 col-sm-2 col-md-1">
-							<div class="btn btn-success btn-sm mas2" id="mas_{{$i}}" fila="{{$i}}">
+							<div class="btn btn-success btn-sm mas2" id="mas_{{$x}}" fila="{{$x}}">
 								+
 							</div>
 						</div>

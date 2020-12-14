@@ -283,8 +283,8 @@ class TicketOtController extends Controller
         }
         $token2 = false;
         for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
-            if (($request->equipo[$i] != null) && (trim($request->equipo[$i] ) != "") && 
-               ($request->cantidad[$i] != null) && (trim($request->cantidad[$i] ) != "")) {
+            if (($request->equipo[$i] != null) && (trim($request->equipo[$i] ) != ""))
+              if (($request->cantidad[$i] != null) && (trim($request->cantidad[$i] ) != "")) {
                 $token2 = true;
             }
         }                           ///****  SI NO HAY ALGUNO DEVUELVO ERRORES
