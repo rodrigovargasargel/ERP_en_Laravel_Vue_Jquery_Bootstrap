@@ -223,7 +223,7 @@ class TicketOtController extends Controller
      */
     public function show($id)
     {
-        $data = TicketOt::where('ticket_id', $id)->first();
+        $data = TicketOt::where('id', $id)->first();
         $ot_detalle = TicketOtDetalle::where('ticket_ot_id', $id)->get();
         $ot_equipos = TicketOtEquipo::where('ticket_ot_id', $id)->get();
 
