@@ -174,7 +174,7 @@ class TicketOtController extends Controller
 
         $equipos = $this->grabarEquipos($request, $new_ot);
 
-        TicketAuditoria::grabaAuditoria( 1, $request->ticket_id, "Creación OT ".$new_ot->id." con ".$trabajos." trabajos y ".$equipos." equipos." );
+        TicketAuditoria::grabaAuditoria( 1, $request->ticket_id, "Creación OT ".$request->ticket_id." con ".$trabajos." trabajos y ".$equipos." equipos." );
         //reviso si hay q actualizar el ticket
         $tokencito = false;
         $ticket = Ticket::find($request->ticket_id);
@@ -248,8 +248,8 @@ class TicketOtController extends Controller
         $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
         $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->get();
-        $ot_detalle = TicketOtDetalle::where('ticket_ot_id', $id)->get();
-        $ot_equipos = TicketOtEquipo::where('ticket_ot_id', $id)->get();
+        $ot_detalle = TicketOtDetalle::where('ticket_ot_id', $data->id)->get();
+        $ot_equipos = TicketOtEquipo::where('ticket_ot_id', $data->id)->get();
         $horarios = TicketHorario::select('id', 'hora_desde', 'hora_hasta')->get();
 
         return view('ticket_ot.edit', compact('data', 'ticket', 'estados', 'equipos', 'tecnicos', 'trabajos_ot', 'ot_detalle', 'ot_equipos', 'horarios'));
@@ -350,7 +350,7 @@ class TicketOtController extends Controller
 
         //auditoría
         $upd_ot = TicketOt::find($ot->id);
-        TicketAuditoria::grabaAuditoria( 2, $request->ticket_id, "Modificada OT ".$ot->id." estado:".$upd_ot->ticket_estado->nombre." con ".$trabajos." trabajos creados o modificados y ".$equipos." equipos creados o modificados. Técnico:".$upd_ot->tickets->tecnico->nombre.". Fecha visita:".$upd_ot->tickets->fecha_visita );
+        TicketAuditoria::grabaAuditoria( 2, $request->ticket_id, "Modificada OT ".$request->ticket_id." estado:".$upd_ot->ticket_estado->nombre." con ".$trabajos." trabajos creados o modificados y ".$equipos." equipos creados o modificados. Técnico:".$upd_ot->tickets->tecnico->nombre.". Fecha visita:".$upd_ot->tickets->fecha_visita );
 
         return redirect()->route('ots.index')->with('success','OT actualizada correctamente.');
     }
@@ -520,7 +520,7 @@ class TicketOtController extends Controller
     public function grabarTrabajos($request, $ot){
         $trabajos = 0;
         for ($i = 0; $i < 10 ; $i++) {      ///****  GRABO LOS TRABAJOS
-            if ( !is_null($request->nombre[$i]) && (trim($request->nombre[$i] ) != "") ) {
+            if ( !is_null($request->nombre[$i]) && (trim($request->nombre[$i]) != "") ) {
                 if ( isset($request->ot_detalle[$i]) ) {
                     $det = TicketOtDetalle::find($request->ot_detalle[$i])
                             ->update([      'nombre' => $request->nombre[$i],
@@ -612,9 +612,9 @@ class TicketOtController extends Controller
 
     public function comentarios($id)
     {
-        $comentarios = TicketComentario::with('usuario')->select('usuarios_id', 'comentario', 'fecha')->where('tickets_id', $id);
+        $comentarios = TicketComentario::with('usuario')->select( 'usuarios_id', 'comentario', 'fecha')->where('tickets_id', $id);
         $comentarios = TicketAuditoria::selectRaw("'Sistema' AS usuarios_id, comentario, created_at AS fecha")->where('tickets_id', $id)->union($comentarios)->orderBy('fecha')->get();
-
+        //dd($comentarios);
         return DataTables::of($comentarios)->editColumn('fecha', function ($t) {
                         return @date("Y-m-d H:i", @strtotime($t->fecha));
                 })->editColumn('usuarios_id', function ($t) {
