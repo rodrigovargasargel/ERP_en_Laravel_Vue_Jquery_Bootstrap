@@ -431,15 +431,18 @@
                                 <th>
                                     Usuario
                                 </th>
+                                 <th>
+                                    Area
+                                </th>
                                 <th>
                                     Comentario
                                 </th>
                             </tr>
                         </thead>
                         <tbody>`;
-                    tabla_comentarios += '<tr><td>'+ticket.created_at+'</td><td>'+ticket.usuario.nombre+'</td><td>'+ticket.descripcion+'</td></tr>'
+                    tabla_comentarios += '<tr><td>'+ticket.created_at+'</td><td>'+ticket.usuario.nombre+'</td><td>'+ticket.usuario.area.nombre+'</td><td>'+ticket.descripcion+'</td></tr>'
                             comentarios.forEach(c => {
-                                tabla_comentarios += `<tr><td>${c.created_at}</td><td>${c.usuario.nombre}</td><td>${c.comentario}</td></tr>`;
+                                tabla_comentarios += `<tr><td>${c.created_at}</td><td>${c.usuario.nombre}</td><td>${c.usuario.area.nombre}</td><td>${c.comentario}</td></tr>`;
                             });
                     tabla_comentarios += `</tbody></table></div>`;
 

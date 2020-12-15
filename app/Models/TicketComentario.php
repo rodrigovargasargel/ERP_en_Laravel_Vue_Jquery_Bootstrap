@@ -17,6 +17,6 @@ class TicketComentario extends Model
 
     public function usuario()
     {
-        return $this->belongsTo(User::class, 'usuarios_id');
+        return $this->belongsTo(User::class, 'usuarios_id')->with('area');
     }
 }

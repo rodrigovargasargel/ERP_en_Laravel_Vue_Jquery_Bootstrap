@@ -58,12 +58,12 @@ class Ticket extends Model
 
     public function usuario()
     {
-        return $this->belongsTo(User::class, 'usuarios_id','id');
+        return $this->belongsTo(User::class, 'usuarios_id','id')->with('area');
     }
 
     public function tecnico()
     {
-        return $this->belongsTo(User::class, 'tecnico_id','id');
+        return $this->belongsTo(User::class, 'tecnico_id','id')->with('area');
     }
 
     public function ticket_prioridad()

@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\TicketArea;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -71,6 +72,10 @@ class User extends Authenticatable
     public function instalador_servicio()
     {
         return $this->hasMany(\App\Models\Servicio::class, 'InstaladoPor');
+    }
+
+    public function area(){
+        return $this->belongsTo(TicketArea::class, 'area_id');
     }
 
 
