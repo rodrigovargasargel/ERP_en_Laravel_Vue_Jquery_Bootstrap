@@ -174,7 +174,7 @@ class TicketOtController extends Controller
 
         $equipos = $this->grabarEquipos($request, $new_ot);
 
-        TicketAuditoria::grabaAuditoria( 1, $request->ticket_id, "Creación OT ".$new_ot->id." con ".$trabajos." trabajos y ".$equipos." equipos." );
+        TicketAuditoria::grabaAuditoria( 1, $request->ticket_id, "Creación OT ".$request->ticket_id." con ".$trabajos." trabajos y ".$equipos." equipos." );
         //reviso si hay q actualizar el ticket
         $tokencito = false;
         $ticket = Ticket::find($request->ticket_id);
@@ -350,7 +350,7 @@ class TicketOtController extends Controller
 
         //auditoría
         $upd_ot = TicketOt::find($ot->id);
-        TicketAuditoria::grabaAuditoria( 2, $request->ticket_id, "Modificada OT ".$ot->id." estado:".$upd_ot->ticket_estado->nombre." con ".$trabajos." trabajos creados o modificados y ".$equipos." equipos creados o modificados. Técnico:".$upd_ot->tickets->tecnico->nombre.". Fecha visita:".$upd_ot->tickets->fecha_visita );
+        TicketAuditoria::grabaAuditoria( 2, $request->ticket_id, "Modificada OT ".$request->ticket_id." estado:".$upd_ot->ticket_estado->nombre." con ".$trabajos." trabajos creados o modificados y ".$equipos." equipos creados o modificados. Técnico:".$upd_ot->tickets->tecnico->nombre.". Fecha visita:".$upd_ot->tickets->fecha_visita );
 
         return redirect()->route('ots.index')->with('success','OT actualizada correctamente.');
     }
@@ -612,9 +612,9 @@ class TicketOtController extends Controller
 
     public function comentarios($id)
     {
-        $comentarios = TicketComentario::with('usuario')->select('usuarios_id', 'comentario', 'fecha')->where('tickets_id', $id);
+        $comentarios = TicketComentario::with('usuario')->select( 'usuarios_id', 'comentario', 'fecha')->where('tickets_id', $id);
         $comentarios = TicketAuditoria::selectRaw("'Sistema' AS usuarios_id, comentario, created_at AS fecha")->where('tickets_id', $id)->union($comentarios)->orderBy('fecha')->get();
-
+        //dd($comentarios);
         return DataTables::of($comentarios)->editColumn('fecha', function ($t) {
                         return @date("Y-m-d H:i", @strtotime($t->fecha));
                 })->editColumn('usuarios_id', function ($t) {

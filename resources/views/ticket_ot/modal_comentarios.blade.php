@@ -3,7 +3,7 @@
 		<div class="modal-content">
 			<div class="modal-header">
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-				<h4 class="modal-title">Comentarios del Ticket N° <span class="nro_tkt"> </span> </h4>
+				<h4 class="modal-title">Historial del Ticket/OT <span class="nro_tkt"> </span> </h4>
 				<div class="col-md-4">Creado por:<span class="crea"></span></div>
 				<div class="col-md-3">Area:<span class="area"></span></div>
 				<div class="col-md-5">Cliente:<span class="cli"></span></div>

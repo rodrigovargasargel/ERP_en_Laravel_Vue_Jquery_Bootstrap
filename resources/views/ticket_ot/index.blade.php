@@ -231,7 +231,7 @@
     		"searching": true,
 	        "processing": true,
 	        "serverSide": false,
-	        "order": [[0, 'desc']],
+	        "order": [[0, 'asc']],
 	        "ajax": url,
 	        "columns": [
 	                    { data: 'fecha', name: 'fecha', width: '15% !important' },
