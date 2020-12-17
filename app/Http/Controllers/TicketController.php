@@ -218,6 +218,7 @@ class TicketController extends Controller
         $ticket_tipo = TicketTipo::all();
         $ticket_area = TicketArea::all();
         $ticket_prioridad = TicketPrioridad::all();
+        $ticket_prioridad = TicketPrioridad::all();
         $clientes = Cliente::all();
         $estaciones = mantenedor_site::all();
         $tecnicos = [];
