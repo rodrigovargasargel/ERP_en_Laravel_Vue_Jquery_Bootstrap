@@ -93,7 +93,7 @@ class TicketOtController extends Controller
             $data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])
                         ->join('tickets','ticket_ot.ticket_id','=','tickets.id')
                         ->where('tickets.tecnico_id', $tecnico)
-                        ->latest('ticket_ot.created_at')->paginate(20);
+                        ->latest('ticket_ot.created_at')->paginate(200);
         } else {
             $data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])->latest()->paginate(200);
         }
