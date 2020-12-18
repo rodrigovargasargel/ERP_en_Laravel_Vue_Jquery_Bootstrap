@@ -95,7 +95,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($tickets as $key=>$ticket)
+                                @foreach($tickets  as $key=>$ticket)
                                     <?php
                                             if($ticket->estado_id==8){
                                                 $clase="text-muted xs";
@@ -208,6 +208,7 @@
                                         </td>
                                     </tr>
                                 @endforeach
+
                                 </tbody>
                             </table>
                         </div>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ticket_archivo;
+use App\view_tickets;
 use Illuminate\Http\Request;
 use App\Models\TicketOrigen;
 use App\Models\TicketTipo;
@@ -42,8 +43,11 @@ class TicketController extends Controller
     public function index()
     {
         $tickets = Ticket::with(['ticket_origen'])->with('usuario')->with('comentarios_tickets')->with('archivos')->orderby('id','desc')->get();
+       //dd($tickets);
+        $tickets2= view_tickets::query()->get();
+       // dd($tickets2);
         $areas = TicketArea::all();
-        return view('tickets.lista',['tickets'=>$tickets, 'areas'=>$areas]);
+        return view('tickets.lista2',['tickets'=>$tickets2, 'areas'=>$areas]);
 
     }
 
