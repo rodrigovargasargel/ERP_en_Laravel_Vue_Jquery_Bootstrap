@@ -41,7 +41,7 @@ class TicketController extends Controller
      */
     public function index()
     {
-        $tickets = Ticket::with(['ticket_origen'])->with('usuario')->with('archivos')->orderby('id','desc')->get();
+        $tickets = Ticket::with(['ticket_origen'])->with('usuario')->with('comentarios_tickets')->with('archivos')->orderby('id','desc')->get();
         $areas = TicketArea::all();
         return view('tickets.lista',['tickets'=>$tickets, 'areas'=>$areas]);
 
