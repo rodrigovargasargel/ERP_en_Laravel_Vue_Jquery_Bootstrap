@@ -40,7 +40,7 @@
                                 <a href="{{ route('tickets.create') }}"><i class="fa fa-plus-circle"> </i>Crear Ticket <span class="nav-label"></span> </a>
                             </li>
                             <li>
-                                <a href="{{ route('tickets.index') }}"><i class="glyphicon glyphicon-list-alt"> </i>Lista <span class="nav-label"></span> </a>
+                                <a href="{{ route('tickets.index') }}" id="toggleSpinners"><i class="glyphicon glyphicon-list-alt"> </i>Lista <span class="nav-label"></span> </a>
                             </li>
 
                             <li>
