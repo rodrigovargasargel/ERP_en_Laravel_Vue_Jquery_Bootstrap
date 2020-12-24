@@ -114,7 +114,7 @@ class TicketOtController extends Controller
         $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->where('nombre', 'Creado')->orderBy('nombre')->get();
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
         $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->get();
-        $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
+        $equipos = producto::with(['modelo', 'marca'])->select('id', 'codigo_barra','descripcion','mantenedor_marca_id', 'mantenedor_modelo_id')->get();
         $horarios = TicketHorario::select('id', 'hora_desde', 'hora_hasta')->get();
         return view('ticket_ot.create', compact('ticket', 'estados', 'equipos', 'tecnicos', 'trabajos_ot', 'horarios'));
     }
@@ -248,7 +248,7 @@ class TicketOtController extends Controller
         $ticket->longitud = @$ticket->servicios->Longitud;
         $ticket->latitud = @$ticket->servicios->Latitud;
         $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->orderBy('id')->get();
-        $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
+        $equipos = producto::with(['modelo', 'marca'])->select('id','codigo_barra','descripcion', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
         $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->get();
         $ot_detalle = TicketOtDetalle::where('ticket_ot_id', $data->id)->get();
@@ -393,16 +393,13 @@ class TicketOtController extends Controller
         $ticket = Ticket::find( $request->ticket_id );
         if ($ticket->estado_id != 8) {
             $ticket->update([ 'estado_id' => 7]);
+            $la_ot = TicketOt::where('ticket_id',$request->ticket_id)->first();
+            $la_ot->update([ 'estado_id' => 7]);
             $estadito = "Ejecutado";
         }
         
 
-        $ticket = Ticket::find( $request->ticket_id );
-        //  OT  EJECUTADA (si no se ha cerrado)
-        $la_ot = TicketOt::where('ticket_id',$request->ticket_id)->first();
-        if ($ticket->estado_id != 8) {
-            $la_ot->update([ 'estado_id' => 7]);
-        }
+
 
         //GRABAR EL COMENTARIO
         TicketComentario::create([  'usuarios_id' => $user_cierre->id,

@@ -349,6 +349,7 @@
                     $('.image'+id).removeClass('hidden');
                     
                     bootbox.alert(data.msge);
+                    location.reload();
                 } else {
                     bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
                 }
@@ -387,6 +388,7 @@
                         $('.cierre'+id).attr('estado',8);
                         $('.ot-'+id).html('Cerrado');
                         bootbox.alert(data.msge);
+                        location.reload();
                     } else {
                         bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
                     }
