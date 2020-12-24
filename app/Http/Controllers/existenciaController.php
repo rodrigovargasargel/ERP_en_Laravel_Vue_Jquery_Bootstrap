@@ -232,7 +232,7 @@ class existenciaController extends Controller
     public function stock_inicial(){
         $bodegas=mantenedor_bodega::query()->where('principal','!=','3')->get();
         $productos=producto::query()->with('marca')->with('modelo')->get();
-        $consulta=existencia::with('producto')->where("bodega_id","=",$bodegas[0]->id)->orderBy('id','desc')->get();
+        $consulta=existencia::with('producto')->where("bodega_id","=",$bodegas[0]->id)->orderBy('producto_id','desc')->get();
 
         if($consulta->count() > 0 ) {
             for($i=0; $i < $consulta->count(); $i++)
@@ -386,9 +386,12 @@ class existenciaController extends Controller
             // $nomatch="";
             $coleccion = RV_coleccion::make($consulta, $tipo, $marca, $modelo);
             // dd($coleccion);
-            $existe=existencia::query()->where('producto_id','=',$consulta->id)->where('bodega_id','=',$bodega)->first();
+            $existe=existencia::query()->where('producto_id','=',$consulta->id)->where('bodega_id','=',$bodega)->get();
             if ($existe){
-                $mensaje=$existe->cantidad;
+                if ($consulta->unico != 0)
+                $mensaje=$existe[0]->cantidad;
+                else
+                    $mensaje=$existe->count();
                 return response()
                     ->json(["coleccion"=>$coleccion, "mensaje"=>$mensaje]);
             }

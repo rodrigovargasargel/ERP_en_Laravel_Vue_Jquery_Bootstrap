@@ -163,7 +163,7 @@
                                                     @endif
 
                                                     <td>{{$detalle->producto->codigo_barra}}</td>
-                                                    <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}}</small></td>
+                                                    <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}} //  {{$detalle->producto->descripcion}}</small></td>
                                                     <td><small>{{$mac_serie_con_formato}}</small></td>
                                                         <td><small>{{$detalle->estadoo->nombre}}</small></td>
 
