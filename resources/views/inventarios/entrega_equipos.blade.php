@@ -61,6 +61,9 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="form-group">
+                                <textarea class="form-control" name="observaciones" id="observaciones" placeholder="Observaciones: Escribe algo aqui..."  rows="5"> OT N°:  </textarea>
+                            </div>
 
 
                             <div class="cliente_servicio" id="cliente_servicio" style="display: none;">
@@ -173,7 +176,7 @@
                                             </tfoot>
                                         </table>
                                         <div class="form-group">
-                                            <textarea class="form-control" name="observaciones" id="observaciones" placeholder="Observaciones: Escribe algo aqui..."  rows="5"> OT N°:  </textarea>
+
                                         </div>
                                         <div class="hr-line-dashed"  style="border: 1px solid;  border-color: #5cb85c;"></div>
                                         <div class="form-group">
