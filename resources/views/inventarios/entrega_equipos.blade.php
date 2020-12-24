@@ -157,7 +157,7 @@
                                                         </td>
                                                             <td>{{$detalle->producto->codigo_barra}}</td>
                                                         <td><small>{{ $detalle->mac_serie}}</small></td>
-                                                        <td> <small>{{@$detalle->producto->tipo_producto->nombre}} {{@$detalle->producto->marca->nombre}} {{@$detalle->producto->modelo->nombre}}</small></td>
+                                                        <td> <small>{{@$detalle->producto->descripcion}} {{@$detalle->producto->marca->nombre}} {{@$detalle->producto->modelo->nombre}}</small></td>
 
                                                     </tr>
                                                 <?php $contador=$contador+1; ?>
@@ -294,7 +294,7 @@
 
                             $("#tabla_detalle").append("</td></div>" +
                                 "<td>" + data.coleccion[i].producto.codigo_barra + "</td>" +
-                                "<td>" + mac_serie_con_formato + "</td><td><small>" + data.coleccion[i].producto.tipo_producto.nombre + " " + data.coleccion[i].producto.marca.nombre + " " + data.coleccion[i].producto.modelo.nombre + "</small></td></tr>")
+                                "<td>" + mac_serie_con_formato + "</td><td><small>" + data.coleccion[i].producto.codigo_barra + " " + data.coleccion[i].producto.descripcion + " " + data.coleccion[i].producto.modelo.nombre + "</small></td></tr>")
 
                         }
 
