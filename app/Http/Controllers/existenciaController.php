@@ -259,6 +259,7 @@ class existenciaController extends Controller
     }
 
     public function stok_inicial_guardar(Request $request){
+        $transaccion=false;
         $hoy = date('Y-m-d H:i:s');
         $request->validate([
             'codigo_producto'=>'required',
@@ -268,15 +269,41 @@ class existenciaController extends Controller
         ]);
 
         //$total=$request->precio*$request->cantidad;
+        $existe=existencia::query()->where('producto_id','=',$request->id_producto)->where('bodega_id','=',$request->bodega)->first();
+        if ($existe){
+            $nueva_cantidad=$request->cantidad;
+            $cantidad=$existe->cantidad;
+            $nueva_cantidad=$nueva_cantidad+$cantidad;
+            //$existe2=existencia::find()
+            $existe2=existencia::find($existe->id);
+
+            $existe2->cantidad=$nueva_cantidad;
+           // dd( $existe2->cantidad);
+           // $existe2->save();
+
+           if($existe2->save()){
+               $transaccion=true;
+               $sql=$existe2;
+           }
+           else
+               $transaccion=false;
+
+
+        }
+        else{
         $sql=new existencia();
         $sql->bodega_id=$request->bodega;
         $sql->producto_id=$request->id_producto;
         $sql->mac_serie="0";
         $sql->cantidad=$request->cantidad;
         $sql->estado=$request->estado;
+            if($sql->save())
+                $transaccion=true;
+            else
+                $transaccion=false;
+        }
 
-
-        if ($sql->save())
+        if ($transaccion==true)
         {
 
             // RV DICE: AHORA la entrada en tabla moviiento
@@ -301,7 +328,7 @@ class existenciaController extends Controller
             $tipo = collect($consulta->producto->tipo_producto);
             $marca = collect($consulta->producto->marca);
             $modelo = collect($consulta->producto->modelo);
-            $estadus= collect($consulta[$i]->estadoo); //metodo del modelo
+            $estadus= collect($consulta->estadoo); //metodo del modelo
             $coleccion = RV_coleccion::make($consulta, $producto,$tipo, $marca, $modelo,$estadus);
             //dd($coleccion);
             return response()
@@ -388,8 +415,13 @@ class existenciaController extends Controller
             // dd($coleccion);
             $existe=existencia::query()->where('producto_id','=',$consulta->id)->where('bodega_id','=',$bodega)->get();
             if ($existe){
-                if ($consulta->unico != 0)
-                $mensaje=$existe[0]->cantidad;
+                if ($consulta->unico != 0){
+                    $cont_cant=0;
+                    for ($i=0; $i<$existe->count();$i++){
+                    $cont_cant=$cont_cant+$existe[$i]->cantidad;
+                    }
+                $mensaje=$cont_cant;
+                }
                 else
                     $mensaje=$existe->count();
                 return response()
