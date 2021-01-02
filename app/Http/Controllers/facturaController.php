@@ -162,8 +162,8 @@ class facturaController extends Controller
         $date = Carbon::now();
         $mes_actual= $date->format('F'); // July
         $mes_anterior= $date->subMonth()->format('F'); // June
-        $mes_actual="Noviembre";
-        $mes_anterior="Octubre";
+        $mes_actual="Enero";
+        $mes_anterior="Diciembre";
         // dd($request->factura['rut']);
         // $servicio=Servicio::query()->with('clientes')->where('id','=',$servicio)->first();
         //dd($servicio);
@@ -237,7 +237,7 @@ class facturaController extends Controller
                         $Valor = $Detalle["Valor"]*$UF;
                         $Descuento = $Detalle['Descuento'];
                         //$Valor = $Descuento * $UF;
-                        $Descuento_real = $Valor * $Descuento;
+                        $Descuento_real = $Valor * ($Descuento/100);
                         $iva=($Valor*0.19);
                         $total_con_iva = ($Valor + $iva)-$Descuento_real;
 
@@ -246,7 +246,7 @@ class facturaController extends Controller
                         $sql_detalle->Concepto = $Concepto;
 
                         $sql_detalle->Valor = $Valor;
-                        $sql_detalle->Descuento = $Descuento;
+                        $sql_detalle->Descuento = $Descuento/100;
                         $sql_detalle->Cantidad = $Cantidad;
                         $sql_detalle->Total =$total_con_iva;
                         $sql_detalle->IdServicio = $Detalle["Id"];
@@ -301,8 +301,8 @@ class facturaController extends Controller
         $mes_actual= $date->format('F'); // July
         $mes_anterior= $date->subMonth()->format('F'); // June
 
-        $mes_actual="Diciembre";
-        $mes_anterior="Noviembre";
+        $mes_actual="Enero";
+        $mes_anterior="Diciembre";
 
         $TipoToken = $TipoToken;
         // $run = new Method;
