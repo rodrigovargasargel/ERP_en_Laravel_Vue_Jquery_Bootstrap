@@ -118,10 +118,17 @@
                                                    <td></td>
                                                @endif
                                                <td class="{{$clase}}">{{@$cliente->servicios->count()}}</td>
-                                               <td class="{{$clase}}"> @foreach(@$cliente->servicios as $index2=>$servicio)
-                                                       <?php echo $servicio->estado_servicios->nombre. " | ".$servicio->tipo_servicios->servicio."  ".$servicio->Conexion. " </br>";
+                                               <td class="{{$clase}}">
+                                                   @foreach(@$cliente->servicios as $index2=>$servicio)
+
+                                                       <?php
+                                                       if ($servicio->estado_servicios->nombre =="Corte Comercial")
+                                                           echo '<div class="text-danger"><h4>'$servicio->estado_servicios->nombre. "</h4> | ".$servicio->tipo_servicios->servicio."  ".$servicio->Conexion. '</div></br>';
+                                                           else
+                                                            echo $servicio->estado_servicios->nombre. " | ".$servicio->tipo_servicios->servicio."  ".$servicio->Conexion. " </br>";
                                                        ?>
-                                                   @endforeach</td>
+                                                   @endforeach
+                                               </td>
                                                <td class="{{$clase}}">{{$servicio->tipo_facturas->codigo}}</td>
                                                <td class="{{$clase}}">{{@$cliente->servicios->sum('Valor')}}  UF</td>
                                                <td class="{{$clase}}">{{round( $totalpesos, 0, PHP_ROUND_HALF_UP)}}</td>
