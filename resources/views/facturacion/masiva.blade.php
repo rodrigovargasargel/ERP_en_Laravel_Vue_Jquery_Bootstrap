@@ -123,7 +123,7 @@
 
                                                        <?php
                                                        if ($servicio->estado_servicios->nombre =="Corte Comercial")
-                                                           echo '<div class="text-danger"><h4>'$servicio->estado_servicios->nombre. "</h4> | ".$servicio->tipo_servicios->servicio."  ".$servicio->Conexion. '</div></br>';
+                                                           echo '<div class="text-danger"><h4>'.$servicio->estado_servicios->nombre. "</h4> | ".$servicio->tipo_servicios->servicio."  ".$servicio->Conexion. '</div></br>';
                                                            else
                                                             echo $servicio->estado_servicios->nombre. " | ".$servicio->tipo_servicios->servicio."  ".$servicio->Conexion. " </br>";
                                                        ?>
