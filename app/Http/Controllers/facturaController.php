@@ -237,8 +237,9 @@ class facturaController extends Controller
                         $Valor = $Detalle["Valor"]*$UF;
                         $Descuento = $Detalle['Descuento'];
                         //$Valor = $Descuento * $UF;
-                        $Descuento_real = $Valor * ($Descuento/100);
                         $iva=($Valor*0.19);
+                        $Descuento_real = ($Valor + $iva) * ($Descuento/100);
+
                         $total_con_iva = ($Valor + $iva)-$Descuento_real;
 
                         $sql_detalle = new factura_detalle();
