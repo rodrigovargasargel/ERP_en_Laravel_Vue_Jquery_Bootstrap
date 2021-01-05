@@ -34,7 +34,12 @@ use Illuminate\Support\Facades\Mail;
 
 class TicketOtController extends Controller
 {
-    private $enviar_email = true ;  //  DEJAR TRUE PARA ENVIAR CORREOS
+    private $enviar_email = true;   //  DEJAR TRUE PARA ENVIAR CORREOS
+
+    public function __construct()
+    {
+        $this->enviar_email = env('ENVIAR_EMAIL', true); 
+    }
      /**
      * Display a listing of tickets.
      *
