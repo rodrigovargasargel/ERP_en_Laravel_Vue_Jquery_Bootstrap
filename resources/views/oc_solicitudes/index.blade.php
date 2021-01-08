@@ -7,6 +7,35 @@
 <link href="{{ asset('css/plugins/carousel/animate.css') }}" rel="stylesheet">
 <!-- <link href="{{ asset('css/plugins/carousel/style.css') }}" rel="stylesheet">  -->
 
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-8">
+        <h2>Teledata ERP</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+            <li>
+                <a>Órdenes Compra</a>
+            </li>
+            <li class="active">
+                <strong>Lista Solicitudes</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-4">
+        <div class="head-list" style="padding: 10px;">
+            <a href="{{ url('/solicitudes/create') }}" class="btn btn-info"><i class="fa fa-plus"></i> Nueva Solicitud </a>
+        </div>
+    </div>
+    <div class="row col-lg-12">
+    @if(old('msg'))
+        <div class="alert alert-success">
+            {{old('msg')}}
+        </div>
+    @endif
+    </div>
+</div>
+
 <div class="container-fluid">
 	<div class="row">
 		<div class="col-lg-9">
@@ -52,7 +81,7 @@
     			<td> {{ @$row->proveedores->nombre }} </td>
     			<td> {{ @$row->oc_solicitud_detalle->count() }} <i class="productos fa fa-eye" attr="{{ $row->id }}"></i> </td>
     			<td>
-                    <span class="{{ @$row->badgesName() }} ">
+                    <span class="{{ @$row->badgesName() }}">
                         {{ @$row->statusName() }}
                     </span>
                 </td>

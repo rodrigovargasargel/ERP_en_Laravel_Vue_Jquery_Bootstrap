@@ -36,4 +36,11 @@ class producto extends Model
     public function equipos(){
         return $this->hasMany(Models\ServicioEquipo::class,'producto_id');
     }
+
+    public function oc_detalle(){
+        return $this->hasMany(Models\OcDetalle::class,'productos_id');
+    }
+    public function oc_solicitud_detalle(){
+        return $this->hasMany(Models\OcSolicitudDetalle::class,'productos_id');
+    }
 }

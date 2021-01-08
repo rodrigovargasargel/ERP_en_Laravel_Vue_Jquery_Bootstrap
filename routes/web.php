@@ -41,9 +41,10 @@ Route::group(['middleware' => ['auth']], function () {
         ]);
 
         // RUTAS OCs y SOLICITUDES
-        Route::get('/solicitudes/productos/{id}', 'OcSolicitudDetalleController@productos')->name('solicitudes.productos');
+        Route::get('/solicitudes/productos/{id}', 'OcSolicitudController@productos')->name('solicitudes.productos');
         Route::get('/solicitudes/comentarios/{id}', 'OcSolicitudController@comentarios')->name('solicitudes.comentarios');
-
+        Route::get('/ocs/productos/{id}', 'OrdenesCompraController@productos')->name('ocs.productos');
+        Route::get('/ocs/comentarios/{id}', 'OrdenesCompraController@comentarios')->name('ocs.comentarios');
 
         Route::get('servicios/create/{factibilidad?}','ServicioController@create')->name('servicios.createf');
 

@@ -14,26 +14,41 @@ class OcSolicitud extends Model
     const STATUS_CREADA         = 1;
     const STATUS_RECHAZADA      = 3;
     const STATUS_APROBADA       = 5;
-    const STATUS_ENVIADA        = 7;
+    const STATUS_OC_PARCIAL     = 6;
+    const STATUS_OC_TOTAL       = 7;
+    const STATUS_ENVIADA        = 8;
 
     public static function availableStatus()
     {
-        return [
-            static::STATUS_CREADA       => 'Creada',
-            static::STATUS_RECHAZADA    => 'Rechazada',
-            static::STATUS_APROBADA     => 'Aprobada',
-            static::STATUS_ENVIADA      => 'Enviada',
-        ];
+        try {
+            return [
+                static::STATUS_CREADA       => 'Creada',
+                static::STATUS_RECHAZADA    => 'Rechazada',
+                static::STATUS_APROBADA     => 'Aprobada',
+                static::STATUS_OC_PARCIAL   => 'OC Parcial',
+                static::STATUS_OC_TOTAL     => 'Con OC',
+                static::STATUS_ENVIADA      => 'Enviada',
+            ];
+        } catch (Exception $e) {
+            return '';
+        }
+        
     }
 
     public static function availableBadges()
     {
-        return [
-            static::STATUS_CREADA       => 'badge badge-warning',
-            static::STATUS_RECHAZADA    => 'badge badge-danger',
-            static::STATUS_APROBADA     => 'badge badge-success',
-            static::STATUS_ENVIADA      => 'badge badge-primary',
-        ];
+        try {
+            return [
+                static::STATUS_CREADA       => 'badge badge-warning',
+                static::STATUS_RECHAZADA    => 'badge badge-danger',
+                static::STATUS_APROBADA     => 'badge badge-success',
+                static::STATUS_OC_PARCIAL   => 'badge badge-info',
+                static::STATUS_OC_TOTAL     => 'badge badge-info',
+                static::STATUS_ENVIADA      => 'badge badge-primary',
+            ];
+        } catch (Exception $e) {
+            return '';
+        }
     }
 
     public function statusName()

@@ -34,15 +34,15 @@
 	    <table class="table table-bordered dataTabless">
         <thead>
     		<tr>
-    			<th> N° OT </th>
-    			<th> Cliente </th>
-    			<th> Servicio </th>
-    			<th> Fecha Visita </th>
-    			<th> Técnico </th>
-    			<th> Trabajos </th>
-    			<th> Equipos </th>
-    			<th> Estado </th>
-    			<th> Opciones </th>
+    			<th class="table-success"> N° OT </th>
+    			<th class="table-success"> Cliente </th>
+    			<th class="table-success"> Servicio </th>
+    			<th class="table-success"> Fecha Visita </th>
+    			<th class="table-success"> Técnico </th>
+    			<th class="table-success"> Trabajos </th>
+    			<th class="table-success"> Equipos </th>
+    			<th class="table-success"> Estado </th>
+    			<th class="table-success"> Opciones </th>
     		</tr>
         </thead>
         <tbody>
@@ -71,7 +71,7 @@
                 </td>
 
 
-    			<td class="ot-{{ $row->id }}"> {{ @$row->ticket_estado->nombre }} </td>
+    			<td class="ot-{{ $row->id }}"> <span class="{{ @$row->badgesName() }}"> {{ @$row->ticket_estado->nombre }} </span>  </td>
     			<td>
                     @if (($lat_serv != null) && ($lat_serv != ''))
                         <a class="btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_serv}},{{$long_serv}}" target=”_blank” title="COORDENADAS"></a>

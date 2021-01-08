@@ -11,8 +11,18 @@ class OcComentario extends Model
 
     protected $fillable = ['comentario', 'usuarios_id', 'oc_solicitud_id', 'ordenes_compras_id', 'ip_origen'];
 
-    public function usuario()
-    {
+    public function usuario() {
         return $this->belongsTo(\App\User::class, 'usuarios_id')->with('area');
     }
+
+    public function solicitudes() {
+        return $this->belongsTo(OcSolicitud::class, 'oc_solicitud_id', 'id');
+    }
+
+    public function ordenes_compras() {
+        return $this->belongsTo(OrdenesCompra::class, 'ordenes_compras_id', 'id');
+    }
+
+
+
 }

@@ -49,7 +49,7 @@
 	                    	@if (collect(old('proveedor'))->contains($fila->id))
 	                    		selected
 	                    	@else
-	                    		{{ @$data->proveedor == $fila->id ? 'selected' : '' }} 
+	                    		{{ @$data->mantenedor_proveedores_id == $fila->id ? 'selected' : '' }} 
 	                    	@endif
 	                    > 
 	                    	{{ @$fila->rut }}-{{ @$fila->dv }} | {{@$fila->nombre}}

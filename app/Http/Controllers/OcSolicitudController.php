@@ -33,7 +33,7 @@ class OcSolicitudController extends Controller
      */
     public function index()
     {
-        if (Auth::user()->tipo_usuario == 3){
+        if ((Auth::user()->tipo_usuario == 2) || (Auth::user()->tipo_usuario == 3)){
             $user = Auth::user()->id;
             $ids = OcSolicitud::select('id')->where('usuarios_crea', $user)->pluck('id')->toArray();
             $data = OcSolicitud::with(['oc_solicitud_detalle'])
@@ -73,8 +73,9 @@ class OcSolicitudController extends Controller
         //valido que haya al menos  1 producto
         $token = false;
         for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
-            if ((($request->equipo[$i] != null) && (trim($request->equipo[$i] ) != "")) || 
-               (($request->producto[$i] != null) && (trim($request->producto[$i] ) != ""))) {
+            if ((( !is_null($request->equipo[$i]) && (trim($request->equipo[$i] ) != "")) || 
+               ( !is_null($request->producto[$i]) && (trim($request->producto[$i] ) != "")) ) &&
+                  (!is_null($request->cantidad[$i]) && (trim($request->cantidad[$i] ) != "")) ) {
                  $token = true;
             }
         }              ///****  SI NO HAY PRODUCTOS DEVUELVO ERRORES
@@ -84,7 +85,7 @@ class OcSolicitudController extends Controller
         $aprobador = null;
         $fecha_a = null;
         if (isset($request->tecnico) && ($request->tecnico != null)){
-            $estado = 2;
+            $estado = 3;
         }
 
         $new_soli = OcSolicitud::create([ 'fecha_solicitud' => date('Y-m-d H:i:s'),
@@ -108,9 +109,7 @@ class OcSolicitudController extends Controller
                                 'ip_origen' => @$_SERVER['REMOTE_ADDR']
                             ]);
 
-
         $detalle = $this->grabarDetalle($request, $new_soli);
-
 
         $msge_email = 'Solicitud registrada correctamente.';
         
@@ -164,6 +163,15 @@ class OcSolicitudController extends Controller
         return $productos;
     }
 
+    public function productos($id)
+    {
+        $productos = OcSolicitudDetalle::select('id', 'productos_id', 'cantidad', 'producto_nombre')->where('oc_solicitud_id', $id)->get();
+        return DataTables::of($productos)
+                    ->editColumn('productos_id', function ($t) {
+                        return @$t->productos->marca->nombre." " .@$t->productos->modelo->nombre;
+                })->make(true);
+    }
+
     public function comentarios($id)
     {
         $comentarios = OcComentario::with('usuario')->select( 'usuarios_id', 'comentario', 'created_at')->where('oc_solicitud_id', $id);
@@ -171,7 +179,7 @@ class OcSolicitudController extends Controller
         return DataTables::of($comentarios)->editColumn('created_at', function ($t) {
                         return @date("Y-m-d H:i", @strtotime($t->created_at));
                 })->editColumn('usuarios_id', function ($t) {
-                    if ($t->usuarios_id != 'Sistema') {
+                    if ($t->usuarios_id != 0) {
                         return @$t->usuario->nombre;
                     } else {
                         return 'Sistema';
@@ -262,7 +270,6 @@ class OcSolicitudController extends Controller
         }
         if ($token) $solicitude->save();
 
-
         $detalle = $this->grabarDetalle($request, $solicitude);
 
         // veo si hay auditoría
@@ -275,7 +282,7 @@ class OcSolicitudController extends Controller
                                 ]);
         }
 
-        return redirect()->route('solicitudes.index')->with('success','OT actualizada correctamente.');
+        return redirect()->route('solicitudes.index')->with('success','Solicitud actualizada correctamente.');
     }
 
     /**
