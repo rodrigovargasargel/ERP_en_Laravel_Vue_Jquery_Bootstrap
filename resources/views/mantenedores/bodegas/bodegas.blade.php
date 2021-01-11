@@ -82,6 +82,7 @@
 
         $(document).ready(function(){
             $('.dataTables-example').DataTable({
+                "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
                 pageLength: 25,
                 responsive: true,
                 dom: '<"html5buttons"B>lTfgitp',

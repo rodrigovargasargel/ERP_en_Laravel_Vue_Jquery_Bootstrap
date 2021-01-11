@@ -1624,7 +1624,7 @@ class facturaController extends Controller
             ->endOfDay()          // 2018-09-29 23:59:59.000000
             ->toDateTimeString(); //
           // dd($fecha_fin);
-            $facturas=factura::query()->with('detalle')->with('cliente')->with('devoluciones')
+            $facturas=factura::query()->with('detalle')->with('cliente')->with('devoluciones')->with("clasificacion")
                 ->where('EstatusFacturacion','!=',0)
                 ->whereBetween('FechaFacturacion', [$from, $to])
                 ->orderBy('Id','Desc')->get();

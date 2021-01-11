@@ -75,6 +75,7 @@
 
                                             <th>Cliente</th>
                                             <th>RUT</th>
+                                            <th>Clasificacion</th>
                                             <th>Tipo DTE</th>
                                             <th>N° DTE</th>
                                             <th>Fecha DTE</th>
@@ -92,6 +93,7 @@
                                                     <tr>
                                                         <td>{{@$factura->cliente->nombre}}</td>
                                                         <td>{{@$factura->Rut}}-{{@$factura->cliente->dv}}</td>
+                                                        <td>{{@$factura->clasificacion->nombre}}</td>
                                                         <td>{{@$factura->cliente->tipoClientes->nombre}}</td>
                                                         <td>{{@$factura->NumeroDocumento}}</td>
                                                         <td>{{@$factura->FechaFacturacion}}</td>
@@ -106,6 +108,7 @@
                                                                    <tr>
                                                                     <td class="text-danger">{{@$factura->cliente->nombre}}</td>
                                                                     <td class="text-danger">{{@$factura->Rut}}</td>
+                                                                       <td></td>
                                                                        <td class="text-danger">Nota de Crédito</td>
                                                                     <td class="text-danger">{{@$factura->devoluciones->NumeroDocumento}}</td>
 
@@ -177,7 +180,7 @@
                     // $('.footable2').footable();
 
                     $('.dataTables-example').DataTable({
-
+                        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
                         pageLength: 25,
                         order: [[0, "asc"]],
                         responsive: true,
