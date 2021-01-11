@@ -46,7 +46,7 @@
 		</div>
 	</div>
 
-	<hr class="hr-sin-top">
+	<hr class="hr-sin-top" style="border: 1px solid #1ab394">
 
 	@include('layouts.message')
 	@include('ordenes_compra.modales.lista_productos')

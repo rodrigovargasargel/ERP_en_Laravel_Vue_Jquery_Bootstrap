@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\producto;
+use App\User;
 use App\mantenedor_proveedor;
 use App\Models\OcAuditoria;
 use App\Models\OcSolicitud;
@@ -14,6 +15,7 @@ use App\Mail\EmailAsignaSolicitud;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Auth;
 
+use Config;
 use DataTables;
 use Barryvdh\DomPDF\Facade as PDF;
 
@@ -23,7 +25,7 @@ class OcSolicitudController extends Controller
 
     public function __construct()
     {
-        $this->enviar_email = env('ENVIAR_EMAIL', true); 
+        $this->enviar_email = config('variables.enviar_email'); 
     }
 
     /**
@@ -54,9 +56,10 @@ class OcSolicitudController extends Controller
      */
     public function create()
     {
-        $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
+        $equipos = producto::with(['modelo', 'marca'])->select('id', 'descripcion', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
         $proveedores = mantenedor_proveedor::query()->orderBy('nombre','asc')->get();
-        return view('oc_solicitudes.create', compact('equipos','proveedores'));
+        $aprobadores = User::select('id', 'nombre')->where('nivel_oc', 2)->orderBy('nombre')->get();
+        return view('oc_solicitudes.create', compact('equipos','proveedores','aprobadores'));
     }
 
     /**
@@ -81,18 +84,18 @@ class OcSolicitudController extends Controller
         }              ///****  SI NO HAY PRODUCTOS DEVUELVO ERRORES
         if (!$token) request()->validate(['productos' => 'required']);
 
-        $estado = 1;
-        $aprobador = null;
+        $estado = OcSolicitud::STATUS_CREADA;
         $fecha_a = null;
-        if (isset($request->tecnico) && ($request->tecnico != null)){
-            $estado = 3;
+        if (isset($request->aprobador) && ($request->aprobador == Auth::user()->id)){
+            $estado = OcSolicitud::STATUS_APROBADA;
+            $fecha_a = date('Y-m-d H:i:s');
         }
 
         $new_soli = OcSolicitud::create([ 'fecha_solicitud' => date('Y-m-d H:i:s'),
                                         'usuarios_crea' => Auth::user()->id,
                                         'mantenedor_proveedores_id' => $request->proveedor,
                                         'estado_solicitud' => $estado,
-                                        'usuarios_aprueba' => $aprobador,
+                                        'usuarios_aprueba' => $request->aprobador,
                                         'fecha_aprobacion' => $fecha_a,
                                         'observaciones' => $request->observaciones ]);
 
@@ -113,7 +116,7 @@ class OcSolicitudController extends Controller
 
         $msge_email = 'Solicitud registrada correctamente.';
         
-        if (isset($request->usuarios_aprueba) && $this->enviar_email){
+        if (isset($request->aprobador) && $this->enviar_email){
             $cc_user = User::select('email')->where('id', Auth::user()->id)->first();
             $cc = 'rvargas@teledata.cl';  // dejar email de envío si no hay email del que está logueado
             if (isset($cc_user->email)) $cc = $cc_user->email;
@@ -175,7 +178,9 @@ class OcSolicitudController extends Controller
     public function comentarios($id)
     {
         $comentarios = OcComentario::with('usuario')->select( 'usuarios_id', 'comentario', 'created_at')->where('oc_solicitud_id', $id);
-        //dd($comentarios);
+        $auditorias = OcAuditoria::with('usuario')->select( 'usuarios_id', \DB::raw('observaciones AS comentario'), 'created_at')->where('oc_solicitud_id', $id);
+        $comentarios->union($auditorias)->get();
+        //dd($merged);
         return DataTables::of($comentarios)->editColumn('created_at', function ($t) {
                         return @date("Y-m-d H:i", @strtotime($t->created_at));
                 })->editColumn('usuarios_id', function ($t) {
@@ -213,11 +218,11 @@ class OcSolicitudController extends Controller
     public function edit($id)
     {
         $data = OcSolicitud::find($id);
-        $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
+        $equipos = producto::with(['modelo', 'marca'])->select('id', 'descripcion', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
         $proveedores = mantenedor_proveedor::query()->orderBy('nombre','asc')->get();
         $detalle = OcSolicitudDetalle::where('oc_solicitud_id', $data->id)->get();
-
-        return view('oc_solicitudes.edit', compact('data','detalle','equipos','proveedores'));
+        $aprobadores = User::select('id', 'nombre')->where('nivel_oc', 2)->orderBy('nombre')->get();
+        return view('oc_solicitudes.edit', compact('data','detalle','equipos','proveedores','aprobadores'));
 
     }
 
@@ -258,11 +263,17 @@ class OcSolicitudController extends Controller
         $token = false; $modificaciones = "";
         if ($solicitude->mantenedor_proveedores_id != $request->proveedor ) {
             $solicitude->mantenedor_proveedores_id = $request->proveedor; $token = true;
-            $modificaciones .= " nuevo proveedor ".$request->proveedor;
+            $proveedor = mantenedor_proveedor::select('nombre')->where('id', $request->proveedor)->first();
+            $modificaciones .= " nuevo proveedor ".@$proveedor->nombre;
         }
-        if ($solicitude->estado_solicitud != $request->estado_solicitud ) {
+        if (isset($request->estado_solicitud) && ($solicitude->estado_solicitud != $request->estado_solicitud) ) {
             $solicitude->estado_solicitud = $request->estado_solicitud; $token = true;
-            $modificaciones .= " nuevo estado ".$request->estado_solicitud;
+            $modificaciones .= " nuevo estado = ".OcSolicitud::getStatusText($request->estado_solicitud);
+        }
+        if ($solicitude->usuarios_aprueba != $request->aprobador ) {
+            $solicitude->usuarios_aprueba = $request->aprobador; $token = true;
+            $user = User::select('nombre')->where('id', $request->aprobador)->first();
+            $modificaciones .= " cambio aprobador ".@$user->nombre;
         }
         if ($solicitude->observaciones != $request->observaciones ) {
             $solicitude->observaciones = $request->observaciones; $token = true;

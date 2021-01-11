@@ -28,6 +28,17 @@
 <hr>
 
 <div class="row wrapper wrapper-content animated fadeInRight" style="margin-top:-15px;">
+	<div class="row">
+		<div class="col-lg-9">
+			<h2 class="text-center">Crear Órden de Compra</h2>
+		</div>
+		<div class="col-lg-3">
+
+		</div>
+	</div>
+
+	<hr class="hr-sin-top" style="border: 1px solid #1ab394">
+
 	@include('layouts.message')
 
 	<form action="{{ route('ocs.store') }}" method="POST">
@@ -41,7 +52,7 @@
 				<strong> Usuario:</strong>
 				<p> {{ @Auth::user()->nombre }} </p>
 			</div>
-			<div class="col-xs-12 col-sm-4 col-md-4">
+			<div class="col-xs-12 col-sm-5 col-md-5">
 				<strong> Proveedor:</strong>
 				<select style="width:100%" name="proveedor" class="form-control proveedor">
                     <option value=""> -- Escriba y/o seleccione posible proveedor -- </option>
@@ -50,7 +61,7 @@
                     @endforeach
                 </select>
 			</div>
-			<div class="col-xs-12 col-sm-4 col-md-4">
+			<div class="col-xs-12 col-sm-3 col-md-3">
 				<strong> Condiciones de compra:</strong>
 				<select style="width:100%" name="condiciones" class="form-control condiciones">
                     @foreach($condiciones as $fila)
@@ -87,7 +98,7 @@
 								<select style="width:100%" name="equipo[{{ $i }}]" class="form-control equipo">
 			                        <option value=""> -- Escriba y/o seleccione equipo -- </option>
 			                        @foreach($equipos as $fila )
-			                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
+			                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->descripcion. " " . @$fila->marca->nombre . " " . @$fila->modelo->nombre }}</option>
 			                        @endforeach
 			                    </select>
 							</div>

@@ -17,6 +17,7 @@ use App\Mail\EmailAsignaSolicitud;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Auth;
 
+use Config;
 use DataTables;
 use Barryvdh\DomPDF\Facade as PDF;
 
@@ -26,7 +27,7 @@ class OrdenesCompraController extends Controller
 
     public function __construct()
     {
-        $this->enviar_email = env('ENVIAR_EMAIL', true); 
+        $this->enviar_email = config('variables.enviar_email'); 
     }
 
     /**
@@ -57,7 +58,7 @@ class OrdenesCompraController extends Controller
      */
     public function create()
     {
-        $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
+        $equipos = producto::with(['modelo', 'marca'])->select('id', 'descripcion', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
         $proveedores = mantenedor_proveedor::query()->orderBy('nombre','asc')->get();
         $condiciones = OcCondicion::query()->orderBy('nombre','asc')->get();
         return view('ordenes_compra.create', compact('equipos','proveedores','condiciones'));
@@ -137,6 +138,78 @@ class OrdenesCompraController extends Controller
         }
 
         return redirect()->route('ocs.index')->with('success', $msge_email);
+    }
+
+    public function solicitud(Request $request)
+    {
+        request()->validate([
+            'id' => 'numeric'
+        ]);
+
+        $solicitud = OcSolicitud::find($request->id);
+
+        if (!isset($solicitud->oc_solicitud_detalle)) {
+           request()->validate(['productos' => 'required']);
+        }
+
+        $detalle_soli = $solicitud->oc_solicitud_detalle;
+
+        $estado = 1;
+        $proveedor = $solicitud->mantenedor_proveedores_id ;
+        if (($solicitud->mantenedor_proveedores_id == null) || !is_numeric($solicitud->mantenedor_proveedores_id )){
+            $proveedor = mantenedor_proveedor::first();
+            $proveedor = $proveedor->id;
+        }
+
+        $condiciones = OcCondicion::first();
+
+        $new_oc = OrdenesCompra::create([ 'fecha_oc' => date('Y-m-d H:i:s'),
+                                        'usuarios_crea' => Auth::user()->id,
+                                        'mantenedor_proveedores_id' => $proveedor,
+                                        'oc_condiciones_id' => $condiciones->id,
+                                        'estado_oc' => $estado,
+                                        'observaciones' => $solicitud->observaciones ]);
+
+        OcAuditoria::create([   'usuarios_id' => Auth::user()->id,
+                                'ordenes_compras_id' => $new_oc->id,
+                                'evento' => "Crear",
+                                'observaciones' => "OC creada a partir de Solicitud Nro. ".$request->id,
+                                'ip_origen' => @$_SERVER['REMOTE_ADDR']
+                            ]);
+
+        foreach ($detalle_soli as $fila) {
+            $eq = OcDetalle::create([  'productos_id' => $fila->productos_id,
+                                    'producto_nombre' => $fila->producto_nombre,
+                                           'cantidad' => $fila->cantidad,
+                                        'precio_unit' => 0,
+                                     'descuento_porc' => 0,
+                                    'descuento_valor' => 0,
+                                              'total' => 0,
+                            'oc_solicitud_detalle_id' => $fila->id,
+                                 'ordenes_compras_id' => $new_oc->id ]);
+        }
+
+        $msge_email = 'Orden de Compra registrada correctamente.';
+        
+        /*if (isset($request->usuarios_aprueba) && $this->enviar_email){
+            $cc_user = User::select('email')->where('id', Auth::user()->id)->first();
+            $cc = 'rvargas@teledata.cl';  // dejar email de envío si no hay email del que está logueado
+            if (isset($cc_user->email)) $cc = $cc_user->email;
+
+            $usuarios = User::select('email')->where('id', $ticket->tecnico_id)->get();
+            Mail::to($usuarios)
+            ->cc($cc)
+
+            ->send(new EmailAsignaTicket($ticket, 2));
+            if (Mail::failures()) {
+                $msge_email = " OT registrada correctamente, pero hubo error al enviar emails a persona asignada en OT... ";
+            } else {
+                $emilio = $usuarios->first();
+                $msge_email = 'OT registrada correctamente. E-mail enviado a '.$emilio->email;
+            }
+        }*/
+
+        return redirect()->route('ocs.edit',$new_oc->id)->with('success', $msge_email);
     }
 
     public function grabarDetalle($request, $oc){
@@ -228,7 +301,7 @@ class OrdenesCompraController extends Controller
     public function edit(OrdenesCompra $oc)
     {
         $data = OrdenesCompra::find($oc->id);
-        $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
+        $equipos = producto::with(['modelo', 'marca'])->select('id', 'descripcion', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
         $proveedores = mantenedor_proveedor::query()->orderBy('nombre','asc')->get();
         $condiciones = OcCondicion::query()->orderBy('nombre','asc')->get();
         $detalle = OcDetalle::where('ordenes_compras_id', $data->id)->get();
@@ -288,7 +361,7 @@ class OrdenesCompraController extends Controller
         }
         if ( $oc->estado_oc != $request->estado_oc ) {
             $oc->estado_oc = $request->estado_oc; $token = true;
-            $modificaciones .= " nuevo estado ".$request->estado_oc;
+            $modificaciones .= " nuevo estado = ".OrdenesCompra::getStatusText($request->estado_oc);
         }
         if ( $oc->observaciones != $request->observaciones ) {
             $oc->observaciones = $request->observaciones; $token = true;

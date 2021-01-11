@@ -15,7 +15,7 @@
 	                <a>Ordenes Compra</a>
 	            </li>
 	            <li class="active">
-	                <strong>Editar Solicitud de OC N° {{$data->id}}</strong>
+	                <strong>Editar Solicitud de OC </strong>
 	            </li>
 	        </ol>
 	    </div>
@@ -28,6 +28,17 @@
 <hr>
 
 <div class="row wrapper wrapper-content animated fadeInRight" style="margin-top:-15px;">
+	<div class="row">
+		<div class="col-lg-9">
+			<h2 class="text-center">Editar Solicitud de Órden de Compra N° {{$data->id}}</h2>
+		</div>
+		<div class="col-lg-3">
+
+		</div>
+	</div>
+
+	<hr class="hr-sin-top" style="border: 1px solid #1ab394">
+
 	@include('layouts.message')
 	<form action="{{ route('solicitudes.update', $data->id) }}" method="POST">
 		@csrf
@@ -59,15 +70,56 @@
 			</div>
 		</div>
 		<div class="row">
-			<div class="col-xs-6 col-sm-3 col-md-3">
+			<div class="col-xs-4 col-sm-2 col-md-2">
 				<strong> Estado:</strong>
-				<select style="width:100%" name="estado_solicitud" class="form-control">
-					@foreach(\App\Models\OcSolicitud::availableStatus() as $key => $value )
-                        <option value="{{$key}}" {{ ($data->estado_solicitud == $key) ? 'selected' : '' }}> {{ $value }} </option>
+
+				@if ($data->estado_solicitud < 6)
+					@if ( (@Auth::user()->nivel_oc == 2) && ($data->estado_solicitud < 6) 
+							&& ($data->usuarios_aprueba == @Auth::user()->id) )
+						<select style="width:100%" name="estado_solicitud" class="form-control">
+							@foreach(\App\Models\OcSolicitud::availableStatus() as $key => $value )
+								@if ($key < 6)
+		                        	<option value="{{$key}}" {{ ($data->estado_solicitud == $key) ? 'selected' : '' }}> {{ $value }} </option>
+		                        @endif
+		                    @endforeach
+		                </select>
+		            @elseif ($data->usuarios_crea == @Auth::user()->id)
+						@if ($data->estado_solicitud < 4)
+							<select style="width:100%" name="estado_solicitud" class="form-control">
+								@foreach(\App\Models\OcSolicitud::availableStatus() as $key => $value )
+									@if ($key < 4)
+			                        	<option value="{{$key}}" {{ ($data->estado_solicitud == $key) ? 'selected' : '' }}> {{ $value }} </option>
+			                        @endif
+			                    @endforeach
+		                    </select>
+						@else
+							<p> {{ @$data->statusName() }} </p>
+						@endif
+					@else
+						<p> {{ @$data->statusName() }} </p>
+					@endif
+				@else
+					<p> {{ @$data->statusName() }} </p>
+				@endif			
+
+			</div>
+			<div class="col-xs-8 col-sm-3 col-md-3">
+				<strong> Aprobar por:</strong>
+				<select name="aprobador" class="form-control">
+					@foreach($aprobadores as $fila )
+                        <option value="{{$fila->id}}" 
+                        	@if (collect(old('aprobador'))->contains($fila->id))
+	                    		selected
+	                    	@else
+	                    		{{ @$data->usuarios_aprueba == $fila->id ? 'selected' : '' }} 
+	                    	@endif
+	                    >
+                        	{{ $fila->nombre }} 
+                        </option>
                     @endforeach
                 </select>
 			</div>
-			<div class="col-xs-6 col-sm-8 col-md-8">
+			<div class="col-xs-12 col-sm-7 col-md-7">
 				<strong> Observación:</strong>
 				<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') != null ? old('observaciones') : $data->observaciones }}">
 			</div>
@@ -88,7 +140,7 @@
 								<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
 			                        <option value=""> -- Escriba y/o seleccione producto -- </option>
 			                        @foreach($equipos as $fila )
-			                            <option value="{{$fila->id}}" {{ ($value->productos_id == $fila->id) ? 'selected' : '' }}> {{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}} </option>
+			                            <option value="{{$fila->id}}" {{ ($value->productos_id == $fila->id) ? 'selected' : '' }}> {{ @$fila->descripcion. " " . @$fila->marca->nombre . " " . @$fila->modelo->nombre }} </option>
 			                        @endforeach
 			                    </select>
 							</div>

@@ -29,19 +29,29 @@
 
 <div class="row wrapper wrapper-content animated fadeInRight" style="margin-top:-15px;">
 	@include('layouts.message')
+	<div class="row">
+		<div class="col-lg-9">
+			<h2 class="text-center">Crear Solicitud de Órden de Compra</h2>
+		</div>
+		<div class="col-lg-3">
+
+		</div>
+	</div>
+
+	<hr class="hr-sin-top" style="border: 1px solid #1ab394">
 
 	<form action="{{ route('solicitudes.store') }}" method="POST">
 		@csrf
 		<div class="row">
-			<div class="col-xs-5 col-sm-2 col-md-2">
+			<div class="col-xs-5 col-sm-3 col-md-3">
 				<strong> Fecha:</strong>
 				<p> {{ date("Y-m-d H:i")}} </p>
 			</div>
-			<div class="col-xs-7 col-sm-2 col-md-2">
+			<div class="col-xs-7 col-sm-3 col-md-3">
 				<strong> Usuario:</strong>
 				<p> {{ @Auth::user()->nombre }} </p>
 			</div>
-			<div class="col-xs-12 col-sm-4 col-md-4">
+			<div class="col-xs-12 col-sm-5 col-md-5">
 				<strong> Proveedor:</strong>
 				<select style="width:100%" name="proveedor" class="form-control proveedor">
                     <option value=""> -- Escriba y/o seleccione posible proveedor -- </option>
@@ -50,8 +60,26 @@
                     @endforeach
                 </select>
 			</div>
-			<div class="col-xs-12 col-sm-4 col-md-4">
-				<strong> Observación:</strong>
+		</div>
+		<div class="row">
+			<div class="col-xs-8 col-sm-3 col-md-3">
+				<strong> Aprobar por:</strong>
+				<select name="aprobador" class="form-control">
+					@foreach($aprobadores as $fila )
+                        <option value="{{$fila->id}}" 
+                        	@if (collect(old('aprobador'))->contains($fila->id))
+	                    		selected
+	                    	@else
+	                    		{{ @$data->usuarios_aprueba == $fila->id ? 'selected' : '' }} 
+	                    	@endif
+	                    >
+                        	{{ $fila->nombre }} 
+                        </option>
+                    @endforeach
+                </select>
+			</div>
+			<div class="col-xs-12 col-sm-8 col-md-8">
+				<strong> * Observación:</strong>
 				<input type="text" name="observaciones" class="form-control" value="{{old('observaciones')}}">
 			</div>
 		</div>
@@ -63,9 +91,9 @@
 
 			<div class="col-xs-12 col-sm-12 col-md-10 bordecitoh">
 				<p>
-					<span class="col-xs-8 col-sm-5 col-md-5"><b> Productos: </b> </span>
-					<span class="col-xs-8 col-sm-3 col-md-3"><b> Detalle: </b> </span> 
-					<span class="col-xs-2 col-sm-3 col-md-3"><b> Cantidad </b> </span>
+					<span class="col-xs-6 col-sm-4 col-md-4"><b> Productos: </b> </span>
+					<span class="col-xs-6 col-sm-5 col-md-5"><b> Detalle: </b> </span> 
+					<span class="col-xs-4 col-sm-2 col-md-2"><b> Cantidad </b> </span>
 				</p>
 				@php ($filas_visibles = 5)
 				@for ($i=0; $i < 15; $i++)
@@ -76,7 +104,7 @@
 								<select style="width:100%" name="equipo[{{ $i }}]" class="form-control equipo">
 			                        <option value=""> -- Escriba y/o seleccione equipo -- </option>
 			                        @foreach($equipos as $fila )
-			                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
+			                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->descripcion. " " . @$fila->marca->nombre . " " . @$fila->modelo->nombre }}</option>
 			                        @endforeach
 			                    </select>
 							</div>
@@ -88,7 +116,7 @@
 						</div>
 						<div class="col-xs-4 col-sm-2 col-md-2">
 							<div class="form-group sin-bottom">
-								<input type="text" name="cantidad[{{ $i }}]" value="{{ old('cantidad.'.$i) }}" class="form-control" placeholder="01">
+								<input type="text" name="cantidad[{{ $i }}]" value="{{ old('cantidad.'.$i) }}" class="form-control" placeholder="cantidad">
 							</div>
 						</div>
 						<div class="col-xs-2 col-sm-1 col-md-1">

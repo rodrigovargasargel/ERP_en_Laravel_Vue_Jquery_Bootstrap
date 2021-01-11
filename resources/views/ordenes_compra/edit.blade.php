@@ -15,7 +15,7 @@
 	                <a>Ordenes Compra</a>
 	            </li>
 	            <li class="active">
-	                <strong>Editar Orden de Compra N° {{$data->id}}</strong>
+	                <strong>Editar Orden de Compra </strong>
 	            </li>
 	        </ol>
 	    </div>
@@ -28,6 +28,17 @@
 <hr>
 
 <div class="row wrapper wrapper-content animated fadeInRight" style="margin-top:-15px;">
+	<div class="row">
+		<div class="col-lg-9">
+			<h2 class="text-center">Editar Órden de Compra N° {{$data->id}}</h2>
+		</div>
+		<div class="col-lg-3">
+
+		</div>
+	</div>
+
+	<hr class="hr-sin-top" style="border: 1px solid #1ab394">
+
 	@include('layouts.message')
 	<form action="{{ route('ocs.update', $data->id) }}" method="POST">
 		@csrf
@@ -57,16 +68,14 @@
 	                @endforeach
 	            </select>
 			</div>
-		</div>
-		<div class="col-xs-6 col-sm-2 col-md-2">
-			<strong> Condiciones de compra:</strong>
-			<select style="width:100%" name="condiciones" class="form-control condiciones">
-                @foreach($condiciones as $fila)
-                    <option value="{{$fila->id}}" {{ @$data->oc_condiciones_id == $fila->id ? 'selected' : '' }}> {{ @$fila->nombre }}</option>
-                @endforeach
-            </select>
-		</div>
-		<div class="row">
+			<div class="col-xs-6 col-sm-2 col-md-2">
+				<strong> Condiciones de compra:</strong>
+				<select style="width:100%" name="condiciones" class="form-control condiciones">
+	                @foreach($condiciones as $fila)
+	                    <option value="{{$fila->id}}" {{ @$data->oc_condiciones_id == $fila->id ? 'selected' : '' }}> {{ @$fila->nombre }}</option>
+	                @endforeach
+	            </select>
+			</div>
 			<div class="col-xs-6 col-sm-2 col-md-2">
 				<strong> Estado:</strong>
 				<select style="width:100%" name="estado_oc" class="form-control">
@@ -75,6 +84,7 @@
                     @endforeach
                 </select>
 			</div>
+			
 			<div class="col-xs-12 col-sm-12 col-md-12">
 				<strong> Observación:</strong>
 				<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') != null ? old('observaciones') : $data->observaciones }}">
@@ -104,7 +114,7 @@
 								<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
 			                        <option value=""> -- Escriba y/o seleccione producto -- </option>
 			                        @foreach($equipos as $fila )
-			                            <option value="{{$fila->id}}" {{ ($value->productos_id == $fila->id) ? 'selected' : '' }}> {{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}} </option>
+			                            <option value="{{$fila->id}}" {{ ($value->productos_id == $fila->id) ? 'selected' : '' }}> {{ @$fila->descripcion. " " . @$fila->marca->nombre . " " . @$fila->modelo->nombre }} </option>
 			                        @endforeach
 			                    </select>
 							</div>

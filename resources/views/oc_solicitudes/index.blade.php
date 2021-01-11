@@ -46,7 +46,7 @@
 		</div>
 	</div>
 
-	<hr class="hr-sin-top">
+	<hr class="hr-sin-top" style="border: 1px solid #1ab394">
 
 	@include('layouts.message')
 	@include('oc_solicitudes.modales.lista_productos')
@@ -76,7 +76,7 @@
     			<td> {{ @$row->id }} 
                     <a class="fa fa-eye" href="{{ route('solicitudes.show', $row->id) }}" target=”_blank” title="VER"></a>
                 </td>
-    			<td> {{ @$row->fecha_solicitud }} </td>
+    			<td> {{  date('d-m-Y H:i', strtotime(@$row->fecha_solicitud))  }} </td>
     			<td> {{ @$row->usuario_creador->nombre }} </td>
     			<td> {{ @$row->proveedores->nombre }} </td>
     			<td> {{ @$row->oc_solicitud_detalle->count() }} <i class="productos fa fa-eye" attr="{{ $row->id }}"></i> </td>
@@ -88,12 +88,12 @@
     			<td>                    
     				<a class="btn-sm fa fa-comments" attr="{{ $row->id }}" crea="{{ @$row->usuario_creador->nombre  }}" fecha="{{ @$row->fecha_solicitud }}" est="{{ $row->statusName() }}" title="COMENTARIOS"></a>
 
-    				@if ($row->estado_solicitud  < 7)
+    				@if ($row->estado_solicitud  < 6)
                         <a class="btn-sm fa fa-edit" href="{{ route('solicitudes.edit', $row->id) }}" title="EDITAR"></a>
     				@endif
 
-                    @if ($row->estado_solicitud == 8)
-                        <a class="btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ @$row->id }}" title="CONFIGURAR"></a>
+                    @if ($row->estado_solicitud == 5)
+                        <a class="btn-sm fa fa-cog cierre{{ $row->id }}" href="{{ route('ocs.solicitud', $row->id) }}" title="GENERAR OC"></a>
                     @endif
 
     			</td>
@@ -196,7 +196,7 @@
     		"searching": true,
 	        "processing": true,
 	        "serverSide": false,
-	        "order": [[0, 'asc']],
+	        "order": [[0, 'desc']],
 	        "ajax": url,
 	        "columns": [
 	                    { data: 'created_at', name: 'created_at', width: '15% !important' },
