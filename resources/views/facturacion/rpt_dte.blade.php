@@ -181,7 +181,7 @@
 
                     $('.dataTables-example').DataTable({
                         "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
-                        pageLength: 25,
+                        pageLength: 500,
                         order: [[0, "asc"]],
                         responsive: true,
                         dom: '<"html5buttons"B>lTfgitp',
