@@ -78,7 +78,7 @@
     			<td> {{ @$row->id }} 
                     <a class="fa fa-eye" href="{{ route('ocs.show', $row->id) }}" target=”_blank” title="VER"></a>
                 </td>
-    			<td> {{ @$row->fecha_solicitud }} </td>
+    			<td> {{ date('d-m-Y H:i', strtotime(@$row->fecha_oc)) }} </td>
     			<td> {{ @$row->usuario_creador->nombre }} </td>
     			<td> {{ @$row->proveedores->nombre }} </td>
                 <td> {{ @$row->condiciones->nombre }} </td>

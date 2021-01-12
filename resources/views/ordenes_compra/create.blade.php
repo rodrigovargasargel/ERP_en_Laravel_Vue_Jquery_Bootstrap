@@ -2,6 +2,7 @@
 @section('title', 'Creación de Orden de Compra')
 @section('content')
 <link href="{!! asset('css/plugins/select2/select2.min.css') !!}" rel="stylesheet" />
+<style type="text/css">.hr-sin-top{margin-top: 0px}</style>
 
 <div class="row wrapper border-bottom white-bg page-heading">
     <div class="col-md-10">
@@ -81,15 +82,18 @@
 		<div class="row">
 
 			<div class="col-xs-12 col-sm-12 col-md-12 bordecitoh">
-				<p>
-					<span class="col-xs-6 col-sm-6 col-md-3"><b> Productos: </b> </span>
-					<span class="col-xs-6 col-sm-6 col-md-3"><b> Detalle: </b> </span> 
-					<span class="col-xs-4 col-sm-2 col-md-1"><b> Cantidad </b> </span>
-					<span class="col-xs-4 col-sm-3 col-md-1"><b> $ Unit </b> </span>
-					<span class="col-xs-4 col-sm-2 col-md-1"><b> Descto </b> </span>
-					<span class="col-xs-4 col-sm-3 col-md-2"><b> Total </b> </span>
-					<span class="col-xs-4 col-sm-1 col-md-1"> &nbsp;</span>
-				</p>
+				<div class="row">
+					<p>
+						<span class="col-xs-6 col-sm-6 col-md-3"><b> Equipos / materiales: </b> </span>
+						<span class="col-xs-6 col-sm-6 col-md-3"><b> Detalle: </b> </span> 
+						<span class="col-xs-4 col-sm-2 col-md-1"><b> Cantidad </b> </span>
+						<span class="col-xs-4 col-sm-3 col-md-1"><b> $ Unit </b> </span>
+						<span class="col-xs-4 col-sm-2 col-md-1"><b> $ Descto </b> </span>
+						<span class="col-xs-4 col-sm-3 col-md-2"><b> Total </b> </span>
+						<span class="col-xs-4 col-sm-1 col-md-1"> &nbsp;</span>
+					</p>
+				</div>
+				<hr class="hr-sin-top">
 				@php ($filas_visibles = 5)
 				@for ($i=0; $i < 15; $i++)
 					<div class="row {{ ($i < $filas_visibles) ? 'show' : 'hidden' }}" id="filita{{ $i }}">
@@ -110,22 +114,22 @@
 						</div>
 						<div class="col-xs-4 col-sm-2 col-md-1">
 							<div class="form-group sin-bottom">
-								<input type="text" name="cantidad[{{ $i }}]" value="{{ old('cantidad.'.$i) }}" class="form-control" placeholder="cant.">
+								<input type="text" name="cantidad[{{ $i }}]" value="{{ old('cantidad.'.$i) }}" class="form-control cant{{$i}} cant" pos="{{$i}}" placeholder="cant.">
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-3 col-md-1">
 							<div class="form-group sin-bottom">
-								<input type="text" name="precio_unit[{{ $i }}]" value="{{ old('precio_unit.'.$i) }}" class="form-control" placeholder="precio">
+								<input type="text" name="precio_unit[{{ $i }}]" value="{{ old('precio_unit.'.$i) }}" class="form-control precio{{$i}} precio" pos="{{$i}}" placeholder="precio">
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-2 col-md-1">
 							<div class="form-group sin-bottom">
-								<input type="text" name="desc_valor[{{ $i }}]" value="{{ old('desc_valor.'.$i) }}" class="form-control" placeholder="descto">
+								<input type="text" name="desc_valor[{{ $i }}]" value="{{ old('desc_valor.'.$i) }}" class="form-control dscto{{$i}} dscto" pos="{{$i}}" placeholder="descto">
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-3 col-md-2">
 							<div class="form-group sin-bottom">
-								<input type="text" name="total[{{ $i }}]" value="{{ old('total.'.$i) }}" class="form-control" placeholder="total">
+								<input type="text" name="total[{{ $i }}]" value="{{ old('total.'.$i) }}" class="form-control total{{$i}} total" pos="{{$i}}" placeholder="total">
 							</div>
 						</div>
 						<div class="col-xs-2 col-sm-1 col-md-1">
@@ -236,6 +240,39 @@
 
         });
 
+        function calcula_total(pos){
+        	var cant = $('.cant'+pos).val();
+        	if (Number(cant) != NaN) {
+        		valor = $('.precio'+pos).val();
+        		dscto = $('.dscto'+pos).val();
+        		if (Number(valor) != NaN) {
+        			var descto = 0;
+        			if (Number(dscto) != NaN) {
+        				descto = dscto;
+        			}
+        			$('.total'+pos).val(valor * cant - descto);
+        		} else {
+        			$('.total'+pos).val("");
+        		}
+        	} else {
+        		$('.total'+pos).val("");
+        	}
+        }
+
+        $('.cant').on('change', function() {
+        	var pos = $(this).attr("pos");
+        	calcula_total(pos)
+        })
+
+        $('.precio').on('change', function() {
+        	var pos = $(this).attr("pos");
+        	calcula_total(pos)
+        })
+
+        $('.dscto').on('change', function() {
+        	var pos = $(this).attr("pos");
+        	calcula_total(pos)
+        })
         
 	</script>
 @stop

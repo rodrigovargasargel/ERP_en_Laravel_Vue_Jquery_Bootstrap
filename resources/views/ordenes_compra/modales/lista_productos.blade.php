@@ -3,7 +3,7 @@
 		<div class="modal-content">
 			<div class="modal-header">
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-				<h4 class="modal-title">Productos incluídos en Orden de Compra Nro. <span class="nro_soli"></span> </h4>
+				<h4 class="modal-title">Equipos / materiales incluídos en Orden de Compra Nro. <span class="nro_soli"></span> </h4>
 			</div>
 			<div class="modal-body">
 				<div class="row">
@@ -12,7 +12,7 @@
 						    <thead>
 						        <tr>
 						            <th style="width:10% !important">Cant</th>
-						            <th style="width:45% !important">Producto</th>
+						            <th style="width:45% !important">Equipo / material</th>
 						            <th style="width:40% !important">Descripción</th>
 						        </tr>
 						    </thead>

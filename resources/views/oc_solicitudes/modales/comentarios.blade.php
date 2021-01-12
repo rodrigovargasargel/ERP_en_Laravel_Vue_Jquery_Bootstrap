@@ -4,9 +4,9 @@
 			<div class="modal-header" >
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 				<h4 class="modal-title" style="background-color:#03A9F4;color:#fff;padding:0.1em;"> &nbsp; Comentarios de la Solicitud <span class="nro_soli"> </span> </h4>
-				<div class="col-md-4" style="background-color:#4CAF50;color:#fff;padding:0.1em;">Creado por: <span class="crea"></span></div>
-				<div class="col-md-5" style="background-color:#4CAF50;color:#fff;padding:0.1em;">Fecha solicitud: <span class="fecha"></span></div>
-				<div class="col-md-3" style="background-color:#4CAF50;color:#fff;padding:0.1em;">Estado: <span class="est"></span></div>
+				<div class="col-md-4"><b>Creado por: </b><span class="crea"></span></div>
+				<div class="col-md-5"><b>Fecha solicitud: </b><span class="fecha"></span></div>
+				<div class="col-md-3"><b>Estado: </b><span class="est"></span></div>
 			</div>
 			<div class="modal-body">
 				<div class="row">

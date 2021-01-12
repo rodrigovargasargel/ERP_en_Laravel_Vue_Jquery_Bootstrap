@@ -116,7 +116,7 @@ class OcSolicitudController extends Controller
 
         $msge_email = 'Solicitud registrada correctamente.';
         
-        if (isset($request->aprobador) && $this->enviar_email){
+        /*if (isset($request->aprobador) && $this->enviar_email){
             $cc_user = User::select('email')->where('id', Auth::user()->id)->first();
             $cc = 'rvargas@teledata.cl';  // dejar email de envío si no hay email del que está logueado
             if (isset($cc_user->email)) $cc = $cc_user->email;
@@ -132,7 +132,7 @@ class OcSolicitudController extends Controller
                 $emilio = $usuarios->first();
                 $msge_email = 'OT registrada correctamente. E-mail enviado a '.$emilio->email;
             }
-        }
+        }*/
 
         return redirect()->route('solicitudes.index')->with('success', $msge_email);
     }

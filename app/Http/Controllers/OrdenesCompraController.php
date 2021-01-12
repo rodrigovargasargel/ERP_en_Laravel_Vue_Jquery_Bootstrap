@@ -119,7 +119,7 @@ class OrdenesCompraController extends Controller
 
         $msge_email = 'Orden de Compra registrada correctamente.';
         
-        if (isset($request->usuarios_aprueba) && $this->enviar_email){
+        /*if (isset($request->usuarios_aprueba) && $this->enviar_email){
             $cc_user = User::select('email')->where('id', Auth::user()->id)->first();
             $cc = 'rvargas@teledata.cl';  // dejar email de envío si no hay email del que está logueado
             if (isset($cc_user->email)) $cc = $cc_user->email;
@@ -135,7 +135,7 @@ class OrdenesCompraController extends Controller
                 $emilio = $usuarios->first();
                 $msge_email = 'OT registrada correctamente. E-mail enviado a '.$emilio->email;
             }
-        }
+        }*/
 
         return redirect()->route('ocs.index')->with('success', $msge_email);
     }
@@ -214,6 +214,7 @@ class OrdenesCompraController extends Controller
 
     public function grabarDetalle($request, $oc){
         $productos = 0;
+        $total = 0;
         for ($i = 0; $i < 15 ; $i++) {
             ///****  GRABO LOS PRODUCTOS
             if ((( !is_null($request->equipo[$i]) && (trim($request->equipo[$i] ) != "") ) ||
@@ -230,6 +231,7 @@ class OrdenesCompraController extends Controller
                                               'total' => $request->total[$i],
                             'oc_solicitud_detalle_id' => @$request->solic_det_id[$i],
                                  'ordenes_compras_id' => $oc->id ]);
+                    $total += $request->total[$i];
                 } else {
                     $eq = OcDetalle::create([  'productos_id' => $request->equipo[$i],
                                             'producto_nombre' => $request->producto[$i],
@@ -240,6 +242,7 @@ class OrdenesCompraController extends Controller
                                                       'total' => $request->total[$i],
                                     'oc_solicitud_detalle_id' => @$request->solic_det_id[$i],
                                          'ordenes_compras_id' => $oc->id ]);
+                    $total += $request->total[$i];
                 }
                 $productos++;
             } else { // si no hay datos, pero antes habia, los elimino
@@ -248,6 +251,7 @@ class OrdenesCompraController extends Controller
                 }
             }
         }
+        $totales = OrdenesCompra::find($oc->id)->update(['total' => $total]);
         return $productos;
     }
 

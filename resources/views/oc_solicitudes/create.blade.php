@@ -2,6 +2,7 @@
 @section('title', 'Creación de Solicitud de Orden de Compra')
 @section('content')
 <link href="{!! asset('css/plugins/select2/select2.min.css') !!}" rel="stylesheet" />
+<style type="text/css">.hr-sin-top{margin-top: 0px}</style>
 
 <div class="row wrapper border-bottom white-bg page-heading">
     <div class="col-md-10">
@@ -90,11 +91,14 @@
 		<div class="row">
 
 			<div class="col-xs-12 col-sm-12 col-md-10 bordecitoh">
-				<p>
-					<span class="col-xs-6 col-sm-4 col-md-4"><b> Productos: </b> </span>
-					<span class="col-xs-6 col-sm-5 col-md-5"><b> Detalle: </b> </span> 
-					<span class="col-xs-4 col-sm-2 col-md-2"><b> Cantidad </b> </span>
-				</p>
+				<div class="row">
+					<p>
+						<span class="col-xs-6 col-sm-4 col-md-4"><b> Equipos / materiales: </b> </span>
+						<span class="col-xs-6 col-sm-5 col-md-5"><b> Detalle: </b> </span> 
+						<span class="col-xs-4 col-sm-2 col-md-2"><b> Cantidad </b> </span>
+					</p>
+				</div>
+				<hr class="hr-sin-top">
 				@php ($filas_visibles = 5)
 				@for ($i=0; $i < 15; $i++)
 					<div class="row {{ ($i < $filas_visibles) ? 'show' : 'hidden' }}" id="filita{{ $i }}">

@@ -2,6 +2,7 @@
 @section('title', 'Editar Solicitud de Orden de Compra')
 @section('content')
 <link href="{!! asset('css/plugins/select2/select2.min.css') !!}" rel="stylesheet" />
+<style type="text/css">.hr-sin-top{margin-top: 0px}</style>
 
 <div class="row wrapper border-bottom white-bg page-heading">
     <div class="col-md-10">
@@ -130,104 +131,130 @@
 		@csrf
 		<div class="row">
 			<div class="col-xs-12 col-sm-12 col-md-10 bordecitoh">
-				<p> <span class="col-xs-8 col-sm-8 col-md-9"><b> Listado de productos : </b> </span><span class="col-xs-4 col-sm-3 col-md-3"><b> Cantidad </b> </span> </p>
+				<p> <span class="col-xs-8 col-sm-8 col-md-9"><b> Listado de equipos / materiales : </b> </span><span class="col-xs-4 col-sm-3 col-md-3"><b> Cantidad </b> </span> </p>
+				<hr>
 				@php ( $filas_visibles = $detalle->count() )
 				@php ( $x = 0 )
-				@foreach ($detalle as $value)
-					<div class="row show" id="filita_{{ $x }}">
-						<div class="col-xs-12 col-sm-4 col-md-5">
-							<div class="form-group sin-bottom">
-								<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
-			                        <option value=""> -- Escriba y/o seleccione producto -- </option>
-			                        @foreach($equipos as $fila )
-			                            <option value="{{$fila->id}}" {{ ($value->productos_id == $fila->id) ? 'selected' : '' }}> {{ @$fila->descripcion. " " . @$fila->marca->nombre . " " . @$fila->modelo->nombre }} </option>
-			                        @endforeach
-			                    </select>
+				@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_solicitud < 4))
+					@foreach ($detalle as $value)
+						<div class="row show" id="filita_{{ $x }}">
+							<div class="col-xs-12 col-sm-4 col-md-5">
+								<div class="form-group sin-bottom">
+									<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
+				                        <option value=""> -- Escriba y/o seleccione producto -- </option>
+				                        @foreach($equipos as $fila )
+				                            <option value="{{$fila->id}}" {{ ($value->productos_id == $fila->id) ? 'selected' : '' }}> {{ @$fila->descripcion. " " . @$fila->marca->nombre . " " . @$fila->modelo->nombre }} </option>
+				                        @endforeach
+				                    </select>
+								</div>
+								<input type="hidden" name="detalle[{{ $x }}]" value="{{ $value->id }}" class="form-control">
 							</div>
-							<input type="hidden" name="detalle[{{ $x }}]" value="{{ $value->id }}" class="form-control">
-						</div>
-						<div class="col-xs-12 col-sm-4 col-md-4">
-							<div class="form-group sin-bottom">
-								<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ old('producto.'.$x) != null ? old('producto.'.$x) : $value->producto_nombre }}" class="form-control" placeholder="Descripción adicional">
+							<div class="col-xs-12 col-sm-4 col-md-4">
+								<div class="form-group sin-bottom">
+									<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ old('producto.'.$x) != null ? old('producto.'.$x) : $value->producto_nombre }}" class="form-control" placeholder="Descripción adicional">
+								</div>
+							</div>
+							<div class="col-xs-6 col-sm-2 col-md-1">
+								<div class="form-group sin-bottom">
+									<input type="text" id="cantidad_{{ $x }}" name="cantidad[{{ $x }}]" value="{{ old('cantidad.'.$x) != null ? old('cantidad.'.$x) : $value->cantidad }}" class="form-control" placeholder="1" title="Debe ingresar cantidad de equipos, si deja vacío se eliminará la fila">
+								</div>
+							</div>
+							<div class="col-xs-6 col-sm-2 col-md-1">
+							@if ( ( $x + 1 ) >= $filas_visibles )
+								<div class="btn btn-success btn-sm mas2" id="mas_{{$x}}" fila="{{$x}}">
+									+
+								</div>
+							@endif
 							</div>
 						</div>
-						<div class="col-xs-6 col-sm-2 col-md-1">
-							<div class="form-group sin-bottom">
-								<input type="text" id="cantidad_{{ $x }}" name="cantidad[{{ $x }}]" value="{{ old('cantidad.'.$x) != null ? old('cantidad.'.$x) : $value->cantidad }}" class="form-control" placeholder="1" title="Debe ingresar cantidad de equipos, si deja vacío se eliminará la fila">
-							</div>
-						</div>
-						<div class="col-xs-6 col-sm-2 col-md-1">
-						@if ( ( $x + 1 ) >= $filas_visibles )
-							<div class="btn btn-success btn-sm mas2" id="mas_{{$x}}" fila="{{$x}}">
-								+
-							</div>
-						@endif
-						</div>
-					</div>
-					@php ( $x++ )
-				@endforeach
+						@php ( $x++ )
+					@endforeach
 
-				@if($x == 0)
-					<div class="row show" id="filita_{{ $x }}">
-						<div class="col-xs-12 col-sm-4 col-md-5">
+					@if($x == 0)
+						<div class="row show" id="filita_{{ $x }}">
+							<div class="col-xs-12 col-sm-4 col-md-5">
 
-							<div class="form-group sin-bottom">
-								<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
-			                        <option value=""> -- Escriba y/o seleccione producto -- </option>
-			                        @foreach($equipos as $fila )
-			                            <option value="{{$fila->id}}" {{ old('equipo.'.$x) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
-			                        @endforeach
-			                    </select>
+								<div class="form-group sin-bottom">
+									<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
+				                        <option value=""> -- Escriba y/o seleccione producto -- </option>
+				                        @foreach($equipos as $fila )
+				                            <option value="{{$fila->id}}" {{ old('equipo.'.$x) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
+				                        @endforeach
+				                    </select>
+								</div>
+							</div>
+							<div class="col-xs-12 col-sm-4 col-md-4">
+								<div class="form-group sin-bottom">
+									<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ old('producto.'.$x) }}" class="form-control" placeholder="Descripción adicional">
+								</div>
+							</div>
+							<div class="col-xs-6 col-sm-2 col-md-1">
+								<div class="form-group sin-bottom">
+									<input type="text" id="cantidad_{{ $x }}" name="cantidad[{{ $x }}]" value="{{ old('cantidad.'.$x) }}" class="form-control" placeholder="00">
+								</div>
+							</div>
+							<div class="col-xs-6 col-sm-2 col-md-1">
+								<div class="btn btn-success btn-sm mas2" id="mas_{{$x}}" fila="{{$x}}">
+									+
+								</div>
 							</div>
 						</div>
-						<div class="col-xs-12 col-sm-4 col-md-4">
-							<div class="form-group sin-bottom">
-								<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ old('producto.'.$x) }}" class="form-control" placeholder="Descripción adicional">
+						@php ( $x++ )
+					@endif
+
+					@for ($i = $x; $i < 15; $i++)
+						<div class="row hidden" id="filita_{{ $i }}">
+							<div class="col-xs-12 col-sm-4 col-md-5">
+								<div class="form-group sin-bottom">
+									<select style="width:100%" name="equipo[{{ $i }}]" class="form-control equipo">
+				                        <option value=""> -- Escriba y/o seleccione producto -- </option>
+				                        @foreach($equipos as $fila )
+				                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
+				                        @endforeach
+				                    </select>
+								</div>
+							</div>
+							<div class="col-xs-12 col-sm-4 col-md-4">
+								<div class="form-group sin-bottom">
+									<input type="text" id="producto_{{ $i }}" name="producto[{{ $i }}]" value="{{ old('producto.'.$i) }}" class="form-control" placeholder="Descripción adicional">
+								</div>
+							</div>
+							<div class="col-xs-6 col-sm-2 col-md-1">
+								<div class="form-group sin-bottom">
+									<input type="text" id="cantidad_{{ $i }}" name="cantidad[{{ $i }}]" value="{{ old('cantidad.'.$i) }}" class="form-control" placeholder="00">
+								</div>
+							</div>
+							<div class="col-xs-6 col-sm-2 col-md-1">
+								<div class="btn btn-success btn-sm mas2" id="mas_{{$i}}" fila="{{$i}}">
+									+
+								</div>
 							</div>
 						</div>
-						<div class="col-xs-6 col-sm-2 col-md-1">
-							<div class="form-group sin-bottom">
-								<input type="text" id="cantidad_{{ $x }}" name="cantidad[{{ $x }}]" value="{{ old('cantidad.'.$x) }}" class="form-control" placeholder="00">
+					@endfor
+				@else
+					@foreach ($detalle as $value)
+						<div class="row show" id="filita_{{ $x }}">
+							<div class="col-xs-12 col-sm-4 col-md-5">
+								<div class="form-group sin-bottom">
+									<li>
+										{{ @$value->productos->descripcion. " " . @$value->productos->marca->nombre . " " . @$value->productos->modelo->nombre }}
+									</li>
+								</div>
 							</div>
-						</div>
-						<div class="col-xs-6 col-sm-2 col-md-1">
-							<div class="btn btn-success btn-sm mas2" id="mas_{{$x}}" fila="{{$x}}">
-								+
+							<div class="col-xs-12 col-sm-4 col-md-4">
+								<div class="form-group sin-bottom">
+									{{ $value->producto_nombre }}
+								</div>
 							</div>
+							<div class="col-xs-6 col-sm-2 col-md-1">
+								<div class="form-group sin-bottom">
+									{{ $value->cantidad }}
+								</div>
+							</div>							
 						</div>
-					</div>
-					@php ( $x++ )
+						<hr class="hr-sin-top">
+					@endforeach
 				@endif
-
-				@for ($i = $x; $i < 15; $i++)
-					<div class="row hidden" id="filita_{{ $i }}">
-						<div class="col-xs-12 col-sm-4 col-md-5">
-							<div class="form-group sin-bottom">
-								<select style="width:100%" name="equipo[{{ $i }}]" class="form-control equipo">
-			                        <option value=""> -- Escriba y/o seleccione producto -- </option>
-			                        @foreach($equipos as $fila )
-			                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
-			                        @endforeach
-			                    </select>
-							</div>
-						</div>
-						<div class="col-xs-12 col-sm-4 col-md-4">
-							<div class="form-group sin-bottom">
-								<input type="text" id="producto_{{ $i }}" name="producto[{{ $i }}]" value="{{ old('producto.'.$i) }}" class="form-control" placeholder="Descripción adicional">
-							</div>
-						</div>
-						<div class="col-xs-6 col-sm-2 col-md-1">
-							<div class="form-group sin-bottom">
-								<input type="text" id="cantidad_{{ $i }}" name="cantidad[{{ $i }}]" value="{{ old('cantidad.'.$i) }}" class="form-control" placeholder="00">
-							</div>
-						</div>
-						<div class="col-xs-6 col-sm-2 col-md-1">
-							<div class="btn btn-success btn-sm mas2" id="mas_{{$i}}" fila="{{$i}}">
-								+
-							</div>
-						</div>
-					</div>
-				@endfor
 			</div>
 		</div>
 		<hr>
