@@ -71,6 +71,16 @@ class OcSolicitud extends Model
         return @static::availableBadges()[$status];
     }
 
+    public static function getCantComments($id)
+    {
+        $eventos = (\DB::select('SELECT COUNT(id) AS comments, (SELECT count(id) FROM oc_auditoria WHERE  oc_solicitud_id = '.$id.') AS eventos FROM oc_comentarios WHERE oc_solicitud_id = '.$id));
+        $cant = 0;
+        foreach ($eventos as $key => $value) {
+            $cant = $value->comments + $value->eventos ;
+        }
+        return $cant;
+    }
+
     public function oc_solicitud_detalle() {
         return $this->hasMany(OcSolicitudDetalle::class, 'oc_solicitud_id', 'id');
     }

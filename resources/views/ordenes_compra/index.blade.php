@@ -90,15 +90,11 @@
                     </span>
                 </td>
     			<td>                    
-    				<a class="btn-sm fa fa-comments" attr="{{ $row->id }}" crea="{{ @$row->usuario_creador->nombre  }}" fecha="{{ @$row->fecha_solicitud }}" est="{{ $row->statusName() }}" title="COMENTARIOS"></a>
+    				{{@$row->getCantComments($row->id)}}<a class="btn-sm fa fa-comments" attr="{{ $row->id }}" crea="{{ @$row->usuario_creador->nombre  }}" fecha="{{ @$row->fecha_solicitud }}" est="{{ $row->statusName() }}" title="COMENTARIOS"></a>
 
-    				@if ($row->estado_oc  < 7)
+    				@if ($row->estado_oc  < 8)
                         <a class="btn-sm fa fa-edit" href="{{ route('ocs.edit', $row->id) }}" title="EDITAR"></a>
     				@endif
-
-                    @if ($row->estado_oc == 8)
-                        <a class="btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ @$row->id }}" title="CONFIGURAR"></a>
-                    @endif
 
     			</td>
     		</tr>
@@ -200,12 +196,13 @@
     		"searching": true,
 	        "processing": true,
 	        "serverSide": false,
-	        "order": [[0, 'asc']],
+	        "order": [[0, 'desc']],
 	        "ajax": url,
 	        "columns": [
 	                    { data: 'created_at', name: 'created_at', width: '15% !important' },
-	                    { data: 'usuarios_id', name: 'usuarios_id', width: '20% !important'},
-	                    { data: 'comentario', name: 'comentario', width: '65% !important'},
+	                    { data: 'usuarios_id', name: 'usuarios_id', width: '15% !important'},
+                        { data: 'tipo', name: 'tipo', width: '10% !important'},
+	                    { data: 'comentario', name: 'comentario', width: '60% !important'},
 	                 ],
 	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 	    });

@@ -91,8 +91,8 @@ class OrdenesCompraController extends Controller
         $estado = 1;
         $aprobador = null;
         $fecha_a = null;
-        if (isset($request->tecnico) && ($request->tecnico != null)){
-            $estado = 2;
+        if (Auth::user()->nivel_oc == 3){
+            $estado = OrdenesCompra::STATUS_APROBADA1;
         }
 
         $new_oc = OrdenesCompra::create([ 'fecha_oc' => date('Y-m-d H:i:s'),
@@ -155,6 +155,7 @@ class OrdenesCompraController extends Controller
         $detalle_soli = $solicitud->oc_solicitud_detalle;
 
         $estado = 1;
+
         $proveedor = $solicitud->mantenedor_proveedores_id ;
         if (($solicitud->mantenedor_proveedores_id == null) || !is_numeric($solicitud->mantenedor_proveedores_id )){
             $proveedor = mantenedor_proveedor::first();
@@ -266,7 +267,9 @@ class OrdenesCompraController extends Controller
 
     public function comentarios($id)
     {
-        $comentarios = OcComentario::with('usuario')->select( 'usuarios_id', 'comentario', 'created_at')->where('ordenes_compras_id', $id);
+        $comentarios = OcComentario::with('usuario')->select( 'usuarios_id', \DB::raw('"comentario" AS tipo'), 'comentario', 'created_at')->where('ordenes_compras_id', $id);
+        $auditorias = OcAuditoria::with('usuario')->select( 'usuarios_id', \DB::raw('"evento" AS tipo'), \DB::raw('observaciones AS comentario'), 'created_at')->where('ordenes_compras_id', $id);
+        $comentarios->union($auditorias)->get();
         //dd($comentarios);
         return DataTables::of($comentarios)->editColumn('created_at', function ($t) {
                         return @date("Y-m-d H:i", @strtotime($t->created_at));
@@ -288,10 +291,10 @@ class OrdenesCompraController extends Controller
      */
     public function show(OrdenesCompra $oc)
     {
-        $data = $solicitude;
+        $data = $oc;
         $detalle = OcDetalle::where('ordenes_compras_id', $data->id)->get();
 
-        $pdf = PDF::loadView('ocs.pdf_oc', compact('data', 'detalle'));
+        $pdf = PDF::loadView('ordenes_compra.pdf_oc', compact('data', 'detalle'));
 
         return $pdf->stream();
     }
@@ -323,27 +326,25 @@ class OrdenesCompraController extends Controller
     public function update(Request $request, OrdenesCompra $oc)
     {
         request()->validate([
-            'proveedor' => 'required',
-            'condiciones' => 'required',
+            //'proveedor' => 'required',
+            //'condiciones' => 'required',
             'observaciones' => 'required'
         ]);
 
-        $token = false;
-        for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
-            if ((( !is_null($request->equipo[$i]) && (trim($request->equipo[$i] ) != "")) || 
-               ( !is_null($request->producto[$i]) && (trim($request->producto[$i] ) != "")) ) &&
-                  (!is_null($request->cantidad[$i]) && (trim($request->cantidad[$i] ) != "")) ) {
-                 $token = true;
-            }
-        }              ///****  SI NO HAY PRODUCTOS DEVUELVO ERRORES
-        if (!$token) request()->validate(['productos' => 'required']);
+        if (($oc->usuarios_crea == @Auth::user()->id) && ($oc->estado_oc < OrdenesCompra::STATUS_APROBADA1)){
+            $token = false;
+            for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
+                if ((( !is_null($request->equipo[$i]) && (trim($request->equipo[$i] ) != "")) || 
+                   ( !is_null($request->producto[$i]) && (trim($request->producto[$i] ) != "")) ) &&
+                      (!is_null($request->cantidad[$i]) && (trim($request->cantidad[$i] ) != "")) ) {
+                     $token = true;
+                }
+            }              ///****  SI NO HAY PRODUCTOS DEVUELVO ERRORES
+            if (!$token) request()->validate(['productos' => 'required']);
+        }
 
-        $estado = 1;
         $aprobador = null;
         $fecha_a = null;
-        if (isset($request->tecnico) && ($request->tecnico != null)){
-            $estado = 2;
-        }
 
         if ( isset($request->observaciones) && ($request->observaciones != "") && ($request->observaciones != $oc->observaciones) ) {
             OcComentario::create([  'usuarios_id'       => Auth::user()->id,
@@ -355,25 +356,39 @@ class OrdenesCompraController extends Controller
 
         //reviso si hay cambios en solicitud
         $token = false; $modificaciones = "";
-        if ( $oc->mantenedor_proveedores_id != $request->proveedor ) {
+        if ( isset($request->proveedor) && ($oc->mantenedor_proveedores_id != $request->proveedor )) {
             $oc->mantenedor_proveedores_id = $request->proveedor; $token = true;
             $modificaciones .= " nuevo proveedor ".$request->proveedor;
         }
-        if ( $oc->oc_condiciones_id != $request->condiciones ) {
+        if ( isset($request->condiciones) && ($oc->oc_condiciones_id != $request->condiciones )) {
             $oc->oc_condiciones_id = $request->condiciones; $token = true;
             $modificaciones .= " nueva condición de compra ".$request->condiciones;
         }
-        if ( $oc->estado_oc != $request->estado_oc ) {
+        if ( isset($request->estado_oc) && ( $oc->estado_oc != $request->estado_oc )) {
             $oc->estado_oc = $request->estado_oc; $token = true;
             $modificaciones .= " nuevo estado = ".OrdenesCompra::getStatusText($request->estado_oc);
+            if ((($request->estado_oc == OrdenesCompra::STATUS_RECHAZO1) || ($request->estado_oc == OrdenesCompra::STATUS_APROBADA1)) && (Auth::user()->nivel_oc == 3)) {
+                $oc->aprobacion1 = @Auth::user()->id;
+                $oc->fecha_aprobacion1 = date('Y-m-d H:i');
+            }
+            if ((($request->estado_oc == OrdenesCompra::STATUS_RECHAZO2) || ($request->estado_oc == OrdenesCompra::STATUS_APROBADA2)) && (Auth::user()->nivel_oc == 4)) {
+                $oc->aprobacion2 = @Auth::user()->id;
+                $oc->fecha_aprobacion2 = date('Y-m-d H:i');
+            }
         }
-        if ( $oc->observaciones != $request->observaciones ) {
+        if (($oc->observaciones != $request->observaciones ) 
+            && ($oc->usuarios_crea == @Auth::user()->id)
+            && ($oc->estado_oc < OrdenesCompra::STATUS_APROBADA)) {
             $oc->observaciones = $request->observaciones; $token = true;
             $modificaciones .= " nueva observacion";
         }
+
+
         if ($token) $oc->save();
 
-        $detalle = $this->grabarDetalle($request, $oc);
+        if (($oc->usuarios_crea == @Auth::user()->id) && ($oc->estado_oc < OrdenesCompra::STATUS_APROBADA1)){
+            $detalle = $this->grabarDetalle($request, $oc);
+        }
 
         // veo si hay auditoría
         if ($token) {

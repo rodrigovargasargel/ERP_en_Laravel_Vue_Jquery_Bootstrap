@@ -177,8 +177,8 @@ class OcSolicitudController extends Controller
 
     public function comentarios($id)
     {
-        $comentarios = OcComentario::with('usuario')->select( 'usuarios_id', 'comentario', 'created_at')->where('oc_solicitud_id', $id);
-        $auditorias = OcAuditoria::with('usuario')->select( 'usuarios_id', \DB::raw('observaciones AS comentario'), 'created_at')->where('oc_solicitud_id', $id);
+        $comentarios = OcComentario::with('usuario')->select( 'usuarios_id', \DB::raw('"comentario" AS tipo'), 'comentario', 'created_at')->where('oc_solicitud_id', $id);
+        $auditorias = OcAuditoria::with('usuario')->select( 'usuarios_id', \DB::raw('"evento" AS tipo'), \DB::raw('observaciones AS comentario'), 'created_at')->where('oc_solicitud_id', $id);
         $comentarios->union($auditorias)->get();
         //dd($merged);
         return DataTables::of($comentarios)->editColumn('created_at', function ($t) {
@@ -235,21 +235,25 @@ class OcSolicitudController extends Controller
      */
     public function update(Request $request, OcSolicitud $solicitude)
     {
-        /*request()->validate([
+        request()->validate([
             'observaciones' => 'required'            
-        ]);*/
+        ]);
 
-        //valido que haya al menos 1  equipo
-        $token = false;
-        for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
-            if (isset($request->equipo[$i])) {
-                if ((($request->equipo[$i] != null) && (trim($request->equipo[$i] ) != "")) ||
-                   (($request->producto[$i] != null) && (trim($request->producto[$i] ) != ""))) {
-                    $token = true;
+        if (($solicitude->usuarios_crea == Auth::user()->id) && ($solicitude->estado_solicitud < OcSolicitud::STATUS_APROBADA)){
+            //valido que haya al menos 1  equipo
+            $token = false;
+            for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
+                if (isset($request->equipo[$i])) {
+                    if ((($request->equipo[$i] != null) && (trim($request->equipo[$i] ) != "")) ||
+                       (($request->producto[$i] != null) && (trim($request->producto[$i] ) != ""))) {
+                        $token = true;
+                    }
                 }
-            }
-        }                           ///****  SI HAY NINGUNO DEVUELVO ERRORES
-        if (!$token) request()->validate(['productos' => 'required']);
+            }                           ///****  SI HAY NINGUNO DEVUELVO ERRORES
+            if (!$token) request()->validate(['productos' => 'required']);
+        }
+
+
 
         if ( isset($request->observaciones) && ($request->observaciones != "") && ($request->observaciones != $solicitude->observaciones) ) {
             OcComentario::create([  'usuarios_id'   => Auth::user()->id,
@@ -261,7 +265,7 @@ class OcSolicitudController extends Controller
 
         //reviso si hay cambios en solicitud
         $token = false; $modificaciones = "";
-        if ($solicitude->mantenedor_proveedores_id != $request->proveedor ) {
+        if (isset($request->proveedor) && ($solicitude->mantenedor_proveedores_id != $request->proveedor )) {
             $solicitude->mantenedor_proveedores_id = $request->proveedor; $token = true;
             $proveedor = mantenedor_proveedor::select('nombre')->where('id', $request->proveedor)->first();
             $modificaciones .= " nuevo proveedor ".@$proveedor->nombre;
@@ -270,18 +274,22 @@ class OcSolicitudController extends Controller
             $solicitude->estado_solicitud = $request->estado_solicitud; $token = true;
             $modificaciones .= " nuevo estado = ".OcSolicitud::getStatusText($request->estado_solicitud);
         }
-        if ($solicitude->usuarios_aprueba != $request->aprobador ) {
+        if (isset($request->aprobador) && ($solicitude->usuarios_aprueba != $request->aprobador )) {
             $solicitude->usuarios_aprueba = $request->aprobador; $token = true;
             $user = User::select('nombre')->where('id', $request->aprobador)->first();
             $modificaciones .= " cambio aprobador ".@$user->nombre;
         }
-        if ($solicitude->observaciones != $request->observaciones ) {
+        if (($solicitude->observaciones != $request->observaciones ) 
+            && ($solicitude->usuarios_crea == @Auth::user()->id)
+            && ($solicitude->estado_solicitud < OcSolicitud::STATUS_APROBADA)) {
             $solicitude->observaciones = $request->observaciones; $token = true;
             $modificaciones .= " nueva observacion";
         }
         if ($token) $solicitude->save();
 
-        $detalle = $this->grabarDetalle($request, $solicitude);
+        if (($solicitude->usuarios_crea == Auth::user()->id) && ($solicitude->estado_solicitud < OcSolicitud::STATUS_APROBADA)){
+            $detalle = $this->grabarDetalle($request, $solicitude);
+        }
 
         // veo si hay auditoría
         if ($token) {

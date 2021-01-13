@@ -35,7 +35,7 @@
 								</tr>
 								<tr>
 									<th class="text-right" > Fecha : </th>
-									<td class="borde-abajo" > {{ @$data->fecha_solicitud }} </td>
+									<td class="borde-abajo" > {{ @$data->fecha_oc }} </td>
 									<th class="text-right" > Usuario crea : </th>
 									<td class="borde-abajo" > {{ @$data->usuario_creador->nombre }} </td>
 								</tr>
@@ -47,9 +47,9 @@
 								</tr>
 								<tr>
 									<th class="text-right"> Usuario aprueba : </th>
-									<td class="borde-abajo"> {{ @$data->usuario_aprobador->nombre }} </td>
+									<td class="borde-abajo"> {{ @$data->usuario_aprueba2->nombre }} </td>
 									<th class="text-right"> Fecha aprobación : </th>
-									<td class="borde-abajo"> {{ @$data->fecha_aprobacion }} </td>
+									<td class="borde-abajo"> {{ @$data->fecha_aprobacion2 }} </td>
 								</tr>								
 							</thead>
 						</table>

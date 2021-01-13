@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Editar Solicitud de Orden de Compra')
 @section('content')
+<?php use \App\Models\OcSolicitud;  ?>
 <link href="{!! asset('css/plugins/select2/select2.min.css') !!}" rel="stylesheet" />
 <style type="text/css">.hr-sin-top{margin-top: 0px}</style>
 
@@ -45,7 +46,7 @@
 		@csrf
 		@method('PUT')
 		<div class="row">
-			<div class="col-xs-6 col-sm-3 col-md-3">
+			<div class="col-xs-6 col-sm-2 col-md-2">
 				<strong> Fecha solicitud:</strong>
 				<p> {{ $data->fecha_solicitud }} </p>
 			</div>
@@ -74,21 +75,20 @@
 			<div class="col-xs-4 col-sm-2 col-md-2">
 				<strong> Estado:</strong>
 
-				@if ($data->estado_solicitud < 6)
-					@if ( (@Auth::user()->nivel_oc == 2) && ($data->estado_solicitud < 6) 
-							&& ($data->usuarios_aprueba == @Auth::user()->id) )
+				@if ($data->estado_solicitud < OcSolicitud::STATUS_OC_PARCIAL)
+					@if (( @Auth::user()->nivel_oc == 2 ))
 						<select style="width:100%" name="estado_solicitud" class="form-control">
 							@foreach(\App\Models\OcSolicitud::availableStatus() as $key => $value )
-								@if ($key < 6)
+								@if ($key < OcSolicitud::STATUS_OC_PARCIAL)
 		                        	<option value="{{$key}}" {{ ($data->estado_solicitud == $key) ? 'selected' : '' }}> {{ $value }} </option>
 		                        @endif
 		                    @endforeach
 		                </select>
 		            @elseif ($data->usuarios_crea == @Auth::user()->id)
-						@if ($data->estado_solicitud < 4)
+						@if ($data->estado_solicitud < OcSolicitud::STATUS_APROBADA)
 							<select style="width:100%" name="estado_solicitud" class="form-control">
 								@foreach(\App\Models\OcSolicitud::availableStatus() as $key => $value )
-									@if ($key < 4)
+									@if ($key < OcSolicitud::STATUS_APROBADA)
 			                        	<option value="{{$key}}" {{ ($data->estado_solicitud == $key) ? 'selected' : '' }}> {{ $value }} </option>
 			                        @endif
 			                    @endforeach
@@ -101,7 +101,7 @@
 					@endif
 				@else
 					<p> {{ @$data->statusName() }} </p>
-				@endif			
+				@endif
 
 			</div>
 			<div class="col-xs-8 col-sm-3 col-md-3">
@@ -120,10 +120,22 @@
                     @endforeach
                 </select>
 			</div>
-			<div class="col-xs-12 col-sm-7 col-md-7">
-				<strong> Observación:</strong>
-				<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') != null ? old('observaciones') : $data->observaciones }}">
-			</div>
+			@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_solicitud == OcSolicitud::STATUS_CREADA))
+				<div class="col-xs-12 col-sm-7 col-md-7">
+					<strong> Observación:</strong>
+					<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') != null ? old('observaciones') : $data->observaciones }}">
+				</div>
+			@else
+				<div class="col-xs-12 col-sm-7 col-md-7">
+					<strong> Observación Solicitud:</strong>
+					<p> {{ @$data->observaciones }} </p>
+				</div>
+				<div class="col-xs-12 col-sm-12 col-md-12">
+					<strong> * Observación / Comentario:</strong>
+					<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') }}">
+				</div>
+
+			@endif
 		</div>
 
 		<hr>
@@ -135,7 +147,7 @@
 				<hr>
 				@php ( $filas_visibles = $detalle->count() )
 				@php ( $x = 0 )
-				@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_solicitud < 4))
+				@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_solicitud < OcSolicitud::STATUS_APROBADA))
 					@foreach ($detalle as $value)
 						<div class="row show" id="filita_{{ $x }}">
 							<div class="col-xs-12 col-sm-4 col-md-5">
