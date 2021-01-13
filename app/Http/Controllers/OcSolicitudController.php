@@ -239,17 +239,21 @@ class OcSolicitudController extends Controller
             'observaciones' => 'required'            
         ]);*/
 
-        //valido que haya al menos 1  equipo
-        $token = false;
-        for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
-            if (isset($request->equipo[$i])) {
-                if ((($request->equipo[$i] != null) && (trim($request->equipo[$i] ) != "")) ||
-                   (($request->producto[$i] != null) && (trim($request->producto[$i] ) != ""))) {
-                    $token = true;
+        if (($solicitude->usuarios_crea == Auth::user()->id) && ($solicitude->estado_solicitud < OcSolicitud::STATUS_APROBADA)){
+            //valido que haya al menos 1  equipo
+            $token = false;
+            for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
+                if (isset($request->equipo[$i])) {
+                    if ((($request->equipo[$i] != null) && (trim($request->equipo[$i] ) != "")) ||
+                       (($request->producto[$i] != null) && (trim($request->producto[$i] ) != ""))) {
+                        $token = true;
+                    }
                 }
-            }
-        }                           ///****  SI HAY NINGUNO DEVUELVO ERRORES
-        if (!$token) request()->validate(['productos' => 'required']);
+            }                           ///****  SI HAY NINGUNO DEVUELVO ERRORES
+            if (!$token) request()->validate(['productos' => 'required']);
+        }
+
+
 
         if ( isset($request->observaciones) && ($request->observaciones != "") && ($request->observaciones != $solicitude->observaciones) ) {
             OcComentario::create([  'usuarios_id'   => Auth::user()->id,
@@ -281,7 +285,9 @@ class OcSolicitudController extends Controller
         }
         if ($token) $solicitude->save();
 
-        $detalle = $this->grabarDetalle($request, $solicitude);
+        if (($solicitude->usuarios_crea == Auth::user()->id) && ($solicitude->estado_solicitud < OcSolicitud::STATUS_APROBADA)){
+            $detalle = $this->grabarDetalle($request, $solicitude);
+        }
 
         // veo si hay auditoría
         if ($token) {
