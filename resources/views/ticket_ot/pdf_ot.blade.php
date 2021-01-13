@@ -118,7 +118,7 @@
 						</table>
 
 
-					</dt>
+					</td>
 
 				</tr>
 			</thead>

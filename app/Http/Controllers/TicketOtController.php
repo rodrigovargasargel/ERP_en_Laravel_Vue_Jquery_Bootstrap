@@ -34,7 +34,12 @@ use Illuminate\Support\Facades\Mail;
 
 class TicketOtController extends Controller
 {
-    private $enviar_email = true ;  //  DEJAR TRUE PARA ENVIAR CORREOS
+    private $enviar_email = true;   //  DEJAR TRUE PARA ENVIAR CORREOS
+
+    public function __construct()
+    {
+        $this->enviar_email = env('ENVIAR_EMAIL', true); 
+    }
      /**
      * Display a listing of tickets.
      *
@@ -113,8 +118,10 @@ class TicketOtController extends Controller
         $ticket->latitud = @$ticket->servicios->Latitud;
         $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->where('nombre', 'Creado')->orderBy('nombre')->get();
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
-        $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->get();
-        $equipos = producto::with(['modelo', 'marca'])->select('id', 'codigo_barra','descripcion','mantenedor_marca_id', 'mantenedor_modelo_id')->get();
+
+        $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->orderBy('nombre')->get();
+        $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
+
         $horarios = TicketHorario::select('id', 'hora_desde', 'hora_hasta')->get();
         return view('ticket_ot.create', compact('ticket', 'estados', 'equipos', 'tecnicos', 'trabajos_ot', 'horarios'));
     }
@@ -250,7 +257,7 @@ class TicketOtController extends Controller
         $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->orderBy('id')->get();
         $equipos = producto::with(['modelo', 'marca'])->select('id','codigo_barra','descripcion', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
-        $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->get();
+        $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->orderBy('nombre')->get();
         $ot_detalle = TicketOtDetalle::where('ticket_ot_id', $data->id)->get();
         $ot_equipos = TicketOtEquipo::where('ticket_ot_id', $data->id)->get();
         $horarios = TicketHorario::select('id', 'hora_desde', 'hora_hasta')->get();

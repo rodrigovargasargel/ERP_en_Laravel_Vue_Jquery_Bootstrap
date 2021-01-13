@@ -35,11 +35,21 @@ Route::group(['middleware' => ['auth']], function () {
             'servicios'     => 'ServicioController',
             'planes'        => 'PlanController',
             'correos'       => 'MotivoCorreoController',
-            'ots'           => 'TicketOtController'
+            'ots'           => 'TicketOtController',
+            'solicitudes'   => 'OcSolicitudController',
+            'ocs'           => 'OrdenesCompraController',
         ]);
+
+        // RUTAS OCs y SOLICITUDES
+        Route::get('/solicitudes/productos/{id}', 'OcSolicitudController@productos')->name('solicitudes.productos');
+        Route::get('/solicitudes/comentarios/{id}', 'OcSolicitudController@comentarios')->name('solicitudes.comentarios');
+        Route::get('/ocs/productos/{id}', 'OrdenesCompraController@productos')->name('ocs.productos');
+        Route::get('/ocs/comentarios/{id}', 'OrdenesCompraController@comentarios')->name('ocs.comentarios');
+        Route::get('/ocs/solicitud/{id}', 'OrdenesCompraController@solicitud')->name('ocs.solicitud');
 
         Route::get('servicios/create/{factibilidad?}','ServicioController@create')->name('servicios.createf');
 
+        // RUTAS OTs
         Route::get('/ots_tickets', 'TicketOtController@tickets')->name('ots.tickets');
         Route::get('/ots/crear/{ticket}', 'TicketOtController@create_from_ticket')->name('ots.crear');
         Route::get('/ots/trabajos/{id}', 'TicketOtController@trabajos')->name('ots.trabajos');
