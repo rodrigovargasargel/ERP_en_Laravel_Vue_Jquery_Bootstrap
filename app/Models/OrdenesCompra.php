@@ -11,10 +11,14 @@ class OrdenesCompra extends Model
 
     protected $fillable = ['fecha_oc', 'usuarios_crea', 'mantenedor_proveedores_id', 'oc_condiciones_id', 'estado_oc', 'url_oc', 'observaciones', 'neto', 'descuento', 'iva', 'total','aprobacion1','fecha_aprobacion1','aprobacion2','fecha_aprobacion2'];
 
-    const STATUS_CREADA         = 1;
-    const STATUS_RECHAZADA      = 3;
-    const STATUS_APROBADA       = 5;
-    const STATUS_ENVIADA        = 7;
+    const STATUS_CREADA         =   1;
+    const STATUS_RECHAZADA      =   2;
+    const STATUS_APROBADA       =   3;
+    const STATUS_RECHAZO1       =   4;
+    const STATUS_APROBADA1      =   5;
+    const STATUS_RECHAZO2       =   6;
+    const STATUS_APROBADA2      =   7;
+    const STATUS_ENVIADA        =   8;
 
     public static function availableStatus()
     {
@@ -22,7 +26,11 @@ class OrdenesCompra extends Model
             return [
                 static::STATUS_CREADA       => 'Creada',
                 static::STATUS_RECHAZADA    => 'Rechazada',
-                static::STATUS_APROBADA     => 'Aprobada',
+                //static::STATUS_APROBADA     => 'Aprobada',
+                static::STATUS_RECHAZO1     => 'Rechazada Finanzas',
+                static::STATUS_APROBADA1    => 'Aprobada Finanzas',
+                static::STATUS_RECHAZO2     => 'Rechazada Gerencia',
+                static::STATUS_APROBADA2    => 'Aprobada Gerencia',
                 static::STATUS_ENVIADA      => 'Enviada',
             ];
         } catch (Exception $e) {
@@ -38,6 +46,10 @@ class OrdenesCompra extends Model
                 static::STATUS_CREADA       => 'badge badge-warning',
                 static::STATUS_RECHAZADA    => 'badge badge-danger',
                 static::STATUS_APROBADA     => 'badge badge-success',
+                static::STATUS_RECHAZO1     => 'badge badge-danger',
+                static::STATUS_APROBADA1    => 'badge badge-success',
+                static::STATUS_RECHAZO2     => 'badge badge-danger',
+                static::STATUS_APROBADA2    => 'badge badge-success',
                 static::STATUS_ENVIADA      => 'badge badge-primary',
             ];
         } catch (Exception $e) {

@@ -101,7 +101,7 @@
 					@endif
 				@else
 					<p> {{ @$data->statusName() }} </p>
-				@endif			
+				@endif
 
 			</div>
 			<div class="col-xs-8 col-sm-3 col-md-3">

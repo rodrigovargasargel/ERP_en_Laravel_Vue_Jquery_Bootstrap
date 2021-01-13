@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Editar Orden de Compra')
 @section('content')
+<?php use \App\Models\OrdenesCompra;  ?>
 <link href="{!! asset('css/plugins/select2/select2.min.css') !!}" rel="stylesheet" />
 <style type="text/css">.hr-sin-top{margin-top: 0px}</style>
 
@@ -79,11 +80,46 @@
 			</div>
 			<div class="col-xs-6 col-sm-2 col-md-2">
 				<strong> Estado:</strong>
-				<select style="width:100%" name="estado_oc" class="form-control">
-					@foreach(\App\Models\OcSolicitud::availableStatus() as $key => $value )
-                        <option value="{{$key}}" {{ ($data->estado_oc == $key) ? 'selected' : '' }}> {{ $value }} </option>
-                    @endforeach
-                </select>
+	
+                @if ($data->estado_oc < OrdenesCompra::STATUS_ENVIADA)
+					@if ( (@Auth::user()->nivel_oc == 3) 
+						&& ($data->estado_oc >= OrdenesCompra::STATUS_CREADA) 
+						&& ($data->estado_oc <= OrdenesCompra::STATUS_APROBADA1) )
+						<select style="width:100%" name="estado_oc" class="form-control">
+							@foreach(OrdenesCompra::availableStatus() as $key => $value )
+								@if (($key >= OrdenesCompra::STATUS_CREADA) && ($key <= OrdenesCompra::STATUS_APROBADA1))
+		                        	<option value="{{$key}}" {{ ($data->estado_oc == $key) ? 'selected' : '' }}> {{ $value }} </option>
+		                        @endif
+		                    @endforeach
+		                </select>
+		            @elseif ( (@Auth::user()->nivel_oc == 4) 
+						&& ($data->estado_oc >= OrdenesCompra::STATUS_APROBADA1) 
+						&& ($data->estado_oc <= OrdenesCompra::STATUS_APROBADA2) )
+						<select style="width:100%" name="estado_oc" class="form-control">
+							@foreach(OrdenesCompra::availableStatus() as $key => $value )
+								@if (($key >= OrdenesCompra::STATUS_APROBADA1) && ($key <= OrdenesCompra::STATUS_APROBADA2))
+		                        	<option value="{{$key}}" {{ ($data->estado_oc == $key) ? 'selected' : '' }}> {{ $value }} </option>
+		                        @endif
+		                    @endforeach
+		                </select>
+		            @elseif ($data->usuarios_crea == @Auth::user()->id)
+						@if ($data->estado_oc < OrdenesCompra::STATUS_APROBADA1)
+							<select style="width:100%" name="estado_oc" class="form-control">
+								@foreach(OrdenesCompra::availableStatus() as $key => $value )
+									@if ($key < OrdenesCompra::STATUS_APROBADA1)
+			                        	<option value="{{$key}}" {{ ($data->estado_oc == $key) ? 'selected' : '' }}> {{ $value }} </option>
+			                        @endif
+			                    @endforeach
+		                    </select>
+						@else
+							<p> {{ @$data->statusName() }} </p>
+						@endif
+					@else
+						<p> {{ @$data->statusName() }} </p>
+					@endif
+				@else
+					<p> {{ @$data->statusName() }} </p>
+				@endif
 			</div>
 			
 			<div class="col-xs-12 col-sm-12 col-md-12">
@@ -111,7 +147,9 @@
 				<hr class="hr-sin-top">
 				@php ( $filas_visibles = $detalle->count() )
 				@php ( $x = 0 )
-				@foreach ($detalle as $value)
+
+				@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc < OrdenesCompra::STATUS_APROBADA1))
+				  @foreach ($detalle as $value)
 					<div class="row show" id="filita_{{ $x }}">
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
@@ -158,9 +196,9 @@
 						</div>
 					</div>
 					@php ( $x++ )
-				@endforeach
+				  @endforeach
 
-				@if($x == 0)
+				  @if($x == 0)
 					<div class="row show" id="filita_{{ $x }}">
 						<div class="col-xs-6 col-sm-6 col-md-3">
 
@@ -205,14 +243,14 @@
 						</div>
 					</div>
 					@php ( $x++ )
-				@endif
+				  @endif
 
-				@for ($i = $x; $i < 15; $i++)
+				  @for ($i = $x; $i < 15; $i++)
 					<div class="row hidden" id="filita_{{ $i }}">
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
 								<select style="width:100%" name="equipo[{{ $i }}]" class="form-control equipo">
-			                        <option value=""> -- Escriba y/o seleccione producto -- </option>
+			                        <option value=""> -- Escriba y/o seleccione equipo -- </option>
 			                        @foreach($equipos as $fila )
 			                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
 			                        @endforeach
@@ -250,7 +288,46 @@
 							</div>
 						</div>
 					</div>
-				@endfor
+				  @endfor
+				@else
+					@foreach ($detalle as $value)
+						<div class="row show" id="filita_{{ $x }}">
+							<div class="col-xs-6 col-sm-6 col-md-3">
+								<div class="form-group sin-bottom">
+									<li>
+										{{ @$value->productos->descripcion. " " . @$value->productos->marca->nombre . " " . @$value->productos->modelo->nombre }}
+									</li>
+								</div>
+							</div>
+							<div class="col-xs-6 col-sm-6 col-md-3">
+								<div class="form-group sin-bottom">
+									{{ $value->producto_nombre }}
+								</div>
+							</div>
+							<div class="col-xs-4 col-sm-2 col-md-1">
+								<div class="form-group sin-bottom">
+									{{ $value->cantidad }}
+								</div>
+							</div>
+							<div class="col-xs-4 col-sm-3 col-md-1">
+								<div class="form-group sin-bottom">
+									{{ $value->precio_unit }}
+								</div>
+							</div>
+							<div class="col-xs-4 col-sm-2 col-md-1">
+								<div class="form-group sin-bottom">
+									{{ $value->descuento_valor }}
+								</div>
+							</div>	
+							<div class="col-xs-4 col-sm-3 col-md-2">
+								<div class="form-group sin-bottom">
+									{{ $value->total }}
+								</div>
+							</div>	
+						</div>
+						<hr class="hr-sin-top">
+					@endforeach
+				@endif
 			</div>
 		</div>
 		<hr>
