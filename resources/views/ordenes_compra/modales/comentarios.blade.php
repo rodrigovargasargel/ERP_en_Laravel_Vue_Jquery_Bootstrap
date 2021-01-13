@@ -15,8 +15,9 @@
 						    <thead>
 						        <tr>
 						            <th style="width:15% !important">Fecha</th>
-						            <th style="width:20% !important">Usuario</th>
-						            <th style="width:65% !important">Comentario</th>
+						            <th style="width:15% !important">Usuario</th>
+						            <th style="width:10% !important">Tipo</th>
+						            <th style="width:60% !important">Comentario</th>
 						        </tr>
 						    </thead>
 						    <tbody></tbody>

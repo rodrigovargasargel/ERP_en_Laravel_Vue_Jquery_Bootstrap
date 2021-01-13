@@ -77,6 +77,16 @@ class OrdenesCompra extends Model
         return @static::availableBadges()[$status];
     }
 
+    public static function getCantComments($id)
+    {
+        $eventos = (\DB::select('SELECT COUNT(id) AS comments, (SELECT count(id) FROM oc_auditoria WHERE  ordenes_compras_id = '.$id.') AS eventos FROM oc_comentarios WHERE ordenes_compras_id = '.$id));
+        $cant = 0;
+        foreach ($eventos as $key => $value) {
+            $cant = $value->comments + $value->eventos ;
+        }
+        return $cant;
+    }
+
     public function oc_detalle() {
         return $this->hasMany(OcDetalle::class, 'ordenes_compras_id', 'id');
     }
@@ -91,6 +101,14 @@ class OrdenesCompra extends Model
 
     public function condiciones() {
         return $this->belongsTo(OcCondicion::class, 'oc_condiciones_id', 'id');
+    }
+
+    public function usuario_aprueba1() {
+        return $this->belongsTo(\App\User::class, 'aprobacion1', 'id');
+    }
+
+    public function usuario_aprueba2() {
+        return $this->belongsTo(\App\User::class, 'aprobacion2', 'id');
     }
 
 }

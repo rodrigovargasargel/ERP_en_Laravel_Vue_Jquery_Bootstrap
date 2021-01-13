@@ -46,7 +46,7 @@
 		@csrf
 		@method('PUT')
 		<div class="row">
-			<div class="col-xs-6 col-sm-3 col-md-3">
+			<div class="col-xs-6 col-sm-2 col-md-2">
 				<strong> Fecha solicitud:</strong>
 				<p> {{ $data->fecha_solicitud }} </p>
 			</div>
@@ -76,8 +76,7 @@
 				<strong> Estado:</strong>
 
 				@if ($data->estado_solicitud < OcSolicitud::STATUS_OC_PARCIAL)
-					@if ( @Auth::user()->nivel_oc == 2 ) 
-							&& ($data->usuarios_aprueba == @Auth::user()->id) )
+					@if (( @Auth::user()->nivel_oc == 2 ))
 						<select style="width:100%" name="estado_solicitud" class="form-control">
 							@foreach(\App\Models\OcSolicitud::availableStatus() as $key => $value )
 								@if ($key < OcSolicitud::STATUS_OC_PARCIAL)
@@ -121,10 +120,22 @@
                     @endforeach
                 </select>
 			</div>
-			<div class="col-xs-12 col-sm-7 col-md-7">
-				<strong> Observación:</strong>
-				<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') != null ? old('observaciones') : $data->observaciones }}">
-			</div>
+			@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_solicitud == OcSolicitud::STATUS_CREADA))
+				<div class="col-xs-12 col-sm-7 col-md-7">
+					<strong> Observación:</strong>
+					<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') != null ? old('observaciones') : $data->observaciones }}">
+				</div>
+			@else
+				<div class="col-xs-12 col-sm-7 col-md-7">
+					<strong> Observación Solicitud:</strong>
+					<p> {{ @$data->observaciones }} </p>
+				</div>
+				<div class="col-xs-12 col-sm-12 col-md-12">
+					<strong> * Observación / Comentario:</strong>
+					<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') }}">
+				</div>
+
+			@endif
 		</div>
 
 		<hr>

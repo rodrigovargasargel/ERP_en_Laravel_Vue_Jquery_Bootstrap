@@ -56,27 +56,38 @@
 			</div>
 			<div class="col-xs-12 col-sm-4 col-md-4">
 				<strong> * Proveedor:</strong>
-				<select name="proveedor" class="form-control proveedor">
-	                @foreach($proveedores as $fila )
-	                    <option value="{{$fila->id}}" 
-	                    	@if (collect(old('proveedor'))->contains($fila->id))
-	                    		selected
-	                    	@else
-	                    		{{ @$data->mantenedor_proveedores_id == $fila->id ? 'selected' : '' }} 
-	                    	@endif
-	                    > 
-	                    	{{ @$fila->rut }}-{{ @$fila->dv }} | {{@$fila->nombre}}
-	                    </option>
-	                @endforeach
-	            </select>
+				@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc <= OrdenesCompra::STATUS_RECHAZO1))
+					<select name="proveedor" class="form-control proveedor">
+		                @foreach($proveedores as $fila )
+		                    <option value="{{$fila->id}}" 
+		                    	@if (collect(old('proveedor'))->contains($fila->id))
+		                    		selected
+		                    	@else
+		                    		{{ @$data->mantenedor_proveedores_id == $fila->id ? 'selected' : '' }} 
+		                    	@endif
+		                    > 
+		                    	{{ @$fila->rut }}-{{ @$fila->dv }} | {{@$fila->nombre}}
+		                    </option>
+		                @endforeach
+		            </select>
+		        @else
+		        <p>
+		        	{{ @$data->proveedores->rut }}-{{ @$data->proveedores->dv }} | {{@$data->proveedores->nombre}}
+		        </p>
+		        @endif
 			</div>
 			<div class="col-xs-6 col-sm-2 col-md-2">
 				<strong> Condiciones de compra:</strong>
-				<select style="width:100%" name="condiciones" class="form-control condiciones">
-	                @foreach($condiciones as $fila)
-	                    <option value="{{$fila->id}}" {{ @$data->oc_condiciones_id == $fila->id ? 'selected' : '' }}> {{ @$fila->nombre }}</option>
-	                @endforeach
-	            </select>
+					@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc <= OrdenesCompra::STATUS_RECHAZO1))
+						<select style="width:100%" name="condiciones" class="form-control condiciones">
+			                @foreach($condiciones as $fila)
+			                    <option value="{{$fila->id}}" {{ @$data->oc_condiciones_id == $fila->id ? 'selected' : '' }}> {{ @$fila->nombre }}</option>
+			                @endforeach
+			            </select>
+			        @else
+			        	{{@$data->condiciones->nombre}}
+			        @endif
+
 			</div>
 			<div class="col-xs-6 col-sm-2 col-md-2">
 				<strong> Estado:</strong>
@@ -122,10 +133,22 @@
 				@endif
 			</div>
 			
-			<div class="col-xs-12 col-sm-12 col-md-12">
-				<strong> Observación:</strong>
-				<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') != null ? old('observaciones') : $data->observaciones }}">
-			</div>
+			@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc == OrdenesCompra::STATUS_CREADA))
+				<div class="col-xs-12 col-sm-12 col-md-12">
+					<strong> Observación:</strong>
+					<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') != null ? old('observaciones') : $data->observaciones }}">
+				</div>
+			@else
+				<div class="col-xs-12 col-sm-6 col-md-6">
+					<strong> Observación Orden de Compra:</strong>
+					<p> {{ @$data->observaciones }} </p>
+				</div>
+				<div class="col-xs-12 col-sm-6 col-md-6">
+					<strong> * Observación / Comentario:</strong>
+					<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') }}">
+				</div>
+
+			@endif
 		</div>
 
 		<hr>
