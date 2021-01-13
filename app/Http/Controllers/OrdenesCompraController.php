@@ -91,7 +91,7 @@ class OrdenesCompraController extends Controller
         $estado = 1;
         $aprobador = null;
         $fecha_a = null;
-        if ((Auth::user()->nivel_oc == 3){
+        if (Auth::user()->nivel_oc == 3){
             $estado = OrdenesCompra::STATUS_APROBADA1;
         }
 
