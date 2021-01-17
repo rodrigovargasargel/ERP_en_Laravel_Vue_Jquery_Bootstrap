@@ -220,7 +220,11 @@ class OrdenesCompraController extends Controller
             ///****  GRABO LOS PRODUCTOS
             if ((( !is_null($request->equipo[$i]) && (trim($request->equipo[$i] ) != "") ) ||
                 ( !is_null($request->producto[$i]) && (trim($request->producto[$i] ) != ""))) &&
-                  !is_null($request->cantidad[$i]) && (trim($request->cantidad[$i] ) != "")) {
+                  !is_null($request->cantidad[$i]) && (trim($request->cantidad[$i] ) != "") &&
+                  !is_null($request->precio_unit[$i]) && (trim($request->precio_unit[$i] ) != "") &&
+                  !is_null($request->total[$i]) && (trim($request->total[$i] ) != "") &&
+                  is_numeric($request->cantidad[$i]) && is_numeric($request->total[$i]) &&
+                  is_numeric($request->precio_unit[$i]) ) {
                 if ( isset($request->detalle[$i]) ) {
                     $eq = OcDetalle::find($request->detalle[$i])
                         ->update([     'productos_id' => $request->equipo[$i],
@@ -275,7 +279,7 @@ class OrdenesCompraController extends Controller
                         return @date("Y-m-d H:i", @strtotime($t->created_at));
                 })->editColumn('usuarios_id', function ($t) {
                     if ($t->usuarios_id != 0) {
-                        return @$t->usuario->nombre;
+                        return @$t->usuario->nombre . " (" . @$t->usuario->area->nombre . ")";
                     } else {
                         return 'Sistema';
                     }
@@ -366,6 +370,10 @@ class OrdenesCompraController extends Controller
         }
         if ( isset($request->estado_oc) && ( $oc->estado_oc != $request->estado_oc )) {
             $oc->estado_oc = $request->estado_oc; $token = true;
+            if (($request->estado_oc == OrdenesCompra::STATUS_APROBADA2)  && (Auth::user()->nivel_oc == 3)) {
+                $modificaciones .=  ". Finanzas realiza autorización excepcional de Gerencia." ;
+            }
+
             $modificaciones .= " nuevo estado = ".OrdenesCompra::getStatusText($request->estado_oc);
             if ((($request->estado_oc == OrdenesCompra::STATUS_RECHAZO1) || ($request->estado_oc == OrdenesCompra::STATUS_APROBADA1)) && (Auth::user()->nivel_oc == 3)) {
                 $oc->aprobacion1 = @Auth::user()->id;

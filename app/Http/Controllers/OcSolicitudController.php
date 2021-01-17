@@ -185,7 +185,7 @@ class OcSolicitudController extends Controller
                         return @date("Y-m-d H:i", @strtotime($t->created_at));
                 })->editColumn('usuarios_id', function ($t) {
                     if ($t->usuarios_id != 0) {
-                        return @$t->usuario->nombre;
+                        return @$t->usuario->nombre . " (" . @$t->usuario->area->nombre . ")";
                     } else {
                         return 'Sistema';
                     }

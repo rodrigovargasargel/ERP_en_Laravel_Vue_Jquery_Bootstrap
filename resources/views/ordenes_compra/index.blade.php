@@ -1,6 +1,8 @@
+<?php use \App\Models\OrdenesCompra;  ?>
 @extends('layouts.app')
 @section('title', 'Listado de Ordenes de Compra')
 @section('content')
+
 <link href="{{ asset('css/plugins/carousel/owl.carousel.css') }}" rel="stylesheet">
 <link href="{{ asset('css/plugins/carousel/owl.theme.css') }}" rel="stylesheet">
 <link href="{{ asset('css/plugins/carousel/magnific-popup.css') }}" rel="stylesheet" media="screen">
@@ -75,8 +77,10 @@
         <tbody>
 		@foreach ($data as $row)
     		<tr>
-    			<td> {{ @$row->id }} 
-                    <a class="fa fa-eye" href="{{ route('ocs.show', $row->id) }}" target=”_blank” title="VER"></a>
+    			<td> {{ @$row->id }}
+                    @if ($row->estado_oc  >= OrdenesCompra::STATUS_APROBADA2)
+                        <a class="fa fa-eye" href="{{ route('ocs.show', $row->id) }}" target=”_blank” title="VER"></a>
+                    @endif
                 </td>
     			<td> {{ date('d-m-Y H:i', strtotime(@$row->fecha_oc)) }} </td>
     			<td> {{ @$row->usuario_creador->nombre }} </td>
@@ -92,7 +96,7 @@
     			<td>                    
     				{{@$row->getCantComments($row->id)}}<a class="btn-sm fa fa-comments" attr="{{ $row->id }}" crea="{{ @$row->usuario_creador->nombre  }}" fecha="{{ @$row->fecha_solicitud }}" est="{{ $row->statusName() }}" title="COMENTARIOS"></a>
 
-    				@if ($row->estado_oc  < 8)
+    				@if ($row->estado_oc  <= OrdenesCompra::STATUS_APROBADA2)
                         <a class="btn-sm fa fa-edit" href="{{ route('ocs.edit', $row->id) }}" title="EDITAR"></a>
     				@endif
 
@@ -200,9 +204,9 @@
 	        "ajax": url,
 	        "columns": [
 	                    { data: 'created_at', name: 'created_at', width: '15% !important' },
-	                    { data: 'usuarios_id', name: 'usuarios_id', width: '15% !important'},
+	                    { data: 'usuarios_id', name: 'usuarios_id', width: '20% !important'},
                         { data: 'tipo', name: 'tipo', width: '10% !important'},
-	                    { data: 'comentario', name: 'comentario', width: '60% !important'},
+	                    { data: 'comentario', name: 'comentario', width: '55% !important'},
 	                 ],
 	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 	    });

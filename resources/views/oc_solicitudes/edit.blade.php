@@ -142,7 +142,7 @@
 
 		@csrf
 		<div class="row">
-			<div class="col-xs-12 col-sm-12 col-md-10 bordecitoh">
+			<div class="col-xs-12 col-sm-12 col-md-12 bordecitoh">
 				<p> <span class="col-xs-8 col-sm-8 col-md-9"><b> Listado de equipos / materiales : </b> </span><span class="col-xs-4 col-sm-3 col-md-3"><b> Cantidad </b> </span> </p>
 				<hr>
 				@php ( $filas_visibles = $detalle->count() )
@@ -152,7 +152,7 @@
 						<div class="row show" id="filita_{{ $x }}">
 							<div class="col-xs-12 col-sm-4 col-md-5">
 								<div class="form-group sin-bottom">
-									<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
+									<select style="width:100%" name="equipo[{{ $x }}]" id="equipo_{{ $x }}" class="form-control equipo">
 				                        <option value=""> -- Escriba y/o seleccione producto -- </option>
 				                        @foreach($equipos as $fila )
 				                            <option value="{{$fila->id}}" {{ ($value->productos_id == $fila->id) ? 'selected' : '' }}> {{ @$fila->descripcion. " " . @$fila->marca->nombre . " " . @$fila->modelo->nombre }} </option>
@@ -174,7 +174,14 @@
 							<div class="col-xs-6 col-sm-2 col-md-1">
 							@if ( ( $x + 1 ) >= $filas_visibles )
 								<div class="btn btn-success btn-sm mas2" id="mas_{{$x}}" fila="{{$x}}">
-									+
+									<b>+</b>
+								</div>
+								<div class="btn btn-danger btn-sm menos" id="menos_{{$x}}" fila="{{$x}}">
+									<b>-</b>
+								</div>
+							@else
+								<div class="btn btn-danger btn-sm menos" id="menos_{{$x}}" fila="{{$x}}">
+									<b>-</b>
 								</div>
 							@endif
 							</div>
@@ -321,6 +328,14 @@
 	    			campo3.classList.remove("show");
 		    		campo3.classList.add("hidden");
 	    		}
+	    	});
+
+	    	$('.menos').click(function(e){
+	    		let fila = $(e.target).attr('fila');
+	    		$("#cantidad_"+fila).val("");
+	    		$("#producto_"+fila).val("");
+	    		$('#equipo_'+fila+' option[value=""]').attr("selected", true);
+	    		$('#equipo_'+fila).trigger('change.select2');
 	    	});
 
 

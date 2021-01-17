@@ -78,10 +78,18 @@
 			</div>
 			<div class="col-xs-6 col-sm-2 col-md-2">
 				<strong> Condiciones de compra:</strong>
-					@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc <= OrdenesCompra::STATUS_RECHAZO1))
+					@if ((($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc <= OrdenesCompra::STATUS_RECHAZO1) ) || ((@Auth::user()->nivel_oc == 3) && ($data->estado_oc <= OrdenesCompra::STATUS_APROBADA2)) )
 						<select style="width:100%" name="condiciones" class="form-control condiciones">
 			                @foreach($condiciones as $fila)
-			                    <option value="{{$fila->id}}" {{ @$data->oc_condiciones_id == $fila->id ? 'selected' : '' }}> {{ @$fila->nombre }}</option>
+			                    <option value="{{$fila->id}}"
+			                    	@if (collect(old('condiciones'))->contains($fila->id))
+			                    		selected
+			                    	@else
+			                    		{{ $data->oc_condiciones_id == $fila->id ? 'selected' : '' }}
+			                    	@endif
+			                    > 
+			                    	{{ @$fila->nombre }}
+			                    </option>
 			                @endforeach
 			            </select>
 			        @else
@@ -99,9 +107,29 @@
 						<select style="width:100%" name="estado_oc" class="form-control">
 							@foreach(OrdenesCompra::availableStatus() as $key => $value )
 								@if (($key >= OrdenesCompra::STATUS_CREADA) && ($key <= OrdenesCompra::STATUS_APROBADA1))
-		                        	<option value="{{$key}}" {{ ($data->estado_oc == $key) ? 'selected' : '' }}> {{ $value }} </option>
+		                        	<option value="{{$key}}"
+		                        		@if (collect(old('estado_oc'))->contains($key))
+				                    		selected
+				                    	@else
+				                    		{{ $data->estado_oc == $key ? 'selected' : '' }}
+				                    	@endif
+		                        	}}
+		                        	> 
+		                        		{{ $value }} 
+		                        	</option>
 		                        @endif
 		                    @endforeach
+		                    @if (( $data->estado_oc == OrdenesCompra::STATUS_APROBADA1 ) || ( $data->aprobacion2 == @Auth::user()->id ))
+		                    	<option value="{{OrdenesCompra::STATUS_APROBADA2}}"
+		                    		@if (collect(old('estado_oc'))->contains(OrdenesCompra::STATUS_APROBADA2))
+			                    		selected
+			                    	@else
+			                    		{{ $data->estado_oc == OrdenesCompra::STATUS_APROBADA2 ? 'selected' : '' }}
+			                    	@endif
+		                    	> 
+		                    		Aprobación Gerencia pp 
+		                    	</option>
+		                    @endif
 		                </select>
 		            @elseif ( (@Auth::user()->nivel_oc == 4) 
 						&& ($data->estado_oc >= OrdenesCompra::STATUS_APROBADA1) 
@@ -109,7 +137,16 @@
 						<select style="width:100%" name="estado_oc" class="form-control">
 							@foreach(OrdenesCompra::availableStatus() as $key => $value )
 								@if (($key >= OrdenesCompra::STATUS_APROBADA1) && ($key <= OrdenesCompra::STATUS_APROBADA2))
-		                        	<option value="{{$key}}" {{ ($data->estado_oc == $key) ? 'selected' : '' }}> {{ $value }} </option>
+		                        	<option value="{{$key}}"
+		                        		@if (collect(old('estado_oc'))->contains($key))
+				                    		selected
+				                    	@else
+				                    		{{ $data->estado_oc == $key ? 'selected' : '' }}
+				                    	@endif
+		                        	}}
+		                        	> 
+		                        		{{ $value }} 
+		                        	</option>
 		                        @endif
 		                    @endforeach
 		                </select>
@@ -118,13 +155,40 @@
 							<select style="width:100%" name="estado_oc" class="form-control">
 								@foreach(OrdenesCompra::availableStatus() as $key => $value )
 									@if ($key < OrdenesCompra::STATUS_APROBADA1)
-			                        	<option value="{{$key}}" {{ ($data->estado_oc == $key) ? 'selected' : '' }}> {{ $value }} </option>
+			                        	<option value="{{$key}}"
+		                        		@if (collect(old('estado_oc'))->contains($key))
+				                    		selected
+				                    	@else
+				                    		{{ $data->estado_oc == $key ? 'selected' : '' }}
+				                    	@endif
+		                        	}}
+		                        	> 
+		                        		{{ $value }} 
+		                        	</option>
 			                        @endif
 			                    @endforeach
 		                    </select>
 						@else
 							<p> {{ @$data->statusName() }} </p>
 						@endif
+					@elseif ( (@Auth::user()->nivel_oc == 4) 
+						&& ($data->estado_oc == OrdenesCompra::STATUS_CREADA) )
+						<select style="width:100%" name="estado_oc" class="form-control">
+							@foreach(OrdenesCompra::availableStatus() as $key => $value )
+								@if ($key <= OrdenesCompra::STATUS_CREADA)
+		                        	<option value="{{$key}}"
+		                        		@if (collect(old('estado_oc'))->contains($key))
+				                    		selected
+				                    	@else
+				                    		{{ $data->estado_oc == $key ? 'selected' : '' }}
+				                    	@endif
+		                        	}}
+		                        	> 
+		                        		{{ $value }} 
+		                        	</option>
+		                        @endif
+		                    @endforeach
+		                </select>
 					@else
 						<p> {{ @$data->statusName() }} </p>
 					@endif
@@ -161,9 +225,9 @@
 						<span class="col-xs-6 col-sm-6 col-md-3"><b> Equipos / materiales: </b> </span>
 						<span class="col-xs-6 col-sm-6 col-md-3"><b> Detalle: </b> </span> 
 						<span class="col-xs-4 col-sm-2 col-md-1"><b> Cantidad </b> </span>
-						<span class="col-xs-4 col-sm-3 col-md-1"><b> $ Unit </b> </span>
+						<span class="col-xs-4 col-sm-3 col-md-1"><b> $ Neto </b> </span>
 						<span class="col-xs-4 col-sm-2 col-md-1"><b> $ Descto </b> </span>
-						<span class="col-xs-4 col-sm-3 col-md-2"><b> Total </b> </span>
+						<span class="col-xs-4 col-sm-3 col-md-2"><b> Total Neto</b> </span>
 						<span class="col-xs-4 col-sm-1 col-md-1"> &nbsp;</span>
 					</p>
 				</div>
@@ -176,7 +240,7 @@
 					<div class="row show" id="filita_{{ $x }}">
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
-								<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
+								<select style="width:100%" id="equipo_{{ $x }}" name="equipo[{{ $x }}]" class="form-control equipo">
 			                        <option value=""> -- Escriba y/o seleccione equipo -- </option>
 			                        @foreach($equipos as $fila )
 			                            <option value="{{$fila->id}}" {{ ($value->productos_id == $fila->id) ? 'selected' : '' }}> {{ @$fila->descripcion. " " . @$fila->marca->nombre . " " . @$fila->modelo->nombre }} </option>
@@ -213,7 +277,14 @@
 						<div class="col-xs-4 col-sm-1 col-md-1">
 						@if ( ( $x + 1 ) >= $filas_visibles )
 							<div class="btn btn-success btn-sm mas2" id="mas_{{$x}}" fila="{{$x}}">
-								+
+								<b>+</b>
+							</div>
+							<div class="btn btn-danger btn-sm menos" id="menos_{{$x}}" fila="{{$x}}">
+								<b>-</b>
+							</div>
+						@else
+							<div class="btn btn-danger btn-sm menos" id="menos_{{$x}}" fila="{{$x}}">
+								<b>-</b>
 							</div>
 						@endif
 						</div>
@@ -405,6 +476,17 @@
 	    			campo3.classList.remove("show");
 		    		campo3.classList.add("hidden");
 	    		}
+	    	});
+
+	    	$('.menos').click(function(e){
+	    		let fila = $(e.target).attr('fila');
+	    		$("#cantidad_"+fila).val("");
+	    		$("#precio_unit_"+fila).val("");
+	    		$("#desc_valor_"+fila).val("");
+	    		$("#total_"+fila).val("");
+	    		$("#producto_"+fila).val("");
+	    		$('#equipo_'+fila+' option[value=""]').attr("selected", true);
+	    		$('#equipo_'+fila).trigger('change.select2');
 	    	});
 
 
