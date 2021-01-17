@@ -84,6 +84,11 @@ class Contacto_Factibilidad extends Model
         return $this->hasOne(Servicio::class, 'id', 'contacto_factibilidades_id');
     }
 
+    public function archivos_cotizaciones()
+    {
+        return $this->hasMany(ArchivoCotizacion::class, 'contacto_factibilidades_id', 'id');
+    }
+
     public function getRutCompletoAttribute(){
         $valor = "";
         if($this->rut && $this->dv){

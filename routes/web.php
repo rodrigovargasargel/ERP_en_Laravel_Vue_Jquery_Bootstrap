@@ -62,6 +62,7 @@ Route::group(['middleware' => ['auth']], function () {
         
         Route::get('contacto_factibilidad/{desde}/{hasta}','Contacto_FactibilidadController@cargar_factibilidades');
 
+        Route::post('upload','ArchivoCotizacionController@upload');
         /**============================ TICKETS =================================== */
         Route::resource('tickets','TicketController');
         Route::resource('ticket_estado','TicketEstadoController');

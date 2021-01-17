@@ -10,10 +10,15 @@
                       <div class="col-6">
                           <div class="md-title">Factibilidades</div>
                       </div>
-                      <div class="col-6">
+                      <div class="col-1">
                           <md-button class="md-icon-button md-raised md-primary" @click="abrirModalFactibilidad()">
                             <md-icon>add</md-icon>
                         </md-button>
+                      </div>
+                      <div class="col-1">
+                          <md-button class="md-icon-button md-raised md-primary m-5" @click="agregarPagina()">
+                                <md-icon>read_more</md-icon>
+                            </md-button>
                       </div>
                   </div>
                 
@@ -164,6 +169,10 @@
                                     <md-button v-if="cabecera.tipo == 'eliminar'" @click="eliminar(item)" class="md-icon-button">
                                         <md-icon class="iconorojo">delete</md-icon>
                                     </md-button>
+
+                                    <md-button v-if="cabecera.tipo == 'upload'" @click="subir_archivos(item)" class="md-icon-button">
+                                        <md-icon class="primary">upload</md-icon>
+                                    </md-button>
                                 </span>
 
                             </span>
@@ -196,7 +205,12 @@
                                     <md-button v-if="cabecera.tipo == 'ver'" @click="ver(item)" class="md-icon-button md-primary">
                                         <md-icon>visibility</md-icon>
                                     </md-button>
+
+                                    
+
                                 </span>
+
+                                
                                 
 
                             </span>
@@ -255,6 +269,33 @@
         <modal-comentario @actualizar_item="actualizar_item($event)"></modal-comentario>
 
         <modal-factibilidad @actualizar_lista="cargarFactibilidades()"></modal-factibilidad>
+
+        
+        <!-- Modal upload -->
+        <div class="modal fade" id="modal_upload" tabindex="-1" role="dialog" aria-labelledby="titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="titulo">Subir Archivos</h4>
+                <!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+                </button> -->
+            </div>
+            <div class="modal-body">
+                <label><input type="checkbox" id="check_correo" value=""> Enviar correo</label><br>
+               <input type="file" multiple class="custom-file-input" :id="`input_archivos`" 
+                                    :ref="`archivos`">
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-blue" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary" @click="handleFileObject()">Subir</button>
+            </div>
+            </div>
+        </div>
+        </div>
+
+
     </div>
 </template>
 <script>
@@ -316,6 +357,7 @@ export default {
             {titulo: 'Editar',tipo:'editar',ancho:'chico',visible:true,ocultable:false},
             {titulo:'Guardar',tipo:'guardar',ancho:'chico',visible:true,ocultable:false},
             {titulo:'Eliminar',tipo:'eliminar',ancho:'chico',visible:true,ocultable:false},
+            {titulo: 'Subir Archivo',tipo:'upload',ancho:'chico',visible:true,ocultable:false}
             // {titulo:'Ver',tipo:'ver',ancho:'chico'}
         ],
         factibilidades:[],
@@ -331,7 +373,9 @@ export default {
         progreso_1:true,
         progreso_2:false,
         fechas_excel:'',
-        mensaje:''
+        mensaje:'',
+        pagina:1,
+        factibilidad_actual:null
     }),
     mounted(){
         this.cargarTipoClientes();
@@ -349,6 +393,10 @@ export default {
         searchOnTable () {
             this.searched = buscar(this.factibilidades, this.search)
             console.log('searched',this.searched);
+        },
+        subir_archivos(item){
+            this.factibilidad_actual = item;
+            $('#modal_upload').modal('show');
         },
         async cargarTipoClientes(){
             await this.axios.get('/tipo_clientes').then((res)=>{
@@ -441,12 +489,18 @@ export default {
                 this.progreso_1 = false;
             })
         }, */
+        agregarPagina(){
+            this.pagina++;
+            this.cargarFactibilidades();
+        },
         async cargarFactibilidades(){
             let hasta = this.moment().format('YYYY-MM-DD');
             let desde = this.moment(hasta).subtract(30, 'days').format('YYYY-MM-DD');
+            //let url = `/contacto_factibilidad/${desde}/${hasta}`;
+            let url = `/contacto_factibilidad?page=${this.pagina}`;
             console.log(desde,hasta);
-            await this.axios.get(`/contacto_factibilidad/${desde}/${hasta}`).then(async(res)=>{
-                this.factibilidades = res.data.data;
+            await this.axios.get(url).then(async(res)=>{
+                this.factibilidades = this.factibilidades.concat(res.data.data.data);
                 console.log('factibilidades',res.data.data);
                 //formula a usar para los select
                 // this.factibilidades[0]['email'] = 1;
@@ -627,6 +681,34 @@ export default {
         cerrarAlert(){
             $('.close').alert();
             this.mensaje = '';
+        },
+
+        handleFileObject(){
+
+            let input = document.getElementById(`input_archivos`).files;
+            let archivos = []
+            
+
+            let formData = new FormData();
+            input.forEach(archivo => {
+                //archivos.push(archivo);
+                formData.append('archivos[]', archivo)
+
+            });
+            formData.append('contacto_factibilidad_id',this.factibilidad_actual.id);
+            formData.append('enviar_correo',$('#check_correo').is(":checked"));
+            axios.post('/upload', formData, {
+                headers: {
+                'Content-Type': "multipart/form-data; charset=utf-8; boundary=" + Math.random().toString().substr(2)
+                }
+            }
+            ).then(response => {
+                this.cargarFactibilidades()
+            }).catch(err => {
+                console.log('no se subio el archivo')
+            });
+
+            console.log(archivo);
         }
     },
     computed: {
