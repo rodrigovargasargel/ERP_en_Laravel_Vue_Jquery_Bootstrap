@@ -624,7 +624,7 @@ class TicketOtController extends Controller
                         return @date("Y-m-d H:i", @strtotime($t->fecha));
                 })->editColumn('usuarios_id', function ($t) {
                     if ($t->usuarios_id != 'Sistema') {
-                        return @$t->usuario->nombre;
+                        return @$t->usuario->nombre. " (" . @$t->usuario->area->nombre . ")";
                     } else {
                         return 'Sistema';
                     }
