@@ -1,3 +1,4 @@
+<?php use \App\Models\OcSolicitud;  ?>
 @extends('layouts.app')
 @section('title', 'Listado de Solicitudes')
 @section('content')
@@ -53,7 +54,7 @@
 	@include('oc_solicitudes.modales.comentarios')
 	@include('ticket_ot.modal_cierre_ot')
 
-    @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
+    @if ((@Auth::user()->tipo_usuario == 1) || (@Auth::user()->tipo_usuario == 0))
         @include('ticket_ot.modal_cerrar_ot')
     @endif
 
@@ -88,11 +89,11 @@
     			<td>
                     {{@$row->getCantComments($row->id)}}<a class="btn-sm fa fa-comments" attr="{{ $row->id }}" crea="{{ @$row->usuario_creador->nombre  }}" fecha="{{ @$row->fecha_solicitud }}" est="{{ $row->statusName() }}" title="COMENTARIOS"></a>
 
-    				@if ($row->estado_solicitud  < 6)
+    				@if ($row->estado_solicitud  < OcSolicitud::STATUS_OC_PARCIAL)
                         <a class="btn-sm fa fa-edit" href="{{ route('solicitudes.edit', $row->id) }}" title="EDITAR"></a>
     				@endif
 
-                    @if ($row->estado_solicitud == 5)
+                    @if (($row->estado_solicitud == OcSolicitud::STATUS_APROBADA) && (@Auth::user()->nivel_oc > 1))
                         <a class="btn-sm fa fa-cog cierre{{ $row->id }}" href="{{ route('ocs.solicitud', $row->id) }}" title="GENERAR OC"></a>
                     @endif
 
@@ -200,9 +201,9 @@
 	        "ajax": url,
 	        "columns": [
 	                    { data: 'created_at', name: 'created_at', width: '15% !important' },
-	                    { data: 'usuarios_id', name: 'usuarios_id', width: '15% !important'},
+	                    { data: 'usuarios_id', name: 'usuarios_id', width: '20% !important'},
                         { data: 'tipo', name: 'tipo', width: '10% !important'},
-	                    { data: 'comentario', name: 'comentario', width: '60% !important'},
+	                    { data: 'comentario', name: 'comentario', width: '55% !important'},
 	                 ],
 	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 	    });

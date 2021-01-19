@@ -87,9 +87,9 @@
 						<span class="col-xs-6 col-sm-6 col-md-3"><b> Equipos / materiales: </b> </span>
 						<span class="col-xs-6 col-sm-6 col-md-3"><b> Detalle: </b> </span> 
 						<span class="col-xs-4 col-sm-2 col-md-1"><b> Cantidad </b> </span>
-						<span class="col-xs-4 col-sm-3 col-md-1"><b> $ Unit </b> </span>
+						<span class="col-xs-4 col-sm-3 col-md-1"><b> $ Neto </b> </span>
 						<span class="col-xs-4 col-sm-2 col-md-1"><b> $ Descto </b> </span>
-						<span class="col-xs-4 col-sm-3 col-md-2"><b> Total </b> </span>
+						<span class="col-xs-4 col-sm-3 col-md-2"><b> Total Neto</b> </span>
 						<span class="col-xs-4 col-sm-1 col-md-1"> &nbsp;</span>
 					</p>
 				</div>
