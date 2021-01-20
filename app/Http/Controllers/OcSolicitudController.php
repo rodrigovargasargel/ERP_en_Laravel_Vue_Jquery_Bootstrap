@@ -78,8 +78,8 @@ class OcSolicitudController extends Controller
         for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
             if ((( !is_null($request->equipo[$i]) && (trim($request->equipo[$i] ) != "")) || 
                ( !is_null($request->producto[$i]) && (trim($request->producto[$i] ) != "")) ) &&
-                  (!is_null($request->cantidad[$i]) && (trim($request->cantidad[$i] ) != "")) ) {
-                 $token = true;
+               ( !is_null($request->cantidad[$i]) && (trim($request->cantidad[$i] ) != "")) ) {
+                $token = true;
             }
         }              ///****  SI NO HAY PRODUCTOS DEVUELVO ERRORES
         if (!$token) request()->validate(['productos' => 'required']);
@@ -116,23 +116,28 @@ class OcSolicitudController extends Controller
 
         $msge_email = 'Solicitud registrada correctamente.';
         
-        /*if (isset($request->aprobador) && $this->enviar_email){
+        if (isset($request->aprobador) && $this->enviar_email && ($detalle > 0 )){
             $cc_user = User::select('email')->where('id', Auth::user()->id)->first();
-            $cc = 'rvargas@teledata.cl';  // dejar email de envío si no hay email del que está logueado
+            $cc = 'informatico.alvarado@gmail.com';  // dejar email de envío si no hay email del que está logueado
             if (isset($cc_user->email)) $cc = $cc_user->email;
 
-            $usuarios = User::select('email')->where('id', $ticket->tecnico_id)->get();
-            Mail::to($usuarios)
-            ->cc($cc)
-
-            ->send(new EmailAsignaTicket($ticket, 2));
-            if (Mail::failures()) {
-                $msge_email = " OT registrada correctamente, pero hubo error al enviar emails a persona asignada en OT... ";
+            $soli = OcSolicitud::find($new_soli->id);
+            $usuarios = User::select('email')->where('id', $request->aprobador)->get();
+            if ( $usuarios->count() > 0 ) {
+                Mail::to($usuarios)
+                ->cc($cc)
+                ->send(new EmailAsignaSolicitud($soli, $estado));
+                if (Mail::failures()) {
+                    $msge_email = " Solicitud registrada correctamente, pero hubo error al enviar emails a aprobador(a)... ";
+                } else {
+                    $emilio = $usuarios->first();
+                    $msge_email = 'Solicitud registrada correctamente. E-mail enviado a '.$emilio->email;
+                }
             } else {
-                $emilio = $usuarios->first();
-                $msge_email = 'OT registrada correctamente. E-mail enviado a '.$emilio->email;
+                $msge_email = 'Solicitud registrada correctamente. No se encontró correo de aprobador para envío de E-mail... ';
             }
-        }*/
+            
+        }
 
         return redirect()->route('solicitudes.index')->with('success', $msge_email);
     }
@@ -264,14 +269,14 @@ class OcSolicitudController extends Controller
         }
 
         //reviso si hay cambios en solicitud
-        $token = false; $modificaciones = "";
+        $token = false; $modificaciones = ""; $cambio_estado = false;
         if (isset($request->proveedor) && ($solicitude->mantenedor_proveedores_id != $request->proveedor )) {
             $solicitude->mantenedor_proveedores_id = $request->proveedor; $token = true;
             $proveedor = mantenedor_proveedor::select('nombre')->where('id', $request->proveedor)->first();
             $modificaciones .= " nuevo proveedor ".@$proveedor->nombre;
         }
         if (isset($request->estado_solicitud) && ($solicitude->estado_solicitud != $request->estado_solicitud) ) {
-            $solicitude->estado_solicitud = $request->estado_solicitud; $token = true;
+            $solicitude->estado_solicitud = $request->estado_solicitud; $token = true; $cambio_estado = true;
             $modificaciones .= " nuevo estado = ".OcSolicitud::getStatusText($request->estado_solicitud);
         }
         if (isset($request->aprobador) && ($solicitude->usuarios_aprueba != $request->aprobador )) {
@@ -286,8 +291,9 @@ class OcSolicitudController extends Controller
             $modificaciones .= " nueva observacion";
         }
         if ($token) $solicitude->save();
-
-        if (($solicitude->usuarios_crea == Auth::user()->id) && ($solicitude->estado_solicitud < OcSolicitud::STATUS_APROBADA)){
+        
+        $detalle = 0 ;
+        if (($solicitude->usuarios_crea == Auth::user()->id) && ($solicitude->estado_solicitud < OcSolicitud::STATUS_APROBADA) && (isset($request->equipo[0])) ){
             $detalle = $this->grabarDetalle($request, $solicitude);
         }
 
@@ -300,8 +306,33 @@ class OcSolicitudController extends Controller
                                     'ip_origen' => @$_SERVER['REMOTE_ADDR']
                                 ]);
         }
+        
+        $soli = OcSolicitud::find($solicitude->id);
 
-        return redirect()->route('solicitudes.index')->with('success','Solicitud actualizada correctamente.');
+        $msge_email = 'Solicitud actualizada correctamente.';
+
+        if ( $cambio_estado && $this->enviar_email && ($soli->oc_solicitud_detalle->count() > 0 )){
+            $cc_user = User::select('email')->where('id', $soli->usuarios_crea)->first();
+            $cc = 'informatico.alvarado@gmail.com';  // dejar email de envío si no hay email del que está logueado
+            if (isset($cc_user->email)) $cc = $cc_user->email;
+
+            $usuarios = User::select('email')->where('id', $soli->usuarios_aprueba)->get();
+            if ( $usuarios->count() > 0 ) {
+                Mail::to($usuarios)
+                ->cc($cc)
+                ->send(new EmailAsignaSolicitud($soli, $soli->estado_solicitud));
+                if (Mail::failures()) {
+                    $msge_email = " Solicitud registrada correctamente, pero hubo error al enviar emails a aprobador(a)... ";
+                } else {
+                    $emilio = $usuarios->first();
+                    $msge_email = 'Solicitud registrada correctamente. E-mail enviado a '.$emilio->email;
+                }
+            } else {
+                $msge_email = 'Solicitud registrada correctamente. No se encontró correo de aprobador para envío de E-mail... ';
+            }            
+        }
+
+        return redirect()->route('solicitudes.index')->with('success', $msge_email ) ;
     }
 
     /**
