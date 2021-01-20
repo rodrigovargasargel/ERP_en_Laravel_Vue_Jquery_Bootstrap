@@ -46,6 +46,9 @@ class ArchivoCotizacionController extends Controller
                 //dd($nombre);
             }
 
+            $actualizado = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','comentario_factibilidad','preventa_factibilidad','estado_contrato','estado_2','archivos_cotizaciones'])->find($cf_id);
+
+
             if($enviar_correo == 1){
                 //Enviar Correo Cliente
                 $copia = [['email'=>'factibilidades@teledata.cl','name'=>'Teledata ERP']];
@@ -56,7 +59,8 @@ class ArchivoCotizacionController extends Controller
                 }else{
                     return response()->json([
                         'success' => true,
-                        'message' => 'Archivos Cargados Correctamente, pero el correo no pudo ser enviado'
+                        'message' => 'Archivos Cargados Correctamente, pero el correo no pudo ser enviado',
+                        'data' => $actualizado
                     ], 200);
                 }
                 //dd($correo);
@@ -64,7 +68,8 @@ class ArchivoCotizacionController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Archivos Cargados Correctamente'
+                'message' => 'Archivos Cargados Correctamente',
+                'data' => $actualizado
             ], 200);
 
         } catch (\Throwable $th) {

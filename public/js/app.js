@@ -3348,6 +3348,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 
 
@@ -3636,12 +3642,9 @@ var buscar = function buscar(items, term) {
         visible: true,
         ocultable: false
       }, {
-        titulo: 'Cod. Servicio',
-        tipo: 'codigo_servicio',
-        path: 'codigo_servicio',
-        input: 'texto',
-        key: 'codigo_servicio',
-        ancho: 'chico',
+        titulo: 'Archivos',
+        tipo: 'archivo',
+        ancho: 'mediano',
         visible: true,
         ocultable: false
       }, {
@@ -3685,7 +3688,8 @@ var buscar = function buscar(items, term) {
       fechas_excel: '',
       mensaje: '',
       pagina: 1,
-      factibilidad_actual: null
+      factibilidad_actual: null,
+      index: null
     };
   },
   mounted: function mounted() {
@@ -3705,9 +3709,13 @@ var buscar = function buscar(items, term) {
       this.searched = buscar(this.factibilidades, this.search);
       console.log('searched', this.searched);
     },
-    subir_archivos: function subir_archivos(item) {
+    subir_archivos: function subir_archivos(item, index) {
       this.factibilidad_actual = item;
+      this.index = index;
       $('#modal_upload').modal('show');
+    },
+    descargar: function descargar(ar) {
+      window.open("/storage/cotizaciones/".concat(ar.nombre), '_blank');
     },
     cargarTipoClientes: function cargarTipoClientes() {
       var _this = this;
@@ -3940,6 +3948,7 @@ var buscar = function buscar(items, term) {
           while (1) {
             switch (_context10.prev = _context10.next) {
               case 0:
+                //this.factibilidades = [];
                 hasta = _this9.moment().format('YYYY-MM-DD');
                 desde = _this9.moment(hasta).subtract(30, 'days').format('YYYY-MM-DD'); //let url = `/contacto_factibilidad/${desde}/${hasta}`;
 
@@ -4301,11 +4310,12 @@ var buscar = function buscar(items, term) {
           'Content-Type': "multipart/form-data; charset=utf-8; boundary=" + Math.random().toString().substr(2)
         }
       }).then(function (response) {
-        _this15.cargarFactibilidades();
+        Vue.set(_this15.searched, _this15.index, response.data.data);
+        $('#input_archivos').val('');
+        $('#modal_upload').modal('hide'); //this.cargarFactibilidades()
       })["catch"](function (err) {
         console.log('no se subio el archivo');
-      });
-      console.log(archivo);
+      }); //console.log(archivo);
     }
   },
   computed: {
@@ -80132,6 +80142,39 @@ var render = function() {
                               )
                             : _vm._e(),
                           _vm._v(" "),
+                          cabecera.tipo == "archivo"
+                            ? _c(
+                                "span",
+                                _vm._l(item.archivos_cotizaciones, function(
+                                  ar,
+                                  idx
+                                ) {
+                                  return _c(
+                                    "md-button",
+                                    {
+                                      key: idx,
+                                      staticClass: "md-icon-button",
+                                      attrs: { title: "Descargar" },
+                                      on: {
+                                        click: function($event) {
+                                          return _vm.descargar(ar)
+                                        }
+                                      }
+                                    },
+                                    [
+                                      _c(
+                                        "md-icon",
+                                        { staticClass: "iconoverde" },
+                                        [_vm._v("text_snippet")]
+                                      )
+                                    ],
+                                    1
+                                  )
+                                }),
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
                           !item.edicion
                             ? _c("span", [
                                 cabecera.tipo != "no_modificable"
@@ -80286,7 +80329,8 @@ var render = function() {
                                                 on: {
                                                   click: function($event) {
                                                     return _vm.subir_archivos(
-                                                      item
+                                                      item,
+                                                      index
                                                     )
                                                   }
                                                 }
@@ -131221,7 +131265,7 @@ __webpack_require__.r(__webpack_exports__);
 /*!***************************************************************************************!*\
   !*** ./resources/js/components/Tabla_Factibilidad.vue?vue&type=template&id=20da0186& ***!
   \***************************************************************************************/
-/*! no static exports found */
+/*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";

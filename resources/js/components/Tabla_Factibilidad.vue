@@ -149,6 +149,12 @@
                                     
                             </span>
 
+                            <span v-if="cabecera.tipo == 'archivo'">
+                                <md-button class="md-icon-button" title="Descargar" v-for="(ar,idx) in item.archivos_cotizaciones" :key="idx" @click="descargar(ar)">
+                                        <md-icon class="iconoverde">text_snippet</md-icon>
+                                </md-button>
+                            </span>
+
                             <!-- campos modo sin edicion -->
                             <span v-if="!item.edicion">
 
@@ -184,7 +190,7 @@
                                         <md-icon class="iconorojo">delete</md-icon>
                                     </md-button>
 
-                                    <md-button v-if="cabecera.tipo == 'upload'" @click="subir_archivos(item)" class="md-icon-button">
+                                    <md-button v-if="cabecera.tipo == 'upload'" @click="subir_archivos(item,index)" class="md-icon-button">
                                         <md-icon class="primary">upload</md-icon>
                                     </md-button>
                                 </span>
@@ -368,7 +374,9 @@ export default {
             {titulo:'Fecha Activación',tipo:'fecha',path:'fecha_activacion',input:'fecha',key:'fecha_activacion',ancho:'mediano',visible:true,ocultable:false},
 
             {titulo: 'Comentarios',tipo:'comentario',ancho:'chico',visible:true,ocultable:false},
-            {titulo:'Cod. Servicio',tipo:'codigo_servicio',path:'codigo_servicio',input:'texto',key:'codigo_servicio',ancho:'chico',visible:true,ocultable:false},
+
+            {titulo: 'Archivos',tipo:'archivo',ancho:'mediano',visible:true,ocultable:false},
+
             {titulo: 'Editar',tipo:'editar',ancho:'chico',visible:true,ocultable:false},
             {titulo:'Guardar',tipo:'guardar',ancho:'chico',visible:true,ocultable:false},
             {titulo:'Eliminar',tipo:'eliminar',ancho:'chico',visible:true,ocultable:false},
@@ -390,7 +398,8 @@ export default {
         fechas_excel:'',
         mensaje:'',
         pagina:1,
-        factibilidad_actual:null
+        factibilidad_actual:null,
+        index:null
     }),
     mounted(){
         this.cargarTipoClientes();
@@ -409,9 +418,13 @@ export default {
             this.searched = buscar(this.factibilidades, this.search)
             console.log('searched',this.searched);
         },
-        subir_archivos(item){
+        subir_archivos(item,index){
             this.factibilidad_actual = item;
+            this.index = index;
             $('#modal_upload').modal('show');
+        },
+        descargar(ar){
+            window.open(`/storage/cotizaciones/${ar.nombre}`, '_blank');
         },
         async cargarTipoClientes(){
             await this.axios.get('/tipo_clientes').then((res)=>{
@@ -509,6 +522,7 @@ export default {
             this.cargarFactibilidades();
         },
         async cargarFactibilidades(){
+            //this.factibilidades = [];
             let hasta = this.moment().format('YYYY-MM-DD');
             let desde = this.moment(hasta).subtract(30, 'days').format('YYYY-MM-DD');
             //let url = `/contacto_factibilidad/${desde}/${hasta}`;
@@ -722,12 +736,15 @@ export default {
                 }
             }
             ).then(response => {
-                this.cargarFactibilidades()
+                Vue.set(this.searched, this.index,response.data.data);
+                $('#input_archivos').val('');
+                $('#modal_upload').modal('hide');
+                //this.cargarFactibilidades()
             }).catch(err => {
                 console.log('no se subio el archivo')
             });
 
-            console.log(archivo);
+            //console.log(archivo);
         }
     },
     computed: {
