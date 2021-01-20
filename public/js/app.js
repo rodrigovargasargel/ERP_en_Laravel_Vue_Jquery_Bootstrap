@@ -3307,6 +3307,47 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -3621,6 +3662,12 @@ var buscar = function buscar(items, term) {
         ancho: 'chico',
         visible: true,
         ocultable: false
+      }, {
+        titulo: 'Subir Archivo',
+        tipo: 'upload',
+        ancho: 'chico',
+        visible: true,
+        ocultable: false
       } // {titulo:'Ver',tipo:'ver',ancho:'chico'}
       ],
       factibilidades: [],
@@ -3636,7 +3683,9 @@ var buscar = function buscar(items, term) {
       progreso_1: true,
       progreso_2: false,
       fechas_excel: '',
-      mensaje: ''
+      mensaje: '',
+      pagina: 1,
+      factibilidad_actual: null
     };
   },
   mounted: function mounted() {
@@ -3655,6 +3704,10 @@ var buscar = function buscar(items, term) {
     searchOnTable: function searchOnTable() {
       this.searched = buscar(this.factibilidades, this.search);
       console.log('searched', this.searched);
+    },
+    subir_archivos: function subir_archivos(item) {
+      this.factibilidad_actual = item;
+      $('#modal_upload').modal('show');
     },
     cargarTipoClientes: function cargarTipoClientes() {
       var _this = this;
@@ -3874,26 +3927,32 @@ var buscar = function buscar(items, term) {
             this.progreso_1 = false;
         })
     }, */
+    agregarPagina: function agregarPagina() {
+      this.pagina++;
+      this.cargarFactibilidades();
+    },
     cargarFactibilidades: function cargarFactibilidades() {
       var _this9 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee10() {
-        var hasta, desde;
+        var hasta, desde, url;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee10$(_context10) {
           while (1) {
             switch (_context10.prev = _context10.next) {
               case 0:
                 hasta = _this9.moment().format('YYYY-MM-DD');
-                desde = _this9.moment(hasta).subtract(30, 'days').format('YYYY-MM-DD');
+                desde = _this9.moment(hasta).subtract(30, 'days').format('YYYY-MM-DD'); //let url = `/contacto_factibilidad/${desde}/${hasta}`;
+
+                url = "/contacto_factibilidad?page=".concat(_this9.pagina);
                 console.log(desde, hasta);
-                _context10.next = 5;
-                return _this9.axios.get("/contacto_factibilidad/".concat(desde, "/").concat(hasta)).then( /*#__PURE__*/function () {
+                _context10.next = 6;
+                return _this9.axios.get(url).then( /*#__PURE__*/function () {
                   var _ref = _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee9(res) {
                     return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee9$(_context9) {
                       while (1) {
                         switch (_context9.prev = _context9.next) {
                           case 0:
-                            _this9.factibilidades = res.data.data;
+                            _this9.factibilidades = _this9.factibilidades.concat(res.data.data.data);
                             console.log('factibilidades', res.data.data); //formula a usar para los select
                             // this.factibilidades[0]['email'] = 1;
 
@@ -3921,7 +3980,7 @@ var buscar = function buscar(items, term) {
                   _this9.progreso_1 = false;
                 });
 
-              case 5:
+              case 6:
               case "end":
                 return _context10.stop();
             }
@@ -4224,6 +4283,29 @@ var buscar = function buscar(items, term) {
     cerrarAlert: function cerrarAlert() {
       $('.close').alert();
       this.mensaje = '';
+    },
+    handleFileObject: function handleFileObject() {
+      var _this15 = this;
+
+      var input = document.getElementById("input_archivos").files;
+      var archivos = [];
+      var formData = new FormData();
+      input.forEach(function (archivo) {
+        //archivos.push(archivo);
+        formData.append('archivos[]', archivo);
+      });
+      formData.append('contacto_factibilidad_id', this.factibilidad_actual.id);
+      formData.append('enviar_correo', $('#check_correo').is(":checked"));
+      axios.post('/upload', formData, {
+        headers: {
+          'Content-Type': "multipart/form-data; charset=utf-8; boundary=" + Math.random().toString().substr(2)
+        }
+      }).then(function (response) {
+        _this15.cargarFactibilidades();
+      })["catch"](function (err) {
+        console.log('no se subio el archivo');
+      });
+      console.log(archivo);
     }
   },
   computed: {
@@ -79699,7 +79781,7 @@ var render = function() {
                   _vm._v(" "),
                   _c(
                     "div",
-                    { staticClass: "col-6" },
+                    { staticClass: "col-1" },
                     [
                       _c(
                         "md-button",
@@ -79712,6 +79794,28 @@ var render = function() {
                           }
                         },
                         [_c("md-icon", [_vm._v("add")])],
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "div",
+                    { staticClass: "col-1" },
+                    [
+                      _c(
+                        "md-button",
+                        {
+                          staticClass:
+                            "md-icon-button md-raised md-primary m-5",
+                          on: {
+                            click: function($event) {
+                              return _vm.agregarPagina()
+                            }
+                          }
+                        },
+                        [_c("md-icon", [_vm._v("read_more")])],
                         1
                       )
                     ],
@@ -80172,6 +80276,30 @@ var render = function() {
                                               ],
                                               1
                                             )
+                                          : _vm._e(),
+                                        _vm._v(" "),
+                                        cabecera.tipo == "upload"
+                                          ? _c(
+                                              "md-button",
+                                              {
+                                                staticClass: "md-icon-button",
+                                                on: {
+                                                  click: function($event) {
+                                                    return _vm.subir_archivos(
+                                                      item
+                                                    )
+                                                  }
+                                                }
+                                              },
+                                              [
+                                                _c(
+                                                  "md-icon",
+                                                  { staticClass: "primary" },
+                                                  [_vm._v("upload")]
+                                                )
+                                              ],
+                                              1
+                                            )
                                           : _vm._e()
                                       ],
                                       1
@@ -80428,12 +80556,98 @@ var render = function() {
             return _vm.cargarFactibilidades()
           }
         }
-      })
+      }),
+      _vm._v(" "),
+      _c(
+        "div",
+        {
+          staticClass: "modal fade",
+          attrs: {
+            id: "modal_upload",
+            tabindex: "-1",
+            role: "dialog",
+            "aria-labelledby": "titulo",
+            "aria-hidden": "true"
+          }
+        },
+        [
+          _c(
+            "div",
+            {
+              staticClass: "modal-dialog modal-dialog-centered",
+              attrs: { role: "document" }
+            },
+            [
+              _c("div", { staticClass: "modal-content" }, [
+                _vm._m(0),
+                _vm._v(" "),
+                _c("div", { staticClass: "modal-body" }, [
+                  _vm._m(1),
+                  _c("br"),
+                  _vm._v(" "),
+                  _c("input", {
+                    ref: "archivos",
+                    staticClass: "custom-file-input",
+                    attrs: { type: "file", multiple: "", id: "input_archivos" }
+                  })
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "modal-footer" }, [
+                  _c(
+                    "button",
+                    {
+                      staticClass: "btn btn-blue",
+                      attrs: { type: "button", "data-dismiss": "modal" }
+                    },
+                    [_vm._v("Cerrar")]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "button",
+                    {
+                      staticClass: "btn btn-primary",
+                      attrs: { type: "button" },
+                      on: {
+                        click: function($event) {
+                          return _vm.handleFileObject()
+                        }
+                      }
+                    },
+                    [_vm._v("Subir")]
+                  )
+                ])
+              ])
+            ]
+          )
+        ]
+      )
     ],
     1
   )
 }
-var staticRenderFns = []
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "modal-header" }, [
+      _c("h4", { staticClass: "modal-title", attrs: { id: "titulo" } }, [
+        _vm._v("Subir Archivos")
+      ])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", [
+      _c("input", {
+        attrs: { type: "checkbox", id: "check_correo", value: "" }
+      }),
+      _vm._v(" Enviar correo")
+    ])
+  }
+]
 render._withStripped = true
 
 
@@ -131007,7 +131221,7 @@ __webpack_require__.r(__webpack_exports__);
 /*!***************************************************************************************!*\
   !*** ./resources/js/components/Tabla_Factibilidad.vue?vue&type=template&id=20da0186& ***!
   \***************************************************************************************/
-/*! exports provided: render, staticRenderFns */
+/*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
