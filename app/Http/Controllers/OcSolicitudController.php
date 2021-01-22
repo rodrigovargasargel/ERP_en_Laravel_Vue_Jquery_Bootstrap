@@ -35,7 +35,7 @@ class OcSolicitudController extends Controller
      */
     public function index()
     {
-        if ((Auth::user()->tipo_usuario == 2) || (Auth::user()->tipo_usuario == 3)){
+        if (Auth::user()->nivel_oc == 1){
             $user = Auth::user()->id;
             $ids = OcSolicitud::select('id')->where('usuarios_crea', $user)->pluck('id')->toArray();
             $data = OcSolicitud::with(['oc_solicitud_detalle'])

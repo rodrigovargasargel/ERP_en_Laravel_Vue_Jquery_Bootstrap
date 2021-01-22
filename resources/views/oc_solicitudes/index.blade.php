@@ -64,7 +64,7 @@
     		<tr>
     			<th> N° Solic.</th>
     			<th> Fecha </th>
-    			<th> Usuario </th>
+    			<th> Creado Por </th>
     			<th> Proveedor</th>
     			<th> Detalle </th>
     			<th> Estado </th>

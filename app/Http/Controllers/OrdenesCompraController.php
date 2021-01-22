@@ -37,7 +37,7 @@ class OrdenesCompraController extends Controller
      */
     public function index()
     {
-        if (@Auth::user()->tipo_usuario == 3){
+        if (@Auth::user()->nivel_oc == 2){
             $user = @Auth::user()->id;
             $ids = OrdenesCompra::select('id')->where('usuarios_crea', $user)->pluck('id')->toArray();
             $data = OrdenesCompra::with(['oc_detalle'])
