@@ -3,7 +3,8 @@
 @section('content')
 <?php use \App\Models\OcSolicitud;  ?>
 <link href="{!! asset('css/plugins/select2/select2.min.css') !!}" rel="stylesheet" />
-<style type="text/css">.hr-sin-top{margin-top: 0px}</style>
+<style type="text/css">.hr-sin-top{margin-top: 0px} .borde-top{border-top: 1px solid green;} .borde-abajo{border-bottom: 1px solid green;} .bord3s{border-right: 0.5px solid rgb(26, 179, 148);} .sin-top{margin-top: -10px;} .bordecitoh{ border-left: solid 2px rgb(26, 179, 148); border-right: solid 2px rgb(26, 179, 148);}
+</style>
 
 <div class="row wrapper border-bottom white-bg page-heading">
     <div class="col-md-10">
@@ -47,92 +48,115 @@
 		@method('PUT')
 		<div class="row">
 			<div class="col-xs-6 col-sm-2 col-md-2">
-				<strong> Fecha solicitud:</strong>
-				<p> {{ $data->fecha_solicitud }} </p>
+				<div class="form-group sin-bottom">
+					<strong> Fecha solicitud:</strong>
+					<p> {{ $data->fecha_solicitud }} </p>
+				</div>
 			</div>
 			<div class="col-xs-6 col-sm-3 col-md-3">
-				<strong> Usuario creador:</strong>
-				<p> {{ @$data->usuario_creador->nombre }} </p>
+				<div class="form-group sin-bottom">
+					<strong> Creado por:</strong>
+					<p> {{ @$data->usuario_creador->nombre }} </p>
+				</div>
 			</div>
 			<div class="col-xs-12 col-sm-5 col-md-5">
-				<strong> * Proveedor:</strong>
-				<select name="proveedor" class="form-control proveedor">
-	                @foreach($proveedores as $fila )
-	                    <option value="{{$fila->id}}" 
-	                    	@if (collect(old('proveedor'))->contains($fila->id))
-	                    		selected
-	                    	@else
-	                    		{{ @$data->mantenedor_proveedores_id == $fila->id ? 'selected' : '' }} 
-	                    	@endif
-	                    > 
-	                    	{{ @$fila->rut }}-{{ @$fila->dv }} | {{@$fila->nombre}}
-	                    </option>
-	                @endforeach
-	            </select>
+				<div class="form-group sin-bottom">
+					<strong> * Proveedor:</strong>
+					@if ((($data->estado_solicitud >= OcSolicitud::STATUS_APROBADA) && (@Auth::user()->nivel_oc == 1)) || ($data->estado_solicitud > OcSolicitud::STATUS_APROBADA))
+						<p> {{ @$data->proveedores->rut }}-{{ @$data->proveedores->dv }}  {{ @$data->proveedores->nombre }} </p>
+					@else
+						<select name="proveedor" class="form-control proveedor">
+			                @foreach($proveedores as $fila )
+			                    <option value="{{$fila->id}}" 
+			                    	@if (collect(old('proveedor'))->contains($fila->id))
+			                    		selected
+			                    	@else
+			                    		{{ @$data->mantenedor_proveedores_id == $fila->id ? 'selected' : '' }} 
+			                    	@endif
+			                    > 
+			                    	{{ @$fila->rut }}-{{ @$fila->dv }} | {{@$fila->nombre}}
+			                    </option>
+			                @endforeach
+			            </select>
+		            @endif
+		        </div>
 			</div>
 		</div>
 		<div class="row">
 			<div class="col-xs-4 col-sm-2 col-md-2">
-				<strong> Estado:</strong>
+				<div class="form-group sin-bottom">
+					<strong> Estado:</strong>
 
-				@if ($data->estado_solicitud < OcSolicitud::STATUS_OC_PARCIAL)
-					@if (( @Auth::user()->nivel_oc == 2 ))
-						<select style="width:100%" name="estado_solicitud" class="form-control">
-							@foreach(\App\Models\OcSolicitud::availableStatus() as $key => $value )
-								@if ($key < OcSolicitud::STATUS_OC_PARCIAL)
-		                        	<option value="{{$key}}" {{ ($data->estado_solicitud == $key) ? 'selected' : '' }}> {{ $value }} </option>
-		                        @endif
-		                    @endforeach
-		                </select>
-		            @elseif ($data->usuarios_crea == @Auth::user()->id)
-						@if ($data->estado_solicitud < OcSolicitud::STATUS_APROBADA)
+					@if ($data->estado_solicitud < OcSolicitud::STATUS_OC_PARCIAL)
+						@if (( @Auth::user()->nivel_oc == 2 ))
 							<select style="width:100%" name="estado_solicitud" class="form-control">
 								@foreach(\App\Models\OcSolicitud::availableStatus() as $key => $value )
-									@if ($key < OcSolicitud::STATUS_APROBADA)
+									@if ($key < OcSolicitud::STATUS_OC_PARCIAL)
 			                        	<option value="{{$key}}" {{ ($data->estado_solicitud == $key) ? 'selected' : '' }}> {{ $value }} </option>
 			                        @endif
 			                    @endforeach
-		                    </select>
+			                </select>
+			            @elseif ($data->usuarios_crea == @Auth::user()->id)
+							@if ($data->estado_solicitud < OcSolicitud::STATUS_APROBADA)
+								<select style="width:100%" name="estado_solicitud" class="form-control">
+									@foreach(\App\Models\OcSolicitud::availableStatus() as $key => $value )
+										@if ($key < OcSolicitud::STATUS_APROBADA)
+				                        	<option value="{{$key}}" {{ ($data->estado_solicitud == $key) ? 'selected' : '' }}> {{ $value }} </option>
+				                        @endif
+				                    @endforeach
+			                    </select>
+							@else
+								<p> {{ @$data->statusName() }} </p>
+							@endif
 						@else
 							<p> {{ @$data->statusName() }} </p>
 						@endif
 					@else
 						<p> {{ @$data->statusName() }} </p>
 					@endif
-				@else
-					<p> {{ @$data->statusName() }} </p>
-				@endif
-
+				</div>
 			</div>
 			<div class="col-xs-8 col-sm-3 col-md-3">
-				<strong> Aprobar por:</strong>
-				<select name="aprobador" class="form-control">
-					@foreach($aprobadores as $fila )
-                        <option value="{{$fila->id}}" 
-                        	@if (collect(old('aprobador'))->contains($fila->id))
-	                    		selected
-	                    	@else
-	                    		{{ @$data->usuarios_aprueba == $fila->id ? 'selected' : '' }} 
-	                    	@endif
-	                    >
-                        	{{ $fila->nombre }} 
-                        </option>
-                    @endforeach
-                </select>
+				<div class="form-group sin-bottom">
+					<strong> Aprobar por:</strong>
+					@if ((($data->estado_solicitud >= OcSolicitud::STATUS_APROBADA) && (@Auth::user()->nivel_oc == 1)) || ($data->estado_solicitud > OcSolicitud::STATUS_APROBADA))
+						<p> {{ @$data->usuario_aprobador->nombre }} </p>
+					@else
+						<select name="aprobador" class="form-control">
+							@foreach($aprobadores as $fila )
+		                        <option value="{{$fila->id}}" 
+		                        	@if (collect(old('aprobador'))->contains($fila->id))
+			                    		selected
+			                    	@else
+			                    		{{ @$data->usuarios_aprueba == $fila->id ? 'selected' : '' }} 
+			                    	@endif
+			                    >
+		                        	{{ $fila->nombre }} 
+		                        </option>
+		                    @endforeach
+		                </select>
+		            @endif
+	            </div>
 			</div>
 			@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_solicitud == OcSolicitud::STATUS_CREADA))
 				<div class="col-xs-12 col-sm-7 col-md-7">
-					<strong> Observación:</strong>
-					<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') != null ? old('observaciones') : $data->observaciones }}">
+					<div class="form-group sin-bottom">
+						<strong> Observación:</strong>
+						<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') != null ? old('observaciones') : $data->observaciones }}">
+					</div>
 				</div>
 			@else
 				<div class="col-xs-12 col-sm-7 col-md-7">
-					<strong> Observación Solicitud:</strong>
-					<p> {{ @$data->observaciones }} </p>
+					<div class="form-group sin-bottom">
+						<strong> Observación Solicitud:</strong>
+						<p> {{ @$data->observaciones }} </p>
+					</div>
 				</div>
 				<div class="col-xs-12 col-sm-12 col-md-12">
-					<strong> * Observación / Comentario:</strong>
-					<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') }}">
+					<div class="form-group sin-bottom">
+						<strong> * Observación / Comentario:</strong>
+						<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') }}">
+					</div>
 				</div>
 
 			@endif
@@ -141,16 +165,16 @@
 		<hr>
 
 		@csrf
-		<div class="row">
-			<div class="col-xs-12 col-sm-12 col-md-12 bordecitoh">
-				<p> <span class="col-xs-8 col-sm-8 col-md-9"><b> Listado de equipos / materiales : </b> </span><span class="col-xs-4 col-sm-3 col-md-3"><b> Cantidad </b> </span> </p>
+		<div class="row bordecitoh">
+			<div class="col-xs-12 col-sm-12 col-md-12 ">
+				<p> <span class="col-xs-8 col-sm-8 col-md-9 bord3s"><b> Listado de equipos / materiales : </b> </span><span class="col-xs-6 col-sm-2 col-md-1 bord3s"><b> Cantidad </b> </span> <span class="col-xs-6 col-sm-2 col-md-1 bord3s"><b>  </b> </span></p>
 				<hr>
 				@php ( $filas_visibles = $detalle->count() )
 				@php ( $x = 0 )
 				@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_solicitud < OcSolicitud::STATUS_APROBADA))
 					@foreach ($detalle as $value)
 						<div class="row show" id="filita_{{ $x }}">
-							<div class="col-xs-12 col-sm-4 col-md-5">
+							<div class="col-xs-12 col-sm-4 col-md-5 bord3s">
 								<div class="form-group sin-bottom">
 									<select style="width:100%" name="equipo[{{ $x }}]" id="equipo_{{ $x }}" class="form-control equipo">
 				                        <option value=""> -- Escriba y/o seleccione producto -- </option>
@@ -161,12 +185,12 @@
 								</div>
 								<input type="hidden" name="detalle[{{ $x }}]" value="{{ $value->id }}" class="form-control">
 							</div>
-							<div class="col-xs-12 col-sm-4 col-md-4">
+							<div class="col-xs-12 col-sm-4 col-md-4 bord3s">
 								<div class="form-group sin-bottom">
 									<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ old('producto.'.$x) != null ? old('producto.'.$x) : $value->producto_nombre }}" class="form-control" placeholder="Descripción adicional">
 								</div>
 							</div>
-							<div class="col-xs-6 col-sm-2 col-md-1">
+							<div class="col-xs-6 col-sm-2 col-md-1 bord3s">
 								<div class="form-group sin-bottom">
 									<input type="text" id="cantidad_{{ $x }}" name="cantidad[{{ $x }}]" value="{{ old('cantidad.'.$x) != null ? old('cantidad.'.$x) : $value->cantidad }}" class="form-control" placeholder="1" title="Debe ingresar cantidad de equipos, si deja vacío se eliminará la fila">
 								</div>
@@ -191,7 +215,7 @@
 
 					@if($x == 0)
 						<div class="row show" id="filita_{{ $x }}">
-							<div class="col-xs-12 col-sm-4 col-md-5">
+							<div class="col-xs-12 col-sm-4 col-md-5 bord3s">
 
 								<div class="form-group sin-bottom">
 									<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
@@ -202,17 +226,17 @@
 				                    </select>
 								</div>
 							</div>
-							<div class="col-xs-12 col-sm-4 col-md-4">
+							<div class="col-xs-12 col-sm-4 col-md-4 bord3s">
 								<div class="form-group sin-bottom">
 									<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ old('producto.'.$x) }}" class="form-control" placeholder="Descripción adicional">
 								</div>
 							</div>
-							<div class="col-xs-6 col-sm-2 col-md-1">
+							<div class="col-xs-6 col-sm-2 col-md-1 bord3s">
 								<div class="form-group sin-bottom">
 									<input type="text" id="cantidad_{{ $x }}" name="cantidad[{{ $x }}]" value="{{ old('cantidad.'.$x) }}" class="form-control" placeholder="00">
 								</div>
 							</div>
-							<div class="col-xs-6 col-sm-2 col-md-1">
+							<div class="col-xs-6 col-sm-2 col-md-1 bord3s">
 								<div class="btn btn-success btn-sm mas2" id="mas_{{$x}}" fila="{{$x}}">
 									+
 								</div>
@@ -223,7 +247,7 @@
 
 					@for ($i = $x; $i < 15; $i++)
 						<div class="row hidden" id="filita_{{ $i }}">
-							<div class="col-xs-12 col-sm-4 col-md-5">
+							<div class="col-xs-12 col-sm-4 col-md-5 bord3s">
 								<div class="form-group sin-bottom">
 									<select style="width:100%" name="equipo[{{ $i }}]" class="form-control equipo">
 				                        <option value=""> -- Escriba y/o seleccione producto -- </option>
@@ -233,17 +257,17 @@
 				                    </select>
 								</div>
 							</div>
-							<div class="col-xs-12 col-sm-4 col-md-4">
+							<div class="col-xs-12 col-sm-4 col-md-4 bord3s">
 								<div class="form-group sin-bottom">
 									<input type="text" id="producto_{{ $i }}" name="producto[{{ $i }}]" value="{{ old('producto.'.$i) }}" class="form-control" placeholder="Descripción adicional">
 								</div>
 							</div>
-							<div class="col-xs-6 col-sm-2 col-md-1">
+							<div class="col-xs-6 col-sm-2 col-md-1 bord3s">
 								<div class="form-group sin-bottom">
 									<input type="text" id="cantidad_{{ $i }}" name="cantidad[{{ $i }}]" value="{{ old('cantidad.'.$i) }}" class="form-control" placeholder="00">
 								</div>
 							</div>
-							<div class="col-xs-6 col-sm-2 col-md-1">
+							<div class="col-xs-6 col-sm-2 col-md-1 bord3s">
 								<div class="btn btn-success btn-sm mas2" id="mas_{{$i}}" fila="{{$i}}">
 									+
 								</div>
@@ -254,21 +278,15 @@
 					@foreach ($detalle as $value)
 						<div class="row show" id="filita_{{ $x }}">
 							<div class="col-xs-12 col-sm-4 col-md-5">
-								<div class="form-group sin-bottom">
-									<li>
-										{{ @$value->productos->descripcion. " " . @$value->productos->marca->nombre . " " . @$value->productos->modelo->nombre }}
-									</li>
-								</div>
+								<li>
+									{{ @$value->productos->descripcion. " " . @$value->productos->marca->nombre . " " . @$value->productos->modelo->nombre }}
+								</li>
 							</div>
-							<div class="col-xs-12 col-sm-4 col-md-4">
-								<div class="form-group sin-bottom">
+							<div class="col-xs-12 col-sm-4 col-md-4 ">
 									{{ $value->producto_nombre }}
-								</div>
 							</div>
-							<div class="col-xs-6 col-sm-2 col-md-1">
-								<div class="form-group sin-bottom">
+							<div class="col-xs-6 col-sm-2 col-md-1 ">
 									{{ $value->cantidad }}
-								</div>
 							</div>							
 						</div>
 						<hr class="hr-sin-top">
@@ -289,10 +307,6 @@
    
 
 @section('mijava')
-	<style type="text/css">
-		.bordecitoh{ border-left: solid 2px rgb(26, 179, 148);}
-
-	</style>
 
 	<script type="text/javascript">
 	    $(document).ready(function() {

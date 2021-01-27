@@ -52,11 +52,7 @@
 	@include('layouts.message')
 	@include('oc_solicitudes.modales.lista_productos')
 	@include('oc_solicitudes.modales.comentarios')
-	@include('ticket_ot.modal_cierre_ot')
-
-    @if ((@Auth::user()->tipo_usuario == 1) || (@Auth::user()->tipo_usuario == 0))
-        @include('ticket_ot.modal_cerrar_ot')
-    @endif
+    @include('oc_solicitudes.modales.ordenes')
 
     <div  class="table-responsive">
 	    <table class="table table-bordered dataTabless">
@@ -64,9 +60,11 @@
     		<tr>
     			<th> N° Solic.</th>
     			<th> Fecha </th>
-    			<th> Usuario </th>
+    			<th> Creado Por </th>
     			<th> Proveedor</th>
-    			<th> Detalle </th>
+    			<th> Det.</th>
+                <th> c/OC</th>
+                <th> Aprobar por </th>
     			<th> Estado </th>
     			<th> Opciones </th>
     		</tr>
@@ -80,7 +78,20 @@
     			<td> {{  date('d-m-Y H:i', strtotime(@$row->fecha_solicitud))  }} </td>
     			<td> {{ @$row->usuario_creador->nombre }} </td>
     			<td> {{ @$row->proveedores->nombre }} </td>
-    			<td> {{ @$row->oc_solicitud_detalle->count() }} <i class="productos fa fa-eye" attr="{{ $row->id }}"></i> </td>
+    			<td> {{ @$row->oc_solicitud_detalle->count() }} <i class="productos fa fa-eye" attr="{{ $row->id }}"></i></td>
+                <td>
+                    @php ($x = 0)
+                    @foreach(@$row->oc_solicitud_detalle as $det)
+                        @if (isset($det->ordenes_detalle) && ($det->ordenes_detalle->count() > 0))
+                            @php ($x++)
+                        @endif
+                    @endforeach
+                    {{ $x }}
+                    @if($x > 0)
+                        <btn class="fa fa-handshake-o ordenes" attr="{{ $row->id }}" crea="{{ @$row->usuario_creador->nombre  }}" fecha="{{ @$row->fecha_solicitud }}" est="{{ $row->statusName() }}" title="OC RELACIONADAS"></btn>
+                    @endif
+                </td>
+                <td> {{ @$row->usuario_aprobador->nombre }} </td>
     			<td>
                     <span class="{{ @$row->badgesName() }}">
                         {{ @$row->statusName() }}
@@ -93,7 +104,7 @@
                         <a class="btn-sm fa fa-edit" href="{{ route('solicitudes.edit', $row->id) }}" title="EDITAR"></a>
     				@endif
 
-                    @if (($row->estado_solicitud == OcSolicitud::STATUS_APROBADA) && (@Auth::user()->nivel_oc > 1))
+                    @if ((($row->estado_solicitud == OcSolicitud::STATUS_APROBADA) || ($row->estado_solicitud == OcSolicitud::STATUS_OC_PARCIAL)) && (@Auth::user()->nivel_oc > 1))
                         <a class="btn-sm fa fa-cog cierre{{ $row->id }}" href="{{ route('ocs.solicitud', $row->id) }}" title="GENERAR OC"></a>
                     @endif
 
@@ -185,12 +196,13 @@
         $('#modal-comentarios').modal('show');
         // parametros para armar la data table
         var id = $(this).attr('attr');
+        $(".soli").html(id);
         $(".crea").html($(this).attr('crea'));
         $(".fecha").html($(this).attr('fecha'));
         $(".est").html($(this).attr('est'));
 
         var url = "{{ url('solicitudes/comentarios') }}/"+id;
-        tablita = $('#tabla_ver_comentarios').DataTable({
+        tablita2 = $('#tabla_ver_comentarios').DataTable({
         	"autoWidth": false,
         	"destroy": true,
         	"paging": true,
@@ -201,12 +213,48 @@
 	        "ajax": url,
 	        "columns": [
 	                    { data: 'created_at', name: 'created_at', width: '15% !important' },
-	                    { data: 'usuarios_id', name: 'usuarios_id', width: '20% !important'},
+	                    { data: 'usuarios_id', name: 'usuarios_id', width: '15% !important'},
+                        { data: 'area_id', name: 'area_id', width: '10% !important'},
                         { data: 'tipo', name: 'tipo', width: '10% !important'},
-	                    { data: 'comentario', name: 'comentario', width: '55% !important'},
+	                    { data: 'comentario', name: 'comentario', width: '50% !important'},
 	                 ],
 	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 	    });
+    });
+
+    $(document).on('click', '.ordenes', function() {
+        $('#modal-ordenes').modal('show');
+        // parametros para armar la data table
+        var id = $(this).attr('attr');
+        $(".soli").html(id);
+        $(".crea").html($(this).attr('crea'));
+        $(".fecha").html($(this).attr('fecha'));
+        $(".est").html($(this).attr('est'));
+
+        var url = "{{ url('solicitudes/ordenes') }}/"+id;
+        tablita3 = $('#tabla_ver_ordenes').DataTable({
+            "autoWidth": false,
+            "destroy": true,
+            "paging": true,
+            "searching": true,
+            "processing": true,
+            "serverSide": false,
+            "order": [[1, 'asc']],
+            "ajax": url,
+            "columns": [
+                        { data: 'cantidad', name: 'cantidad', width: '20% !important' },
+                        { data: 'productos_id', name: 'productos_id', width: '35% !important'},
+                        { data: 'producto_nombre', name: 'producto_nombre', width: '35% !important'},
+                        { data: 'id',
+                            "fnCreatedCell": function (nTd, sData, oData, iRow, iCol) {
+                                if (oData.id != ' ') {
+                                    $(nTd).html("<a target='_blank' href='{{url("ocs")}}/"+oData.id+"' class='fa fa-eye'>"+oData.id+"</a>");
+                                }
+                            }
+                        },
+                     ],
+            "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+        });
     });
 
 </script>

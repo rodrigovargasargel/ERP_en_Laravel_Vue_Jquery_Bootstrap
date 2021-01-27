@@ -19,4 +19,8 @@ class OcSolicitudDetalle extends Model
     public function solicitudes() {
         return $this->belongsTo(\App\User::class, 'oc_solicitud_id', 'id');
     }
+
+    public function ordenes_detalle() {
+        return $this->hasOne(\App\Models\OcDetalle::class, 'oc_solicitud_detalle_id', 'id');
+    }
 }

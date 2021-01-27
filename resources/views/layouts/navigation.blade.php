@@ -97,12 +97,17 @@
             <li>
               <a href="#" title="Ordenes de Compra"><i class="fa fa-handshake-o"></i> <span class="nav-label">ORDENES COMPRA</span><span class="fa arrow"></span> </a>
               <ul class="nav nav-second-level collapse">
+                @if ((@Auth::user()->nivel_oc == 2) || (@Auth::user()->nivel_oc == 1))
                   <li>
                       <a href="{{ route('solicitudes.index') }}"><i class="fa fa-address-card"> </i>Solicitudes Compra <span class="nav-label"></span> </a>
                   </li>
+                @endif
+
+                @if ((@Auth::user()->nivel_oc > 1))
                   <li>
                       <a href="{{ route('ocs.index') }}"><i class="glyphicon glyphicon-list-alt"> </i>Órdenes Compra <span class="nav-label"></span> </a>
                   </li>
+                @endif
               </ul>
             </li>
 

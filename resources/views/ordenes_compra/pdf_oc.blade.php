@@ -111,7 +111,7 @@
 		@php ($cont = 0)
 		@php ($neto = 0)
 		@php ($desc = 0)
-		<h4 class="text-left"> Lista de Productos:</h4>
+		<h4 class="text-left"> Lista de Equipos / materiales:</h4>
 
 		@if ($data->estado_oc >= OrdenesCompra::STATUS_APROBADA2)
 			<table class="bord3s sin-top" width="100%">

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\User;
 
 class OrdenesCompra extends Model
 {
@@ -59,7 +60,16 @@ class OrdenesCompra extends Model
 
     public function statusName()
     {
-        return static::getStatusText($this->estado_oc);
+        if ($this->estado_oc == static::STATUS_APROBADA2) {
+            $usuario = User::find($this->aprobacion2);
+            if (isset($usuario->id) && ($usuario->nivel_oc == 3)) {
+                return "Aprobado Gerencia pp";
+            } else {
+                return static::getStatusText($this->estado_oc);
+            }
+        } else {
+            return static::getStatusText($this->estado_oc);
+        }
     }
 
     public static function getStatusText($status)
