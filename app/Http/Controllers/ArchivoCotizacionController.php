@@ -80,4 +80,20 @@ class ArchivoCotizacionController extends Controller
         }
         
     }
+
+    public function eliminar($id){
+        $archivo = ArchivoCotizacion::find($id);
+        $archivo->eliminado = 1;
+        $archivo->save();
+
+        $cf_id = $archivo->contacto_factibilidades_id;
+
+        $actualizado = Contacto_Factibilidad::with(['estado','plan','torre','tipo_cliente','comentario_factibilidad','preventa_factibilidad','estado_contrato','estado_2','archivos_cotizaciones'])->find($cf_id);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Archivo Eliminado',
+            'data' => $actualizado
+        ], 200);
+    }
 }
