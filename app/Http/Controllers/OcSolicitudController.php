@@ -119,7 +119,7 @@ class OcSolicitudController extends Controller
         
         if (isset($request->aprobador) && $this->enviar_email && ($detalle > 0 )){
             $cc_user = User::select('email')->where('id', Auth::user()->id)->first();
-            $cc = 'informatico.alvarado@gmail.com';  // dejar email de envío si no hay email del que está logueado
+            $cc = 'teledatadte@teledata.cl';  // dejar email de envío si no hay email del que está logueado
             if (isset($cc_user->email)) $cc = $cc_user->email;
 
             $soli = OcSolicitud::find($new_soli->id);
@@ -342,7 +342,7 @@ class OcSolicitudController extends Controller
 
         if ( $cambio_estado && $this->enviar_email && ($soli->oc_solicitud_detalle->count() > 0 )){
             $cc_user = User::select('email')->where('id', $soli->usuarios_crea)->first();
-            $cc = 'informatico.alvarado@gmail.com';  // dejar email de envío si no hay email del que está logueado
+            $cc = 'teledatadte@teledata.cl';  // dejar email de envío si no hay email del que está logueado
             if (isset($cc_user->email)) $cc = $cc_user->email;
 
             $usuarios = User::select('email')->where('id', $soli->usuarios_aprueba)->get();

@@ -123,7 +123,7 @@ class OrdenesCompraController extends Controller
         
         if ( $this->enviar_email && ($detalle > 0 )){
             $cc_user = User::select('email')->where('id', @Auth::user()->id)->first();
-            $cc = 'informatico.alvarado@gmail.com';  // dejar email de envío si no hay email del que está logueado
+            $cc = 'teledatadte@teledata.cl';  // dejar email de envío si no hay email del que está logueado
             if (isset($cc_user->email)) $cc = $cc_user->email;
 
             $oc = OrdenesCompra::find($new_oc->id);
@@ -206,7 +206,7 @@ class OrdenesCompraController extends Controller
         
         /*if ( $this->enviar_email && ($detalle > 0 )){
             $cc_user = User::select('email')->where('id', Auth::user()->id)->first();
-            $cc = 'informatico.alvarado@gmail.com';  // dejar email de envío si no hay email del que está logueado
+            $cc = 'teledatadte@teledata.cl';  // dejar email de envío si no hay email del que está logueado
             if (isset($cc_user->email)) $cc = $cc_user->email;
 
             $oc = OrdenesCompra::find($new_oc->id);
@@ -372,7 +372,7 @@ class OrdenesCompraController extends Controller
         $msge_email = " no se envió correo, revisar si proveedor tiene email registrado ";
         if ( $this->enviar_email && ($detalle->count() > 0 ) && ($data->estado_oc  == OrdenesCompra::STATUS_APROBADA2 )){
             $cc_user = User::select('email')->where('id', @Auth::user()->id)->first();
-            $cc = 'informatico.alvarado@gmail.com';  // dejar email de envío si no hay email del que está logueado
+            $cc = 'teledatadte@teledata.cl';  // dejar email de envío si no hay email del que está logueado
             if (isset($cc_user->email)) $cc = $cc_user->email;
 
             $oc = OrdenesCompra::find($data->id);
@@ -530,7 +530,7 @@ class OrdenesCompraController extends Controller
                 $cc_user = User::select('email')->where('id', $oc->usuarios_crea)->first();
             }
 
-            $cc = 'informatico.alvarado@gmail.com';  // dejar email de envío si no hay email del que está logueado
+            $cc = 'teledatadte@teledata.cl';  // dejar email de envío si no hay email del que está logueado
             if (isset($cc_user->email)) $cc = $cc_user->email;
 
             if (@Auth::user()->email != $cc) {
