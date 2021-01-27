@@ -25,9 +25,11 @@
         </ol>
     </div>
     <div class="col-lg-4">
-        <div class="head-list" style="padding: 10px;">
-            <a href="{{ url('/ocs/create') }}" class="btn btn-info"><i class="fa fa-plus"></i> Nueva Órden de Compra </a>
-        </div>
+        @if (@Auth::user()->nivel_oc > 1)
+            <div class="head-list" style="padding: 10px;">
+                <a href="{{ url('/ocs/create') }}" class="btn btn-info"><i class="fa fa-plus"></i> Nueva Órden de Compra </a>
+            </div>
+        @endif
     </div>
     <div class="row col-lg-12">
     @if(old('msg'))
@@ -53,11 +55,7 @@
 	@include('layouts.message')
 	@include('ordenes_compra.modales.lista_productos')
 	@include('ordenes_compra.modales.comentarios')
-	@include('ticket_ot.modal_cierre_ot')
-
-    @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
-        @include('ticket_ot.modal_cerrar_ot')
-    @endif
+    @include('ordenes_compra.modales.envia_oc')
 
     <div  class="table-responsive">
 	    <table class="table table-bordered dataTabless">
@@ -99,7 +97,9 @@
     				@if ($row->estado_oc  <= OrdenesCompra::STATUS_APROBADA2)
                         <a class="btn-sm fa fa-edit" href="{{ route('ocs.edit', $row->id) }}" title="EDITAR"></a>
     				@endif
-
+                    @if (($row->estado_oc  == OrdenesCompra::STATUS_APROBADA2) && ((@Auth::user()->id == $row->usuarios_crea ) || (@Auth::user()->nivel_oc > 3) || (@Auth::user()->nivel_oc > 4)))
+                        <a class="btn-sm enviar fa fa-send" attr="{{ $row->id }}" crea="{{ @$row->usuario_creador->nombre  }}" fecha="{{ @$row->fecha_solicitud }}" est="{{ $row->statusName() }}" prov="{{ @$row->proveedores->nombre }}" email="{{ @$row->proveedores->correo }}"  title="ENVIAR POR EMAIL"></a>
+                    @endif
     			</td>
     		</tr>
 		@endforeach
@@ -159,7 +159,7 @@
         $('#modal-productos').modal('show');
         // parametros para armar la data table
         var id = $(this).attr('attr');
-        $(".nro_soli").html(id);
+        $(".nro_oc").html(id);
 
         var url = "{{ url('ocs/productos') }}/"+id;
         try{
@@ -184,10 +184,47 @@
         }
     });
 
+    $(document).on('click', '.enviar', function() {
+        var id = $(this).attr('attr');
+        var url = "{{ url('ocs/sending') }}/"+id;
+        console.log(url);
+        swal({ 
+                title: "¿Seguro(a) que deseas enviar esta OC Nro " + id + "?", 
+                text: "Proveedor: " + $(this).attr('prov') + " email: " + $(this).attr('email'), 
+                type: "warning", 
+                showCancelButton: true,
+                cancelButtonText: "Cancelar", 
+                //cancelButtonColor: "#23C6C8",
+                //confirmButtonColor: "#DD6B55", 
+                confirmButtonText: "Enviar OC!", 
+                closeOnConfirm: true,
+                closeOnCancel: true,
+            },
+            function(isConfirm){
+                if(isConfirm){
+                    $.ajax({
+                        url: url,
+                        type: 'GET',
+                        //data: form,
+                        success: function(response) {
+                            if (response != 'error') {
+                                setTimeout('location.reload()', 3000);
+                                bootbox.alert(response.data);
+                            } else {
+                                bootbox.alert(response.data);
+                            }
+                        }
+                    });
+                }
+            }
+        );
+    });
+
     $(document).on('click', '.fa-comments', function() {
         $('#modal-comentarios').modal('show');
         // parametros para armar la data table
         var id = $(this).attr('attr');
+        $(".nro_oc").html(id);
         $(".crea").html($(this).attr('crea'));
         $(".fecha").html($(this).attr('fecha'));
         $(".est").html($(this).attr('est'));
@@ -204,9 +241,10 @@
 	        "ajax": url,
 	        "columns": [
 	                    { data: 'created_at', name: 'created_at', width: '15% !important' },
-	                    { data: 'usuarios_id', name: 'usuarios_id', width: '20% !important'},
+	                    { data: 'usuarios_id', name: 'usuarios_id', width: '15% !important'},
+                        { data: 'area_id', name: 'area_id', width: '10% !important'},
                         { data: 'tipo', name: 'tipo', width: '10% !important'},
-	                    { data: 'comentario', name: 'comentario', width: '55% !important'},
+	                    { data: 'comentario', name: 'comentario', width: '50% !important'},
 	                 ],
 	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 	    });

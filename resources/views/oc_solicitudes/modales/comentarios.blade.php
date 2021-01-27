@@ -3,7 +3,7 @@
 		<div class="modal-content">
 			<div class="modal-header" >
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-				<h4 class="modal-title" style="background-color:#03A9F4;color:#fff;padding:0.1em;"> &nbsp; Comentarios de la Solicitud <span class="nro_soli"> </span> </h4>
+				<h4 class="modal-title" style="background-color:#03A9F4;color:#fff;padding:0.1em;"> &nbsp; Comentarios de la Solicitud Nro.<span class="soli"> </span> </h4>
 				<div class="col-md-4"><b>Creado por: </b><span class="crea"></span></div>
 				<div class="col-md-5"><b>Fecha solicitud: </b><span class="fecha"></span></div>
 				<div class="col-md-3"><b>Estado: </b><span class="est"></span></div>
@@ -15,9 +15,10 @@
 						    <thead>
 						        <tr>
 						            <th style="width:15% !important">Fecha</th>
-						            <th style="width:20% !important">Usuario</th>
+						            <th style="width:15% !important">Creado por</th>
+						            <th style="width:10% !important">Área</th>
 						            <th style="width:10% !important">Tipo</th>
-						            <th style="width:55% !important">Comentario</th>
+						            <th style="width:50% !important">Comentario</th>
 						        </tr>
 						    </thead>
 						    <tbody></tbody>

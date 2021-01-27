@@ -8,6 +8,7 @@ use App\mantenedor_proveedor;
 use App\Models\OcAuditoria;
 use App\Models\OcSolicitud;
 use App\Models\OcComentario;
+use App\Models\OrdenesCompra;
 use App\Models\OcSolicitudDetalle;
 
 use Illuminate\Http\Request;
@@ -39,7 +40,7 @@ class OcSolicitudController extends Controller
             $user = Auth::user()->id;
             $ids = OcSolicitud::select('id')->where('usuarios_crea', $user)->pluck('id')->toArray();
             $data = OcSolicitud::with(['oc_solicitud_detalle'])
-                        ->whereIn('usuarios_crea', $ids)
+                        ->whereIn('id', $ids)
                         ->latest('fecha_solicitud')->paginate(50);
         } else {
             $data = OcSolicitud::with(['oc_solicitud_detalle'])->latest('fecha_solicitud')->paginate(200);
@@ -182,22 +183,47 @@ class OcSolicitudController extends Controller
 
     public function comentarios($id)
     {
-        $comentarios = OcComentario::with('usuario')->select( 'usuarios_id', \DB::raw('"comentario" AS tipo'), 'comentario', 'created_at')->where('oc_solicitud_id', $id);
-        $auditorias = OcAuditoria::with('usuario')->select( 'usuarios_id', \DB::raw('"evento" AS tipo'), \DB::raw('observaciones AS comentario'), 'created_at')->where('oc_solicitud_id', $id);
+        $comentarios = OcComentario::with('usuario')->select( 'usuarios_id', \DB::raw('" " AS area_id'), \DB::raw('"comentario" AS tipo'), 'comentario', 'created_at')->where('oc_solicitud_id', $id);
+        $auditorias = OcAuditoria::with('usuario')->select( 'usuarios_id', \DB::raw('" " AS area_id'), \DB::raw('"evento" AS tipo'), \DB::raw('observaciones AS comentario'), 'created_at')->where('oc_solicitud_id', $id);
         $comentarios->union($auditorias)->get();
         //dd($merged);
         return DataTables::of($comentarios)->editColumn('created_at', function ($t) {
                         return @date("Y-m-d H:i", @strtotime($t->created_at));
                 })->editColumn('usuarios_id', function ($t) {
                     if ($t->usuarios_id != 0) {
-                        return @$t->usuario->nombre . " (" . @$t->usuario->area->nombre . ")";
+                        return @$t->usuario->nombre;
                     } else {
                         return 'Sistema';
                     }
-                        
+                })->editColumn('area_id', function ($t) {
+                    if ($t->usuarios_id != 0) {
+                        return @$t->usuario->area->nombre;
+                    } else {
+                        return ' ';
+                    }
                 })->make(true);
     }
 
+    public function ordenes($id)
+    {
+        $ordenes = OcSolicitudDetalle::select('cantidad', 'productos_id', 'producto_nombre', 'id')->with('ordenes_detalle')->where('oc_solicitud_id', $id);
+        //dd($merged);
+        return DataTables::of($ordenes)
+                ->editColumn('productos_id', function ($t) {
+                        return @$t->productos->marca->nombre." " .@$t->productos->modelo->nombre;
+                })->editColumn('id', function ($t) {
+                    if (isset($t->ordenes_detalle) && ($t->ordenes_detalle->count() > 0)){
+                        //return '<a href="'.url("ocs",@$t->ordenes_detalle->ordenes_compras_id).'" class="fa fa-eye" title="VER OC"></a>';
+                        if ($t->ordenes_detalle->ordenes_compras->estado_oc >= OrdenesCompra::STATUS_APROBADA2) {
+                            return @$t->ordenes_detalle->ordenes_compras_id;
+                        } else {
+                            return " ";
+                        }
+                    } else {
+                        return " ";
+                    }
+                })->make(true);
+    }
     /**
      * Display the specified resource.
      *
@@ -278,6 +304,9 @@ class OcSolicitudController extends Controller
         if (isset($request->estado_solicitud) && ($solicitude->estado_solicitud != $request->estado_solicitud) ) {
             $solicitude->estado_solicitud = $request->estado_solicitud; $token = true; $cambio_estado = true;
             $modificaciones .= " nuevo estado = ".OcSolicitud::getStatusText($request->estado_solicitud);
+            $solicitude->fecha_aprobacion = null;
+            if ($request->estado_solicitud == OcSolicitud::STATUS_APROBADA)
+                $solicitude->fecha_aprobacion = date('Y-m-d H:i:s');
         }
         if (isset($request->aprobador) && ($solicitude->usuarios_aprueba != $request->aprobador )) {
             $solicitude->usuarios_aprueba = $request->aprobador; $token = true;
@@ -317,6 +346,11 @@ class OcSolicitudController extends Controller
             if (isset($cc_user->email)) $cc = $cc_user->email;
 
             $usuarios = User::select('email')->where('id', $soli->usuarios_aprueba)->get();
+            if ((@Auth::user()->id != $soli->usuarios_crea) && (@Auth::user()->id != $soli->usuarios_aprueba)) {
+                if (filter_var(@Auth::user()->email, FILTER_VALIDATE_EMAIL)) {
+                    $usuarios->push(@Auth::user()->email);
+                }
+            }
             if ( $usuarios->count() > 0 ) {
                 Mail::to($usuarios)
                 ->cc($cc)

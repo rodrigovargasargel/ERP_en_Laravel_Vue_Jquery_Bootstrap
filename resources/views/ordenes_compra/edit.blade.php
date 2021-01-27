@@ -248,6 +248,7 @@
 			                    </select>
 							</div>
 							<input type="hidden" name="detalle[{{ $x }}]" value="{{ $value->id }}" class="form-control">
+							<input type="hidden" name="solic_det_id[{{ $x }}]" value="{{ $value->oc_solicitud_detalle_id }}" class="form-control">
 						</div>
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">

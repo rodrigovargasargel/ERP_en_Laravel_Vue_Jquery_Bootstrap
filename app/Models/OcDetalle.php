@@ -21,6 +21,6 @@ class OcDetalle extends Model
     }
 
     public function oc_solicitud_detalle() {
-        return $this->belongsTo(OcSolicitudDetalle::class, 'oc_solicitud_detalle_id', 'id');
+        return $this->hasOne(OcSolicitudDetalle::class, 'oc_solicitud_detalle_id', 'id');
     }
 }

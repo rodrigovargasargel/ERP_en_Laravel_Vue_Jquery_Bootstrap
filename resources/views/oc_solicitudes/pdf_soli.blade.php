@@ -12,7 +12,7 @@
 			}
 			.borde-top{border-top: 1px solid green;}
 			.borde-abajo{border-bottom: 1px solid green;}
-			.bord3s{border: 1px solid green;}
+			.bord3s{border: 0.5px dotted green;}
 			.text-left{text-align: left;}
 			.text-right{text-align: right;}
 			.text-center{text-align: center;}
@@ -36,7 +36,7 @@
 								<tr>
 									<th class="text-right" > Fecha : </th>
 									<td class="borde-abajo" > {{ @$data->fecha_solicitud }} </td>
-									<th class="text-right" > Usuario crea : </th>
+									<th class="text-right" > Creado por : </th>
 									<td class="borde-abajo" > {{ @$data->usuario_creador->nombre }} </td>
 								</tr>
 								<tr>
@@ -49,7 +49,7 @@
 									<th class="text-right"> Usuario aprueba : </th>
 									<td class="borde-abajo"> {{ @$data->usuario_aprobador->nombre }} </td>
 									<th class="text-right"> Fecha aprobación : </th>
-									<td class="borde-abajo"> {{ @$data->fecha_aprobacion }} </td>
+									<td class="borde-abajo"> {{ $data->fecha_aprobacion != null ? @date("d-m-Y", @strtotime($data->fecha_aprobacion)) : ""}} </td>
 								</tr>								
 							</thead>
 						</table>
@@ -83,10 +83,10 @@
 			<tbody>
 				@foreach($detalle as $fila)
 				<tr>
-					<td>
+					<td class="bord3s text-right">
 						{{ @$fila->cantidad }} 
 					</td>
-					<td>	
+					<td class="bord3s">	
 						{{ @$fila->productos->marca->nombre }} 
 						&nbsp;&nbsp; 
 						{{ @$fila->producto_nombre }}

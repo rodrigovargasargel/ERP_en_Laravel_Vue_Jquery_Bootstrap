@@ -6,6 +6,7 @@ use App\producto;
 use App\mantenedor_proveedor;
 use App\Models\OcAuditoria;
 use App\Models\OcSolicitud;
+use App\Models\OcSolicitudDetalle;
 use App\Models\OcComentario;
 use App\Models\OcCondicion;
 use App\Models\OcDetalle;
@@ -13,6 +14,7 @@ use App\Models\OrdenesCompra;
 
 use Illuminate\Http\Request;
 use App\Mail\EmailAsignaOC;
+use App\Mail\EmailEnviaOC;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Auth;
 use App\User;
@@ -37,11 +39,11 @@ class OrdenesCompraController extends Controller
      */
     public function index()
     {
-        if (@Auth::user()->nivel_oc == 2){
+        if ((@Auth::user()->nivel_oc == 2) || (@Auth::user()->nivel_oc == 1)){
             $user = @Auth::user()->id;
             $ids = OrdenesCompra::select('id')->where('usuarios_crea', $user)->pluck('id')->toArray();
             $data = OrdenesCompra::with(['oc_detalle'])
-                        ->whereIn('usuarios_crea', $ids)
+                        ->whereIn('id', $ids)
                         ->latest('fecha_oc')->paginate(50);
         } else {
             $data = OrdenesCompra::with(['oc_detalle'])->latest('fecha_oc')->paginate(200);
@@ -174,7 +176,7 @@ class OrdenesCompraController extends Controller
                                         'mantenedor_proveedores_id' => $proveedor,
                                         'oc_condiciones_id' => $condiciones->id,
                                         'estado_oc' => $estado,
-                                        'observaciones' => $solicitud->observaciones ]);
+                                        'observaciones' => "" ]);
 
         OcAuditoria::create([   'usuarios_id' => @Auth::user()->id,
                                 'ordenes_compras_id' => $new_oc->id,
@@ -185,16 +187,19 @@ class OrdenesCompraController extends Controller
 
         $detalle = 0;
         foreach ($detalle_soli as $fila) {
-            $eq = OcDetalle::create([  'productos_id' => $fila->productos_id,
-                                    'producto_nombre' => $fila->producto_nombre,
-                                           'cantidad' => $fila->cantidad,
-                                        'precio_unit' => 0,
-                                     'descuento_porc' => 0,
-                                    'descuento_valor' => 0,
-                                              'total' => 0,
-                            'oc_solicitud_detalle_id' => $fila->id,
-                                 'ordenes_compras_id' => $new_oc->id ]);
-            $detalle++;
+            $agujita = OcDetalle::where('oc_solicitud_detalle_id', $fila->id)->first();
+            if (!isset($agujita->id)) {
+                $eq = OcDetalle::create([  'productos_id' => $fila->productos_id,
+                                        'producto_nombre' => $fila->producto_nombre,
+                                               'cantidad' => $fila->cantidad,
+                                            'precio_unit' => 0,
+                                         'descuento_porc' => 0,
+                                        'descuento_valor' => 0,
+                                                  'total' => 0,
+                                'oc_solicitud_detalle_id' => $fila->id,
+                                     'ordenes_compras_id' => $new_oc->id ]);
+                $detalle++;
+            }
         }
 
         $msge_email = 'Orden de Compra registrada correctamente.';
@@ -228,6 +233,7 @@ class OrdenesCompraController extends Controller
     public function grabarDetalle($request, $oc){
         $productos = 0;
         $total = 0;
+        $solicitudes = [];
         for ($i = 0; $i < 15 ; $i++) {
             ///****  GRABO LOS PRODUCTOS
             if ((( !is_null($request->equipo[$i]) && (trim($request->equipo[$i] ) != "") ) ||
@@ -249,6 +255,11 @@ class OrdenesCompraController extends Controller
                             'oc_solicitud_detalle_id' => @$request->solic_det_id[$i],
                                  'ordenes_compras_id' => $oc->id ]);
                     $total += $request->total[$i];
+
+                    if (isset($request->solic_det_id[$i]) && is_numeric($request->solic_det_id[$i])) {
+                        $solicitudes[] = $request->solic_det_id[$i];
+                    }
+
                 } else {
                     $eq = OcDetalle::create([  'productos_id' => $request->equipo[$i],
                                             'producto_nombre' => $request->producto[$i],
@@ -260,6 +271,9 @@ class OrdenesCompraController extends Controller
                                     'oc_solicitud_detalle_id' => @$request->solic_det_id[$i],
                                          'ordenes_compras_id' => $oc->id ]);
                     $total += $request->total[$i];
+                    if (isset($request->solic_det_id[$i]) && is_numeric($request->solic_det_id[$i])) {
+                        $solicitudes[] = $request->solic_det_id[$i];
+                    }
                 }
                 $productos++;
             } else { // si no hay datos, pero antes habia, los elimino
@@ -269,6 +283,36 @@ class OrdenesCompraController extends Controller
             }
         }
         $totales = OrdenesCompra::find($oc->id)->update(['total' => $total]);
+
+        // SI HAY SOLICITUD SE REVISA SI HAY QUE CAMBIAR DE ESTADO SOLICITUD
+        $solis = [];
+        if (count($solicitudes) > 0) {
+            $solis = OcSolicitudDetalle::whereIn('id', $solicitudes)->orderBy('oc_solicitud_id')->get();
+        }
+        $previo = 0;
+
+        foreach ($solis as $value) {
+            if ($previo != $value->oc_solicitud_id) {
+                $previo = $value->oc_solicitud_id;
+                $solic_dets = OcSolicitudDetalle::where('oc_solicitud_id', $value->oc_solicitud_id)->get();
+
+                $token = true;
+                foreach ($solic_dets as $value) {
+                    $agujita = OcDetalle::where('oc_solicitud_detalle_id', $value->id)->first();
+                    if (!isset($agujita->id)) {
+                        $token = false;
+                    }
+                }
+                if ($token) {
+                    $update = OcSolicitud::find($value->oc_solicitud_id)
+                    ->update(['estado_solicitud' => OcSolicitud::STATUS_OC_TOTAL]);
+                } else {
+                    $update = OcSolicitud::find($value->oc_solicitud_id)
+                    ->update(['estado_solicitud' => OcSolicitud::STATUS_OC_PARCIAL]);
+                }
+            }
+        }
+
         return $productos;
     }
 
@@ -283,19 +327,24 @@ class OrdenesCompraController extends Controller
 
     public function comentarios($id)
     {
-        $comentarios = OcComentario::with('usuario')->select( 'usuarios_id', \DB::raw('"comentario" AS tipo'), 'comentario', 'created_at')->where('ordenes_compras_id', $id);
-        $auditorias = OcAuditoria::with('usuario')->select( 'usuarios_id', \DB::raw('"evento" AS tipo'), \DB::raw('observaciones AS comentario'), 'created_at')->where('ordenes_compras_id', $id);
+        $comentarios = OcComentario::with('usuario')->select( 'usuarios_id', \DB::raw('" " AS area_id'), \DB::raw('"comentario" AS tipo'), 'comentario', 'created_at')->where('ordenes_compras_id', $id);
+        $auditorias = OcAuditoria::with('usuario')->select( 'usuarios_id', \DB::raw('" " AS area_id'), \DB::raw('"evento" AS tipo'), \DB::raw('observaciones AS comentario'), 'created_at')->where('ordenes_compras_id', $id);
         $comentarios->union($auditorias)->get();
         //dd($comentarios);
         return DataTables::of($comentarios)->editColumn('created_at', function ($t) {
                         return @date("Y-m-d H:i", @strtotime($t->created_at));
                 })->editColumn('usuarios_id', function ($t) {
                     if ($t->usuarios_id != 0) {
-                        return @$t->usuario->nombre . " (" . @$t->usuario->area->nombre . ")";
+                        return @$t->usuario->nombre;
                     } else {
                         return 'Sistema';
                     }
-                        
+                })->editColumn('area_id', function ($t) {
+                    if ($t->usuarios_id != 0) {
+                        return @$t->usuario->area->nombre;
+                    } else {
+                        return ' ';
+                    }
                 })->make(true);
     }
 
@@ -314,6 +363,40 @@ class OrdenesCompraController extends Controller
 
         return $pdf->stream();
     }
+
+    public function sending(OrdenesCompra $oc)
+    {
+        $data = $oc;
+        $detalle = OcDetalle::where('ordenes_compras_id', $data->id)->get();
+        $pdf = PDF::loadView('ordenes_compra.pdf_oc', compact('data', 'detalle'));
+        $msge_email = " no se envió correo, revisar si proveedor tiene email registrado ";
+        if ( $this->enviar_email && ($detalle->count() > 0 ) && ($data->estado_oc  == OrdenesCompra::STATUS_APROBADA2 )){
+            $cc_user = User::select('email')->where('id', @Auth::user()->id)->first();
+            $cc = 'informatico.alvarado@gmail.com';  // dejar email de envío si no hay email del que está logueado
+            if (isset($cc_user->email)) $cc = $cc_user->email;
+
+            $oc = OrdenesCompra::find($data->id);
+            if ( isset($oc->proveedores->correo) && filter_var($oc->proveedores->correo, FILTER_VALIDATE_EMAIL)) {
+                Mail::to($oc->proveedores->correo)
+                ->cc($cc)
+                ->send(new EmailEnviaOC($oc, $pdf));
+                if (Mail::failures()) {
+                    $msge_email = " error al enviar email a proveedor ... ";
+                } else {
+                    $msge_email = 'Orden de Compra enviada correctamente a '.$oc->proveedores->correo;
+                    $oc->estado_oc = OrdenesCompra::STATUS_ENVIADA;
+                    $oc->save();
+                }
+            } else {
+                $msge_email = 'No se encontró correo de proveedor para envío de E-mail... ';
+            }
+        }
+
+        return response()->json([
+            'data'=>$msge_email
+        ], 200);
+    }
+
 
     /**
      * Show the form for editing the specified resource.
@@ -348,15 +431,15 @@ class OrdenesCompraController extends Controller
         ]);
 
         if (($oc->usuarios_crea == @Auth::user()->id) && ($oc->estado_oc < OrdenesCompra::STATUS_APROBADA1)){
-            $token = false;
+            $token_e = false;
             for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
                 if ((( isset($request->equipo[$i]) && !is_null($request->equipo[$i]) && (trim($request->equipo[$i] ) != "")) || 
                    ( isset($request->producto[$i]) && !is_null($request->producto[$i]) && (trim($request->producto[$i] ) != "")) ) &&
                       ( isset($request->cantidad[$i]) && !is_null($request->cantidad[$i]) && (trim($request->cantidad[$i] ) != "")) ) {
-                     $token = true;
+                     $token_e = true;
                 }
             }              ///****  SI NO HAY PRODUCTOS DEVUELVO ERRORES
-            if (!$token) request()->validate(['productos' => 'required']);
+            if (!$token_e) request()->validate(['productos' => 'required']);
         }
 
         $aprobador = null;
@@ -407,7 +490,7 @@ class OrdenesCompraController extends Controller
 
         if ($token) $oc->save();
 
-        if (($oc->usuarios_crea == @Auth::user()->id) && ($oc->estado_oc < OrdenesCompra::STATUS_APROBADA1) && (isset($request->equipo[0]))){
+        if (($oc->usuarios_crea == @Auth::user()->id) && ($oc->estado_oc < OrdenesCompra::STATUS_APROBADA1) && ($token_e)){
             $detalle = $this->grabarDetalle($request, $oc);
         }
 
@@ -449,6 +532,13 @@ class OrdenesCompraController extends Controller
 
             $cc = 'informatico.alvarado@gmail.com';  // dejar email de envío si no hay email del que está logueado
             if (isset($cc_user->email)) $cc = $cc_user->email;
+
+            if (@Auth::user()->email != $cc) {
+                $agujita = $usuarios->where('email', @Auth::user()->email);
+                if (!isset($agujita->email)) {
+                    $usuarios->push(@Auth::user()->email);
+                }
+            }
 
             if ( $usuarios->count() > 0 ) {
                 Mail::to($usuarios)
