@@ -86,7 +86,7 @@ class Contacto_Factibilidad extends Model
 
     public function archivos_cotizaciones()
     {
-        return $this->hasMany(ArchivoCotizacion::class, 'contacto_factibilidades_id', 'id');
+        return $this->hasMany(ArchivoCotizacion::class, 'contacto_factibilidades_id', 'id')->where('eliminado',0);
     }
 
     public function getRutCompletoAttribute(){

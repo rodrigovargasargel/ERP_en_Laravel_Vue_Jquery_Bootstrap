@@ -150,7 +150,7 @@
                             </span>
 
                             <span v-if="cabecera.tipo == 'archivo'">
-                                <md-button class="md-icon-button" title="Descargar" v-for="(ar,idx) in item.archivos_cotizaciones" :key="idx" @click="descargar(ar)">
+                                <md-button class="md-icon-button" title="Abrir Modal" @click="abrir_modal_archivos(item,index)">
                                         <md-icon class="iconoverde">text_snippet</md-icon>
                                 </md-button>
                             </span>
@@ -302,6 +302,51 @@
         </div>
 
 
+        <!-- Modal Archivos -->
+        <div class="modal fade" id="modal_archivos" tabindex="-1" role="dialog" aria-labelledby="modal_archivos">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">Archivos</h4>
+            </div>
+            <div class="modal-body">
+                <div class="container-tabla">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Archivo</th>
+                                <th>Descargar</th>
+                                <th>Eliminar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(ar,idx) in archivos_descargas" :key="idx">
+                                <td>{{ar.nombre}}</td>
+                                <td>
+                                    <md-button class="md-icon-button" title="Abrir Modal" @click="descargar(ar)">
+                                            <md-icon class="iconoverde">cloud_download</md-icon>
+                                    </md-button>
+                                </td>
+                                <td>
+                                    <md-button v-if="ar.enviado_por_correo == 0" class="md-icon-button" title="Abrir Modal" @click="eliminar_archivo(ar,idx)">
+                                            <md-icon class="iconorojo">delete</md-icon>
+                                    </md-button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+            </div>
+            </div>
+        </div>
+        </div>
+
+
     </div>
 </template>
 <script>
@@ -383,7 +428,8 @@ export default {
         mensaje:'',
         pagina:1,
         factibilidad_actual:null,
-        index:null
+        index:null,
+        archivos_descargas:[]
     }),
     mounted(){
         this.cargarTipoClientes();
@@ -401,6 +447,21 @@ export default {
         searchOnTable () {
             this.searched = buscar(this.factibilidades, this.search)
             console.log('searched',this.searched);
+        },
+        async eliminar_archivo(ar,index){
+            await this.axios.post(`/archivo_cotizacion/${ar.id}/eliminar`).then((res)=>{
+                Vue.set(this.searched, this.index,res.data.data);
+                this.archivos_descargas = res.data.data.archivos_cotizaciones;
+                console.log('archivo_eliminado',res);
+            }).catch((error)=>{
+                console.log('error',error);
+            })
+        },
+        abrir_modal_archivos(item,index){
+            this.factibilidad_actual = item;
+            this.index = index;
+            this.archivos_descargas = item.archivos_cotizaciones;
+            $('#modal_archivos').modal('show');
         },
         subir_archivos(item,index){
             this.factibilidad_actual = item;
