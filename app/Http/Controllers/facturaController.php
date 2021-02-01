@@ -287,7 +287,7 @@ class facturaController extends Controller
 
         }
         else{
-            $mensaje = "DTE  Fallido :(";
+            $mensaje = "DTE  Fallido :(" .$FacturaBsale['status'];
             return response()
                 ->json(["success" => false, 'msg' => $mensaje,'url' => '']);
         }
