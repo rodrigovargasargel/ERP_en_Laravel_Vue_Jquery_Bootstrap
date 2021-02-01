@@ -23,26 +23,28 @@ $(document).ready(function () {
         itemsCustom: [
                [0, 2],
                [450, 1],
-               [600, 2],
-               [700, 3],
-               [1000, 4],
-               [1200, 4],
-               [1400, 4],
+               [600, 1],
+               [700, 2],
+               [1000, 2],
+               [1200, 3],
+               [1400, 3],
                [1600, 4]
              ],
-        navigation: false,
+        navigation: true,
+        nav: true,
         pagination: true,
         autoPlay: 3000, // set slide intervals here
-        stopOnHover: true
-
+        stopOnHover: true,
+        loop: true
     });
 
     // Used for main slider/carousel
 
     $("#main-carousel").owlCarousel({
 
-        navigation: false, // Show next and prev buttons
-        pagination: false,
+        navigation: true, // Show next and prev buttons
+        nav: true,
+        pagination: true,
         slideSpeed: 400,
         autoPlay: 6000, // set slide intervals here
         singleItem: true,
@@ -62,7 +64,8 @@ $(document).ready(function () {
 
     $("#quote-carousel").owlCarousel({
 
-        navigation: false, // Show next and prev buttons
+        navigation: true, // Show next and prev buttons
+        nav: true,
         pagination: false,
         slideSpeed: 300,
         paginationSpeed: 400,

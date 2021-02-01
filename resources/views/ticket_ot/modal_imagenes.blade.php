@@ -70,13 +70,13 @@
 		</div>
 	</div>
 	<hr>
-	<div class="col-lg-12">
+	<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
 		<div class="row">
 			<div class="col-lg-12"> <h3> Imágenes </h3> </div>
 		</div>
 	  	<div class="row">
 	  		<section id="screenshots" class="pattern01">
-	  			<div class="container">
+	  			<!--<div class="container"> -->
 					<div id="shoots" class="owl-carousel owl-theme" >
 		            @foreach($imagenes as $img )
 		            	@if ($img->extension == 'jpeg' || $img->extension == 'jpg' || $img->extension == 'png')
@@ -89,7 +89,7 @@
 			            @endif
 		            @endforeach
 	          	</div>
-	         </div>
+	        <!-- </div>-->
          </section>
 	  	</div>
 	</div>
