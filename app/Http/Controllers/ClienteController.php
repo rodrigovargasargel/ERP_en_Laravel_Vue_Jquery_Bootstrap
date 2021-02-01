@@ -95,7 +95,7 @@ class ClienteController extends Controller
             'giro'=>'required',
             'region'=>'required',
             'ciudad'=>'required',
-            'contacto'=>'required',
+
             'telefono'=>'required',
             'correo'=>'required|email',
         ]);
