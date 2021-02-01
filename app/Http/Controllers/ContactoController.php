@@ -31,7 +31,7 @@ class ContactoController extends Controller
     {
         $request->validate([
             'contacto'=>'required',
-            'rut'=>'required'
+
         ]);
         $contacto->fill($request->all())->save();
 
