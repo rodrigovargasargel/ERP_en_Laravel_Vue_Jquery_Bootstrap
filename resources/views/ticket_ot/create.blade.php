@@ -161,10 +161,12 @@
 						<div class="col-xs-8 col-sm-7 col-md-8">
 
 							<div class="form-group sin-bottom">
+
 								<select style="width:100%" name="equipo[{{ $i }}]" class="form-control equipo">
 			                        <option value=""> -- Escriba y/o seleccione equipo -- </option>
+
 			                        @foreach($equipos as $fila )
-			                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->codigo_barra}} {{@$fila->descripcion}}</option>
+			                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->codigo_barra}}  {{@$fila->descripcion}}</option>
 			                        @endforeach
 			                    </select>
 							</div>

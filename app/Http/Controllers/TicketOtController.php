@@ -120,7 +120,7 @@ class TicketOtController extends Controller
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
 
         $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->orderBy('nombre')->get();
-        $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
+        $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id', 'codigo_barra', 'descripcion')->get();
 
         $horarios = TicketHorario::select('id', 'hora_desde', 'hora_hasta')->get();
         return view('ticket_ot.create', compact('ticket', 'estados', 'equipos', 'tecnicos', 'trabajos_ot', 'horarios'));
