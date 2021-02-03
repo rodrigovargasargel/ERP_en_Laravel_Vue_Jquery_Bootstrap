@@ -38,10 +38,10 @@
 				<td width="50%"> 
 					<table width="100%">
 						<tbody>
-							<tr><td>CVT Telecomunicaciones Limitada </td></tr>
-							<tr><td>Terraplén 675, Puerto Varas </td></tr>
-							<tr><td>77.950.980-k </td></tr>
-							<tr><td>56-652566600 </td></tr>
+							<tr><td> Teledata Chile SPA </td></tr>
+							<tr><td> Terraplén 675, Puerto Varas </td></tr>
+							<tr><td> 76.722.248−3 </td></tr>
+							<tr><td> 56-652566600 </td></tr>
 						</tbody>
 					</table>
 				</td>

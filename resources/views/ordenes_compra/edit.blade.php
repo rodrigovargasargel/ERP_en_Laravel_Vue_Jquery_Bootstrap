@@ -3,7 +3,7 @@
 @section('content')
 <?php use \App\Models\OrdenesCompra;  ?>
 <link href="{!! asset('css/plugins/select2/select2.min.css') !!}" rel="stylesheet" />
-<style type="text/css">.hr-sin-top{margin-top: 0px}</style>
+<style type="text/css"> .hr-sin-top{margin-top: 0px} .borde-top{border-top: 1px solid green;} .borde-abajo{border-bottom: 1px solid green !important;} .bord3s{border: 0.5px dotted green;} </style>
 
 <div class="row wrapper border-bottom white-bg page-heading">
     <div class="col-md-10">
@@ -219,21 +219,37 @@
 
 		@csrf
 		<div class="row">
-			<div class="col-xs-12 col-sm-12 col-md-12 bordecitoh">
+			<div class="col-xs-12 col-sm-12 col-md-12">
 				<div class="row">
-					<p>
-						<span class="col-xs-6 col-sm-6 col-md-3"><b> Equipos / materiales: </b> </span>
-						<span class="col-xs-6 col-sm-6 col-md-3"><b> Detalle: </b> </span> 
-						<span class="col-xs-4 col-sm-2 col-md-1"><b> Cantidad </b> </span>
-						<span class="col-xs-4 col-sm-3 col-md-1"><b> $ Neto </b> </span>
-						<span class="col-xs-4 col-sm-2 col-md-1"><b> $ Descto </b> </span>
-						<span class="col-xs-4 col-sm-3 col-md-2"><b> Total Neto</b> </span>
-						<span class="col-xs-4 col-sm-1 col-md-1"> &nbsp;</span>
-					</p>
+					@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc < OrdenesCompra::STATUS_APROBADA1))
+						<p>
+							<span class="col-xs-6 col-sm-6 col-md-3"><b> Equipos / materiales: </b> </span>
+							<span class="col-xs-6 col-sm-6 col-md-3"><b> Detalle: </b> </span> 
+							<span class="col-xs-4 col-sm-2 col-md-1"><b> Cantidad </b> </span>
+							<span class="col-xs-4 col-sm-3 col-md-1"><b> $ Neto </b> </span>
+							<span class="col-xs-4 col-sm-2 col-md-1"><b> $ Descto </b> </span>
+							<span class="col-xs-4 col-sm-3 col-md-2"><b> Total Neto</b> </span>
+							<span class="col-xs-4 col-sm-1 col-md-1"> + &nbsp; - </span>
+						</p>
+					@else
+						<table width="100%" class="table table-responsive table-bordered">
+							<thead>
+								<tr>
+									<th width="30%" class="borde-abajo"> Equipos / materiales </th>
+									<th width="30%" class="borde-abajo"> Detalle </th>
+									<th width="10%" class="borde-abajo"> Cantidad </th>
+									<th width="10%" class="borde-abajo"> $ Neto </th>
+									<th width="10%" class="borde-abajo"> $ Descto </th>
+									<th width="10%" class="borde-abajo"> Total Neto</th>
+								</tr>
+							</thead>
+						</table>
+					@endif
 				</div>
-				<hr class="hr-sin-top">
+
 				@php ( $filas_visibles = $detalle->count() )
 				@php ( $x = 0 )
+				@php ( $neto = 0 )
 
 				@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc < OrdenesCompra::STATUS_APROBADA1))
 				  @foreach ($detalle as $value)
@@ -291,6 +307,7 @@
 						</div>
 					</div>
 					@php ( $x++ )
+					@php ( $neto += $value->total )
 				  @endforeach
 
 				  @if($x == 0)
@@ -385,44 +402,54 @@
 					</div>
 				  @endfor
 				@else
-					@foreach ($detalle as $value)
-						<div class="row show" id="filita_{{ $x }}">
-							<div class="col-xs-6 col-sm-6 col-md-3">
-								<div class="form-group sin-bottom">
+				<div class="row">
+					<table class="table table-responsive table-bordered">
+						<tbody>
+							@foreach ($detalle as $value)
+							<tr id="filita_{{ $x }}">
+								<td width="30%" class="">
 									<li>
 										{{ @$value->productos->descripcion. " " . @$value->productos->marca->nombre . " " . @$value->productos->modelo->nombre }}
 									</li>
-								</div>
-							</div>
-							<div class="col-xs-6 col-sm-6 col-md-3">
-								<div class="form-group sin-bottom">
+								</td>
+								<td width="30%" class="">
 									{{ $value->producto_nombre }}
-								</div>
-							</div>
-							<div class="col-xs-4 col-sm-2 col-md-1">
-								<div class="form-group sin-bottom">
+								</td>
+								<td width="10%" class="text-right">
 									{{ $value->cantidad }}
-								</div>
-							</div>
-							<div class="col-xs-4 col-sm-3 col-md-1">
-								<div class="form-group sin-bottom">
-									{{ $value->precio_unit }}
-								</div>
-							</div>
-							<div class="col-xs-4 col-sm-2 col-md-1">
-								<div class="form-group sin-bottom">
-									{{ $value->descuento_valor }}
-								</div>
-							</div>	
-							<div class="col-xs-4 col-sm-3 col-md-2">
-								<div class="form-group sin-bottom">
-									{{ $value->total }}
-								</div>
-							</div>	
-						</div>
-						<hr class="hr-sin-top">
-					@endforeach
+								</td>
+								<td width="10%" class="text-right">
+									{{ number_format($value->precio_unit, 0, ',', '.') }}
+								</td>
+								<td width="10%" class="text-right">
+									{{ number_format($value->descuento_valor, 0, ',', '.') }}
+								</td>
+								<td width="10%" class="text-right">
+									{{ number_format($value->total, 0, ',', '.') }}
+								</td>
+							</tr>
+							@php ( $neto += $value->total )
+							@endforeach
+						</tbody>
+					</table>
+				</div>
 				@endif
+				<table class="table table-responsive table-bordered">
+					<tbody>
+						<tr>
+							<th width="80%" class="text-right">NETO</th>
+							<th width="20%" class="text-right">{{ number_format($neto, 0, ',', '.') }}</th>
+						</tr>
+						<tr>
+							<th width="80%" class="text-right">IVA</th>
+							<th width="20%" class="text-right">{{ number_format(($neto*0.19), 0, ',', '.') }}</th>
+						</tr>
+						<tr>
+							<th width="80%" class="text-right">TOTAL</th>
+							<th width="20%" class="text-right">{{ number_format(($neto*1.19), 0, ',', '.') }}</th>
+						</tr>
+					</tbody>
+				</table>
 			</div>
 		</div>
 		<hr>
