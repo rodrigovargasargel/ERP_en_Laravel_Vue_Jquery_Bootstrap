@@ -41,7 +41,8 @@ class OrdenesCompraController extends Controller
     {
         if ((@Auth::user()->nivel_oc == 2) || (@Auth::user()->nivel_oc == 1)){
             $user = @Auth::user()->id;
-            $ids = OrdenesCompra::select('id')->where('usuarios_crea', $user)->pluck('id')->toArray();
+           // $ids = OrdenesCompra::select('id')->where('usuarios_crea', $user)->pluck('id')->toArray();
+            $ids = OrdenesCompra::select('id')->pluck('id')->toArray();
             $data = OrdenesCompra::with(['oc_detalle'])
                         ->whereIn('id', $ids)
                         ->latest('fecha_oc')->paginate(50);
