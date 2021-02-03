@@ -63,7 +63,8 @@
     		<tr>
     			<th> N° OC.</th>
     			<th> Fecha </th>
-    			<th> Usuario </th>
+    			<th> Creado Por</th>
+                <th> Área </th>
     			<th> Proveedor</th>
                 <th> Condiciones</th>
     			<th> Detalle </th>
@@ -77,11 +78,12 @@
     		<tr>
     			<td> {{ @$row->id }}
                     @if ($row->estado_oc  >= OrdenesCompra::STATUS_APROBADA2)
-                        <a class="fa fa-eye" href="{{ route('ocs.show', $row->id) }}" target=”_blank” title="VER"></a>
+                        <a class="fa fa-file-pdf-o" href="{{ route('ocs.show', $row->id) }}" target=”_blank” title="VER"></a>
                     @endif
                 </td>
     			<td> {{ date('d-m-Y H:i', strtotime(@$row->fecha_oc)) }} </td>
     			<td> {{ @$row->usuario_creador->nombre }} </td>
+                <td> {{ @$row->usuario_creador->area->nombre }} </td>
     			<td> {{ @$row->proveedores->nombre }} </td>
                 <td> {{ @$row->condiciones->nombre }} </td>
     			<td> {{ @$row->oc_detalle->count() }} <i class="productos fa fa-eye" attr="{{ $row->id }}"></i> </td>

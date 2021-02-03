@@ -139,7 +139,7 @@
 
 		<div class="row">
 			<div class="col-xs-12 col-sm-12 col-md-12 text-center">
-				<button type="submit" class="ladda-button btn btn-primary"  data-style="expand-left">Grabar</button>
+				<button type="submit" class="ladda-button btn btn-primary"  data-style="expand-left"><i class="fa fa-save"></i> Crear Solicitud</button>
 			</div>
 		</div>
 	</form>

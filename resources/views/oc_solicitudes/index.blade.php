@@ -61,6 +61,7 @@
     			<th> N° Solic.</th>
     			<th> Fecha </th>
     			<th> Creado Por </th>
+                <th> Área </th>
     			<th> Proveedor</th>
     			<th> Det.</th>
                 <th> c/OC</th>
@@ -77,6 +78,7 @@
                 </td>
     			<td> {{  date('d-m-Y H:i', strtotime(@$row->fecha_solicitud))  }} </td>
     			<td> {{ @$row->usuario_creador->nombre }} </td>
+                <td> {{ @$row->usuario_creador->area->nombre }} </td>
     			<td> {{ @$row->proveedores->nombre }} </td>
     			<td> {{ @$row->oc_solicitud_detalle->count() }} <i class="productos fa fa-eye" attr="{{ $row->id }}"></i></td>
                 <td>
