@@ -36,10 +36,14 @@ class mantenedor_bodega extends Model
     public function traslados_origen(){
         return $this->hasMany(existencias_traslados::class,'bodega_origen_id');
     }
+    
     public function traslados_destino(){
         return $this->hasMany(existencias_traslados::class,'bodega_destino_id');
     }
 
+    public function ocs(){
+        return $this->hasMany(\App\Model\OrdenesCompra::class,'mantenedor_bodegas_id');
+    }
 
 
 

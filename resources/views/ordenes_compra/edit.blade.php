@@ -196,18 +196,39 @@
 					<p> {{ @$data->statusName() }} </p>
 				@endif
 			</div>
-			
+			<div class="col-xs-12 col-sm-3 col-md-3">
+				<strong> Bodega destino:</strong>
+				@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc <= OrdenesCompra::STATUS_RECHAZO1))
+					<select name="bodega" class="form-control bodega">
+		                @foreach($bodegas as $fila )
+		                    <option value="{{$fila->id}}" 
+		                    	@if (collect(old('bodega'))->contains($fila->id))
+		                    		selected
+		                    	@else
+		                    		{{ @$data->mantenedor_bodegas_id == $fila->id ? 'selected' : '' }} 
+		                    	@endif
+		                    > 
+		                    	{{ @$fila->nombre}}
+		                    </option>
+		                @endforeach
+		            </select>
+		        @else
+		        <p>
+		        	{{@$data->bodegas->nombre}}
+		        </p>
+		        @endif
+			</div>
 			@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc == OrdenesCompra::STATUS_CREADA))
-				<div class="col-xs-12 col-sm-12 col-md-12">
+				<div class="col-xs-12 col-sm-9 col-md-9">
 					<strong> Observación:</strong>
 					<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') != null ? old('observaciones') : $data->observaciones }}">
 				</div>
 			@else
-				<div class="col-xs-12 col-sm-6 col-md-6">
+				<div class="col-xs-12 col-sm-4 col-md-4">
 					<strong> Observación Orden de Compra:</strong>
 					<p> {{ @$data->observaciones }} </p>
 				</div>
-				<div class="col-xs-12 col-sm-6 col-md-6">
+				<div class="col-xs-12 col-sm-5 col-md-5">
 					<strong> * Observación / Comentario:</strong>
 					<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') }}">
 				</div>
@@ -294,14 +315,14 @@
 						<div class="col-xs-4 col-sm-1 col-md-1">
 						@if ( ( $x + 1 ) >= $filas_visibles )
 							<div class="btn btn-success btn-sm mas2" id="mas_{{$x}}" fila="{{$x}}">
-								<b>+</b>
+								+
 							</div>
 							<div class="btn btn-danger btn-sm menos" id="menos_{{$x}}" fila="{{$x}}">
-								<b>-</b>
+								-
 							</div>
 						@else
 							<div class="btn btn-danger btn-sm menos" id="menos_{{$x}}" fila="{{$x}}">
-								<b>-</b>
+								-
 							</div>
 						@endif
 						</div>
@@ -438,15 +459,15 @@
 					<tbody>
 						<tr>
 							<th width="80%" class="text-right">NETO</th>
-							<th width="20%" class="text-right">{{ number_format($neto, 0, ',', '.') }}</th>
+							<th width="20%" class="text-right" id="tdNeto">{{ number_format($neto, 0, ',', '.') }}</th>
 						</tr>
 						<tr>
 							<th width="80%" class="text-right">IVA</th>
-							<th width="20%" class="text-right">{{ number_format(($neto*0.19), 0, ',', '.') }}</th>
+							<th width="20%" class="text-right" id="tdIva">{{ number_format(($neto*0.19), 0, ',', '.') }}</th>
 						</tr>
 						<tr>
 							<th width="80%" class="text-right">TOTAL</th>
-							<th width="20%" class="text-right">{{ number_format(($neto*1.19), 0, ',', '.') }}</th>
+							<th width="20%" class="text-right" id="tdTotal">{{ number_format(($neto*1.19), 0, ',', '.') }}</th>
 						</tr>
 					</tbody>
 				</table>
@@ -485,6 +506,11 @@
 	    	});
 
 	    	$('.proveedor').select2({
+				tags: false,
+				selectOnClose: true,
+	    	});
+
+	    	$('.bodega').select2({
 				tags: false,
 				selectOnClose: true,
 	    	});
@@ -568,6 +594,7 @@
         				descto = dscto;
         			}
         			$('.total'+pos).val(valor * cant - descto);
+
         		} else {
         			$('.total'+pos).val("");
         		}
@@ -576,19 +603,37 @@
         	}
         }
 
+        function sumar() {
+			var total = 0;
+			$(".total").each(function() {
+			    if (isNaN(parseFloat($(this).val()))) {
+			      total += 0;
+			    } else {
+			      total += parseFloat($(this).val());
+			    }
+			});
+			document.getElementById('tdNeto').innerHTML = total.toFixed(0);
+			document.getElementById('tdIva').innerHTML = (total*0.19).toFixed(0);
+			document.getElementById('tdTotal').innerHTML = (total*1.19).toFixed(0);
+		}
+
+
         $('.cant').on('change', function() {
         	var pos = $(this).attr("pos");
-        	calcula_total(pos)
+        	calcula_total(pos);
+        	sumar();
         })
 
         $('.precio').on('change', function() {
         	var pos = $(this).attr("pos");
-        	calcula_total(pos)
+        	calcula_total(pos);
+        	sumar();
         })
 
         $('.dscto').on('change', function() {
         	var pos = $(this).attr("pos");
-        	calcula_total(pos)
+        	calcula_total(pos);
+        	sumar();
         })
 	</script>
 @stop

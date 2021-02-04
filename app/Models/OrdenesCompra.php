@@ -10,7 +10,7 @@ class OrdenesCompra extends Model
     protected $table = 'ordenes_compras';
     public $timestamps = false;
 
-    protected $fillable = ['fecha_oc', 'usuarios_crea', 'mantenedor_proveedores_id', 'oc_condiciones_id', 'estado_oc', 'url_oc', 'observaciones', 'neto', 'descuento', 'iva', 'total','aprobacion1','fecha_aprobacion1','aprobacion2','fecha_aprobacion2'];
+    protected $fillable = ['fecha_oc', 'usuarios_crea', 'mantenedor_proveedores_id', 'mantenedor_bodegas_id', 'oc_condiciones_id', 'estado_oc', 'url_oc', 'observaciones', 'neto', 'descuento', 'iva', 'total','aprobacion1','fecha_aprobacion1','aprobacion2','fecha_aprobacion2'];
 
     const STATUS_CREADA         =   1;
     const STATUS_RECHAZADA      =   2;
@@ -103,6 +103,9 @@ class OrdenesCompra extends Model
 
     public function proveedores() {
         return $this->belongsTo(\App\mantenedor_proveedor::class, 'mantenedor_proveedores_id', 'id');
+    }
+    public function bodegas(){
+        return $this->belongsTo(\App\mantenedor_bodega::class, 'mantenedor_bodegas_id');
     }
 
     public function usuario_creador() {

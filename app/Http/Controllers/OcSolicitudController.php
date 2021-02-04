@@ -50,6 +50,32 @@ class OcSolicitudController extends Controller
             ->with('i', (request()->input('page', 1) - 1) * 20);
     }
 
+    
+
+    public function lista_filtro(Request $request)
+    {
+        if (Auth::user()->nivel_oc == 1){
+            $user = Auth::user()->id;
+            if (isset($request->status) && ($request->status != "")) {
+                $ids = OcSolicitud::select('id')->where('usuarios_crea', $user)->where('estado_solicitud', $request->status)->pluck('id')->toArray();
+            } else {
+                $ids = OcSolicitud::select('id')->where('usuarios_crea', $user)->pluck('id')->toArray();
+            }
+            $data = OcSolicitud::with(['oc_solicitud_detalle'])
+                        ->whereIn('id', $ids)
+                        ->latest('fecha_solicitud')->paginate(50);
+        } else {
+            if (isset($request->status) && ($request->status != "")) {
+                $data = OcSolicitud::with(['oc_solicitud_detalle'])->where('estado_solicitud', $request->status)->latest('fecha_solicitud')->paginate(200);
+            } else {
+                $data = OcSolicitud::with(['oc_solicitud_detalle'])->latest('fecha_solicitud')->paginate(200);
+            }
+        }
+
+        return view('oc_solicitudes.index',['data' => $data, 'filtro' => $request->status])
+            ->with('i', (request()->input('page', 1) - 1) * 20);
+    }
+
     /**
      * Show the form for creating a new resource.
      *

@@ -65,6 +65,9 @@
       <span class="parrafo">{{ @$soli->observaciones }}</span>
     </h4>
 
+    <h4 class="sub-titulo">Link:
+      <span class="parrafo">{{ route('solicitudes.index') }}</span>
+    </h4>
     <hr>
 
     <h4 class="sub-titulo">Equipos / materiales solicitados: </h4>
