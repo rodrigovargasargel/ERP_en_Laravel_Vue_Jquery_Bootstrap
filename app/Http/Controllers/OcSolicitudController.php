@@ -142,7 +142,7 @@ class OcSolicitudController extends Controller
         $detalle = $this->grabarDetalle($request, $new_soli);
 
         $msge_email = 'Solicitud registrada correctamente.';
-        
+       // dd('aprobador: '.$request->aprobador. ' ')
         if (isset($request->aprobador) && $this->enviar_email && ($detalle > 0 )){
             $cc_user = User::select('email')->where('id', Auth::user()->id)->first();
             $cc = 'teledatadte@teledata.cl';  // dejar email de envío si no hay email del que está logueado

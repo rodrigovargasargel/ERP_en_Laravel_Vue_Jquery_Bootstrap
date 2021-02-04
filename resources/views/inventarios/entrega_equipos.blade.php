@@ -61,6 +61,9 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="form-group">
+                                <textarea class="form-control" name="observaciones" id="observaciones" placeholder="Observaciones: Escribe algo aqui..."  rows="5"> OT N°:  </textarea>
+                            </div>
 
 
                             <div class="cliente_servicio" id="cliente_servicio" style="display: none;">
@@ -157,7 +160,7 @@
                                                         </td>
                                                             <td>{{$detalle->producto->codigo_barra}}</td>
                                                         <td><small>{{ $detalle->mac_serie}}</small></td>
-                                                        <td> <small>{{@$detalle->producto->tipo_producto->nombre}} {{@$detalle->producto->marca->nombre}} {{@$detalle->producto->modelo->nombre}}</small></td>
+                                                        <td> <small>{{@$detalle->producto->descripcion}} {{@$detalle->producto->marca->nombre}} {{@$detalle->producto->modelo->nombre}}</small></td>
 
                                                     </tr>
                                                 <?php $contador=$contador+1; ?>
@@ -173,7 +176,7 @@
                                             </tfoot>
                                         </table>
                                         <div class="form-group">
-                                            <textarea class="form-control" name="observaciones" id="observaciones" placeholder="Observaciones: Escribe algo aqui..."  rows="5"> OT N°:  </textarea>
+
                                         </div>
                                         <div class="hr-line-dashed"  style="border: 1px solid;  border-color: #5cb85c;"></div>
                                         <div class="form-group">
@@ -294,7 +297,7 @@
 
                             $("#tabla_detalle").append("</td></div>" +
                                 "<td>" + data.coleccion[i].producto.codigo_barra + "</td>" +
-                                "<td>" + mac_serie_con_formato + "</td><td><small>" + data.coleccion[i].producto.tipo_producto.nombre + " " + data.coleccion[i].producto.marca.nombre + " " + data.coleccion[i].producto.modelo.nombre + "</small></td></tr>")
+                                "<td>" + mac_serie_con_formato + "</td><td><small>" + data.coleccion[i].producto.codigo_barra + " " + data.coleccion[i].producto.descripcion + " " + data.coleccion[i].producto.modelo.nombre + "</small></td></tr>")
 
                         }
 

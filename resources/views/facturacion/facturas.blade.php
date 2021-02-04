@@ -439,7 +439,7 @@
 
 
             $('.dataTables-example').DataTable({
-
+                "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
                 pageLength: 25,
                 order: [[0, "desc"]],
                 responsive: true,

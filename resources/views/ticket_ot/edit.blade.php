@@ -243,7 +243,7 @@
 								<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
 			                        <option value=""> -- Seleccione o Ingrese uno nuevo -- </option>
 			                        @foreach($equipos as $fila )
-			                            <option value="{{$fila->id}}" {{ ($value->equipo_id == $fila->id) ? 'selected' : '' }}> {{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}} </option>
+			                            <option value="{{$fila->id}}" {{ ($value->equipo_id == $fila->id) ? 'selected' : '' }}> {{ @$fila->codigo_barra}} {{@$fila->descripcion}} </option>
 			                        @endforeach
 			                    </select>
 							</div>
@@ -273,7 +273,7 @@
 								<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
 			                        <option value=""> -- Escriba y/o seleccione equipo -- </option>
 			                        @foreach($equipos as $fila )
-			                            <option value="{{$fila->id}}" {{ old('equipo.'.$x) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
+			                            <option value="{{$fila->id}}" {{ old('equipo.'.$x) == $fila->id ? 'selected' : '' }}>{{ @$fila->codigo_barra}} {{@$fila->descripcion}}</option>
 			                        @endforeach
 			                    </select>
 							</div>
@@ -300,7 +300,7 @@
 								<select style="width:100%" name="equipo[{{ $i }}]" class="form-control equipo">
 			                        <option value=""> -- Escriba y/o seleccione equipo -- </option>
 			                        @foreach($equipos as $fila )
-			                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
+			                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->codigo_barra}} {{@$fila->descripcion}}</option>
 			                        @endforeach
 			                    </select>
 							</div>

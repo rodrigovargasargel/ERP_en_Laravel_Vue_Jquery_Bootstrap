@@ -6,7 +6,7 @@
                         <a data-toggle="dropdown" class=" dropdown-toggle" href="#">
                             <span class="clear">
                                 <span class="block m-t-xs">
-                                    <strong class="font-bold"><i class="fa fa-user-circle-o"></i> {{@Auth::user()->nombre}} {{@Auth::user()->email}}</strong>
+                                    <strong class="font-bold"><i class="fa fa-user-circle-o"></i> {{@Auth::user()->nombre}} {{@Auth::user()->email}} </strong>
                                 </span> <span class="text-muted text-xs block"><i class="fa fa-arrow-circle-o-down"></i> <b class="caret"></b></span>
                             </span>
                         </a>
@@ -40,7 +40,7 @@
                                 <a href="{{ route('tickets.create') }}"><i class="fa fa-plus-circle"> </i>Crear Ticket <span class="nav-label"></span> </a>
                             </li>
                             <li>
-                                <a href="{{ route('tickets.index') }}"><i class="glyphicon glyphicon-list-alt"> </i>Lista <span class="nav-label"></span> </a>
+                                <a href="{{ route('tickets.index') }}" id="toggleSpinners"><i class="glyphicon glyphicon-list-alt"> </i>Lista <span class="nav-label"></span> </a>
                             </li>
 
                             <li>

@@ -162,8 +162,8 @@ class facturaController extends Controller
         $date = Carbon::now();
         $mes_actual= $date->format('F'); // July
         $mes_anterior= $date->subMonth()->format('F'); // June
-        $mes_actual="Noviembre";
-        $mes_anterior="Octubre";
+        $mes_actual="Febrero";
+        $mes_anterior="Enero";
         // dd($request->factura['rut']);
         // $servicio=Servicio::query()->with('clientes')->where('id','=',$servicio)->first();
         //dd($servicio);
@@ -237,8 +237,9 @@ class facturaController extends Controller
                         $Valor = $Detalle["Valor"]*$UF;
                         $Descuento = $Detalle['Descuento'];
                         //$Valor = $Descuento * $UF;
-                        $Descuento_real = $Valor * $Descuento;
                         $iva=($Valor*0.19);
+                        $Descuento_real = ($Valor + $iva) * ($Descuento/100);
+
                         $total_con_iva = ($Valor + $iva)-$Descuento_real;
 
                         $sql_detalle = new factura_detalle();
@@ -246,7 +247,7 @@ class facturaController extends Controller
                         $sql_detalle->Concepto = $Concepto;
 
                         $sql_detalle->Valor = $Valor;
-                        $sql_detalle->Descuento = $Descuento;
+                        $sql_detalle->Descuento = $Descuento/100;
                         $sql_detalle->Cantidad = $Cantidad;
                         $sql_detalle->Total =$total_con_iva;
                         $sql_detalle->IdServicio = $Detalle["Id"];
@@ -301,8 +302,8 @@ class facturaController extends Controller
         $mes_actual= $date->format('F'); // July
         $mes_anterior= $date->subMonth()->format('F'); // June
 
-        $mes_actual="Diciembre";
-        $mes_anterior="Noviembre";
+        $mes_actual="Febrero";
+        $mes_anterior="Enero";
 
         $TipoToken = $TipoToken;
         // $run = new Method;
@@ -1623,7 +1624,7 @@ class facturaController extends Controller
             ->endOfDay()          // 2018-09-29 23:59:59.000000
             ->toDateTimeString(); //
           // dd($fecha_fin);
-            $facturas=factura::query()->with('detalle')->with('cliente')->with('devoluciones')
+            $facturas=factura::query()->with('detalle')->with('cliente')->with('devoluciones')->with("clasificacion")
                 ->where('EstatusFacturacion','!=',0)
                 ->whereBetween('FechaFacturacion', [$from, $to])
                 ->orderBy('Id','Desc')->get();

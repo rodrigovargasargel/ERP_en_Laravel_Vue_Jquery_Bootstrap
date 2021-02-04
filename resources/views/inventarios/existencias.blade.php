@@ -59,7 +59,7 @@
                                                 <small>{{$compra->producto->codigo_barra}}</small>
                                             </td>
                                             <td>
-                                                <small>{{$compra->producto->tipo_producto->nombre}} {{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}</small>
+                                                <small>{{$compra->producto->descripcion}} // {{$compra->producto->tipo_producto->nombre}} {{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}</small>
                                             </td>
                                             <td>
                                                 <small>{{$compra->bodega->nombre}}</small>
@@ -297,6 +297,7 @@
             var bodega_id=$(this).attr('bodega-id');
             var nombre_producto=$(this).attr('nombre_producto');
             var nomcliente;
+            var servicio;
             //console.log('bidega: '+bodega);
             var html='hola';
             $('#mac').html("");
@@ -330,16 +331,29 @@
                                }
                             }
                         console.log(data.mac[i].servicio)
-                        if (data.mac[i].servicio.clientes ===null)
-                            nomcliente=" sin Cliente";
-                            else
-                            nomcliente  =data.mac[i].servicio.clientes.nombre
+                        if (data.mac[i].servicio != null){
+                            if (data.mac[i].servicio.clientes ===null){
+                                     nomcliente=" sin Cliente";
+                                     servicio="Sin Servicio";
+                                     }
+
+                                else{
+                                    nomcliente  =data.mac[i].servicio.clientes.nombre;
+                                    servicio =data.mac[i].servicio.Direccion;
+                            }
+                        }
+                        else
+                        {
+                            nomcliente="";
+                            servicio="";
+                        }
+
                         if (i===0)
                             rv_html='  <strong>MAC disponibles de  '+nombre_producto+'</strong><ul class="list-group clear-list"><li class="list-group-item fist-item"><span>'+parseInt(i+1)+' </span>)' +
-                                ' <a class="" onclick="carga_historia(this)" id="'+data.mac[i].mac_serie+'" mac_serie="'+data.mac[i].mac_serie+'" name="ver_movimiento"   href="#" nombre_producto="'+nombre_producto+'"   data-id="'+data.mac[i].producto_id+'" bodega-id="'+data.mac[i].bodega_id+'" bodega-nombre="'+data.mac[i].bodega.nombre+'" existencia="1" class="open-Modal"> <small>' +mac_serie_con_formato+ '</small></a> <div>'+nomcliente+' ' +data.mac[i].servicio.Direccion+'</div></li>';
+                                ' <a class="" onclick="carga_historia(this)" id="'+data.mac[i].mac_serie+'" mac_serie="'+data.mac[i].mac_serie+'" name="ver_movimiento"   href="#" nombre_producto="'+nombre_producto+'"   data-id="'+data.mac[i].producto_id+'" bodega-id="'+data.mac[i].bodega_id+'" bodega-nombre="'+data.mac[i].bodega.nombre+'" existencia="1" class="open-Modal"> <small>' +mac_serie_con_formato+ '</small></a> <div>'+nomcliente+' ' +servicio+'</div></li>';
                         else
                             rv_html=rv_html + '<ul class="list-group clear-list"><li class="list-group-item fist-item"><span>'+parseInt(i+1)+' </span>)' +
-                                ' <a class="" onclick="carga_historia(this)" id="'+data.mac[i].mac_serie+'" mac_serie="'+data.mac[i].mac_serie+'" name="ver_movimiento"   href="#"  nombre_producto="'+nombre_producto+'"  data-id="'+data.mac[i].producto_id+'" bodega-id="'+data.mac[i].bodega_id+'" bodega-nombre="'+data.mac[i].bodega.nombre+'" existencia="1" class="open-Modal"> <small>' +mac_serie_con_formato+ '</small></a> <div>'+nomcliente+' ' +data.mac[i].servicio.Direccion+'</div></li>';
+                                ' <a class="" onclick="carga_historia(this)" id="'+data.mac[i].mac_serie+'" mac_serie="'+data.mac[i].mac_serie+'" name="ver_movimiento"   href="#"  nombre_producto="'+nombre_producto+'"  data-id="'+data.mac[i].producto_id+'" bodega-id="'+data.mac[i].bodega_id+'" bodega-nombre="'+data.mac[i].bodega.nombre+'" existencia="1" class="open-Modal"> <small>' +mac_serie_con_formato+ '</small></a> <div>'+nomcliente+' ' +servicio+'</div></li>';
                     }
 
                     $('#mac').html(rv_html);

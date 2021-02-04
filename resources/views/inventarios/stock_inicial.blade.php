@@ -163,7 +163,7 @@
                                                     @endif
 
                                                     <td>{{$detalle->producto->codigo_barra}}</td>
-                                                    <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}}</small></td>
+                                                    <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}} //  {{$detalle->producto->descripcion}}</small></td>
                                                     <td><small>{{$mac_serie_con_formato}}</small></td>
                                                         <td><small>{{$detalle->estadoo->nombre}}</small></td>
 
@@ -256,13 +256,13 @@
 
                 if (response.nomatch === undefined){
                     //console.log(response.nomatch);
-                    $('#mensaje').html('<div class="text text-success">'+response.coleccion.tipo_producto.nombre+' '+response.coleccion.marca.nombre+' '+response.coleccion.modelo.nombre+'</div>');
+                    $('#mensaje').html('<div class="text text-success">' +response.coleccion.descripcion+' / '+response.coleccion.tipo_producto.nombre+' '+response.coleccion.marca.nombre+' '+response.coleccion.modelo.nombre+' '+response.coleccion.modelo.nombre+' </div>');
                     $('#id_producto').val(response.coleccion.id)
                     $('#producto_unico').val(response.coleccion.unico)
                     $('#btn_agregar').attr("disabled", false)
 
                     if(response.mensaje != 0){
-                        $('#mensaje').html('<div class="text text-danger">['+response.coleccion.tipo_producto.nombre+' '+response.coleccion.marca.nombre+' '+response.coleccion.modelo.nombre+'] OJO, ya existen '+response.mensaje+' Unidades en esta Bodega </div>');
+                        $('#mensaje').html('<div class="text text-danger">[' +response.coleccion.descripcion+' / '+response.coleccion.tipo_producto.nombre+' '+response.coleccion.marca.nombre+' '+response.coleccion.modelo.nombre+' ] OJO, ya existen '+response.mensaje+' Unidades en esta Bodega </div>');
                     }
                     else
                         return false;
@@ -341,7 +341,7 @@
                             //dataType: 'json',
                             success: function (data) {
 
-                                $("#tabla_detalle").append("<tr><td>" + data.coleccion.cantidad + "</td><td>" + data.coleccion.producto.codigo_barra + "</td><td><small>" + data.coleccion.producto.tipo_producto.nombre + " " + data.coleccion.producto.marca.nombre + " " + data.coleccion.producto.modelo.nombre + "</small></td>" +
+                                $("#tabla_detalle").append("<tr><td>" + data.coleccion.cantidad + "</td><td>" + data.coleccion.producto.codigo_barra + "</td><td><small>" + data.coleccion.producto.tipo_producto.nombre + " " + data.coleccion.producto.marca.nombre + " " + data.coleccion.producto.modelo.nombre + " " + data.coleccion.producto.descripcion +"</small></td>" +
                                      "<td> <a class='del'  id=" + data.coleccion.id + " href='#' onclick='delete_item(this)' ><i class='text-danger fa fa-trash' title='Eliminar Registro'></i></a> </td></td></tr>")
 
 
@@ -349,11 +349,15 @@
                                 $('#codigo_producto').val('');
                                 $('#cantidad').val('');
 
+
+
+                                $('#codigo_error').html('<div class="text text-success"> <h2>OK </h2> '+data.coleccion.producto.descripcion + ' Nueva Cantidad: <h2>'+data.coleccion.cantidad+' </h2> ... Presiona F5 para refrescar los registros</div>');
+                                $('#mensaje').html('<div class="text text-danger">['+data.coleccion.producto.descripcion+'] OJO, ya existen '+data.coleccion.cantidad+' Unidades en esta Bodega </div>');
                                 $('#btn_agregar').attr("disabled", false);
                             },
                             error: function (data) {
                                 console.log(data)
-                                $('#codigo_error').html('<div class="text text-danger"> ' + data.responseJSON.errors.codigo_producto + ' ' + data.responseJSON.errors.cantidad +  '</div>');
+                                $('#codigo_error').html('<div class="text text-danger"> <h1> ERROR </h1></div>');
                                 $('#btn_agregar').attr("disabled", false);
 
                                 //swal("ERROR", data.responseJSON.errors.codigo, "error");

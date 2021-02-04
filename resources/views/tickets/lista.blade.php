@@ -84,9 +84,10 @@
                                     <th>Origen</th>
                                     <th>Solicitante</th>
                                     <th>Contacto</th>
-                                    <th>Area</th>
+
                                     <th>Cliente</th>
                                     <th>Creado Por</th>
+                                    <th>Area</th>
                                     <th>Estado</th>
                                     <th>Archivos</th>
                                     <th>Opciones</th>
@@ -94,7 +95,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($tickets as $key=>$ticket)
+                                @foreach($tickets  as $key=>$ticket)
                                     <?php
                                             if($ticket->estado_id==8){
                                                 $clase="text-muted xs";
@@ -121,9 +122,7 @@
                                         <td class="{{$clase}}">
                                             {{@$ticket->contacto_solicitante}}
                                         </td>
-                                        <td class="{{$clase}}">
-                                            {{@$ticket->ticket_area?$ticket->ticket_area->nombre:''}}
-                                        </td>
+
 
                                         <td class="{{$clase}}">
                                             {{@$ticket->clientes?$ticket->clientes->nombre:''}}
@@ -134,7 +133,9 @@
                                         <td class="{{$clase}}">
                                             {{@$ticket->usuario->nombre}}
                                         </td>
-
+                                        <td class="{{$clase}}">
+                                            {{@$ticket->ticket_area?$ticket->ticket_area->nombre:''}}
+                                        </td>
                                         <td class="{{$clase}}">
                                             @if(@$ticket->ticket_estado->nombre =="Ejecutado")
                                                 <span class="badge badge-primary"> {{@$ticket->ticket_estado->nombre}}</span>
@@ -177,7 +178,7 @@
 
                                         <td class="{{$clase}}">
 
-                                            <a href="#" onclick="cargarComentarios({{$ticket}})"><i class="fa fa-comment  {{$clase}}" title="Comentarios"></i></a> |
+                                            <a href="#" onclick="cargarComentarios({{$ticket}})"><i class="fa fa-comment  {{$clase}}" title="Comentarios"></i> {{$ticket->comentarios_tickets->count() +1 }} </a>  |
                                                 @if ($ticket->estado_id != 8)
                                                     @if(($ticket->estado_id == 7)&&($ticket->area_id == 3))
                                                          @if($ticket->ticket_ot->count() == 0)
@@ -207,6 +208,7 @@
                                         </td>
                                     </tr>
                                 @endforeach
+
                                 </tbody>
                             </table>
                         </div>

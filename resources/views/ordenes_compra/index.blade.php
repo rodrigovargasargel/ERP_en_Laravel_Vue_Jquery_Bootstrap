@@ -91,6 +91,7 @@
     			<th> Proveedor</th>
                 <th> Condiciones</th>
     			<th> Detalle </th>
+                <th> Neto </th>
                 <th> Total </th>
                 <th> Estado </th>
     			<th> Opciones </th>
@@ -111,6 +112,7 @@
                 <td> {{ @$row->condiciones->nombre }} </td>
     			<td> {{ @$row->oc_detalle->count() }} <i class="productos fa fa-eye" attr="{{ $row->id }}"></i> </td>
                 <td> {{ @$row->total }} </td>
+                <td> {{ (@$row->total *0.19) + @$row->total }} </td>
     			<td>
                     <span class="{{ @$row->badgesName() }}">
                         {{ @$row->statusName() }}
