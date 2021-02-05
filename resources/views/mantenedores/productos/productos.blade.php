@@ -57,35 +57,35 @@
                                 @foreach($consulta as $producto)
                                     <tr>
                                         <td><small>
-                                            {{$producto->id}}
+                                            {{@$producto->id}}
                                             </small>
                                         </td>
                                         <td><small>
-                                            {{$producto->codigo_barra}}
+                                            {{@$producto->codigo_barra}}
                                             </small>
                                         </td>
                                         <td><small>
-                                            {{$producto->tipo_producto->nombre}}
+                                            {{@$producto->tipo_producto->nombre}}
                                             </small>
                                         </td>
                                         <td><small>
-                                            {{$producto->marca->nombre}}
+                                            {{@$producto->marca->nombre}}
                                             </small>
                                         </td>
                                         <td><small>
-                                            {{$producto->modelo->nombre}}
+                                            {{@$producto->modelo->nombre}}
                                             </small>
                                         </td>
                                         <td><small>
-                                            {{$producto->descripcion}}
+                                            {{@$producto->descripcion}}
                                             </small>
                                         </td>
                                         <td><small>
-                                            {{$producto->unico}}
+                                            {{@$producto->unico}}
                                             </small>
                                         </td>
                                         <td><small>
-                                            {{$producto->proveedor->nombre}}
+                                            {{@$producto->proveedor->nombre}}
                                             </small>
                                         </td>
                                         <td><small>
