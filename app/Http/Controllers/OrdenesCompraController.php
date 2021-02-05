@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\producto;
+use App\mantenedor_bodega;
 use App\mantenedor_proveedor;
 use App\Models\OcAuditoria;
 use App\Models\OcSolicitud;
@@ -54,6 +55,31 @@ class OrdenesCompraController extends Controller
             ->with('i', (request()->input('page', 1) - 1) * 20);
     }
 
+    public function lista_filtro(Request $request)
+    {
+        if ((@Auth::user()->nivel_oc == 2) || (@Auth::user()->nivel_oc == 1)){
+            $user = @Auth::user()->id;
+            if (isset($request->status) && ($request->status != "")) {
+                 $ids = OrdenesCompra::select('id')->where('estado_oc', $request->status)->where('usuarios_crea', $user)->pluck('id')->toArray();
+            } else {
+                $ids = OrdenesCompra::select('id')->where('usuarios_crea', $user)->pluck('id')->toArray();
+            }
+            $data = OrdenesCompra::with(['oc_detalle'])
+                        ->whereIn('id', $ids)
+                        ->latest('fecha_oc')->paginate(50);
+        } else {
+            if (isset($request->status) && ($request->status != "")) {
+                $data = OrdenesCompra::with(['oc_detalle'])->where('estado_oc', $request->status)->latest('fecha_oc')->paginate(200);
+            } else {
+                $data = OrdenesCompra::with(['oc_detalle'])->latest('fecha_oc')->paginate(200);
+            }
+        }
+
+        return view('ordenes_compra.index',['data' => $data, 'filtro' => $request->status])
+            ->with('i', (request()->input('page', 1) - 1) * 20);
+    }
+
+
     /**
      * Show the form for creating a new resource.
      *
@@ -64,7 +90,8 @@ class OrdenesCompraController extends Controller
         $equipos = producto::with(['modelo', 'marca'])->select('id', 'descripcion', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
         $proveedores = mantenedor_proveedor::query()->orderBy('nombre','asc')->get();
         $condiciones = OcCondicion::query()->orderBy('nombre','asc')->get();
-        return view('ordenes_compra.create', compact('equipos','proveedores','condiciones'));
+        $bodegas = mantenedor_bodega::select('id', 'nombre')->orderBy('nombre')->get();
+        return view('ordenes_compra.create', compact('equipos','proveedores','condiciones','bodegas'));
     }
 
     /**
@@ -101,6 +128,7 @@ class OrdenesCompraController extends Controller
         $new_oc = OrdenesCompra::create([ 'fecha_oc' => date('Y-m-d H:i:s'),
                                         'usuarios_crea' => @Auth::user()->id,
                                         'mantenedor_proveedores_id' => $request->proveedor,
+                                        'mantenedor_bodegas_id' => $request->bodega,
                                         'oc_condiciones_id' => $request->condiciones,
                                         'estado_oc' => $estado,
                                         'observaciones' => $request->observaciones ]);
@@ -412,8 +440,8 @@ class OrdenesCompraController extends Controller
         $proveedores = mantenedor_proveedor::query()->orderBy('nombre','asc')->get();
         $condiciones = OcCondicion::query()->orderBy('nombre','asc')->get();
         $detalle = OcDetalle::where('ordenes_compras_id', $data->id)->get();
-
-        return view('ordenes_compra.edit', compact('data','detalle','equipos','condiciones','proveedores'));
+        $bodegas = mantenedor_bodega::select('id', 'nombre')->orderBy('nombre')->get();
+        return view('ordenes_compra.edit', compact('data','detalle','equipos','condiciones','proveedores','bodegas'));
     }
 
     /**
@@ -455,7 +483,7 @@ class OrdenesCompraController extends Controller
         }
 
         //reviso si hay cambios en solicitud
-        $token = false; $modificaciones = ""; $cambio_estado = false;
+        $token = false; $modificaciones = ""; $cambio_estado = false; $estado_previo = $oc->estado_oc;
         if ( isset($request->proveedor) && ($oc->mantenedor_proveedores_id != $request->proveedor )) {
             $oc->mantenedor_proveedores_id = $request->proveedor; $token = true;
             $modificaciones .= " nuevo proveedor ".$request->proveedor;
@@ -463,6 +491,10 @@ class OrdenesCompraController extends Controller
         if ( isset($request->condiciones) && ($oc->oc_condiciones_id != $request->condiciones )) {
             $oc->oc_condiciones_id = $request->condiciones; $token = true;
             $modificaciones .= " nueva condición de compra ".$request->condiciones;
+        }
+        if ( isset($request->bodega) && ($oc->mantenedor_bodegas_id != $request->bodega )) {
+            $oc->mantenedor_bodegas_id = $request->bodega; $token = true;
+            $modificaciones .= " modificada a bodega ".$request->bodega;
         }
 
         if ( isset($request->estado_oc) && ( $oc->estado_oc != $request->estado_oc )) {
@@ -491,7 +523,7 @@ class OrdenesCompraController extends Controller
 
         if ($token) $oc->save();
 
-        if (($oc->usuarios_crea == @Auth::user()->id) && ($oc->estado_oc < OrdenesCompra::STATUS_APROBADA1) && ($token_e)){
+        if (($oc->usuarios_crea == @Auth::user()->id) && ($estado_previo < OrdenesCompra::STATUS_APROBADA1) && ($token)){
             $detalle = $this->grabarDetalle($request, $oc);
         }
 

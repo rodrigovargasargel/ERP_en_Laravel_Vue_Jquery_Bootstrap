@@ -56,6 +56,29 @@
 	@include('ordenes_compra.modales.lista_productos')
 	@include('ordenes_compra.modales.comentarios')
     @include('ordenes_compra.modales.envia_oc')
+    <div class="row">
+        <form name="filtro" method="post" action="{{ url('/ocs/filtro') }}">
+            <div class="col-md-6 pull-right ">
+                {{csrf_field()}}
+                <select class="selectpicker form-control " style="border-color: green;" name="status" id="status" data-live-search="true" onchange="this.form.submit()">
+                    <option value="">- Desde aquí puede filtrar por estado de Orden de Compra -</option>
+                    @foreach(\App\Models\OrdenesCompra::availableStatus() as $key => $value )
+                        <option value="{{$key}}"
+                            @if (isset($filtro) && ($filtro == $key))
+                                selected
+                            @endif
+                        > 
+                            {{ $value }} 
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+        </form>
+    </div>
+
+    <div class="row">
+        &nbsp;
+    </div>
 
     <div  class="table-responsive">
 	    <table class="table table-bordered dataTabless">

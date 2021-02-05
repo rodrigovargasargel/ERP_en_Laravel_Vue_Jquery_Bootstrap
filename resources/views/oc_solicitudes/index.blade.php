@@ -54,6 +54,29 @@
 	@include('oc_solicitudes.modales.comentarios')
     @include('oc_solicitudes.modales.ordenes')
 
+    <div class="row">
+        <form name="filtro" method="post" action="{{ url('/solicitudes/filtro') }}">
+            <div class="col-md-6 pull-right ">
+                {{csrf_field()}}
+                <select class="selectpicker form-control " style="border-color: green;" name="status" id="status" data-live-search="true" onchange="this.form.submit()">
+                    <option value="">- Desde aquí puede filtrar por estado de la Solicitud -</option>
+                    @foreach(\App\Models\OcSolicitud::availableStatus() as $key => $value )
+                        <option value="{{$key}}"
+                            @if (isset($filtro) && ($filtro == $key))
+                                selected
+                            @endif
+                        > 
+                            {{ $value }} 
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+        </form>
+    </div>
+    <div class="row">
+        &nbsp;
+    </div>
+    
     <div  class="table-responsive">
 	    <table class="table table-bordered dataTabless">
         <thead>

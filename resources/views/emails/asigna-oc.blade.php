@@ -92,6 +92,10 @@
       <span class="parrafo">{{ @$oc->observaciones }}</span>
     </h4>
 
+    <h4 class="sub-titulo">Link:
+      <span class="parrafo">{{ route('ocs.index') }}</span>
+    </h4>
+
     <hr>
 
     @php ($cont = 0)

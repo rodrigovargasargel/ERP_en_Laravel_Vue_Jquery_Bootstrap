@@ -48,30 +48,30 @@
         <tbody>
 		@foreach ($data as $row)
 
-            @php($lat_serv  = @$row->tickets->servicios->Latitud)
-            @php($long_serv = @$row->tickets->servicios->Longitud)
-            @php($lat_fact  = @$row->tickets->servicios->factibilidad->latitud)
-            @php($long_fact = @$row->tickets->servicios->factibilidad->longitud)
+            @php($lat_serv  = @$row->Latitud)
+            @php($long_serv = @$row->Longitud)
+            @php($lat_fact  = @$row->latitud2)
+            @php($long_fact = @$row->longitud2)
 
     		<tr>
-    			<td> {{ @$row->tickets->id }} 
+    			<td> {{ @$row->ticket_id }} 
                     <a class="fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
                 </td>
-    			<td> {{ @$row->tickets->clientes->nombre }} </td>
-    			<td> {{ @$row->tickets->servicios->Codigo }} </td>
-    			<td> {{ @$row->tickets->fecha_visita }} </td>
-    			<td> {{ @$row->tickets->tecnico->nombre }} </td>
-    			<td> {{ @$row->ticket_ot_detalle->count() }} <i class="detalle fa fa-eye" tkt="{{@$row->tickets->id}}" attr="{{ $row->id }}"></i> </td>
+    			<td> {{ @$row->cliente}} </td>
+    			<td> {{ @$row->Codigo }} </td>
+    			<td> {{ @$row->fecha_visita }} </td>
+    			<td> {{ @$row->tecnico }} </td>
+    			<td> {{ @$row->detalles }} <i class="detalle fa fa-eye" tkt="{{@$row->ticket_id}}" attr="{{ $row->id }}"></i> </td>
 
-    			<td> {{ @$row->ticket_ot_equipo->count() }} <i class="equipos fa fa-eye" tkt="{{@$row->tickets->id}}" attr="{{ $row->id }}"></i> | 
+    			<td> {{ @$row->equipos }} <i class="equipos fa fa-eye" tkt="{{@$row->ticket_id}}" attr="{{ $row->id }}"></i> | 
                 @if($existencias != 'No hay Productos en esta bodega')
                     {{@$existencias->count()}}
-                    <span class="btn-xs fa fa-forward text-info" tecnico="{{ @$row->tickets->tecnico_id }}" cliente="{{ @$row->tickets->cliente_id }}" serv="{{ @$row->tickets->servicios_id }}" title="Entrega de Equipos"></span>
+                    <span class="btn-xs fa fa-forward text-info" tecnico="{{ @$row->tecnico_id }}" cliente="{{ @$row->cliente_id }}" serv="{{ @$row->servicios_id }}" title="Entrega de Equipos"></span>
                 @endif
                 </td>
 
 
-    			<td class="ot-{{ $row->id }}"> <span class="{{ @$row->badgesName() }}"> {{ @$row->ticket_estado->nombre }} </span>  </td>
+    			<td class="ot-{{ $row->id }}"> <span class="{{ @$row->badgesName() }}"> {{ @$row->estado }} </span>  </td>
     			<td>
                     @if (($lat_serv != null) && ($lat_serv != ''))
                         <a class="btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_serv}},{{$long_serv}}" target=”_blank” title="COORDENADAS"></a>
@@ -79,17 +79,17 @@
                         <a class="btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_fact}},{{$long_fact}}" target=”_blank” title="COORDENADAS"></a>
                     @endif
 
-    				<a class="btn-sm fa fa-comments" attr="{{ $row->tickets->id }}" title="COMENTARIOS" crea="{{ @$row->usuarios->nombre }}" area="{{ @$row->tickets->ticket_area->nombre }}" cli="{{ @$row->tickets->clientes->nombre }}" est="{{ @$row->tickets->estacion->nombre }}" fecha="{{ @$row->tickets->fecha_visita }}" tech="{{ @$row->tickets->tecnico->nombre }}" ></a>
+    				<a class="btn-sm fa fa-comments" attr="{{ $row->ticket_id }}" title="COMENTARIOS" crea="{{ @$row->crea }}" area="{{ @$row->area }}" cli="{{ @$row->cliente }}" est="{{ @$row->estacion }}" fecha="{{ @$row->fecha_visita }}" tech="{{ @$row->tecnico }}" ></a>
 
     				@if ($row->estado_id < 7)
-                        <a class="btn-sm fa fa-edit" href="{{ route('ots.edit', $row->tickets->id) }}" title="EDITAR"></a>
+                        <a class="btn-sm fa fa-edit" href="{{ route('ots.edit', $row->ticket_id) }}" title="EDITAR"></a>
     				@endif
 
                     @if ($row->estado_id != 8)
-                        <a class="btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ @$row->tickets->id }}" ot="{{ $row->id }}" estado="{{ $row->estado_id }}" title="CERRAR OT"></a>
+                        <a class="btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ @$row->ticket_id }}" ot="{{ $row->id }}" estado="{{ $row->estado_id }}" title="CERRAR OT"></a>
                     @endif
 
-                    @if(isset($row->imagenes) && ($row->imagenes->count() > 0))
+                    @if($row->imagenes > 0)
                         <a class="btn-sm fa fa-file-image-o images" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
                     @else
                         <a class="btn-sm fa fa-file-image-o images hidden image{{ $row->id }}" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>

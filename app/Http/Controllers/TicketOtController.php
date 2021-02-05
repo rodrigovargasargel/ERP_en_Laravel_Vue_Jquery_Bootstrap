@@ -19,6 +19,7 @@ use App\Models\TicketOtDetalle;
 use App\Models\TicketAuditoria;
 use App\Models\TicketComentario;
 use App\Models\TicketOtImagen;
+use App\Models\ViewTicketsOts;
 
 use App\existencia;
 use App\mantenedor_site;
@@ -96,14 +97,16 @@ class TicketOtController extends Controller
         if (Auth::user()->tipo_usuario == 3){
             $tecnico = Auth::user()->id;
             $id_ticks = Ticket::select('id')->where('tecnico_id', $tecnico)->pluck('id')->toArray();
-            $data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])
-                    // ->join('tickets','ticket_ot.ticket_id','=','tickets.id')
 
+            /*$data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])
                         ->whereIn('ticket_id', $id_ticks)
-                        ->latest('ticket_ot.created_at')->paginate(200);
+                        ->latest('ticket_ot.created_at')->paginate(50);*/
+            $data = ViewTicketsOts::whereIn('ticket_id', $id_ticks)
+                        ->latest('created_at')->paginate(50);
 
         } else {
-            $data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])->latest()->paginate(200);
+            /*$data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])->latest()->paginate(200);*/
+            $data = ViewTicketsOts::latest('created_at')->paginate(50);
         }
 
         return view('ticket_ot.index',['data' => $data,'bodega_origen' => $bodegas,'bodega_destino' => $bodegas2, 'existencias' => $coleccion_detalle, 'clientes' => $cliente, 'estaciones' => $estaciones])

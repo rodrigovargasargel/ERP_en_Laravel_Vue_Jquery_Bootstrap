@@ -70,7 +70,16 @@
                     @endforeach
                 </select>
 			</div>
-			<div class="col-xs-12 col-sm-12 col-md-12">
+			<div class="col-xs-12 col-sm-4 col-md-4">
+				<strong> Bodega destino:</strong>
+				<select style="width:100%" name="bodega" class="form-control bodega">
+                    <option value=""> -- Escriba y/o seleccione bodega -- </option>
+                    @foreach($bodegas as $fila)
+                        <option value="{{$fila->id}}" {{ old('bodega') == $fila->id ? 'selected' : '' }}>{{ @$fila->nombre }}</option>
+                    @endforeach
+                </select>
+			</div>
+			<div class="col-xs-12 col-sm-8 col-md-8">
 				<strong> Observación:</strong>
 				<input type="text" name="observaciones" class="form-control" value="{{old('observaciones')}}">
 			</div>
@@ -142,6 +151,27 @@
 					</div>
 				@endfor
 			</div>
+			<div class="col-xs-12 col-sm-12 col-md-12">
+				<table class="table table-responsive table-bordered">
+					<tbody>
+						<tr>
+							<th width="70%" class="text-right">NETO</th>
+							<th width="20%" class="text-right" id="tdNeto">0</th>
+							<th width="10%"></th>
+						</tr>
+						<tr>
+							<th width="70%" class="text-right">IVA</th>
+							<th width="20%" class="text-right" id="tdIva">0</th>
+							<th width="10%"></th>
+						</tr>
+						<tr>
+							<th width="70%" class="text-right">TOTAL</th>
+							<th width="20%" class="text-right" id="tdTotal">0</th>
+							<th width="10%"></th>
+						</tr>
+					</tbody>
+				</table>
+			</div>
 		</div>
 
 		<hr>
@@ -178,6 +208,11 @@
 	    	});
 
 	    	$('.proveedor').select2({
+				tags: false,
+				selectOnClose: true,
+	    	});
+
+	    	$('.bodega').select2({
 				tags: false,
 				selectOnClose: true,
 	    	});
@@ -259,19 +294,36 @@
         	}
         }
 
+        function sumar() {
+			var total = 0;
+			$(".total").each(function() {
+			    if (isNaN(parseFloat($(this).val()))) {
+			      total += 0;
+			    } else {
+			      total += parseFloat($(this).val());
+			    }
+			});
+			document.getElementById('tdNeto').innerHTML = total.toFixed(0);
+			document.getElementById('tdIva').innerHTML = (total*0.19).toFixed(0);
+			document.getElementById('tdTotal').innerHTML = (total*1.19).toFixed(0);
+		}
+
         $('.cant').on('change', function() {
         	var pos = $(this).attr("pos");
-        	calcula_total(pos)
+        	calcula_total(pos);
+        	sumar();
         })
 
         $('.precio').on('change', function() {
         	var pos = $(this).attr("pos");
-        	calcula_total(pos)
+        	calcula_total(pos);
+        	sumar();
         })
 
         $('.dscto').on('change', function() {
         	var pos = $(this).attr("pos");
-        	calcula_total(pos)
+        	calcula_total(pos);
+        	sumar();
         })
         
 	</script>
