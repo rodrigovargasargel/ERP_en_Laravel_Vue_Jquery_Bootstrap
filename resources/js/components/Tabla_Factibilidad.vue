@@ -10,10 +10,15 @@
                       <div class="col-6">
                           <div class="md-title">Factibilidades</div>
                       </div>
-                      <div class="col-6">
+                      <div class="col-1">
                           <md-button class="md-icon-button md-raised md-primary" @click="abrirModalFactibilidad()">
                             <md-icon>add</md-icon>
                         </md-button>
+                      </div>
+                      <div class="col-1">
+                          <md-button class="md-icon-button md-raised md-primary m-5" @click="agregarPagina()">
+                                <md-icon>read_more</md-icon>
+                            </md-button>
                       </div>
                   </div>
                 
@@ -144,6 +149,12 @@
                                     
                             </span>
 
+                            <span v-if="cabecera.tipo == 'archivo'">
+                                <md-button class="md-icon-button" title="Abrir Modal" @click="abrir_modal_archivos(item,index)">
+                                        <md-icon class="iconoverde">text_snippet</md-icon>
+                                </md-button>
+                            </span>
+
                             <!-- campos modo sin edicion -->
                             <span v-if="!item.edicion">
 
@@ -178,6 +189,10 @@
                                     <md-button v-if="cabecera.tipo == 'eliminar'" @click="eliminar(item)" class="md-icon-button">
                                         <md-icon class="iconorojo">delete</md-icon>
                                     </md-button>
+
+                                    <md-button v-if="cabecera.tipo == 'upload'" @click="subir_archivos(item,index)" class="md-icon-button">
+                                        <md-icon class="primary">upload</md-icon>
+                                    </md-button>
                                 </span>
 
                             </span>
@@ -210,7 +225,12 @@
                                     <md-button v-if="cabecera.tipo == 'ver'" @click="ver(item)" class="md-icon-button md-primary">
                                         <md-icon>visibility</md-icon>
                                     </md-button>
+
+                                    
+
                                 </span>
+
+                                
                                 
 
                             </span>
@@ -270,6 +290,78 @@
         <modal-comentario @actualizar_item="actualizar_item($event)"></modal-comentario>
 
         <modal-factibilidad @actualizar_lista="cargarFactibilidades()"></modal-factibilidad>
+
+        
+        <!-- Modal upload -->
+        <div class="modal fade" id="modal_upload" tabindex="-1" role="dialog" aria-labelledby="titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="titulo">Subir Archivos</h4>
+                <!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+                </button> -->
+            </div>
+            <div class="modal-body">
+                <label><input type="checkbox" id="check_correo" value=""> Enviar correo</label><br>
+               <input type="file" multiple class="custom-file-input" :id="`input_archivos`" 
+                                    :ref="`archivos`">
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-blue" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary" @click="handleFileObject()">Subir</button>
+            </div>
+            </div>
+        </div>
+        </div>
+
+
+        <!-- Modal Archivos -->
+        <div class="modal fade" id="modal_archivos" tabindex="-1" role="dialog" aria-labelledby="modal_archivos">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">Archivos</h4>
+            </div>
+            <div class="modal-body">
+                <div class="container-tabla">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Archivo</th>
+                                <th>Descargar</th>
+                                <th>Eliminar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(ar,idx) in archivos_descargas" :key="idx">
+                                <td>{{ar.nombre}}</td>
+                                <td>
+                                    <md-button class="md-icon-button" title="Abrir Modal" @click="descargar(ar)">
+                                            <md-icon class="iconoverde">cloud_download</md-icon>
+                                    </md-button>
+                                </td>
+                                <td>
+                                    <md-button v-if="ar.enviado_por_correo == 0" class="md-icon-button" title="Abrir Modal" @click="eliminar_archivo(ar,idx)">
+                                            <md-icon class="iconorojo">delete</md-icon>
+                                    </md-button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+            </div>
+            </div>
+        </div>
+        </div>
+
+
     </div>
 </template>
 <script>
@@ -327,10 +419,13 @@ export default {
             {titulo:'Fecha Activación',tipo:'fecha',path:'fecha_activacion',input:'fecha',key:'fecha_activacion',ancho:'mediano',visible:true,ocultable:false},
 
             {titulo: 'Comentarios',tipo:'comentario',ancho:'chico',visible:true,ocultable:false},
-            {titulo:'Cod. Servicio',tipo:'codigo_servicio',path:'codigo_servicio',input:'texto',key:'codigo_servicio',ancho:'chico',visible:true,ocultable:false},
+
+            {titulo: 'Archivos',tipo:'archivo',ancho:'mediano',visible:true,ocultable:false},
+
             {titulo: 'Editar',tipo:'editar',ancho:'chico',visible:true,ocultable:false},
             {titulo:'Guardar',tipo:'guardar',ancho:'chico',visible:true,ocultable:false},
             {titulo:'Eliminar',tipo:'eliminar',ancho:'chico',visible:true,ocultable:false},
+            {titulo: 'Subir Archivo',tipo:'upload',ancho:'chico',visible:true,ocultable:false}
             // {titulo:'Ver',tipo:'ver',ancho:'chico'}
         ],
         factibilidades:[],
@@ -346,7 +441,11 @@ export default {
         progreso_1:true,
         progreso_2:false,
         fechas_excel:'',
-        mensaje:''
+        mensaje:'',
+        pagina:1,
+        factibilidad_actual:null,
+        index:null,
+        archivos_descargas:[]
     }),
     mounted(){
         this.cargarTipoClientes();
@@ -364,6 +463,29 @@ export default {
         searchOnTable () {
             this.searched = buscar(this.factibilidades, this.search)
             console.log('searched',this.searched);
+        },
+        async eliminar_archivo(ar,index){
+            await this.axios.post(`/archivo_cotizacion/${ar.id}/eliminar`).then((res)=>{
+                Vue.set(this.searched, this.index,res.data.data);
+                this.archivos_descargas = res.data.data.archivos_cotizaciones;
+                console.log('archivo_eliminado',res);
+            }).catch((error)=>{
+                console.log('error',error);
+            })
+        },
+        abrir_modal_archivos(item,index){
+            this.factibilidad_actual = item;
+            this.index = index;
+            this.archivos_descargas = item.archivos_cotizaciones;
+            $('#modal_archivos').modal('show');
+        },
+        subir_archivos(item,index){
+            this.factibilidad_actual = item;
+            this.index = index;
+            $('#modal_upload').modal('show');
+        },
+        descargar(ar){
+            window.open(`/storage/cotizaciones/${ar.nombre}`, '_blank');
         },
         async cargarTipoClientes(){
             await this.axios.get('/tipo_clientes').then((res)=>{
@@ -456,12 +578,19 @@ export default {
                 this.progreso_1 = false;
             })
         }, */
+        agregarPagina(){
+            this.pagina++;
+            this.cargarFactibilidades();
+        },
         async cargarFactibilidades(){
+            //this.factibilidades = [];
             let hasta = this.moment().format('YYYY-MM-DD');
             let desde = this.moment(hasta).subtract(30, 'days').format('YYYY-MM-DD');
+            //let url = `/contacto_factibilidad/${desde}/${hasta}`;
+            let url = `/contacto_factibilidad?page=${this.pagina}`;
             console.log(desde,hasta);
-            await this.axios.get(`/contacto_factibilidad/${desde}/${hasta}`).then(async(res)=>{
-                this.factibilidades = res.data.data;
+            await this.axios.get(url).then(async(res)=>{
+                this.factibilidades = this.factibilidades.concat(res.data.data.data);
                 console.log('factibilidades',res.data.data);
                 //formula a usar para los select
                 // this.factibilidades[0]['email'] = 1;
@@ -646,6 +775,37 @@ export default {
         cerrarAlert(){
             $('.close').alert();
             this.mensaje = '';
+        },
+
+        handleFileObject(){
+
+            let input = document.getElementById(`input_archivos`).files;
+            let archivos = []
+            
+
+            let formData = new FormData();
+            input.forEach(archivo => {
+                //archivos.push(archivo);
+                formData.append('archivos[]', archivo)
+
+            });
+            formData.append('contacto_factibilidad_id',this.factibilidad_actual.id);
+            formData.append('enviar_correo',$('#check_correo').is(":checked"));
+            axios.post('/upload', formData, {
+                headers: {
+                'Content-Type': "multipart/form-data; charset=utf-8; boundary=" + Math.random().toString().substr(2)
+                }
+            }
+            ).then(response => {
+                Vue.set(this.searched, this.index,response.data.data);
+                $('#input_archivos').val('');
+                $('#modal_upload').modal('hide');
+                //this.cargarFactibilidades()
+            }).catch(err => {
+                console.log('no se subio el archivo')
+            });
+
+            //console.log(archivo);
         }
     },
     computed: {
