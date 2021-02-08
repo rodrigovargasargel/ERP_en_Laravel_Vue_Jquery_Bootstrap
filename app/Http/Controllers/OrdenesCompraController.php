@@ -582,7 +582,7 @@ class OrdenesCompraController extends Controller
                 } else {
                     $emilio = " ";
                     foreach ($usuarios as $value) {
-                        $emilio .= " - " . $value->email;
+                        $emilio .= " - " . $value;
                     }
                     $msge_email = 'Orden de Compra registrada correctamente. E-mail enviado a '.$emilio;
                 }
