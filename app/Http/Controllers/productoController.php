@@ -150,18 +150,35 @@ class productoController extends Controller
 
     public function stock_critico($id_producto, $valor){
 
+            $sql= producto::find($id_producto);
+
+            $sql->stock_critico=$valor;
+
+            if($sql->update()){
+                return response()
+                    ->json(["Success" => True]);
+            }
+            else{
+                return response()
+                    ->json(["Success" => False]);
+            }
+
+}
+
+    public function nivel_critico($id_producto, $valor){
+
         $sql= producto::find($id_producto);
 
-        $sql->stock_critico=$valor;
+        $sql->nivel_criticidad=$valor;
 
-       if($sql->update()){
-           return response()
-               ->json(["Success" => True]);
-       }
-       else{
-           return response()
-               ->json(["Success" => False]);
-       }
+        if($sql->update()){
+            return response()
+                ->json(["Success" => True]);
+        }
+        else{
+            return response()
+                ->json(["Success" => False]);
+        }
 
     }
 }

@@ -12,7 +12,7 @@
 					<div class="col-xs-12 col-sm-12 col-md-12">
 						<div class="form-group ">
 							<strong>* Observaciones:</strong>
-							<input type="text" name="obs_cierre_ot" id="obs_cierre_ot" class="form-control" value="">
+							<textarea  name="obs_cierre_ot" id="obs_cierre_ot" class="form-control" value=""> xx</textarea>
 							<input type="hidden" name="ot_id" id="nro_ot2" value="">
 							<input type="hidden" name="ticket_id" id="id_tkt2" value="">
 						</div>

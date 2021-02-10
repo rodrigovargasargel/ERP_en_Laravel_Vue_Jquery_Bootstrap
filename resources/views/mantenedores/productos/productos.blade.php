@@ -49,6 +49,7 @@
                                     <th>Unico</th>
                                     <th>Proveedor</th>
                                     <th>Stock Crítico</th>
+                                    <th>Nivel Criticidad</th>
                                     <th>Foto /Ficha</th>
                                     <th>Accion(s)</th>
                                 </tr>
@@ -91,6 +92,18 @@
                                         <td><small>
                                                 <input type="number" name="{{$producto->id}}" id="{{$producto->id}}"  value="{{$producto->stock_critico}}"  onblur="guarda_stock_critico(this)" style="width:50px;height:20px"  >
                                                 <div id="div{{$producto->id}}"></div>
+                                            </small>
+                                        </td>
+
+                                        <td><small>
+                                                <select  name="nivel{{$producto->id}}" id="nivel{{$producto->id}}" title="{{$producto->id}}"    onchange="guarda_nivel_critico(this)" style="width:50px;height:20px"  >
+                                                <option value="0">0</option>
+                                                    <option value="1" {{ $producto->nivel_criticidad == 1 ? 'selected' : '' }} >1</option>
+                                                    <option value="2"  {{ $producto->nivel_criticidad == 2 ? 'selected' : '' }}>2</option>
+                                                    <option value="3" {{ $producto->nivel_criticidad == 3 ? 'selected' : '' }}>3</option>
+                                                    <option value="4" {{ $producto->nivel_criticidad == 4 ? 'selected' : '' }}>4</option>
+                                                </select>
+                                                <div id="div2{{$producto->id}}"></div>
                                             </small>
                                         </td>
                                         <td>
@@ -280,6 +293,46 @@
                 })
             }
            /**/
+
+        }
+
+
+        function guarda_nivel_critico(e){
+
+            var id_producto=e.title;
+            var valor=e.value;
+            //var valor=e.value;
+            console.log('p:'+id_producto + ' valor: '+valor);
+            if ((valor != "")&&(valor!=null)){
+                $('#div2'+id_producto).html('Guardando..');
+                $.ajax({
+
+                    url: '/mantenedores/productos_nivel_critico/'+id_producto+'/'+valor,
+                    type: "GET",
+
+                    processData: false,
+                    contentType: false,
+                    dataType: 'json',
+                    success: function (data) {
+                        console.log(data.Success);
+                        // $('#form_archivos').trigger("reset");
+                        //  swal("OK", "Registro Guardado", "success");
+                        if (data.Success===true)
+                            $('#div2'+id_producto).html('OK');
+                        else
+                            $('#div2'+id_producto).html('Err');
+                        //  location.reload();
+
+                    },
+                    error: function (data) {
+
+                        swal("ERROR", "NO se guardo nivel critico!", "error");
+                        $('#div'+id_producto).html('Error');
+
+                    }
+                })
+            }
+            /**/
 
         }
 

@@ -55,7 +55,7 @@
 					<div class="col-xs-12 col-sm-12 col-md-6">
 						<div class="form-group ">
 							<strong>* Observaciones:</strong>
-							<input type="text" name="observaciones" id="observaciones" class="form-control" value="">
+							<textarea name="observaciones" id="observaciones" class="form-control" value=""></textarea>
 							<input type="hidden" name="ot_id" id="nro_ot" value="">
 							<input type="hidden" name="ticket_id" id="id_tkt" value="">
 						</div>
