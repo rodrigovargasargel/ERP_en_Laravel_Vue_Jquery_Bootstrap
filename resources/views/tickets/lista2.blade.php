@@ -81,7 +81,7 @@
                                 <tr>
                                     <th>Id</th>
                                     <th>Fecha Hora</th>
-                                    <th>Origen</th>
+                                    <th>Modificado</th>
                                     <th>Solicitante</th>
                                     <th>Contacto</th>
 
@@ -114,7 +114,7 @@
                                             {{@$ticket->created_at}}
                                         </td>
                                         <td class="{{$clase}}">
-                                            {{@$ticket->created_at}}
+                                            {{@$ticket->updated_at}}
                                         </td>
                                         <td class="{{$clase}}">
                                             {{@$ticket->nombre_solicitante}}
@@ -343,7 +343,7 @@
             $('.dataTables-example').DataTable({
                 pageLength: 100,
                 responsive: true,
-                order: [[0, "desc"]],
+                order: [[2, "desc"]],
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [
 

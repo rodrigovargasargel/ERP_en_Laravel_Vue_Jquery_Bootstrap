@@ -270,6 +270,7 @@ class TicketController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $hoy = date('Y-m-d H:i:s');
         $inputs = $request->all();
         //$inputs['usuarios_id'] = Auth::user()->id;
         //dd($inputs);
@@ -362,6 +363,22 @@ class TicketController extends Controller
                 $ticket->contacto_solicitante = $inputs['contacto_solicitante'];
                 $modificaciones.= ", contacto solicitante";
             }
+
+            /**agregando comentario de motivo de modificación */
+            if($inputs['comentario']!=null){
+                $modificaciones.= ", Comentario";
+                $ticket->fecha_evento=$hoy;
+                $comentario = TicketComentario::create([
+                    'usuarios_id' => Auth::user()->id,
+                    'comentario' => $inputs['comentario'],
+                    'tickets_id' => $ticket->id
+
+
+
+                ]);
+
+            }
+
             $ticket_auditoria = TicketAuditoria::create([
                 'comentario'=>'El usuario '.Auth::user()->nombre.' ha editado el Ticket con id '.$ticket->id.' en los campos'.$modificaciones,
                 'evento_id'=>2,
@@ -370,16 +387,9 @@ class TicketController extends Controller
             ]);
             $ticket->save(); 
 
-            /**agregando comentario de motivo de modificación */
-            if($inputs['comentario']!=null){
-                $comentario = TicketComentario::create([
-                    'usuarios_id' => Auth::user()->id,
-                    'comentario' => $inputs['comentario'],
-                    'tickets_id' => $ticket->id
-                ]);
-            }
 
-            $msge_email = 'No se encontraron modificaciones en ticket'; // ENVIO CORREO SI HAY CAMBIOS
+
+            $msge_email = 'No se encontraron modificaciones en ticket ' . $ticket->id; // ENVIO CORREO SI HAY CAMBIOS
             if ($modificaciones != " ") {
                 $msge_email = 'Ticket modificado Correctamente';
                 $destino_email = 'tkt-area-tec1';
