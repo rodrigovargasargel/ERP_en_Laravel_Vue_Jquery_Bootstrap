@@ -767,8 +767,8 @@ class facturaController extends Controller
             $Total += $Valor;
         }
         $Detalle = $Detalles;
-        if(isset($Detalle['Referencia'])){
-            $Referencia = $Detalle['Referencia'];
+        if(isset($Detalle['referencia'])){
+            $Referencia = $Detalle['referencia'];
             if($Referencia){
                 $last_index = count($details) - 1;
                 $details[$last_index]['comment'] .= PHP_EOL . ' ' . $Referencia;
