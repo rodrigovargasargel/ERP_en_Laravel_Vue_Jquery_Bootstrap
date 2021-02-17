@@ -64,10 +64,10 @@
     			<td> {{ @$row->detalles }} <i class="detalle fa fa-eye" tkt="{{@$row->ticket_id}}" attr="{{ $row->id }}"></i> </td>
 
     			<td> {{ @$row->equipos }} <i class="equipos fa fa-eye" tkt="{{@$row->ticket_id}}" attr="{{ $row->id }}"></i> | 
-                @if($existencias != 'No hay Productos en esta bodega')
-                    {{@$existencias->count()}}
+
+
                     <span class="btn-xs fa fa-forward text-info" tecnico="{{ @$row->tecnico_id }}" cliente="{{ @$row->cliente_id }}" serv="{{ @$row->servicios_id }}" title="Entrega de Equipos"></span>
-                @endif
+
                 </td>
 
 
