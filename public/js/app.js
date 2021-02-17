@@ -4353,6 +4353,195 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -4404,14 +4593,29 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   methods: {
     clickEvento: function clickEvento(event, e) {
       this.evento_seleccionado = event;
-      this.comentarios_modal = event.comentarios; //$('#panel_comentarios').animate({scrollTop: 100000 + $('#panel_comentarios').height()});
-      //$('#modal_comentario').modal('show');
-      //console.log('evento clickeado',this.evento_seleccionado);
-      //this.showDialog = true
+      this.comentarios_modal = event.comentarios;
+
+      if (event.ticket_calendario == 1) {
+        $('#modal_crear_editar').modal('show');
+      } else {
+        $('#modal_comentario').modal('show');
+      } //$('#panel_comentarios').animate({scrollTop: 100000 + $('#panel_comentarios').height()});
+
+
+      console.log('evento clickeado', this.evento_seleccionado); //this.showDialog = true
       // Prevent navigating to narrower view (default vue-cal behavior).
       //e.stopPropagation()
     },
-    crearTicket: function crearTicket(event) {//console.log('doble click',event)
+
+    /* crearTicket(event){
+        console.log('doble click',event);
+        $('#modal_crear_editar').modal('show');
+    }, */
+    crear: function crear() {
+      this.evento_seleccionado = {
+        id: null
+      };
+      $('#modal_crear_editar').modal('show');
     },
     comentar: function comentar(event) {
       var _this = this;
@@ -4515,9 +4719,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context4.next = 3;
                 return _this4.tickets.forEach(function (ticket) {
                   if (ticket.ticket_horario) {
-                    var cliente = ticket.clientes ? ticket.clientes.nombre : null;
-                    var servicio = ticket.servicios ? ticket.servicios.Codigo : null;
-                    var tecnico = ticket.tecnico ? ticket.tecnico.nombre : null;
+                    var cliente = ticket.clientes ? ticket.clientes.nombre : '';
+                    var servicio = ticket.servicios ? ticket.servicios.Codigo : '';
+                    var tecnico = ticket.tecnico ? ticket.tecnico.nombre : '';
                     var ots = "";
                     ticket.ticket_ot.forEach(function (ot) {
                       ots += "<p>OT: <a href=\"/ots/".concat(ot.id, "\" target=\"_blank\" style=\"color:green;\"><b>").concat(ot.ticket_id, "</b></a></p>");
@@ -4529,7 +4733,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                       servicio: servicio,
                       start: _this4.moment("".concat(ticket.fecha_visita, " ").concat(ticket.ticket_horario.hora_desde)).format('YYYY-MM-DD HH:mm'),
                       end: _this4.moment("".concat(ticket.fecha_visita, " ").concat(ticket.ticket_horario.hora_hasta)).format('YYYY-MM-DD HH:mm'),
-                      title: "<button onclick=\"verDetalle(".concat(ticket.id, ")\" type=\"button\" class=\"btn btn-naranjo\" data-dismiss=\"modal\"><i class=\"glyphicon glyphicon-eye-open\" style=\"cursor:pointer;color:#fff;\" ></i></button>"),
+                      title: "<button onclick=\"verDetalle(".concat(ticket.idid, ")\" type=\"button\" class=\"btn btn-naranjo\" data-dismiss=\"modal\"><i class=\"glyphicon glyphicon-eye-open\" style=\"cursor:pointer;color:#fff;\" ></i></button>"),
                       "class": 'ticket',
                       content: "\n                        <p><i class=\"glyphicon glyphicon-user\"></i> ".concat(cliente, "</p>\n                        ").concat(ots, "\n                        <p style=\"margin:4px;\">T\xE9c: ").concat(tecnico, "</p>\n                        "),
                       estado_id: ticket.estado_id,
@@ -4541,7 +4745,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                       ots: ticket.ticket_ot,
                       descripcion: ticket.descripcion,
                       usuario: ticket.usuario.nombre,
-                      fecha_ticket: ticket.created_at
+                      fecha_ticket: ticket.created_at,
+                      ticket_calendario: ticket.ticket_calendario,
+                      comentario: ticket.descripcion
                     });
                   }
                 });
@@ -4681,10 +4887,96 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }
         }, _callee7);
       }))();
+    },
+    crear_editar: function crear_editar() {
+      var _this8 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee8() {
+        var body, url;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee8$(_context8) {
+          while (1) {
+            switch (_context8.prev = _context8.next) {
+              case 0:
+                console.log('crear o editar ticket', _this8.evento_seleccionado);
+                body = {
+                  id: _this8.evento_seleccionado.id,
+                  tecnico_id: _this8.evento_seleccionado.tecnico_id,
+                  fecha_visita: _this8.evento_seleccionado.fecha_visita,
+                  ticket_horarios_id: _this8.evento_seleccionado.ticket_horarios_id,
+                  comentario: _this8.evento_seleccionado.comentario
+                };
+                url = "/ticket_calendario";
+                _context8.next = 5;
+                return _this8.axios.post(url, body).then(function (res) {
+                  var idx = _this8.tickets.findIndex(function (t) {
+                    return t.id == res.data.data.id;
+                  });
+
+                  if (idx > 0) {
+                    _this8.$set(_this8.tickets, idx, res.data.data);
+                  } else {
+                    _this8.tickets.push(res.data.data);
+                  }
+
+                  console.log('respuesta', res);
+                  $('#modal_crear_editar').modal('hide');
+                })["catch"](function (e) {
+                  console.log('error', e);
+                  $('#modal_crear_editar').modal('hide');
+                });
+
+              case 5:
+              case "end":
+                return _context8.stop();
+            }
+          }
+        }, _callee8);
+      }))();
     }
   },
   components: {
     'vue-cal': vue_cal__WEBPACK_IMPORTED_MODULE_1___default.a
+  },
+  computed: {
+    eventitos: function eventitos() {
+      var _this9 = this;
+
+      var array = [];
+      this.tickets.forEach(function (ticket) {
+        if (ticket.ticket_horario) {
+          var cliente = ticket.clientes ? ticket.clientes.nombre : '';
+          var servicio = ticket.servicios ? ticket.servicios.Codigo : '';
+          var tecnico = ticket.tecnico ? ticket.tecnico.nombre : '';
+          var ots = "";
+          ticket.ticket_ot.forEach(function (ot) {
+            ots += "<p>OT: <a href=\"/ots/".concat(ot.id, "\" target=\"_blank\" style=\"color:green;\"><b>").concat(ot.ticket_id, "</b></a></p>");
+          });
+          array.push({
+            id: ticket.id,
+            cliente: ticket.clientes ? ticket.clientes.nombre : 'Sin Técnico Asignado',
+            servicio: servicio,
+            start: _this9.moment("".concat(ticket.fecha_visita, " ").concat(ticket.ticket_horario.hora_desde)).format('YYYY-MM-DD HH:mm'),
+            end: _this9.moment("".concat(ticket.fecha_visita, " ").concat(ticket.ticket_horario.hora_hasta)).format('YYYY-MM-DD HH:mm'),
+            title: "<button onclick=\"verDetalle(".concat(ticket.idid, ")\" type=\"button\" class=\"btn btn-naranjo\" data-dismiss=\"modal\"><i class=\"glyphicon glyphicon-eye-open\" style=\"cursor:pointer;color:#fff;\" ></i></button>"),
+            "class": 'ticket',
+            content: "\n                        <p><i class=\"glyphicon glyphicon-user\"></i> ".concat(cliente, "</p>\n                        ").concat(ots, "\n                        <p style=\"margin:4px;\">T\xE9c: ").concat(tecnico, "</p>\n                        "),
+            estado_id: ticket.estado_id,
+            tecnico_id: ticket.tecnico_id,
+            ticket_horarios_id: ticket.ticket_horarios_id,
+            fecha_visita: ticket.fecha_visita,
+            hora_visita: ticket.hora_visita,
+            comentarios: ticket.comentarios_tickets,
+            ots: ticket.ticket_ot,
+            descripcion: ticket.descripcion,
+            usuario: ticket.usuario.nombre,
+            fecha_ticket: ticket.created_at,
+            ticket_calendario: ticket.ticket_calendario,
+            comentario: ticket.descripcion
+          });
+        }
+      });
+      return array;
+    }
   }
 });
 
@@ -79921,11 +80213,28 @@ var render = function() {
   return _c(
     "div",
     [
+      _c("div", { staticClass: "row" }, [
+        _c("div", { staticClass: "col-md-12" }, [
+          _c(
+            "button",
+            {
+              staticClass: "btn btn-success",
+              on: {
+                click: function($event) {
+                  return _vm.crear()
+                }
+              }
+            },
+            [_vm._v("Nuevo")]
+          )
+        ])
+      ]),
+      _vm._v(" "),
       _c("vue-cal", {
         staticClass: "calendario",
         attrs: {
           "on-event-click": _vm.clickEvento,
-          events: _vm.eventos,
+          events: _vm.eventitos,
           locale: "es",
           "time-from": 8 * 60,
           "time-to": 19.5 * 60,
@@ -80444,11 +80753,11 @@ var render = function() {
                                     _vm._v(" "),
                                     _c("md-card-content", [
                                       _vm._v(
-                                        "\n                                        " +
+                                        "\n                                            " +
                                           _vm._s(
                                             _vm.evento_seleccionado.descripcion
                                           ) +
-                                          "\n                                    "
+                                          "\n                                        "
                                       )
                                     ])
                                   ],
@@ -80501,9 +80810,9 @@ var render = function() {
                                       _vm._v(" "),
                                       _c("md-card-content", [
                                         _vm._v(
-                                          "\n                                        " +
+                                          "\n                                            " +
                                             _vm._s(item.comentario) +
-                                            "\n                                    "
+                                            "\n                                        "
                                         )
                                       ]),
                                       _vm._v(" "),
@@ -80522,11 +80831,11 @@ var render = function() {
                                                   },
                                                   [
                                                     _vm._v(
-                                                      "\n                                            " +
+                                                      "\n                                                " +
                                                         _vm._s(
                                                           "@" + dest.usuario
                                                         ) +
-                                                        "\n                                        "
+                                                        "\n                                            "
                                                     )
                                                   ]
                                                 )
@@ -80612,6 +80921,536 @@ var render = function() {
             ]
           )
         ]
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        {
+          staticClass: "modal fade sombra",
+          attrs: {
+            id: "modal_crear_editar",
+            tabindex: "-1",
+            role: "dialog",
+            "aria-labelledby": "titulo",
+            "aria-hidden": "true"
+          }
+        },
+        [
+          _c(
+            "div",
+            {
+              staticClass: "modal-dialog modal-dialog-centered ancho",
+              attrs: { role: "document" }
+            },
+            [
+              _c(
+                "div",
+                { staticClass: "modal-content" },
+                [
+                  _vm._m(4),
+                  _vm._v(" "),
+                  _vm.loader
+                    ? _c("md-progress-bar", {
+                        attrs: { "md-mode": "indeterminate" }
+                      })
+                    : _vm._e(),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "modal-body" }, [
+                    _c("div", [
+                      _c("div", { staticClass: "tab-content" }, [
+                        _c(
+                          "div",
+                          {
+                            staticClass: "tab-pane active",
+                            attrs: {
+                              role: "tabpanel",
+                              id: "ticket_crear_editar"
+                            }
+                          },
+                          [
+                            _c("div", { staticClass: "row" }, [
+                              _c("div", { staticClass: "col-md-6" }, [
+                                _c("div", { staticClass: "form-group" }, [
+                                  _c("label", { attrs: { for: "" } }, [
+                                    _vm._v("Fecha Visita")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("input", {
+                                    directives: [
+                                      {
+                                        name: "model",
+                                        rawName: "v-model",
+                                        value:
+                                          _vm.evento_seleccionado.fecha_visita,
+                                        expression:
+                                          "evento_seleccionado.fecha_visita"
+                                      }
+                                    ],
+                                    staticClass: "form-control",
+                                    attrs: { type: "date" },
+                                    domProps: {
+                                      value:
+                                        _vm.evento_seleccionado.fecha_visita
+                                    },
+                                    on: {
+                                      input: function($event) {
+                                        if ($event.target.composing) {
+                                          return
+                                        }
+                                        _vm.$set(
+                                          _vm.evento_seleccionado,
+                                          "fecha_visita",
+                                          $event.target.value
+                                        )
+                                      }
+                                    }
+                                  })
+                                ])
+                              ]),
+                              _vm._v(" "),
+                              _c("div", { staticClass: "col-md-6" }, [
+                                _c("div", { staticClass: "form-group" }, [
+                                  _c("label", { attrs: { for: "" } }, [
+                                    _vm._v("Bloque Horario")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c(
+                                    "select",
+                                    {
+                                      directives: [
+                                        {
+                                          name: "model",
+                                          rawName: "v-model",
+                                          value:
+                                            _vm.evento_seleccionado
+                                              .ticket_horarios_id,
+                                          expression:
+                                            "evento_seleccionado.ticket_horarios_id"
+                                        }
+                                      ],
+                                      staticClass: "form-control",
+                                      on: {
+                                        change: function($event) {
+                                          var $$selectedVal = Array.prototype.filter
+                                            .call(
+                                              $event.target.options,
+                                              function(o) {
+                                                return o.selected
+                                              }
+                                            )
+                                            .map(function(o) {
+                                              var val =
+                                                "_value" in o
+                                                  ? o._value
+                                                  : o.value
+                                              return val
+                                            })
+                                          _vm.$set(
+                                            _vm.evento_seleccionado,
+                                            "ticket_horarios_id",
+                                            $event.target.multiple
+                                              ? $$selectedVal
+                                              : $$selectedVal[0]
+                                          )
+                                        }
+                                      }
+                                    },
+                                    _vm._l(_vm.ticket_horarios, function(th) {
+                                      return _c(
+                                        "option",
+                                        {
+                                          key: th.id,
+                                          domProps: { value: th.id }
+                                        },
+                                        [
+                                          _vm._v(
+                                            _vm._s(
+                                              _vm
+                                                .moment(
+                                                  "2020-01-01 " + th.hora_desde
+                                                )
+                                                .format("HH:mm") +
+                                                " - " +
+                                                _vm
+                                                  .moment(
+                                                    "2020-01-01 " +
+                                                      th.hora_hasta
+                                                  )
+                                                  .format("HH:mm")
+                                            )
+                                          )
+                                        ]
+                                      )
+                                    }),
+                                    0
+                                  )
+                                ])
+                              ])
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "row m-1" }, [
+                              _c("div", { staticClass: "col-md-6" }, [
+                                _c("div", { staticClass: "form-group" }, [
+                                  _c("label", { attrs: { for: "" } }, [
+                                    _vm._v("Técnico Asignado")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c(
+                                    "select",
+                                    {
+                                      directives: [
+                                        {
+                                          name: "model",
+                                          rawName: "v-model",
+                                          value:
+                                            _vm.evento_seleccionado.tecnico_id,
+                                          expression:
+                                            "evento_seleccionado.tecnico_id"
+                                        }
+                                      ],
+                                      staticClass: "form-control",
+                                      on: {
+                                        change: function($event) {
+                                          var $$selectedVal = Array.prototype.filter
+                                            .call(
+                                              $event.target.options,
+                                              function(o) {
+                                                return o.selected
+                                              }
+                                            )
+                                            .map(function(o) {
+                                              var val =
+                                                "_value" in o
+                                                  ? o._value
+                                                  : o.value
+                                              return val
+                                            })
+                                          _vm.$set(
+                                            _vm.evento_seleccionado,
+                                            "tecnico_id",
+                                            $event.target.multiple
+                                              ? $$selectedVal
+                                              : $$selectedVal[0]
+                                          )
+                                        }
+                                      }
+                                    },
+                                    _vm._l(_vm.tecnicos, function(t) {
+                                      return _c(
+                                        "option",
+                                        {
+                                          key: t.id,
+                                          domProps: { value: t.id }
+                                        },
+                                        [_vm._v(_vm._s(t.nombre))]
+                                      )
+                                    }),
+                                    0
+                                  )
+                                ])
+                              ])
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "row" }, [
+                              _c("div", { staticClass: "col-md-12" }, [
+                                _c("div", { staticClass: "form-group" }, [
+                                  _c("label", { attrs: { for: "" } }, [
+                                    _vm._v("Comentario")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("textarea", {
+                                    directives: [
+                                      {
+                                        name: "model",
+                                        rawName: "v-model",
+                                        value:
+                                          _vm.evento_seleccionado.comentario,
+                                        expression:
+                                          "evento_seleccionado.comentario"
+                                      }
+                                    ],
+                                    staticClass: "form-control",
+                                    attrs: {
+                                      name: "",
+                                      id: "",
+                                      cols: "30",
+                                      rows: "3"
+                                    },
+                                    domProps: {
+                                      value: _vm.evento_seleccionado.comentario
+                                    },
+                                    on: {
+                                      input: function($event) {
+                                        if ($event.target.composing) {
+                                          return
+                                        }
+                                        _vm.$set(
+                                          _vm.evento_seleccionado,
+                                          "comentario",
+                                          $event.target.value
+                                        )
+                                      }
+                                    }
+                                  })
+                                ])
+                              ])
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "row" }, [
+                              _c("div", { staticClass: "col-md-12" }, [
+                                _c(
+                                  "button",
+                                  {
+                                    staticClass: "btn btn-redondeado",
+                                    on: {
+                                      click: function($event) {
+                                        return _vm.crear_editar()
+                                      }
+                                    }
+                                  },
+                                  [
+                                    _c("i", {
+                                      staticClass:
+                                        "glyphicon glyphicon-floppy-disk"
+                                    }),
+                                    _vm._v(" Guardar")
+                                  ]
+                                )
+                              ])
+                            ])
+                          ]
+                        ),
+                        _vm._v(" "),
+                        _c(
+                          "div",
+                          {
+                            staticClass: "tab-pane",
+                            attrs: {
+                              role: "tabpanel",
+                              id: "comentarios_crear_editar"
+                            }
+                          },
+                          [
+                            _c(
+                              "div",
+                              {
+                                staticClass: "panel_comentarios",
+                                attrs: { id: "panel_comentarios_crear_editar" }
+                              },
+                              [
+                                _c(
+                                  "md-card",
+                                  [
+                                    _c(
+                                      "md-card-header",
+                                      [
+                                        _c("md-avatar", [
+                                          _c("img", {
+                                            attrs: {
+                                              src: _vm.image_src,
+                                              alt: "Avatar"
+                                            }
+                                          })
+                                        ]),
+                                        _vm._v(" "),
+                                        _c("div", { staticClass: "md-title" }, [
+                                          _vm._v(
+                                            _vm._s(
+                                              _vm.evento_seleccionado.usuario
+                                            )
+                                          )
+                                        ]),
+                                        _vm._v(" "),
+                                        _c(
+                                          "div",
+                                          { staticClass: "md-subhead" },
+                                          [
+                                            _vm._v(
+                                              _vm._s(
+                                                _vm
+                                                  .moment(
+                                                    _vm.evento_seleccionado
+                                                      .created_at
+                                                  )
+                                                  .format("DD/MM/YYYY HH:mm")
+                                              )
+                                            )
+                                          ]
+                                        )
+                                      ],
+                                      1
+                                    ),
+                                    _vm._v(" "),
+                                    _c("md-card-content", [
+                                      _vm._v(
+                                        "\n                                            " +
+                                          _vm._s(
+                                            _vm.evento_seleccionado.descripcion
+                                          ) +
+                                          "\n                                        "
+                                      )
+                                    ])
+                                  ],
+                                  1
+                                ),
+                                _vm._v(" "),
+                                _vm._l(_vm.comentarios_modal, function(item) {
+                                  return _c(
+                                    "md-card",
+                                    { key: item.id },
+                                    [
+                                      _c(
+                                        "md-card-header",
+                                        [
+                                          _c("md-avatar", [
+                                            _c("img", {
+                                              attrs: {
+                                                src: _vm.image_src,
+                                                alt: "Avatar"
+                                              }
+                                            })
+                                          ]),
+                                          _vm._v(" "),
+                                          _c(
+                                            "div",
+                                            { staticClass: "md-title" },
+                                            [
+                                              _vm._v(
+                                                _vm._s(item.usuario.nombre)
+                                              )
+                                            ]
+                                          ),
+                                          _vm._v(" "),
+                                          _c(
+                                            "div",
+                                            { staticClass: "md-subhead" },
+                                            [
+                                              _vm._v(
+                                                _vm._s(
+                                                  _vm
+                                                    .moment(item.created_at)
+                                                    .format("DD/MM/YYYY HH:mm")
+                                                )
+                                              )
+                                            ]
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c("md-card-content", [
+                                        _vm._v(
+                                          "\n                                            " +
+                                            _vm._s(item.comentario) +
+                                            "\n                                        "
+                                        )
+                                      ]),
+                                      _vm._v(" "),
+                                      item.correo
+                                        ? _c(
+                                            "md-card-content",
+                                            _vm._l(
+                                              item.correo.destinatarios,
+                                              function(dest) {
+                                                return _c(
+                                                  "md-chip",
+                                                  {
+                                                    key: dest.id,
+                                                    staticClass:
+                                                      "md-accent chip-verde"
+                                                  },
+                                                  [
+                                                    _vm._v(
+                                                      "\n                                                " +
+                                                        _vm._s(
+                                                          "@" + dest.usuario
+                                                        ) +
+                                                        "\n                                            "
+                                                    )
+                                                  ]
+                                                )
+                                              }
+                                            ),
+                                            1
+                                          )
+                                        : _vm._e()
+                                    ],
+                                    1
+                                  )
+                                })
+                              ],
+                              2
+                            ),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "row m-1" }, [
+                              _c("textarea", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model",
+                                    value: _vm.comentario,
+                                    expression: "comentario"
+                                  }
+                                ],
+                                staticClass: "form-control",
+                                attrs: {
+                                  name: "",
+                                  placeholder: "Comentario...",
+                                  id: "",
+                                  cols: "30",
+                                  rows: "2"
+                                },
+                                domProps: { value: _vm.comentario },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.comentario = $event.target.value
+                                  }
+                                }
+                              })
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "row m-1" }, [
+                              _c(
+                                "div",
+                                { staticClass: "panel panel-default" },
+                                [
+                                  _c("div", { staticClass: "panel-body" }, [
+                                    _c(
+                                      "button",
+                                      {
+                                        staticClass:
+                                          "btn float-right btn-redondeado",
+                                        attrs: { type: "button" },
+                                        on: {
+                                          click: function($event) {
+                                            return _vm.comentar(
+                                              _vm.evento_seleccionado
+                                            )
+                                          }
+                                        }
+                                      },
+                                      [_vm._v("Comentar")]
+                                    )
+                                  ])
+                                ]
+                              )
+                            ])
+                          ]
+                        )
+                      ])
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _vm._m(5)
+                ],
+                1
+              )
+            ]
+          )
+        ]
       )
     ],
     1
@@ -80675,6 +81514,46 @@ var staticRenderFns = [
       _c("i", { staticClass: "glyphicon glyphicon-file" }),
       _vm._v(" OT")
     ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "modal-footer" }, [
+      _c(
+        "button",
+        {
+          staticClass: "btn btn-blue",
+          attrs: { type: "button", "data-dismiss": "modal" }
+        },
+        [_vm._v("Cerrar")]
+      )
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c(
+      "ul",
+      { staticClass: "nav nav-tabs", attrs: { role: "tablist" } },
+      [
+        _c("li", { staticClass: "active", attrs: { role: "presentation" } }, [
+          _c(
+            "a",
+            {
+              attrs: {
+                href: "#ticket_crear_editar",
+                "aria-controls": "ticket",
+                role: "tab",
+                "data-toggle": "tab"
+              }
+            },
+            [_vm._v("Ticket")]
+          )
+        ])
+      ]
+    )
   },
   function() {
     var _vm = this

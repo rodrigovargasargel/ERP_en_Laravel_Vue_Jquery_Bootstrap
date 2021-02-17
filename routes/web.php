@@ -79,6 +79,11 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/ticket/{ticket_id}/comentar','TicketController@agregar_comentario');
         /**============================ TICKETS =================================== */
 
+        /**============================ TICKETS CALENDARIO =================================== */
+        Route::post('/ticket_calendario','TicketController@crear_actualizar_ticket_calendario');
+        /**============================ TICKETS CALENDARIO =================================== */
+
+
         /**============================ RUTAS FERMIN ============================== */
 
          Route::get('/UpdateMasiva', 'UpdateMasivaController@update_detalles')->name('UpdateMasiva');
