@@ -79,6 +79,11 @@
                                                     </div>
                                                     <label class="text-success" id="label_hes"> </label>
                                                 </div>
+                                                <div class="form-group">
+                                                    <label>Referencia </label>
+                                                    <input type="text" name="referencia" id="referencia" class="form-control" value="">
+
+                                                </div>
                                             </div>
                                             <div class="col-lg-6">
                                                 <div class="form-group">
@@ -793,7 +798,7 @@
                     console.log('netoo: '+neto);
                     $('#btn_guardar').attr("disabled", true);
                     var formulario = {"cabecera":[
-                        {"cliente":$('select[id=cliente]').val(),"fecha_emision":$('#fecha_emision').val(),"numero_oc":$('#oc').val(),"fecha_oc":$('#fecha_oc').val(),"cont_hes":$('select[id=cont_hes]').val(),"tipo_pago_bsale":$('select[id=tipo_pago_bsale]').val(),"clasificacion":$('select[id=clasificacion]').val()}],
+                        {"cliente":$('select[id=cliente]').val(),"fecha_emision":$('#fecha_emision').val(),"numero_oc":$('#oc').val(),"fecha_oc":$('#fecha_oc').val(),"cont_hes":$('select[id=cont_hes]').val(),"tipo_pago_bsale":$('select[id=tipo_pago_bsale]').val(),"clasificacion":$('select[id=clasificacion]').val(),  "referencia":$('#referencia').val()}],
                         "detalle":[{detalle}],
                         "pie":[{"neto":neto,"iva":iva,"total":total}],
                         "hes":[{hes}],

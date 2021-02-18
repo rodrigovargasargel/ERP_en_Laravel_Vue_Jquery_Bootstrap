@@ -552,13 +552,15 @@ class OrdenesCompraController extends Controller
             } elseif ( $oc->estado_oc == OrdenesCompra::STATUS_APROBADA1 ) {
                 $usuarios = User::select('email')->where(function($q) {
                                                               $q->where('id', @Auth::user()->id)
-                                                                ->orWhere('nivel_oc', 4);
+                                                                  ->orWhere('nivel_oc', '>',2);
+
+
                                                           })->get();
                 $cc_user = User::select('email')->where('id', $oc->usuarios_crea)->first();
             } elseif (($oc->estado_oc == OrdenesCompra::STATUS_RECHAZO2 ) || ($oc->estado_oc == OrdenesCompra::STATUS_APROBADA2)) {
                 $usuarios = User::select('email')->where(function($q) {
                                                               $q->where('id', @Auth::user()->id)
-                                                                ->orWhere('nivel_oc', 3);
+                                                                ->orWhere('nivel_oc','>', 2);
                                                           })->get();
                 $cc_user = User::select('email')->where('id', $oc->usuarios_crea)->first();
             }

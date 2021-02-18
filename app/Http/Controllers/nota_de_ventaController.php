@@ -73,7 +73,7 @@ class nota_de_ventaController extends Controller
             //********primero la cabecita **************
 
             $id_nota = DB::table('nota_venta')->insertGetId(
-                ['rut' => $request->cabecera[0]['cliente'], 'fecha' => $request->cabecera[0]['fecha_emision'], 'numero_oc' => $request->cabecera[0]['numero_oc'], 'fecha_oc' => $request->cabecera[0]['fecha_oc'], 'solicitado_por' => Auth::user()->id, 'estatus_facturacion' => 0, 'factura_id' => null, 'numero_hes' => $request->cabecera[0]['cont_hes'], 'fecha_hes' => null, 'tipo_pago_bsale'=>$request->cabecera[0]['tipo_pago_bsale'],'neto'=>$request->pie[0]['neto'],'iva'=>$request->pie[0]['iva'],'total'=>$request->pie[0]['total'],'created_at'=>$hoy,'factura_clasificacion_id'=> $request->cabecera[0]['clasificacion']]
+                ['rut' => $request->cabecera[0]['cliente'], 'fecha' => $request->cabecera[0]['fecha_emision'], 'numero_oc' => $request->cabecera[0]['numero_oc'], 'fecha_oc' => $request->cabecera[0]['fecha_oc'], 'solicitado_por' => Auth::user()->id, 'estatus_facturacion' => 0, 'factura_id' => null, 'numero_hes' => $request->cabecera[0]['cont_hes'], 'fecha_hes' => null, 'tipo_pago_bsale'=>$request->cabecera[0]['tipo_pago_bsale'],'neto'=>$request->pie[0]['neto'],'iva'=>$request->pie[0]['iva'],'total'=>$request->pie[0]['total'],'created_at'=>$hoy,'factura_clasificacion_id'=> $request->cabecera[0]['clasificacion'],'referencia'=>$request->cabecera[0]['referencia']]
             );
 
             //******* ahora el cuerpo *********************
