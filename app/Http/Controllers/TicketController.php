@@ -420,12 +420,13 @@ class TicketController extends Controller
         return view('tickets.calendario');
     }
 
-    /**retorna todos los tickets de nivel 3 */
+    /**retorna todos los tickets de nivel 3 o ticket que hayan sido creados desde el calendario*/
     public function tickets_fecha_evento(){
         //dd('algo');
         $tickets = Ticket::with(['clientes','servicios','ticket_estado','ticket_horario','tecnico','comentarios_tickets.usuario','ticket_ot','usuario'])
                         ->where('nivel_id',3)
                         ->where('estado_id',3)
+                        ->orWhere('ticket_calendario',1)
                         ->get();
         //dd($tickets);
         return response()->json([
@@ -741,5 +742,53 @@ class TicketController extends Controller
 
         $comentarios = TicketComentario::with(['usuario'])->where('tickets_id',$ticket_id)->orderBy('created_at')->get();
         return response()->json(['data' => $comentarios->toArray()], 200);
+    }
+
+    public function crear_actualizar_ticket_calendario(Request $request){
+        $inputs = $request->all();
+        $mensajes = [
+            'fecha_visita.required'=>'La Fecha es obligatoria',
+            'tecnico_id.required'=>'El Técnico es obligatorio',
+            'ticket_horarios_id.required'=>'El Bloque Horario es Obligatorio',
+            'comentario.required' => 'Debe proporcionar un comentario'
+
+        ];
+        $validator = Validator::make($request->all(), [
+            'fecha_visita' => 'required',
+            'tecnico_id' => 'required',
+            'ticket_horarios_id' => 'required',
+            'comentario' => 'required'
+
+        ],$mensajes);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'error' => $validator->errors()->all()
+            ], 500);
+        }
+        $ticket = Ticket::find($inputs['id']);
+        if($ticket){
+            $ticket->fecha_visita = $inputs['fecha_visita'];
+            $ticket->tecnico_id = $inputs['tecnico_id'];
+            $ticket->ticket_horarios_id = $inputs['ticket_horarios_id'];
+            $ticket->descripcion = $inputs['comentario'];
+            $ticket->save();
+        }else{
+            $ticket = Ticket::create([
+                'fecha_visita' => $inputs['fecha_visita'],
+                'tecnico_id' => $inputs['tecnico_id'],
+                'ticket_horarios_id' => $inputs['ticket_horarios_id'],
+                'descripcion' => $inputs['comentario'],
+                'usuarios_id' => Auth::user()->id,
+                'ticket_calendario' => 1
+            ]);
+        }
+        
+
+        $ticket = Ticket::with(['clientes','servicios','ticket_estado','ticket_horario','tecnico','comentarios_tickets.usuario','ticket_ot','usuario'])->find($ticket->id);
+        return response()->json([
+            'data'=>$ticket
+        ], 200);
     }
 }
