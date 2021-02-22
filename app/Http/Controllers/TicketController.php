@@ -179,6 +179,7 @@ class TicketController extends Controller
             if ($ticket->area_id == 2) $destino_email = 'tkt-area-tec2';
             if ($ticket->area_id == 3) $destino_email = 'tkt-area-logist';
             if ($ticket->area_id == 4) $destino_email = 'tkt-area-comerc';
+            if ($ticket->area_id == 8) $destino_email = 'tkt-area-admin';
 
             $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', $destino_email)->first();
             $user_crea = User::find(Auth::user()->id);
@@ -396,6 +397,7 @@ class TicketController extends Controller
                 if ($ticket->area_id == 2) $destino_email = 'tkt-area-tec2';
                 if ($ticket->area_id == 3) $destino_email = 'tkt-area-logist';
                 if ($ticket->area_id == 4) $destino_email = 'tkt-area-comerc';
+                if ($ticket->area_id == 8) $destino_email = 'tkt-area-admin';
 
 
                 $ticket->rvcomentario=$inputs['comentario'];
