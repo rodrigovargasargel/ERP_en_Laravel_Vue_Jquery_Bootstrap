@@ -70,20 +70,21 @@
                                         <th>Cliente</th>
                                         <th>RUT</th>
                                         <th>N° DTE</th>
-                                        <th>Tipo DTE</th>
-                                        <th>Glosa DTE</th>
+                                       <!-- <th>Tipo DTE</th>
+                                        <th>Glosa DTE</th>-->
                                         <th>Fecha DTE</th>
                                         <th>Fecha Pago</th>
+                                        <th>Año Pago</th>
                                         <th>Mes Pago</th>
-                                        <th>Monto DTE</th>
+                                      <!--  <th>Monto DTE</th>-->
                                         <th>Monto Pago</th>
-                                        <th>Saldo</th>
+                                       <!-- <th>Saldo</th>-->
                                         </thead>
 
                                             @foreach($pagos as $pago)
                                                     <tr>
                                                         <?php
-                                                        if ($pago->factura->detalle != null){
+                                                      /*  if ($pago->factura->detalle != null){
 
                                                             $glosa="";
                                                             $neto=$pago->factura->detalle->sum('Valor');
@@ -91,7 +92,7 @@
                                                             $total=round( $total, 0, PHP_ROUND_HALF_UP);
 
 
-                                                        }
+                                                        } */
                                                         $fecha2=Carbon::parse($pago->FechaPago);
 
                                                         $ano = $fecha2->year;
@@ -103,14 +104,15 @@
                                                         <td>{{@$pago->factura->cliente->nombre}}</td>
                                                         <td>{{@$pago->factura->cliente->rut}}-{{@$pago->factura->cliente->dv}}</td>
                                                         <td>{{@$pago->factura->NumeroDocumento}}</td>
-                                                        <td>{{@$pago->factura->cliente->tipoClientes->nombre}}</td>
-                                                        <td>{{@$pago->factura->detalle[0]->Concepto}}</td>
+                                                       <!--<td>{{--@$pago->factura->cliente->tipoClientes->nombre--}}</td>
+                                                        <td>{{--@$pago->factura->detalle[0]->Concepto--}}</td>-->
                                                             <td>{{@$pago->factura->FechaFacturacion}}</td>
                                                         <td>{{$pago->FechaPago}}</td>
+                                                            <td>{{$ano}}</td>
                                                             <td>{{$mes}}</td>
-                                                            <td>{{$total}}</td>
+                                                            <!--<td>{{--$total--}}</td>-->
                                                         <td>{{$pago->Monto}}</td>
-                                                        <td>{{($total-$pago->Monto)}}</td>
+                                                       <!-- <td>{{--($total-$pago->Monto)--}}</td>-->
                                                     </tr>
                                             @endforeach
 
@@ -135,8 +137,8 @@
                                     <th>Mes</th>
                                     <th>Total Doc</th>
                                     <th>Pagos</th>
-                                   <!-- <th>Saldo</th>
-                                    <th>A favor</th>-->
+                                    <th>Saldo</th>
+                                    <th>A favor</th>
                                     
 
                                 </tr>
