@@ -15,7 +15,7 @@ class Ticket extends Model
     protected $table = 'tickets';
     public $timestamps = true;
 
-    protected $fillable = ['origen_id', 'tipo_id', 'area_id', 'nivel_id','prioridad_id','cliente_id','servicios_id','estacion_id','tecnico_id','fecha_visita','hora_visita','estado_id','descripcion','usuarios_id','fecha_evento','hora_evento','ticket_horarios_id','nombre_solicitante','contacto_solicitante'];
+    protected $fillable = ['origen_id', 'tipo_id', 'area_id', 'nivel_id','prioridad_id','cliente_id','servicios_id','estacion_id','tecnico_id','fecha_visita','hora_visita','estado_id','descripcion','usuarios_id','fecha_evento','hora_evento','ticket_horarios_id','nombre_solicitante','contacto_solicitante','ticket_calendario'];
 
     public function ticket_ot() {
         return $this->hasMany(TicketOt::class);

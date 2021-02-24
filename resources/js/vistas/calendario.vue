@@ -1,10 +1,15 @@
 <template>
     <div>
+        <div class="row">
+            <div class="col-md-12">
+            <button class="btn btn-success" @click="crear()">Nuevo</button>
+            </div>
+        </div>
         <vue-cal
         class="calendario"
         :on-event-click="clickEvento"
         @cell-dblclick="crearTicket($event)"
-        :events="eventos"
+        :events="eventitos"
         locale="es"
         :time-from="8 * 60" 
         :time-to="19.5 * 60"
@@ -228,6 +233,190 @@
             </div>
         </div>
         </div>
+
+
+
+
+        <!-- Modal Crear Editar Ticket -->
+        <!-- Modal -->
+        <div class="modal fade sombra" id="modal_crear_editar" tabindex="-1" role="dialog" aria-labelledby="titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered ancho" role="document">
+            <div class="modal-content">
+                <!-- Nav tabs -->
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li role="presentation" class="active"><a href="#ticket_crear_editar" aria-controls="ticket" role="tab" data-toggle="tab">Ticket</a></li>
+<!--                         <li role="presentation" id="tab_comentarios"><a href="#comentarios_crear_editar" aria-controls="comentarios" role="tab" data-toggle="tab">Comentarios</a></li>
+ -->                    </ul>
+                    <md-progress-bar md-mode="indeterminate" v-if="loader"></md-progress-bar>
+            <!-- <div class="modal-header">
+                
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+                </button>
+            </div> -->
+            <div class="modal-body">
+
+
+
+                <div>
+                    <!-- Tab panes -->
+                    <div class="tab-content">
+                        <div role="tabpanel" class="tab-pane active" id="ticket_crear_editar">
+
+                            
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                            <label for="">Fecha Visita</label>
+                                            <input type="date" class="form-control" v-model="evento_seleccionado.fecha_visita">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <!-- <div class="form-group">
+                                            <label for="">Hora Visita</label>
+                                            <input type="time" class="form-control" v-model="evento_seleccionado.hora_visita">
+                                    </div> -->
+                                    <div class="form-group">
+                                        <label for="">Bloque Horario</label>
+                                        <select class="form-control" v-model="evento_seleccionado.ticket_horarios_id">
+                                            <option :value="th.id" v-for="th in ticket_horarios" :key="th.id">{{`${moment(`2020-01-01 ${th.hora_desde}`).format('HH:mm')} - ${moment(`2020-01-01 ${th.hora_hasta}`).format('HH:mm')}`}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+
+
+                            <div class="row m-1">
+                                <!-- <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="">Estado</label>
+                                        <select class="form-control" v-model="evento_seleccionado.estado_id" disabled>
+                                            <option :value="e.id" v-for="e in ticket_estados" :key="e.id">{{e.nombre}}</option>
+                                        </select>
+                                    </div>
+                                </div> -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="">Técnico Asignado</label>
+                                        <select class="form-control" v-model="evento_seleccionado.tecnico_id">
+                                            <option :value="t.id" v-for="t in tecnicos" :key="t.id">{{t.nombre}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                
+                            </div>
+
+                            
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                            <label for="">Comentario</label>
+                                            <textarea class="form-control" v-model="evento_seleccionado.comentario" name="" id="" cols="30" rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <button class="btn btn-redondeado" @click="crear_editar()"><i class="glyphicon glyphicon-floppy-disk"></i> Guardar</button>
+                                </div>
+                            </div>
+                            
+                        </div>
+
+                        <div role="tabpanel" class="tab-pane" id="comentarios_crear_editar">
+
+                            <!-- panel de comentarios -->        
+                            <div class="panel_comentarios" id="panel_comentarios_crear_editar">
+
+                                    <!-- comentario del ticket principal (descripcion) -->
+                                    <md-card>
+                                        <md-card-header>
+                                            <md-avatar>
+                                            <img :src="image_src" alt="Avatar">
+                                            </md-avatar>
+
+                                            <div class="md-title">{{evento_seleccionado.usuario}}</div>
+                                            <div class="md-subhead">{{moment(evento_seleccionado.created_at).format('DD/MM/YYYY HH:mm')}}</div>
+                                        </md-card-header>
+
+                                        <md-card-content>
+                                            {{evento_seleccionado.descripcion}}
+                                        </md-card-content>
+                                        
+                                    </md-card>
+                                    <!-- comentario del ticket principal (descripcion) -->
+
+                                
+                                    <md-card v-for="item in comentarios_modal" :key="item.id">
+                                        <md-card-header>
+                                            <md-avatar>
+                                            <img :src="image_src" alt="Avatar">
+                                            </md-avatar>
+
+                                            <div class="md-title">{{item.usuario.nombre}}</div>
+                                            <div class="md-subhead">{{moment(item.created_at).format('DD/MM/YYYY HH:mm')}}</div>
+                                        </md-card-header>
+
+                                        <!-- <md-card-media>
+                                            <img src="" alt="People">
+                                        </md-card-media> -->
+
+                                        <md-card-content>
+                                            {{item.comentario}}
+                                        </md-card-content>
+                                        
+                                        <md-card-content v-if="item.correo">
+                                            
+                                            <md-chip v-for="dest in item.correo.destinatarios" :key="dest.id" class="md-accent chip-verde">
+                                                {{`@${dest.usuario}`}}
+                                            </md-chip>
+                                        </md-card-content>
+
+                                        <!-- <md-card-actions>
+                                            
+                                            <md-button>Action</md-button>
+                                            <md-button>Action</md-button>
+                                        </md-card-actions> -->
+                                        
+                                    </md-card>
+                                    
+                            </div>
+                            <div class="row m-1">
+                                <textarea name="" placeholder="Comentario..." id="" cols="30" rows="2" class="form-control" v-model="comentario"></textarea>
+                            </div>
+                            <div class="row m-1">
+                                <div class="panel panel-default">
+                                    <div class="panel-body">
+                                        <button type="button" class="btn float-right btn-redondeado" @click="comentar(evento_seleccionado)">Comentar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+
+                
+
+                
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-blue" data-dismiss="modal">Cerrar</button>
+                <!-- <button type="button" class="btn btn-primary" @click="guardar()">Guardar</button> -->
+            </div>
+            </div>
+        </div>
+        </div>
     </div>
 </template>
 <script>
@@ -284,17 +473,28 @@ export default {
         clickEvento (event, e) {
             this.evento_seleccionado = event;
             this.comentarios_modal = event.comentarios;
+            if(event.ticket_calendario == 1){
+                $('#modal_crear_editar').modal('show');
+            }else{
+                $('#modal_comentario').modal('show');
+            }
             //$('#panel_comentarios').animate({scrollTop: 100000 + $('#panel_comentarios').height()});
-            //$('#modal_comentario').modal('show');
-            //console.log('evento clickeado',this.evento_seleccionado);
+            
+            console.log('evento clickeado',this.evento_seleccionado);
             //this.showDialog = true
 
             // Prevent navigating to narrower view (default vue-cal behavior).
             //e.stopPropagation()
         },
-        crearTicket(event){
-            //console.log('doble click',event)
-        },
+        /* crearTicket(event){
+            console.log('doble click',event);
+            $('#modal_crear_editar').modal('show');
+        }, */
+
+        crear(){
+            this.evento_seleccionado = {id:null};
+            $('#modal_crear_editar').modal('show');
+        }, 
         async comentar(event){
             //console.log('comentando',event);
             this.loader = true;
@@ -340,9 +540,9 @@ export default {
                 
                 if(ticket.ticket_horario){
 
-                    let cliente = ticket.clientes?ticket.clientes.nombre:null;
-                    let servicio = ticket.servicios?ticket.servicios.Codigo:null;
-                    let tecnico = ticket.tecnico? ticket.tecnico.nombre:null;
+                    let cliente = ticket.clientes?ticket.clientes.nombre:'';
+                    let servicio = ticket.servicios?ticket.servicios.Codigo:'';
+                    let tecnico = ticket.tecnico? ticket.tecnico.nombre:'';
                     let ots = ``;
                     ticket.ticket_ot.forEach(ot => {
                         ots +=`<p>OT: <a href="/ots/${ot.id}" target="_blank" style="color:green;"><b>${ot.ticket_id}</b></a></p>`;
@@ -353,7 +553,7 @@ export default {
                         servicio:servicio,
                         start:this.moment(`${ticket.fecha_visita} ${ticket.ticket_horario.hora_desde}`).format('YYYY-MM-DD HH:mm'),
                         end:this.moment(`${ticket.fecha_visita} ${ticket.ticket_horario.hora_hasta}`).format('YYYY-MM-DD HH:mm'),
-                        title:`<button onclick="verDetalle(${ticket.id})" type="button" class="btn btn-naranjo" data-dismiss="modal"><i class="glyphicon glyphicon-eye-open" style="cursor:pointer;color:#fff;" ></i></button>`,
+                        title:`<button onclick="verDetalle(${ticket.idid})" type="button" class="btn btn-naranjo" data-dismiss="modal"><i class="glyphicon glyphicon-eye-open" style="cursor:pointer;color:#fff;" ></i></button>`,
                         class:'ticket',
                         content: `
                         <p><i class="glyphicon glyphicon-user"></i> ${cliente}</p>
@@ -369,7 +569,9 @@ export default {
                         ots:ticket.ticket_ot,
                         descripcion:ticket.descripcion,
                         usuario:ticket.usuario.nombre,
-                        fecha_ticket:ticket.created_at
+                        fecha_ticket:ticket.created_at,
+                        ticket_calendario:ticket.ticket_calendario,
+                        comentario:ticket.descripcion
                     });
                 }
                 
@@ -461,11 +663,83 @@ export default {
                 console.log('error',e);
                 this.loader = false;
             });
+        },
+        async crear_editar(){
+            console.log('crear o editar ticket',this.evento_seleccionado);
+            let body = {
+                id:this.evento_seleccionado.id,
+                tecnico_id:this.evento_seleccionado.tecnico_id,
+                fecha_visita:this.evento_seleccionado.fecha_visita,
+                ticket_horarios_id:this.evento_seleccionado.ticket_horarios_id,
+                comentario:this.evento_seleccionado.comentario
+            };
+            let url = `/ticket_calendario`;
+            await this.axios.post(url,body).then((res)=>{
+                let idx = this.tickets.findIndex(t=>t.id==res.data.data.id);
+                if(idx>0){
+                    this.$set(this.tickets,idx,res.data.data);
+                }
+                else{
+                    this.tickets.push(res.data.data);
+                }
+                console.log('respuesta',res);
+                $('#modal_crear_editar').modal('hide');
+            }).catch((e)=>{
+                console.log('error',e);
+                $('#modal_crear_editar').modal('hide');
+            });
         }
     },
     components: { 
         'vue-cal': VueCal 
     },
+    computed:{
+        eventitos(){
+            let array = [];
+            this.tickets.forEach((ticket) => {
+                
+                if(ticket.ticket_horario){
+
+                    let cliente = ticket.clientes?ticket.clientes.nombre:'';
+                    let servicio = ticket.servicios?ticket.servicios.Codigo:'';
+                    let tecnico = ticket.tecnico? ticket.tecnico.nombre:'';
+                    let ots = ``;
+                    ticket.ticket_ot.forEach(ot => {
+                        ots +=`<p>OT: <a href="/ots/${ot.id}" target="_blank" style="color:green;"><b>${ot.ticket_id}</b></a></p>`;
+                    });
+                    array.push({
+                        id:ticket.id,
+                        cliente:ticket.clientes?ticket.clientes.nombre:'Sin Técnico Asignado',
+                        servicio:servicio,
+                        start:this.moment(`${ticket.fecha_visita} ${ticket.ticket_horario.hora_desde}`).format('YYYY-MM-DD HH:mm'),
+                        end:this.moment(`${ticket.fecha_visita} ${ticket.ticket_horario.hora_hasta}`).format('YYYY-MM-DD HH:mm'),
+                        title:`<button onclick="verDetalle(${ticket.idid})" type="button" class="btn btn-naranjo" data-dismiss="modal"><i class="glyphicon glyphicon-eye-open" style="cursor:pointer;color:#fff;" ></i></button>`,
+                        class:'ticket',
+                        content: `
+                        <p><i class="glyphicon glyphicon-user"></i> ${cliente}</p>
+                        ${ots}
+                        <p style="margin:4px;">Téc: ${tecnico}</p>
+                        `,
+                        estado_id:ticket.estado_id,
+                        tecnico_id:ticket.tecnico_id,
+                        ticket_horarios_id:ticket.ticket_horarios_id,
+                        fecha_visita:ticket.fecha_visita,
+                        hora_visita:ticket.hora_visita,
+                        comentarios:ticket.comentarios_tickets,
+                        ots:ticket.ticket_ot,
+                        descripcion:ticket.descripcion,
+                        usuario:ticket.usuario.nombre,
+                        fecha_ticket:ticket.created_at,
+                        ticket_calendario:ticket.ticket_calendario,
+                        comentario:ticket.descripcion
+                    });
+                }
+                
+            });
+
+            return array;
+        }
+    }
     
 }
 </script>

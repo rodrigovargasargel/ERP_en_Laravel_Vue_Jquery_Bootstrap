@@ -101,6 +101,11 @@ Route::group(['middleware' => ['auth']], function () {
 
         /**============================ TICKETS =================================== */
 
+        /**============================ TICKETS CALENDARIO =================================== */
+        Route::post('/ticket_calendario','TicketController@crear_actualizar_ticket_calendario');
+        /**============================ TICKETS CALENDARIO =================================== */
+
+
         /**============================ RUTAS FERMIN ============================== */
 
          Route::get('/UpdateMasiva', 'UpdateMasivaController@update_detalles')->name('UpdateMasiva');
