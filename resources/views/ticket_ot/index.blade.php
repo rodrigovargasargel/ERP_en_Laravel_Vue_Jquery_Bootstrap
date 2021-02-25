@@ -30,76 +30,142 @@
     @endif
 
     @include('ticket_ot.entregas.form_equipos')
+
     <div  class="table-responsive">
+       @if (@Auth::user()->nivel !=1)
 	    <table class="table table-bordered dataTabless">
-        <thead>
-    		<tr>
-    			<th class="table-success"> N° OT </th>
-    			<th class="table-success"> Cliente </th>
-    			<th class="table-success"> Servicio </th>
-    			<th class="table-success"> Fecha Visita </th>
-    			<th class="table-success"> Técnico </th>
-    			<th class="table-success"> Trabajos </th>
-    			<th class="table-success"> Equipos </th>
-    			<th class="table-success"> Estado </th>
-    			<th class="table-success"> Opciones </th>
-    		</tr>
-        </thead>
-        <tbody>
-		@foreach ($data as $row)
+            <thead>
+                <tr>
+                    <th class="table-success"> N° OT </th>
+                    <th class="table-success"> Cliente </th>
+                    <th class="table-success"> Servicio </th>
+                    <th class="table-success"> Fecha Visita </th>
+                    <th class="table-success"> Técnico </th>
+                    <th class="table-success"> Trabajos </th>
+                    <th class="table-success"> Equipos </th>
+                    <th class="table-success"> Estado </th>
+                    <th class="table-success"> Opciones </th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach ($data as $row)
 
-            @php($lat_serv  = @$row->Latitud)
-            @php($long_serv = @$row->Longitud)
-            @php($lat_fact  = @$row->latitud2)
-            @php($long_fact = @$row->longitud2)
+                @php($lat_serv  = @$row->Latitud)
+                @php($long_serv = @$row->Longitud)
+                @php($lat_fact  = @$row->latitud2)
+                @php($long_fact = @$row->longitud2)
 
-    		<tr>
-    			<td> {{ @$row->ticket_id }} 
-                    <a class="fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
-                </td>
-    			<td> {{ @$row->cliente}} </td>
-    			<td> {{ @$row->Codigo }} </td>
-    			<td> {{ @$row->fecha_visita }} </td>
-    			<td> {{ @$row->tecnico }} </td>
-    			<td> {{ @$row->detalles }} <i class="detalle fa fa-eye" tkt="{{@$row->ticket_id}}" attr="{{ $row->id }}"></i> </td>
+                <tr>
+                    <td> {{ @$row->ticket_id }}
+                        <a class="fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
+                    </td>
+                    <td> {{ @$row->cliente}} </td>
+                    <td> {{ @$row->Codigo }} </td>
+                    <td> {{ @$row->fecha_visita }} </td>
+                    <td> {{ @$row->tecnico }} </td>
+                    <td> {{ @$row->detalles }} <i class="detalle fa fa-eye" tkt="{{@$row->ticket_id}}" attr="{{ $row->id }}"></i> </td>
 
-    			<td> {{ @$row->equipos }} <i class="equipos fa fa-eye" tkt="{{@$row->ticket_id}}" attr="{{ $row->id }}"></i> | 
-
-
-                    <span class="btn-xs fa fa-forward text-info" tecnico="{{ @$row->tecnico_id }}" cliente="{{ @$row->cliente_id }}" serv="{{ @$row->servicios_id }}" title="Entrega de Equipos"></span>
-
-                </td>
+                    <td> {{ @$row->equipos }} <i class="equipos fa fa-eye" tkt="{{@$row->ticket_id}}" attr="{{ $row->id }}"></i> |
 
 
-    			<td class="ot-{{ $row->id }}"> <span class="{{ @$row->badgesName() }}"> {{ @$row->estado }} </span>  </td>
-    			<td>
-                    @if (($lat_serv != null) && ($lat_serv != ''))
-                        <a class="btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_serv}},{{$long_serv}}" target=”_blank” title="COORDENADAS"></a>
-                    @elseif (($lat_fact != null) && ($lat_fact != ''))
-                        <a class="btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_fact}},{{$long_fact}}" target=”_blank” title="COORDENADAS"></a>
-                    @endif
+                        <span class="btn-xs fa fa-forward text-info" tecnico="{{ @$row->tecnico_id }}" cliente="{{ @$row->cliente_id }}" serv="{{ @$row->servicios_id }}" title="Entrega de Equipos"></span>
 
-    				<a class="btn-sm fa fa-comments" attr="{{ $row->ticket_id }}" title="COMENTARIOS" crea="{{ @$row->crea }}" area="{{ @$row->area }}" cli="{{ @$row->cliente }}" est="{{ @$row->estacion }}" fecha="{{ @$row->fecha_visita }}" tech="{{ @$row->tecnico }}" ></a>
+                    </td>
 
-    				@if ($row->estado_id < 7)
-                        <a class="btn-sm fa fa-edit" href="{{ route('ots.edit', $row->ticket_id) }}" title="EDITAR"></a>
-    				@endif
 
-                    @if ($row->estado_id != 8)
-                        <a class="btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ @$row->ticket_id }}" ot="{{ $row->id }}" estado="{{ $row->estado_id }}" title="CERRAR OT"></a>
-                    @endif
+                    <td class="ot-{{ $row->id }}"> <span class="{{ @$row->badgesName() }}"> {{ @$row->estado }} </span>  </td>
+                    <td>
+                        @if (($lat_serv != null) && ($lat_serv != ''))
+                            <a class="btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_serv}},{{$long_serv}}" target=”_blank” title="COORDENADAS"></a>
+                        @elseif (($lat_fact != null) && ($lat_fact != ''))
+                            <a class="btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_fact}},{{$long_fact}}" target=”_blank” title="COORDENADAS"></a>
+                        @endif
 
-                    @if($row->imagenes > 0)
-                        <a class="btn-sm fa fa-file-image-o images" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
-                    @else
-                        <a class="btn-sm fa fa-file-image-o images hidden image{{ $row->id }}" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
-                    @endif
+                        <a class="btn-sm fa fa-comments" attr="{{ $row->ticket_id }}" title="COMENTARIOS" crea="{{ @$row->crea }}" area="{{ @$row->area }}" cli="{{ @$row->cliente }}" est="{{ @$row->estacion }}" fecha="{{ @$row->fecha_visita }}" tech="{{ @$row->tecnico }}" ></a>
 
-    			</td>
-    		</tr>
-		@endforeach
-        </tbody>
-	</table>
+                        @if ($row->estado_id < 7)
+                            <a class="btn-sm fa fa-edit" href="{{ route('ots.edit', $row->ticket_id) }}" title="EDITAR"></a>
+                        @endif
+
+                        @if ($row->estado_id != 8)
+                            <a class="btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ @$row->ticket_id }}" ot="{{ $row->id }}" estado="{{ $row->estado_id }}" title="CERRAR OT"></a>
+                        @endif
+
+                        @if($row->imagenes > 0)
+                            <a class="btn-sm fa fa-file-image-o images" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
+                        @else
+                            <a class="btn-sm fa fa-file-image-o images hidden image{{ $row->id }}" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
+                        @endif
+
+                    </td>
+                </tr>
+            @endforeach
+            </tbody>
+	    </table>
+         @else
+            <table class="table table-bordered dataTabless">
+                <thead>
+                <tr>
+                    <th class="table-success"> N° OT </th>
+                    <th class="table-success"> Opciones </th>
+                    <th class="table-success"> Cliente </th>
+                    <th class="table-success"> Fecha Visita </th>
+                    <th class="table-success"> Técnico </th>
+
+                    <th class="table-success"> Estado </th>
+
+                </tr>
+                </thead>
+                <tbody>
+                @foreach ($data as $row)
+
+                    @php($lat_serv  = @$row->Latitud)
+                    @php($long_serv = @$row->Longitud)
+                    @php($lat_fact  = @$row->latitud2)
+                    @php($long_fact = @$row->longitud2)
+
+                    <tr>
+                        <td> {{ @$row->ticket_id }}
+                            <a class="text-warning fa fa-file-pdf-o fa-2x" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
+                        </td>
+
+                        <td>
+                            @if (($lat_serv != null) && ($lat_serv != ''))
+                                <a class="btn-sm fa fa-globe fa-2x" href="https://www.google.es/maps?q={{$lat_serv}},{{$long_serv}}" target=”_blank” title="COORDENADAS"></a>
+                            @elseif (($lat_fact != null) && ($lat_fact != ''))
+                                <a class="btn-sm fa fa-globe fa-2x" href="https://www.google.es/maps?q={{$lat_fact}},{{$long_fact}}" target=”_blank” title="COORDENADAS"></a>
+                            @endif
+
+                            <a class="text-info btn-sm fa fa-comments fa-2x" attr="{{ $row->ticket_id }}" title="COMENTARIOS" crea="{{ @$row->crea }}" area="{{ @$row->area }}" cli="{{ @$row->cliente }}" est="{{ @$row->estacion }}" fecha="{{ @$row->fecha_visita }}" tech="{{ @$row->tecnico }}" ></a>
+
+                            @if (($row->estado_id < 7)&&(@Auth::user()->nivel !=1))
+                                <a class="btn-sm fa fa-edit" href="{{ route('ots.edit', $row->ticket_id) }}" title="EDITAR"></a>
+                            @endif
+
+                            @if ($row->estado_id != 8)
+                                <a class="text-danger btn-sm fa fa-cog fa-2x  cierre{{ $row->id }}" attr="{{ @$row->ticket_id }}" ot="{{ $row->id }}" estado="{{ $row->estado_id }}" title="CERRAR OT"></a>
+                            @endif
+
+                            @if($row->imagenes > 0)
+                                <a class="btn-sm fa fa-file-image-o images fa-2x" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
+                            @else
+                                <a class="btn-sm fa fa-file-image-o fa-2x images hidden image{{ $row->id }}" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
+                            @endif
+
+                        </td>
+                        <td> {{ @$row->cliente}} </td>
+                        <td> {{ @$row->fecha_visita }} </td>
+                        <td> {{ @$row->tecnico }} </td>
+
+
+
+                        <td class="ot-{{ $row->id }}"> <span class="{{ @$row->badgesName() }}"> {{ @$row->estado }} </span>  </td>
+
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
+        @endif
     </div>
 	{!! $data->links() !!}
 	<p class="text-center text-primary"><small> -- . -- </small></p>
@@ -209,6 +275,7 @@
     	    });
         } catch (e){
             console.error(e);
+
         }
     });
 
@@ -436,6 +503,57 @@
         console.log("clicked");
             
     });
+
+    function carga_foto(e){
+
+        console.log(e.id);
+        console.log(e.name);
+        var num_ot = $('#nro_ot').val();
+        var id_tipo= $(e).attr('tipo');
+        var fileArray = e.files;
+        var form = $('#form-cierre')[0];
+        var formData = new FormData(form);
+
+        var html='<span class="text-muted loading circle fa-2x"></span>';
+        $('#visor'+ id_tipo).html(html);
+
+        // alert('ot: '+num_ot + ' tipo: '+id_tipo);
+        console.log($('#form-cierre')[0]);
+
+        // formData.enctype
+        formData.append('arr_fotos[]',e.files[0]);
+        formData.append('num_ot',num_ot);
+        formData.append('id_tipo',id_tipo);
+
+        $.ajax({
+
+            type: "POST",
+            method: "POST",
+            url: "{{url('/')}}/ots/subir_foto",
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            dataType: "JSON",
+            data: formData,
+            cache: false,
+            contentType: false,
+            processData: false,
+
+            success: function(data) {
+
+
+                $('#visor'+ id_tipo).html(data.mensaje);
+
+            },
+            error: function() {
+
+                $('#visor'+ id_tipo).html('Error al cargar la foto');
+
+            }
+
+        });
+
+
+
+    }
 
 </script>
 @include('ticket_ot.entregas.jss')

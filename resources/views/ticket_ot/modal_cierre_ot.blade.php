@@ -64,21 +64,24 @@
 					<div class="col-xs-12 col-sm-12 col-md-12">
 						<h5 class="text-center">* Adjuntar Imágenes:</h5>
 						@foreach(App\Models\TicketOtImagen::tipoImagenLista() as $key => $tipo)
-							<div class="col-xs-6 col-sm-4 col-md-3">
-								<div class="form-group ">
-									<strong>* {{$tipo}}:</strong>
-									<div class="fileinput fileinput-new " data-provides="fileinput">
-                                        <span class="btn btn-default btn-file "><text class="text-success" >(Puede seleccionar varios)</text>
-                                        	<input type="file" class="form-control archivitos" name="archivos{{$key}}[]" multiple/>
-                                        </span>
-                                    </div>
+							<div class="row">
+								<div class="col-xs-12 col-sm-12 col-md-12">
+									<div class="form-group ">
+										<strong>* {{$tipo}}:</strong><text class="text-success" >(Puede seleccionar varios)</text>
+										<div  class="fileinput fileinput-new " data-provides="fileinput">
+											<span class="btn btn-default btn-file ">
+												<input type="file" id="{{$tipo}}" tipo="{{$key}}" onchange="carga_foto(this)" class="form-control archivitos" name="archivos{{$key}}[]" multiple   >
+												<div id="visor{{$key}}"></div>
+											</span>
+										</div>
+									</div>
 								</div>
 							</div>
 						@endforeach
 					</div>
 
 					<div class="col-xs-4 col-sm-3 col-md-2 text-center">
-						<button type="button" id="graba-cierre" class="btn btn-primary">Grabar</button>
+						<button class="ladda-button btn btn-primary"  data-style="expand-left" type="button" id="graba-cierre" class="btn btn-primary">Grabar</button>
 					</div>
 					@if ((@Auth::user()->tipo_usuario == 1)|| (@Auth::user()->tipo_usuario == 0))
 						<div class="col-xs-4 col-sm-3 col-md-2 text-center">

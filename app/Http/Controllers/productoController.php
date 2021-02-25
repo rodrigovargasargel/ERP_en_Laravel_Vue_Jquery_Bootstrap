@@ -131,6 +131,7 @@ class productoController extends Controller
         // dd($request->archivo);
         if (($request->archivo != null) || ($request->archivo != "")) {
             foreach ($request->archivo as $photo) {
+
                 $filename = $photo->store('public/archivos');
                 $path = str_replace('public/', '/', $filename);
                 $sql2 = New producto_archivo();

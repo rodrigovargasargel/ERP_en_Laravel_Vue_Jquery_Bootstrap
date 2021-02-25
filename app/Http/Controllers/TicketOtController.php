@@ -421,7 +421,7 @@ class TicketOtController extends Controller
         // SUBIR LOS FILES
         $form = $request->all();
         $no_permitidos = 0 ;
-        foreach(TicketOtImagen::tipoImagenLista() as $key => $tipo){
+       /* foreach(TicketOtImagen::tipoImagenLista() as $key => $tipo){
             if (isset($form['archivos'.$key])) {
                 foreach ($form['archivos'.$key] as $file) {
                     $extension = $file->extension();
@@ -444,7 +444,7 @@ class TicketOtController extends Controller
                     }
                 }
             }
-        }
+        }  */
 
         $msge['estado']  = "OK";
         $msge['msge']  = " OT y Ticket en estado ".$estadito;
@@ -657,6 +657,44 @@ class TicketOtController extends Controller
             return response()
                 ->json(["success" => false, 'datos' => $cierre]);
         }
+    }
+
+    public function subir_fotos(Request $request){  // RV: metodo corresponde a la subida de fotos de OT
+         //dd('hola');
+        //dd($request->);
+        $msg="";
+        if (($request->arr_fotos != null) || ($request->arr_fotos != "")) {
+            foreach ($request->arr_fotos as $photo) {
+               // dd($photo["name"]);
+                $filename = $photo->store('public/archivos');
+                $path = str_replace('public/', '/', $filename);
+
+               //  TODO traer todos los campos del insert desde el front
+
+              TicketOtImagen::create([
+                        'ticket_ot_id' =>$request->num_ot,
+                        'tipo_imagen' => $request->id_tipo,
+                        'usuarios_id' => @Auth::user()->id,
+                        'path' => $path,
+                        'extension' => 'jpg',
+                        'nombre' => '0',
+                        'observaciones' => null
+                    ]);
+              $msg="OK, Imagen Guardada Exitosamente";
+
+                /*$sql2 = New producto_archivo();
+                $sql2->producto_id = $id_report;
+                $sql2->path = $path;
+                $sql2->save();*/
+
+            }
+        }
+        else{
+            $msg="ERROR";
+        }
+
+        return response()
+            ->json(["success" => true, 'mensaje' => $msg]);
     }
 
 }

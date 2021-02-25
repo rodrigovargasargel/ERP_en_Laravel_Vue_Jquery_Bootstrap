@@ -165,7 +165,7 @@ class OrdenesCompraController extends Controller
                     $msge_email = " Orden de Compra registrada correctamente, pero hubo error al enviar emails a aprobador(a)... ";
                 } else {
                     $emilio = $usuarios->first();
-                    $msge_email = 'Orden de Compra registrada correctamente. E-mail enviado a '.$emilio->email;
+                    $msge_email = 'Orden de Compra registrada correctamente. E-mail enviado a '.$usuarios;
                 }
             } else {
                 $msge_email = 'Orden de Compra registrada correctamente. No se encontró correo de aprobador para envío de E-mail... ';

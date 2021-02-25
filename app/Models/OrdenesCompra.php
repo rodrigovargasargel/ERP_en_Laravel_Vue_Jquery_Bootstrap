@@ -48,7 +48,7 @@ class OrdenesCompra extends Model
                 static::STATUS_RECHAZADA    => 'badge badge-danger',
                 static::STATUS_APROBADA     => 'badge badge-success',
                 static::STATUS_RECHAZO1     => 'badge badge-danger',
-                static::STATUS_APROBADA1    => 'badge badge-success',
+                static::STATUS_APROBADA1    => 'badge badge-info',
                 static::STATUS_RECHAZO2     => 'badge badge-danger',
                 static::STATUS_APROBADA2    => 'badge badge-success',
                 static::STATUS_ENVIADA      => 'badge badge-primary',
