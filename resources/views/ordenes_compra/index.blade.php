@@ -27,7 +27,7 @@
     <div class="col-lg-4">
         @if (@Auth::user()->nivel_oc > 1)
             <div class="head-list" style="padding: 10px;">
-                <a href="{{ url('/ocs/create') }}" class="btn btn-info"><i class="fa fa-plus"></i> Nueva Órden de Compra </a>
+                <a href="{{ url('/ocs/create') }}" class="btn btn-default"><i class="fa fa-plus"></i> Nueva Órden de Compra </a>
             </div>
         @endif
     </div>

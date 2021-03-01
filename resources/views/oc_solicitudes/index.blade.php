@@ -25,7 +25,7 @@
     </div>
     <div class="col-lg-4">
         <div class="head-list" style="padding: 10px;">
-            <a href="{{ url('/solicitudes/create') }}" class="btn btn-info"><i class="fa fa-plus"></i> Nueva Solicitud </a>
+            <a href="{{ url('/solicitudes/create') }}" class="btn btn-default"><i class="fa fa-plus"></i> Nueva Solicitud </a>
         </div>
     </div>
     <div class="row col-lg-12">
