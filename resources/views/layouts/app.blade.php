@@ -37,7 +37,7 @@
 
     @yield('scriptshead')
 </head>
-<body class="md-skin body-small">
+<body class="skin-1 body-small">
 
   <!-- Wrapper-->
     <div id="wrapper">
