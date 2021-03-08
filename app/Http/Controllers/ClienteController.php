@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Servicio;
 use App\Models\Ticket;
 use DataTables;
 use App\Models\Region;
@@ -546,7 +547,59 @@ class ClienteController extends Controller
     public function otroServicio(){
         return view('clientesServicios.otroServicio');
     }
-    
+
+    public function dashboard(){
+        $activos=0;
+        $cc=0;
+        $termino=0;
+        $clientes1=Cliente::query()->where('fecha_creacion','>','2021-01-01')->get();
+        $clientes=Cliente::all();
+        $cont_clientes=$clientes->count();
+        $clientes_nuevos=$clientes1->count();
+        //dd('nuevos: '.$clientes_nuevos);
+
+        foreach($clientes as $cliente){
+            $servicios=Servicio::query()->where('Rut','=',$cliente->rut)->get();
+                if ($servicios->count() > 0){
+
+                    $vuelta=0;
+                    if ($servicios->count() > 1){
+                        foreach ($servicios as $servicio){
+                            $vuelta=$vuelta+1;
+                            if ($servicio->EstatusServicio==1){
+                                $activos=$activos+1;
+                                break;
+                            }
+                            else{
+                                if ($vuelta==$servicios->count()){
+                                    if ($servicio->EstatusServicio==0)
+                                        $termino=$termino+1;
+                                    if ($servicio->EstatusServicio==3)
+                                        $cc=$cc+1;
+                                }
+
+                            }
+
+                        }
+                    }
+                    else{
+                        if ($servicios[0]->EstatusServicio==1)
+                            $activos=$activos+1;
+                        if ($servicios[0]->EstatusServicio==0)
+                            $termino=$termino+1;
+                        if ($servicios[0]->EstatusServicio==3)
+                            $cc=$cc+1;
+                    }
+
+
+                }
+
+            }
+      //  dd('activos = '.$activos .  'Corte C: '.$cc. ' Termino: '.$termino . ' TOtal : '.$cont_clientes);
+
+        return view('clientes.dashboard', ['nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino]);
+
+    }
 
 }
 
