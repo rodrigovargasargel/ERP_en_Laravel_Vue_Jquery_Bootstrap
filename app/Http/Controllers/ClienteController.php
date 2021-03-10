@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Servicio;
 use App\Models\Ticket;
+use App\view_formas_de_pago;
+use App\view_promedio_dias_pagos;
 use DataTables;
 use App\Models\Region;
 use App\Models\Ciudad;
@@ -595,11 +597,15 @@ class ClienteController extends Controller
                 }
 
             }
+
+          $formas_de_pago=view_formas_de_pago::all();
+            $promedio_dias_pago=view_promedio_dias_pagos::all();
       //  dd('activos = '.$activos .  'Corte C: '.$cc. ' Termino: '.$termino . ' TOtal : '.$cont_clientes);
 
-        return view('clientes.dashboard', ['nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino]);
+        return view('clientes.dashboard', ['nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino, 'formas_de_pago'=>$formas_de_pago, 'promedios'=>$promedio_dias_pago]);
 
     }
+
 
 }
 

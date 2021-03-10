@@ -1,9 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<?php
 
-?>
         <!DOCTYPE html>
 <html>
 <head>
@@ -96,8 +94,61 @@
     </div>
 
 </div>
-<!--The div element for the map -->
-<div id="map"></div>
+<div class="row">
+    <?php
+        $suma_pagos=$formas_de_pago->sum('contador');
+    ?>
+
+
+
+
+            <div class="col-lg-6">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>Distribución según formas de pago (mover mouse sobre el gráfico)</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div>
+                            <div id="pie"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        <div class="col-lg-6">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Promedio de dias que tarda en pagar cada cliente</h5>
+                    <span class="pull-right"><button onclick="exportTableToExcel('tblData22')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button>  </span>
+                </div>
+                <div class="ibox-content">
+                    <div class="table-responsive">
+                        <table class="table stripped-table" id="tblData22">
+                        <thead>
+
+                        <th>Nombre Cliente</th>
+                        <th>Promedio Dias </th>
+                        </thead>
+
+                         <tbody>
+                         @foreach($promedios as $promedio)
+                            <tr>
+                            <td>{{$promedio->nombre}}</td>
+                                <td>{{round( $promedio->diferencias, 0, PHP_ROUND_HALF_UP)}}</td>
+                            </tr>
+                          @endforeach
+                         </tbody>
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+</div>
 
 
 <script>
@@ -106,4 +157,71 @@
 
 </body>
 </html>
+
 @endsection
+@section("mijava")
+
+    <script>
+
+        $(document).ready(function () {
+            c3.generate({
+                bindto: '#pie',
+                data:{
+                    columns: [
+                        <?php $x=0;
+                        foreach ($formas_de_pago as $fp ){
+                            if (($fp->nombre != "Cheque de a fecha" ) &&($fp->nombre != "Saldo a favor cliente")&&($fp->nombre != "Otro")&&($fp->nombre != "Transbank"))
+                            {
+                                    if ($x==0){
+                                    echo  "['".  $fp['nombre']. "',". $fp['contador']."]";
+                                    $x=1;
+                                }else{
+                                    echo  ",['".  $fp['nombre']. "',". $fp['contador']."]";
+                                }
+                            }
+                        }  ?>
+                    ],
+
+                    type : 'pie'
+                }
+            })
+
+            })
+
+        function exportTableToExcel(tableID){
+
+            var  filename = 'tabla';
+            var downloadLink;
+            var dataType = 'application/vnd.ms-excel';
+            var tableSelect = document.getElementById(tableID);
+            var tableHTML = tableSelect.outerHTML.replace(/ /g, '%20');
+
+            // Specify file name
+            filename = filename?filename+'.xls':'excel_data.xls';
+
+            // Create download link element
+            downloadLink = document.createElement("a");
+
+            document.body.appendChild(downloadLink);
+
+            if(navigator.msSaveOrOpenBlob){
+                var blob = new Blob(['\ufeff', tableHTML], {
+                    type: dataType
+                });
+                navigator.msSaveOrOpenBlob( blob, filename);
+            }else{
+                // Create a link to the file
+                downloadLink.href = 'data:' + dataType + ', ' + tableHTML;
+
+                // Setting the file name
+                downloadLink.download = filename;
+
+                //triggering the function
+                downloadLink.click();
+            }
+        }
+    </script>
+
+
+
+    @endsection

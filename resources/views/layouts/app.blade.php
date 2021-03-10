@@ -34,6 +34,11 @@
     <link href="{!! asset('css/animate.css') !!}" rel="stylesheet">
     <link href="{!! asset('css/style.css') !!}" rel="stylesheet">
 
+    <!-- dashboard  c3 Charts -->
+    <link rel="stylesheet" href="{!! asset('css/plugins/c3/c3.min.css') !!}">
+
+
+
 
     @yield('scriptshead')
 </head>
@@ -127,10 +132,16 @@
 
   <script src="{!! asset('js/plugins/select2/select2.full.min.js') !!}"></script>
 
+  <!-- graficos dashboard -->
+  <script src="{!! asset('js/plugins/d3/d3.min.js') !!}"></script>
+  <script src="{!! asset('js/plugins/c3/c3.min.js') !!}"></script>
 
 
 
-@section('scripts')
+
+
+
+  @section('scripts')
     <script>
         /*function formatcurrency(n) {
             return n.toString().replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1.");
@@ -191,11 +202,7 @@
 
         });*/
 
-        $(function(){
 
-
-
-        })
     </script>
 @yield('mijava')
 
