@@ -79,7 +79,7 @@ class Uf {
             }
 
         }else{
-            $Value = 28575; //25 de enero 2020
+            $Value = 29364; //25 de enero 2020
         }
         // $Value = 28004;
         return $Value;
