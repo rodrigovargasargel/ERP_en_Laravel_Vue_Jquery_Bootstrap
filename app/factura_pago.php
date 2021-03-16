@@ -28,6 +28,15 @@ class factura_pago extends Model
 
 }
 
+   public function getNombreUsuarioAttribute(){
+
+
+        $usuario2=$this->IdUsuarioSession;
+       return $usuario2;
+
+
+    }
+
     public function tipo_pago(){
         return $this->belongsTo(mantenedor_tipo_pago::class,'TipoPago', 'id');
 
@@ -35,8 +44,12 @@ class factura_pago extends Model
 
     public function getNombrePagoAttribute(){
 
-        $tipo_pago= mantenedor_tipo_pago::query()->where('id', $this->TipoPago)->first();
-        return $tipo_pago->nombre;
+       $tipo_pago= mantenedor_tipo_pago::query()->where('id', $this->TipoPago)->first();
+     //  dd($tipo_pago);
+       return $tipo_pago->nombre;
+
+        //$nusuario= User::query()->where('id', $this->IdUsuarioSession)->first();
+        //return $nusuario->usuario;
 
     }
 

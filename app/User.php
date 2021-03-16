@@ -94,5 +94,11 @@ class User extends Authenticatable
         return $this->clave;
     }
 
+    public function facturas_pagos()
+    {
+        return $this->hasMany(factura_pago::class, 'IdUsuarioSession', 'id');
+
+    }
+
 
 }

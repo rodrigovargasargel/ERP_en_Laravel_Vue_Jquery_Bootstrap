@@ -354,6 +354,7 @@
                                                         <td>Num Doc</td>
                                                          <td>Monto</td>
                                                         <td>Forma Pago</td>
+                                                        <td>Ingresado por: </td>
                                                     </tr>
                                                 </th>
                                                 <tbody id="tabla_pagos"></tbody>
@@ -675,6 +676,7 @@
         function modal_pagos(e){  //funcion para ver los pagos efectuados
             // MAGIA: atrapo collection desde blade que viene del bakend
             var tempArray = <?php echo json_encode($facturas); ?>;
+            console.log(tempArray);
             var fecha1;
             var FechaPago;
             var fecha2;
@@ -695,7 +697,7 @@
                 fecha2=tempArray[e.id].FechaFacturacion;
                 FechaFacturacion=new Date(fecha2).toLocaleDateString();//doy vuelta las fecha fact
             $("#tabla_pagos").append('<tr><td>'+tempArray[e.id].pagos[[cont]].Id+'</td><td>'+fecha1+'</td><td>'+fecha2+'</td><td>'+tempArray[e.id].NumeroDocumento+'</td>' +
-                '<td>'+new Intl.NumberFormat("de-DE").format(tempArray[e.id].pagos[[cont]].Monto)+'</td><td>'+tempArray[e.id].pagos[cont].nombre_pago+'</td><td><a href="#" onclick="elimina_pago('+tempArray[e.id].pagos[[cont]].Id+')"><i class="fa fa-trash text-danger"></i></a> </td></tr>')
+                '<td>'+new Intl.NumberFormat("de-DE").format(tempArray[e.id].pagos[[cont]].Monto)+'</td><td>'+tempArray[e.id].pagos[cont].nombre_pago+'</td><td>'+tempArray[e.id].pagos[cont].nombre_usuario+'</td><td><a href="#" onclick="elimina_pago('+tempArray[e.id].pagos[[cont]].Id+')"><i class="fa fa-trash text-danger"></i></a> </td></tr>')
 
            cont=cont+1;
             }, this);
