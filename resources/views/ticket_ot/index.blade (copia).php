@@ -81,9 +81,9 @@
 
     				<a class="btn-sm fa fa-comments" attr="{{ $row->tickets->id }}" title="COMENTARIOS" crea="{{ @$row->usuarios->nombre }}" area="{{ @$row->tickets->ticket_area->nombre }}" cli="{{ @$row->tickets->clientes->nombre }}" est="{{ @$row->tickets->estacion->nombre }}" fecha="{{ @$row->tickets->fecha_visita }}" tech="{{ @$row->tickets->tecnico->nombre }}" ></a>
 
-    				@if ($row->estado_id < 7)
+
                         <a class="btn-sm fa fa-edit" href="{{ route('ots.edit', $row->tickets->id) }}" title="EDITAR"></a>
-    				@endif
+
 
                     @if ($row->estado_id != 8)
                         <a class="btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ @$row->tickets->id }}" ot="{{ $row->id }}" estado="{{ $row->estado_id }}" title="CERRAR OT"></a>
