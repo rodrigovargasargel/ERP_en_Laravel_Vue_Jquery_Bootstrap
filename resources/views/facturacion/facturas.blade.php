@@ -557,7 +557,7 @@
                     },
                     error: function (data) {
                         console.log(data)
-                        swal("Ups!", "Hubo problema lógico con base de datos!", "error");
+                        swal("Ups!", "hubo un error (probablemente con el envio de correos), revise si se generó la NC  presionando F5", "error");
 
 
                     }
