@@ -84,6 +84,7 @@
                              <li>
                                  <a href="{{ route('servicios.create') }}"><i class="fa fa-share"> Crear Servicio</i> <span class="nav-label"></span> </a>
                              </li>
+                         @endif
 
                              <li>
                                 <!-- <a  href="{{ url('servicios/lista_informe') }}"><i class="text-success fa fa-list"> Informe Servicios</i> <span class="nav-label"></span> </a>-->
@@ -93,7 +94,7 @@
 
                                  <a href="{{ url('informes/lista_clientes') }}" class="text-info"><i class="fa fa-dashboard text-info"> </i> DashBoard Clientes </a>
                              </li>
-                         @endif
+
                      </ul>
                 </li>
             @endif
