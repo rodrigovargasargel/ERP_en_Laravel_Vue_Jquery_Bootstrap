@@ -133,8 +133,20 @@
   <script src="{!! asset('js/plugins/select2/select2.full.min.js') !!}"></script>
 
   <!-- graficos dashboard -->
+  <!-- Flot -->
+  <script src="{!! asset('js/plugins/flot/jquery.flot.js') !!}"></script>
+  <script src="{!! asset('js/plugins/flot/jquery.flot.tooltip.min.js') !!}"></script>
+  <script src="{!! asset('js/plugins/flot/jquery.flot.spline.js') !!}"></script>
+  <script src="{!! asset('js/plugins/flot/jquery.flot.resize.js') !!}"></script>
+  <script src="{!! asset('js/plugins/flot/jquery.flot.pie.js') !!}"></script>
+  <script src="{!! asset('js/plugins/flot/jquery.flot.symbol.js') !!}"></script>
+  <script src="{!! asset('js/plugins/flot/jquery.flot.time.js') !!}"></script>
+
   <script src="{!! asset('js/plugins/d3/d3.min.js') !!}"></script>
   <script src="{!! asset('js/plugins/c3/c3.min.js') !!}"></script>
+  <!--grafico lineal -->
+  <script src="{!! asset('js/plugins/sparkline/jquery.sparkline.min.js') !!}"></script>
+
 
 
 

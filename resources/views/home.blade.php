@@ -199,8 +199,63 @@
         </div>
     </div>
 </div>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5><i class="fa fa-ticket"></i> TICKETS   <span class="text-danger"> (Datos de prueba aún) </span></h5>
+                <div class="pull-right">
+                    <!--<div class="btn-group">
+                        <button type="button" class="btn btn-xs btn-white active">Today</button>
+                        <button type="button" class="btn btn-xs btn-white">Monthly</button>
+                        <button type="button" class="btn btn-xs btn-white">Annual</button>
+                    </div>-->
+                </div>
+            </div>
+            <div class="ibox-content">
+                <div class="row">
+                    <div class="col-lg-9">
+                        <div class="flot-chart">
+                            <div class="flot-chart-content" id="flot-dashboard-chart"></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <ul class="stat-list">
+                            <li>
+                                <h2 class="no-margins">862</h2>
+                                <small>Total Tickets Ingresados</small>
+                                <div class="stat-percent">100% <i class="fa fa-level-up text-navy"></i></div>
+                                <div class="progress progress-mini">
+                                    <div style="width: 48%;" class="progress-bar"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <h2 class="no-margins ">172</h2>
+                                <small>Tickets Abiertos</small>
+                                <div class="stat-percent">20% <i class="fa fa-level-down text-navy"></i></div>
+                                <div class="progress progress-mini">
+                                    <div style="width: 60%;" class="progress-bar"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <h2 class="no-margins ">663</h2>
+                                <small>Tickets Cerrados</small>
+                                <div class="stat-percent">80% <i class="fa fa-bolt text-navy"></i></div>
+                                <div class="progress progress-mini">
+                                    <div style="width: 22%;" class="progress-bar"></div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
 <!--The div element for the map -->
-<div id="map"></div>
+<!--<div id="map"></div>-->
 
 
 <script>
@@ -214,6 +269,12 @@
         // The marker, positioned at Uluru
         var marker = new google.maps.Marker({position: uluru, map: map});
     }
+
+
+
+
+
+
 </script>
 <script async defer
         src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD7_zeAQWpASmr8DYdsCq1PsLxLr5Ig0_8&callback=initMap">
@@ -221,3 +282,119 @@
 </body>
 </html>
 @endsection
+@section('mijava')
+    <script>
+        $(document).ready(function () {
+            var data2 = [
+                [gd(2012, 3, 1), 7], [gd(2012, 3, 2), 6], [gd(2012, 3, 3), 4], [gd(2012, 3, 4), 8],
+                [gd(2012, 3, 5), 9], [gd(2012, 3, 6), 7], [gd(2012, 3, 7), 5], [gd(2012, 3, 8), 4],
+                [gd(2012, 3, 9), 7], [gd(2012, 3, 10), 8], [gd(2012, 3, 11), 9], [gd(2012, 3, 12), 6],
+                [gd(2012, 3, 13), 4], [gd(2012, 3, 14), 5], [gd(2012, 3, 15), 11], [gd(2012, 3, 16), 8],
+                [gd(2012, 3, 17), 8], [gd(2012, 3, 18), 11], [gd(2012, 3, 19), 11], [gd(2012, 3, 20), 6],
+                [gd(2012, 3, 21), 6], [gd(2012, 3, 22), 8], [gd(2012, 3, 23), 11], [gd(2012, 3, 24), 13],
+                [gd(2012, 3, 25), 7], [gd(2012, 3, 26), 9], [gd(2012, 3, 27), 9], [gd(2012, 3, 28), 8],
+                [gd(2012, 3, 29), 5], [gd(2012, 3, 30), 8], [gd(2012, 3, 31), 25]
+            ];
+
+            var data3 = [
+                [gd(2012, 3, 1), 8], [gd(2012, 3, 2), 5], [gd(2012, 3, 3), 6], [gd(2012, 3, 4), 7],
+                [gd(2012, 3, 5), 5], [gd(2012, 3, 6), 4], [gd(2012, 3, 7), 8], [gd(2012, 3, 8), 5],
+                [gd(2012, 3, 9), 4], [gd(2012, 3, 10), 8], [gd(2012, 3, 11), 6], [gd(2012, 3, 12), 7],
+                [gd(2012, 3, 13), 5], [gd(2012, 3, 14), 6], [gd(2012, 3, 15), 7], [gd(2012, 3, 16), 7],
+                [gd(2012, 3, 17), 3], [gd(2012, 3, 18), 8], [gd(2012, 3, 19), 8], [gd(2012, 3, 20), 8],
+                [gd(2012, 3, 21), 9], [gd(2012, 3, 22), 4], [gd(2012, 3, 23), 9], [gd(2012, 3, 24), 5],
+                [gd(2012, 3, 25), 7], [gd(2012, 3, 26), 6], [gd(2012, 3, 27), 8], [gd(2012, 3, 28), 9],
+                [gd(2012, 3, 29), 9], [gd(2012, 3, 30), 5], [gd(2012, 3, 31), 9]
+            ];
+
+
+            var dataset = [
+                {
+                    label: "Tickets Gestionados ",
+                    data: data3,
+                    color: "#1ab394",
+                    bars: {
+                        show: true,
+                        align: "center",
+                        barWidth: 24 * 60 * 60 * 600,
+                        lineWidth: 0
+                    }
+
+                }, {
+                    label: "Tickets Creados",
+                    data: data2,
+                    yaxis: 2,
+                    color: "#1C84C6",
+                    lines: {
+                        lineWidth: 1,
+                        show: true,
+                        fill: true,
+                        fillColor: {
+                            colors: [{
+                                opacity: 0.2
+                            }, {
+                                opacity: 0.4
+                            }]
+                        }
+                    },
+                    splines: {
+                        show: false,
+                        tension: 0.6,
+                        lineWidth: 1,
+                        fill: 0.1
+                    },
+                }
+            ];
+
+
+            var options = {
+                xaxis: {
+                    mode: "time",
+                    tickSize: [3, "day"],
+                    tickLength: 0,
+                    axisLabel: "Date",
+                    axisLabelUseCanvas: true,
+                    axisLabelFontSizePixels: 12,
+                    axisLabelFontFamily: 'Arial',
+                    axisLabelPadding: 10,
+                    color: "#d5d5d5"
+                },
+                yaxes: [{
+                    position: "left",
+                    max: 30,
+                    color: "#d5d5d5",
+                    axisLabelUseCanvas: true,
+                    axisLabelFontSizePixels: 12,
+                    axisLabelFontFamily: 'Arial',
+                    axisLabelPadding: 3
+                }, {
+                    position: "right",
+                    clolor: "#d5d5d5",
+                    axisLabelUseCanvas: true,
+                    axisLabelFontSizePixels: 12,
+                    axisLabelFontFamily: ' Arial',
+                    axisLabelPadding: 67
+                }
+                ],
+                legend: {
+                    noColumns: 1,
+                    labelBoxBorderColor: "#000000",
+                    position: "nw"
+                },
+                grid: {
+                    hoverable: false,
+                    borderWidth: 0
+                }
+            };
+
+            function gd(year, month, day) {
+                return new Date(year, month - 1, day).getTime();
+            }
+
+            var previousPoint = null, previousLabel = null;
+
+            $.plot($("#flot-dashboard-chart"), dataset, options);
+        });
+
+    </script>
+    @endsection
