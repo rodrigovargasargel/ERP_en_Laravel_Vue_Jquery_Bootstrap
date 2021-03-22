@@ -79,7 +79,7 @@
 
                                 <div class="col-lg-4 hidden" id="tipo">
                                     <div class="form-group">
-                                        <label for="">Tipo</label>
+                                        <label for="">Tipo <span class="text-danger"> * Campo Obligatorio *</span></label>
                                         <select name="tipo_id" id="tipo_id" value="{{old('tipo_id')}}" class="form-control">
                                             <option value="">Seleccione Tipo</option>
                                             @foreach ($tipos as $t)
@@ -292,7 +292,7 @@
                     /*marcando por defecto el area Area Tecnica*/
 
                     /*marcando por defecto el tipo Solicitud Cliente*/
-                    $("#tipo_id option[value='1']").prop('selected', true);
+                   /* $("#tipo_id option[value='1']").prop('selected', true);*/
                     /*marcando por defecto el tipo Solicitud Cliente*/
 
                     /*marcando por defecto el nivel Nivel 1*/

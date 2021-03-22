@@ -79,7 +79,8 @@
                                 </div>
                                 <div class="col-lg-4 hidden" id="tipo">
                                     <div class="form-group">
-                                        <label for="">Tipo</label>
+                                        <label >Tipo  <span class="text-danger"> * Campo Obligatorio *</span></label>
+                                        <option value="">Seleccione Tipo</option>
                                         <select name="tipo_id" value="{{old('tipo_id',$ticket->tipo_id)}}" class="form-control">
                                             <option value="">Seleccione Tipo</option>
                                             @foreach ($tipos as $t)

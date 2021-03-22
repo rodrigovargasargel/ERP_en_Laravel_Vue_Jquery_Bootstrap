@@ -92,7 +92,7 @@
                              </li>
                              <li>
 
-                                 <a href="{{ url('informes/lista_clientes') }}" class="text-info"><i class="fa fa-dashboard text-info"> </i> DashBoard Clientes </a>
+                                 <a href="{{ url('informes/lista_clientes') }}" class="text-info" onclick="$('#toggleSpinners').click();"><i class="fa fa-dashboard text-info"> </i> DashBoard Clientes </a>
                              </li>
 
                      </ul>

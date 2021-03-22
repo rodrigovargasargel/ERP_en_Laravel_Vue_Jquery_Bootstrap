@@ -152,12 +152,24 @@ class TicketController extends Controller
         ];
         $validator = Validator::make($inputs, [
             'origen_id' => 'required',
-            'tipo_id' => 'required',
             'area_id' => 'required',
             'estado_id' => 'required',
             'descripcion'=>'required'
 
         ],$mensajes);
+
+       // dd($inputs['area_id']);
+
+        if($inputs['area_id'] == 3){
+
+              $validator = Validator::make($inputs, [
+                  'tipo_id' => 'required'
+
+              ],$mensajes);
+        }
+        else{
+            $inputs['tipo_id']=1;
+        }
 
         if ($validator->fails()) {
             //return redirect('/tickets/create')->withInput()->withErrors($validator);
@@ -286,13 +298,24 @@ class TicketController extends Controller
         ];
         $validator = Validator::make($request->all(), [
             'origen_id' => 'required',
-            'tipo_id' => 'required',
+
             'area_id' => 'required',
             'estado_id' => 'required',
             'comentario' => 'required'
             //'descripcion'=>'required'
 
         ],$mensajes);
+
+        if($inputs['area_id'] == 3){
+
+            $validator = Validator::make($inputs, [
+                'tipo_id' => 'required'
+
+            ],$mensajes);
+        }
+        else{
+            $inputs['tipo_id']=1;
+        }
 
         if ($validator->fails()) {
             //return redirect('/tickets/create')->withInput()->withErrors($validator);
