@@ -41,7 +41,7 @@
         </div>
     </div>
 </div>
-<h3><img src="{!! asset('img/logo_ico.png') !!}">  DASHBOARD - {{@Auth::user()->nombre}}</h3> <h4 class="text-success">Hoy presentando nueva Skin 2021 !!</h4>
+<h3><img src="{!! asset('img/logo_ico.png') !!}">  DASHBOARD - {{@Auth::user()->nombre}}</h3> <h4 class="text-success"></h4>
 <div class="row">
     <div class="col-md-12">
         <div class="ibox float-e-margins collapsed">

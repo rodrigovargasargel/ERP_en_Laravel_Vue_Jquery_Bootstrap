@@ -40,6 +40,7 @@
                     <th class="table-success"> Cliente </th>
                     <th class="table-success"> Servicio </th>
                     <th class="table-success"> Fecha Visita </th>
+                    <th class="table-success"> Fecha Crea/Edita </th>
                     <th class="table-success"> Técnico </th>
                     <th class="table-success"> Trabajos </th>
                     <th class="table-success"> Equipos </th>
@@ -62,6 +63,7 @@
                     <td> {{ @$row->cliente}} </td>
                     <td> {{ @$row->Codigo }} </td>
                     <td> {{ @$row->fecha_visita }} </td>
+                    <td> {{ @$row->updated_at }} </td>
                     <td> {{ @$row->tecnico }} </td>
                     <td> {{ @$row->detalles }} <i class="detalle fa fa-eye" tkt="{{@$row->ticket_id}}" attr="{{ $row->id }}"></i> </td>
 
@@ -110,7 +112,8 @@
                     <th class="table-success"> Opciones </th>
                     <th class="table-success"> Cliente </th>
                     <th class="table-success"> Fecha Visita </th>
-                    <th class="table-success"> Técnico </th>
+
+                    <th class="table-success"> Técnico</th>
 
                     <th class="table-success"> Estado </th>
 
@@ -155,6 +158,7 @@
                         </td>
                         <td> {{ @$row->cliente}} </td>
                         <td> {{ @$row->fecha_visita }} </td>
+
                         <td> {{ @$row->tecnico }} </td>
 
 
@@ -215,9 +219,9 @@
 
     $(document).ready(function(){
         $('.dataTabless').DataTable({
-            pageLength: 25,
+            pageLength: 100,
             responsive: true,
-            order: [[0, "desc"]],
+            order: [[4, "desc"]],
             dom: '<"html5buttons"B>lTfgitp',
             buttons: [
                 {extend: 'excel', title: 'Ordenes de Trabajo Teledata'},
