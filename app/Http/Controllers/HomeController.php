@@ -60,7 +60,7 @@ class HomeController extends Controller
         $clientes_nuevos=$clientes1->count();
         //dd('nuevos: '.$clientes_nuevos);
 
-        foreach($clientes as $cliente){
+        foreach($clientes1 as $cliente){
             $servicios=Servicio::query()->where('Rut','=',$cliente->rut)->where('create_at','>=', '2021-01-01')->get();
             if ($servicios->count() > 0){
 
@@ -98,14 +98,14 @@ class HomeController extends Controller
 
         }
 
-        $formas_de_pago=view_formas_de_pago::all();
-        $promedio_dias_pago=view_promedio_dias_pagos::all();
+      //  $formas_de_pago=view_formas_de_pago::all();
+      //  $promedio_dias_pago=view_promedio_dias_pagos::all();
         //  dd('activos = '.$activos .  'Corte C: '.$cc. ' Termino: '.$termino . ' TOtal : '.$cont_clientes);
 
        // return view('clientes.dashboard', ['nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino, 'formas_de_pago'=>$formas_de_pago, 'promedios'=>$promedio_dias_pago]);
 
 
 
-        return view('home', ['servicios'=>$servicios1, 'servicios_nuevos'=>$servicios_nuevos, 'servicios_corte'=>$servicios_corte,'servicios_fin'=>$servicios_fin,'tservicios'=>$tservicios,'pendientes'=>$pendientes, 'nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino, 'formas_de_pago'=>$formas_de_pago, 'promedios'=>$promedio_dias_pago ]);
+        return view('home', ['servicios'=>$servicios1, 'servicios_nuevos'=>$servicios_nuevos, 'servicios_corte'=>$servicios_corte,'servicios_fin'=>$servicios_fin,'tservicios'=>$tservicios,'pendientes'=>$pendientes, 'nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino ]);
     }
 }
