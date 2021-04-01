@@ -249,7 +249,7 @@ class TicketController extends Controller
         $tiene_ot=TicketOt::query()->where('ticket_id','=',$id)->first();
 
         //dd($tiene_ot);
-        if ($tiene_ot == null){
+        if ($tiene_ot != null){
             $tickets_estados = TicketEstado::where('id', "!=", 8)->get();
         } else {
             $tickets_estados = TicketEstado::all();
