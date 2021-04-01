@@ -108,7 +108,7 @@
     <div class="col-lg-3">
         <div class="ibox float-e-margins">
             <div class="ibox-title">
-                <span class="label label-warning pull-right">2021</span>
+                <span class="label label-warning pull-right">Total</span>
                 <h5>Clientes Corte Comercial</h5>
             </div>
             <div class="ibox-content">
@@ -121,7 +121,7 @@
     <div class="col-lg-3">
         <div class="ibox float-e-margins">
             <div class="ibox-title">
-                <span class="label label-danger pull-right">2021</span>
+                <span class="label label-danger pull-right">Total</span>
                 <h5>Clientes Termino de Contrato</h5>
             </div>
             <div class="ibox-content">
