@@ -61,7 +61,7 @@ class HomeController extends Controller
         //dd('nuevos: '.$clientes_nuevos);
 
         foreach($clientes as $cliente){
-            $servicios=Servicio::query()->where('Rut','=',$cliente->rut)->where('create_at','>=', '2021-01-01)->get();
+            $servicios=Servicio::query()->where('Rut','=',$cliente->rut)->where('create_at','>=', '2021-01-01')->get();
             if ($servicios->count() > 0){
 
                 $vuelta=0;
