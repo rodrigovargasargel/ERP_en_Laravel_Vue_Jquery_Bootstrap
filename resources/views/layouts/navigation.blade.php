@@ -32,6 +32,7 @@
                         </ul>
                     @endif
                 </li>
+                @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0) || (@Auth::user()->tipo_usuario ==2) || (@Auth::user()->tipo_usuario ==3))
                 <li>
 
                         <a href="#" title="Tickets"><i class="fa fa-ticket"></i> <span class="nav-label">TICKETS</span><span class="fa arrow"></span> </a>
@@ -53,6 +54,7 @@
                         </ul>
 
                 </li>
+                @endif
            <!-- <li>
 
                 <a href="{--{ url('/') }}"><i class="fa fa-th-large"></i> <span class="nav-label">Main view</span></a>
@@ -158,7 +160,7 @@
             </li>
             <li>
 
-                @if ((@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==0)|| (@Auth::user()->tipo_usuario ==3))
+                @if ((@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==0)|| (@Auth::user()->tipo_usuario ==3) ||(@Auth::user()->tipo_usuario ==5))
 
                     <a href="#" title="Inventarios"><i class="fa fa-barcode"></i> <span class="nav-label">INVENTARIOS</span> <span class="fa arrow"></span></a>
                     <ul class="nav nav-second-level collapse">
