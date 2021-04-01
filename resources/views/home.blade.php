@@ -91,7 +91,7 @@
     <small>Clientes Activos</small>
 </div>
 </div>
-</div> -->
+</div>
     <div class="col-lg-3">
         <div class="ibox float-e-margins">
             <div class="ibox-title">
@@ -186,7 +186,7 @@
         <div class="ibox float-e-margins">
             <div class="ibox-title">
 
-                <h5>Corte Comercial</h5>
+                <h5>Servicios Corte Comercial</h5>
                 <li class="dropdown">
                     <a class="dropdown-toggle count-info" data-toggle="dropdown" href="#">
                         <span class="label label-warning pull-right">Hasta hoy</span>
@@ -219,7 +219,7 @@
     <div class="col-lg-3">
         <div class="ibox float-e-margins">
             <div class="ibox-title">
-                <h5>Fin Contrato</h5>
+                <h5>Servicios Fin Contrato</h5>
 
                         <!-- *************** dropdown **********************-->
                 <li class="dropdown">
