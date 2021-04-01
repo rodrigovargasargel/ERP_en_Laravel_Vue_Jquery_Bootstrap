@@ -60,7 +60,7 @@ class HomeController extends Controller
         $clientes_nuevos=$clientes1->count();
         //dd('nuevos: '.$clientes_nuevos);
 
-        foreach($clientes1 as $cliente){
+        foreach($clientes as $cliente){
             $servicios=Servicio::query()->where('Rut','=',$cliente->rut)->get();
             if ($servicios->count() > 0){
 
@@ -85,7 +85,7 @@ class HomeController extends Controller
                     }
                 }
                 else{
-                    dd('hola: '. $servicios[0]->EstatusServicio);
+                   // dd('hola: '. $servicios[0]->EstatusServicio);
                     if ($servicios[0]->EstatusServicio==1)
                         $activos=$activos+1;
                     if ($servicios[0]->EstatusServicio==0)
@@ -107,6 +107,6 @@ class HomeController extends Controller
 
 
 
-        return view('home', ['servicios'=>$servicios1, 'servicios_nuevos'=>$servicios_nuevos, 'servicios_corte'=>$servicios_corte,'servicios_fin'=>$servicios_fin,'tservicios'=>$tservicios,'pendientes'=>$pendientes, 'nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino ]);
+        return view('home', ['servicios'=>$servicios1, 'servicios_nuevos'=>$servicios_nuevos, 'servicios_corte'=>$servicios_corte,'servicios_fin'=>$servicios_fin,'tservicios'=>$tservicios,'pendientes'=>$pendientes, 'nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino, 'total_clientes'=>$cont_clientes ]);
     }
 }
