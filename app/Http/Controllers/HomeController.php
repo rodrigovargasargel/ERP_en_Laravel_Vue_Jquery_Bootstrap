@@ -38,7 +38,7 @@ class HomeController extends Controller
             ->where('FechaInstalacion','>=' ,'2021-01-01')->orderBy('FechaInstalacion','desc')->get();
 
         $servicios_corte=\App\Models\Servicio::query()->with('clientes')
-            ->where('EstatusServicio','=',3)->get();
+            ->where('EstatusServicio','=',3) ->where('update_at','>=', '2021-01-01')->get();
 
         $servicios_fin=\App\Models\Servicio::query()->with('clientes')
             ->where('EstatusServicio','=',0)

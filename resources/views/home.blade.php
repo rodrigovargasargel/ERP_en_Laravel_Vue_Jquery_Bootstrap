@@ -95,7 +95,7 @@
     <div class="col-lg-3">
         <div class="ibox float-e-margins">
             <div class="ibox-title">
-                <span class="label label-success pull-right">2021</span>
+                <span class="label label-info pull-right">2021</span>
                 <h5>Clientes Nuevos</h5>
             </div>
             <div class="ibox-content">
@@ -108,7 +108,7 @@
     <div class="col-lg-3">
         <div class="ibox float-e-margins">
             <div class="ibox-title">
-                <span class="label label-success pull-right">2021</span>
+                <span class="label label-warning pull-right">2021</span>
                 <h5>Clientes Corte Comercial</h5>
             </div>
             <div class="ibox-content">
@@ -121,7 +121,7 @@
     <div class="col-lg-3">
         <div class="ibox float-e-margins">
             <div class="ibox-title">
-                <span class="label label-success pull-right">2021</span>
+                <span class="label label-danger pull-right">2021</span>
                 <h5>Clientes Termino de Contrato</h5>
             </div>
             <div class="ibox-content">
@@ -178,7 +178,7 @@
             <div class="ibox-content">
                 <h1 class="no-margins">{{$servicios_nuevos->count()}}</h1>
                 <div class="stat-percent font-bold text-navy">{{number_format($porc_nuevos,0,',','.')}}% <i class="fa fa-level-up"></i></div>
-                <small>Servicios nuevos 2020</small>
+                <small>Servicios nuevos 2021</small>
             </div>
         </div>
     </div>
