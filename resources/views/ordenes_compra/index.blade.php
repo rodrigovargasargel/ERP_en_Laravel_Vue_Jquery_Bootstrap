@@ -111,8 +111,8 @@
     			<td> {{ @$row->proveedores->nombre }} </td>
                 <td> {{ @$row->condiciones->nombre }} </td>
     			<td> {{ @$row->oc_detalle->count() }} <i class="productos fa fa-eye" attr="{{ $row->id }}"></i> </td>
-                <td> {{ @$row->total }} </td>
-                <td> {{ (@$row->total *0.19) + @$row->total }} </td>
+                <td> {{ number_format( @$row->total,0,',','.')}}</td>
+                <td> {{ number_format( ( @$row->total *0.19) + @$row->total,0,',','.')}} </td>
     			<td>
                     <span class="{{ @$row->badgesName() }}">
                         {{ @$row->statusName() }}
