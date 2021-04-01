@@ -189,7 +189,7 @@
                 <h5>Servicios Corte Comercial</h5>
                 <li class="dropdown">
                     <a class="dropdown-toggle count-info" data-toggle="dropdown" href="#">
-                        <span class="label label-warning pull-right">Hasta hoy</span>
+                        <span class="label label-warning pull-right">2021</span>
                     </a>
 
                     <ul class="dropdown-menu dropdown-messages">
