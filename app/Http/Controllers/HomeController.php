@@ -85,6 +85,7 @@ class HomeController extends Controller
                     }
                 }
                 else{
+                    dd('hola: '. $servicios[0]->EstatusServicio);
                     if ($servicios[0]->EstatusServicio==1)
                         $activos=$activos+1;
                     if ($servicios[0]->EstatusServicio==0)
