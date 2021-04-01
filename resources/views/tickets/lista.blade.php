@@ -25,7 +25,7 @@
                     <a>Tickets</a>
                 </li>
                 <li class="active">
-                    <strong>Lista</strong>
+                    <strong>Lista1</strong>
                 </li>
             </ol>
         </div>
@@ -185,7 +185,7 @@
                                                           <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-cog text-danger {{$clase}}" title="Cerrar Ticket"></i></a> |
                                                           @endif
                                                     @else
-                                                    <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit {{$clase}}" title="Editar Ticket"></i></a> |
+                                                    <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit {{$clase}}" title="Editar Ticket"></i> {{$ticket->estado_id}}</a> |
                                                     @endif
                                                 @endif
                                             <a data-toggle="modal" data-target="#myModal2"  data-id="{{@$ticket->id}}" class="open-Modal2"> <i class="fa fa-upload {{$clase}} " title="Adjuntar Imagen o Ficha"></i></a>

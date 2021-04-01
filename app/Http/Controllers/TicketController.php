@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ticket_archivo;
+use App\Models\TicketOt;
 use App\view_tickets;
 use Illuminate\Http\Request;
 use App\Models\TicketOrigen;
@@ -244,12 +245,15 @@ class TicketController extends Controller
         $estaciones = mantenedor_site::all();
         $tecnicos = [];
         $ticket = Ticket::find($id);
-        
-       /* if (($ticket->area_id == 3)&&($ticket->estado_id != 7)){
+
+        $tiene_ot=TicketOt::query()->where('ticket_id','=',$id)->first();
+
+        //dd($tiene_ot);
+        if ($tiene_ot == null){
             $tickets_estados = TicketEstado::where('id', "!=", 8)->get();
-        } else { */
+        } else {
             $tickets_estados = TicketEstado::all();
-       // }
+        }
 
         $ticket_niveles = TicketNivel::all();
         $ticket_horarios = TicketHorario::all();

@@ -79,10 +79,66 @@
 <hr>
 
 <div class="row">
+<!-- <div class="col-lg-3">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <span class="label label-success pull-right">Historico</span>
+                <h5>Clientes Activos</h5>
+            </div>
+            <div class="ibox-content">
+                <h1 class="no-margins">{{$activos}}</h1>
+                <!--<div class="stat-percent font-bold text-success">% <i class="fa fa-bolt"></i></div>-->
+    <!--<small>Clientes Activos</small>
+</div>
+</div>
+</div> -->
     <div class="col-lg-3">
         <div class="ibox float-e-margins">
             <div class="ibox-title">
-                <span class="label label-success pull-right">2020</span>
+                <span class="label label-success pull-right">2021</span>
+                <h5>Clientes Nuevos</h5>
+            </div>
+            <div class="ibox-content">
+                <h1 class="no-margins">{{$nuevos}}</h1>
+                <!--<div class="stat-percent font-bold text-navy">% <i class="fa fa-level-up"></i></div>-->
+                <small>Clientes nuevos 2021</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <span class="label label-success pull-right">2021</span>
+                <h5>Clientes Corte Comercial</h5>
+            </div>
+            <div class="ibox-content">
+                <h1 class="no-margins">{{$corte}}</h1>
+                <!-- <div class="stat-percent font-bold text-warning">% <i class="fa fa-level-down"></i></div>-->
+                <small>Clientes con corte comercial</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <span class="label label-success pull-right">2021</span>
+                <h5>Clientes Termino de Contrato</h5>
+            </div>
+            <div class="ibox-content">
+                <h1 class="no-margins">{{$termino}}</h1>
+                <!-- <div class="stat-percent font-bold text-warning">% <i class="fa fa-level-down"></i></div>-->
+                <small>Clientes con Término de Contrato</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-lg-3">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <span class="label label-success pull-right">Total</span>
                 <h5>Servicios Activos</h5>
             </div>
             <div class="ibox-content">
@@ -99,7 +155,7 @@
                 <h5>Servicios Nuevos</h5>
                 <li class="dropdown">
                     <a class="dropdown-toggle count-info" data-toggle="dropdown" href="#">
-                        <span class="label label-info pull-right">2020</span>
+                        <span class="label label-info pull-right">2021</span>
                     </a>
 
                     <ul class="dropdown-menu dropdown-messages">
@@ -139,10 +195,10 @@
                     <ul class="dropdown-menu dropdown-messages">
                         <li>
                             <div class="dropdown-messages-box ">
-                                @foreach($servicios_corte as $corte)
+                                @foreach($servicios_corte as $cortecito)
                                     <div>
-                                        <small class="pull-right">{{$corte->update_at}}</small>
-                                        <strong>-{{$corte->clientes?$corte->clientes->nombre:''}}</strong> <br>
+                                        <small class="pull-right">{{$cortecito->update_at}}</small>
+                                        <strong>-{{$cortecito->clientes?$cortecito->clientes->nombre:''}}</strong> <br>
                                         <small class="text-muted"></small>
                                     </div>
                                 @endforeach
@@ -168,7 +224,7 @@
                         <!-- *************** dropdown **********************-->
                 <li class="dropdown">
                     <a class="dropdown-toggle count-info" data-toggle="dropdown" href="#">
-                     <span class="label label-danger pull-right">2020</span>
+                     <span class="label label-danger pull-right">2021</span>
                     </a>
 
                     <ul class="dropdown-menu dropdown-messages">
@@ -195,10 +251,11 @@
                 <small>Servicios con fin de contrato</small>
             </div>
 
-
         </div>
     </div>
 </div>
+
+
 
 <div class="row">
     <div class="col-lg-12">

@@ -25,7 +25,7 @@
                     <a>Tickets</a>
                 </li>
                 <li class="active">
-                    <strong>Lista</strong>
+                    <strong>Lista2</strong>
                 </li>
             </ol>
         </div>
@@ -186,13 +186,13 @@
                                         <td class="{{$clase}}">
 
                                             <a href="#" onclick="cargarComentarios({{$ticket}})"><i class="fa fa-comment  {{$clase}}" title="Comentarios"></i> {{$ticket->comentarios +1 }} </a>  |
-                                            @if ($ticket->estado_id != 8)
+                                            @if ($ticket->estado != "Cerrado")
                                                 @if(($ticket->estado_id == 7)&&($ticket->area_id == 3))
                                                     @if($ticket->ot == null)
                                                         <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-cog text-danger {{$clase}}" title="Cerrar Ticket"></i></a> |
                                                     @endif
                                                 @else
-                                                    <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit {{$clase}}" title="Editar Ticket"></i></a> |
+                                                    <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit {{$clase}}" title="Editar Ticket"></i> </a> |
                                                 @endif
                                             @endif
                                             <a data-toggle="modal" data-target="#myModal2"  data-id="{{@$ticket->id}}" class="open-Modal2"> <i class="fa fa-upload {{$clase}} " title="Adjuntar Imagen o Ficha"></i></a>
@@ -201,7 +201,7 @@
                                             @if (($ticket->ot  !=  null))
                                                 @php ($fila = $ticket->ot)
                                                 <a target="_blank" class="fa fa-eye {{$clase}}" title="VER OT" href="{{ route('ots.show', $fila) }}"></a>
-                                            @elseif ($ticket->area == "Logística")
+                                            @elseif (($ticket->area == "Logística")&&($ticket->estado != "Cerrado"))
                                                 <a class="fa fa-copy {{$clase}}" title="CREAR OT" href="{{ route('ots.crear',$ticket->id) }}"></a>
                                             @endif
 
