@@ -147,6 +147,9 @@
   <!--grafico lineal -->
   <script src="{!! asset('js/plugins/sparkline/jquery.sparkline.min.js') !!}"></script>
 
+  <!-- grafico barras pagos clientes -->
+  <script src="{!! asset('js/plugins/chartJs/Chart.min.js')!!}"></script>
+
 
 
 

@@ -79,62 +79,6 @@
 <hr>
 
 <div class="row">
-<div class="col-lg-3">
-        <div class="ibox float-e-margins">
-            <div class="ibox-title">
-                <span class="label label-success pull-right">Total</span>
-                <h5>Total Clientes Activos</h5>
-            </div>
-            <div class="ibox-content">
-                <h1 class="no-margins">{{$activos}}</h1>
-                <!--<div class="stat-percent font-bold text-success">% <i class="fa fa-bolt"></i></div>-->
-    <small>Clientes Activos</small>
-</div>
-</div>
-</div>
-    <div class="col-lg-3">
-        <div class="ibox float-e-margins">
-            <div class="ibox-title">
-                <span class="label label-info pull-right">2021</span>
-                <h5>Clientes Nuevos</h5>
-            </div>
-            <div class="ibox-content">
-                <h1 class="no-margins">{{$nuevos}}</h1>
-                <!--<div class="stat-percent font-bold text-navy">% <i class="fa fa-level-up"></i></div>-->
-                <small>Clientes nuevos 2021</small>
-            </div>
-        </div>
-    </div>
-    <div class="col-lg-3">
-        <div class="ibox float-e-margins">
-            <div class="ibox-title">
-                <span class="label label-warning pull-right">Total</span>
-                <h5>Clientes Corte Comercial</h5>
-            </div>
-            <div class="ibox-content">
-                <h1 class="no-margins">{{$corte}}</h1>
-                <!-- <div class="stat-percent font-bold text-warning">% <i class="fa fa-level-down"></i></div>-->
-                <small>Clientes con corte comercial</small>
-            </div>
-        </div>
-    </div>
-    <div class="col-lg-3">
-        <div class="ibox float-e-margins">
-            <div class="ibox-title">
-                <span class="label label-danger pull-right">Total</span>
-                <h5>Clientes Termino de Contrato</h5>
-            </div>
-            <div class="ibox-content">
-                <h1 class="no-margins">{{$termino}}</h1>
-                <!-- <div class="stat-percent font-bold text-warning">% <i class="fa fa-level-down"></i></div>-->
-                <small>Clientes con Término de Contrato</small>
-            </div>
-        </div>
-    </div>
-
-</div>
-
-<div class="row">
     <div class="col-lg-3">
         <div class="ibox float-e-margins">
             <div class="ibox-title">
@@ -254,7 +198,328 @@
         </div>
     </div>
 </div>
+@if(@Auth::user()->area_id == 7)
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <span class="label label-success pull-right">Total</span>
+                    <h5>Total Clientes Activos</h5>
+                </div>
+                <div class="ibox-content">
+                    <h1 class="no-margins">{{$activos}}</h1>
+                    <!--<div class="stat-percent font-bold text-success">% <i class="fa fa-bolt"></i></div>-->
+                    <small>Clientes Activos</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <span class="label label-info pull-right">2021</span>
+                    <h5>Clientes Nuevos</h5>
+                </div>
+                <div class="ibox-content">
+                    <h1 class="no-margins">{{$nuevos}}</h1>
+                    <!--<div class="stat-percent font-bold text-navy">% <i class="fa fa-level-up"></i></div>-->
+                    <small>Clientes nuevos 2021</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <span class="label label-warning pull-right">Total</span>
+                    <h5>Clientes Corte Comercial</h5>
+                </div>
+                <div class="ibox-content">
+                    <h1 class="no-margins">{{$corte}}</h1>
+                    <!-- <div class="stat-percent font-bold text-warning">% <i class="fa fa-level-down"></i></div>-->
+                    <small>Clientes con corte comercial</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <span class="label label-danger pull-right">Total</span>
+                    <h5>Clientes Termino de Contrato</h5>
+                </div>
+                <div class="ibox-content">
+                    <h1 class="no-margins">{{$termino}}</h1>
+                    <!-- <div class="stat-percent font-bold text-warning">% <i class="fa fa-level-down"></i></div>-->
+                    <small>Clientes con Término de Contrato</small>
+                </div>
+            </div>
+        </div>
 
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="ibox float-e-margins collapsed">
+                <div class="ibox-title">
+                    <h5><b>  <text class="text-info"> Lista de Clientes segun promedio de dias de pago </text></b></h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                        <!-- <a class="close-link">
+                             <i class="fa fa-times"></i>
+                         </a>-->
+                    </div>
+                </div>
+                <div class="ibox-content" >
+                    <div class="col-lg-6">
+                        <div class="table-responsive">
+                            <?php
+                            $rango1=0;
+                            $rango2=0;
+                            $rango3=0;
+                            $rango4=0;
+                            $rango5=0;
+                            $rango6=0;
+                            $rango7=0;
+                            $rango8=0;
+                            $rango9=0;
+                            $rango10=0;
+                            $rango11=0;
+                            $rango12=0;
+                            $rango13=0;
+                            $rango_columna="";
+                            ?>
+                            <table class="table table-striped table-bordered table-hover" >
+                                <thead>
+                                <th></th>
+                                <th>Nombre Cliente</th>
+                                <th>Promedio Dias </th>
+                                <th>Rango Dias</th>
+                                </thead>
+
+                                <tbody>
+                                @foreach($promedios as $index=>$promedio)
+
+                                    <?php
+                                    if (($promedio->diferencias >=0 ) && ($promedio->diferencias <=5)){
+                                        $rango1=$rango1+1;
+                                        $rango_columna= "Entre 1 y 5";
+                                    }
+                                    if (($promedio->diferencias >=6 ) && ($promedio->diferencias <=10)){
+                                        $rango2=$rango2+1;
+                                        $rango_columna= "Entre 6 y 10";
+                                    }
+                                    if (($promedio->diferencias >=11 ) && ($promedio->diferencias <=15)){
+                                        $rango3=$rango3+1;
+                                        $rango_columna= "Entre 11 y 15";
+                                    }
+                                    if (($promedio->diferencias >=16 ) && ($promedio->diferencias <=20)){
+                                        $rango4=$rango4+1;
+                                        $rango_columna= "Entre 16 y 20";
+                                    }
+                                    if (($promedio->diferencias >=21 ) && ($promedio->diferencias <=25)){
+                                        $rango5=$rango5+1;
+                                        $rango_columna= "Entre 21 y 25";
+                                    }
+                                    if (($promedio->diferencias >=26 ) && ($promedio->diferencias <=30)){
+                                        $rango6=$rango6+1;
+                                        $rango_columna= "Entre 26 y 30";
+                                    }
+                                    if (($promedio->diferencias >=31 ) && ($promedio->diferencias <=35)){
+                                        $rango7=$rango7+1;
+                                        $rango_columna= "Entre 31 y 35";
+                                    }
+                                    if (($promedio->diferencias >=36 ) && ($promedio->diferencias <=40)){
+                                        $rango8=$rango8+1;
+                                        $rango_columna= "Entre 36 y 40";
+                                    }
+                                    if (($promedio->diferencias >=41 ) && ($promedio->diferencias <=45)){
+                                        $rango9=$rango9+1;
+                                        $rango_columna= "Entre 41 y 45";
+                                    }
+                                    if (($promedio->diferencias >=46 ) && ($promedio->diferencias <=50)){
+                                        $rango10=$rango10+1;
+                                        $rango_columna= "Entre 46 y 50";
+                                    }
+                                    if (($promedio->diferencias >=51 ) && ($promedio->diferencias <=55)){
+                                        $rango11=$rango11+1;
+                                        $rango_columna= "Entre 51 y 55";
+                                    }
+                                    if (($promedio->diferencias >=56 ) && ($promedio->diferencias <=60)){
+                                        $rango12=$rango12+1;
+                                        $rango_columna= "Entre 56 y 60";
+                                    }
+                                    if ($promedio->diferencias >60 ) {
+                                        $rango13=$rango13+1;
+                                        $rango_columna= " Mayor a 60";
+                                    }
+
+                                    ?>
+                                    <tr>
+                                        <td>{{$index+1}}</td>
+                                        <td>{{$promedio->nombre}}</td>
+                                        <td>{{round( $promedio->diferencias, 0, PHP_ROUND_HALF_UP)}}</td>
+                                        <td>{{$rango_columna}}</td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="ibox-content" >
+
+            <div class="col-lg-6">
+                <div class="table-responsive">
+                    <?php
+                    $suma_rangos=$rango1+$rango2+$rango3+$rango4+$rango5+$rango6+$rango7+$rango8+$rango9+$rango10+$rango11+$rango12+$rango13;
+
+                    ?>
+                    <table class="table table-striped table-bordered table-hover" id="tblData22">
+                        <thead>
+
+                        <th>Rango Dias</th>
+                        <th>% Cliente</th>
+                        <th>Q Clientes </th>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>1 y 5</td>
+                            <td>{{number_format(($rango1/$suma_rangos)*100,0,',','.')}}%</td>
+                            <td>{{$rango1}}</td>
+                            <?php $prango1=number_format(($rango1/$suma_rangos)*100,0,',','.');
+                            $nrango1="1 y 5";
+                            ?>
+                        </tr>
+                        <tr>
+                            <td>6 y 10</td>
+                            <td>{{number_format(($rango2/$suma_rangos)*100,0,',','.')}}%</td>
+                            <td>{{$rango2}}</td>
+                            <?php $prango2=number_format(($rango2/$suma_rangos)*100,0,',','.');
+                            $nrango2="6 y 10";
+                            ?>
+                        </tr>
+                        <tr>
+                            <td>11 y 15</td>
+                            <td>{{number_format(($rango3/$suma_rangos)*100,0,',','.')}}%</td>
+                            <td>{{$rango3}}</td>
+                            <?php $prango3=number_format(($rango3/$suma_rangos)*100,0,',','.');
+                            $nrango3="11 y 15";
+                            ?>
+                        </tr>
+                        <tr>
+                            <td>16 y 21</td>
+                            <td>{{number_format(($rango4/$suma_rangos)*100,0,',','.')}}%</td>
+                            <td>{{$rango4}}</td>
+                            <?php $prango4=number_format(($rango4/$suma_rangos)*100,0,',','.');
+                            $nrango4="15 y 20";
+                            ?>
+                        </tr>
+                        <tr>
+                            <td>22 y 25</td>
+                            <td>{{number_format(($rango5/$suma_rangos)*100,0,',','.')}}%</td>
+                            <td>{{$rango5}}</td>
+                            <?php $prango5=number_format(($rango5/$suma_rangos)*100,0,',','.');
+                            $nrango5="21 y 25";
+                            ?>
+                        </tr>
+                        <tr>
+                            <td>26 y 30</td>
+                            <td>{{number_format(($rango6/$suma_rangos)*100,0,',','.')}}%</td>
+                            <td>{{$rango6}}</td>
+                            <?php $prango6=number_format(($rango6/$suma_rangos)*100,0,',','.');
+                            $nrango6="26 y 30";
+                            ?>
+                        </tr>
+                        <tr>
+                            <td>31 y 35</td>
+                            <td>{{number_format(($rango7/$suma_rangos)*100,0,',','.')}}%</td>
+                            <td>{{$rango7}}</td>
+                            <?php $prango7=number_format(($rango7/$suma_rangos)*100,0,',','.');
+                            $nrango7="31 y 35";
+                            ?>
+                        </tr>
+                        <tr>
+                            <td>36 y 40</td>
+                            <td>{{number_format(($rango8/$suma_rangos)*100,0,',','.')}}%</td>
+
+                            <td>{{$rango8}}</td>
+                            <?php $prango8=number_format(($rango8/$suma_rangos)*100,0,',','.');
+                            $nrango8="36 y 40";
+                            ?>
+                        </tr>
+                        <tr>
+                            <td>41 y 45</td>
+                            <td>{{number_format(($rango9/$suma_rangos)*100,0,',','.')}}%</td>
+                            <td>{{$rango9}}</td>
+                            <?php $prango9=number_format(($rango9/$suma_rangos)*100,0,',','.');
+                            $nrango9="41 y 45";
+                            ?>
+                        </tr>
+                        <tr>
+                            <td>46 y 50</td>
+                            <td>{{number_format(($rango10/$suma_rangos)*100,0,',','.')}}%</td>
+                            <td>{{$rango10}}</td>
+                            <?php $prango10=number_format(($rango10/$suma_rangos)*100,0,',','.');
+                            $nrango10="46 y 50";
+                            ?>
+                        </tr>
+                        <tr>
+                            <td>51 y 55</td>
+                            <td>{{number_format(($rango11/$suma_rangos)*100,0,',','.')}}%</td>
+                            <td>{{$rango11}}</td>
+                            <?php $prango11=number_format(($rango11/$suma_rangos)*100,0,',','.');
+                            $nrango10="51 y 55";
+                            ?>
+                        </tr>
+                        <tr>
+                            <td>56 y 60</td>
+                            <td>{{number_format(($rango12/$suma_rangos)*100,0,',','.')}}%</td>
+                            <td>{{$rango12}}</td>
+                            <?php $prango12=number_format(($rango12/$suma_rangos)*100,0,',','.');
+                            $nrango10="56 y 60";
+                            ?>
+                        </tr>
+                        <tr>
+                            <td>60 +</td>
+                            <td>{{number_format(($rango13/$suma_rangos)*100,0,',','.')}}%</td>
+                            <td>{{$rango13}}</td>
+                            <?php $prango13=number_format(($rango13/$suma_rangos)*100,0,',','.');
+                            $nrango13="60 +";
+                            ?>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+            <div class="col-lg-6">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>Distribución según rango de días de pago</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div>
+                            <canvas id="barChart" height="140"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="row">
+@endif
+
+
+
+</div>
 
 
 <div class="row">
@@ -342,6 +607,46 @@
 @section('mijava')
     <script>
         $(document).ready(function () {
+
+            //Flot Bar Chart
+        @if(@Auth::user()->area_id == 7)
+
+            var barData = {
+                labels: ["1y5", "6y10", "11y15", "16y20", "21y25", "26y30", "31y35","36y40","41y45"],
+                datasets: [
+                    {
+                        label: "Porcentajes",
+                        backgroundColor: 'rgba(26,179,148,0.5)',
+                        borderColor: "rgba(26,179,148,0.7)",
+                        pointBackgroundColor: "rgba(26,179,148,1)",
+                        pointBorderColor: "#fff",
+                        data: [{{$prango1}}, {{$prango2}}, {{$prango3}}, {{$prango4}}, {{$prango5}}, {{$prango6}}, {{$prango7}},{{$prango8}},{{$prango9}}]
+                    }
+
+                    /*,
+                    {
+                        label: "Data 2",
+                        backgroundColor: 'rgba(26,179,148,0.5)',
+                        borderColor: "rgba(26,179,148,0.7)",
+                        pointBackgroundColor: "rgba(26,179,148,1)",
+                        pointBorderColor: "#fff",
+                        data: [28, 48, 40, 19, 86, 27, 90]
+                    }*/
+                ]
+            };
+
+            var barOptions = {
+                responsive: true
+            };
+
+
+            var ctx2 = document.getElementById("barChart").getContext("2d");
+            new Chart(ctx2, {type: 'bar', data: barData, options:barOptions});
+
+        @endif
+
+            // tikets********************************************************
+
             var data2 = [
                 [gd(2012, 3, 1), 7], [gd(2012, 3, 2), 6], [gd(2012, 3, 3), 4], [gd(2012, 3, 4), 8],
                 [gd(2012, 3, 5), 9], [gd(2012, 3, 6), 7], [gd(2012, 3, 7), 5], [gd(2012, 3, 8), 4],
