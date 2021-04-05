@@ -77,7 +77,7 @@
 </div>
 
 <hr>
-
+@if(@Auth::user()->area_id == 7)
 <div class="row">
     <div class="col-lg-3">
         <div class="ibox float-e-margins">
@@ -198,7 +198,7 @@
         </div>
     </div>
 </div>
-@if(@Auth::user()->area_id == 7)
+
     <div class="row">
         <div class="col-lg-3">
             <div class="ibox float-e-margins">
@@ -384,7 +384,7 @@
                         <thead>
 
                         <th>Rango Dias</th>
-                        <th>% Cliente</th>
+                        <th>% Clientes</th>
                         <th>Q Clientes </th>
                         </thead>
                         <tbody>
@@ -515,12 +515,12 @@
 
     </div>
     <div class="row">
-@endif
+
 
 
 
 </div>
-
+@else
 
 <div class="row">
     <div class="col-lg-12">
@@ -576,6 +576,7 @@
         </div>
     </div>
 </div>
+@endif
 <!--The div element for the map -->
 <!--<div id="map"></div>-->
 
