@@ -119,7 +119,7 @@
             </li>
 
             <li>
-                @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0) || (@Auth::user()->tipo_usuario ==4) )
+                @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0) ) )
                     <a href="#" title="Facturacion"><i class="fa fa-dollar"></i> <span class="nav-label">FACTURACION</span><span class="fa arrow"></span> </a>
                     <ul class="nav nav-second-level collapse">
                         @if (@Auth::user()->tipo_usuario !=4)
