@@ -105,7 +105,7 @@ class TicketController extends Controller
         $ticket_area = TicketArea::all();
         $ticket_prioridad = TicketPrioridad::all();
         $clientes = Cliente::all();
-        $estaciones = mantenedor_site::all();
+        $estaciones = mantenedor_site::query()->orderBy('nombre')->get();
         $tecnicos = User::where('tipo_usuario',3)->orderBy('nombre')->get();
         $tickets_estados = TicketEstado::all();
         $ticket_niveles = TicketNivel::all();
