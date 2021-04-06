@@ -334,15 +334,15 @@ class existencias_trasladoController extends Controller
 
 
         $coleccion_detalle="";
-        if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)||(Auth::user()->tipo_usuario == 2)){
+      //  if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)||(Auth::user()->tipo_usuario == 2)){
 
             $bodegas=mantenedor_bodega::query()->where('principal','=','0')->get(); // 2 = tecnico, 1=cliene 0 =pricipal 3 = rma y transicion
-        }
-        else{
+        //}
+        //else{
             //2 = tecnico, 1=cliene 0 =pricipal 3 = rma y transicion
-            $bodegas=mantenedor_bodega::query()->where('personal_id','=',Auth::user()->id)->where('principal','!=','0')->get();
+           // $bodegas=mantenedor_bodega::query()->where('personal_id','=',Auth::user()->id)->where('principal','!=','0')->get();
 
-        }
+        //}
         $cliente=Cliente::query()->orderBy('nombre','asc')->get();
         //dd($cliente);
             //*** CARGA INVENTARIOS ***** //
