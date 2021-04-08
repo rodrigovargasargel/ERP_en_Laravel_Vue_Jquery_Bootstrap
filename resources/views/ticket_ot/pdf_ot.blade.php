@@ -164,7 +164,7 @@
 				@foreach($ot_equipos as $fila)
 				<tr>
 					<td>
-						-{{ @$fila->cantidad}} {{ @$fila->equipos->marca->nombre}} {{@$fila->equipos->modelo->nombre}}
+						-{{ @$fila->cantidad}} {{ @$fila->equipos->codigo_barra}} {{@$fila->equipos->descripcion}}
 					</td>
 				</tr>
 				@php ($cont++)
