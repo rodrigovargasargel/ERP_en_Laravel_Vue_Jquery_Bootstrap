@@ -230,7 +230,7 @@ class existenciaController extends Controller
     }
 
     public function stock_inicial(){
-        $bodegas=mantenedor_bodega::query()->where('principal','!=','3')->get();
+        $bodegas=mantenedor_bodega::query()->where('principal','=','0')->get();  //solo bodegas principales
         $productos=producto::query()->with('marca')->with('modelo')->get();
         $consulta=existencia::with('producto')->where("bodega_id","=",$bodegas[0]->id)->orderBy('producto_id','desc')->get();
 

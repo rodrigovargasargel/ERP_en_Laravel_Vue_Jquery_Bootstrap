@@ -43,6 +43,7 @@
                                     <th>Nombre</th>
                                     <th>Dirección</th>
                                     <th>Responsable</th>
+                                    <th> Tipo</th>
                                     <th>Accion(s)</th>
                                 </tr>
                                 </thead>
@@ -60,6 +61,19 @@
                                         </td>
                                         <td>
                                             {{$bodega->responsable->nombre}}
+                                        </td>
+                                        <td>
+                                            <?php
+                                            if ($bodega->principal==0)
+                                                $tipo=" Principal";
+                                            if ($bodega->principal==1)
+                                                $tipo="Estacion";
+                                            if ($bodega->principal==2)
+                                                $tipo="Movil";
+                                            if ($bodega->principal==3)
+                                                $tipo="Otro"
+;                                            ?>
+                                            {{$tipo}}
                                         </td>
                                         <td>
                                             <a href="{{ url('/mantenedores/bodegas_editar/'.$bodega->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||

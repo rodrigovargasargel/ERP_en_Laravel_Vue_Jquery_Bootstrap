@@ -76,7 +76,7 @@
                                             <input type="text" name="correo" class="form-control" value="{{old('correo')}}">
                                         </div>
                                         <div class="form-group">
-                                            <label for="">Tipo</label>
+                                            <label for="">Tipo de Bodega</label>
                                             <select name="principal" class="form-control">
                                                 <option value="0" {{ old('principal') == 0 ? 'selected' : '' }}>Principal</option>
                                                 <option value="1" {{ old('principal') == 1 ? 'selected' : '' }}>Estacion</option>

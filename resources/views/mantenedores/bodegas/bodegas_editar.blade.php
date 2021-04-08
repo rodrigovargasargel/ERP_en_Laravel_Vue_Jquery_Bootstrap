@@ -94,7 +94,7 @@
                                         <input type="text" name="correo" class="form-control" value="{{$consulta[0]->correo}}">
                                     </div>
                                     <div class="form-data">
-                                        <label for="">Principal</label>
+                                        <label for="">Tipo de Bodega</label>
                                         <select name="principal" class="form-control">
                                             <option value="0" {{ $consulta[0]->principal == 0 ? 'selected' : '' }}>Principal</option>
                                             <option value="1" {{ $consulta[0]->principal == 1 ? 'selected' : '' }}>Estacion</option>

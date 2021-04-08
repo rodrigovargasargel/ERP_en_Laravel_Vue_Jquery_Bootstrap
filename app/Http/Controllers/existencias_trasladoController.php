@@ -381,7 +381,7 @@ class existencias_trasladoController extends Controller
 
 
         $coleccion_detalle="";
-        if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)||(Auth::user()->tipo_usuario == 2)){
+       /* if ((Auth::user()->tipo_usuario == 0 )||(Auth::user()->tipo_usuario == 1)||(Auth::user()->tipo_usuario == 2)){
 
             $bodegas=mantenedor_bodega::query()->get(); // ->where('principal','=','2') 2 = tecnico, 1=cliene 0 =pricipal 3 = rma y transicion
         }
@@ -389,7 +389,9 @@ class existencias_trasladoController extends Controller
             // bodega principal
             $bodegas=mantenedor_bodega::query()->where('personal_id','=',Auth::user()->id)->get();
 
-        }
+        }*/
+
+        $bodegas= mantenedor_bodega::query()->get();  //->where('principal','=','2')   05/01/2021 cambia instruccion todos con todos
 
        // $cliente=Cliente::query()->orderBy('nombre','asc')->get();
         //dd($cliente);
