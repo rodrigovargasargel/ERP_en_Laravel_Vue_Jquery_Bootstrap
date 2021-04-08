@@ -200,9 +200,7 @@
                 <ul class="nav nav-second-level collapse">
                     @if ((@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==0)|| (@Auth::user()->tipo_usuario ==5))
                            @if(@Auth::user()->tipo_usuario ==1)
-                           <li>
-                               <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-archive"> Bodegas</i> <span class="nav-label"></span> </a>
-                           </li>
+
                            <li>
                                <a href="{{ url('/mantenedores/costos') }}"><i class="fa fa-dollar"> Costos</i> <span class="nav-label"></span> </a>
                            </li>
@@ -225,7 +223,9 @@
                            </li>
                            @endif
 
-
+                               <li>
+                                   <a href="{{ url('/mantenedores/bodegas') }}"><i class="fa fa-archive"> Bodegas</i> <span class="nav-label"></span> </a>
+                               </li>
                        <li>
                            <a href="{{ url('/mantenedores/marcas') }}"><i class="fa fa-th-list"> Marcas</i> <span class="nav-label"></span> </a>
                        </li>
