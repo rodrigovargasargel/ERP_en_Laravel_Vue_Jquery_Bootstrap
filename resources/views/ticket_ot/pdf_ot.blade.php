@@ -94,8 +94,13 @@
 								<tr>
 									<th class="text-right"> Plan : </th>
 									<td class="borde-abajo"> {{ @$data->tickets->servicios->plan_nombre }} </td>
+									<th class="text-right">  Señal T. :  </th>
+									<th class="text-left" >{{ @$data->SenalTeorica }} </th>
+								</tr>
+								<tr>
+
 									<th class="text-right">  Info  :  </th>
-									<th class="text-left" >{{ @$data->descripcion }} </th>
+									<th class="text-left" colspan="3" >{{ @$data->descripcion }} </th>
 								</tr>
 							</thead>
 						</table>
