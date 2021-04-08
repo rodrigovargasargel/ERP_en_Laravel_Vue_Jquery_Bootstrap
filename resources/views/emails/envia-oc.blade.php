@@ -33,7 +33,7 @@
         {{ @$oc->id }}
     </h4>
 
-    <h4 class="sub-titulo">Esperamos una buena recepción de la Orden de Compra. Cualquier consulta contactar a {{ @$oc->usuario_creador->nombre }} 
+    <h4 class="sub-titulo">Esperamos una buena recepción de la Orden de Compra. Cualquier consulta contactar a {{ @$oc->usuario_creador->nombre }} - {{@$oc->usuario_creador->email}}
     </h4>
 
   </div>
