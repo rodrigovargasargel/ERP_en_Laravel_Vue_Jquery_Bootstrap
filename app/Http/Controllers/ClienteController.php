@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Servicio;
 use App\Models\Ticket;
 use App\view_formas_de_pago;
+use App\view_informacion_comercial;
 use App\view_promedio_dias_pagos;
 use DataTables;
 use App\Models\Region;
@@ -604,6 +605,14 @@ class ClienteController extends Controller
       //  dd('activos = '.$activos .  'Corte C: '.$cc. ' Termino: '.$termino . ' TOtal : '.$cont_clientes);
 
         return view('clientes.dashboard', ['nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino, 'formas_de_pago'=>$formas_de_pago, 'promedios'=>$promedio_dias_pago]);
+
+    }
+
+    public function informacion_comercial(){
+
+        $informacion_comercial = view_informacion_comercial::query()->where('estado','=','Activo')->where('Rut','>',1)->orderBy('nombre')->get();
+       // dd($informacion_comercial);
+        return view('clientes.informacion_comercial',['informacion_comercial'=>$informacion_comercial]);
 
     }
 

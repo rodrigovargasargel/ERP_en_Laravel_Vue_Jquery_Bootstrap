@@ -92,10 +92,15 @@
                                 <!-- <a  href="{{ url('servicios/lista_informe') }}"><i class="text-success fa fa-list"> Informe Servicios</i> <span class="nav-label"></span> </a>-->
                                  <a href="{{ url('informes/lista_servicios') }}" class="text-info"><i class="fa fa-list text-info"> </i> Informe de servicios </a>
                              </li>
+                         <li>
+
+                             <a href="{{ url('informes/informacion_comercial') }}" class="text-info" onclick="$('#toggleSpinners').click();"><i class="fa fa-sellsy text-info"> </i> Información Comercial </a>
+                         </li>
                              <li>
 
                                  <a href="{{ url('informes/lista_clientes') }}" class="text-info" onclick="$('#toggleSpinners').click();"><i class="fa fa-dashboard text-info"> </i> DashBoard Clientes </a>
                              </li>
+
 
                      </ul>
                 </li>

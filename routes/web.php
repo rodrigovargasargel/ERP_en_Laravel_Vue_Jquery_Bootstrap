@@ -127,6 +127,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/clientes/docget_movimientos_macs_emitidos/{cliente}', 'ClienteServicioController@filtrarFacturas');
 
         Route::get('/informes/lista_clientes', 'ClienteController@dashboard')->name('informes/lista_clientes');
+        Route::get('/informes/informacion_comercial', 'ClienteController@informacion_comercial')->name('informes/informacion_comercial'); // 11/4/2021
 
         Route::get('/contactos/lista/{cliente}', 'ContactoController@getContactos');
         Route::get('/contactos/lista2/{cliente}', 'ContactoController@getContactos2');
