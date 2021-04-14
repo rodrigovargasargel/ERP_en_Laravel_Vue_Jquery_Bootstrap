@@ -52,6 +52,7 @@
                                     <th>Renta UF</th>
                                     <th>Estado</th>
                                     <th>Forma de Pago</th>
+
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -96,6 +97,7 @@
                                         <td>
                                             {{@$cliente->fpago}}
                                         </td>
+
 
                                     </tr>
                                 @endforeach

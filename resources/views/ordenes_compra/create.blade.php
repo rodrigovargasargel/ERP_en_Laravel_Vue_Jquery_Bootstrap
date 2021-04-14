@@ -103,8 +103,8 @@
 					</p>
 				</div>
 				<hr class="hr-sin-top">
-				@php ($filas_visibles = 5)
-				@for ($i=0; $i < 15; $i++)
+				@php ($filas_visibles = 15)
+				@for ($i=0; $i < 25; $i++)
 					<div class="row {{ ($i < $filas_visibles) ? 'show' : 'hidden' }}" id="filita{{ $i }}">
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
