@@ -103,8 +103,8 @@
 					</p>
 				</div>
 				<hr class="hr-sin-top">
-				@php ($filas_visibles = 15)
-				@for ($i=0; $i < 25; $i++)
+				@php ($filas_visibles = 7)
+				@for ($i=0; $i < 20; $i++)
 					<div class="row {{ ($i < $filas_visibles) ? 'show' : 'hidden' }}" id="filita{{ $i }}">
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
@@ -142,7 +142,7 @@
 							</div>
 						</div>
 						<div class="col-xs-2 col-sm-1 col-md-1">
-							@if ($i >= 4)
+							@if ($i >= 6)
 								<div class="btn btn-success mas" id="mas-{{$i}}" fila="{{$i}}">
 									+
 								</div>
@@ -227,7 +227,7 @@
 	    		campo2.classList.remove("hidden");
 		    	campo2.classList.add("show");
 		    	console.log(sigue);
-		    	if (sigue > 8){
+		    	if (sigue > 15){
 	    			campo3.classList.remove("show");
 		    		campo3.classList.add("hidden");
 	    		}
