@@ -62,11 +62,11 @@ class TicketOtController extends Controller
     public function index()
     {
         $coleccion_detalle="";
-        if ((Auth::user()->tipo_usuario <= 2)){
-            $bodegas = mantenedor_bodega::query()->where('principal', '2')->get(); // 2 = tecnico, 1=cliene 0 =pricipal 3 = rma y transicion
-        }  else {
-            $bodegas = mantenedor_bodega::query()->where('personal_id', Auth::user()->id)->where('principal','!=','3')->get();
-        }
+       // if ((Auth::user()->tipo_usuario <= 2)){
+            $bodegas = mantenedor_bodega::query()->where('principal', '>',1)->get(); // 2 = tecnico, 1=cliene 0 =pricipal 3 = rma y transicion
+       // }  else {
+       //     $bodegas = mantenedor_bodega::query()->where('personal_id', Auth::user()->id)->where('principal','!=','3')->get();
+       // }
         $cliente = Cliente::query()->orderBy('nombre','asc')->get();
         //dd($cliente);
             //*** CARGA INVENTARIOS ***** //
@@ -91,7 +91,7 @@ class TicketOtController extends Controller
             $coleccion_detalle='No hay Productos en esta bodega';
         }
         // 0 = central, 1=cliente 3 = rma y transicion, 2 = tecnico
-        $bodegas2 = mantenedor_bodega::query()->where('principal','=','1')->get();
+        $bodegas2 = mantenedor_bodega::query()->where('principal','=','3')->get();
         $estaciones = mantenedor_site::query()->get();
 
         if (Auth::user()->tipo_usuario == 3){
