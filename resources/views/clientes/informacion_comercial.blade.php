@@ -41,6 +41,8 @@
                                 <tr>
                                     <th>Rut</th>
                                     <th>Nombre Titular</th>
+                                    <th>Clase Cliente</th>
+                                    <th>Forma de Pago</th>
                                     <th>Teléfono 1</th>
                                     <th>Correo</th>
                                     <th>Tipo Facturación</th>
@@ -51,7 +53,7 @@
                                     <th>Plan</th>
                                     <th>Renta UF</th>
                                     <th>Estado</th>
-                                    <th>Forma de Pago</th>
+
 
                                 </tr>
                                 </thead>
@@ -63,6 +65,13 @@
                                         </td>
                                         <td>
                                             {{@$cliente->nombre}}
+                                        </td>
+                                        <td>
+                                            {{@$cliente->clase_cliente}}
+
+                                        </td>
+                                        <td>
+                                            {{@$cliente->fpago}}
                                         </td>
                                         <td>
                                             {{@$cliente->telefono1}}
@@ -94,9 +103,7 @@
                                         <td>
                                             {{@$cliente->estado}}
                                         </td>
-                                        <td>
-                                            {{@$cliente->fpago}}
-                                        </td>
+
 
 
                                     </tr>

@@ -50,6 +50,8 @@
 									        <tr>
 									            <th>Rut</th>
 									            <th>Nombre</th>
+												<th>Clase Cliente</th>
+												<th>Tipo  Cliente (SII)</th>
 									            <th>Correo</th>
 									            <th>Telefono</th>
 									            <th>Servicios</th>
@@ -274,6 +276,8 @@
 	           columns: [
 	                    { data: 'rut', name: 'rut' },
 	                    { data: 'nombre', name: 'nombre' },
+				        { data: 'claseClientes', name: 'claseClientes' },
+                        { data: 'TipoCliente', name: 'TipoCliente' },
 	                    { data: 'correo', name: 'correo' },
 	                    { data: 'telefono', name: 'telefono' },
 	                    { data: 'servicios', name: 'servicios', orderable: false, searchable: false },

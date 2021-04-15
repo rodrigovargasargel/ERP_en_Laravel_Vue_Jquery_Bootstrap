@@ -53,7 +53,11 @@ class ClienteController extends Controller
     {
         $clientes = DB::table('personaempresa')->select('id', DB::raw("CONCAT(rut, '-', dv) AS rut"), 'nombre', 'correo', 'telefono',
             DB::raw('(SELECT COUNT(s.id) FROM servicios s WHERE s.Rut = personaempresa.Rut) AS servicios'),
+            DB::raw('(SELECT nombre FROM clase_clientes  r WHERE r.id = personaempresa.clase_cliente) AS claseClientes'),
+            DB::raw('(SELECT nombre FROM mantenedor_tipo_cliente  r WHERE r.id = personaempresa.tipo_cliente) AS TipoCliente'),
         DB::raw('(SELECT COUNT(s.id) FROM tickets s WHERE s.cliente_id = personaempresa.id) AS tickets'))->get();
+
+        //dd($clientes);
         return DataTables::of($clientes)->editColumn('servicios', function ($clientes) {
                 return $clientes->servicios.' <i class="fa fa-eye verServiciosCliente" attr="'.$clientes->id.'" data-nombre="'.$clientes->nombre.'" aria-hidden="true" title="Ver Servicios"></i> ';
                         
