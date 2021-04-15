@@ -175,7 +175,7 @@
 												<div class="col-md-12 form-group">
 													<br>
 													<button name ="guardarCliente" type="submit" class="btn btn-primary guardar1">Guardar</button>
-													<button name ="guardarClienteIrServicio" type="submit" class="btn btn-primary guardar2">Guardar y Crear Servicio</button>
+													<!--<button name ="guardarClienteIrServicio" type="submit" class="btn btn-primary guardar2">Guardar y Crear Servicio</button>-->
 												</div>
 											</div>
 										</form>

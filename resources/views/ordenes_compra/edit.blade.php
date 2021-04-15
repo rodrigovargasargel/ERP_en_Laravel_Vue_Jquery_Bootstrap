@@ -378,7 +378,7 @@
 					@php ( $x++ )
 				  @endif
 
-				  @for ($i = $x; $i < 15; $i++)
+				  @for ($i = $x; $i < 21; $i++)
 					<div class="row hidden" id="filita_{{ $i }}">
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">

@@ -182,7 +182,7 @@
 												<div class="col-md-12 form-group">
 													<br>
 													<button name ="guardar1" type="submit" class="btn btn-primary guardar1">Actualizar</button>
-													<button name ="guardar2" type="submit" class="btn btn-primary guardar2">Actualizar y Crear Servicio</button>
+													<!--<button name ="guardar2" type="submit" class="btn btn-primary guardar2">Actualizar y Crear Servicio</button>-->
 												</div>
 											</div>
 										</form>

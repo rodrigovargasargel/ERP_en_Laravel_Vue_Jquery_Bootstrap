@@ -32,7 +32,7 @@
                         </ul>
                     @endif
                 </li>
-                @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0) || (@Auth::user()->tipo_usuario ==2) || (@Auth::user()->tipo_usuario ==3))
+                @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0) || (@Auth::user()->tipo_usuario ==2) || (@Auth::user()->tipo_usuario ==3)|| (@Auth::user()->tipo_usuario ==5))
                 <li>
 
                         <a href="#" title="Tickets"><i class="fa fa-ticket"></i> <span class="nav-label">TICKETS</span><span class="fa arrow"></span> </a>
