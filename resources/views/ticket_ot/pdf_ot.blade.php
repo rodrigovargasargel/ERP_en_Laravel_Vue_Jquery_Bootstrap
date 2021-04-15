@@ -85,7 +85,7 @@
 								</tr>
 								<tr>
 									<th class="text-right"> Estación : </th>
-									<td class="borde-abajo"> {{ @$data->tickets->servicios->estaciones->nombre }} </td>
+									<td class="borde-abajo"> {{ @$data->tickets->servicios->PosibleEstacion }} </td>
 									<th class="text-right"> Técnico: </th>
 									<td class="borde-abajo"> {{ @$data->tickets->tecnico->nombre }} </td>
 									
@@ -95,7 +95,7 @@
 									<th class="text-right"> Plan : </th>
 									<td class="borde-abajo"> {{ @$data->tickets->servicios->plan_nombre }} </td>
 									<th class="text-right">  Señal T. :  </th>
-									<th class="text-left" >{{ @$data->SenalTeorica }} </th>
+									<th class="text-left" >{{ @$data->tickets->servicios->SenalTeorica }} </th>
 								</tr>
 								<tr>
 

@@ -604,8 +604,21 @@ class OrdenesCompraController extends Controller
      * @param  \App\OrdenesCompra  $ordenesCompra
      * @return \Illuminate\Http\Response
      */
-    public function destroy(OrdenesCompra $ordenesCompra)
-    {
+
+    public function pagado($id, $pagado){
+     // $pagado trae un si o no.
         //
+        $sql= OrdenesCompra::find($id);
+
+        $sql->pagada=$pagado;
+
+        if($sql->update()){
+            return response()
+                ->json(["Success" => True]);
+        }
+        else{
+            return response()
+                ->json(["Success" => False]);
+        }
     }
 }

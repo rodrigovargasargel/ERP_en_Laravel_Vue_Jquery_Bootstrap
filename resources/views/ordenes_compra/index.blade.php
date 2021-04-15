@@ -94,11 +94,18 @@
                 <th> Neto </th>
                 <th> Total </th>
                 <th> Estado </th>
+                <th> Pagado ($)</th>
     			<th> Opciones </th>
     		</tr>
         </thead>
         <tbody>
 		@foreach ($data as $row)
+            <?php
+                   if(($row->pagada != null)&&($row->pagada != "NO"))
+                       $pagado="SI";
+                   else
+                       $pagado= "NO";
+                    ?>
     		<tr>
     			<td> {{ @$row->id }}
                     @if ($row->estado_oc  >= OrdenesCompra::STATUS_APROBADA2)
@@ -118,6 +125,20 @@
                         {{ @$row->statusName() }}
                     </span>
                 </td>
+                @if (($row->estado_oc  == OrdenesCompra::STATUS_APROBADA2) && (@Auth::user()->id == $row->usuarios_crea ) )
+                    <td>
+                    <select name="pagado" id="pagado" onchange="cambia_pagado({{ @$row->id }})">
+                        <option value="NO"  {{ $pagado == 'NO' ? 'selected' : ''}} >NO</option>
+                        <option value="SI"  {{ $pagado == 'SI' ? 'selected' : ''}} >SI</option>
+
+                    </select>
+                        <div id="div{{$row->id}}"></div>
+                    </td>
+                @else
+                    <td>{{$pagado}}</td>
+
+                @endif
+
     			<td>                    
     				{{@$row->getCantComments($row->id)}}<a class="btn-sm fa fa-comments" attr="{{ $row->id }}" crea="{{ @$row->usuario_creador->nombre  }}" fecha="{{ @$row->fecha_solicitud }}" est="{{ $row->statusName() }}" title="COMENTARIOS"></a>
 
@@ -146,7 +167,42 @@
 <script src="{{ asset('js/plugins/carousel/custom.js') }}"></script>
 
 <script type="text/javascript">
+    function cambia_pagado(id){
+        var valor = $('#pagado').val();
+       // alert('id '+id+ ' valor '+valor);
 
+
+        if ((valor != "")&&(valor!=null)){
+            $('#div'+id).html('Guardando..');
+            $.ajax({
+
+                url: '/ocs/pagado/'+id+'/'+valor,
+                type: "GET",
+
+                processData: false,
+                contentType: false,
+                dataType: 'json',
+                success: function (data) {
+                    console.log(data.Success);
+                    // $('#form_archivos').trigger("reset");
+                    //  swal("OK", "Registro Guardado", "success");
+                    if (data.Success===true)
+                        $('#div'+id).html('OK');
+                    else
+                        $('#div'+id).html('Err');
+                    //  location.reload();
+
+                },
+                error: function (data) {
+
+                    swal("ERROR", "NO se guardo el registro de pago!", "error");
+                    $('#div'+id).html('Error');
+
+                }
+            })
+        }
+
+    }
     $(document).ready(function(){
         $('.dataTabless').DataTable({
             pageLength: 25,
