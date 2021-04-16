@@ -125,7 +125,7 @@
                         {{ @$row->statusName() }}
                     </span>
                 </td>
-                @if (($row->estado_oc  == OrdenesCompra::STATUS_APROBADA2) && (@Auth::user()->id == $row->usuarios_crea ) )
+                @if ((@Auth::user()->id == $row->usuarios_crea ) )
                     <td>
                     <select name="pagado" id="pagado" onchange="cambia_pagado({{ @$row->id }})">
                         <option value="NO"  {{ $pagado == 'NO' ? 'selected' : ''}} >NO</option>
