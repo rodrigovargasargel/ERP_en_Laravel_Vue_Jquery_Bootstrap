@@ -127,9 +127,10 @@
                 </td>
                 @if ((@Auth::user()->id == $row->usuarios_crea ) )
                     <td>
-                    <select name="pagado" id="pagado" onchange="cambia_pagado({{ @$row->id }})">
+                    <select name="sel_pagado{{ @$row->id }}" id="sel_pagado{{ @$row->id }}" onchange="cambia_pagado({{ @$row->id }})">
                         <option value="NO"  {{ $pagado == 'NO' ? 'selected' : ''}} >NO</option>
                         <option value="SI"  {{ $pagado == 'SI' ? 'selected' : ''}} >SI</option>
+
 
                     </select>
                         <div id="div{{$row->id}}"></div>
@@ -168,8 +169,9 @@
 
 <script type="text/javascript">
     function cambia_pagado(id){
-        var valor = $('#pagado').val();
-       // alert('id '+id+ ' valor '+valor);
+        var valor = $('#sel_pagado'+id).val();
+     //   var valor=$('select[id=sel_pagado]').val();
+       console.log('id OC:  '+id+ ' Pagado = '+valor);
 
 
         if ((valor != "")&&(valor!=null)){
@@ -187,7 +189,7 @@
                     // $('#form_archivos').trigger("reset");
                     //  swal("OK", "Registro Guardado", "success");
                     if (data.Success===true)
-                        $('#div'+id).html('OK');
+                        $('#div'+id).html('OK '+ valor);
                     else
                         $('#div'+id).html('Err');
                     //  location.reload();
