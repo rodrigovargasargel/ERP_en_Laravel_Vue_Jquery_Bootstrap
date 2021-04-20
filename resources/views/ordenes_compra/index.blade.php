@@ -189,7 +189,7 @@
                     // $('#form_archivos').trigger("reset");
                     //  swal("OK", "Registro Guardado", "success");
                     if (data.Success===true)
-                        $('#div'+id).html('OK '+ valor);
+                        $('#div'+id).html('OK -> '+ '"'+ valor+'"');
                     else
                         $('#div'+id).html('Err');
                     //  location.reload();
