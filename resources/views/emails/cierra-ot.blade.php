@@ -8,12 +8,12 @@
   <style type="text/css">
       body{ font-family: "Times New Roman", Times, serif; }
       h4{ margin-top: 5px; margin-bottom: 5px; }
-      .titulo{ max-height:50px; width:100%; background-color:green; padding:1em; text-align:center; color:#fff; }
+      .titulo{ max-height:50px; width:100%; background-color:black; padding:1em; text-align:center; color:#fff; }
       .sub-titulo{ color: #263238; }
       .mensaje{ background-color:#F5F5F5; width:100%; padding:1em; }
       .parrafo{ color:#424242; font-weight: normal;}
       .footer{ background-color:#9E9E9E; max-height:50px; min-height: 50px; padding:1em; color:#ffffff; }
-      .titulo2{ max-height:50px; width:50%; background-color:green; padding:1em; text-align:center; color:#fff; }
+      .titulo2{ max-height:50px; width:50%; background-color:black; padding:1em; text-align:center; color:#fff; }
   </style>
 </head>
 <body>

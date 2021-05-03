@@ -9,12 +9,12 @@
   <style type="text/css">
       body{ font-family: "Times New Roman", Times, serif; }
       h4{ margin-top: 5px; margin-bottom: 5px; }
-      .titulo{ max-height:50px; width:100%; background-color:green; padding:1em; text-align:center; color:#fff; }
+      .titulo{ max-height:50px; width:100%; background-color:midnightblue; padding:1em; text-align:center; color:#fff; }
       .sub-titulo{ color: #263238; }
       .mensaje{ background-color:#F5F5F5; width:100%; padding:1em; }
       .parrafo{ color:#424242; font-weight: normal;}
       .footer{ background-color:#9E9E9E; max-height:50px; min-height: 50px; padding:1em; color:#ffffff; }
-      .titulo2{ max-height:50px; width:50%; background-color:green; padding:1em; text-align:center; color:#fff; }
+      .titulo2{ max-height:50px; width:50%; background-color:midnightblue; padding:1em; text-align:center; color:#fff; }
       .text-left{text-align: left;}
       .text-right{text-align: right;}
       .text-center{text-align: center;}
@@ -107,12 +107,11 @@
         <tbody>
           <thead>
             <tr>
-              <th width="10%" class="borde-abajo">Código</th>
-              <th width="5%" class="borde-abajo">Cant</th>
-              <th width="55%" class="borde-abajo">Descripción</th>
-              <th width="10%" class="borde-abajo">Neto Unit</th>
-              <th width="10%" class="borde-abajo">Desc.</th>
-              <th width="10%" class="borde-abajo">Neto Total</th>
+              <th width="10%" class="borde-abajo">Cód</th>
+              <th width="10%" class="borde-abajo">Cant</th>
+              <th width="30%" class="borde-abajo">Descripción</th>
+              <th width="25%" class="borde-abajo">Unit</th>
+              <th width="25%" class="borde-abajo">Neto Total</th>
             </tr>
           </thead>
         </tbody>
@@ -131,11 +130,8 @@
               <td class="bord3s text-right">
                 {{ number_format(@$fila->precio_unit,0,',','.') }} 
               </td>
-              <td class="bord3s text-right">
-                {{ number_format(@$fila->descuento_valor ,0,',','.') }} 
-              </td>
 
-              <td class="bord3s text-right">  
+              <td class="bord3s text-right">
                 {{ number_format(@$fila->total,0,',','.') }} 
               </td>
             </tr>
@@ -150,15 +146,15 @@
               <td class="bord3s text-right"> &nbsp; </td>
               <td class="bord3s"> &nbsp; </td>
               <td class="bord3s text-right"> &nbsp; </td>
-              <td class="bord3s text-right"> &nbsp; </td>
+
               <td class="bord3s text-right">&nbsp; </td>
             </tr>
           @endfor
 
-          <tr><td colspan="3"></td><td colspan="2" class="text-right bord3s"> Descuento</td><td class="text-right bord3s"> {{ number_format($desc,0,',','.') }} </td></tr>
-          <tr><td colspan="3"></td><td colspan="2" class="text-right bord3s"> Neto</td><td class="text-right bord3s"> {{ number_format($neto,0,',','.') }} </td></tr>
-          <tr><td colspan="3"></td><td colspan="2" class="text-right bord3s"> IVA</td><td class="text-right bord3s"> {{ number_format($neto * 0.19,0,',','.')  }} </td></tr>
-          <tr><td colspan="3"></td><td colspan="2" class="text-right bord3s"> Total</td><td class="text-right bord3s"> {{ number_format($neto * 1.19,0,',','.') }} </td></tr>
+          <tr><td colspan="3" class="text-right bord3s"> Desc.</td><td colspan="2" class="text-right bord3s"> {{ number_format($desc,0,',','.') }} </td></tr>
+          <tr></td><td colspan="3" class="text-right bord3s"> Neto</td><td colspan="2"class="text-right bord3s"> {{ number_format($neto,0,',','.') }} </td></tr>
+          <tr></td><td colspan="3" class="text-right bord3s"> IVA</td><td colspan="2"class="text-right bord3s"> {{ number_format($neto * 0.19,0,',','.')  }} </td></tr>
+          <tr></td><td colspan="3" class="text-right bord3s"> Total</td><td colspan="2" class="text-right bord3s"> {{ number_format($neto * 1.19,0,',','.') }} </td></tr>
         </thead>
       </table>
 
