@@ -18,6 +18,7 @@
       .text-left{text-align: left;}
       .text-right{text-align: right;}
       .text-center{text-align: center;}
+      .negrita{font-weight: bold;}
   </style>
 </head>
 <body>
@@ -44,7 +45,7 @@
       <span class="parrafo">{{ @$oc->statusName() }}</span>
     </h4>
 
-    <h4 class="sub-titulo">Usuario creador de Orden de Compra :
+    <h4 class="sub-titulo">Creada por :
       <span class="parrafo">{{ @$oc->usuario_creador->nombre }} </span>
       &nbsp;&nbsp; |  &nbsp; &nbsp; Area:
       <span class="parrafo">{{ @$oc->usuario_creador->area->nombre }} </span>
@@ -115,16 +116,17 @@
             </tr>
           </thead>
         </tbody>
+      <hr>
         <thead>
           @foreach($oc->oc_detalle as $fila)
             <tr>
-              <td class="bord3s">
+              <td class="bord3s text-left">
                 {{ @$fila->productos->codigo_barra }}
               </td>
-              <td class="bord3s text-right">
+              <td class="bord3s text-center">
                 {{ @$fila->cantidad }} 
               </td>
-              <td class="bord3s">
+              <td class="bord3s text-left">
                 {{ @$fila->productos->descripcion. " " . @$fila->productos->marca->nombre . " " . @$fila->productos->modelo->nombre . " " . $fila->producto_nombre}} 
               </td>
               <td class="bord3s text-right">
@@ -150,11 +152,11 @@
               <td class="bord3s text-right">&nbsp; </td>
             </tr>
           @endfor
-
-          <tr><td colspan="3" class="text-right bord3s"> Desc.</td><td colspan="2" class="text-right bord3s"> {{ number_format($desc,0,',','.') }} </td></tr>
-          <tr></td><td colspan="3" class="text-right bord3s"> Neto</td><td colspan="2"class="text-right bord3s"> {{ number_format($neto,0,',','.') }} </td></tr>
-          <tr></td><td colspan="3" class="text-right bord3s"> IVA</td><td colspan="2"class="text-right bord3s"> {{ number_format($neto * 0.19,0,',','.')  }} </td></tr>
-          <tr></td><td colspan="3" class="text-right bord3s"> Total</td><td colspan="2" class="text-right bord3s"> {{ number_format($neto * 1.19,0,',','.') }} </td></tr>
+          <hr>
+          <tr><td colspan="3" class="text-right bord3s"> Desc.</td><td colspan="2" class="text-right bord3s negrita"> {{ number_format($desc,0,',','.') }} </td></tr>
+          <tr></td><td colspan="3" class="text-right bord3s"> Neto</td><td colspan="2"class="text-right bord3s negrita"> {{ number_format($neto,0,',','.') }} </td></tr>
+          <tr></td><td colspan="3" class="text-right bord3s"> IVA</td><td colspan="2"class="text-right bord3s negrita"> {{ number_format($neto * 0.19,0,',','.')  }} </td></tr>
+          <tr></td><td colspan="3" class="text-right bord3s"> Total</td><td colspan="2" class="text-right bord3s negrita"> {{ number_format($neto * 1.19,0,',','.') }} </td></tr>
         </thead>
       </table>
 

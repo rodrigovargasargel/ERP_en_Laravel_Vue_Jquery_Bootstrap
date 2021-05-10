@@ -56,9 +56,12 @@ class TicketOt extends Model
         return $this->belongsTo(\App\User::class, 'usuario_id', 'id');
     }
 
+
     public function ticket_estado() {
         return $this->belongsTo(TicketEstado::class, 'estado_id', 'id');
     }
+
+
 
     public function imagenes() {
         return $this->hasMany(TicketOtImagen::class, 'ticket_ot_id', 'id');

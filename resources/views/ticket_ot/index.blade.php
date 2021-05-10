@@ -61,7 +61,8 @@
                         <a class="fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
                     </td>
                     <td> {{ @$row->cliente}} </td>
-                    <td> {{ @$row->Codigo }} </td>
+                    <td>  @if (@$row->Conexion == "")
+                            {{ @$row->Codigo }} @else {{ @$row->Conexion }} @endif</td>
                     <td> {{ @$row->fecha_visita }} </td>
                     <td> {{ @$row->updated_at }} </td>
                     <td> {{ @$row->tecnico }} </td>
