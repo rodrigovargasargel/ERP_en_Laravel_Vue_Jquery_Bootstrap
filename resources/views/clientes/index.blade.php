@@ -51,6 +51,7 @@
 									            <th>Rut</th>
 									            <th>Nombre</th>
 												<th>Clase Cliente</th>
+												<th>Forma de Pago</th>
 												<th>Tipo  Cliente (SII)</th>
 									            <th>Correo</th>
 									            <th>Telefono</th>
@@ -277,6 +278,7 @@
 	                    { data: 'rut', name: 'rut' },
 	                    { data: 'nombre', name: 'nombre' },
 				        { data: 'claseClientes', name: 'claseClientes' },
+                        { data: 'FormaPago', name: 'FormaPago' },
                         { data: 'TipoCliente', name: 'TipoCliente' },
 	                    { data: 'correo', name: 'correo' },
 	                    { data: 'telefono', name: 'telefono' },

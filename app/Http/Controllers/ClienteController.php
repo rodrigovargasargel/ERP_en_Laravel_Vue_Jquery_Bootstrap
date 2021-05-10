@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\mantenedor_tipo_pago;
 use App\Models\Servicio;
 use App\Models\Ticket;
 use App\view_formas_de_pago;
@@ -54,6 +55,7 @@ class ClienteController extends Controller
         $clientes = DB::table('personaempresa')->select('id', DB::raw("CONCAT(rut, '-', dv) AS rut"), 'nombre', 'correo', 'telefono',
             DB::raw('(SELECT COUNT(s.id) FROM servicios s WHERE s.Rut = personaempresa.Rut) AS servicios'),
             DB::raw('(SELECT nombre FROM clase_clientes  r WHERE r.id = personaempresa.clase_cliente) AS claseClientes'),
+            DB::raw('(SELECT nombre FROM mantenedor_tipo_pago  q WHERE q.id = personaempresa.posee_pac) AS FormaPago'),
             DB::raw('(SELECT nombre FROM mantenedor_tipo_cliente  r WHERE r.id = personaempresa.tipo_cliente) AS TipoCliente'),
         DB::raw('(SELECT COUNT(s.id) FROM tickets s WHERE s.cliente_id = personaempresa.id) AS tickets'))->get();
 
@@ -86,9 +88,10 @@ class ClienteController extends Controller
         $tipos_pago = MantenedorTipoPagoBsale::where('activo', 1)->orderBy('nombre')->get();
         $clase_cliente = clase_cliente::orderBy('nombre')->get();
         $giros = Giro::orderBy('nombre')->get();
-        $regiones = Region::orderBy('nombre')->get();        
+        $regiones = Region::orderBy('nombre')->get();
+        $forma_pago= mantenedor_tipo_pago::query()->get();
         //region y ciudades los haré por peticiones ajax a la accion clientes.region y cliente.ciudades
-        return view('clientes.create', ['tipos_cliente'=>$tipos_cliente, 'tipos_pago'=>$tipos_pago, 'clase_cliente'=>$clase_cliente, 'giros'=>$giros, 'regiones'=>$regiones, 'tipo_contactos'=>$tipo_contactos]);
+        return view('clientes.create', ['tipos_cliente'=>$tipos_cliente, 'tipos_pago'=>$tipos_pago, 'clase_cliente'=>$clase_cliente, 'giros'=>$giros, 'regiones'=>$regiones, 'tipo_contactos'=>$tipo_contactos, 'forma_pago'=>$forma_pago]);
     }
 
     public function store(Request $request){
@@ -156,8 +159,8 @@ class ClienteController extends Controller
         $regiones = Region::orderBy('nombre')->get();
         $ciudades = Ciudad::orderBy('nombre')->get();
         $contactos = Contacto::where('rut', $cliente->rut)->orderBy('contacto')->get();
-
-        return view('clientes.edit', ['cliente'=>$cliente, 'tipos_cliente'=>$tipos_cliente, 'tipos_pago'=>$tipos_pago, 'tipo_contactos'=>$tipo_contactos, 'clase_cliente'=>$clase_cliente, 'giros'=>$giros, 'regiones'=>$regiones, 'ciudades'=>$ciudades, 'contactos'=>$contactos]);
+        $forma_pago= mantenedor_tipo_pago::query()->get();
+        return view('clientes.edit', ['cliente'=>$cliente, 'tipos_cliente'=>$tipos_cliente, 'tipos_pago'=>$tipos_pago, 'tipo_contactos'=>$tipo_contactos, 'clase_cliente'=>$clase_cliente, 'giros'=>$giros, 'regiones'=>$regiones, 'ciudades'=>$ciudades, 'contactos'=>$contactos, 'forma_pago'=>$forma_pago]);
     }
 
     public function update(Request $request, Cliente $cliente)

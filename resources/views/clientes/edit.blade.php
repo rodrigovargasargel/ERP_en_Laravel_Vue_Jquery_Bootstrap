@@ -72,13 +72,14 @@
 													</select>
 												</div>
 												<div class="col-md-3 form-group">
-													<div class="checkbox" style="margin: 18px auto">
-														<input type="checkbox" name="posee_pac" value="1" {{ $cliente->posee_pac == 1 ? 'checked' : '' }}>
-														<label for="posee_pac">Posee PAC</label>
-														<br>
-														<input type="checkbox" name="posee_prefactura"  value="1" {{ $cliente->posee_prefactura == 1 ? 'checked' : '' }}>
-														<label for="posee_prefactura">Posee Prefactura</label>
-													</div>
+													<label>Forma de Pago</label>
+													<select name="posee_pac" class="form-control" data-live-search="true" validate="not_null">
+
+														@foreach ($forma_pago as $row )
+															<option value="{{$row->id}}" {{ $cliente->posee_pac == $row->id ? 'selected' : '' }}>{{$row->nombre}}</option>
+														@endforeach
+													</select>
+													<input type="hidden" name="posee_prefactura"  value="1"  }}>
 												</div>
 												<div class="col-md-2 form-group">
 													<label>Rut</label>
