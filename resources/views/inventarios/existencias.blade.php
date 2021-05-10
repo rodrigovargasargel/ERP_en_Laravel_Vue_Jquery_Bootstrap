@@ -66,9 +66,9 @@
                                             </td>
                                             <td>
                                                 @if($compra->producto->unico==0)
-                                                    <a data-toggle="modal" data-target="#myModal" nombre_producto="{{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}"  data-id="{{$compra->producto->id}}" bodega-id="{{$compra->bodega->id}}" class="open-Modal"> <span class="label label-default"> {{$compra->total}}   <i class="fa fa-list-ul"></i></span></a>
+                                                    <a data-toggle="modal" data-target="#myModal" nombre_producto="{{@$compra->producto->marca->nombre}} {{@$compra->producto->modelo->nombre}}"  data-id="{{@$compra->producto->id}}" bodega-id="{{@$compra->bodega->id}}" class="open-Modal"> <span class="label label-default"> {{@$compra->total}}   <i class="fa fa-list-ul"></i></span></a>
                                                 @else
-                                                    <a class="rv_movimiento" id="{{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}" name="ver_movimiento"   href="#"   data-id="{{$compra->producto->id}}" bodega-id="{{$compra->bodega->id}}" bodega-nombre="{{$compra->bodega->nombre}}" existencia="{{$compra->total}}" > <small>{{$compra->total}}</small></a>
+                                                    <a class="rv_movimiento" id="{{@$compra->producto->marca->nombre}} {{@$compra->producto->modelo->nombre}}" name="ver_movimiento"   href="#"   data-id="{{@$compra->producto->id}}" bodega-id="{{@$compra->bodega->id}}" bodega-nombre="{{@$compra->bodega->nombre}}" existencia="{{@$compra->total}}" > <small>{{@$compra->total}}</small></a>
                                                 @endif
                                             </td>
 
