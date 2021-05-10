@@ -56,13 +56,13 @@
                                         <tr>
 
                                             <td>
-                                                <small>{{$compra->producto->codigo_barra}}</small>
+                                                <small>{{@$compra->producto->codigo_barra}}</small>
                                             </td>
                                             <td>
-                                                <small>{{$compra->producto->descripcion}} // {{$compra->producto->tipo_producto->nombre}} {{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}</small>
+                                                <small>{{@$compra->producto->descripcion}} // {{@$compra->producto->tipo_producto->nombre}} {{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}</small>
                                             </td>
                                             <td>
-                                                <small>{{$compra->bodega->nombre}}</small>
+                                                <small>{{@$compra->bodega->nombre}}</small>
                                             </td>
                                             <td>
                                                 @if($compra->producto->unico==0)
