@@ -63,7 +63,7 @@
 
                 <a href="{--{ url('/minor') }}"><i class="fa fa-th-large"></i> <span class="nav-label">Minor view</span> </a>
             </li>-->
-            @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0)|| (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==4))
+            @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0)|| (@Auth::user()->tipo_usuario ==2)|| (@Auth::user()->tipo_usuario ==4)|| (@Auth::user()->tipo_usuario ==5))
                 <li>
                     <a href="#" title="Clientes"><i class="fa fa-group"></i> <span  class="nav-label">CLIENTES </span> <span class="fa arrow"></span></a>
                      <ul class="nav nav-second-level collapse">
