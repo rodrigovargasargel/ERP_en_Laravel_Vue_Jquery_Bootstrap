@@ -77,7 +77,7 @@
                                         </td>
                                         <td>
                                             <a href="{{ url('/mantenedores/bodegas_editar/'.$bodega->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
-                                            <a class="delbodega" id="{{$bodega->id}}" href="#" ><i class="text danger fa fa-trash" title="Eliminar Registro "></i></a>
+                                           <!-- <a class="delbodega" id="{{$bodega->id}}" href="#" ><i class="text danger fa fa-trash" title="Eliminar Registro "></i></a>-->
                                         </td>
                                     </tr>
                                 @endforeach

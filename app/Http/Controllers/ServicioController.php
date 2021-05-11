@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\factura_pago;
+use App\mantenedor_tipo_pago;
 use App\view_servicios;
 use DataTables;
 
@@ -164,6 +165,7 @@ class ServicioController extends Controller
         //para modal clientes
         $tipos_cliente = mantenedor_tipo_cliente::orderBy('nombre')->get();
         $tipos_pago = MantenedorTipoPagoBsale::where('activo', 1)->orderBy('nombre')->get();
+        $forma_pago= mantenedor_tipo_pago::query()->get();
         $clase_cliente = clase_cliente::orderBy('nombre')->get();
         $giros = Giro::orderBy('nombre')->get();
         $regiones = Region::orderBy('nombre')->get(); 
@@ -174,7 +176,7 @@ class ServicioController extends Controller
             $factibilidad = Contacto_Factibilidad::find($request->factibilidad);
         }
         return view('servicios.create', ['select_clientes'=>$select_clientes, 'grupos'=>$grupos, 'estados'=>$estados, 'tipo_cobro'=>$tipo_cobro, 'tipo_servicio'=>$tipo_servicio, 'estaciones'=>$estaciones, 'pendientes'=>$pendientes, 'tecnicos'=>$tecnicos, 'usuarios'=>$usuarios, 'factibilidad' => $factibilidad, 'factibilidades'=>$factibilidades, 'uf' => $uf, 
-            'tipos_cliente'=>$tipos_cliente, 'tipos_pago'=>$tipos_pago, 'clase_cliente'=>$clase_cliente, 'giros'=>$giros, 'regiones'=>$regiones, 'tipo_contactos'=>$tipo_contactos]);
+            'tipos_cliente'=>$tipos_cliente, 'tipos_pago'=>$tipos_pago, 'clase_cliente'=>$clase_cliente, 'giros'=>$giros, 'regiones'=>$regiones, 'tipo_contactos'=>$tipo_contactos, 'forma_pago'=>$forma_pago]);
     }
 
 
