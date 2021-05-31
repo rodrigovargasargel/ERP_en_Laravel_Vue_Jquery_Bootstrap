@@ -50,7 +50,11 @@
 									<td class="borde-abajo"> {{ @$data->usuario_aprobador->nombre }} </td>
 									<th class="text-right"> Fecha aprobación : </th>
 									<td class="borde-abajo"> {{ $data->fecha_aprobacion != null ? @date("d-m-Y", @strtotime($data->fecha_aprobacion)) : ""}} </td>
-								</tr>								
+								</tr>
+								<tr>
+									<td> Observaciones: </td>
+									<td colspan="3"> {{ @$data->observaciones }}</td>
+								</tr>
 							</thead>
 						</table>
 					</td>

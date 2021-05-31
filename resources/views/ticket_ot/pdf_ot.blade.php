@@ -85,7 +85,7 @@
 								</tr>
 								<tr>
 									<th class="text-right"> Estación : </th>
-									<td class="borde-abajo"> {{ @$data->tickets->servicios->PosibleEstacion }} </td>
+									<td class="borde-abajo"> {{ @$ticket->estacion->nombre }} </td>
 									<th class="text-right"> Técnico: </th>
 									<td class="borde-abajo"> {{ @$data->tickets->tecnico->nombre }} </td>
 									

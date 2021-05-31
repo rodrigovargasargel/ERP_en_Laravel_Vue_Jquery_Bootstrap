@@ -154,8 +154,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-lg-4 hidden" id="tecnico">
-                                    <div class="form-group">
+                                <div class="col-lg-4 hidden" id="tecnico"<div class="form-group">
                                             <label for="">Técnico</label>
                                             <select value="{{old('tecnico_id')}}" name="tecnico_id" id="select_tecnicos" class="form-control" >
                                                 <option value="">Seleccione Técnico</option>

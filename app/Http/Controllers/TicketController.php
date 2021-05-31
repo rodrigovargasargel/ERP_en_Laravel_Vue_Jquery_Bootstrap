@@ -145,7 +145,7 @@ class TicketController extends Controller
         //dd($inputs);
         $mensajes = [
             'origen_id.required'=>'El Origen es obligatorio',
-            'tipo_id.required'=>'El Tipo es obligatorio',
+            'tipo_id.required'=>'El Tipo de visita es obligatorio',
             'area_id.required'=>'El Area es obligatoria',
             'estado_id.required'=>'El Estado es obligatorio',
             'descripcion.required'=>'La Descripción es obligatoria'

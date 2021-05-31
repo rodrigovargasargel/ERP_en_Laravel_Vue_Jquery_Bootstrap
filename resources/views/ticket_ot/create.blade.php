@@ -44,7 +44,7 @@
 			</div>
 			<div class="col-xs-4 col-sm-2 col-md-2">
 				<strong> Estación:</strong>
-				<p> {{ @$ticket->servicios->estaciones->nombre }} </p>
+				<p> {{ @$ticket->estacion->nombre }} </p>
 			</div>
 			<div class="col-xs-4 col-sm-2 col-md-2">
 				<strong> Servicio:</strong>
