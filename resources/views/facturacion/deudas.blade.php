@@ -96,25 +96,25 @@
                                                 <tr>
 
                                                     <td>
-                                                        <small>{{$factura->cliente->nombre}}</small>
+                                                        <small>{{@$factura->cliente->nombre}}</small>
                                                     </td>
                                                     <td>
-                                                        <small>{{$factura->cliente->rut}}-{{$factura->cliente->dv}}</small>
+                                                        <small>{{@$factura->cliente->rut}}-{{@$factura->cliente->dv}}</small>
                                                     </td>
                                                     <td >
-                                                        <small>{{$factura->NumeroDocumento}} </small>
+                                                        <small>{{@$factura->NumeroDocumento}} </small>
                                                     </td>
                                                     <td >
-                                                        <small>{{$factura->cliente->tipoClientes->nombre}} </small>
+                                                        <small>{{@$factura->cliente->tipoClientes->nombre}} </small>
                                                     </td>
                                                     <td >
-                                                        <small>{{$factura->detalle[0]->Concepto}}</small>
+                                                        <small>{{@$factura->detalle[0]->Concepto}}</small>
                                                     </td>
                                                     <td >
-                                                        <small>{{$factura->FechaFacturacion}}</small>
+                                                        <small>{{@$factura->FechaFacturacion}}</small>
                                                     </td>
                                                     <td >
-                                                        <small>{{$factura->FechaVencimiento}}</small>
+                                                        <small>{{@$factura->FechaVencimiento}}</small>
                                                     </td>
                                                     <td align="right">
                                                         <small>{{$total}} </small>
