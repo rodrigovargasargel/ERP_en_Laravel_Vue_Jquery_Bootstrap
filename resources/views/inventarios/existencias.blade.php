@@ -59,7 +59,7 @@
                                                 <small>{{@$compra->producto->codigo_barra}}</small>
                                             </td>
                                             <td>
-                                                <small>{{@$compra->producto->descripcion}} // {{@$compra->producto->tipo_producto->nombre}} {{$compra->producto->marca->nombre}} {{$compra->producto->modelo->nombre}}</small>
+                                                <small>{{@$compra->producto->descripcion}} // {{@$compra->producto->tipo_producto->nombre}} {{@$compra->producto->marca->nombre}} {{@$compra->producto->modelo->nombre}}</small>
                                             </td>
                                             <td>
                                                 <small>{{@$compra->bodega->nombre}}</small>
