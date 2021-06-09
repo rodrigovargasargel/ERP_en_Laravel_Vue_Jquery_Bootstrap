@@ -391,7 +391,7 @@ class existencias_trasladoController extends Controller
 
         }*/
 
-        $bodegas= mantenedor_bodega::query()->get();  //->where('principal','=','2')   05/01/2021 cambia instruccion todos con todos
+        $bodegas= mantenedor_bodega::query()->where('principal','!=','0')->get();  //->where('principal','=','2')   05/01/2021 cambia instruccion todos con todos
 
        // $cliente=Cliente::query()->orderBy('nombre','asc')->get();
         //dd($cliente);
