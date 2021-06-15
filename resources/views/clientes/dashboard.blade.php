@@ -118,7 +118,22 @@
 
         <div class="col-lg-6">
             <div class="ibox float-e-margins">
-
+                <div class="table-responsive">
+                    <table class="table">
+                      <thead>
+                        <th>Forma de Pago</th>
+                        <th> Nro Clientes</th>
+                      </thead>
+                        <tbody>
+                            @foreach($formas_de_pago as $fpago)
+                            <tr>
+                                <td>{{$fpago->nombre}}</td>
+                                <td>{{$fpago->contador}}</td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
 </div>
