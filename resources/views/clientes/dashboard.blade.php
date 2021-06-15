@@ -104,7 +104,7 @@
 
             <div class="col-lg-6">
                 <div class="ibox float-e-margins">
-                    <div class="ibox-title">
+                    <div class="ibox-title " style="background-color: aquamarine">
                         <h5>Distribución según formas de pago (mover mouse sobre el gráfico)</h5>
                     </div>
                     <div class="ibox-content">
@@ -120,9 +120,9 @@
             <div class="ibox float-e-margins">
                 <div class="table-responsive">
                     <table class="table">
-                      <thead>
-                        <th>Forma de Pago</th>
-                        <th> Nro Clientes</th>
+                      <thead class="">
+                        <th bgcolor="aqua">Forma de Pago</th>
+                        <th bgcolor="aqua"> Nro Clientes</th>
                       </thead>
                         <tbody>
                             @foreach($formas_de_pago as $fpago)
