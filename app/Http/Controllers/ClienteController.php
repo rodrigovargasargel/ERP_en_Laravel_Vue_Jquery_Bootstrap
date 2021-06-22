@@ -606,7 +606,7 @@ class ClienteController extends Controller
 
             }
 
-          $formas_de_pago=view_formas_de_pago::all();
+          $formas_de_pago=view_formas_de_pago::query()->orderBy('contador','desc')->get();
            // $promedio_dias_pago=view_promedio_dias_pagos::all();
             $promedio_dias_pago=view_promedio_dias_pagos::all();
       //  dd('activos = '.$activos .  'Corte C: '.$cc. ' Termino: '.$termino . ' TOtal : '.$cont_clientes);
