@@ -104,7 +104,7 @@
 				</div>
 				<hr class="hr-sin-top">
 				@php ($filas_visibles = 7)
-				@for ($i=0; $i < 20; $i++)
+				@for ($i=0; $i < 1000; $i++)
 					<div class="row {{ ($i < $filas_visibles) ? 'show' : 'hidden' }}" id="filita{{ $i }}">
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
