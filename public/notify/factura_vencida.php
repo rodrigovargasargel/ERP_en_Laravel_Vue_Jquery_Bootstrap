@@ -190,7 +190,7 @@ function clean_text($string)
                             $mail->Username = 'factibilidades@teledata.cl';		//Sets SMTP username
                             $mail->Password = '7stplusft';					//Sets SMTP password
                             $mail->setFrom('no-reply@gmail.com', 'no-reply Factibilidades Teledata');
-                            $mail->From = "factibilidades@teledata.cl";					//Sets the From email address for the message
+                            $mail->From = "teledatadte@teledata.cl";					//Sets the From email address for the message
                             $mail->FromName = "Teledata";				//Sets the From name of the message
                             $destinatario = 'rvargas@teledata.cl';
                             $ArrayCopiados = array();
@@ -205,7 +205,7 @@ function clean_text($string)
                             $mail->WordWrap = 50;							//Sets word wrapping on the body of the message to a given number of characters
                             $mail->IsHTML(true);							//Sets message type to HTML
                             //    	$mail->AddAttachment($path);					//Adds an attachment from a path on the filesystem
-                            $mail->Subject = 'Aviso vencimiento DTE';				//Sets the Subject of the message
+                            $mail->Subject = 'Aviso vencimiento DTE (Testing mail)';				//Sets the Subject of the message
                             $mail->Body = $message;							//An HTML or plain text message body
                             $mail->AddAddress($destinatario);               //Adds a "To" address
                             foreach($ArrayCopiados as $copiado){
