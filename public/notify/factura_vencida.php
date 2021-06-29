@@ -111,7 +111,7 @@ function clean_text($string)
                             // 0 = off (producción)
                             // 1 = client messages
                             // 2 = client and server messages
-                            $mail->SMTPDebug  = 1;
+                            $mail->SMTPDebug  = 0;
                             $mail->CharSet = 'UTF-8';
                             $mail->Host = 'smtp.gmail.com';
 
