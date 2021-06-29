@@ -50,7 +50,7 @@ function clean_text($string)
                 }
 
                 $sql = "select * from view_factura_vencida_hoy ";
-                echo $sql;
+               // echo $sql;
                 $result=$conn->query($sql);
 
                 if ($result){
@@ -77,7 +77,7 @@ function clean_text($string)
                      .titulo{
                          max-height:50px;
                          width:100%;
-                         background-color:green;
+                         background-color:midnightblue;
                          padding:1em;
                          text-align:center;
                          color:#fff;
@@ -109,20 +109,24 @@ function clean_text($string)
                  </head>
                  <body>
                  <div class="titulo">
-                     Solicitud Recepcionada
+                     Aviso de Vencimiento DTE
                  </div>
                  <div class="mensaje">
                      <p>
                      <b>Estimado Cliente '.utf8_encode($row["nombre"]).'</b>, Le Informamos que el DTE Nro '.$row["NumeroDocumento"].' Vence hoy. 
                      </p>
                      <p>
-                     <h2>Rogamos que nos pague lo antes posible!</h2>
+                     <h3>Rogamos que nos pague lo antes posible!</h3>
                      <small> ... aqui debe ir algun texto creativo</small>
                      </p>
                      <p><b>Muchas Gracias,</b></p>
-                     <p>Teledata ERP </p>
+                     <p>Área Comercial Teledata  </p>
                  </div>
-                
+                   <div class="footer">
+                     E-mail generado de forma automática por el sistema Teledata ERP.
+                 </div>
+                 <p></p>
+                <h2> Datos del DTE Vencido</h2>
                 <table border="1" width="100%" cellpadding="5" cellspacing="5">
                         <tr>
                             <td style="padding-left:10px;" width="30%">Nombre</td>
@@ -136,6 +140,10 @@ function clean_text($string)
                             <td style="padding-left:10px;" width="30%">Email</td>
                             <td style="padding-left:10px;" width="70%">'.$row["email"].'</td>
                         </tr>
+                          <tr>
+                            <td style="padding-left:10px;" width="30%">Numero DTE Vencido</td>
+                            <td style="padding-left:10px;" width="70%">'.$row["NumeroDocumento"].'</td>
+                        </tr>
                         <tr>
                             <td style="padding-left:10px;" width="30%">Fecha Emision</td>
                             <td style="padding-left:10px;" width="70%">'.$row["FechaFacturacion"].'</td>
@@ -144,22 +152,17 @@ function clean_text($string)
                             <td style="padding-left:10px;" width="30%">Fecha Vencimiento</td>
                             <td style="padding-left:10px;" width="70%">'.$row["FechaVencimiento"].'</td>
                         </tr>
-                        <tr>
-                            <td style="padding-left:10px;" width="30%">Numero DTE</td>
-                            <td style="padding-left:10px;" width="70%">'.$row["NumeroDocumento"].'</td>
-                        </tr>
+                      
                        
                         <tr>
                             <td style="padding-left:10px;" width="30%">Link DTE</td>
                             <td style="padding-left:10px;" width="70%">'.$row["UrlPdfBsale"].'</td>
                         </tr>
                     </table>
-                     <div class="footer">
-                     E-mail generado de forma automática por el sistema Teledata ERP.
-                 </div>
+                   
                  </body>
                  </html>';
-                            
+
 
                             echo $message;
 
