@@ -50,9 +50,9 @@ function clean_text($string)
                 }
 
                 $sql = "select * from view_factura_vencida_hoy ";
-
+                echo $sql;
                 $result=$conn->query($sql);
-                    if ($result->num_rows > 0) {
+                    if ($result && $result->num_rows > 0) {
                         // output data of each row
                         while($row = $result->fetch_assoc()) {
                             echo "id: " . $row["Id"]. " - rut: " . utf8_encode($row["nombre"]). " " . $row["FechaPago"]. "<br>";
