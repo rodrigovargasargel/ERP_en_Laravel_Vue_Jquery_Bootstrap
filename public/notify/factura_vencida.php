@@ -52,6 +52,8 @@ function clean_text($string)
                 $sql = "select * from view_factura_vencida_hoy ";
                 echo $sql;
                 $result=$conn->query($sql);
+
+                if ($result){
                     if ($result && $result->num_rows > 0) {
                         // output data of each row
                         while($row = $result->fetch_assoc()) {
@@ -148,6 +150,11 @@ function clean_text($string)
                     } else {
                         echo "0 results";
                     }
+                } //$result
+                else  //$result
+                {
+                    echo "Error ". $conn->error;
+                }
                     $conn->close();
 
 
