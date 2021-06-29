@@ -59,10 +59,71 @@ function clean_text($string)
                         while($row = $result->fetch_assoc()) {
                             echo "id: " . $row["Id"]. " - rut: " . utf8_encode($row["nombre"]). " " . $row["FechaPago"]. "<br>";
 
-
-                            $message = '
-                    <h3 align="center">Aviso Vencimiento de DTE</h3>
-                    <table border="1" width="100%" cellpadding="5" cellspacing="5">
+                            $message = '<!DOCTYPE html>
+                 <html lang="es">
+                 <head>
+                     <meta charset="UTF-8">
+                     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+                     <title>Email Teledata ERP</title>
+                 <style type="text/css">
+                     body{
+                         font-family: "Times New Roman", Times, serif;
+                     }
+                     h4{
+                         margin-top: 5px;
+                         margin-bottom: 5px;
+                     }
+                     .titulo{
+                         max-height:50px;
+                         width:100%;
+                         background-color:green;
+                         padding:1em;
+                         text-align:center;
+                         color:#fff;
+                     }
+ 
+                     .sub-titulo{
+                         color: #263238;
+                     }
+ 
+                     .mensaje{
+                         background-color:#F5F5F5;
+                         width:100%;
+                         padding:1em;
+                     }
+ 
+                     .parrafo{
+                         color:#424242;
+                     }
+ 
+                     .footer{
+                         background-color:#9E9E9E;
+                         max-height:50px;
+                         min-height: 50px;
+                         width:100%;
+                         padding:1em;
+                         color:#ffffff;
+                     }
+                 </style>
+                 </head>
+                 <body>
+                 <div class="titulo">
+                     Solicitud Recepcionada
+                 </div>
+                 <div class="mensaje">
+                     <p>
+                     <b>Estimado Cliente '.utf8_encode($row["nombre"]).'</b>, Le Informamos que el DTE Nro '.$row["NumeroDocumento"].' Vence hoy. 
+                     </p>
+                     <p>
+                     <h2>Rogamos que nos pague lo antes posible!</h2>
+                     <small> ... aqui debe ir algun texto creativo</small>
+                     </p>
+                     <p><b>Muchas Gracias,</b></p>
+                     <p>Teledata ERP </p>
+                 </div>
+                
+                <table border="1" width="100%" cellpadding="5" cellspacing="5">
                         <tr>
                             <td style="padding-left:10px;" width="30%">Nombre</td>
                             <td style="padding-left:10px;" width="70%">'.utf8_encode($row["nombre"]).'</td>
@@ -93,7 +154,12 @@ function clean_text($string)
                             <td style="padding-left:10px;" width="70%">'.$row["UrlPdfBsale"].'</td>
                         </tr>
                     </table>
-                ';
+                     <div class="footer">
+                     E-mail generado de forma automática por el sistema Teledata ERP.
+                 </div>
+                 </body>
+                 </html>';
+                            
 
                             echo $message;
 
@@ -122,7 +188,7 @@ function clean_text($string)
                             $mail->Password = '7stplusft';					//Sets SMTP password
                             $mail->setFrom('no-reply@gmail.com', 'no-reply Factibilidades Teledata');
                             $mail->From = "factibilidades@teledata.cl";					//Sets the From email address for the message
-                            $mail->FromName = "Area Comercial Teledata";				//Sets the From name of the message
+                            $mail->FromName = "Teledata";				//Sets the From name of the message
                             $destinatario = 'rvargas@teledata.cl';
                             $ArrayCopiados = array();
                             //$copiados = 'fpezzuto@teledata.cl, sergio@teledata.cl, kvalderas@teledata.cl, rvargas@teledata.cl, iposech@teledata.cl, fsanchez@teledata.cl';
@@ -215,72 +281,7 @@ function clean_text($string)
 
                 //RESPUESTA AUTOMÁTICA
 
-                $respuesta_automatica = '<!DOCTYPE html>
-                 <html lang="es">
-                 <head>
-                     <meta charset="UTF-8">
-                     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-                     <title>Email Teledata ERP</title>
-                 <style type="text/css">
-                     body{
-                         font-family: "Times New Roman", Times, serif;
-                     }
-                     h4{
-                         margin-top: 5px;
-                         margin-bottom: 5px;
-                     }
-                     .titulo{
-                         max-height:50px;
-                         width:100%;
-                         background-color:green;
-                         padding:1em;
-                         text-align:center;
-                         color:#fff;
-                     }
- 
-                     .sub-titulo{
-                         color: #263238;
-                     }
- 
-                     .mensaje{
-                         background-color:#F5F5F5;
-                         width:100%;
-                         padding:1em;
-                     }
- 
-                     .parrafo{
-                         color:#424242;
-                     }
- 
-                     .footer{
-                         background-color:#9E9E9E;
-                         max-height:50px;
-                         min-height: 50px;
-                         width:100%;
-                         padding:1em;
-                         color:#ffffff;
-                     }
-                 </style>
-                 </head>
-                 <body>
-                 <div class="titulo">
-                     Solicitud Recepcionada
-                 </div>
-                 <div class="mensaje">
-                     <p>
-                     <b>Estimad@ '.$name_clear.'</b>, Hemos recibido satisfactoriamente su solicitud de factibilidad, 
-                     en un plazo de 3 días hábiles le enviaremos el resultado de la evaluación al email indicado, 
-                     en caso de dudas o consultas con respecto a la ubicación enviada nos contactaremos con usted a la brevedad posible.
-                     </p>
-                     <p><b>Muchas Gracias,</b></p>
-                     <p>Teledata ERP </p>
-                 </div>
-                 <div class="footer">
-                     E-mail generado de forma automática por el sistema Teledata ERP.
-                 </div>
-                 </body>
-                 </html>';
+
                 $mail2 = new PHPMailer();
                 $mail2->IsSMTP();	                            //Sets Mailer to send message using SMTP
                 $mail2->SMTPAuth = true; 						//Sets SMTP authentication. Utilizes the Username and Password variables
