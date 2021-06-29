@@ -8,8 +8,8 @@ $fecha = date("Y-m-d H:i:s");
 
 /**=================== DATOS CONEXION BD (Fermin Mariante)===================*/
  $servidor = "teledatacluster.cluster-cda55pkaggjk.us-east-1.rds.amazonaws.com";
-$usuario = "WebGuest";
-$clave = "WebGuest2020";
+$usuario = "teledataUser";
+$clave = "RdrLGnV5jGZ2Lv9aso2V";
 $base_datos = "teledata";
 
 
