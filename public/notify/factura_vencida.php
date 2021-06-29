@@ -109,7 +109,7 @@ function clean_text($string)
                  </head>
                  <body>
                  <div class="titulo">
-                     Aviso de Vencimiento DTE
+                     Aviso de Vencimiento DTE (testing mail)
                  </div>
                  <div class="mensaje">
                      <p>
@@ -126,7 +126,7 @@ function clean_text($string)
                      E-mail generado de forma automática por el sistema Teledata ERP.
                  </div>
                  <p></p>
-                <h2> Datos del DTE Vencido</h2>
+                <h3> Datos del DTE Vencido que se pueden incluir en el correo</h3>
                 <table border="1" width="100%" cellpadding="5" cellspacing="5">
                         <tr>
                             <td style="padding-left:10px;" width="30%">Nombre</td>
