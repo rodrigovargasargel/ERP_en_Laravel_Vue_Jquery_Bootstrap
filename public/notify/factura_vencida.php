@@ -122,9 +122,7 @@ function clean_text($string)
                      <p><b>Muchas Gracias,</b></p>
                      <p>Área Comercial Teledata  </p>
                  </div>
-                   <div class="footer">
-                     E-mail generado de forma automática por el sistema Teledata ERP.
-                 </div>
+                  
                  <p></p>
                 <h3> Datos del DTE Vencido que se pueden incluir en el correo</h3>
                 <table border="1" width="100%" cellpadding="5" cellspacing="5">
@@ -159,7 +157,9 @@ function clean_text($string)
                             <td style="padding-left:10px;" width="70%">'.$row["UrlPdfBsale"].'</td>
                         </tr>
                     </table>
-                   
+                    <div class="footer">
+                     E-mail generado de forma automática por el sistema Teledata ERP.
+                 </div>
                  </body>
                  </html>';
 
@@ -194,8 +194,8 @@ function clean_text($string)
                             $mail->FromName = "Teledata";				//Sets the From name of the message
                             $destinatario = 'rvargas@teledata.cl';
                             $ArrayCopiados = array();
-                             //$copiados = 'fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl, fsanchez@teledata.cl';
-                              $copiados = 'varas.argel@gmail.com, rodrigo.vargas.ipla@gmail.com';
+                             $copiados = 'fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl, fsanchez@teledata.cl';
+                             // $copiados = 'varas.argel@gmail.com, rodrigo.vargas.ipla@gmail.com';
                             $ArrayCopiados = explode(", ", $copiados);
 
                             //Para enviar un correo formateado en HTML lo cargamos con la siguiente función. Si no, puedes meterle directamente una cadena de texto.
