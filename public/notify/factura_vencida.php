@@ -113,18 +113,25 @@ function clean_text($string)
                  </div>
                  <div class="mensaje">
                      <p>
-                     <b>Estimado Cliente '.utf8_encode($row["nombre"]).'</b>, Le Informamos que el DTE Nro '.$row["NumeroDocumento"].' Vence hoy. 
+                     <b>Estimado Cliente '.utf8_encode($row["nombre"]).': </b>
+                     <b>Le recordamos que el DTE Nro <a href="'.$row["UrlPdfBsale"].'" target="_blank">   '.$row["NumeroDocumento"].' </a> Por un monto de $ '.number_format( $row["monto"],0,',','.').'  Vence hoy. 
                      </p>
                      <p>
-                     <h3>Rogamos que nos pague lo antes posible!</h3>
-                     <small> ... aqui debe ir algun texto creativo</small>
+                     <b>
+                      favor regularizar el pago para evitar la suspensión de sus servicios
+                    </b>
+                     <b>
+                     Si al momento de recibir este mail ya pago esta cuenta, le pedimos no considerarlo.
+                    </b>
+                        Ante cualquier duda o consulta nos puede escribir al siguiente correo: pagos@teledata.cl o contactarnos a los teléfonos: +65 2566600, Opción 1. 
+                    </b>
                      </p>
                      <p><b>Muchas Gracias,</b></p>
                      <p>Área Comercial Teledata  </p>
                  </div>
                   
                  <p></p>
-                <h3> Datos del DTE Vencido que se pueden incluir en el correo</h3>
+                <!--<h3> Datos del DTE Vencido que se pueden incluir en el correo</h3>
                 <table border="1" width="100%" cellpadding="5" cellspacing="5">
                         <tr>
                             <td style="padding-left:10px;" width="30%">Nombre</td>
@@ -156,9 +163,9 @@ function clean_text($string)
                             <td style="padding-left:10px;" width="30%">Link DTE</td>
                             <td style="padding-left:10px;" width="70%">'.$row["UrlPdfBsale"].'</td>
                         </tr>
-                    </table>
+                    </table>-->
                     <div class="footer">
-                     E-mail generado de forma automática por el sistema Teledata ERP.
+                     E-mail generado de forma automática por el sistema Teledata ERP, por favor no responda a este mensaje.
                  </div>
                  </body>
                  </html>';
