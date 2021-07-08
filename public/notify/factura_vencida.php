@@ -113,8 +113,10 @@ function clean_text($string)
                  </div>
                  <div class="mensaje">
                      <br>
+                     <p>
                      <br>Estimado Cliente '.utf8_encode($row["nombre"]).': </br>
-                     <br>Le recordamos que el DTE Nro <a href="'.$row["UrlPdfBsale"].'" target="_blank">   '.$row["NumeroDocumento"].' </a>, Por un monto de $ '.number_format( $row["monto"],0,',','.').'  Vence hoy.</br> 
+                     </p>
+                     <br>Le recordamos que el DTE Nro <a href="'.$row["UrlPdfBsale"].'" target="_blank">   '.$row["NumeroDocumento"].' </a>, Por un monto de $ <a href="'.$row["UrlPdfBsale"].'" target="_blank"> '.number_format( $row["monto"],0,',','.').' </a>  Vence hoy.</br> 
                      </p>
                      <p>
                      <br>
@@ -201,8 +203,8 @@ function clean_text($string)
                             $mail->FromName = "Teledata";				//Sets the From name of the message
                             $destinatario = 'rvargas@teledata.cl';
                             $ArrayCopiados = array();
-                            // $copiados = 'fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl, fsanchez@teledata.cl';
-                              $copiados = 'varas.argel@gmail.com, rodrigo.vargas.ipla@gmail.com';
+                             $copiados = 'fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl, fsanchez@teledata.cl';
+                            //  $copiados = 'varas.argel@gmail.com, rodrigo.vargas.ipla@gmail.com';
                             $ArrayCopiados = explode(", ", $copiados);
 
                             //Para enviar un correo formateado en HTML lo cargamos con la siguiente función. Si no, puedes meterle directamente una cadena de texto.
@@ -212,7 +214,7 @@ function clean_text($string)
                             $mail->WordWrap = 50;							//Sets word wrapping on the body of the message to a given number of characters
                             $mail->IsHTML(true);							//Sets message type to HTML
                             //    	$mail->AddAttachment($path);					//Adds an attachment from a path on the filesystem
-                            $mail->Subject = 'Aviso vencimiento DTE (Testing mail)';				//Sets the Subject of the message
+                            $mail->Subject = 'Aviso vencimiento DTE';				//Sets the Subject of the message
                             $mail->Body = $message;							//An HTML or plain text message body
                             $mail->AddAddress($destinatario);               //Adds a "To" address
                             foreach($ArrayCopiados as $copiado){
