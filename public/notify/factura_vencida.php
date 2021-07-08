@@ -112,17 +112,17 @@ function clean_text($string)
                      Aviso de Vencimiento DTE (testing mail)
                  </div>
                  <div class="mensaje">
-                     <p>
-                     <b>Estimado Cliente '.utf8_encode($row["nombre"]).': </b>
-                     <b>Le recordamos que el DTE Nro <a href="'.$row["UrlPdfBsale"].'" target="_blank">   '.$row["NumeroDocumento"].' </a> Por un monto de $ '.number_format( $row["monto"],0,',','.').'  Vence hoy. 
+                     <br>
+                     <br>Estimado Cliente '.utf8_encode($row["nombre"]).': </br>
+                     <br>Le recordamos que el DTE Nro <a href="'.$row["UrlPdfBsale"].'" target="_blank">   '.$row["NumeroDocumento"].' </a>, Por un monto de $ '.number_format( $row["monto"],0,',','.').'  Vence hoy.</br> 
                      </p>
                      <p>
-                     <b>
-                      favor regularizar el pago para evitar la suspensión de sus servicios
-                    </b>
-                     <b>
-                     Si al momento de recibir este mail ya pago esta cuenta, le pedimos no considerarlo.
-                    </b>
+                     <br>
+                      Favor regularizar el pago para evitar la suspensión de sus servicios
+                    </br>
+                     <br>
+                     Si al momento de recibir este mail usted ya pagó esta cuenta, le pedimos no considerarlo.
+                    </br>
                         Ante cualquier duda o consulta nos puede escribir al siguiente correo: pagos@teledata.cl o contactarnos a los teléfonos: +65 2566600, Opción 1. 
                     </b>
                      </p>
