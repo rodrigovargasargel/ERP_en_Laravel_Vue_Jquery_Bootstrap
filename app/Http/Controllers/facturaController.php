@@ -1600,6 +1600,8 @@ class facturaController extends Controller
     //*******  ******************REPORTES DASHBOARDS ****************************************
     //------------------------------------------------------------------------------------------------
 
+    // ############  libro de ventas ###################################################
+
     public function rpt_dte(){
        //$clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         // $facturas=factura::query()->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('facturas_pagos.Monto','!=',null)->orderBy('Id','Desc')->get();

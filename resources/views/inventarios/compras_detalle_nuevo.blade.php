@@ -175,25 +175,25 @@
                                                                                 <tr>
 
                                                                                     <td>
-                                                                                        <small> {{$producto->id}}</small>
+                                                                                        <small> {{@$producto->id}}</small>
                                                                                     </td>
                                                                                     <td>
-                                                                                        <small>{{$producto->codigo_barra}} </small>
+                                                                                        <small>{{@$producto->codigo_barra}} </small>
                                                                                     </td>
                                                                                     <td>
-                                                                                        <small> {{$producto->tipo_producto->nombre}} </small>
+                                                                                        <small> {{@$producto->tipo_producto->nombre}} </small>
                                                                                     </td>
                                                                                     <td>
-                                                                                        <small>{{$producto->marca->nombre}} </small>
+                                                                                        <small>{{@$producto->marca->nombre}} </small>
                                                                                     </td>
                                                                                     <td>
-                                                                                        <small>{{$producto->modelo->nombre}} </small>
+                                                                                        <small>{{@$producto->modelo->nombre}} </small>
                                                                                     </td>
                                                                                     <td>
-                                                                                        <small>{{$producto->descripcion}} </small>
+                                                                                        <small>{{@$producto->descripcion}} </small>
                                                                                     </td>
                                                                                     <td>
-                                                                                        <small> {{$producto->unico}} </small>
+                                                                                        <small> {{@$producto->unico}} </small>
                                                                                     </td>
 
                                                                                     </small>
@@ -270,7 +270,7 @@
                                                                    @endif
 
                                                                <td>{{$detalle->producto->codigo_barra}}</td>
-                                                               <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}}</small></td>
+                                                               <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}} </small></td>
 
                                                                <td>{{number_format($detalle->precio_neto,0,',','.')}}</td>
                                                                <td>{{number_format($detalle->total_neto,0,',','.')}}</td>
