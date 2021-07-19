@@ -61,7 +61,7 @@
 
                             <form name="frmComprad" id="frmComprad" method="post" >
                             {{csrf_field()}}
-                                <input type="hidden" name="compra_id" id="compra_id" value="{{$compra->id}}">
+                                <input type="hidden" name="compra_id" id="compra_id" value="{{@$compra->id}}">
                                 <div class="col-lg-12">
                                     <div class="col-lg-3">
                                         <div class="form-group">
@@ -311,7 +311,7 @@
                     </div>
                     <div class="ibox-footer">
                             <span class="pull-right">
-                             <a class="btn btn-primary" href="#" id="rv_finalzar" data-value="{{$compra->id}}"><i class="fa fa-check"></i> Finalizar</a>
+                             <a class="btn btn-primary" href="#" id="rv_finalzar" data-value="{{@$compra->id}}"><i class="fa fa-check"></i> Finalizar</a>
                             </span>
                         <div> <h3> <i class="fa fa-money"></i> Total Neto:  <span id="total_sumatoria" data-value="{{$total_detalle}}" class="badge badge-info"> $ <?php echo number_format($total_detalle,0,',','.'); ?></span> </h3>  </div>
                     </div>
