@@ -27,14 +27,14 @@
                         <h5><i class="fa fa-shopping-cart"> </i>  Agregar Detalle a la  Compra </h5><br>
                         <div class="row">
                             <div class="col-lg-4">
-                                <small>Proveedor:  {{$compra->proveedor->nombre}} </small><br>
-                                <small>Nro Doc :  {{$compra->numero_documento}} </small><br>
+                                <small>Proveedor:  {{@$compra->proveedor->nombre}} </small><br>
+                                <small>Nro Doc :  {{@$compra->numero_documento}} </small><br>
                                 <small class="" >Monto Neto :   <span class="badge badge-info">$ {{number_format($compra->total_documento,0,',','.')}}</span> </small><br>
-                                <input type="hidden" name="total_factura" id="total_factura" value=" {{$compra->total_documento}}">
+                                <input type="hidden" name="total_factura" id="total_factura" value=" {{@$compra->total_documento}}">
                             </div>
                             <div class="col-lg-4">
-                                <small>Bodega Destino:  {{$compra->bodega->nombre}} </small><br>
-                                <small>Fecha Compra :  {{$compra->fecha_emision}} </small><br>
+                                <small>Bodega Destino:  {{@$compra->bodega->nombre}} </small><br>
+                                <small>Fecha Compra :  {{@$compra->fecha_emision}} </small><br>
                             </div>
                         </div>
                     </div>
