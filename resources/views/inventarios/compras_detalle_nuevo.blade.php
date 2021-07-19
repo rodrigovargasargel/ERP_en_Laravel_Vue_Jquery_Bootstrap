@@ -512,7 +512,7 @@
                             success: function (data) {
 
                                 $("#tabla_detalle").append("<tr><td>" + data.coleccion.cantidad + "</td><td>" + data.coleccion.producto.codigo_barra + "</td><td><small>" + data.coleccion.producto.tipo_producto.nombre + " " + data.coleccion.producto.marca.nombre + " </small></td>" +
-                                    "<td>" + formatcurrency(data.coleccion.precio_neto) + "</td><td>" + formatcurrency(data.coleccion.total_neto) + "<td> <a class='del' name=" + data.coleccion.total_neto + " id=" + data.coleccion.id + " href='#' onclick='delete_item(this)' ><i class='text-danger fa fa-trash' title='Eliminar Registro'></i></a> </td></td></tr>")
+                                    "<td>" + data.coleccion.precio_neto+ "</td><td>" + data.coleccion.total_neto + "<td> <a class='del' name=" + data.coleccion.total_neto + " id=" + data.coleccion.id + " href='#' onclick='delete_item(this)' ><i class='text-danger fa fa-trash' title='Eliminar Registro'></i></a> </td></td></tr>")
 
                                 var suma = parseInt($('#total_sumatoria').attr('data-value')) + parseInt(data.coleccion.total_neto);
                                 $('#total_sumatoria').attr('data-value', suma);
