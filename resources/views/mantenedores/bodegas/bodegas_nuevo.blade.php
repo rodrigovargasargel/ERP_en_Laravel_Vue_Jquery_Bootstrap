@@ -22,7 +22,7 @@
     </div>
     <div class="wrapper wrapper-content animated fadeInRight">
         <div class="row">
-            <div class="col-lg-7">
+            <div class="col-lg-6">
                 <div class="ibox float-e-margins">
 
                             <div class="ibox-title">
@@ -45,7 +45,7 @@
 
                         <div class="ibox-content">
                             <div class="row">
-                               <div class="col-lg-7">
+                               <div class="col-lg-12">
 
                                     <form name="frmBodega" method="post" action="{{ url('mantenedores/bodegas_guardar') }}">
                                         {{csrf_field()}}

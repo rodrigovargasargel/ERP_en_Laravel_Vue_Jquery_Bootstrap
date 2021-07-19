@@ -175,25 +175,25 @@
                                                                                 <tr>
 
                                                                                     <td>
-                                                                                        <small> {{$producto->id}}</small>
+                                                                                        <small> {{@$producto->id}}</small>
                                                                                     </td>
                                                                                     <td>
-                                                                                        <small>{{$producto->codigo_barra}} </small>
+                                                                                        <small>{{@$producto->codigo_barra}} </small>
                                                                                     </td>
                                                                                     <td>
-                                                                                        <small> {{$producto->tipo_producto->nombre}} </small>
+                                                                                        <small> {{@$producto->tipo_producto->nombre}} </small>
                                                                                     </td>
                                                                                     <td>
-                                                                                        <small>{{$producto->marca->nombre}} </small>
+                                                                                        <small>{{@$producto->marca->nombre}} </small>
                                                                                     </td>
                                                                                     <td>
-                                                                                        <small>{{$producto->modelo->nombre}} </small>
+                                                                                        <small>{{@$producto->modelo->nombre}} </small>
                                                                                     </td>
                                                                                     <td>
-                                                                                        <small>{{$producto->descripcion}} </small>
+                                                                                        <small>{{@$producto->descripcion}} </small>
                                                                                     </td>
                                                                                     <td>
-                                                                                        <small> {{$producto->unico}} </small>
+                                                                                        <small> {{@$producto->unico}} </small>
                                                                                     </td>
 
                                                                                     </small>
@@ -270,7 +270,7 @@
                                                                    @endif
 
                                                                <td>{{$detalle->producto->codigo_barra}}</td>
-                                                               <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}} {{$detalle->producto->modelo->nombre}}</small></td>
+                                                               <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}}</small></td>
 
                                                                <td>{{number_format($detalle->precio_neto,0,',','.')}}</td>
                                                                <td>{{number_format($detalle->total_neto,0,',','.')}}</td>
@@ -411,7 +411,7 @@
 
                 if (response.nomatch === undefined){
                     //console.log(response.nomatch);
-                    $('#codigo_error').html('<div class="text text-info">'+response.coleccion.tipo_producto.nombre+' '+response.coleccion.marca.nombre+' '+response.coleccion.modelo.nombre+'</div>');
+                    $('#codigo_error').html('<div class="text text-info">'+response.coleccion.tipo_producto.nombre+' '+response.coleccion.marca.nombre+'</div>');
                     $('#producto_id').val(response.coleccion.id)
                     $('#producto_unico').val(response.coleccion.unico)
                     $('#btn_agregar').attr("disabled", false)
@@ -511,7 +511,7 @@
                             //dataType: 'json',
                             success: function (data) {
 
-                                $("#tabla_detalle").append("<tr><td>" + data.coleccion.cantidad + "</td><td>" + data.coleccion.producto.codigo_barra + "</td><td><small>" + data.coleccion.producto.tipo_producto.nombre + " " + data.coleccion.producto.marca.nombre + " " + data.coleccion.producto.modelo.nombre + "</small></td>" +
+                                $("#tabla_detalle").append("<tr><td>" + data.coleccion.cantidad + "</td><td>" + data.coleccion.producto.codigo_barra + "</td><td><small>" + data.coleccion.producto.tipo_producto.nombre + " " + data.coleccion.producto.marca.nombre + " </small></td>" +
                                     "<td>" + formatcurrency(data.coleccion.precio_neto) + "</td><td>" + formatcurrency(data.coleccion.total_neto) + "<td> <a class='del' name=" + data.coleccion.total_neto + " id=" + data.coleccion.id + " href='#' onclick='delete_item(this)' ><i class='text-danger fa fa-trash' title='Eliminar Registro'></i></a> </td></td></tr>")
 
                                 var suma = parseInt($('#total_sumatoria').attr('data-value')) + parseInt(data.coleccion.total_neto);
