@@ -1598,7 +1598,7 @@ class facturaController extends Controller
     }
 
     //*******  ******************REPORTES DASHBOARDS ****************************************
-    //------------------------------------------------------------------------------------------------
+    //-----------------------------Libro de ventas -------------------------------------------------------------------
 
     public function rpt_dte(){
        //$clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
@@ -1624,13 +1624,15 @@ class facturaController extends Controller
             ->endOfDay()          // 2018-09-29 23:59:59.000000
             ->toDateTimeString(); //
           // dd($fecha_fin);
-            $facturas=factura::query()->with('detalle')->with('cliente')->with('devoluciones')->with("clasificacion")
+            $facturas=factura::query()->with('detalle')->with('cliente')->with("clasificacion")
                 ->where('EstatusFacturacion','!=',0)
                 ->whereBetween('FechaFacturacion', [$from, $to])
                 ->orderBy('Id','Desc')->get();
-
+            $nc=devoluciones::query()->with('factura')
+                ->whereBetween('FechaDevolucion', [$from, $to])
+                ->orderBy('Id','Desc')->get();
        //  dd('hola'. $from .' '. $to.' ' .$facturas);
-        return view('facturacion.rpt_dte',['facturas'=>$facturas]);
+        return view('facturacion.rpt_dte',['facturas'=>$facturas, 'nc'=> $nc]);
     }
 
 

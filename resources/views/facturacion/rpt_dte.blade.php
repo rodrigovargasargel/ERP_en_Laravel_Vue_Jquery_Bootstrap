@@ -67,6 +67,7 @@
 
 
                         <div class="ibox-content table-responsive">
+
                             @if($facturas != "Seleccione un Rango de fechas")
                                 <div class="row">
                                     <div class="table-responsive">
@@ -89,6 +90,25 @@
                                              ?>
                                             </thead>
                                             <tbody>
+                                            @foreach($nc as $notas)
+                                                <tr>
+                                                    <td class="text-danger">{{@$notas->factura->cliente->nombre}}</td>
+                                                    <td class="text-danger">{{@$notas->factura->cliente->rut}}</td>
+                                                    <td class="text-danger">{{@$notas->factura->clasificacion->nombre}}</td>
+                                                    <td class="text-danger"><strong>NC</strong></td>
+                                                    <td class="text-danger">{{@$notas->NumeroDocumento}}</td>
+                                                    <td class="text-danger">{{@$notas->FechaDevolucion}}</td>
+                                                    <td class="text-danger"></td>
+                                                    <td class="text-danger"></td>
+                                                    <td class="text-danger">{{@$notas->DevolucionAmount*-1}}</td>
+                                                     <?php
+                                                     $total_neto=$total_neto-($notas->DevolucionAmount/1.19);
+                                                     $total_iva=$total_iva-($notas->DevolucionAmount - (round($notas->DevolucionAmount/1.19 )));
+                                                     $total_total=$total_total-$notas->DevolucionAmount;
+                                                     ?>
+                                                </tr>
+
+                                            @endforeach
                                                 @foreach($facturas as $factura)
                                                     <tr>
                                                         <td>{{@$factura->cliente->nombre}}</td>
@@ -103,10 +123,12 @@
 
 
                                                     </tr>
-                                                            @if($factura->EstatusFacturacion==2)
+                                                        <!--
+
+                                                        @if($factura->EstatusFacturacion==2)
                                                                @if(@$factura->devoluciones->DevolucionAnulada==0)
                                                                    <tr>
-                                                                    <td class="text-danger">{{@$factura->cliente->nombre}}</td>
+                                                                    <td class="text-danger">{{--@$factura->cliente->nombre}}</td>
                                                                     <td class="text-danger">{{@$factura->Rut}}</td>
                                                                        <td></td>
                                                                        <td class="text-danger">Nota de Crédito</td>
@@ -115,15 +137,16 @@
                                                                     <td class="text-danger">{{@$factura->create_at}}</td>
                                                                     <td class="text-danger">{{round((round(@$factura->devoluciones->DevolucionAmount, 0, PHP_ROUND_HALF_UP)/1.19)) * -1}}</td>
                                                                        <td class="text-danger">{{(round(@$factura->devoluciones->DevolucionAmount) - round(@$factura->devoluciones->DevolucionAmount/1.19 ))*-1 }}</td>
-                                                                    <td class="text-danger">{{round( @$factura->devoluciones->DevolucionAmount, 0, PHP_ROUND_HALF_UP) * -1}}</td>
+                                                                    <td class="text-danger">{{round( @$factura->devoluciones->DevolucionAmount, 0, PHP_ROUND_HALF_UP) * -1--}}</td>
                                                                    </tr>
                                                                    <?php
-                                                                   $total_neto=$total_neto-($factura->devoluciones->DevolucionAmount/1.19);
-                                                                   $total_iva=$total_iva-($factura->devoluciones->DevolucionAmount - (round($factura->devoluciones->DevolucionAmount/1.19 )));
-                                                                   $total_total=$total_total-$factura->devoluciones->DevolucionAmount;
+                                                                 //  $total_neto=$total_neto-($factura->devoluciones->DevolucionAmount/1.19);
+                                                                 //  $total_iva=$total_iva-($factura->devoluciones->DevolucionAmount - (round($factura->devoluciones->DevolucionAmount/1.19 )));
+                                                                 //  $total_total=$total_total-$factura->devoluciones->DevolucionAmount;
                                                                    ?>
                                                                 @endif
                                                              @endif
+                                                         -->
                                                         <?php
                                                             $total_neto=$total_neto+$factura->detalle->sum('Valor');
                                                             $total_iva=$total_iva+($factura->detalle->sum('Valor')*0.19);
