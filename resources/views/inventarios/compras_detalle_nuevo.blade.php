@@ -27,14 +27,14 @@
                         <h5><i class="fa fa-shopping-cart"> </i>  Agregar Detalle a la  Compra </h5><br>
                         <div class="row">
                             <div class="col-lg-4">
-                                <small>Proveedor:  {{$compra->proveedor->nombre}} </small><br>
-                                <small>Nro Doc :  {{$compra->numero_documento}} </small><br>
-                                <small class="" >Monto Neto :   <span class="badge badge-info">$ {{number_format($compra->total_documento,0,',','.')}}</span> </small><br>
-                                <input type="hidden" name="total_factura" id="total_factura" value=" {{$compra->total_documento}}">
+                                <small>Proveedor:  {{@$compra->proveedor->nombre}} </small><br>
+                                <small>Nro Doc :  {{@$compra->numero_documento}} </small><br>
+                                <small class="" >Monto Neto :   <span class="badge badge-info">$ {{number_format(@$compra->total_documento,0,',','.')}}</span> </small><br>
+                                <input type="hidden" name="total_factura" id="total_factura" value=" {{@$compra->total_documento}}">
                             </div>
                             <div class="col-lg-4">
-                                <small>Bodega Destino:  {{$compra->bodega->nombre}} </small><br>
-                                <small>Fecha Compra :  {{$compra->fecha_emision}} </small><br>
+                                <small>Bodega Destino:  {{@$compra->bodega->nombre}} </small><br>
+                                <small>Fecha Compra :  {{@$compra->fecha_emision}} </small><br>
                             </div>
                         </div>
                     </div>
@@ -61,7 +61,7 @@
 
                             <form name="frmComprad" id="frmComprad" method="post" >
                             {{csrf_field()}}
-                                <input type="hidden" name="compra_id" id="compra_id" value="{{$compra->id}}">
+                                <input type="hidden" name="compra_id" id="compra_id" value="{{@$compra->id}}">
                                 <div class="col-lg-12">
                                     <div class="col-lg-3">
                                         <div class="form-group">
@@ -270,7 +270,11 @@
                                                                    @endif
 
                                                                <td>{{$detalle->producto->codigo_barra}}</td>
+<<<<<<< HEAD
                                                                <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}} </small></td>
+=======
+                                                               <td> <small>{{$detalle->producto->tipo_producto->nombre}} {{$detalle->producto->marca->nombre}}</small></td>
+>>>>>>> abf39f8310d1bdd3b86a371823e287e34eb6d906
 
                                                                <td>{{number_format($detalle->precio_neto,0,',','.')}}</td>
                                                                <td>{{number_format($detalle->total_neto,0,',','.')}}</td>
@@ -311,7 +315,7 @@
                     </div>
                     <div class="ibox-footer">
                             <span class="pull-right">
-                             <a class="btn btn-primary" href="#" id="rv_finalzar" data-value="{{$compra->id}}"><i class="fa fa-check"></i> Finalizar</a>
+                             <a class="btn btn-primary" href="#" id="rv_finalzar" data-value="{{@$compra->id}}"><i class="fa fa-check"></i> Finalizar</a>
                             </span>
                         <div> <h3> <i class="fa fa-money"></i> Total Neto:  <span id="total_sumatoria" data-value="{{$total_detalle}}" class="badge badge-info"> $ <?php echo number_format($total_detalle,0,',','.'); ?></span> </h3>  </div>
                     </div>
@@ -411,7 +415,7 @@
 
                 if (response.nomatch === undefined){
                     //console.log(response.nomatch);
-                    $('#codigo_error').html('<div class="text text-info">'+response.coleccion.tipo_producto.nombre+' '+response.coleccion.marca.nombre+' '+response.coleccion.modelo.nombre+'</div>');
+                    $('#codigo_error').html('<div class="text text-info">'+response.coleccion.tipo_producto.nombre+' '+response.coleccion.marca.nombre+'</div>');
                     $('#producto_id').val(response.coleccion.id)
                     $('#producto_unico').val(response.coleccion.unico)
                     $('#btn_agregar').attr("disabled", false)
@@ -511,8 +515,8 @@
                             //dataType: 'json',
                             success: function (data) {
 
-                                $("#tabla_detalle").append("<tr><td>" + data.coleccion.cantidad + "</td><td>" + data.coleccion.producto.codigo_barra + "</td><td><small>" + data.coleccion.producto.tipo_producto.nombre + " " + data.coleccion.producto.marca.nombre + " " + data.coleccion.producto.modelo.nombre + "</small></td>" +
-                                    "<td>" + formatcurrency(data.coleccion.precio_neto) + "</td><td>" + formatcurrency(data.coleccion.total_neto) + "<td> <a class='del' name=" + data.coleccion.total_neto + " id=" + data.coleccion.id + " href='#' onclick='delete_item(this)' ><i class='text-danger fa fa-trash' title='Eliminar Registro'></i></a> </td></td></tr>")
+                                $("#tabla_detalle").append("<tr><td>" + data.coleccion.cantidad + "</td><td>" + data.coleccion.producto.codigo_barra + "</td><td><small>" + data.coleccion.producto.tipo_producto.nombre + " " + data.coleccion.producto.marca.nombre + " </small></td>" +
+                                    "<td>" + data.coleccion.precio_neto+ "</td><td>" + data.coleccion.total_neto + "<td> <a class='del' name=" + data.coleccion.total_neto + " id=" + data.coleccion.id + " href='#' onclick='delete_item(this)' ><i class='text-danger fa fa-trash' title='Eliminar Registro'></i></a> </td></td></tr>")
 
                                 var suma = parseInt($('#total_sumatoria').attr('data-value')) + parseInt(data.coleccion.total_neto);
                                 $('#total_sumatoria').attr('data-value', suma);
