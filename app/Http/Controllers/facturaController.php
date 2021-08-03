@@ -163,7 +163,7 @@ class facturaController extends Controller
         $mes_actual= $date->format('F'); // July
         $mes_anterior= $date->subMonth()->format('F'); // June
         $mes_actual="Julio";
-        $mes_anterior="Junio";
+        $mes_anterior="Julio";
         // dd($request->factura['rut']);
         // $servicio=Servicio::query()->with('clientes')->where('id','=',$servicio)->first();
         //dd($servicio);
@@ -303,7 +303,7 @@ class facturaController extends Controller
         $mes_anterior= $date->subMonth()->format('F'); // June
 
         $mes_actual="Julio";
-        $mes_anterior="Junio";
+        $mes_anterior="Julio";
 
         $TipoToken = $TipoToken;
         // $run = new Method;
@@ -1598,7 +1598,7 @@ class facturaController extends Controller
     }
 
     //*******  ******************REPORTES DASHBOARDS ****************************************
-    //------------------------------------------------------------------------------------------------
+    //-----------------------------Libro de ventas -------------------------------------------------------------------
 
     // ############  libro de ventas ###################################################
 
@@ -1626,13 +1626,15 @@ class facturaController extends Controller
             ->endOfDay()          // 2018-09-29 23:59:59.000000
             ->toDateTimeString(); //
           // dd($fecha_fin);
-            $facturas=factura::query()->with('detalle')->with('cliente')->with('devoluciones')->with("clasificacion")
+            $facturas=factura::query()->with('detalle')->with('cliente')->with("clasificacion")
                 ->where('EstatusFacturacion','!=',0)
                 ->whereBetween('FechaFacturacion', [$from, $to])
                 ->orderBy('Id','Desc')->get();
-
+            $nc=devoluciones::query()->with('factura')
+                ->whereBetween('FechaDevolucion', [$from, $to])
+                ->orderBy('Id','Desc')->get();
        //  dd('hola'. $from .' '. $to.' ' .$facturas);
-        return view('facturacion.rpt_dte',['facturas'=>$facturas]);
+        return view('facturacion.rpt_dte',['facturas'=>$facturas, 'nc'=> $nc]);
     }
 
 
