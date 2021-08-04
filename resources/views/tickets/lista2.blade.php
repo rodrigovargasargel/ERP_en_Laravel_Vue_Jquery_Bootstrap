@@ -143,43 +143,7 @@
                                         </td>
 
                                         <td class="{{$clase}}">
-                                            @if(@$ticket->archivos != null)
-
-                                                    <?php
-                                                    $archivoss=explode(',',$ticket->archivos);
-
-                                                    for($i=0; $i< count($archivoss);$i++)
-                                                    {
-
-
-                                                        $archivo=explode('.',$archivoss[$i]);
-                                                    // echo $archivo[1];
-                                                        if(($archivo[1]=='png') ||($archivo[1]=='jpg')||($archivo[1]=='jpeg')||($archivo[1]=='gif'))
-                                                        {
-                                                        ?>
-                                                        <a data-toggle="modal" data-target="#myModal3"  data-id="{{$archivo[0]}}.{{$archivo[1]}}" class="open-Modal"> <i class="{{$clase}} fa fa-file-image-o "></i></a>
-                                                        <?php
-                                                        }
-                                                        if ($archivo[1]=='pdf')
-                                                        {
-                                                        ?>
-
-
-                                                        <a  target="_blank"  href="{{'/storage/'}}{{$archivo[0]}}.{{$archivo[1]}}" > <i class="{{$clase}} fa fa-file-pdf-o "></i></a>
-                                                        <?php  }
-                                                        if(($archivo[1]=='doc')||($archivo[1]=='docx')||($archivo[1]=='xls')||($archivo[1]=='xlsx'))
-                                                        {
-                                                        ?>
-
-                                                        <a  target="_blank"  href="{{'/storage/'}}{{$archivo[0]}}.{{$archivo[1]}}" > <i class="{{$clase}} fa fa-file-archive-o "></i></a>
-                                                            <?php  }
-                                                    }
-
-                                                        ?>
-
-
-
-                                            @endif
+                                           
                                         </td>
 
 
