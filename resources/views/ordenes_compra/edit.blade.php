@@ -277,7 +277,7 @@
 					<div class="row show" id="filita_{{ $x }}">
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
-								<select style="width:100%" id="equipo_{{ $x }}" name="equipo[{{ $x }}]" class="form-control equipo">
+								<select style="width:100%" id="equipo_{{ $x }}" name="equipo[{{ $x }}]" pos="{{$x}}" class="form-control equipo chk-change">
 			                        <option value=""> -- Escriba y/o seleccione equipo -- </option>
 			                        @foreach($equipos as $fila )
 			                            <option value="{{$fila->id}}" {{ ($value->productos_id == $fila->id) ? 'selected' : '' }}> {{ @$fila->descripcion. " " . @$fila->marca->nombre . " " . @$fila->modelo->nombre }} </option>
@@ -289,7 +289,7 @@
 						</div>
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
-								<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ old('producto.'.$x) != null ? old('producto.'.$x) : $value->producto_nombre }}" class="form-control" placeholder="Descripción adicional">
+								<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ old('producto.'.$x) != null ? old('producto.'.$x) : $value->producto_nombre }}" class="form-control chk-change" pos="{{$x}}" placeholder="Descripción adicional">
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-2 col-md-1">
@@ -336,17 +336,18 @@
 						<div class="col-xs-6 col-sm-6 col-md-3">
 
 							<div class="form-group sin-bottom">
-								<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
+								<select style="width:100%" name="equipo[{{ $x }}]" id="equipo_{{ $x }}" pos="{{$x}}" class="form-control equipo chk-change">
 			                        <option value=""> -- Escriba y/o seleccione producto -- </option>
 			                        @foreach($equipos as $fila )
 			                            <option value="{{$fila->id}}" {{ old('equipo.'.$x) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
 			                        @endforeach
-			                    </select>
+								</select>
+								<input type="hidden" name="detalle[{{ $x }}]" id="detalle_{{ $x }}" value="0" class="form-control">
 							</div>
 						</div>
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
-								<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ old('producto.'.$x) }}" class="form-control" placeholder="Descripción adicional">
+								<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ old('producto.'.$x) }}" class="form-control chk-change" pos="{{$x}}" placeholder="Descripción adicional">
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-2 col-md-1">
@@ -378,21 +379,22 @@
 					@php ( $x++ )
 				  @endif
 
-				  @for ($i = $x; $i < 21; $i++)
+				  @for ($i = $x; $i < 51; $i++)
 					<div class="row hidden" id="filita_{{ $i }}">
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
-								<select style="width:100%" name="equipo[{{ $i }}]" class="form-control equipo">
+								<select style="width:100%" name="equipo[{{ $i }}]" class="form-control equipo chk-change" pos="{{$i}}" id="equipo_{{ $i }}">
 			                        <option value=""> -- Escriba y/o seleccione equipo -- </option>
 			                        @foreach($equipos as $fila )
 			                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
 			                        @endforeach
-			                    </select>
+								</select>
+								<input type="hidden" name="detalle[{{ $i }}]" id="detalle_{{ $i }}" value="0" class="form-control">
 							</div>
 						</div>
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
-								<input type="text" id="producto_{{ $i }}" name="producto[{{ $i }}]" value="{{ old('producto.'.$i) }}" class="form-control" placeholder="Descripción adicional">
+								<input type="text" id="producto_{{ $i }}" name="producto[{{ $i }}]" value="{{ old('producto.'.$i) }}" pos="{{$i}}" class="form-control chk-change" placeholder="Descripción adicional">
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-2 col-md-1">
@@ -526,7 +528,7 @@
 	    		campo2.classList.remove("hidden");
 		    	campo2.classList.add("show");
 		    	console.log(sigue);
-		    	if (sigue > 13){
+		    	if (sigue > 49){
 	    			campo3.classList.remove("show");
 		    		campo3.classList.add("hidden");
 	    		}
@@ -616,24 +618,63 @@
 			document.getElementById('tdIva').innerHTML = (total*0.19).toFixed(0);
 			document.getElementById('tdTotal').innerHTML = (total*1.19).toFixed(0);
 		}
+		
 
+		$('.chk-change').on('change', function() {
+			let pos = $(this).attr("pos");
+			let detalle = document.getElementById('detalle_'+pos);
+			let equipo = document.getElementById('equipo_'+pos);
+	    	let producto = document.getElementById('producto_'+pos);
+	    	let cantidad = document.getElementById('cantidad_'+pos);
+			let precio_unit = document.getElementById('precio_unit_'+pos);
+			let desc_valor = document.getElementById('desc_valor_'+pos);
+
+			if((equipo.options[equipo.selectedIndex].value != "") && (producto.value.trim() != "")
+			  && (Number(cantidad.value) != NaN) && (Number(precio_unit.value) != NaN)){
+				$.ajax({
+					url: '/oc/grabar/{{$data->id}}/'+detalle,
+					type: "POST",
+					dataType: "JSON",
+					data:  = {
+						equipo: equipo,
+						producto: producto,
+						cantidad: cantidad,
+						precio_unit: precio_unit,
+						desc_valor: desc_valor,
+						total: total
+					};
+					processData: false,
+					contentType: false,
+
+					success: function (data) {
+						console.log(data)
+						//ponerle verde
+					},
+					error: function (data) {
+						console.log(data)
+						//ponerle rojo
+					}
+				});
+			}
+
+		});
 
         $('.cant').on('change', function() {
         	var pos = $(this).attr("pos");
         	calcula_total(pos);
         	sumar();
-        })
+        });
 
         $('.precio').on('change', function() {
         	var pos = $(this).attr("pos");
         	calcula_total(pos);
         	sumar();
-        })
+        });
 
         $('.dscto').on('change', function() {
         	var pos = $(this).attr("pos");
         	calcula_total(pos);
         	sumar();
-        })
+        });
 	</script>
 @stop

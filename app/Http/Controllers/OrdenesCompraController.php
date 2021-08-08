@@ -345,6 +345,81 @@ class OrdenesCompraController extends Controller
         return $productos;
     }
 
+    public function grabar_fila($request){
+        $productos = 0;
+        $total = 0;
+        $solicitudes = [];
+        if ((( !is_null($request->equipo) && (trim($request->equipo) != "") ) ||
+            ( !is_null($request->producto) && (trim($request->producto) != ""))) &&
+                !is_null($request->cantidad) && (trim($request->cantidad) != "") &&
+                !is_null($request->precio_unit) && (trim($request->precio_unit) != "") &&
+                !is_null($request->total) && (trim($request->total) != "") &&
+                is_numeric($request->cantidad) && is_numeric($request->total) &&
+                is_numeric($request->precio_unit) ) {
+            if ( isset($request->detalle) ) {
+                $eq = OcDetalle::find($request->detalle)
+                    ->update([     'productos_id' => $request->equipo,
+                                'producto_nombre' => $request->producto,
+                                        'cantidad' => $request->cantidad,
+                                    'precio_unit' => $request->precio_unit,
+                                'descuento_valor' => @$request->desc_valor,
+                                            'total' => $request->total,
+                        'oc_solicitud_detalle_id' => @$request->solic_det_id,
+                                'ordenes_compras_id' => $request->id );
+
+                if (isset($request->solic_det_id) && is_numeric($request->solic_det_id)) {
+                    $solicitudes[] = $request->solic_det_id;
+                }
+
+            } else {
+                $eq = OcDetalle::create([  'productos_id' => $request->equipo,
+                                        'producto_nombre' => $request->producto,
+                                                'cantidad' => $request->cantidad,
+                                            'precio_unit' => $request->precio_unit,
+                                        'descuento_valor' => @$request->desc_valor,
+                                                    'total' => $request->total,
+                                'oc_solicitud_detalle_id' => @$request->solic_det_id,
+                                        'ordenes_compras_id' => $oc->id ]);
+                if (isset($request->solic_det_id) && is_numeric($request->solic_det_id)) {
+                    $solicitudes[] = $request->solic_det_id;
+                }
+            }
+            $productos++;
+        }
+        
+
+        // SI HAY SOLICITUD SE REVISA SI HAY QUE CAMBIAR DE ESTADO SOLICITUD
+        $solis = [];
+        if (count($solicitudes) > 0) {
+            $solis = OcSolicitudDetalle::whereIn('id', $solicitudes)->orderBy('oc_solicitud_id')->get();
+        }
+        $previo = 0;
+
+        foreach ($solis as $value) {
+            if ($previo != $value->oc_solicitud_id) {
+                $previo = $value->oc_solicitud_id;
+                $solic_dets = OcSolicitudDetalle::where('oc_solicitud_id', $value->oc_solicitud_id)->get();
+
+                $token = true;
+                foreach ($solic_dets as $value) {
+                    $agujita = OcDetalle::where('oc_solicitud_detalle_id', $value->id)->first();
+                    if (!isset($agujita->id)) {
+                        $token = false;
+                    }
+                }
+                if ($token) {
+                    $update = OcSolicitud::find($value->oc_solicitud_id)
+                    ->update(['estado_solicitud' => OcSolicitud::STATUS_OC_TOTAL]);
+                } else {
+                    $update = OcSolicitud::find($value->oc_solicitud_id)
+                    ->update(['estado_solicitud' => OcSolicitud::STATUS_OC_PARCIAL]);
+                }
+            }
+        }
+
+        return $productos;
+    }
+
     public function productos($id)
     {
         $productos = OcDetalle::select('id', 'productos_id', 'producto_nombre', 'cantidad')->where('ordenes_compras_id', $id)->get();
