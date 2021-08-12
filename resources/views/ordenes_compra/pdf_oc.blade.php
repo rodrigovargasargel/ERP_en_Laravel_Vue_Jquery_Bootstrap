@@ -166,10 +166,12 @@
 						</tr>
 					@endfor
 
-					<tr><td colspan="3"></td><td colspan="2" class="text-right bord3s"> Descuento</td><td class="text-right bord3s"> {{ number_format($desc,0,',','.') }} </td></tr>
-					<tr><td colspan="3"></td><td colspan="2" class="text-right bord3s"> Neto</td><td class="text-right bord3s"> {{ number_format($neto,0,',','.') }} </td></tr>
-					<tr><td colspan="3"></td><td colspan="2" class="text-right bord3s"> IVA</td><td class="text-right bord3s"> {{ number_format($neto * 0.19,0,',','.')  }} </td></tr>
-					<tr><td colspan="3"></td><td colspan="2" class="text-right bord3s"> Total</td><td class="text-right bord3s"> {{ number_format($neto * 1.19,0,',','.') }} </td></tr>
+					<tr><td colspan="3"></td><td colspan="2" class="text-right bord3s"> Descuentos</td><td class="text-right bord3s"> {{ number_format($desc,0,',','.') }} </td></tr>
+					<tr><td colspan="3"></td><td colspan="2" class="text-right bord3s"> Subtotal</td><td class="text-right bord3s"> {{ number_format($neto,0,',','.') }} </td></tr>
+					<tr><td colspan="3"></td><td colspan="2" class="text-right bord3s"> Descuento</td><td class="text-right bord3s"> {{ number_format($data->descuento,0,',','.') }} </td></tr>
+					<tr><td colspan="3"></td><td colspan="2" class="text-right bord3s"> Neto</td><td class="text-right bord3s"> {{ number_format(($neto - $data->descuento),0,',','.') }} </td></tr>
+					<tr><td colspan="3"></td><td colspan="2" class="text-right bord3s"> IVA</td><td class="text-right bord3s"> {{ number_format(($neto - $data->descuento) * 0.19,0,',','.')  }} </td></tr>
+					<tr><td colspan="3"></td><td colspan="2" class="text-right bord3s"> Total</td><td class="text-right bord3s"> {{ number_format(($neto - $data->descuento) * 1.19,0,',','.') }} </td></tr>
 					<tr><td colspan="6"> &nbsp; </td></tr>
 					<tr><td colspan="2">Observaciones</td><td colspan="4" class="borde-abajo">{{ @$data->observaciones }}</td></tr>
 				</thead>

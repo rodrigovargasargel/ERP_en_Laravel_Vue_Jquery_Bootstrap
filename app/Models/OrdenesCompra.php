@@ -3,15 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use App\User;
 
 class OrdenesCompra extends Model
 {
     protected $table = 'ordenes_compras';
     public $timestamps = false;
+    use SoftDeletes;
 
     protected $fillable = ['fecha_oc', 'usuarios_crea', 'mantenedor_proveedores_id', 'mantenedor_bodegas_id', 'oc_condiciones_id', 'estado_oc', 'url_oc', 'observaciones', 'neto', 'descuento', 'iva', 'total','aprobacion1','fecha_aprobacion1','aprobacion2','fecha_aprobacion2'];
 
+    const STATUS_PROCESO        =   0;
     const STATUS_CREADA         =   1;
     const STATUS_RECHAZADA      =   2;
     const STATUS_APROBADA       =   3;
@@ -25,6 +28,7 @@ class OrdenesCompra extends Model
     {
         try {
             return [
+                static::STATUS_PROCESO      => 'En Proceso',
                 static::STATUS_CREADA       => 'Creada',
                 static::STATUS_RECHAZADA    => 'Rechazada',
                 //static::STATUS_APROBADA     => 'Aprobada',
@@ -44,6 +48,7 @@ class OrdenesCompra extends Model
     {
         try {
             return [
+                static::STATUS_PROCESO      => 'badge badge-dark',
                 static::STATUS_CREADA       => 'badge badge-warning',
                 static::STATUS_RECHAZADA    => 'badge badge-danger',
                 static::STATUS_APROBADA     => 'badge badge-success',
