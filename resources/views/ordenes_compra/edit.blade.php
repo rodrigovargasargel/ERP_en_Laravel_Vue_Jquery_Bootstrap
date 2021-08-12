@@ -277,19 +277,19 @@
 					<div class="row show" id="filita_{{ $x }}">
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
-								<select style="width:100%" id="equipo_{{ $x }}" name="equipo[{{ $x }}]" class="form-control equipo">
+								<select style="width:100%" id="equipo_{{ $x }}" name="equipo[{{ $x }}]" pos="{{$x}}" class="form-control equipo chk-change">
 			                        <option value=""> -- Escriba y/o seleccione equipo -- </option>
 			                        @foreach($equipos as $fila )
 			                            <option value="{{$fila->id}}" {{ ($value->productos_id == $fila->id) ? 'selected' : '' }}> {{ @$fila->descripcion. " " . @$fila->marca->nombre . " " . @$fila->modelo->nombre }} </option>
 			                        @endforeach
 			                    </select>
 							</div>
-							<input type="hidden" name="detalle[{{ $x }}]" value="{{ $value->id }}" class="form-control">
+							<input type="hidden" id="detalle_{{ $x }}" name="detalle[{{ $x }}]" value="{{ $value->id }}" class="form-control">
 							<input type="hidden" name="solic_det_id[{{ $x }}]" value="{{ $value->oc_solicitud_detalle_id }}" class="form-control">
 						</div>
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
-								<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ old('producto.'.$x) != null ? old('producto.'.$x) : $value->producto_nombre }}" class="form-control" placeholder="Descripción adicional">
+								<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ old('producto.'.$x) != null ? old('producto.'.$x) : $value->producto_nombre }}" class="form-control chk-change" pos="{{$x}}" placeholder="Descripción adicional">
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-2 col-md-1">
@@ -313,7 +313,7 @@
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-1 col-md-1">
-						@if ( ( $x + 1 ) >= $filas_visibles )
+						@if ( (( $x + 1 ) >= $filas_visibles) && ($x > 14) )
 							<div class="btn btn-success btn-sm mas2" id="mas_{{$x}}" fila="{{$x}}">
 								+
 							</div>
@@ -336,17 +336,18 @@
 						<div class="col-xs-6 col-sm-6 col-md-3">
 
 							<div class="form-group sin-bottom">
-								<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
+								<select style="width:100%" name="equipo[{{ $x }}]" id="equipo_{{ $x }}" pos="{{$x}}" class="form-control equipo chk-change">
 			                        <option value=""> -- Escriba y/o seleccione producto -- </option>
 			                        @foreach($equipos as $fila )
 			                            <option value="{{$fila->id}}" {{ old('equipo.'.$x) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
 			                        @endforeach
-			                    </select>
+								</select>
+								<input type="hidden" name="detalle[{{ $x }}]" id="detalle_{{ $x }}" value="0" class="form-control">
 							</div>
 						</div>
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
-								<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ old('producto.'.$x) }}" class="form-control" placeholder="Descripción adicional">
+								<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ old('producto.'.$x) }}" class="form-control chk-change" pos="{{$x}}" placeholder="Descripción adicional">
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-2 col-md-1">
@@ -378,21 +379,22 @@
 					@php ( $x++ )
 				  @endif
 
-				  @for ($i = $x; $i < 21; $i++)
-					<div class="row hidden" id="filita_{{ $i }}">
+				  @for ($i = $x; $i < 51; $i++)
+					<div class="row {{$i > 15 ? 'hidden' : '' }} "  id="filita_{{ $i }}">
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
-								<select style="width:100%" name="equipo[{{ $i }}]" class="form-control equipo">
+								<select style="width:100%" name="equipo[{{ $i }}]" class="form-control equipo chk-change" pos="{{$i}}" id="equipo_{{ $i }}">
 			                        <option value=""> -- Escriba y/o seleccione equipo -- </option>
 			                        @foreach($equipos as $fila )
 			                            <option value="{{$fila->id}}" {{ old('equipo.'.$i) == $fila->id ? 'selected' : '' }}>{{ @$fila->marca->nombre}} {{@$fila->modelo->nombre}}</option>
 			                        @endforeach
-			                    </select>
+								</select>
+								<input type="hidden" name="detalle[{{ $i }}]" id="detalle_{{ $i }}" value="0" class="form-control">
 							</div>
 						</div>
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
-								<input type="text" id="producto_{{ $i }}" name="producto[{{ $i }}]" value="{{ old('producto.'.$i) }}" class="form-control" placeholder="Descripción adicional">
+								<input type="text" id="producto_{{ $i }}" name="producto[{{ $i }}]" value="{{ old('producto.'.$i) }}" pos="{{$i}}" class="form-control chk-change" placeholder="Descripción adicional">
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-2 col-md-1">
@@ -416,9 +418,11 @@
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-1 col-md-1">
-							<div class="btn btn-success btn-sm mas2" id="mas_{{$i}}" fila="{{$i}}">
-								+
-							</div>
+							@if($i > 14)
+								<div class="btn btn-success btn-sm mas2" id="mas_{{$i}}" fila="{{$i}}">
+									+
+								</div>
+							@endif
 						</div>
 					</div>
 				  @endfor
@@ -458,16 +462,26 @@
 				<table class="table table-responsive table-bordered">
 					<tbody>
 						<tr>
-							<th width="80%" class="text-right">NETO</th>
+							<th width="80%" class="text-right">SUBTOTAL</th>
 							<th width="20%" class="text-right" id="tdNeto">{{ number_format($neto, 0, ',', '.') }}</th>
 						</tr>
 						<tr>
+							<th width="80%" class="text-right">DESCUENTO</th>
+							<th width="20%" class="text-right">
+								<input type="text" id="tdDescuento" name="descuento" value="{{ number_format(($data->descuento), 0, ',', '.') }}" class="form-control descuento text-right"  placeholder="Descuento al total" title="descuento">
+							</th>
+						</tr>
+						<tr>
+							<th width="80%" class="text-right">NETO</th>
+							<th width="20%" class="text-right" id="tdTotal">{{ number_format(($neto - $data->descuento), 0, ',', '.') }}</th>
+						</tr>
+						<tr>
 							<th width="80%" class="text-right">IVA</th>
-							<th width="20%" class="text-right" id="tdIva">{{ number_format(($neto*0.19), 0, ',', '.') }}</th>
+							<th width="20%" class="text-right" id="tdIva">{{ number_format((($neto - $data->descuento) * 0.19), 0, ',', '.') }}</th>
 						</tr>
 						<tr>
 							<th width="80%" class="text-right">TOTAL</th>
-							<th width="20%" class="text-right" id="tdTotal">{{ number_format(($neto*1.19), 0, ',', '.') }}</th>
+							<th width="20%" class="text-right" id="tdTotal2">{{ number_format((($neto - $data->descuento ) * 1.19 ), 0, ',', '.') }}</th>
 						</tr>
 					</tbody>
 				</table>
@@ -492,6 +506,7 @@
 	</style>
 
 	<script type="text/javascript">
+		let total = 0;
 	    $(document).ready(function() {
 	    	$(window).keydown(function(event){
 			    if(event.keyCode == 13) {
@@ -526,7 +541,7 @@
 	    		campo2.classList.remove("hidden");
 		    	campo2.classList.add("show");
 		    	console.log(sigue);
-		    	if (sigue > 13){
+		    	if (sigue > 49){
 	    			campo3.classList.remove("show");
 		    		campo3.classList.add("hidden");
 	    		}
@@ -581,6 +596,38 @@
 
             });
 
+
+			$('#tdDescuento').on('change', function() { 
+				let neto = $('#tdNeto').html().replace(",", "").replace(".", "");
+				let descuento = $('#tdDescuento').val().replace(",", "").replace(".", "");
+				console.log("ingreso a dscto: " + descuento +  " total: " + total);
+				if ((Number(neto) != NaN) && (Number(descuento) != NaN)
+					&& (Number(neto) != 0) && (Number(descuento) != 0)){
+						
+						let form = {
+							_token: "{{ csrf_token() }}",
+							descuento: descuento
+						};
+						console.log(form);
+						$.ajax({
+							url: '/oc/grabar_descuento/{{$data->id}}',
+							type: "POST",
+							dataType: "JSON",
+							data: form,
+							success: function (data) {
+								console.log(data);
+								sumar();
+							},
+							error: function (data) {
+								console.log(data);
+								$('#tdTotal2').html("Error al grabar dscto");
+							}
+						});
+				} else {
+					$('#tdTotal2').val($('#tdTotal').val());
+				}
+			});
+
 	    });
 
 	    function calcula_total(pos){
@@ -604,36 +651,103 @@
         }
 
         function sumar() {
-			var total = 0;
+			total = 0; descuento = 0;
 			$(".total").each(function() {
-			    if (isNaN(parseFloat($(this).val()))) {
+			    if (isNaN(parseFloat($(this).val().replace(",", "").replace(".", "")))) {
 			      total += 0;
 			    } else {
-			      total += parseFloat($(this).val());
+			      total += parseFloat($(this).val().replace(",", "").replace(".", ""));
 			    }
 			});
+			if (isNaN(parseFloat($('#tdDescuento').val().replace(",", "").replace(".", "")))) {
+				descuento = 0;
+			} else {
+				descuento = parseFloat($('#tdDescuento').val().replace(",", "").replace(".", ""));
+			}
+			console.log(total + " <- total descto -> "  + descuento);
 			document.getElementById('tdNeto').innerHTML = total.toFixed(0);
-			document.getElementById('tdIva').innerHTML = (total*0.19).toFixed(0);
-			document.getElementById('tdTotal').innerHTML = (total*1.19).toFixed(0);
+			document.getElementById('tdTotal').innerHTML = (total - descuento).toFixed(0);
+			document.getElementById('tdIva').innerHTML = ((total - descuento)*0.19).toFixed(0);
+			document.getElementById('tdTotal2').innerHTML = ((total - descuento)*1.19).toFixed(0);
 		}
 
+		function graba_detalle(pos){
+			let detalle = $('#detalle_'+pos).val();
+			let equipo = $('#equipo_'+pos).val();
+	    	let producto = $('#producto_'+pos).val();
+	    	let cantidad = $('#cantidad_'+pos).val();
+			let precio_unit = $('#precio_unit_'+pos).val();
+			let total = $('#total_'+pos).val();
+
+			if(((equipo != "") || (producto != ""))
+			  && (Number(cantidad) != NaN) && (Number(precio_unit) != NaN)
+			  && (Number(cantidad) != 0) && (Number(precio_unit) != 0)){
+				let form = {
+						_token: "{{ csrf_token() }}",
+						detalle: detalle,
+						equipo: equipo,
+						producto: producto,
+						cantidad: cantidad,
+						precio_unit: precio_unit,
+						desc_valor: $('#desc_valor_'+pos).val(),
+						total: total
+					};
+					console.log(form);
+				$.ajax({
+					url: '/oc/grabar/{{$data->id}}',
+					type: "POST",
+					dataType: "JSON",
+					data: form,
+
+					success: function (data) {
+						console.log(data)
+						if((data.prods != null) && (data.data != null) ){
+							if((data.prods > 0) && (data.data.id > 0) ){
+								$('#detalle_'+pos).val(data.data.id);
+								$("#filita_"+pos).css({"background": "#abebc6"});
+							} else {
+								$("#filita_"+pos).css({"background": "white"});
+							}
+						} else {
+							$("#filita_"+pos).css({"background": "white"});
+						}
+					},
+					error: function (data) {
+						console.log(data)
+						$("#filita_"+pos).css({"background": "white"});
+					}
+				});
+			}
+		}
+		
+
+		$('.chk-change').on('change', function() {
+			let pos = $(this).attr("pos");
+			graba_detalle(pos);
+		});
 
         $('.cant').on('change', function() {
         	var pos = $(this).attr("pos");
         	calcula_total(pos);
         	sumar();
-        })
+			graba_detalle(pos);
+        });
 
         $('.precio').on('change', function() {
         	var pos = $(this).attr("pos");
         	calcula_total(pos);
         	sumar();
-        })
+			graba_detalle(pos);
+        });
 
         $('.dscto').on('change', function() {
         	var pos = $(this).attr("pos");
         	calcula_total(pos);
         	sumar();
-        })
+			graba_detalle(pos);
+        });
+
+		
+
 	</script>
 @stop

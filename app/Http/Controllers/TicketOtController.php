@@ -63,7 +63,7 @@ class TicketOtController extends Controller
     {
         $coleccion_detalle="";
        // if ((Auth::user()->tipo_usuario <= 2)){
-            $bodegas = mantenedor_bodega::query()->where('principal', '>',1)->get(); // 2 = tecnico, 1=cliene 0 =pricipal 3 = rma y transicion
+        $bodegas = mantenedor_bodega::query()->where('principal', '>',1)->get(); // 2 = tecnico, 1=cliene 0 =pricipal 3 = rma y transicion
        // }  else {
        //     $bodegas = mantenedor_bodega::query()->where('personal_id', Auth::user()->id)->where('principal','!=','3')->get();
        // }
@@ -108,9 +108,13 @@ class TicketOtController extends Controller
             /*$data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])->latest()->paginate(200);*/
             $data = ViewTicketsOts::latest('created_at')->paginate(50);
         }
+        $ids_tks = $data->pluck('id')->toArray();
+        $ticket_img = TicketOtImagen::select('ticket_ot_id','tipo_imagen')
+                        ->whereIn('ticket_ot_id', $ids_tks)->get();
 
-        return view('ticket_ot.index',['data' => $data,'bodega_origen' => $bodegas,'bodega_destino' => $bodegas2, 'existencias' => $coleccion_detalle, 'clientes' => $cliente, 'estaciones' => $estaciones])
-            ->with('i', (request()->input('page', 1) - 1) * 20);
+        return view('ticket_ot.index',['data' => $data,'bodega_origen' => $bodegas,'bodega_destino' => $bodegas2, 'existencias' => $coleccion_detalle,
+                                        'clientes' => $cliente, 'estaciones' => $estaciones, 'ticket_img' => $ticket_img])
+                                        ->with('i', (request()->input('page', 1) - 1) * 20);
     }
 
 
@@ -662,39 +666,38 @@ class TicketOtController extends Controller
     public function subir_fotos(Request $request){  // RV: metodo corresponde a la subida de fotos de OT
          //dd('hola');
         //dd($request->);
-        $msg="";
+        $msg = "";
+        $cont = 0;
         if (($request->arr_fotos != null) || ($request->arr_fotos != "")) {
             foreach ($request->arr_fotos as $photo) {
-               // dd($photo["name"]);
+                //dd($photo);
+                $extension = $photo->extension();
                 $filename = $photo->store('public/archivos');
+                
                 $path = str_replace('public/', '/', $filename);
 
-               //  TODO traer todos los campos del insert desde el front
+                //  TODO traer todos los campos del insert desde el front
 
-              TicketOtImagen::create([
+                TicketOtImagen::create([
                         'ticket_ot_id' =>$request->num_ot,
                         'tipo_imagen' => $request->id_tipo,
                         'usuarios_id' => @Auth::user()->id,
                         'path' => $path,
-                        'extension' => 'jpg',
+                        'extension' => $extension,
                         'nombre' => '0',
                         'observaciones' => null
                     ]);
-              $msg="OK, Imagen Guardada Exitosamente";
-
-                /*$sql2 = New producto_archivo();
-                $sql2->producto_id = $id_report;
-                $sql2->path = $path;
-                $sql2->save();*/
-
+                $cont++;
             }
-        }
-        else{
-            $msg="ERROR";
+
+            $msg = "OK ".$cont." Imagen(es) Guardada(s)";
+
+        } else {
+            $msg = "ERROR, no hay imagenes";
+            return response()->json([ 'success' => true, 'mensaje' => $msg ], 400);
         }
 
-        return response()
-            ->json(["success" => true, 'mensaje' => $msg]);
+        return response()->json([ 'success' => true, 'mensaje' => $msg ], 200);
     }
 
 }

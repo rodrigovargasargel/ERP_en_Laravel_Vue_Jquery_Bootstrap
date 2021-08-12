@@ -83,7 +83,7 @@
 			            	<div class="item">
 			            		<a class="lightbox" href="{{url('/')}}/storage{{$img->path}}">
 			            			<img src="{{url('/')}}/storage{{$img->path}}" alt="" class="img-responsive" style="max-width:300px; max-height:300px;">
-			            			<p class="text-center">{{$img->getTipoImagen($img->tipo_imagen)}}</p>
+			            			<p class="text-center">{{ @$img->getTipoImagen($img->tipo_imagen)['tipo'] ." ". @$img->getTipoImagen($img->tipo_imagen)['nombre'] }}</p>
 			            		</a>
 			            	</div>
 			            @endif
@@ -102,7 +102,7 @@
          	@if ($img->extension == 'pdf')
             	<div class="col-lg-4">
             		<a class="fa fa-file-pdf-o" href="{{url('/')}}/storage{{$img->path}}">
-            			<img src="{{url('/')}}/storage{{$img->path}}" alt="" >{{$img->getTipoImagen($img->tipo_imagen)}}
+            			<img src="{{url('/')}}/storage{{$img->path}}" alt="" >{{ @$img->getTipoImagen($img->tipo_imagen)['tipo'] ." ". @$img->getTipoImagen($img->tipo_imagen)['nombre'] }}
             			<p class="text-center">{{$img->nombre}}</p>
             		</a>
             	</div>

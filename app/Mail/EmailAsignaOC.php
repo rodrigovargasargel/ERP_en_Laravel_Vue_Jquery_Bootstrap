@@ -22,7 +22,7 @@ class EmailAsignaOC extends Mailable
     public $oc;
     public $tipo;
     public $usuario;
-    public $arr_titulo = array( 
+    public $arr_titulo = array( OrdenesCompra::STATUS_PROCESO => "Orden de Compra Anulada", 
                                 OrdenesCompra::STATUS_CREADA => "Orden de Compra pendiente de aprobación", 
                                 OrdenesCompra::STATUS_RECHAZADA => "Orden de Compra rechazada",
                                 OrdenesCompra::STATUS_RECHAZO1 => "Orden de Compra rechazada por Finanzas",

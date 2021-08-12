@@ -14,6 +14,8 @@ use App\Models\OcDetalle;
 use App\Models\OrdenesCompra;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+
 use App\Mail\EmailAsignaOC;
 use App\Mail\EmailEnviaOC;
 use Illuminate\Support\Facades\Mail;
@@ -51,7 +53,11 @@ class OrdenesCompraController extends Controller
             $data = OrdenesCompra::with(['oc_detalle'])->latest('fecha_oc')->paginate(200);
         }
 
-        return view('ordenes_compra.index',['data' => $data])
+        $proveedores = mantenedor_proveedor::query()->orderBy('nombre','asc')->get();
+        $condiciones = OcCondicion::query()->orderBy('nombre','asc')->get();
+        $bodegas = mantenedor_bodega::select('id', 'nombre')->orderBy('nombre')->get();
+
+        return view('ordenes_compra.index',['data'=>$data, 'proveedores'=>$proveedores, 'condiciones'=>$condiciones, 'bodegas'=>$bodegas])
             ->with('i', (request()->input('page', 1) - 1) * 20);
     }
 
@@ -102,13 +108,16 @@ class OrdenesCompraController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate([
+        $validator = Validator::make($request->all(), [
             'proveedor' => 'required',
             'condiciones' => 'required',
-            'observaciones' => 'required'
+            'observaciones' => 'required',
         ]);
-
-        $token = false;
+        
+        if ($validator->fails()) {
+            return response()->json([ 'message' => "Faltan datos requeridos (*)" ], 400);
+        }
+        /*$token = false;
         for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
             if ((( !is_null($request->equipo[$i]) && (trim($request->equipo[$i] ) != "")) || 
                ( !is_null($request->producto[$i]) && (trim($request->producto[$i] ) != "")) ) &&
@@ -117,13 +126,14 @@ class OrdenesCompraController extends Controller
             }
         }              ///****  SI NO HAY PRODUCTOS DEVUELVO ERRORES
         if (!$token) request()->validate(['productos' => 'required']);
+        */
 
-        $estado = 1;
+        $estado = 0;
         $aprobador = null;
         $fecha_a = null;
-        if (@Auth::user()->nivel_oc == 3){
+        /*if (@Auth::user()->nivel_oc == 3){
             $estado = OrdenesCompra::STATUS_APROBADA1;
-        }
+        }*/
 
         $new_oc = OrdenesCompra::create([ 'fecha_oc' => date('Y-m-d H:i:s'),
                                         'usuarios_crea' => @Auth::user()->id,
@@ -146,7 +156,9 @@ class OrdenesCompraController extends Controller
                                 'ip_origen' => @$_SERVER['REMOTE_ADDR']
                             ]);
 
-        $detalle = $this->grabarDetalle($request, $new_oc);
+        return response()->json([ 'data'=>$new_oc->id ], 200);
+
+        /*$detalle = $this->grabarDetalle($request, $new_oc);
 
         $msge_email = 'Orden de Compra registrada correctamente.';
         
@@ -171,9 +183,9 @@ class OrdenesCompraController extends Controller
                 $msge_email = 'Orden de Compra registrada correctamente. No se encontró correo de aprobador para envío de E-mail... ';
             }
             
-        }
+        }*/
 
-        return redirect()->route('ocs.index')->with('success', $msge_email);
+        //return redirect()->route('ocs.index')->with('success', $msge_email);
     }
 
     public function solicitud(Request $request)
@@ -265,8 +277,7 @@ class OrdenesCompraController extends Controller
         $solicitudes = [];
         for ($i = 0; $i < 15 ; $i++) {
             ///****  GRABO LOS PRODUCTOS
-            if ((( !is_null($request->equipo[$i]) && (trim($request->equipo[$i] ) != "") ) ||
-                ( !is_null($request->producto[$i]) && (trim($request->producto[$i] ) != ""))) &&
+            if ((( !is_null($request->producto[$i]) && (trim($request->producto[$i] ) != ""))) &&
                   !is_null($request->cantidad[$i]) && (trim($request->cantidad[$i] ) != "") &&
                   !is_null($request->precio_unit[$i]) && (trim($request->precio_unit[$i] ) != "") &&
                   !is_null($request->total[$i]) && (trim($request->total[$i] ) != "") &&
@@ -274,7 +285,7 @@ class OrdenesCompraController extends Controller
                   is_numeric($request->precio_unit[$i]) ) {
                 if ( isset($request->detalle[$i]) ) {
                     $eq = OcDetalle::find($request->detalle[$i])
-                        ->update([     'productos_id' => $request->equipo[$i],
+                        ->update([     'productos_id' => @$request->equipo[$i],
                                     'producto_nombre' => $request->producto[$i],
                                            'cantidad' => $request->cantidad[$i],
                                         'precio_unit' => $request->precio_unit[$i],
@@ -290,7 +301,7 @@ class OrdenesCompraController extends Controller
                     }
 
                 } else {
-                    $eq = OcDetalle::create([  'productos_id' => $request->equipo[$i],
+                    $eq = OcDetalle::create([  'productos_id' => @$request->equipo[$i],
                                             'producto_nombre' => $request->producto[$i],
                                                    'cantidad' => $request->cantidad[$i],
                                                 'precio_unit' => $request->precio_unit[$i],
@@ -343,6 +354,93 @@ class OrdenesCompraController extends Controller
         }
 
         return $productos;
+    }
+
+    public function grabar_fila(Request $request){
+        $productos = 0;
+        $total = 0;
+        $solicitudes = [];
+        $eq = new OcDetalle;
+        $eq->id = 0;
+        if ((( !is_null($request->producto) && (trim($request->producto) != ""))) &&
+                !is_null($request->cantidad) && (trim($request->cantidad) != "") &&
+                !is_null($request->precio_unit) && (trim($request->precio_unit) != "") &&
+                !is_null($request->total) && (trim($request->total) != "") &&
+                is_numeric($request->cantidad) && is_numeric($request->total) &&
+                is_numeric($request->precio_unit) ) {
+            if ( isset($request->detalle) && ($request->detalle != 0) ) {
+                $eq = OcDetalle::find($request->detalle)
+                    ->update([     'productos_id' => @$request->equipo,
+                                'producto_nombre' => $request->producto,
+                                        'cantidad' => $request->cantidad,
+                                    'precio_unit' => $request->precio_unit,
+                                'descuento_valor' => @$request->desc_valor,
+                                            'total' => $request->total,
+                        'oc_solicitud_detalle_id' => @$request->solic_det_id,
+                                'ordenes_compras_id' => $request->id ]);
+                $eq = OcDetalle::find($request->detalle);
+                if (isset($request->solic_det_id) && is_numeric($request->solic_det_id)) {
+                    $solicitudes[] = $request->solic_det_id;
+                }
+                $productos = 1;
+            } else {
+                $eq = OcDetalle::create([  'productos_id' => @$request->equipo,
+                                        'producto_nombre' => $request->producto,
+                                                'cantidad' => $request->cantidad,
+                                            'precio_unit' => $request->precio_unit,
+                                        'descuento_valor' => @$request->desc_valor,
+                                                    'total' => $request->total,
+                                'oc_solicitud_detalle_id' => @$request->solic_det_id,
+                                        'ordenes_compras_id' => $request->id ]);
+                if (isset($request->solic_det_id) && is_numeric($request->solic_det_id)) {
+                    $solicitudes[] = $request->solic_det_id;
+                }
+            }
+            $productos = 1;
+        }
+        
+
+        // SI HAY SOLICITUD SE REVISA SI HAY QUE CAMBIAR DE ESTADO SOLICITUD
+        $solis = [];
+        if (count($solicitudes) > 0) {
+            $solis = OcSolicitudDetalle::whereIn('id', $solicitudes)->orderBy('oc_solicitud_id')->get();
+        }
+        $previo = 0;
+
+        foreach ($solis as $value) {
+            if ($previo != $value->oc_solicitud_id) {
+                $previo = $value->oc_solicitud_id;
+                $solic_dets = OcSolicitudDetalle::where('oc_solicitud_id', $value->oc_solicitud_id)->get();
+
+                $token = true;
+                foreach ($solic_dets as $value) {
+                    $agujita = OcDetalle::where('oc_solicitud_detalle_id', $value->id)->first();
+                    if (!isset($agujita->id)) {
+                        $token = false;
+                    }
+                }
+                if ($token) {
+                    $update = OcSolicitud::find($value->oc_solicitud_id)
+                    ->update(['estado_solicitud' => OcSolicitud::STATUS_OC_TOTAL]);
+                } else {
+                    $update = OcSolicitud::find($value->oc_solicitud_id)
+                    ->update(['estado_solicitud' => OcSolicitud::STATUS_OC_PARCIAL]);
+                }
+            }
+        }
+
+        return response()->json([ 'data'=>$eq, 'prods' => $productos ], 200);
+    }
+
+    public function grabar_descuento(Request $request){
+        $descuento = $request->descuento;
+        $id = $request->id;
+        if ( !is_null($descuento) && (trim($descuento) != "")  && is_numeric($descuento)
+                && (trim($id) != "")  && is_numeric($id) ) {
+                $eq = OrdenesCompra::find($id)
+                    ->update(['descuento' => $descuento]);
+        }
+        return response()->json([ 'data'=>$descuento, 'id' => $id ], 200);
     }
 
     public function productos($id)

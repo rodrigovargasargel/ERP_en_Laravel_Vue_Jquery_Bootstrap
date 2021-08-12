@@ -7,6 +7,10 @@
 <link href="{{ asset('css/plugins/carousel/owl.theme.css') }}" rel="stylesheet">
 <link href="{{ asset('css/plugins/carousel/magnific-popup.css') }}" rel="stylesheet" media="screen">
 <link href="{{ asset('css/plugins/carousel/animate.css') }}" rel="stylesheet">
+<link href="{!! asset('css/plugins/select2/select2.min.css') !!}" rel="stylesheet" />
+<style type="text/css">.hr-sin-top{margin-top: 0px} .bordecitoh{ border-left: solid 2px rgb(26, 179, 148);}
+.select2-close-mask{z-index: 2099;} .select2-dropdown{z-index: 3051;}</style>
+
 <!-- <link href="{{ asset('css/plugins/carousel/style.css') }}" rel="stylesheet">  -->
 
 <div class="row wrapper border-bottom white-bg page-heading">
@@ -27,7 +31,7 @@
     <div class="col-lg-4">
         @if (@Auth::user()->nivel_oc > 1)
             <div class="head-list" style="padding: 10px;">
-                <a href="{{ url('/ocs/create') }}" class="btn btn-default"><i class="fa fa-plus"></i> Nueva Órden de Compra </a>
+                <a class="btn btn-default crea-ot"><i class="fa fa-plus crea-ot"></i> Nueva Órden de Compra </a>
             </div>
         @endif
     </div>
@@ -56,6 +60,9 @@
 	@include('ordenes_compra.modales.lista_productos')
 	@include('ordenes_compra.modales.comentarios')
     @include('ordenes_compra.modales.envia_oc')
+    @if (@Auth::user()->nivel_oc > 1)
+        @include('ordenes_compra.modales.create')
+    @endif
     <div class="row">
         <form name="filtro" method="post" action="{{ url('/ocs/filtro') }}">
             <div class="col-md-6 pull-right ">
@@ -206,6 +213,13 @@
 
     }
     $(document).ready(function(){
+        $(window).keydown(function(event){
+            if(event.keyCode == 13) {
+                event.preventDefault();
+                return false;
+            }
+        });
+
         $('.dataTabless').DataTable({
             pageLength: 25,
             responsive: true,
@@ -236,7 +250,20 @@
           if ($carousel.data('carousel') && $carousel.data('carousel').sliding) {
             $carousel.find('.active').trigger($.support.transition.end);
           }
-        })
+        });
+
+        $('.proveedor').select2({
+            dropdownParent: $('#modal-create'),
+            tags: false,
+            selectOnClose: true,
+        });
+
+        $('.bodega').select2({
+            dropdownParent: $('#modal-create'),
+            tags: false,
+            selectOnClose: true,
+        });
+        
     });
 
 
@@ -304,6 +331,38 @@
             }
         );
     });
+
+    $(document).on('click', '.crea-ot', function() {
+        $('#modal-create').modal('show');
+    });
+
+    $(document).on('click', '.save-oc', function() {
+        var formElement = document.getElementById("form-crea-oc");
+        var formData = new FormData(formElement);
+        //console.log('filas',filas,'personitas',personitas);
+        $.ajax({
+            type: 'POST',
+            dataType : 'json',
+            url: "{{route('ocs.store')}}",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success : function(json) {
+                console.log('respuesta',json);
+                window.location.href = "{{route('ocs.store')}}/"+json.data+"/edit"  ;
+                //location.reload();
+            },
+            error : function(xhr, status) {
+                //$('#loader_excel').addClass('hidden');
+                $(".msge-create").removeClass("bg-success").removeClass("bg-warning").addClass("bg-warning");
+                $(".msge-create").html("ERROR " + xhr.responseJSON.message);
+                console.log(xhr.responseJSON);
+                //$(".msge_importa").html(xhr.responseJSON.message);
+                //alert('Disculpe, existió un problema');
+            },
+        });
+    });
+
 
     $(document).on('click', '.fa-comments', function() {
         $('#modal-comentarios').modal('show');

@@ -51,6 +51,8 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/ocs/solicitud/{id}', 'OrdenesCompraController@solicitud')->name('ocs.solicitud');
         Route::get('/ocs/sending/{oc}', 'OrdenesCompraController@sending')->name('ocs.sending');
         Route::get('/ocs/pagado/{id}/{pagado}', 'OrdenesCompraController@pagado')->name('ocs.pagado');
+        Route::post('/oc/grabar/{id}', 'OrdenesCompraController@grabar_fila')->name('oc.grabar_fila');
+        Route::post('/oc/grabar_descuento/{id}', 'OrdenesCompraController@grabar_descuento')->name('oc.grabar_descuento');
 
 
         Route::get('servicios/create/{factibilidad?}','ServicioController@create')->name('servicios.createf');
