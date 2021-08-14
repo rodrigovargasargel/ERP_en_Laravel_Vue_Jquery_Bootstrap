@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\mantenedor_site;
 use App\Models\Cliente;
+use App\Models\TicketOtEquipo;
 use App\existencia;
 use App\existencias_traslado_detalle;
 use App\existencias_traslados;
@@ -490,6 +491,11 @@ class existencias_trasladoController extends Controller
         else
             $mensaje=" Devolución  Equipo ";
 
+        $el_id_ot = 0;
+        if(isset($request->el_id_ot) && ( $request->el_id_ot != null)){
+            $el_id_ot = $request->el_id_ot;
+        }
+
             DB::beginTransaction();
 
                 $id_traslado= DB::table('existencias_traslados')->insertGetId(
@@ -512,6 +518,8 @@ class existencias_trasladoController extends Controller
                         $cantidad=$request->$campo;
                          //dd($cantidad);
                         }
+                            // si el producto existe en la ot le cambio el estado a entregado
+                            $el_entregado = TicketOtEquipo::where('ticket_ot_id', $el_id_ot)->where('equipo_id ', $rv_check[1])->update(['entregado' => 1]);
 
                             $existe_stock=existencia::query()->where('bodega_id','=', $request->bodega_origen)->where('producto_id','=',$rv_check[1])->where('mac_serie','=','0')->first();
                             if ($existe_stock)

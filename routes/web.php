@@ -68,7 +68,8 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/ots/imagenes/{ot}', 'TicketOtController@imagenes_ot')->name('ots.imagenes');
         Route::get('/ots/datos_cierre/{ticket}', 'TicketOtController@datos_cierre')->name('ots.datos_cierre');
 
-         Route::post('/ots/subir_foto', 'TicketOtController@subir_fotos')->name('ots.subir_foto');
+        Route::post('/ots/subir_foto', 'TicketOtController@subir_fotos')->name('ots.subir_foto');
+        Route::get('/otequipo/check_equipos/{id}/{statuss}', 'TicketOtController@check_equipos')->name('otequipo.check_equipos');
 
         /**============================ RUTAS FERMIN ============================== */
         Route::resource('contacto_factibilidad', 'Contacto_FactibilidadController');

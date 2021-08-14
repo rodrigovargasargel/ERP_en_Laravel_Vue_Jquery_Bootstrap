@@ -4,6 +4,7 @@
 			<div class="modal-header">
 
 				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 					<div class="col-lg-9">
 						<h2 class="text-center">Crear Órden de Compra</h2>
 					</div>

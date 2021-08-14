@@ -3,7 +3,7 @@
 @section('content')
 <?php use \App\Models\OrdenesCompra;  ?>
 <link href="{!! asset('css/plugins/select2/select2.min.css') !!}" rel="stylesheet" />
-<style type="text/css"> .hr-sin-top{margin-top: 0px} .borde-top{border-top: 1px solid green;} .borde-abajo{border-bottom: 1px solid green !important;} .bord3s{border: 0.5px dotted green;} </style>
+<style type="text/css"> .hr-sin-top{margin-top: 0px} .borde-top{border-top: 1px solid green;} .borde-abajo{border-bottom: 1px solid green !important;} .bord3s{border: 0.5px dotted green;}.cancel{background-color: green !important;} </style>
 
 <div class="row wrapper border-bottom white-bg page-heading">
     <div class="col-md-10">
@@ -35,7 +35,11 @@
 			<h2 class="text-center">Editar Órden de Compra N° {{$data->id}}</h2>
 		</div>
 		<div class="col-lg-3">
-
+			<form method="POST" attr="{{$data->id}}" data-id="{{ $data->id }}" action="{{route('ocs.destroy',$data->id)}}" accept-charset="UTF-8" class="delete-row">
+				{{csrf_field()}}
+				@method('DELETE')
+				<button type="submit" class="btn btn-danger btn-xs" title="Eliminar"><i class="text danger fa fa-trash"></i> Anular Orden de Compra </button>
+			</form>
 		</div>
 	</div>
 
@@ -490,7 +494,7 @@
 		<hr>
 		<div class="row">
 			<div class="col-xs-12 col-sm-12 col-md-12 text-center">
-				<button type="submit" class="ladda-button btn btn-default"  data-style="expand-left">Grabar</button>
+				<button type="submit" class="ladda-button btn btn-primary"  data-style="expand-left">Grabar</button>
 			</div>
 		</div>
 	</form>
@@ -747,7 +751,43 @@
 			graba_detalle(pos);
         });
 
-		
+		$(document).on('submit', '.delete-row', function(e){
+			//var form = this;
+			e.preventDefault();
+			//let id = $(e).attr('attr');
+			var id = $(this).data("id");
+			var token = $("meta[name='csrf-token']").attr("content");
+			console.log(id);
+
+			swal({ 
+					title: "¿Seguro(a) que desea eliminar Orden de Compra?", 
+					text: "No podrá deshacer este paso...", 
+					type: "warning", 
+					showCancelButton: true,
+					cancelButtonText: "Cancelar", 
+					confirmButtonColor: "#DD6B55 !important;", 
+					confirmButtonText: "Eliminar!", 
+					closeOnConfirm: false
+				},
+				function(isConfirm){
+					if(isConfirm){
+						$.ajax(
+						{
+							url: "{{url('ocs')}}/"+id,
+							type: 'DELETE',
+							data: {
+								"id": id,
+								"_token": token,
+							},
+							success: function (){
+								console.log("eliminado");
+								window.location.href="{{ url('/ocs') }}";
+							}
+						});
+					}
+				}
+			);
+		});
 
 	</script>
 @stop

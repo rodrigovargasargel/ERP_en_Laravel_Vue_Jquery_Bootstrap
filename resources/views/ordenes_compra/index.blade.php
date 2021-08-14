@@ -31,7 +31,7 @@
     <div class="col-lg-4">
         @if (@Auth::user()->nivel_oc > 1)
             <div class="head-list" style="padding: 10px;">
-                <a class="btn btn-default crea-ot"><i class="fa fa-plus crea-ot"></i> Nueva Órden de Compra </a>
+                <a class="btn btn-primary crea-oc"><i class="fa fa-plus crea-oc"></i> Nueva Órden de Compra </a>
             </div>
         @endif
     </div>
@@ -332,7 +332,7 @@
         );
     });
 
-    $(document).on('click', '.crea-ot', function() {
+    $(document).on('click', '.crea-oc', function() {
         $('#modal-create').modal('show');
     });
 

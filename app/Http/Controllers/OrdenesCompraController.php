@@ -356,6 +356,12 @@ class OrdenesCompraController extends Controller
         return $productos;
     }
 
+
+    public function recalcula_total_oc($oc){
+        $total = OcDetalle::where('ordenes_compras_id', $oc)->sum('total');
+        $totales = OrdenesCompra::find($oc)->update(['total' => $total]);
+    }
+
     public function grabar_fila(Request $request){
         $productos = 0;
         $total = 0;
@@ -399,6 +405,7 @@ class OrdenesCompraController extends Controller
             $productos = 1;
         }
         
+        $this->recalcula_total_oc($request->id);
 
         // SI HAY SOLICITUD SE REVISA SI HAY QUE CAMBIAR DE ESTADO SOLICITUD
         $solis = [];
@@ -435,10 +442,14 @@ class OrdenesCompraController extends Controller
     public function grabar_descuento(Request $request){
         $descuento = $request->descuento;
         $id = $request->id;
-        if ( !is_null($descuento) && (trim($descuento) != "")  && is_numeric($descuento)
-                && (trim($id) != "")  && is_numeric($id) ) {
+        if ((trim($id) != "")  && is_numeric($id)){
+            if ( !is_null($descuento) && (trim($descuento) != "")  && is_numeric($descuento) ) {
                 $eq = OrdenesCompra::find($id)
                     ->update(['descuento' => $descuento]);
+            } else {
+                $eq = OrdenesCompra::find($id)
+                    ->update(['descuento' => 0]);
+            }
         }
         return response()->json([ 'data'=>$descuento, 'id' => $id ], 200);
     }
@@ -718,5 +729,12 @@ class OrdenesCompraController extends Controller
             return response()
                 ->json(["Success" => False]);
         }
+    }
+
+
+    public function destroy($id)
+    {
+        $status = OrdenesCompra::destroy($id);
+        return response()->json(["success" => $status]);
     }
 }
