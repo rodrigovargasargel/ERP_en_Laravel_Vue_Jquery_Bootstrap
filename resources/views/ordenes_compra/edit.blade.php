@@ -34,13 +34,15 @@
 		<div class="col-lg-9">
 			<h2 class="text-center">Editar Órden de Compra N° {{$data->id}}</h2>
 		</div>
-		<div class="col-lg-3">
-			<form method="POST" attr="{{$data->id}}" data-id="{{ $data->id }}" action="{{route('ocs.destroy',$data->id)}}" accept-charset="UTF-8" class="delete-row">
-				{{csrf_field()}}
-				@method('DELETE')
-				<button type="submit" class="btn btn-danger btn-xs" title="Eliminar"><i class="text danger fa fa-trash"></i> Anular Orden de Compra </button>
-			</form>
-		</div>
+		@if ((($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc <= OrdenesCompra::STATUS_RECHAZO1) ) || ((@Auth::user()->nivel_oc == 3) && ($data->estado_oc <= OrdenesCompra::STATUS_RECHAZO1)) )
+			<div class="col-lg-3">
+				<form method="POST" attr="{{$data->id}}" data-id="{{ $data->id }}" action="{{route('ocs.destroy',$data->id)}}" accept-charset="UTF-8" class="delete-row">
+					{{csrf_field()}}
+					@method('DELETE')
+					<button type="submit" class="btn btn-danger btn-xs" title="Eliminar"><i class="text danger fa fa-trash"></i> Anular Orden de Compra </button>
+				</form>
+			</div>
+		@endif
 	</div>
 
 	<hr class="hr-sin-top" style="border: 1px solid #1ab394">
