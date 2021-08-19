@@ -317,8 +317,13 @@ class OrdenesCompraController extends Controller
                 }
                 $productos++;
             } else { // si no hay datos, pero antes habia, los elimino
-                if ( isset($request->detalle[$i]) ) {
-                    $eq = OcDetalle::find($request->detalle[$i])->delete();
+                if ( isset($request->detalle[$i])  && ($request->detalle[$i] != 0) ) {
+                    try {
+                        $eq = OcDetalle::find($request->detalle[$i])->delete();
+                    } catch (\Throwable $th) {
+                        \Log::error("error al intentar eliminar detalle" . $request->detalle[$i]);
+                    }
+                    
                 }
             }
         }
