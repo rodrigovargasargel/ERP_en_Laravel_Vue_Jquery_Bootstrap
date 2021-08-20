@@ -3,7 +3,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Entrega de Equipos </h4>
+                <h4 class="modal-title">Entrega de Equipos  OT <span class="nro_ot"></span>  </h4>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -12,6 +12,8 @@
                             {{csrf_field()}}
                             <div class="col-lg-6">
                                 <input type="hidden" name="equipos_para_entrega" id="equipos_para_entrega" value="0">
+                                <input type="hidden" name="el_id_ot" class="el_id_ot" value="0">
+                                
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">Origen</label>
                                     <div class="col-sm-10">

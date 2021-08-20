@@ -616,12 +616,22 @@ class TicketOtController extends Controller
                     ->editColumn('equipo_id', function ($t) {
                         return @$t->equipos->marca->nombre." " .@$t->equipos->modelo->nombre;
                 })->editColumn('entregado', function ($t) {
-                    if ($t->entregado == 0) {
-                        return '<input class="toggle-check" type="checkbox" checked data-toggle="toggle" data-on="Entregado" data-off="Pendiente" data-onstyle="success" data-offstyle="danger" attr="'.$t->id.'">';
+                    if ($t->entregado == 1) {
+                        return '<input class="toggle-check chk-entregar" type="checkbox" checked data-toggle="toggle" data-on="Entregado" data-off="Pendiente" data-onstyle="success" data-offstyle="danger" onchange="check_entrega(this)" attr="'.$t->id.'">';
                     } else {
-                        return '<input class="toggle-check" type="checkbox" data-toggle="toggle" data-on="Entregado" data-off="Pendiente" data-onstyle="success" data-offstyle="danger" attr="'.$t->id.'">';
+                        return '<input class="toggle-check chk-entregar" type="checkbox" data-toggle="toggle" data-on="Entregado" data-off="Pendiente" data-onstyle="success" data-offstyle="danger" onchange="check_entrega(this)" attr="'.$t->id.'">';
                     }
                 })->rawColumns(['entregado'])->make(true);
+    }
+
+    public function check_equipos(Request $request)
+    {
+        if (isset($request->id) && isset($request->statuss) && is_numeric($request->id) &&
+            (($request->statuss == 1) || ($request->statuss == 0))  ) {
+            TicketOtEquipo::where('id', $request->id)->update(['entregado' => $request->statuss]);
+            return response()->json([ 'success' => true, 'mensaje' => "Actualizada entrega de equipo" ], 200);
+        }
+        return response()->json([ 'success' => false, 'mensaje' => "No se recibieron datos correctos" ], 200);
     }
 
     public function comentarios($id)

@@ -71,7 +71,7 @@
                         <td> {{ @$row->detalles }} <i class="detalle fa fa-eye" tkt="{{@$row->ticket_id}}" attr="{{ $row->id }}"></i> </td>
 
                         <td> {{ @$row->equipos }} <i class="equipos fa fa-eye" tkt="{{@$row->ticket_id}}" attr="{{ $row->id }}"></i> |
-                            <span class="btn-xs fa fa-forward text-info" tecnico="{{ @$row->tecnico_id }}" cliente="{{ @$row->cliente_id }}" serv="{{ @$row->servicios_id }}" title="Entrega de Equipos"></span>
+                            <span class="btn-xs fa fa-forward text-info" ot="{{ @$row->id }}" tkt="{{@$row->ticket_id}}" tecnico="{{ @$row->tecnico_id }}" cliente="{{ @$row->cliente_id }}" serv="{{ @$row->servicios_id }}" title="Entrega de Equipos"></span>
                         </td>
 
                         <td class="ot-{{ $row->id }}"> <span class="{{ @$row->badgesName() }}"> {{ @$row->estado }} </span>  </td>
@@ -97,7 +97,7 @@
                                 @foreach ($ticket_images as $item)
                                     @php (array_push($img_array, $item->tipo_imagen))
                                 @endforeach
-                                <a class="btn-sm fa fa-cloud-upload fa-2x upload-foto upload{{ $row->id }}" attr="{{ @$row->ticket_id }}" imgs="{{implode(',', $img_array)}}" ot="{{ $row->id }}" estado="{{ $row->estado_id }}" title="SUBIR FOTO"></a>
+                                <a class="btn-sm fa fa-cloud-upload upload-foto upload{{ $row->id }}" attr="{{ @$row->ticket_id }}" imgs="{{implode(',', $img_array)}}" ot="{{ $row->id }}" estado="{{ $row->estado_id }}" title="SUBIR FOTO"></a>
                             @endif
 
                             @if($row->imagenes > 0)
@@ -410,39 +410,6 @@
 
     });
 
-    $(document).on('click', '.toggle-check', function() {
-        var url = "{{ url('ots/entregas') }}"
-        var form = {
-            _method: "POST",
-            _token: "{{ csrf_token() }}",
-            usuario: "{{ @Auth::user()->id }}",
-            fila: $(this).attr('attr'),
-        };
-
-        $.ajax({
-            url: url,
-            type: 'POST',
-            data: form,
-            success: function(response) {
-                var data = JSON.parse(response)
-                if (( data.estado != null) && (data.estado == "OK")) {
-                    
-                    bootbox.alert(data.msge);
-                } else {
-                    bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
-                }
-            },
-            error:function (jqXHR, exception) {
-                let errores = "";
-                obj = jqXHR.responseJSON.errors;
-                Object.keys(obj).forEach(function(key) {
-                  errores += obj[key];
-                })
-                bootbox.alert('Ha ocurrido un error :-( '+ errores );
-            }
-        });
-    });
-
     $('body').on('click', '#graba-cierre', function() {
         $('#graba-cierre').attr('disabled','disabled');
         var id = $('#nro_ot').val();
@@ -535,6 +502,10 @@
         var cliente = $(this).attr("cliente");
         var servicio = $(this).attr("serv");
         var estacion = $(this).attr("estacion");
+        var ot = $(this).attr("ot");
+        var tkt = $(this).attr('tkt');
+        $(".nro_ot").html(tkt);
+        $(".el_id_ot").val(ot);
         $("#bodega_origen option[value="+ tecnico +"]").attr("selected",true);
         $('#bodega_origen').trigger("change");
         if (cliente != null) {
@@ -632,6 +603,35 @@
         }
     }
 
+
+    function check_entrega(e){
+        let value = $(e).attr('attr');
+        let checkado = 0;
+        if (e.checked == true) {
+            checkado = 1;
+        }
+        let csrf_token = "{{ csrf_token() }}";
+
+        console.log("checked" + checkado);
+        $.ajax({
+            type: "GET",
+            url: "{{ url('/otequipo/check_equipos') }}/"+value+"/"+checkado,
+            dataType: "JSON",
+            //data: form,
+            cache: false,
+            success: function (data) {
+                console.log(data);
+                if ((data.success != null) && (data.success == true)){
+                    console.log("ok, checked");
+                } else {
+                    console.log("ok, no checked");
+                }
+            },
+            error: function(xhr, textStatus, errorThrown ) {
+                console.log(xhr);
+            }
+        });
+    }
 </script>
 @include('ticket_ot.entregas.jss')
 @stop

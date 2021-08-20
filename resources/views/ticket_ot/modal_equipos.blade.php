@@ -13,7 +13,7 @@
 						        <tr>
 						            <th style="width:10% !important">Cant</th>
 						            <th style="width:75% !important">Equipo</th>
-						            <th style="width:15% !important">Recibido</th>
+						            <th style="width:15% !important">Entregado</th>
 						        </tr>
 						    </thead>
 						    <tbody></tbody>
