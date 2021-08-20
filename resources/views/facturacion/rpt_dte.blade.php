@@ -91,6 +91,13 @@
                                             </thead>
                                             <tbody>
                                             @foreach($nc as $notas)
+                                                <?php
+                                                        if (($notas->DevolucionAmount >0 )||($notas->DevolucionAmount != null)){
+                                                            $ivanc=$notas->DevolucionAmount*0.19;
+                                                            $netonc=$notas->DevolucionAmount-$ivanc;
+                                                        }
+
+                                                ?>
                                                 <tr>
                                                     <td class="text-danger">{{@$notas->factura->cliente->nombre}}</td>
                                                     <td class="text-danger">{{@$notas->factura->cliente->rut}}</td>
@@ -98,8 +105,9 @@
                                                     <td class="text-danger"><strong>NC</strong></td>
                                                     <td class="text-danger">{{@$notas->NumeroDocumento}}</td>
                                                     <td class="text-danger">{{@$notas->FechaDevolucion}}</td>
-                                                    <td class="text-danger"></td>
-                                                    <td class="text-danger"></td>
+
+                                                    <td class="text-danger">{{round( $netonc*-1, 0, PHP_ROUND_HALF_UP)}}</td>
+                                                    <td class="text-danger">{{round( $ivanc*-1, 0, PHP_ROUND_HALF_UP)}}</td>
                                                     <td class="text-danger">{{@$notas->DevolucionAmount*-1}}</td>
                                                      <?php
                                                      $total_neto=$total_neto-($notas->DevolucionAmount/1.19);

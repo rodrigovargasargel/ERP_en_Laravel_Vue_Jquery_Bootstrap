@@ -267,7 +267,6 @@ class facturaController extends Controller
                     $this->enviar_documento($sql->id);
 
 
-
                 }
                 else{
                     $mensaje="No se guardó en ERP, No se envió correo ";
