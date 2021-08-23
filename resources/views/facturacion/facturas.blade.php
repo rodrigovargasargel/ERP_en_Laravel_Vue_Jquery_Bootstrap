@@ -179,6 +179,10 @@
                                         $incobrable= "Pagado!";
                                         $incobrable_clase="badge badge-mint";
                                     }
+                                    if($factura->EstatusFacturacion==2){
+                                        $incobrable= "NC";
+                                        $incobrable_clase="text danger";
+                                    }
                                      
 
                                     ?>
