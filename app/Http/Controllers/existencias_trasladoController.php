@@ -519,7 +519,7 @@ class existencias_trasladoController extends Controller
                          //dd($cantidad);
                         }
                             // si el producto existe en la ot le cambio el estado a entregado
-                            $el_entregado = TicketOtEquipo::where('ticket_ot_id', $el_id_ot)->where('equipo_id ', $rv_check[1])->update(['entregado' => 1]);
+                            $el_entregado = TicketOtEquipo::where('ticket_ot_id', $el_id_ot)->where('equipo_id', $rv_check[1])->update(['entregado' => 1]);
 
                             $existe_stock=existencia::query()->where('bodega_id','=', $request->bodega_origen)->where('producto_id','=',$rv_check[1])->where('mac_serie','=','0')->first();
                             if ($existe_stock)
