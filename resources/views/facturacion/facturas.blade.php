@@ -167,12 +167,12 @@
                                     }
                                      /* RV dice: 10/08/2021 una nueva columna llamada categoria {cobrable, incobrable} si fecha_venc > 90 dias es incobrable */
                                     if(($saldo > 100)&& ($diff_dias > 90 )){
-                                        $incobrable="Incobrable";
+                                        $incobrable="No pagado";
                                         $incobrable_clase="badge badge-danger";
 
                                     }
                                     else{
-                                        $incobrable= "Cobrable";
+                                        $incobrable= "No pagado";
                                         $incobrable_clase="badge badge-primary";
                                     }
                                     if ($saldo <=100){
