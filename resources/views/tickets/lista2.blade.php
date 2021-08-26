@@ -195,7 +195,7 @@
                                                     <a href="{{ url('/tickets/'.$ticket->id.'/edit/') }}" ><i class="fa fa-edit {{$clase}}" title="Editar Ticket"></i> </a> |
                                                 @endif
                                             @endif
-                                           <!-- <a data-toggle="modal" data-target="#myModal2"  data-id="{{@$ticket->id}}" class="open-Modal2"> <i class="fa fa-upload {{$clase}} " title="Adjuntar Imagen o Ficha"></i></a>-->
+                                           <a data-toggle="modal" data-target="#myModal2"  data-id="{{@$ticket->id}}" class="open-Modal2"> <i class="fa fa-upload {{$clase}} " title="Adjuntar Imagen o Ficha"></i></a>
                                         </td>
                                         <td class="{{$clase}}" >
                                             @if (($ticket->ot  !=  null))
