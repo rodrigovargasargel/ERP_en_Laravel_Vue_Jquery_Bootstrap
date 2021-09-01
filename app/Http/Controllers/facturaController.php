@@ -163,7 +163,7 @@ class facturaController extends Controller
         $mes_actual= $date->format('F'); // July
         $mes_anterior= $date->subMonth()->format('F'); // June
         $mes_actual="Julio";
-        $mes_anterior="Julio";
+        $mes_anterior="Agosto";
         // dd($request->factura['rut']);
         // $servicio=Servicio::query()->with('clientes')->where('id','=',$servicio)->first();
         //dd($servicio);
@@ -302,7 +302,7 @@ class facturaController extends Controller
         $mes_anterior= $date->subMonth()->format('F'); // June
 
         $mes_actual="Julio";
-        $mes_anterior="Julio";
+        $mes_anterior="Agosto";
 
         $TipoToken = $TipoToken;
         // $run = new Method;
