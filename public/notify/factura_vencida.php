@@ -59,6 +59,12 @@ function clean_text($string)
                         while($row = $result->fetch_assoc()) {
                             echo "id: " . $row["Id"]. " - rut: " . utf8_encode($row["nombre"]). " " . $row["FechaPago"]. "<br>";
 
+                            $sql2="select * from personaempresa where rut=".$row["Rut"];
+                            echo $sql2;
+                            $resultado=$conn->query($sql2);
+                            $campo=$resultado->fetch_assoc();
+                            $main_mail=$campo["correo"];
+
                             $message = '<!DOCTYPE html>
                  <html lang="es">
                  <head>
@@ -114,7 +120,7 @@ function clean_text($string)
                  <div class="mensaje">
                      <br>
                      <p>
-                     <br>Estimado Cliente '.utf8_encode($row["nombre"]).': </br>
+                     <br>Estimado Cliente '.utf8_encode($row["nombre"]).':  '.$main_mail.'</br>
                      </p>
                      <br>Le recordamos que el DTE Nro <a href="'.$row["UrlPdfBsale"].'" target="_blank">   '.$row["NumeroDocumento"].' </a>, Por un monto de $ <a href="'.$row["UrlPdfBsale"].'" target="_blank"> '.number_format( $row["monto"],0,',','.').' </a>  Vence hoy.</br> 
                      </p>
@@ -203,8 +209,8 @@ function clean_text($string)
                             $mail->FromName = "Teledata";				//Sets the From name of the message
                             $destinatario = 'rvargas@teledata.cl';
                             $ArrayCopiados = array();
-                           //  $copiados = 'fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl, fsanchez@teledata.cl';
-                              $copiados = 'varas.argel@gmail.com, rodrigo.vargas.ipla@gmail.com';
+                            $copiados = 'rvargas@teledata.cl, fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl, fsanchez@teledata.cl';
+                            //  $copiados = 'varas.argel@gmail.com, rodrigo.vargas.ipla@gmail.com';
                             $ArrayCopiados = explode(", ", $copiados);
 
                             //Para enviar un correo formateado en HTML lo cargamos con la siguiente función. Si no, puedes meterle directamente una cadena de texto.

@@ -115,12 +115,13 @@
                                     <th style="width:8% !important">Fecha Instalación</th>
                                     <th style="width:5% !important">Valor UF</th>
                                     <th style="width:8% !important">Plan</th>
+                                    <th>Tickets</th>
                                     <th style="width:5% !important">Estado</th>
                                     <th style="width:5% !important">Accion(s)</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($servicios as $row)
+                                @foreach($servicios as $index=>$row)
                                     <tr>
                                         <td>
                                             {{ $row->Id }}
@@ -147,9 +148,13 @@
                                             {{ $row->Valor }}
                                         </td>
                                         <td>{{$row->plan_nombre}}</td>
+                                        <td><a href="#" class="link_tickets" id="{{$index}}">
+                                            <i class="text-success  fa fa-ticket"> {{$row->tickets->count()}}</i></a>
+                                        </td>
                                         <td class="estado-servicio" cod="{{ $row->Codigo }}" status="{{ $row->EstatusServicio }}" finid="{{ $row->FechaInicioDesactivacion }}" ffind="{{ $row->FechaFinalDesactivacion }}" attr="{{ $row->Id }}">
                                             {{ @$row->estado_servicios->nombre }}
                                         </td>
+
                                         <td>
                                           @if ( $row->EstatusServicio == 8 )    
                                             <a class="btn-primary fa fa-user-plus fa-lg asignar-tecnico" title="Asignar a un Técnico"
@@ -504,7 +509,14 @@
             });
         });
 
+        $(document).on('click', '.link_tickets', function() {
+           alert('hola' + this.id);
+           var index=this.id;
+            // MAGIA: atrapo collection desde blade que viene del bakend
+            var tempArray = <?php echo json_encode($servicios); ?>;
 
+            console.log(tempArray[index].tickets);
+        });
 
 
     </script>
