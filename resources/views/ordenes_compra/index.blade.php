@@ -137,6 +137,7 @@
                     <select name="sel_pagado{{ @$row->id }}" id="sel_pagado{{ @$row->id }}" onchange="cambia_pagado({{ @$row->id }})">
                         <option value="NO"  {{ $pagado == 'NO' ? 'selected' : ''}} >NO</option>
                         <option value="SI"  {{ $pagado == 'SI' ? 'selected' : ''}} >SI</option>
+                        <option value="PARCIAL"  {{ $pagado == 'PARCIAL' ? 'selected' : ''}} >PARCIAL</option>
 
 
                     </select>

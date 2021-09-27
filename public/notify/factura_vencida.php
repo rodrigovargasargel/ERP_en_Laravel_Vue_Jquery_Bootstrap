@@ -184,7 +184,7 @@ function clean_text($string)
                             // ############# ENVIO DE CORREO ##########################
                             $mail = new PHPMailer();
                             $mail->IsSMTP();	                            //Sets Mailer to send message using SMTP
-                            $mail->SMTPAuth = true; 						//Sets SMTP authentication. Utilizes the Username and Password variables
+                            $mail->SMTPAuth = true; 		  				//Sets SMTP authentication. Utilizes the Username and Password variables
                             $mail->Port = '587';							//Sets the default SMTP server port
                             //Sets the SMTP hosts of your Email hosting, this for gmail
                             //El puerto 587 es soportado por la mayoría de los servidores SMTP y es útil para conexiones no encriptadas (sin TLS)

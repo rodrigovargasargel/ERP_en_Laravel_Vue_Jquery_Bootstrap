@@ -264,7 +264,7 @@
 
                                     $("#tabla_detalle2").append("</td></div>" +
                                         "<td>" + data.coleccion[i].producto.codigo_barra + "</td>" +
-                                        "<td>" + mac_serie_con_formato + "</td><td><small>" + data.coleccion[i].producto.tipo_producto.nombre + " " + data.coleccion[i].producto.marca.nombre + " " + data.coleccion[i].producto.modelo.nombre + "</small></td></tr>")
+                                        "<td>" + mac_serie_con_formato + "</td><td><small>" + data.coleccion[i].producto.tipo_producto.nombre + " " + data.coleccion[i].producto.marca.nombre +  "</small></td></tr>")
 
                                 }
 

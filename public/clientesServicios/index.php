@@ -1,4 +1,4 @@
-<?php require_once('../class/methods_global/methods.php'); ?>
+
 <!DOCTYPE html>
 <html lang="es">
 	<head>
@@ -18,7 +18,7 @@
 	</head>
 	<body>
 		<div id="container" class="effect aside-float aside-bright mainnav-sm">
-			<div class="containerHeader"><?php require('../ajax/header/mainHeader.php') ?></div>
+			<div class="containerHeader"></div>
 			<div class="boxed">
 				<div id="content-container">
 					<div id="page-title" style="padding-right: 25px;">
@@ -98,7 +98,7 @@
 						<div class='nano'>
 							<div class='nano-content'>
 								<ul id='mainnav-menu' class='list-group'>
-									<?php include('../ajax/menu/mainMenu.php') ?>
+
 								</ul>
 							</div>
 						</div>
