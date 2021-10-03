@@ -654,9 +654,26 @@ class TicketOtController extends Controller
 
     public function imagenes_ot(TicketOt $ot)
     {
-        $imagenes = TicketOtImagen::select('tipo_imagen', 'path', 'extension', 'nombre')->where('ticket_ot_id', $ot->id)->get();
+        $imagenes = TicketOtImagen::select('id','nombre','tipo_imagen', 'path', 'extension', 'nombre')->where('ticket_ot_id', $ot->id)->get();
         $ticket = Ticket::find($ot->ticket_id);
         return view('ticket_ot.modal_imagenes', compact('imagenes', 'ot', 'ticket'));
+    }
+
+    public function imagenes_ot_del($id)
+    {
+        if(TicketOtImagen::where('id',$id)->delete()){
+            $mensaje="Se ha eliminado la imagen exitosamente.";
+            $success=true;
+        }
+        else{
+
+            $mensaje="Error al intentar eliminar la imagen!";
+            $success=false;
+
+        };
+
+        return response()
+            ->json(["Success"=>$success, "msg"=>$mensaje]);
     }
 
     public function datos_cierre(Ticket $ticket){

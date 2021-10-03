@@ -82,8 +82,8 @@
                                 <a class="btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_fact}},{{$long_fact}}" target=”_blank” title="COORDENADAS"></a>
                             @endif
 
-                            <a class="btn-sm fa fa-comments" attr="{{ $row->ticket_id }}" title="COMENTARIOS" crea="{{ @$row->crea }}" area="{{ @$row->area }}" cli="{{ @$row->cliente }}" est="{{ @$row->estacion }}" fecha="{{ @$row->fecha_visita }}" tech="{{ @$row->tecnico }}" ></a>
-
+                            <!--<a class="btn-sm fa fa-comments" attr="{{ $row->ticket_id }}" title="COMENTARIOS" crea="{{ @$row->crea }}" area="{{ @$row->area }}" cli="{{ @$row->cliente }}" est="{{ @$row->estacion }}" fecha="{{ @$row->fecha_visita }}" tech="{{ @$row->tecnico }}" ></a>-->
+                                <a href="#" onclick="cargarComentarios({{$row}})"><i class="fa fa-comment   text-danger" title="Comentarios"></i>  </a>
                             @if ($row->estado_id < 8)
                                 <a class="btn-sm fa fa-edit" href="{{ route('ots.edit', $row->ticket_id) }}" title="EDITAR"></a>
                             @endif
@@ -143,8 +143,8 @@
                                 <a class="btn-sm fa fa-globe fa-2x" href="https://www.google.es/maps?q={{$lat_fact}},{{$long_fact}}" target=”_blank” title="COORDENADAS"></a>
                             @endif
 
-                            <a class="text-info btn-sm fa fa-comments fa-2x" attr="{{ $row->ticket_id }}" title="COMENTARIOS" crea="{{ @$row->crea }}" area="{{ @$row->area }}" cli="{{ @$row->cliente }}" est="{{ @$row->estacion }}" fecha="{{ @$row->fecha_visita }}" tech="{{ @$row->tecnico }}" ></a>
-
+                            <!--<a class="text-info btn-sm fa fa-comments fa-2x" attr="{{ $row->ticket_id }}" title="COMENTARIOS" crea="{{ @$row->crea }}" area="{{ @$row->area }}" cli="{{ @$row->cliente }}" est="{{ @$row->estacion }}" fecha="{{ @$row->fecha_visita }}" tech="{{ @$row->tecnico }}" ></a>-->
+                                <a href="#" onclick="cargarComentarios({{$row}})"><i class="fa fa-comment   text-danger" title="Comentarios"></i>  </a>
                             @if (($row->estado_id < 7)&&(@Auth::user()->nivel !=1))
                                 <a class="btn-sm fa fa-edit" href="{{ route('ots.edit', $row->ticket_id) }}" title="EDITAR"></a>
                             @endif
@@ -183,6 +183,35 @@
 	{!! $data->links() !!}
 	<p class="text-center text-primary"><small> -- . -- </small></p>
 
+</div>
+<!-- historial -->
+<div class="modal fade" id="myModal_historial" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">Historial Ticket <div id="encabezado_ticket"></div></h4>
+            </div>
+            <div class="modal-body">
+                <h3 style="width: 100%;background-color:#4CAF50;color:#fff;padding:0.1em;">Comentarios</h3>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="tabla_comentarios"></div>
+                    </div>
+                </div>
+                <h3 style="width: 100%;background-color:#03A9F4;color:#fff;padding:0.1em;">Eventos</h3>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="tabla_auditoria"></div>
+                    </div>
+                </div>
+            </div>
+            {{-- <div class="modal-footer">
+              <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-primary">Save changes</button>
+            </div> --}}
+        </div>
+    </div>
 </div>
 @endsection
 
@@ -632,6 +661,88 @@
             }
         });
     }
+function cargarComentarios(ticket){
+    console.log(ticket);
+    console.log('idtiket: ',ticket.ticket_id);
+    $.ajax({
+        type:'GET',
+        dataType:'json',
+        url:`{{ url('/') }}/ticket/${ticket.id}/resumen_historico`,
+
+        success:function(data){
+
+            let encabezado;
+            let comentarios = data.comentarios;
+            let auditorias = data.auditorias;
+            if (ticket.cliente !== null) {
+                $('#encabezado_ticket').html('Id N° '+ticket.ticket_id + ' ||  Creado Por: '+ticket.crea + ' ||  Area: '+ticket.area + ' || Cliente: '+ticket.cliente);
+            }
+            else{
+                $('#encabezado_ticket').html('Id N° '+ticket.ticket_id + ' ||  Creado Por: '+ticket.crea + ' ||  Area: '+ticket.area );
+            }
+
+            let tabla_comentarios = `
+                    <div class="table-responsive">
+                    <table class="table table-bordered">
+                                <th>
+                                    Fecha
+                                </th>
+                                <th>
+                                    Usuario
+                                </th>
+                                 <th>
+                                    Area
+                                </th>
+                                <th>
+                                    Comentario
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+            tabla_comentarios += '<tr><td>'+ticket.created_at+'</td><td>'+ticket.creado+'</td><td>'+ticket.area+'</td><td>'+ticket.descripcion+'</td></tr>'
+            comentarios.forEach(c => {
+                tabla_comentarios += `<tr><td>${c.created_at}</td><td>${c.usuario.nombre}</td><td>${c.usuario.area.nombre}</td><td>${c.comentario}</td></tr>`;
+        });
+            tabla_comentarios += `</tbody></table></div>`;
+
+            $('#tabla_comentarios').html(tabla_comentarios);
+
+
+            /*tabla auditoria*/
+            let tabla_auditoria = `
+                    <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Fecha
+                                </th>
+                                <th>
+                                    Evento
+                                </th>
+                                <th>
+                                    Usuario
+                                </th>
+                                <th>
+                                    Comentario
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+            auditorias.forEach(c => {
+                tabla_auditoria += `<tr><td>${c.created_at}</td><td>${c.ticket_auditoria_evento.nombre}</td><td>${c.usuario.nombre}</td><td>${c.comentario}</td></tr>`;
+        });
+            tabla_auditoria += `</tbody></table></div>`;
+
+            $('#tabla_auditoria').html(tabla_auditoria);
+
+            $('#myModal_historial').modal('show');
+
+
+        }
+
+    });
+};
 </script>
 @include('ticket_ot.entregas.jss')
 @stop

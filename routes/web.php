@@ -66,6 +66,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/ots/cierre/{id}', 'TicketOtController@cierre_ot')->name('ots.cierre');
         Route::post('/ots/cerrar_ot/{id}', 'TicketOtController@cerrar_ot')->name('ots.cerrar_ot');
         Route::get('/ots/imagenes/{ot}', 'TicketOtController@imagenes_ot')->name('ots.imagenes');
+        Route::get('/ots/imagenes_del/{id}', 'TicketOtController@imagenes_ot_del')->name('ots.imagenes_del');
         Route::get('/ots/datos_cierre/{ticket}', 'TicketOtController@datos_cierre')->name('ots.datos_cierre');
 
         Route::post('/ots/subir_foto', 'TicketOtController@subir_fotos')->name('ots.subir_foto');

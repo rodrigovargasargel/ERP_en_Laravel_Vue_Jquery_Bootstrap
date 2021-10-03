@@ -108,6 +108,8 @@
     <h4 class="sub-titulo">Técnico: <span class="parrafo">
       @if ( ($ticket->tecnico_id != null) && (isset($ticket->tecnico->nombre)))
         {{ @$ticket->tecnico->nombre }}
+          {{@$ticket->servicios->Latitud}} {{@$ticket->servicios->Longitud}}
+                <a class="btn-sm fa fa-globe fa-2x" href="https://www.google.es/maps?q={{@$ticket->servicios->Latitud}},{{@$ticket->servicios->Longitud}}" target=”_blank” title="COORDENADAS"></a>
       @else
         No Asignado
       @endif

@@ -80,7 +80,7 @@
 					<div id="shoots" class="owl-carousel owl-theme" >
 		            @foreach($imagenes as $img )
 		            	@if ($img->extension == 'jpeg' || $img->extension == 'jpg' || $img->extension == 'png')
-			            	<div class="item">
+			            	<div class="item"><a class="borra_foto text-danger" title="Borrar Foto" id="{{@$img->id}}"> <i class=" text-danger fa fa-trash-o  "></i> Eliminar</a>
 			            		<a class="lightbox" href="{{url('/')}}/storage{{$img->path}}">
 			            			<img src="{{url('/')}}/storage{{$img->path}}" alt="" class="img-responsive" style="max-width:300px; max-height:300px;">
 			            			<p class="text-center">{{ @$img->getTipoImagen($img->tipo_imagen)['tipo'] ." ". @$img->getTipoImagen($img->tipo_imagen)['nombre'] }}</p>
@@ -117,4 +117,39 @@
 	<script src="{{ asset('js/plugins/carousel/jquery.magnific-popup.min.js') }}"></script>
 	<script src="{{ asset('js/plugins/carousel/jquery.easing.1.3.js') }}"></script>
 	<script src="{{ asset('js/plugins/carousel/custom.js') }}"></script>
+
+	<script>
+        $('.borra_foto').click(function () {
+            // alert('hoola');
+            //alert(this.id);
+            var dis=this;
+
+            swal({
+                    title: "Espera!.. vas a eliminar la foto?",
+                    text: "Tal ves te equivocaste al subir la imagen",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#DD6B55",
+                    confirmButtonText: "Sí, me equivoqué, borrar imagen",
+                    cancelButtonText: "No, la imagen es correcta.",
+                    closeOnConfirm: false,
+                    closeOnCancel: false },
+                function (isConfirm) {
+                    if (isConfirm) {
+                        //console.log('holaa: '+ (dis.name));
+                        $.get("/ots/imagenes_del/"+dis.id+"", function (response) {
+                            alert('Registro eliminado');
+                            //$(dis).closest('tr').remove();
+
+                        });
+                        swal("Eliminado!", "Este registro ha sido eliminado.", "success");
+                        location.reload();
+
+                    } else {
+                        swal("Cancelado", "Este registro aun sigue vigente :)", "error");
+                    }
+                });
+        })
+	</script>
+
 @stop
