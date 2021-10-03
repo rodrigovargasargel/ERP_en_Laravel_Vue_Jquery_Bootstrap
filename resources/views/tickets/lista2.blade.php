@@ -134,7 +134,7 @@
                                             else
                                                 $contact=$ticket->contacto;
                                             ?>
-                                            {{$contact}} 
+                                            {{$contact}}
                                         </td>
 
 

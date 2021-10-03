@@ -39,6 +39,7 @@
                 <thead>
                     <tr>
                         <th class="table-success"> N° OT </th>
+                        <th class="table-success"> Tipo  </th>
                         <th class="table-success"> Cliente </th>
                         <th class="table-success"> Servicio </th>
                         <th class="table-success"> Fecha Visita </th>
@@ -62,6 +63,7 @@
                         <td> {{ @$row->ticket_id }}
                             <a class="fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
                         </td>
+                        <td>{{@$row->nombre_tipo}}</td>
                         <td> {{ @$row->cliente}} </td>
                         <td>  @if (@$row->Conexion == "")
                                 {{ @$row->Codigo }} @else {{ @$row->Conexion }} @endif</td>
@@ -118,6 +120,7 @@
                     <th class="table-success"> N° OT </th>
                     <th class="table-success"> Opciones </th>
                     <th class="table-success"> Cliente </th>
+                    <th class="table-success"> Tipo  </th>
                     <th class="table-success"> Fecha Visita </th>
                     <th class="table-success"> Técnico</th>
                     <th class="table-success"> Estado </th>
@@ -170,6 +173,7 @@
                         </td>
 
                         <td> {{ @$row->cliente}} </td>
+                        <td>{{@$row->nombre_tipo}}</td>
                         <td> {{ @$row->fecha_visita }} </td>
                         <td> {{ @$row->tecnico }} </td>
                         <td class="ot-{{ $row->id }}"> <span class="{{ @$row->badgesName() }}"> {{ @$row->estado }} </span>  </td>
