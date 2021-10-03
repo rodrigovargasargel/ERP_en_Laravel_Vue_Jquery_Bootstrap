@@ -125,20 +125,20 @@
             var dis=this;
 
             swal({
-                    title: "Espera!.. vas a eliminar la foto?",
-                    text: "Tal ves te equivocaste al subir la imagen",
+                    title: "Espera!  vas a eliminar la foto?",
+                    text: "¿ te equivocaste al subir la foto?",
                     type: "warning",
                     showCancelButton: true,
                     confirmButtonColor: "#DD6B55",
-                    confirmButtonText: "Sí, me equivoqué, borrar imagen",
-                    cancelButtonText: "No, la imagen es correcta.",
+                    confirmButtonText: "Sí,  eliminar no mas",
+                    cancelButtonText: "No, la foto es correcta.",
                     closeOnConfirm: false,
                     closeOnCancel: false },
                 function (isConfirm) {
                     if (isConfirm) {
                         //console.log('holaa: '+ (dis.name));
                         $.get("/ots/imagenes_del/"+dis.id+"", function (response) {
-                            alert('Registro eliminado');
+                           // alert('Registro eliminado');
                             //$(dis).closest('tr').remove();
 
                         });
