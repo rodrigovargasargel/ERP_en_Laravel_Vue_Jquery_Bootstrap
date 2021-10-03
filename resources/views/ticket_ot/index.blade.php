@@ -667,13 +667,15 @@ function cargarComentarios(ticket){
     $.ajax({
         type:'GET',
         dataType:'json',
-        url:`{{ url('/') }}/ticket/${ticket.id}/resumen_historico`,
+        url:`{{ url('/') }}/ticket/${ticket.ticket_id}/resumen_historico`,
 
         success:function(data){
 
             let encabezado;
             let comentarios = data.comentarios;
+            console.log('coment'+comentarios);
             let auditorias = data.auditorias;
+            console.log('audit'+auditorias);
             if (ticket.cliente !== null) {
                 $('#encabezado_ticket').html('Id N° '+ticket.ticket_id + ' ||  Creado Por: '+ticket.crea + ' ||  Area: '+ticket.area + ' || Cliente: '+ticket.cliente);
             }
