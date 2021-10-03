@@ -701,7 +701,7 @@ function cargarComentarios(ticket){
                             </tr>
                         </thead>
                         <tbody>`;
-            tabla_comentarios += '<tr><td>'+ticket.created_at+'</td><td>'+ticket.creado+'</td><td>'+ticket.area+'</td><td>'+ticket.descripcion+'</td></tr>'
+            tabla_comentarios += '<tr><td></td><td></td><td></td><td></td></tr>'
             comentarios.forEach(c => {
                 tabla_comentarios += `<tr><td>${c.created_at}</td><td>${c.usuario.nombre}</td><td>${c.usuario.area.nombre}</td><td>${c.comentario}</td></tr>`;
         });

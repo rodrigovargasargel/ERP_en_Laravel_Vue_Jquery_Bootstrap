@@ -82,11 +82,13 @@
                                     <th>Id</th>
                                     <th>Fecha Hora</th>
                                     <th>Modificado</th>
+                                    <th>Tipo</th>
                                     <th>Solicitante</th>
-                                    <th>Contacto</th>
+                                    <th width="10%">Contacto</th>
 
                                     <th>Cliente</th>
-                                    <th>Creado Por</th>
+                                    <th>Servicio</th>
+                                    <th>Responsable</th>
                                     <th>Area</th>
                                     <th>Estado</th>
                                     <th>Archivos</th>
@@ -117,15 +119,32 @@
                                             {{@$ticket->updated_at}}
                                         </td>
                                         <td class="{{$clase}}">
+                                            @if($ticket->area=="Logística")
+                                            {{@$ticket->nombre_tipo}}
+                                                @endif
+                                        </td>
+                                        <td class="{{$clase}}">
                                             {{@$ticket->nombre_solicitante}}
                                         </td>
                                         <td class="{{$clase}}">
-                                            {{@$ticket->contacto}}
+                                            <?php
+                                            $contacto=explode(" ",$ticket->contacto);
+                                            if (strlen($contacto[0])>10)
+                                                $contact="Modifique contacto";
+                                            else
+                                                $contact=$ticket->contacto;
+                                            ?>
+                                            {{$contact}} 
                                         </td>
 
 
                                         <td class="{{$clase}}">
                                             {{@$ticket->cliente}}
+
+                                        </td>
+                                        <td class="{{$clase}}">
+
+                                            <span class="text-info">{{@$ticket->conexion}} {{@$ticket->direccion}}</span>
                                         </td>
 
                                         <td class="{{$clase}}">
