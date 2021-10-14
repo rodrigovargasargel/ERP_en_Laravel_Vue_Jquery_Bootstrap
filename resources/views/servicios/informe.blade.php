@@ -4,6 +4,15 @@
 @endsection
 @section('content')
 
+    <?php
+
+    use Carbon\Carbon;
+    Carbon::setLocale('es');
+    //$carbon = new \Carbon\Carbon();
+
+
+    ?>
+
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-10">
             <h2>Teledata ERP</h2>
@@ -52,6 +61,8 @@
                                     <th>Año Desact</th>
                                     <th>Mes Desact</th>
                                     <th>último Cobro</th>
+                                    <th>Año U. Cobro</th>
+                                    <th>Mes U. Cobro</th>
                                     <th>Plan</th>
                                     <th>Velocidad</th>
 
@@ -105,6 +116,15 @@
                                         <td>
                                             {{$servicio->FechaUltimoCobro}}
                                         </td>
+
+                                        <?php
+                                        $fecha1=Carbon::parse($servicio->FechaUltimoCobro);
+                                        $mes_actual= $fecha1->format('m');
+                                            $ano=$fecha1->format('Y');
+                                        $fecha1=$fecha1->format('d-m-Y');
+                                        ?>
+                                        <td>{{$ano}}</td>
+                                        <td>{{$mes_actual}}</td>
                                         <td>
                                             {{$servicio->PLAN}}
                                         </td>

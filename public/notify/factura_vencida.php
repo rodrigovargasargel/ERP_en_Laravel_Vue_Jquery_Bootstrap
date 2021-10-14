@@ -17,6 +17,8 @@ $rut = '';
 $email = '';
 $telefono = '';
 $mensaje = '';
+$cc="";
+$contador=0;
 function clean_text($string)
 {
     $string = trim($string);
@@ -40,6 +42,7 @@ function clean_text($string)
                 if ($conn->connect_error) {
                     die("Conexion fallida: " . $conn->connect_error);
                 }
+
                 $pos = strpos($rut, "-");
                 $run = "";
                 $digito = "";
@@ -50,21 +53,76 @@ function clean_text($string)
                 }
 
                 $sql = "select * from view_factura_vencida_hoy ";
-               // echo $sql;
+                echo $sql;
                 $result=$conn->query($sql);
 
                 if ($result){
                     if ($result && $result->num_rows > 0) {
                         // output data of each row
                         while($row = $result->fetch_assoc()) {
+                            $contador++;
+                            $contactos=array();
+                            $cc="";
+                            $deuda=0;
+                            $bandera_deuda=0;
+                            $respuesta="";
                             echo "id: " . $row["Id"]. " - rut: " . utf8_encode($row["nombre"]). " " . $row["FechaPago"]. "<br>";
 
                             $sql2="select * from personaempresa where rut=".$row["Rut"];
                             echo $sql2;
-                            $resultado=$conn->query($sql2);
-                            $campo=$resultado->fetch_assoc();
-                            $main_mail=$campo["correo"];
 
+                            $resultado=$conn->query($sql2);
+                            if ($resultado){
+                            $campo=$resultado->fetch_row();
+                            $main_mail=$campo[7];
+                           }
+                            $sql3="select * from view_contactos where rut=".$row["Rut"];
+                            $result3=$conn->query($sql3);
+                            if ($result3 && $result3->num_rows > 0) {
+                                while($row3 = $result3->fetch_assoc()) {
+                                    array_push($contactos, $row3["correo2"]);
+                                    $cc=$cc.", ".$row3["correo2"];
+                                }
+                            }
+
+
+                            if ($conn2->connect_error) {
+                                die("Conexion fallida: " . $conn2->connect_error);
+                            }
+                            else{
+
+
+                                $consulta4="call busca_deudas(".$row["Rut"].")";
+                                echo $consulta4;
+
+                                $resultado4 = mysqli_query($conn2, $consulta4);
+                                echo "nnn: ".$resultado4->num_rows ;
+                                if ($resultado4 && $resultado4->num_rows > 0) {
+
+                                    /* obtener el array de objetos */
+                                    while ($fila4 = $resultado4->fetch_row()) {
+                                        if ((  $fila4[7]> 1000)||($fila4[7]=="")||($fila4[7]==null)){
+                                            $deuda= $deuda+round($fila4[5], 0, PHP_ROUND_HALF_UP);
+                                            $bandera_deuda=1;
+                                            $nombre=$fila4[0];
+                                        }
+                                        if ($bandera_deuda==1){
+                                            $deuda=round( $deuda, 0, PHP_ROUND_HALF_UP);
+                                            $deuda=number_format($deuda,0,',','.');
+                                            $respuesta= "El Monto a Pagar es de  $".$deuda;
+                                        }
+                                        else{
+                                            $respuesta="No tiene Deudas";
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    $respuesta="No tiene + DTE" . $contador;
+                                }
+                            }
+
+                           $conn2->close();
                             $message = '<!DOCTYPE html>
                  <html lang="es">
                  <head>
@@ -120,11 +178,12 @@ function clean_text($string)
                  <div class="mensaje">
                      <br>
                      <p>
-                     <br>Estimado Cliente '.utf8_encode($row["nombre"]).':  '.$main_mail.'</br>
+                     <br>Estimado Cliente '.utf8_encode($row["nombre"]).',  Destinatarioss:  '.$main_mail.', '.$cc.' </br>
                      </p>
                      <br>Le recordamos que el DTE Nro <a href="'.$row["UrlPdfBsale"].'" target="_blank">   '.$row["NumeroDocumento"].' </a>, Por un monto de $ <a href="'.$row["UrlPdfBsale"].'" target="_blank"> '.number_format( $row["monto"],0,',','.').' </a>  Vence hoy.</br> 
                      </p>
                      <p>
+                     <p> Deuda anterior: '.$respuesta.'</p>
                      <br>
                       Favor regularizar el pago para evitar la suspensión de sus servicios
                     </br>
@@ -209,8 +268,8 @@ function clean_text($string)
                             $mail->FromName = "Teledata";				//Sets the From name of the message
                             $destinatario = 'rvargas@teledata.cl';
                             $ArrayCopiados = array();
-                            $copiados = 'rvargas@teledata.cl, fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl, fsanchez@teledata.cl';
-                            //  $copiados = 'varas.argel@gmail.com, rodrigo.vargas.ipla@gmail.com';
+                            //$copiados = 'rvargas@teledata.cl, fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl, fsanchez@teledata.cl';
+                            $copiados = 'varas.argel@gmail.com, rodrigo.vargas.ipla@gmail.com';
                             $ArrayCopiados = explode(", ", $copiados);
 
                             //Para enviar un correo formateado en HTML lo cargamos con la siguiente función. Si no, puedes meterle directamente una cadena de texto.
@@ -232,7 +291,7 @@ function clean_text($string)
 
                         }
                     } else {
-                        echo "0 results";
+                        echo "0 results".$result->num_rows;
                     }
                 } //$result
                 else  //$result
