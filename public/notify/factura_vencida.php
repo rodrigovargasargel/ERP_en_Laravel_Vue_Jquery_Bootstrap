@@ -274,7 +274,7 @@ function clean_text($string)
                             $destinatario = 'rvargas@teledata.cl';
                             $ArrayCopiados = array();
                             $copiados = 'rvargas@teledata.cl, fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl, fsanchez@teledata.cl';
-                            $copiados = 'varas.argel@gmail.com, rodrigo.vargas.ipla@gmail.com';
+                            //$copiados = 'varas.argel@gmail.com, rodrigo.vargas.ipla@gmail.com';
                             $ArrayCopiados = explode(", ", $copiados);
 
                             //Para enviar un correo formateado en HTML lo cargamos con la siguiente función. Si no, puedes meterle directamente una cadena de texto.
