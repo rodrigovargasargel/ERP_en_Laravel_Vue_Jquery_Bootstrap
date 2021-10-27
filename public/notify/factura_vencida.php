@@ -178,7 +178,7 @@ function clean_text($string)
                  </head>
                  <body>
                  <div class="titulo">
-                     Aviso de Vencimiento DTE (testing mail)
+                     Aviso de Vencimiento DTE 
                  </div>
                  <div class="mensaje">
                      <br>
