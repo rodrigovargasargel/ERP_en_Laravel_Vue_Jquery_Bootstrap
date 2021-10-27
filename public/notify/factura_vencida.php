@@ -52,7 +52,7 @@ function clean_text($string)
                     $digito = $rut_separado[1];
                 }
 
-                $sql = "select * from view_factura_vencida_hoy ";
+                $sql = "select * from view_factura_vencida_hoy  where FechaPago IS NULL ";
                 echo $sql;
                 $result=$conn->query($sql);
 
@@ -74,9 +74,9 @@ function clean_text($string)
                             $resultado=$conn->query($sql2);
                             if ($resultado){
                             $campo=$resultado->fetch_row();
-                            $main_mail=$campo[7];
+                            $main_mail=$campo[6];
                            }
-                            $sql3="select * from view_contactos where rut=".$row["Rut"];
+                          $sql3="select * from view_contactos where rut=".$row["Rut"];
                             $result3=$conn->query($sql3);
                             if ($result3 && $result3->num_rows > 0) {
                                 while($row3 = $result3->fetch_assoc()) {
@@ -86,43 +86,48 @@ function clean_text($string)
                             }
 
 
-                            if ($conn2->connect_error) {
-                                die("Conexion fallida: " . $conn2->connect_error);
-                            }
-                            else{
 
 
-                                $consulta4="call busca_deudas(".$row["Rut"].")";
+                                //$consulta4="call busca_facturas(". $row["Rut"] .")";
+                                $consulta4="select * from deudas where Rut = ".$row["Rut"] . " and monto_pagado IS NULL";
                                 echo $consulta4;
 
-                                $resultado4 = mysqli_query($conn2, $consulta4);
-                                echo "nnn: ".$resultado4->num_rows ;
-                                if ($resultado4 && $resultado4->num_rows > 0) {
-
+                                //$resultado4 = mysqli_query($conn, $consulta4);
+                                $resultado4=$conn->query($consulta4);
+                                echo "nnn: ".$resultado4->num_rows;
+                                $num_docs=intval($resultado4->num_rows);
+                                $num_docs=($num_docs - 1) ;
+                                if (($resultado4) && ($resultado4->num_rows > 0)) {
+                                    $respuesta= " No registra deuda";
                                     /* obtener el array de objetos */
                                     while ($fila4 = $resultado4->fetch_row()) {
-                                        if ((  $fila4[7]> 1000)||($fila4[7]=="")||($fila4[7]==null)){
-                                            $deuda= $deuda+round($fila4[5], 0, PHP_ROUND_HALF_UP);
-                                            $bandera_deuda=1;
-                                            $nombre=$fila4[0];
-                                        }
-                                        if ($bandera_deuda==1){
-                                            $deuda=round( $deuda, 0, PHP_ROUND_HALF_UP);
-                                            $deuda=number_format($deuda,0,',','.');
-                                            $respuesta= "El Monto a Pagar es de  $".$deuda;
-                                        }
-                                        else{
-                                            $respuesta="No tiene Deudas";
+                                        if ($row["NumeroDocumento"]!=$fila4["2"]) //para que no tome en cuenta el documento que vence hoy, ya que la query igual lo trae como deuda
+                                        {
+                                            if ((  $fila4[9]> 1000)||($fila4[9]=="")||($fila4[9]==null)){
+                                                $rvdeuda=round($fila4[7], 0, PHP_ROUND_HALF_UP);
+                                                $deuda= $deuda+intval($rvdeuda);
+                                                $bandera_deuda=1;
+                                                $nombre=$fila4[0];
+                                            }
+
                                         }
                                     }
+                                    if ($bandera_deuda==1){
+                                        $deuda=round( $deuda, 0, PHP_ROUND_HALF_UP);
+                                        $deuda=number_format($deuda,0,',','.');
+                                        $respuesta= "<br> <text style='color: #ae1c17;'>Usted tiene ".$num_docs ." Documentos atrasados  </text></br><br> Por un Monto total de  $".$deuda;
+                                    }
+                                    else{
+                                        $respuesta=" No tiene Deudas ";
+                                    }
                                 }
-                                else
-                                {
-                                    $respuesta="No tiene + DTE" . $contador;
+                                else{
+                                    $respuesta= " No registra deuda";
                                 }
-                            }
 
-                           $conn2->close();
+
+
+
                             $message = '<!DOCTYPE html>
                  <html lang="es">
                  <head>
@@ -178,7 +183,7 @@ function clean_text($string)
                  <div class="mensaje">
                      <br>
                      <p>
-                     <br>Estimado Cliente '.utf8_encode($row["nombre"]).',  Destinatarioss:  '.$main_mail.', '.$cc.' </br>
+                     <br>Estimado Cliente '.utf8_encode($row["nombre"]).',  Destinatarios:  '.$main_mail.', '.$cc.' </br>
                      </p>
                      <br>Le recordamos que el DTE Nro <a href="'.$row["UrlPdfBsale"].'" target="_blank">   '.$row["NumeroDocumento"].' </a>, Por un monto de $ <a href="'.$row["UrlPdfBsale"].'" target="_blank"> '.number_format( $row["monto"],0,',','.').' </a>  Vence hoy.</br> 
                      </p>
@@ -268,7 +273,7 @@ function clean_text($string)
                             $mail->FromName = "Teledata";				//Sets the From name of the message
                             $destinatario = 'rvargas@teledata.cl';
                             $ArrayCopiados = array();
-                            //$copiados = 'rvargas@teledata.cl, fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl, fsanchez@teledata.cl';
+                            $copiados = 'rvargas@teledata.cl, fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl, fsanchez@teledata.cl';
                             $copiados = 'varas.argel@gmail.com, rodrigo.vargas.ipla@gmail.com';
                             $ArrayCopiados = explode(", ", $copiados);
 

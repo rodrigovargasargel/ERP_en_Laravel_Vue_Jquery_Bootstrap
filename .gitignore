@@ -5,7 +5,7 @@
 /storage/*.key
 /vendor
 
-/public/notify
+
 
 /storage
 
