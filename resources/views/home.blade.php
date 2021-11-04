@@ -534,7 +534,7 @@
     <div class="col-lg-12">
         <div class="ibox float-e-margins">
             <div class="ibox-title">
-                <h3><i class="fa fa-ticket"></i> TICKETS   <span class="text-danger"> Ultimos 30 dias </span></h3>
+                <h1><i class="fa fa-ticket"></i> TICKETS   <span class="text-danger"> Ultimos 30 dias </span></h1>
                 <div class="pull-right">
                     <!--<div class="btn-group">
                         <button type="button" class="btn btn-xs btn-white active">Today</button>
