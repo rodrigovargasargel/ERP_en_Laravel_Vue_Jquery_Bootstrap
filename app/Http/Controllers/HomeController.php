@@ -66,7 +66,7 @@ class HomeController extends Controller
             ->join('ticket_estado', 'tickets.estado_id', '=', 'ticket_estado.id')
             ->groupBy(DB::raw('estado_id'))
             ->OrderBy('cantidad', 'desc')->get();
-        $tot_ticket=Ticket::all();
+        $tot_ticket=Ticket::query()->where('created_at','>=','2021-01-01')->get();
         /*$tot_tickets_creados=Ticket::query()->where('estado_id', '=','1')->get();
         $tot_ticket_agendados=Ticket::query()->where('estado_id', '=','3')->get();
         $tot_ticket_cerrados=Ticket::query()->where('estado_id', '=','8')->get();*/
