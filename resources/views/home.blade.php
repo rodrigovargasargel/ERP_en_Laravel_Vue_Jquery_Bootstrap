@@ -534,7 +534,7 @@
     <div class="col-lg-12">
         <div class="ibox float-e-margins">
             <div class="ibox-title">
-                <h5><i class="fa fa-ticket"></i> TICKETS   <span class="text-danger"> (Datos de prueba aún) </span></h5>
+                <h3><i class="fa fa-ticket"></i> TICKETS   <span class="text-danger"> Ultimos 30 dias </span></h3>
                 <div class="pull-right">
                     <!--<div class="btn-group">
                         <button type="button" class="btn btn-xs btn-white active">Today</button>
@@ -547,35 +547,32 @@
                 <div class="row">
                     <div class="col-lg-9">
                         <div class="flot-chart">
+
                             <div class="flot-chart-content" id="flot-dashboard-chart"></div>
                         </div>
                     </div>
                     <div class="col-lg-3">
                         <ul class="stat-list">
                             <li>
-                                <h2 class="no-margins">862</h2>
-                                <small>Total Tickets Ingresados</small>
+                                <h2 class="no-margins">{{$tot_ticket}}</h2>
+                                <h3>Total Tickets  año 2021</h3>
                                 <div class="stat-percent">100% <i class="fa fa-level-up text-navy"></i></div>
                                 <div class="progress progress-mini">
-                                    <div style="width: 48%;" class="progress-bar"></div>
+                                    <div style="width: 100%;" class="progress-bar"></div>
                                 </div>
                             </li>
+                            @foreach($contador_tickets as $ct)
+                                <li>
+                                    <h2 class="no-margins">{{$ct->cantidad}}</h2>
+                                    <h3> Tickets {{$ct->estado}} año 2021</h3>
+                                    <div class="stat-percent">{{number_format(($ct->cantidad/$tot_ticket)*100,'1',',','.')}}% <i class="fa fa-level-up text-navy"></i></div>
+                                    <div class="progress progress-mini">
+                                        <div style="width:{{($ct->cantidad/$tot_ticket)*100}}%;" class="progress-bar"></div>
+                                    </div>
+                                </li>
+                                @endforeach
                             <li>
-                                <h2 class="no-margins ">172</h2>
-                                <small>Tickets Abiertos</small>
-                                <div class="stat-percent">20% <i class="fa fa-level-down text-navy"></i></div>
-                                <div class="progress progress-mini">
-                                    <div style="width: 60%;" class="progress-bar"></div>
-                                </div>
-                            </li>
-                            <li>
-                                <h2 class="no-margins ">663</h2>
-                                <small>Tickets Cerrados</small>
-                                <div class="stat-percent">80% <i class="fa fa-bolt text-navy"></i></div>
-                                <div class="progress progress-mini">
-                                    <div style="width: 22%;" class="progress-bar"></div>
-                                </div>
-                            </li>
+
                         </ul>
                     </div>
                 </div>
@@ -587,6 +584,7 @@
 @endif
 <!--The div element for the map -->
 <!--<div id="map"></div>-->
+
 
 
 <script>
@@ -617,6 +615,28 @@
     <script>
         $(document).ready(function () {
 
+            var tempArray = <?php echo json_encode($tickets_creados); ?>;
+            var tempArray2 = <?php echo json_encode($tickets_gestionados); ?>;
+           //console.log("holaaa"+ tempArray);
+            var cont=0;
+            var cont2=0;
+            var conta=0;
+
+            tempArray.forEach(function() {
+
+                console.log("holaaa!" +  tempArray[conta].mes + " "+ tempArray[conta].dia +" "+ tempArray[conta].cantidad);
+                conta=parseInt(conta)+1;
+            })
+            //var tkt_creados="[gd(2021, 10, "+tempArray[0].dia+"), "+tempArray[0].cantidad+"]";
+            //var tkt_modificados="[gd(2021, 10, "+tempArray2[0].dia+"), "+tempArray2[0].cantidad+"]";
+
+
+
+
+
+
+           // console.log(tkt_creados);
+           // console.log(tkt_modificados);
             //Flot Bar Chart
         @if(@Auth::user()->area_id == 7)
 
@@ -656,38 +676,53 @@
 
             // tikets********************************************************
 
+
+
             var data2 = [
-                [gd(2012, 3, 1), 7], [gd(2012, 3, 2), 6], [gd(2012, 3, 3), 4], [gd(2012, 3, 4), 8],
-                [gd(2012, 3, 5), 9], [gd(2012, 3, 6), 7], [gd(2012, 3, 7), 5], [gd(2012, 3, 8), 4],
-                [gd(2012, 3, 9), 7], [gd(2012, 3, 10), 8], [gd(2012, 3, 11), 9], [gd(2012, 3, 12), 6],
-                [gd(2012, 3, 13), 4], [gd(2012, 3, 14), 5], [gd(2012, 3, 15), 11], [gd(2012, 3, 16), 8],
-                [gd(2012, 3, 17), 8], [gd(2012, 3, 18), 11], [gd(2012, 3, 19), 11], [gd(2012, 3, 20), 6],
-                [gd(2012, 3, 21), 6], [gd(2012, 3, 22), 8], [gd(2012, 3, 23), 11], [gd(2012, 3, 24), 13],
-                [gd(2012, 3, 25), 7], [gd(2012, 3, 26), 9], [gd(2012, 3, 27), 9], [gd(2012, 3, 28), 8],
-                [gd(2012, 3, 29), 5], [gd(2012, 3, 30), 8], [gd(2012, 3, 31), 25]
+
+                [gd(2021, tempArray[0].mes,  tempArray[0].dia), tempArray[0].cantidad],
+                /*[gd(2021, 10, 1), 9] , [gd(2021, 10, 1), 9] , [gd(2021, 10, 4), 19] , [gd(2021, 10, 5), 8] ,
+                [gd(2021, 10, 6), 5] , [gd(2021, 10, 7), 18] , [gd(2021, 10, 8), 7] , [gd(2021, 10, 9), 4] ,
+                [gd(2021, 10, 10), 2] , [gd(2021, 10, 11), 4] , [gd(2021, 10, 12), 6] , [gd(2021, 10, 13), 2] ,
+                [gd(2021, 10, 14), 3] , [gd(2021, 10, 15), 13] , [gd(2021, 10, 16), 1] , [gd(2021, 10, 17), 2] ,
+                [gd(2021, 10, 18), 1] , [gd(2021, 10, 19), 7] , [gd(2021, 10, 20), 10] , [gd(2021, 10, 21), 8] ,
+                [gd(2021, 10, 22), 5] , [gd(2021, 10, 23), 3] , [gd(2021, 10, 24), 3] , [gd(2021, 10, 25), 11] ,
+                [gd(2021, 10, 26), 5]
+                /*[gd(2012, 3, 1), 7], [gd(2012, 3, 2), 6], [gd(2012, 3, 3), 4], [gd(2012, 3, 4), 8],
+              /*/
             ];
+
+            tempArray.forEach(function() {
+
+                data2.push([gd(2021, tempArray[cont].mes, tempArray[cont].dia ), tempArray[cont].cantidad]);
+                cont=parseInt(cont)+1;
+            })
 
             var data3 = [
-                [gd(2012, 3, 1), 8], [gd(2012, 3, 2), 5], [gd(2012, 3, 3), 6], [gd(2012, 3, 4), 7],
-                [gd(2012, 3, 5), 5], [gd(2012, 3, 6), 4], [gd(2012, 3, 7), 8], [gd(2012, 3, 8), 5],
-                [gd(2012, 3, 9), 4], [gd(2012, 3, 10), 8], [gd(2012, 3, 11), 6], [gd(2012, 3, 12), 7],
-                [gd(2012, 3, 13), 5], [gd(2012, 3, 14), 6], [gd(2012, 3, 15), 7], [gd(2012, 3, 16), 7],
-                [gd(2012, 3, 17), 3], [gd(2012, 3, 18), 8], [gd(2012, 3, 19), 8], [gd(2012, 3, 20), 8],
-                [gd(2012, 3, 21), 9], [gd(2012, 3, 22), 4], [gd(2012, 3, 23), 9], [gd(2012, 3, 24), 5],
-                [gd(2012, 3, 25), 7], [gd(2012, 3, 26), 6], [gd(2012, 3, 27), 8], [gd(2012, 3, 28), 9],
-                [gd(2012, 3, 29), 9], [gd(2012, 3, 30), 5], [gd(2012, 3, 31), 9]
-            ];
 
+                [gd(2021, tempArray2[0].mes,  tempArray2[0].dia), tempArray2[0].cantidad],
+
+
+
+            ];
+            tempArray2.forEach(function() {
+                //console.log('mdia'+tempArray2[cont2].dia)
+                data3.push([gd(2021, tempArray2[cont2].mes, tempArray2[cont2].dia ), tempArray2[cont2].cantidad]);
+                cont2=parseInt(cont2)+1;
+            })
+
+           // console.log("hello..+ " + data2);
+           // console.log("holaaaa..+ " + data3);
 
             var dataset = [
                 {
                     label: "Tickets Gestionados ",
                     data: data3,
-                    color: "#1ab394",
+                    color: "#18b339",
                     bars: {
                         show: true,
                         align: "center",
-                        barWidth: 24 * 60 * 60 * 600,
+                        barWidth: 24 * 60 * 60 * 900,
                         lineWidth: 0
                     }
 
@@ -695,7 +730,7 @@
                     label: "Tickets Creados",
                     data: data2,
                     yaxis: 2,
-                    color: "#1C84C6",
+                    color: "#3717c6",
                     lines: {
                         lineWidth: 1,
                         show: true,
@@ -737,7 +772,7 @@
                     axisLabelUseCanvas: true,
                     axisLabelFontSizePixels: 12,
                     axisLabelFontFamily: 'Arial',
-                    axisLabelPadding: 3
+                    axisLabelPadding: 2
                 }, {
                     position: "right",
                     clolor: "#d5d5d5",
@@ -755,6 +790,7 @@
                 grid: {
                     hoverable: false,
                     borderWidth: 0
+
                 }
             };
 

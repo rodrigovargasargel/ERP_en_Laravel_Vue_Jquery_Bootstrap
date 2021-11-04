@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cliente;
+use App\Models\Ticket;
 use App\servicio;
 use App\view_formas_de_pago;
 use App\view_promedio_dias_pagos;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 session_start();
 
 class HomeController extends Controller
@@ -44,6 +46,31 @@ class HomeController extends Controller
             ->where('EstatusServicio','=',0)
             ->where('FechaInicioDesactivacion','>=' ,'2021-01-01')->orderBy('FechaInicioDesactivacion', 'desc')->get();
         $pendientes = Servicio::with('cliente')->where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
+
+        $tikets_creados=DB::table('view_tickets')->select(DB::raw('MONTH(created_at) AS mes' ), DB::raw('DAY(created_at) AS dia' ), DB::raw('COUNT(*) as cantidad' ))
+
+            ->where (DB::raw('YEAR(created_at)'),'=',2021)
+            ->whereBetween (DB::raw('created_at'),  [DB::raw('CURDATE() - INTERVAL 30 DAY'  ), DB::raw('CURDATE()')])
+            ->groupBy(DB::raw('DAY(created_at)'))
+            ->OrderBy('view_tickets.id', 'asc')->get();
+
+        $tikets_gestionados=DB::table('view_tickets')->select(DB::raw('MONTH(created_at) AS mes' ), DB::raw('DAY(updated_at) AS dia' ), DB::raw('COUNT(*) as cantidad' ))
+
+            ->where (DB::raw('YEAR(updated_at)'),'=',2021)
+            ->whereBetween (DB::raw('created_at'),  [DB::raw('CURDATE() - INTERVAL 30 DAY'  ), DB::raw('CURDATE()')])
+            ->groupBy(DB::raw('DAY(updated_at)'))
+            ->OrderBy('view_tickets.id', 'asc')->get();
+
+        $contador_tickets=DB::table('tickets')->select(DB::raw('ticket_estado.nombre as estado' ) , DB::raw('count(*) as cantidad '))
+            ->where(DB::raw('YEAR(created_at)'),'=',2021)
+            ->join('ticket_estado', 'tickets.estado_id', '=', 'ticket_estado.id')
+            ->groupBy(DB::raw('estado_id'))
+            ->OrderBy('cantidad', 'desc')->get();
+        $tot_ticket=Ticket::all();
+        /*$tot_tickets_creados=Ticket::query()->where('estado_id', '=','1')->get();
+        $tot_ticket_agendados=Ticket::query()->where('estado_id', '=','3')->get();
+        $tot_ticket_cerrados=Ticket::query()->where('estado_id', '=','8')->get();*/
+
 
         //dd($servicios->count());
 
@@ -111,6 +138,7 @@ class HomeController extends Controller
 
 
 
-        return view('home', ['servicios'=>$servicios1, 'servicios_nuevos'=>$servicios_nuevos, 'servicios_corte'=>$servicios_corte,'servicios_fin'=>$servicios_fin,'tservicios'=>$tservicios,'pendientes'=>$pendientes, 'nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino, 'total_clientes'=>$cont_clientes, 'promedios'=>$promedio_dias_pago]);
+        return view('home', ['servicios'=>$servicios1, 'servicios_nuevos'=>$servicios_nuevos, 'servicios_corte'=>$servicios_corte,'servicios_fin'=>$servicios_fin,'tservicios'=>$tservicios,'pendientes'=>$pendientes, 'nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino, 'total_clientes'=>$cont_clientes, 'promedios'=>$promedio_dias_pago ,
+            'tickets_creados'=>$tikets_creados, 'tickets_gestionados'=>$tikets_gestionados, 'contador_tickets'=>$contador_tickets,'tot_ticket'=>$tot_ticket->count() ]);
     }
 }
