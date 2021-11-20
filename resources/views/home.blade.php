@@ -46,7 +46,7 @@
     <div class="col-md-12">
         <div class="ibox float-e-margins collapsed">
             <div class="ibox-title">
-                <h5><b> @php echo count($pendientes); @endphp Servicios pendientes de Activación: </b></h5>
+                <h1><b> @php echo count($pendientes); @endphp Servicios pendientes de Activación: </b></h1>
                 <div class="ibox-tools">
                     <a class="collapse-link">
                         <i class="fa fa-chevron-up"></i>
@@ -130,12 +130,12 @@
                         <div class="ibox float-e-margins">
                             <div class="ibox-title">
                                 <span class="label label-success pull-right">2021</span>
-                                <h5>Tickets Procesados x Dia</h5>
+                                <h5>Promedio Tickets Procesados x Dia</h5>
                             </div>
                             <div class="ibox-content">
-                                <h1 class="no-margins"><div id="promedios">x</div></h1>
+                                <h1 class="no-margins"><div id="promedios"></div></h1>
                                 <!--<div class="stat-percent font-bold text-navy">% <i class="fa fa-level-up"></i></div>-->
-                                <small>Promedio diario  </small>
+                                <small>Totalizando creados y gestionados  </small>
                             </div>
                         </div>
                     </div>
