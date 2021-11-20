@@ -173,7 +173,7 @@
 
             tempArray.forEach(function() {
 
-                console.log("holaaa!" +  tempArray[conta].mes + " "+ tempArray[conta].dia +" "+ tempArray[conta].cantidad);
+                console.log("holaaa Creados!" +  tempArray[conta].mes + " "+ tempArray[conta].dia +" "+ tempArray[conta].cantidad);
                 conta=parseInt(conta)+1;
             })
             //var tkt_creados="[gd(2021, 10, "+tempArray[0].dia+"), "+tempArray[0].cantidad+"]";
@@ -249,7 +249,7 @@
                 }, {
                     label: "Tickets Creados",
                     data: data2,
-                    yaxis: 2,
+                    //yaxis: 2,
                     color: "#3717c6",
                     lines: {
                         lineWidth: 1,
