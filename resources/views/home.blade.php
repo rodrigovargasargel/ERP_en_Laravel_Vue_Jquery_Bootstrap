@@ -114,7 +114,7 @@
                                 <li>
                                     <h2 class="no-margins">{{$ct->cantidad}}</h2>
                                     <h3> Tickets {{$ct->estado}} año 2021</h3>
-                                    <div class="stat-percent">{{number_format(($ct->cantidad/$tot_ticket)*100,'1',',','.')}}% <i class="fa fa-level-up text-navy"></i></div>
+                                    <div class="stat-percent">{{number_format(($ct->cantidad/$tot_ticket)*100,'1',',','.')}}% </div>
                                     <div class="progress progress-mini">
                                         <div style="width:{{($ct->cantidad/$tot_ticket)*100}}%;" class="progress-bar"></div>
                                     </div>
@@ -123,6 +123,21 @@
                             <li>
 
                         </ul>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3">
+                        <div class="ibox float-e-margins">
+                            <div class="ibox-title">
+                                <span class="label label-success pull-right">2021</span>
+                                <h5>Tickets Procesados x Dia</h5>
+                            </div>
+                            <div class="ibox-content">
+                                <h1 class="no-margins"><div id="promedios">x</div></h1>
+                                <!--<div class="stat-percent font-bold text-navy">% <i class="fa fa-level-up"></i></div>-->
+                                <small>Promedio diario  </small>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -170,12 +185,31 @@
             var cont=0;
             var cont2=0;
             var conta=0;
+            var sum_creados=0;
+            var sum_gestionados=0;
+            var sum_procesados=0;
+            var prom_procesados=0;
 
             tempArray.forEach(function() {
 
                 console.log("holaaa Creados!" +  tempArray[conta].mes + " "+ tempArray[conta].dia +" "+ tempArray[conta].cantidad);
+                sum_creados=parseInt(sum_creados)+parseInt(tempArray[conta].cantidad);
                 conta=parseInt(conta)+1;
+
             })
+            tempArray2.forEach(function() {
+
+                console.log("holaaa gestionados!"+ tempArray2[cont2].cantidad);
+                sum_gestionados=parseInt(sum_gestionados)+parseInt(tempArray2[cont2].cantidad);
+                cont2=parseInt(cont2)+1;
+
+            })
+
+            sum_procesados = parseInt(sum_gestionados)+parseInt(sum_creados);
+            console.log('sumprocesados: '+sum_procesados);
+            prom_procesados=sum_procesados/30;
+            console.log('procesados: '+prom_procesados);
+            $('#promedios').html(prom_procesados);
             //var tkt_creados="[gd(2021, 10, "+tempArray[0].dia+"), "+tempArray[0].cantidad+"]";
             //var tkt_modificados="[gd(2021, 10, "+tempArray2[0].dia+"), "+tempArray2[0].cantidad+"]";
 
@@ -225,11 +259,15 @@
 
 
             ];
+            cont2=0;
             tempArray2.forEach(function() {
                 //console.log('mdia'+tempArray2[cont2].dia)
                 data3.push([gd(2021, tempArray2[cont2].mes, tempArray2[cont2].dia ), tempArray2[cont2].cantidad]);
+
+                sum_gestionados=parseInt(sum_gestionados)+parseInt(tempArray[cont2].cantidad);
                 cont2=parseInt(cont2)+1;
             })
+
 
            // console.log("hello..+ " + data2);
            // console.log("holaaaa..+ " + data3);
@@ -250,7 +288,7 @@
                     label: "Tickets Creados",
                     data: data2,
                     //yaxis: 2,
-                    color: "#3717c6",
+                    color: "#1c2ec6",
                     lines: {
                         lineWidth: 1,
                         show: true,
