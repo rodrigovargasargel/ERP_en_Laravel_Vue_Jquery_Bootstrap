@@ -57,6 +57,7 @@ class HomeController extends Controller
         $tikets_gestionados=DB::table('ticket_auditoria')->select(DB::raw('MONTH(created_at) AS mes' ), DB::raw('DAY(updated_at) AS dia' ), DB::raw('COUNT(*) as cantidad' ))
 
             ->where (DB::raw('YEAR(updated_at)'),'=',2021)
+            ->where (DB::raw('evento_id'),'=',2)
             ->whereBetween (DB::raw('created_at'),  [DB::raw('CURDATE() - INTERVAL 30 DAY'  ), DB::raw('CURDATE()')])
             ->groupBy(DB::raw('DAY(updated_at)'))
             ->OrderBy('ticket_auditoria.id', 'asc')->get();
