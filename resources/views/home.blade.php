@@ -210,7 +210,7 @@
             prom_procesados=sum_procesados/30;
             console.log('procesados: '+prom_procesados);
             prom_procesados=parseInt(prom_procesados);
-            $('#promedios').html(prom_procesados);
+            $('#promedios').html('<h1><strong>'+prom_procesados+'</h1></strong>');
             //var tkt_creados="[gd(2021, 10, "+tempArray[0].dia+"), "+tempArray[0].cantidad+"]";
             //var tkt_modificados="[gd(2021, 10, "+tempArray2[0].dia+"), "+tempArray2[0].cantidad+"]";
 
