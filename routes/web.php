@@ -68,6 +68,9 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/ots/imagenes/{ot}', 'TicketOtController@imagenes_ot')->name('ots.imagenes');
         Route::get('/ots/imagenes_del/{id}', 'TicketOtController@imagenes_ot_del')->name('ots.imagenes_del');
         Route::get('/ots/datos_cierre/{ticket}', 'TicketOtController@datos_cierre')->name('ots.datos_cierre');
+        Route::get('/ots_datatable', 'TicketOtController@dataOts')->name('ots.datatable');
+        Route::post('/ots_grabar_valor', 'TicketOtController@grabar_valor')->name('ots.grabar_valor');
+        Route::post('/ots_grabar_cobrable', 'TicketOtController@grabar_cobrable')->name('ots.grabar_cobrable');
 
         Route::post('/ots/subir_foto', 'TicketOtController@subir_fotos')->name('ots.subir_foto');
         Route::get('/otequipo/check_equipos/{id}/{statuss}', 'TicketOtController@check_equipos')->name('otequipo.check_equipos');

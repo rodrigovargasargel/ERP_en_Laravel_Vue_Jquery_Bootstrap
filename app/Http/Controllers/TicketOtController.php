@@ -31,6 +31,7 @@ use Illuminate\Support\Facades\Auth;
 
 use App\Mail\EmailAsignaTicket;
 use App\Mail\EmailCierreOt;
+use App\Mail\EmailCobroOt;
 use Illuminate\Support\Facades\Mail;
 
 class TicketOtController extends Controller
@@ -49,7 +50,6 @@ class TicketOtController extends Controller
     public function tickets()
     {
         $data = Ticket::with(['ticket_estado'])->latest()->paginate(20);
-
         return view('ticket_ot.tickets',compact('data'))
             ->with('i', (request()->input('page', 1) - 1) * 20);
     }
@@ -75,7 +75,6 @@ class TicketOtController extends Controller
         } else {
             $consulta = existencia::with('producto')->where("bodega_id","=",NULL)->orderBy('id','desc')->get();
         }
-        
         //dd($consulta->count());
         if($consulta->count() > 0 ) {
             for($i=0; $i < $consulta->count(); $i++)
@@ -94,27 +93,114 @@ class TicketOtController extends Controller
         $bodegas2 = mantenedor_bodega::query()->where('principal','=','3')->get();
         $estaciones = mantenedor_site::query()->get();
 
-        if (Auth::user()->tipo_usuario == 3){
+        /*if (Auth::user()->tipo_usuario == 3){
             $tecnico = Auth::user()->id;
             $id_ticks = Ticket::select('id')->where('tecnico_id', $tecnico)->pluck('id')->toArray();
-
+            */  
             /*$data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])
                         ->whereIn('ticket_id', $id_ticks)
                         ->latest('ticket_ot.created_at')->paginate(50);*/
-            $data = ViewTicketsOts::whereIn('ticket_id', $id_ticks)
-                        ->latest('created_at')->paginate(50);
+        /*    $data = ViewTicketsOts::whereIn('ticket_id', $id_ticks)->get();
 
-        } else {
+        } else {*/
             /*$data = TicketOt::with(['ticket_ot_detalle', 'ticket_ot_equipo'])->latest()->paginate(200);*/
-            $data = ViewTicketsOts::latest('created_at')->paginate(50);
+        /*    $data = ViewTicketsOts::latest('created_at')->get();
         }
         $ids_tks = $data->pluck('id')->toArray();
         $ticket_img = TicketOtImagen::select('ticket_ot_id','tipo_imagen')
-                        ->whereIn('ticket_ot_id', $ids_tks)->get();
+                        ->whereIn('ticket_ot_id', $ids_tks)->get();*/
 
-        return view('ticket_ot.index',['data' => $data,'bodega_origen' => $bodegas,'bodega_destino' => $bodegas2, 'existencias' => $coleccion_detalle,
-                                        'clientes' => $cliente, 'estaciones' => $estaciones, 'ticket_img' => $ticket_img])
-                                        ->with('i', (request()->input('page', 1) - 1) * 20);
+        return view('ticket_ot.index',['bodega_origen' => $bodegas,'bodega_destino' => $bodegas2,  //'data' => $data,, 'ticket_img' => $ticket_img
+            'existencias' => $coleccion_detalle, 'clientes' => $cliente, 'estaciones' => $estaciones]);
+    }
+
+
+    public function dataOts()
+    {
+        $nivel_usr = @Auth::user()->nivel;
+
+        if (Auth::user()->tipo_usuario == 3){
+            $tecnico = Auth::user()->id;
+            $id_ticks = Ticket::select('id')->where('tecnico_id', $tecnico)->pluck('id')->toArray();
+            $data = ViewTicketsOts::whereIn('ticket_id', $id_ticks)->sortByDesc('created_at')->get();
+        } else {
+            $data = ViewTicketsOts::orderByDesc('created_at')->get();
+        }
+
+        return DataTables::of($data)
+            ->editColumn('ticket_id', function ($t) {
+                return $t->ticket_id.' <a class="fa fa-eye" href="'.route('ots.show', $t->id).'" target=”_blank” title="VER"></a>';
+            })
+            ->editColumn('detalles', function ($d) {
+                return ' <i class="detalle fa fa-eye" tkt="'.$d->ticket_id.'" attr="'.$d->id.'"> '.$d->detalles. '</i> ';
+            })
+            ->editColumn('Conexion', function ($x) {
+                if (($x->Conexion == "") || ($x->Conexion == NULL)) {
+                    return $x->Codigo;
+                } else {
+                    return $x->Conexion;
+                }
+            })
+            ->editColumn('cobrable', function ($c) use($nivel_usr){
+                if ($nivel_usr == 2) {
+                    $to_ret = '<select onchange="change_cobrar('.$c->id.')" name="cobrable" id="cobrar_'.$c->id.'" class="form-control cobrable"><option value="0"';
+                        if($c->cobrable !== 1) $to_ret .= ' selected';
+                        $to_ret .= ' > no cobrar </option><option value="1"';
+                        if($c->cobrable === 1) $to_ret .= ' selected';
+                        $to_ret .= ' >  cobrable </option></select>';
+                    $to_ret .= '<br><span class="badge badge-success"> $ '. $c->valor .'</span> ';
+                    return $to_ret;
+                } elseif ($nivel_usr == 3) {
+                        $to_ret = '';
+                        if($c->cobrable === 1) {
+                            $to_ret .= ' <span class="badge badge-success"> cobrable </span> ';
+                            $to_ret .= '<br> <input id="valor_'.$c->id.'" type="text" name="valor_cobro" class="form-control" onchange="valor_cobro('.$c->id.')" value="'.$c->valor.'">';
+                        } else {
+                            $to_ret .= ' <span class="badge badge-success"> no cobrar </span> ';
+                            $to_ret .= '<br><span class="badge badge-success"> $ '. $c->valor .'</span> ';
+                        }
+                        return $to_ret;
+                } else {
+                    if($c->cobrable === 1) $to_ret = ' <span class="badge badge-info">cobrable</span> ';
+                    else  $to_ret = ' <span class="badge badge-info">no cobrar</span> ';
+                    //$to_ret .= '<br><span class="badge badge-success"> $ '. $c->valor .'</span> ';
+                    return $to_ret;
+                }
+            })
+            ->editColumn('equipos', function ($e) {
+                return ' <i class="equipos fa fa-eye" tkt="'.$e->ticket_id.'" attr="'.$e->id.'"> '. $e->equipos .'</i> |
+                <span class="btn-xs fa fa-forward text-info" ot="'.$e->id.'" tkt="'.$e->ticket_id.'" 
+                tecnico="'.$e->tecnico_id.'" cliente="'.$e->cliente_id.'" serv="'.$e->servicios_id.'" title="Entrega de Equipos"></span>';
+            })
+            ->addColumn('opciones', function ($a)  {
+                $to_return = "";
+                $lat_serv  = $a->Latitud;
+                $long_serv = $a->Longitud;
+                $lat_fact  = $a->latitud2;
+                $long_fact = $a->longitud2;
+                if (($lat_serv != null) && ($lat_serv != ''))
+                    $to_return .= '<a class="btn-sm fa fa-globe" title=" IR A COORDENADAS"></a>';
+                elseif (($lat_fact != null) && ($lat_fact != ''))
+                    $to_return .= '<a class="btn-sm fa fa-globe" title="IR A COORDENADAS"></a>';
+
+                $to_return .= '<a href="#" onclick="cargarComentarios(\''.$a->ticket_id.'\', \''.$a->crea.'\', \''.$a->cliente.
+                    '\', \''.$a->area.'\')"><i class="fa fa-comment   text-danger" title="Comentarios"></i>  </a>';
+                if ($a->estado_id < 8)
+                    $to_return .= '<a class="btn-sm fa fa-edit" href="'.route('ots.edit', $a->ticket_id).'" title="EDITAR"></a>';
+                if ($a->estado_id != 8)
+                    $to_return .= '<a class="btn-sm fa fa-cog cierre'.$a->id.'" attr="'.$a->ticket_id.'" ot="'.$a->id.'" estado="'.$a->estado_id.'" title="CERRAR OT"></a>';
+                if ($a->estado_id > 3){
+                    $to_return .= '<a class="btn-sm fa fa-cloud-upload upload-foto upload'.$a->id.'" attr="'.$a->ticket_id.'" imgs="'.$a->tipo_imagen.'" ot="'.$a->id.'" estado="'.$a->estado_id.'" title="SUBIR FOTO"></a>';
+                }
+                if($a->imagenes > 0)
+                    $to_return .= '<a class="btn-sm fa fa-file-image-o images" href="'.route('ots.imagenes', $a->id).'" target=”_blank”  title="IMAGENES OT"></a>';
+                else
+                    $to_return .= '<a class="btn-sm fa fa-file-image-o images hidden image'.$a->id.'" href="'.route('ots.imagenes', $a->id).'" target=”_blank”  title="IMAGENES OT"></a>';
+                
+                    return $to_return;
+            })
+            ->rawColumns(['ticket_id', 'detalles','equipos','cobrable','opciones'])->make(true);
+        
     }
 
 
@@ -725,6 +811,107 @@ class TicketOtController extends Controller
         }
 
         return response()->json([ 'success' => true, 'mensaje' => $msg ], 200);
+    }
+
+    public function grabar_valor(Request $request)
+    {
+        request()->validate([
+            'id_ot' => 'required',
+            'valor' => 'required',
+        ]);
+        
+        $user_actual = User::find(Auth::user()->id);
+        $la_ot = TicketOt::where('id', $request->id_ot)->first();
+        if ( isset($la_ot->id) ){
+            // GRABA VALORIZADO
+            $la_ot->valor = $request->valor ;
+            $la_ot->save();
+            //GRABAR EL COMENTARIO
+            TicketComentario::create([  'usuarios_id' => Auth::user()->id,
+                                        'comentario'  => ' Orden de Trabajo '. $la_ot->ticket_id. ' valorizada en ' . $request->valor,
+                                        'fecha'       => date('Y-m-d H:i:s'),
+                                        'tickets_id'  => $la_ot->ticket_id
+                                    ]);
+            TicketAuditoria::grabaAuditoria( 2, $la_ot->ticket_id, "OT valorizada por ".$user_actual->nombre );
+            $msge['estado']  = "OK";
+            $msge['msge']  = " Se grabó valorizado. ";
+            //envio de email para areas 7 y 8
+            $usuarios = User::select('email')->whereRaw('((area_id = 7) OR (area_id = 8))')->get();
+            if ( ($usuarios != null) && $this->enviar_email ){  //&& $enviar_email 
+                $cc = 'teledatadte@teledata.cl';
+                if (strlen($user_actual->email) > 5 ) {
+                    $cc = $user_actual->email;
+                }
+                $ticket = Ticket::find($la_ot->ticket_id);
+                Mail::to($usuarios)->cc($cc)->send(new EmailCobroOt($ticket, 2));
+                if (Mail::failures()) {
+                    $msge['msge'] = " se valorizó OT, pero hubo error al enviar emails ... ";
+                } else {
+                    $msge['msge'] = " se valorizó OT. Se envió correo a: ".$usuarios->implode('email', ', ');
+                }
+            }
+            
+            
+        }else {
+            $msge['estado']  = "OK";
+            $msge['msge']  = " error. No se encuantra OT ";
+        }
+
+        return json_encode($msge);
+    }
+
+
+    public function grabar_cobrable(Request $request)
+    {
+        request()->validate([
+            'id_ot' => 'required',
+            'cobrar' => 'required',
+        ]);
+        $cobrable = 0; $cobrar = "NO";
+        if($request->cobrar === "1"){
+            $cobrable = 1;
+            $cobrar = "SI";
+        }
+        
+        $user_actual = User::find(Auth::user()->id);
+        $la_ot = TicketOt::where('id', $request->id_ot)->first();
+
+        if ( isset($la_ot->id) ){
+            // GRABA COBRABLE
+            $la_ot->cobrable = $cobrable ;
+            $la_ot->save();
+            //GRABAR EL COMENTARIO
+            TicketComentario::create([  'usuarios_id' => Auth::user()->id,
+                                        'comentario'  => ' Orden de Trabajo '. $la_ot->ticket_id. ' cobrable = ' . $cobrar,
+                                        'fecha'       => date('Y-m-d H:i:s'),
+                                        'tickets_id'  => $la_ot->ticket_id
+                                    ]);
+            TicketAuditoria::grabaAuditoria( 2, $la_ot->ticket_id, "se modificó OT a cobrable = ".$cobrar." ... por ".$user_actual->nombre );
+            $msge['estado']  = "OK";
+            $msge['msge']  = " Se grabó cobrable en OT ".$la_ot->ticket_id;
+            //envio de email para nivel 3
+            $usuarios = User::select('email')->where('nivel',3)->get();
+            if ( ($usuarios != null) && $this->enviar_email ){  //&& $enviar_email 
+                $cc = 'teledatadte@teledata.cl';
+                if (strlen($user_actual->email) > 5 ) {
+                    $cc = $user_actual->email;
+                }
+                $ticket = Ticket::find($la_ot->ticket_id);
+                Mail::to($usuarios)->cc($cc)->send(new EmailCobroOt($ticket, 1));
+                if (Mail::failures()) {
+                    $msge['msge'] = " se modificó OT a cobrable = ".$cobrar.", pero hubo error al enviar emails ... ";
+                } else {
+                    $msge['msge'] = " se modificó OT a cobrable = ".$cobrar.". Se envió correo a: ".$usuarios->implode('email', ', ');
+                }
+            }
+            
+            
+        }else {
+            $msge['estado']  = "OK";
+            $msge['msge']  = " error. No se encuantra OT ";
+        }
+
+        return json_encode($msge);
     }
 
 }

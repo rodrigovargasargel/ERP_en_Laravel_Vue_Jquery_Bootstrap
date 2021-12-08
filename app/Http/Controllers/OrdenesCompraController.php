@@ -48,17 +48,16 @@ class OrdenesCompraController extends Controller
             $ids = OrdenesCompra::select('id')->pluck('id')->toArray();
             $data = OrdenesCompra::with(['oc_detalle'])
                         ->whereIn('id', $ids)
-                        ->latest('fecha_oc')->paginate(50);
+                        ->orderByDesc('fecha_oc')->get();
         } else {
-            $data = OrdenesCompra::with(['oc_detalle'])->latest('fecha_oc')->paginate(200);
+            $data = OrdenesCompra::with(['oc_detalle'])->orderByDesc('fecha_oc')->get();
         }
 
         $proveedores = mantenedor_proveedor::query()->orderBy('nombre','asc')->get();
         $condiciones = OcCondicion::query()->orderBy('nombre','asc')->get();
         $bodegas = mantenedor_bodega::select('id', 'nombre')->orderBy('nombre')->get();
 
-        return view('ordenes_compra.index',['data'=>$data, 'proveedores'=>$proveedores, 'condiciones'=>$condiciones, 'bodegas'=>$bodegas])
-            ->with('i', (request()->input('page', 1) - 1) * 20);
+        return view('ordenes_compra.index',['data'=>$data, 'proveedores'=>$proveedores, 'condiciones'=>$condiciones, 'bodegas'=>$bodegas]);
     }
 
     public function lista_filtro(Request $request)
@@ -449,8 +448,12 @@ class OrdenesCompraController extends Controller
         $id = $request->id;
         if ((trim($id) != "")  && is_numeric($id)){
             if ( !is_null($descuento) && (trim($descuento) != "")  && is_numeric($descuento) ) {
-                $eq = OrdenesCompra::find($id)
-                    ->update(['descuento' => $descuento]);
+                $eq = OrdenesCompra::find($id);
+                $eq->descuento = $descuento;
+                $eq->neto = $request->neto;
+                $eq->iva = $request->iva;
+                $eq->total = $request->total;
+                $eq->save();
             } else {
                 $eq = OrdenesCompra::find($id)
                     ->update(['descuento' => 0]);

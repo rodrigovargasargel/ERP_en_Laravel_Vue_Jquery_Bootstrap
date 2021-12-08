@@ -469,7 +469,7 @@
 					<tbody>
 						<tr>
 							<th width="80%" class="text-right">SUBTOTAL</th>
-							<th width="20%" class="text-right" id="tdNeto">{{ number_format($neto, 0, ',', '.') }}</th>
+							<th width="20%" class="text-right" id="tdSubtotal">{{ number_format($neto, 0, ',', '.') }}</th>
 						</tr>
 						<tr>
 							<th width="80%" class="text-right">DESCUENTO</th>
@@ -479,7 +479,7 @@
 						</tr>
 						<tr>
 							<th width="80%" class="text-right">NETO</th>
-							<th width="20%" class="text-right" id="tdTotal">{{ number_format(($neto - $data->descuento), 0, ',', '.') }}</th>
+							<th width="20%" class="text-right" id="tdNeto">{{ number_format(($neto - $data->descuento), 0, ',', '.') }}</th>
 						</tr>
 						<tr>
 							<th width="80%" class="text-right">IVA</th>
@@ -487,7 +487,7 @@
 						</tr>
 						<tr>
 							<th width="80%" class="text-right">TOTAL</th>
-							<th width="20%" class="text-right" id="tdTotal2">{{ number_format((($neto - $data->descuento ) * 1.19 ), 0, ',', '.') }}</th>
+							<th width="20%" class="text-right" id="tdTotal">{{ number_format((($neto - $data->descuento ) * 1.19 ), 0, ',', '.') }}</th>
 						</tr>
 					</tbody>
 				</table>
@@ -603,34 +603,55 @@
             });
 
 
-			$('#tdDescuento').on('change', function() { 
+			$('#tdDescuento').on('change', function() {
+				sumar();
+
+				let subtotal = $('#tdSubtotal').html().replace(",", "").replace(".", "");
 				let neto = $('#tdNeto').html().replace(",", "").replace(".", "");
 				let descuento = $('#tdDescuento').val().replace(",", "").replace(".", "");
+				let iva = $('#tdIva').html().replace(",", "").replace(".", "");
+				let total = $('#tdTotal').html().replace(",", "").replace(".", "");
 				console.log("ingreso a dscto: " + descuento +  " total: " + total);
 				if ((Number(neto) != NaN) && (Number(descuento) != NaN)
-					&& (Number(neto) != 0) && (Number(descuento) != 0)){
-						
-						let form = {
-							_token: "{{ csrf_token() }}",
-							descuento: descuento
-						};
-						console.log(form);
-						$.ajax({
-							url: '/oc/grabar_descuento/{{$data->id}}',
-							type: "POST",
-							dataType: "JSON",
-							data: form,
-							success: function (data) {
-								console.log(data);
-								sumar();
-							},
-							error: function (data) {
-								console.log(data);
-								$('#tdTotal2').html("Error al grabar dscto");
-							}
-						});
+					&& (Number(total) != NaN)){
+					swal({ 
+						title: "Confirma descuento para esta OC ?", 
+						text: "Subtotal: " + subtotal + " Descuento: " + descuento + " Neto: " + neto + " Iva: " + iva + " Total: " + total, 
+						type: "warning", 
+						showCancelButton: true,
+						cancelButtonText: "NO", 
+						confirmButtonColor: "#DD6B55 !important;", 
+						confirmButtonText: "Confirmar!", 
+						closeOnConfirm: true,
+						closeOnCancel: true
+					},
+					function(isConfirm){
+						if(isConfirm){	
+							let form = {
+								_token: "{{ csrf_token() }}",
+								descuento: descuento,
+								neto: neto,
+								iva: iva,
+								total: total
+							};
+							console.log(form);
+							$.ajax({
+								url: "{{ url('/oc/grabar_descuento', $data->id )}}",
+								type: "POST",
+								dataType: "JSON",
+								data: form,
+								success: function (data) {
+									console.log(data);
+								},
+								error: function (data) {
+									console.log(data);
+									$('#tdTotal').html("Error al grabar dscto");
+								}
+							});
+						}
+					});
 				} else {
-					$('#tdTotal2').val($('#tdTotal').val());
+					$('#tdTotal').val($('#tdNeto').val());
 				}
 			});
 
@@ -671,11 +692,12 @@
 				descuento = parseFloat($('#tdDescuento').val().replace(",", "").replace(".", ""));
 			}
 			console.log(total + " <- total descto -> "  + descuento);
-			document.getElementById('tdNeto').innerHTML = total.toFixed(0);
-			document.getElementById('tdTotal').innerHTML = (total - descuento).toFixed(0);
+			document.getElementById('tdSubtotal').innerHTML = total.toFixed(0);
+			document.getElementById('tdNeto').innerHTML = (total - descuento).toFixed(0);
 			document.getElementById('tdIva').innerHTML = ((total - descuento)*0.19).toFixed(0);
-			document.getElementById('tdTotal2').innerHTML = ((total - descuento)*1.19).toFixed(0);
+			document.getElementById('tdTotal').innerHTML = ((total - descuento)*1.19).toFixed(0);
 		}
+
 
 		function graba_detalle(pos){
 			let detalle = $('#detalle_'+pos).val();
@@ -688,6 +710,7 @@
 			if(((equipo != "") || (producto != ""))
 			  && (Number(cantidad) != NaN) && (Number(precio_unit) != NaN)
 			  && (Number(cantidad) != 0) && (Number(precio_unit) != 0)){
+				
 				let form = {
 						_token: "{{ csrf_token() }}",
 						detalle: detalle,
@@ -700,7 +723,7 @@
 					};
 					console.log(form);
 				$.ajax({
-					url: '/oc/grabar/{{$data->id}}',
+					url: "{{url('/oc/grabar', $data->id)}}",
 					type: "POST",
 					dataType: "JSON",
 					data: form,
@@ -723,6 +746,7 @@
 						$("#filita_"+pos).css({"background": "white"});
 					}
 				});
+					
 			}
 		}
 		

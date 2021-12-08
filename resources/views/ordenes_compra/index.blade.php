@@ -98,6 +98,7 @@
     			<th> Proveedor</th>
                 <th> Condiciones</th>
     			<th> Detalle </th>
+                <th> Descuento </th>
                 <th> Neto </th>
                 <th> Total </th>
                 <th> Estado </th>
@@ -125,8 +126,9 @@
     			<td> {{ @$row->proveedores->nombre }} </td>
                 <td> {{ @$row->condiciones->nombre }} </td>
     			<td> {{ @$row->oc_detalle->count() }} <i class="productos fa fa-eye" attr="{{ $row->id }}"></i> </td>
-                <td> {{ number_format( @$row->total,0,',','.')}}</td>
-                <td> {{ number_format( ( @$row->total *0.19) + @$row->total,0,',','.')}} </td>
+                <td class="text-right"> {{ number_format( @$row->descuento,0,',','.')}}</td>
+                <td class="text-right"> {{ number_format( @$row->neto,0,',','.')}}</td>
+                <td class="text-right"> {{ number_format( @$row->total,0,',','.')}} </td>
     			<td>
                     <span class="{{ @$row->badgesName() }}">
                         {{ @$row->statusName() }}
@@ -163,7 +165,6 @@
         </tbody>
 	</table>
     </div>
-	{!! $data->links() !!}
 	<p class="text-center text-primary"><small> -- . -- </small></p>
 
 </div>

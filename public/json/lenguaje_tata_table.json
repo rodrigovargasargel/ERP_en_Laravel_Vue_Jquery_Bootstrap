@@ -12,8 +12,8 @@
                 "sInfoThousands":  ",",
                 "sLoadingRecords": "Cargando...",
                 "oPaginate": {
-                    "sFirst":    "Primero",
-                    "sLast":     "Último",
+                    "sFirst":    " Primero ",
+                    "sLast":     " Último ",
                     "sNext":     " Siguiente ",
                     "sPrevious": " Anterior "
                 },
