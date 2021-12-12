@@ -202,7 +202,25 @@
 					<p> {{ @$data->statusName() }} </p>
 				@endif
 			</div>
-			<div class="col-xs-12 col-sm-3 col-md-3">
+			<div class="col-xs-6 col-sm-3 col-md-2">
+				<strong> Empresa:</strong>
+				@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc <= OrdenesCompra::STATUS_RECHAZO1))
+					<select style="width:100%" name="empresa" class="form-control empresa">
+						<option selected value="1"> -- TELEDATA -- </option>
+						<option selected value="0"> -- CBT -- </option>
+					</select>
+				@else
+					<p>
+						@if ($data->empresa == 0 )
+							CBT
+						@else
+							TELEDATA
+						@endif
+					</p>
+				@endif
+			</div>
+			
+			<div class="col-xs-6 col-sm-3 col-md-2">
 				<strong> Bodega destino:</strong>
 				@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc <= OrdenesCompra::STATUS_RECHAZO1))
 					<select name="bodega" class="form-control bodega">
@@ -225,7 +243,7 @@
 		        @endif
 			</div>
 			@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc == OrdenesCompra::STATUS_CREADA))
-				<div class="col-xs-12 col-sm-9 col-md-9">
+				<div class="col-xs-12 col-sm-6 col-md-8">
 					<strong> Observación:</strong>
 					<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') != null ? old('observaciones') : $data->observaciones }}">
 				</div>
@@ -234,7 +252,7 @@
 					<strong> Observación Orden de Compra:</strong>
 					<p> {{ @$data->observaciones }} </p>
 				</div>
-				<div class="col-xs-12 col-sm-5 col-md-5">
+				<div class="col-xs-12 col-sm-5 col-md-4">
 					<strong> * Observación / Comentario:</strong>
 					<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') }}">
 				</div>

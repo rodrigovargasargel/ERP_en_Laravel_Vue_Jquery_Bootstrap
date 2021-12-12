@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class ViewTicketsOts extends Model
 {
-    protected $table = 'view_tickets_ots5';
+    protected $table = 'view_tickets_ots';
 
     public static function availableBadges()
     {

@@ -53,8 +53,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/ocs/pagado/{id}/{pagado}', 'OrdenesCompraController@pagado')->name('ocs.pagado');
         Route::post('/oc/grabar/{id}', 'OrdenesCompraController@grabar_fila')->name('oc.grabar_fila');
         Route::post('/oc/grabar_descuento/{id}', 'OrdenesCompraController@grabar_descuento')->name('oc.grabar_descuento');
-
-
+        
         Route::get('servicios/create/{factibilidad?}','ServicioController@create')->name('servicios.createf');
 
         // RUTAS OTs
@@ -71,6 +70,8 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/ots_datatable', 'TicketOtController@dataOts')->name('ots.datatable');
         Route::post('/ots_grabar_valor', 'TicketOtController@grabar_valor')->name('ots.grabar_valor');
         Route::post('/ots_grabar_cobrable', 'TicketOtController@grabar_cobrable')->name('ots.grabar_cobrable');
+        Route::post('/ots_grabar_facturado', 'TicketOtController@grabar_facturado')->name('ots.grabar_facturado');
+        Route::post('/ots_grabar_notificado', 'TicketOtController@grabar_notificado')->name('ots.grabar_notificado');
 
         Route::post('/ots/subir_foto', 'TicketOtController@subir_fotos')->name('ots.subir_foto');
         Route::get('/otequipo/check_equipos/{id}/{statuss}', 'TicketOtController@check_equipos')->name('otequipo.check_equipos');

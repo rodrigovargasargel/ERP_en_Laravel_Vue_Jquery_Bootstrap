@@ -111,6 +111,7 @@ class OrdenesCompraController extends Controller
             'proveedor' => 'required',
             'condiciones' => 'required',
             'observaciones' => 'required',
+            'empresa' => 'required',
         ]);
         
         if ($validator->fails()) {
@@ -134,7 +135,8 @@ class OrdenesCompraController extends Controller
             $estado = OrdenesCompra::STATUS_APROBADA1;
         }*/
 
-        $new_oc = OrdenesCompra::create([ 'fecha_oc' => date('Y-m-d H:i:s'),
+        $new_oc = OrdenesCompra::create([ 'empresa' => $request->empresa,
+                                        'fecha_oc' => date('Y-m-d H:i:s'),
                                         'usuarios_crea' => @Auth::user()->id,
                                         'mantenedor_proveedores_id' => $request->proveedor,
                                         'mantenedor_bodegas_id' => $request->bodega,
@@ -326,7 +328,11 @@ class OrdenesCompraController extends Controller
                 }
             }
         }
-        $totales = OrdenesCompra::find($oc->id)->update(['total' => $total]);
+        $orden = OrdenesCompra::find($oc->id);
+        $neto = $total - $orden->descuento;
+        $iva = $neto * 0.19;        
+        $total = $neto + $iva;   
+        $totales = OrdenesCompra::find($oc->id)->update(['total' => $total, 'neto' => $neto, 'iva' => $iva ]);
 
         // SI HAY SOLICITUD SE REVISA SI HAY QUE CAMBIAR DE ESTADO SOLICITUD
         $solis = [];
@@ -362,8 +368,13 @@ class OrdenesCompraController extends Controller
 
 
     public function recalcula_total_oc($oc){
+        $orden = OrdenesCompra::find($oc);
         $total = OcDetalle::where('ordenes_compras_id', $oc)->sum('total');
-        $totales = OrdenesCompra::find($oc)->update(['total' => $total]);
+        $neto = $total - $orden->descuento;
+        $iva = $neto * 0.19;
+        $total = $neto + $iva;
+        
+        $totales = OrdenesCompra::find($oc)->update(['total' => $total, 'neto' => $neto, 'iva' => $iva ]);
     }
 
     public function grabar_fila(Request $request){
@@ -620,6 +631,13 @@ class OrdenesCompraController extends Controller
             $oc->estado_oc = $request->estado_oc; $token = true; $cambio_estado = true;
             if (($request->estado_oc == OrdenesCompra::STATUS_APROBADA2)  && (@Auth::user()->nivel_oc == 3)) {
                 $modificaciones .=  ". Finanzas realiza autorización excepcional de Gerencia." ;
+            }
+            if (($request->estado_oc == OrdenesCompra::STATUS_CREADA) && ($request->empresa == 0)  && (@Auth::user()->id == $oc->usuarios_crea)) {
+                $modificaciones .=  ". Orden CBT autorizada." ;
+                $oc->aprobacion1 = @Auth::user()->id;
+                $oc->aprobacion2 = @Auth::user()->id;
+                $oc->estado_oc = OrdenesCompra::STATUS_APROBADA2;
+                if(isset($request->observaciones) && ($request->observaciones != "")) $oc->observaciones = $request->observaciones;
             }
 
             $modificaciones .= " nuevo estado = ".OrdenesCompra::getStatusText($request->estado_oc);

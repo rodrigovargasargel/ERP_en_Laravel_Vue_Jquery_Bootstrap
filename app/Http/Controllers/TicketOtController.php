@@ -20,7 +20,7 @@ use App\Models\TicketAuditoria;
 use App\Models\TicketComentario;
 use App\Models\TicketOtImagen;
 use App\Models\ViewTicketsOts;
-
+use App\factura;
 use App\existencia;
 use App\mantenedor_site;
 use App\mantenedor_bodega;
@@ -118,6 +118,7 @@ class TicketOtController extends Controller
     public function dataOts()
     {
         $nivel_usr = @Auth::user()->nivel;
+        $area_usr = @Auth::user()->area_id;
 
         if (Auth::user()->tipo_usuario == 3){
             $tecnico = Auth::user()->id;
@@ -141,29 +142,57 @@ class TicketOtController extends Controller
                     return $x->Conexion;
                 }
             })
-            ->editColumn('cobrable', function ($c) use($nivel_usr){
-                if ($nivel_usr == 2) {
-                    $to_ret = '<select onchange="change_cobrar('.$c->id.')" name="cobrable" id="cobrar_'.$c->id.'" class="form-control cobrable"><option value="0"';
-                        if($c->cobrable !== 1) $to_ret .= ' selected';
-                        $to_ret .= ' > no cobrar </option><option value="1"';
-                        if($c->cobrable === 1) $to_ret .= ' selected';
-                        $to_ret .= ' >  cobrable </option></select>';
-                    $to_ret .= '<br><span class="badge badge-success"> $ '. $c->valor .'</span> ';
+            ->editColumn('cobrable', function ($c) use($nivel_usr, $area_usr){
+                if($c->notificado === 1){
+                    $to_ret = '<span class="badge badge-info"> notificado</span>  N°' .@$c->NumeroDocumento;
+                    $to_ret .= '<br><span class="badge badge-info"> $ '. @number_format($c->valor, 0, ',', '.') .'</span> ';
                     return $to_ret;
-                } elseif ($nivel_usr == 3) {
-                        $to_ret = '';
-                        if($c->cobrable === 1) {
-                            $to_ret .= ' <span class="badge badge-success"> cobrable </span> ';
-                            $to_ret .= '<br> <input id="valor_'.$c->id.'" type="text" name="valor_cobro" class="form-control" onchange="valor_cobro('.$c->id.')" value="'.$c->valor.'">';
-                        } else {
-                            $to_ret .= ' <span class="badge badge-success"> no cobrar </span> ';
-                            $to_ret .= '<br><span class="badge badge-success"> $ '. $c->valor .'</span> ';
+                } else if($c->facturado === 1){
+                    if (($area_usr == 7) || ($area_usr == 8))  {
+                        if(($c->nro_documento != NULL) && ($c->nro_documento != '')){
+                            $to_ret = '<a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento('.$c->nro_documento.')" class="badge badge-success" > <i class="fa fa-send-o"></i></a>'. ' N°' .@$c->NumeroDocumento;
+                        }else{
+                            $to_ret = '<select onchange="change_facturado('.$c->id.')" name="facturado" id="facturado_'.$c->id.'" class="form-control facturado">';
+                            $to_ret .= ' <option value="0" > no facturado </option>';
+                            $to_ret .= ' <option value="1" selected> facturado </option></select>';
                         }
-                        return $to_ret;
+                        $to_ret .= '<br><span class="badge badge-info"> $ '. @number_format($c->valor, 0, ',', '.') .'</span> ';
+                    } else {
+                        $to_ret = '<span class="badge badge-info"> facturado </span> ';
+                        $to_ret .= '<br><span class="badge badge-info"> $ '. @number_format($c->valor, 0, ',', '.') .'</span> ';
+                    }
+                    return $to_ret;
+                } else if($c->cobrable === 1){
+                    $to_ret = '';
+                    if (($c->valor > 0) && (($area_usr == 7) || ($area_usr == 8)))  {
+                        $to_ret .= '<select onchange="change_facturado('.$c->id.')" name="facturado" id="facturado_'.$c->id.'" class="form-control facturado">';
+                        $to_ret .= ' <option value="0" selected> no facturado </option>';
+                        $to_ret .= ' <option value="1"> facturado </option></select>';
+                    }
+                    if ($nivel_usr == 2) {
+                        $to_ret .= '<select onchange="change_cobrar('.$c->id.')" name="cobrable" id="cobrar_'.$c->id.'" class="form-control cobrable">';
+                        $to_ret .= ' <option value="0" > no cobrar </option>';
+                        $to_ret .= ' <option value="1" selected> cobrable </option></select>';
+                        $to_ret .= '<br><span class="badge badge-success"> $ '. @number_format($c->valor, 0, ',', '.') .'</span> ';
+                    } elseif ($nivel_usr == 3) {
+                        $to_ret .= ' <span class="badge badge-success"> cobrable </span> ';
+                        $to_ret .= '<br> <input id="valor_'.$c->id.'" type="text" name="valor_cobro" class="form-control" onchange="valor_cobro('.$c->id.')" value="'.$c->valor.'">';
+                    } else {
+                        $to_ret .= ' <span class="badge badge-success">cobrable</span> ';
+                        $to_ret .= '<br><span class="badge badge-success"> $ '. @number_format($c->valor, 0, ',', '.') .'</span> ';
+                    }
+                    return $to_ret;
+
                 } else {
-                    if($c->cobrable === 1) $to_ret = ' <span class="badge badge-info">cobrable</span> ';
-                    else  $to_ret = ' <span class="badge badge-info">no cobrar</span> ';
-                    //$to_ret .= '<br><span class="badge badge-success"> $ '. $c->valor .'</span> ';
+                    if ($nivel_usr == 2) {
+                        $to_ret = '<select onchange="change_cobrar('.$c->id.')" name="cobrable" id="cobrar_'.$c->id.'" class="form-control cobrable">';
+                        $to_ret .= ' <option value="0" selected > no cobrar </option>';
+                        $to_ret .= ' <option value="1" > cobrable </option></select>';
+                        $to_ret .= '<br><span class="badge badge-success"> $ '. @number_format($c->valor, 0, ',', '.') .'</span> ';
+                    } else {
+                        $to_ret = '<span class="badge badge-success"> no cobrar</span> ';
+                    }
+
                     return $to_ret;
                 }
             })
@@ -179,9 +208,9 @@ class TicketOtController extends Controller
                 $lat_fact  = $a->latitud2;
                 $long_fact = $a->longitud2;
                 if (($lat_serv != null) && ($lat_serv != ''))
-                    $to_return .= '<a class="btn-sm fa fa-globe" title=" IR A COORDENADAS"></a>';
+                    $to_return .= '<a class="btn-sm fa fa-globe"  href="https://www.google.es/maps?q='.$lat_serv.','.$long_serv.'" target=”_blank” title=" VER COORDENADAS"></a>';
                 elseif (($lat_fact != null) && ($lat_fact != ''))
-                    $to_return .= '<a class="btn-sm fa fa-globe" title="IR A COORDENADAS"></a>';
+                    $to_return .= '<a class="btn-sm fa fa-globe" href="https://www.google.es/maps?q='.$lat_fact.','.$lat_fact.'" target=”_blank” title="VER COORDENADAS"></a>';
 
                 $to_return .= '<a href="#" onclick="cargarComentarios(\''.$a->ticket_id.'\', \''.$a->crea.'\', \''.$a->cliente.
                     '\', \''.$a->area.'\')"><i class="fa fa-comment   text-danger" title="Comentarios"></i>  </a>';
@@ -906,6 +935,106 @@ class TicketOtController extends Controller
             }
             
             
+        }else {
+            $msge['estado']  = "OK";
+            $msge['msge']  = " error. No se encuantra OT ";
+        }
+
+        return json_encode($msge);
+    }
+
+
+    public function grabar_facturado(Request $request)
+    {
+        request()->validate([
+            'id_ot' => 'required',
+            'facturado' => 'required',
+        ]);
+        $facturado = 0; $facturar = "NO"; $nro_documento = NULL;
+        $la_ot = TicketOt::where('id', $request->id_ot)->first();
+        if($request->facturado === "1"){
+            $facturado = 1;
+            $facturar = "SI";
+            $factura = factura::where('NumeroDocumento',$request->documento)
+                            ->where('Rut',$la_ot->tickets->clientes->rut)->first();
+            if(isset($factura->Id)){
+                $nro_documento = $factura->Id;
+            }else{
+                $msge['estado']  = "OK";
+                $msge['msge']  = " error. No se encuentra Documento para el rut ".$la_ot->tickets->clientes->rut;
+                return json_encode($msge);
+            }
+        }
+        
+        $user_actual = User::find(Auth::user()->id);
+
+        if ( isset($la_ot->id) ){
+            // GRABA FACTURAR
+            $la_ot->facturado = $facturado ;
+            $la_ot->nro_documento = $nro_documento;
+            $la_ot->save();
+            //GRABAR EL COMENTARIO
+            TicketComentario::create([  'usuarios_id' => Auth::user()->id,
+                                        'comentario'  => ' Orden de Trabajo '. $la_ot->ticket_id. ' facturar = ' . $facturar,
+                                        'fecha'       => date('Y-m-d H:i:s'),
+                                        'tickets_id'  => $la_ot->ticket_id
+                                    ]);
+            TicketAuditoria::grabaAuditoria( 2, $la_ot->ticket_id, "se modificó OT a facturar = ".$facturar." ... por ".$user_actual->nombre );
+            $msge['estado']  = "OK";
+            $msge['msge']  = " Se grabó facturar = ".$facturar . " en OT ".$la_ot->ticket_id;
+            //envio de email para ??
+            /*$usuarios = User::select('email')->where('nivel',3)->get();
+            if ( ($usuarios != null) && $this->enviar_email ){  //&& $enviar_email 
+                $cc = 'teledatadte@teledata.cl';
+                if (strlen($user_actual->email) > 5 ) {
+                    $cc = $user_actual->email;
+                }
+                $ticket = Ticket::find($la_ot->ticket_id);
+                Mail::to($usuarios)->cc($cc)->send(new EmailCobroOt($ticket, 1));
+                if (Mail::failures()) {
+                    $msge['msge'] = " se modificó OT a cobrable = ".$cobrar.", pero hubo error al enviar emails ... ";
+                } else {
+                    $msge['msge'] = " se modificó OT a cobrable = ".$cobrar.". Se envió correo a: ".$usuarios->implode('email', ', ');
+                }
+            }*/
+
+        }else {
+            $msge['estado']  = "OK";
+            $msge['msge']  = " error. No se encuantra OT ";
+        }
+
+        return json_encode($msge);
+    }
+
+
+    public function grabar_notificado(Request $request)
+    {
+        request()->validate([
+            'id_ot' => 'required',
+            'notificado' => 'required',
+        ]);
+        $notificado = 0; $notificar = "NO";
+        $la_ot = TicketOt::where('id', $request->id_ot)->first();
+        if($request->notificado === "1"){
+            $notificado = 1;
+            $notificar = "SI";
+        }
+        
+        $user_actual = User::find(Auth::user()->id);
+
+        if ( isset($la_ot->id) ){
+            // GRABA NOTIFICADO
+            $la_ot->notificado = $notificado ;
+            $la_ot->save();
+            //GRABAR EL COMENTARIO
+            TicketComentario::create([  'usuarios_id' => Auth::user()->id,
+                                        'comentario'  => ' Orden de Trabajo '. $la_ot->ticket_id. ' notificado = ' . $notificar,
+                                        'fecha'       => date('Y-m-d H:i:s'),
+                                        'tickets_id'  => $la_ot->ticket_id
+                                    ]);
+            TicketAuditoria::grabaAuditoria( 2, $la_ot->ticket_id, "se modificó OT a notificado = ".$notificar." ... por ".$user_actual->nombre );
+            $msge['estado']  = "OK";
+            $msge['msge']  = " Se grabó notificado = ".$notificar . " en OT ".$la_ot->ticket_id;
         }else {
             $msge['estado']  = "OK";
             $msge['msge']  = " error. No se encuantra OT ";

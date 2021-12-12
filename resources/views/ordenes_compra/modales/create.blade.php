@@ -19,6 +19,13 @@
 					<div class="row">
 						<form id="form-crea-oc">
 							@csrf
+							<div class="col-xs-12 col-sm-12 col-md-12">
+								<strong> Empresa:</strong>
+								<select style="width:100%" name="empresa" class="form-control empresa">
+									<option selected value="1"> -- TELEDATA -- </option>
+									<option selected value="0"> -- CBT -- </option>
+								</select>
+							</div>
 							<div class="col-xs-5 col-sm-2 col-md-2">
 								<strong> Fecha OC:</strong>
 								<p> {{ date("Y-m-d H:i")}} </p>

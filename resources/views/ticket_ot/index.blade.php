@@ -639,7 +639,7 @@
     }
 
     function change_cobrar(id){
-        let cobrar = $('#cobrar_'+id).val().replace(",", "").replace(".", "").replace("-", "");
+        let cobrar = $('#cobrar_'+id).val();
 
         let url = "{{ url('/ots_grabar_cobrable') }}";
         let form = {	_token: "{{ csrf_token() }}",
@@ -683,6 +683,147 @@
                 }
         });
     }
+
+    function change_facturado(id){
+        let facturado = $('#facturado_'+id).val();
+
+        let url = "{{ url('/ots_grabar_facturado') }}";
+        let form = {	_token: "{{ csrf_token() }}",
+                        id_ot: id,
+                        facturado: facturado,
+                        _method: "POST"
+                    };
+        if(facturado == 1){
+            swal({
+                title: "Confirma cambio de estado facturado para esta Orden de Trabajo ?",
+                text: "Ingrese número de factura ",
+                type: "input",
+                showCancelButton: true,
+                confirmButtonColor: "#28a745",
+                confirmButtonText: "Si",
+                cancelButtonText: "No",
+                closeOnConfirm: true,
+                allowOutsideClick: false,
+                inputPlaceholder:'Ingrese numero de Factura' 
+                
+            }, function(inputValue) {
+                    if (inputValue === false) return false;
+                    if ((inputValue.trim() === "") && (facturado == 1)){
+                        bootbox.alert('No se encontró el número de factura ');
+                        return false;
+                    }
+                    form.documento = inputValue;
+                    console.log("Nice!  número de documento: " + inputValue);
+                    $.ajax({
+                        url: url,
+                        type: "POST",
+                        dataType: "JSON",
+                        data: form,
+                        success: function(response) {
+                            bootbox.alert(response.msge);
+                        },
+                        error:function (jqXHR, exception) {
+                            let errores = "";
+                            console.log(jqXHR);
+                            obj = jqXHR.responseJSON.errors;
+                            Object.keys(obj).forEach(function(key) {
+                                errores += obj[key];
+                            });
+                            bootbox.alert('Ha ocurrido un error '+ errores );
+                        }
+                    });
+            });
+        } else {
+            swal({
+                title: "Confirma cambio de estado facturado para esta Orden de Trabajo ?",
+                text: "Confirma cambio a NO FACTURADO?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#28a745",
+                confirmButtonText: "Si",
+                cancelButtonText: "No",
+                closeOnConfirm: true,
+                allowOutsideClick: false
+                
+            }, function(isConfirm) {
+                if (isConfirm) {
+                    $.ajax({
+                        url: url,
+                        type: "POST",
+                        dataType: "JSON",
+                        data: form,
+                        success: function(response) {
+                            bootbox.alert(response.msge);
+                        },
+                        error:function (jqXHR, exception) {
+                            let errores = "";
+                            console.log(jqXHR);
+                            obj = jqXHR.responseJSON.errors;
+                            Object.keys(obj).forEach(function(key) {
+                                errores += obj[key];
+                            });
+                            bootbox.alert('Ha ocurrido un error '+ errores );
+                        }
+                    });
+                }
+            });
+        }
+        
+
+
+    }
+
+    function enviar_documento(id_factura) {
+
+        var rvid=id_factura;
+
+        swal({
+            title: "Estas seguro de Enviar?",
+            text: "Se Enviará un e-mail al cliente",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: "Sí, Enviar Documento!",
+            cancelButtonText: "No, me arrepentí!",
+            closeOnConfirm: true,
+            closeOnCancel: true
+            }, function (isConfirm) {
+                if (isConfirm) {
+                    $.get("{{url('/')}}/facturacion/enviar_documento/"+rvid+"", function (response) {
+                        let url = "{{ url('/ots_grabar_notificado') }}";
+                        let form = {	_token: "{{ csrf_token() }}",
+                                        id_ot: id,
+                                        notificado: notificado,
+                                        _method: "POST"
+                                    };
+                        swal("Exito!", "se ha enviado el documento exitosamente.", "success");
+
+                        $.ajax({
+                            url: url,
+                            type: "POST",
+                            dataType: "JSON",
+                            data: form,
+                            success: function(response) {
+                                bootbox.alert(response.msge);
+                            },
+                            error:function (jqXHR, exception) {
+                                let errores = "";
+                                console.log(jqXHR);
+                                obj = jqXHR.responseJSON.errors;
+                                Object.keys(obj).forEach(function(key) {
+                                    errores += obj[key];
+                                });
+                                bootbox.alert('Ha ocurrido un error al cambiar estado a notificado'+ errores );
+                            }
+                        });
+
+                   });
+                } else {
+                    swal("Cancelado", "No se ha enviado odocumento", "error");
+                }
+            });
+    }
+    
 
     function cargarComentarios(ticket_id, crea, cliente, area) {
         console.log('idtiket: ' + ticket_id);
