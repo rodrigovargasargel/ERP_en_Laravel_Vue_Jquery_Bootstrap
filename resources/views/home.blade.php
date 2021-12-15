@@ -190,6 +190,33 @@
             var sum_procesados=0;
             var prom_procesados=0;
             var options = {
+                responsive: true,
+                legend: {
+                    display: true,
+                    labels: {
+                        fontColor: 'rgb(255, 99, 132)'
+                    }
+                },
+                grid: {
+                    hoverable: true,
+                    borderWidth: 0,
+
+                    tooltips: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    hover: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    display: true,
+                    scaleLabel: {
+                        display: true
+
+                    }
+                },
+
+
                 xaxis: {
                     mode: "time",
                     tickSize: [3, "day"],
@@ -199,16 +226,27 @@
                     axisLabelFontSizePixels: 12,
                     axisLabelFontFamily: 'Arial',
                     axisLabelPadding: 10,
-                    color: "#d5d5d5"
+                    color: "#d5d5d5",
+                    display: true,
+                    scaleLabel: {
+                        display: true
+
+                    }
                 },
                 yaxes: [{
                     position: "left",
                     max: 30,
-                    color: "#d5d5d5",
+                    color: "#c1b8c6",
                     axisLabelUseCanvas: true,
                     axisLabelFontSizePixels: 12,
                     axisLabelFontFamily: 'Arial',
-                    axisLabelPadding: 2
+                    axisLabelPadding: 2,
+                    display: true,
+                    scaleLabel: {
+                        display: true
+
+                    }
+
                 }, {
                     position: "right",
                     clolor: "#d5d5d5",
@@ -217,17 +255,8 @@
                     axisLabelFontFamily: ' Arial',
                     axisLabelPadding: 67
                 }
-                ],
-                legend: {
-                    noColumns: 1,
-                    labelBoxBorderColor: "#000000",
-                    position: "nw"
-                },
-                grid: {
-                    hoverable: false,
-                    borderWidth: 0
+                ]
 
-                }
             };
 
             tempArray.forEach(function() {
@@ -319,6 +348,11 @@
                     data: data3,
                     color: "#18b339",
                     options: options,
+                    display: true,
+                    scaleLabel: {
+                        display: true
+
+                    },
                     bars: {
                         show: true,
                         align: "center",
@@ -330,6 +364,11 @@
                 }, {
                     label: "Tickets Creados",
                     data: data2,
+                    display: true,
+                    scaleLabel: {
+                        display: true
+
+                    },
                     //yaxis: 2,
                     color: "#1c2ec6",
                     lines: {
