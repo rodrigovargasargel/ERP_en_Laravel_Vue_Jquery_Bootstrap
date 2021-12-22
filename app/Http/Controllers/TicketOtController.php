@@ -54,6 +54,13 @@ class TicketOtController extends Controller
             ->with('i', (request()->input('page', 1) - 1) * 20);
     }
 
+
+    public function ver_factura($id)
+    {
+        $factura = factura::find($id);
+        return redirect($factura->UrlPdfBsale);
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -143,16 +150,18 @@ class TicketOtController extends Controller
                 }
             })
             ->editColumn('cobrable', function ($c) use($nivel_usr, $area_usr){
+                $to_ret = '<span class="ladda-button"></span>';
                 if($c->notificado === 1){
-                    $to_ret = '<span class="badge badge-info"> notificado</span>  N°' .@$c->NumeroDocumento;
+                    $to_ret = '<span class="badge badge-info"> notificado</span>';
+                    $to_ret .= '<span><small> <a href="'.url("/ots_ver_factura",$c->nro_documento).'" title="ver documento" target="_blank"><i class="fa fa-file-pdf-o"></i>'.@$c->NumeroDocumento.'</a></small></span>';
                     $to_ret .= '<br><span class="badge badge-info"> $ '. @number_format($c->valor, 0, ',', '.') .'</span> ';
                     return $to_ret;
                 } else if($c->facturado === 1){
                     if (($area_usr == 7) || ($area_usr == 8))  {
                         if(($c->nro_documento != NULL) && ($c->nro_documento != '')){
-                            $to_ret = '<a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento('.$c->nro_documento.')" class="badge badge-success" > <i class="fa fa-send-o"></i></a>'. ' N°' .@$c->NumeroDocumento;
+                            $to_ret .= '<a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento('.$c->nro_documento.')" class="badge badge-success" > <i class="fa fa-send-o"></i></a>'. ' N°' .@$c->NumeroDocumento;
                         }else{
-                            $to_ret = '<select onchange="change_facturado('.$c->id.')" name="facturado" id="facturado_'.$c->id.'" class="form-control facturado">';
+                            $to_ret .= '<select onchange="change_facturado('.$c->id.')" name="facturado" id="facturado_'.$c->id.'" class="form-control facturado">';
                             $to_ret .= ' <option value="0" > no facturado </option>';
                             $to_ret .= ' <option value="1" selected> facturado </option></select>';
                         }
@@ -163,7 +172,6 @@ class TicketOtController extends Controller
                     }
                     return $to_ret;
                 } else if($c->cobrable === 1){
-                    $to_ret = '';
                     if (($c->valor > 0) && (($area_usr == 7) || ($area_usr == 8)))  {
                         $to_ret .= '<select onchange="change_facturado('.$c->id.')" name="facturado" id="facturado_'.$c->id.'" class="form-control facturado">';
                         $to_ret .= ' <option value="0" selected> no facturado </option>';
@@ -175,7 +183,10 @@ class TicketOtController extends Controller
                         $to_ret .= ' <option value="1" selected> cobrable </option></select>';
                         $to_ret .= '<br><span class="badge badge-success"> $ '. @number_format($c->valor, 0, ',', '.') .'</span> ';
                     } elseif ($nivel_usr == 3) {
-                        $to_ret .= ' <span class="badge badge-success"> cobrable </span> ';
+                        //$to_ret .= ' <span class="badge badge-success"> cobrable </span> ';
+                        $to_ret .= '<select onchange="change_cobrar('.$c->id.')" name="cobrable" id="cobrar_'.$c->id.'" class="form-control cobrable">';
+                        $to_ret .= ' <option value="0" > no cobrar </option>';
+                        $to_ret .= ' <option value="1" selected> cobrable </option></select>';
                         $to_ret .= '<br> <input id="valor_'.$c->id.'" type="text" name="valor_cobro" class="form-control" onchange="valor_cobro('.$c->id.')" value="'.$c->valor.'">';
                     } else {
                         $to_ret .= ' <span class="badge badge-success">cobrable</span> ';
@@ -184,8 +195,8 @@ class TicketOtController extends Controller
                     return $to_ret;
 
                 } else {
-                    if ($nivel_usr == 2) {
-                        $to_ret = '<select onchange="change_cobrar('.$c->id.')" name="cobrable" id="cobrar_'.$c->id.'" class="form-control cobrable">';
+                    if (($nivel_usr == 2) || ($nivel_usr == 3)) {
+                        $to_ret .= '<select onchange="change_cobrar('.$c->id.')" name="cobrable" id="cobrar_'.$c->id.'" class="form-control cobrable">';
                         $to_ret .= ' <option value="0" selected > no cobrar </option>';
                         $to_ret .= ' <option value="1" > cobrable </option></select>';
                         $to_ret .= '<br><span class="badge badge-success"> $ '. @number_format($c->valor, 0, ',', '.') .'</span> ';

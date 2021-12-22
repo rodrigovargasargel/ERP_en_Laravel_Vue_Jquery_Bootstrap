@@ -206,8 +206,16 @@
 				<strong> Empresa:</strong>
 				@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc <= OrdenesCompra::STATUS_RECHAZO1))
 					<select style="width:100%" name="empresa" class="form-control empresa">
-						<option selected value="1"> -- TELEDATA -- </option>
-						<option selected value="0"> -- CBT -- </option>
+						<option value="1"
+						@if ($data->empresa == 1 )
+							selected
+						@endif						
+						> -- TELEDATA -- </option>
+						<option value="0"
+						@if ($data->empresa == 0 )
+							selected
+						@endif
+						> -- CBT -- </option>
 					</select>
 				@else
 					<p>

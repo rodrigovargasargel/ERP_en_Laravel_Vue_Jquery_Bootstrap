@@ -76,6 +76,9 @@
       <h4 class="sub-titulo">Cobrable: <span class="parrafo">{{ @$ot->cobrable == 1 ? "SI": "NO" }}</span></h4>
     @endif
 
+    <h4 class="sub-titulo">Modificado por: <span class="parrafo">{{ @$usuario }}</span></h4>
+
+
   </div>
   <div class="footer">
     E-mail generado de forma automática por el sistema Teledata ERP.

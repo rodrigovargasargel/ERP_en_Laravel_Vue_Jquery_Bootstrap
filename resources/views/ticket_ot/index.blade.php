@@ -612,6 +612,7 @@
                 allowOutsideClick: false
             }, function(isConfirm) {
                 if (isConfirm) {
+                    bootbox.dialog({ message: '<div class="text-center"><i class="fa fa-spin fa-spinner"></i> Loading...</div>', closeButton: true });
                     $.ajax({
                         url: url,
                         type: "POST",
@@ -660,6 +661,7 @@
                 allowOutsideClick: false
             }, function(isConfirm) {
                 if (isConfirm) {
+                    bootbox.dialog({ message: '<div class="text-center"><i class="fa fa-spin fa-spinner"></i> Loading...</div>', closeButton: true });
                     $.ajax({
                         url: url,
                         type: "POST",
@@ -712,6 +714,7 @@
                         bootbox.alert('No se encontró el número de factura ');
                         return false;
                     }
+                    bootbox.dialog({ message: '<div class="text-center"><i class="fa fa-spin fa-spinner"></i> Loading...</div>', closeButton: true });
                     form.documento = inputValue;
                     console.log("Nice!  número de documento: " + inputValue);
                     $.ajax({
@@ -747,6 +750,7 @@
                 
             }, function(isConfirm) {
                 if (isConfirm) {
+                    bootbox.dialog({ message: '<div class="text-center"><i class="fa fa-spin fa-spinner"></i> Loading...</div>', closeButton: true });
                     $.ajax({
                         url: url,
                         type: "POST",
@@ -789,6 +793,7 @@
             closeOnCancel: true
             }, function (isConfirm) {
                 if (isConfirm) {
+                    bootbox.dialog({ message: '<div class="text-center"><i class="fa fa-spin fa-spinner"></i> Loading...</div>', closeButton: true });
                     $.get("{{url('/')}}/facturacion/enviar_documento/"+rvid+"", function (response) {
                         let url = "{{ url('/ots_grabar_notificado') }}";
                         let form = {	_token: "{{ csrf_token() }}",
