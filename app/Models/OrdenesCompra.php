@@ -13,7 +13,7 @@ class OrdenesCompra extends Model
     public $timestamps = false;
     protected $dates = ['deleted_at'];
 
-    protected $fillable = ['fecha_oc', 'usuarios_crea', 'mantenedor_proveedores_id', 'mantenedor_bodegas_id', 'oc_condiciones_id', 'estado_oc', 'url_oc', 'observaciones', 'neto', 'descuento', 'iva', 'total','aprobacion1','fecha_aprobacion1','aprobacion2','fecha_aprobacion2'];
+    protected $fillable = ['empresa', 'fecha_oc', 'usuarios_crea', 'mantenedor_proveedores_id', 'mantenedor_bodegas_id', 'oc_condiciones_id', 'estado_oc', 'url_oc', 'observaciones', 'neto', 'descuento', 'iva', 'total','aprobacion1','fecha_aprobacion1','aprobacion2','fecha_aprobacion2'];
 
     const STATUS_PROCESO        =   0;
     const STATUS_CREADA         =   1;

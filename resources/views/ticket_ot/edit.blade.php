@@ -398,7 +398,7 @@
 	    	});
 
 	    	$('.estado_id').change(function(e){
-	    		if (($(this).val() == "5") || ($(this).val() == "8")) {
+	    		if (($(this).val() == "5") || ($(this).val() == "8") || ($(this).val() == "7")) {
 	    			$('.lbl-comments').html($('.estado_id option:selected').text().replace('o', 'a'));
 		            $('.comentario').removeClass("hidden").addClass("show");
 		        } else {

@@ -10,7 +10,7 @@ class TicketOt extends Model
     public $timestamps = true;
     public $comentario;
 
-    protected $fillable = ['ticket_id', 'usuario_id', 'path', 'estado_id', 'descripcion'];
+    protected $fillable = ['ticket_id', 'usuario_id', 'path', 'estado_id', 'descripcion', 'cobrable', 'valor', 'facturado', 'notificado', 'nro_documento'];
 
     public static function availableBadges()
     {

@@ -6,7 +6,7 @@
 <link href="{{ asset('css/plugins/carousel/magnific-popup.css') }}" rel="stylesheet" media="screen">
 <link href="{{ asset('css/plugins/carousel/animate.css') }}" rel="stylesheet">
 <!-- <link href="{{ asset('css/plugins/carousel/style.css') }}" rel="stylesheet">  -->
-<style type="text/css">.bg-info { background-color:#98bfbf; color:#ffffff;}</style>
+<style type="text/css">.bg-info{background-color:#98bfbf; color:#ffffff;} .valor_cobro{font-size:0.9em;text-align:right;}</style>
 <!-- 23c6c8 -->
 <div class="container-fluid">
 	<div class="row">
@@ -27,7 +27,7 @@
     @include('ticket_ot.modal_cierre_ot')
     @include('ticket_ot.modal_subir_fotos')
 
-    @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0))
+    @if ((@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==0))
         @include('ticket_ot.modal_cerrar_ot')
     @endif
 
@@ -47,70 +47,13 @@
                         <th class="table-success"> Técnico </th>
                         <th class="table-success"> Trabajos </th>
                         <th class="table-success"> Equipos </th>
+                        <th class="table-success"> Cobrable</th>
                         <th class="table-success"> Estado </th>
                         <th class="table-success"> Opciones </th>
                     </tr>
                 </thead>
                 <tbody>
-                @foreach ($data as $row)
 
-                    @php($lat_serv  = @$row->Latitud)
-                    @php($long_serv = @$row->Longitud)
-                    @php($lat_fact  = @$row->latitud2)
-                    @php($long_fact = @$row->longitud2)
-
-                    <tr>
-                        <td> {{ @$row->ticket_id }}
-                            <a class="fa fa-eye" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
-                        </td>
-                        <td>{{@$row->nombre_tipo}}</td>
-                        <td> {{ @$row->cliente}} </td>
-                        <td>  @if (@$row->Conexion == "")
-                                {{ @$row->Codigo }} @else {{ @$row->Conexion }} @endif</td>
-                        <td> {{ @$row->fecha_visita }} </td>
-                        <td> {{ @$row->updated_at }} </td>
-                        <td> {{ @$row->tecnico }} </td>
-                        <td> {{ @$row->detalles }} <i class="detalle fa fa-eye" tkt="{{@$row->ticket_id}}" attr="{{ $row->id }}"></i> </td>
-
-                        <td> {{ @$row->equipos }} <i class="equipos fa fa-eye" tkt="{{@$row->ticket_id}}" attr="{{ $row->id }}"></i> |
-                            <span class="btn-xs fa fa-forward text-info" ot="{{ @$row->id }}" tkt="{{@$row->ticket_id}}" tecnico="{{ @$row->tecnico_id }}" cliente="{{ @$row->cliente_id }}" serv="{{ @$row->servicios_id }}" title="Entrega de Equipos"></span>
-                        </td>
-
-                        <td class="ot-{{ $row->id }}"> <span class="{{ @$row->badgesName() }}"> {{ @$row->estado }} </span>  </td>
-                        <td>
-                            @if (($lat_serv != null) && ($lat_serv != ''))
-                                <a class="btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_serv}},{{$long_serv}}" target=”_blank” title="COORDENADAS"></a>
-                            @elseif (($lat_fact != null) && ($lat_fact != ''))
-                                <a class="btn-sm fa fa-globe" href="https://www.google.es/maps?q={{$lat_fact}},{{$long_fact}}" target=”_blank” title="COORDENADAS"></a>
-                            @endif
-
-                            <!--<a class="btn-sm fa fa-comments" attr="{{ $row->ticket_id }}" title="COMENTARIOS" crea="{{ @$row->crea }}" area="{{ @$row->area }}" cli="{{ @$row->cliente }}" est="{{ @$row->estacion }}" fecha="{{ @$row->fecha_visita }}" tech="{{ @$row->tecnico }}" ></a>-->
-                                <a href="#" onclick="cargarComentarios({{$row}})"><i class="fa fa-comment   text-danger" title="Comentarios"></i>  </a>
-                            @if ($row->estado_id < 8)
-                                <a class="btn-sm fa fa-edit" href="{{ route('ots.edit', $row->ticket_id) }}" title="EDITAR"></a>
-                            @endif
-
-                            @if ($row->estado_id != 8)
-                                <a class="btn-sm fa fa-cog cierre{{ $row->id }}" attr="{{ @$row->ticket_id }}" ot="{{ $row->id }}" estado="{{ $row->estado_id }}" title="CERRAR OT"></a>
-                            @endif
-                            @if ($row->estado_id > 3)
-                                @php ($img_array = [])
-                                @php ($ticket_images = $ticket_img->where('ticket_ot_id',$row->id ))
-                                @foreach ($ticket_images as $item)
-                                    @php (array_push($img_array, $item->tipo_imagen))
-                                @endforeach
-                                <a class="btn-sm fa fa-cloud-upload upload-foto upload{{ $row->id }}" attr="{{ @$row->ticket_id }}" imgs="{{implode(',', $img_array)}}" ot="{{ $row->id }}" estado="{{ $row->estado_id }}" title="SUBIR FOTO"></a>
-                            @endif
-
-                            @if($row->imagenes > 0)
-                                <a class="btn-sm fa fa-file-image-o images" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
-                            @else
-                                <a class="btn-sm fa fa-file-image-o images hidden image{{ $row->id }}" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
-                            @endif
-
-                        </td>
-                    </tr>
-                @endforeach
                 </tbody>
             </table>
         @else
@@ -123,68 +66,16 @@
                     <th class="table-success"> Tipo  </th>
                     <th class="table-success"> Fecha Visita </th>
                     <th class="table-success"> Técnico</th>
+                    <th class="table-success"> Cobrable</th>
                     <th class="table-success"> Estado </th>
                 </tr>
                 </thead>
                 <tbody>
-                @foreach ($data as $row)
 
-                    @php($lat_serv  = @$row->Latitud)
-                    @php($long_serv = @$row->Longitud)
-                    @php($lat_fact  = @$row->latitud2)
-                    @php($long_fact = @$row->longitud2)
-
-                    <tr>
-                        <td> {{ @$row->ticket_id }}
-                            <a class="text-warning fa fa-file-pdf-o fa-2x" href="{{ route('ots.show', $row->id) }}" target=”_blank” title="VER"></a>
-                        </td>
-
-                        <td>
-                            @if (($lat_serv != null) && ($lat_serv != ''))
-                                <a class="btn-sm fa fa-globe fa-2x" href="https://www.google.es/maps?q={{$lat_serv}},{{$long_serv}}" target=”_blank” title="COORDENADAS"></a>
-                            @elseif (($lat_fact != null) && ($lat_fact != ''))
-                                <a class="btn-sm fa fa-globe fa-2x" href="https://www.google.es/maps?q={{$lat_fact}},{{$long_fact}}" target=”_blank” title="COORDENADAS"></a>
-                            @endif
-
-                            <!--<a class="text-info btn-sm fa fa-comments fa-2x" attr="{{ $row->ticket_id }}" title="COMENTARIOS" crea="{{ @$row->crea }}" area="{{ @$row->area }}" cli="{{ @$row->cliente }}" est="{{ @$row->estacion }}" fecha="{{ @$row->fecha_visita }}" tech="{{ @$row->tecnico }}" ></a>-->
-                                <a href="#" onclick="cargarComentarios({{$row}})"><i class="fa fa-comment   text-danger" title="Comentarios"></i>  </a>
-                            @if (($row->estado_id < 7)&&(@Auth::user()->nivel !=1))
-                                <a class="btn-sm fa fa-edit" href="{{ route('ots.edit', $row->ticket_id) }}" title="EDITAR"></a>
-                            @endif
-
-                            @if ($row->estado_id != 8)
-                                <a class="text-danger btn-sm fa fa-cog fa-2x cierre{{ $row->id }}" attr="{{ @$row->ticket_id }}" ot="{{ $row->id }}" estado="{{ $row->estado_id }}" title="CERRAR OT"></a>
-                            @endif
-
-                            @if ($row->estado_id > 3)
-                                @php ($img_array = [])
-                                @php ($ticket_images = $ticket_img->where('ticket_ot_id',$row->id ))
-                                @foreach ($ticket_images as $item)
-                                    @php (array_push($img_array, $item->tipo_imagen))
-                                @endforeach
-                                <a class="btn-sm fa fa-cloud-upload fa-2x upload-foto upload{{ $row->id }}" attr="{{ @$row->ticket_id }}" imgs="{{implode(',', $img_array)}}" ot="{{ $row->id }}" estado="{{ $row->estado_id }}" title="SUBIR FOTO"></a>
-                            @endif
-
-                            @if($row->imagenes > 0)
-                                <a class="btn-sm fa fa-file-image-o images fa-2x" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
-                            @else
-                                <a class="btn-sm fa fa-file-image-o fa-2x images hidden image{{ $row->id }}" href="{{ route('ots.imagenes', $row->id) }}" target=”_blank”  title="IMAGENES OT"></a>
-                            @endif
-                        </td>
-
-                        <td> {{ @$row->cliente}} </td>
-                        <td>{{@$row->nombre_tipo}}</td>
-                        <td> {{ @$row->fecha_visita }} </td>
-                        <td> {{ @$row->tecnico }} </td>
-                        <td class="ot-{{ $row->id }}"> <span class="{{ @$row->badgesName() }}"> {{ @$row->estado }} </span>  </td>
-
-                    </tr>
-                @endforeach
                 </tbody>
             </table>
         @endif
     </div>
-	{!! $data->links() !!}
 	<p class="text-center text-primary"><small> -- . -- </small></p>
 
 </div>
@@ -261,9 +152,13 @@
 
     $(document).ready(function(){
         $('.dataTabless').DataTable({
-            pageLength: 100,
+            pageLength: 20,
+            //pagingType: "full_numbers",
             responsive: true,
+            serverSide: true,
+            processing: true,
             order: [[4, "desc"]],
+            ajax:  "{{ url('ots_datatable') }}",
             dom: '<"html5buttons"B>lTfgitp',
             buttons: [
                 {extend: 'excel', title: 'Ordenes de Trabajo Teledata'},
@@ -279,6 +174,33 @@
                     }
                 }
             ],
+            @if (@Auth::user()->nivel != 1)
+                columns: [
+                            { data: 'ticket_id', name: 'ticket_id', width: '10% !important'},
+                            { data: 'nombre_tipo', name: 'nombre_tipo', width: '10% !important'},
+                            { data: 'cliente', name: 'cliente', width: '10% !important'},
+                            { data: 'Conexion', name: 'Conexion', width: '10% !important'},
+                            { data: 'fecha_visita', name: 'fecha_visita', width: '10% !important'},
+                            { data: 'updated_at', name: 'updated_at', width: '10% !important'},
+                            { data: 'tecnico', name: 'tecnico', width: '10% !important'},
+                            { data: 'detalles', name: 'detalles', width: '10% !important'},
+                            { data: 'equipos', name: 'equipos', width: '10% !important'},
+                            { data: 'cobrable', name: 'cobrable', width: '10% !important'},
+                            { data: 'estado', name: 'estado', width: '10% !important'},
+                            { data: 'opciones', name: 'opciones', width: '10% !important'}
+                         ],
+            @else
+                columns: [
+                            { data: 'ticket_id', name: 'ticket_id', width: '10% !important' },
+                            { data: 'opciones', name: 'opciones', width: '10% !important'},
+                            { data: 'cliente', name: 'cliente', width: '10% !important'},
+                            { data: 'nombre_tipo', name: 'nombre_tipo', width: '10% !important'},
+                            { data: 'fecha_visita', name: 'fecha_visita', width: '10% !important'},
+                            { data: 'tecnico', name: 'tecnico', width: '10% !important'},
+                            { data: 'cobrable', name: 'cobrable', width: '10% !important'},
+                            { data: 'estado', name: 'estado', width: '10% !important'},
+                         ],
+            @endif
             language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
         });
 
@@ -290,7 +212,8 @@
           if ($carousel.data('carousel') && $carousel.data('carousel').sliding) {
             $carousel.find('.active').trigger($.support.transition.end);
           }
-        })
+        });
+
     });
 
 
@@ -469,7 +392,7 @@
                     bootbox.alert(data.msge);
                     location.reload();
                 } else {
-                    bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
+                    bootbox.alert('Ha ocurrido un error ...  No se cambió estado');
                 }
             },
             error:function (jqXHR, exception) {
@@ -479,7 +402,7 @@
                 Object.keys(obj).forEach(function(key) {
                   errores += obj[key];
                 })
-                bootbox.alert('Ha ocurrido un error :-( '+ errores );
+                bootbox.alert('Ha ocurrido un error ... '+ errores );
             }
         });
     });
@@ -508,7 +431,7 @@
                         bootbox.alert(data.msge);
                         location.reload();
                     } else {
-                        bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
+                        bootbox.alert('Ha ocurrido un error ...  No se cambió estado');
                     }
                 },
                 error:function (jqXHR, exception) {
@@ -518,7 +441,7 @@
                     Object.keys(obj).forEach(function(key) {
                       errores += obj[key];
                     })
-                    bootbox.alert('Ha ocurrido un error :-( '+ errores );
+                    bootbox.alert('Ha ocurrido un error ... '+ errores );
                 }
             });
         } else {
@@ -665,90 +588,331 @@
             }
         });
     }
-function cargarComentarios(ticket){
-    console.log(ticket);
-    console.log('idtiket: ',ticket.ticket_id);
-    $.ajax({
-        type:'GET',
-        dataType:'json',
-        url:`{{ url('/') }}/ticket/${ticket.ticket_id}/resumen_historico`,
 
-        success:function(data){
-
-            let encabezado;
-            let comentarios = data.comentarios;
-            console.log('coment'+comentarios);
-            let auditorias = data.auditorias;
-            console.log('audit'+auditorias);
-            if (ticket.cliente !== null) {
-                $('#encabezado_ticket').html('Id N° '+ticket.ticket_id + ' ||  Creado Por: '+ticket.crea + ' ||  Area: '+ticket.area + ' || Cliente: '+ticket.cliente);
-            }
-            else{
-                $('#encabezado_ticket').html('Id N° '+ticket.ticket_id + ' ||  Creado Por: '+ticket.crea + ' ||  Area: '+ticket.area );
-            }
-
-            let tabla_comentarios = `
-                    <div class="table-responsive">
-                    <table class="table table-bordered">
-                                <th>
-                                    Fecha
-                                </th>
-                                <th>
-                                    Usuario
-                                </th>
-                                 <th>
-                                    Area
-                                </th>
-                                <th>
-                                    Comentario
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>`;
-            tabla_comentarios += '<tr><td></td><td></td><td></td><td></td></tr>'
-            comentarios.forEach(c => {
-                tabla_comentarios += `<tr><td>${c.created_at}</td><td>${c.usuario.nombre}</td><td>${c.usuario.area.nombre}</td><td>${c.comentario}</td></tr>`;
-        });
-            tabla_comentarios += `</tbody></table></div>`;
-
-            $('#tabla_comentarios').html(tabla_comentarios);
-
-
-            /*tabla auditoria*/
-            let tabla_auditoria = `
-                    <div class="table-responsive">
-                    <table class="table table-bordered">
-                        <thead>
-                            <tr>
-                                <th>
-                                    Fecha
-                                </th>
-                                <th>
-                                    Evento
-                                </th>
-                                <th>
-                                    Usuario
-                                </th>
-                                <th>
-                                    Comentario
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>`;
-            auditorias.forEach(c => {
-                tabla_auditoria += `<tr><td>${c.created_at}</td><td>${c.ticket_auditoria_evento.nombre}</td><td>${c.usuario.nombre}</td><td>${c.comentario}</td></tr>`;
-        });
-            tabla_auditoria += `</tbody></table></div>`;
-
-            $('#tabla_auditoria').html(tabla_auditoria);
-
-            $('#myModal_historial').modal('show');
-
-
+    function valor_cobro(id){
+        let valor = $('#valor_'+id).val().replace(",", "").replace(".", "").replace("-", "");
+        if ((valor == "") || (valor == null)){
+            valor = 0;
         }
+        let url = "{{ url('/ots_grabar_valor') }}";
+        let form = {	_token: "{{ csrf_token() }}",
+                        id_ot: id,
+                        valor: valor,
+                        _method: "POST"
+                    };
+        swal({
+                title: "Confirma valor a cobrar ( $" + valor + " ) para esta Orden de Trabajo ?",
+                text: "Confirmar cobro?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#28a745",
+                confirmButtonText: "Si",
+                cancelButtonText: "No",
+                closeOnConfirm: true,
+                allowOutsideClick: false
+            }, function(isConfirm) {
+                if (isConfirm) {
+                    bootbox.dialog({ message: '<div class="text-center"><i class="fa fa-spin fa-spinner"></i> Loading...</div>', closeButton: true });
+                    $.ajax({
+                        url: url,
+                        type: "POST",
+                        dataType: "JSON",
+                        data: form,
+                        success: function(response) {
+                            bootbox.alert(response.msge);
+                        },
+                        error:function (jqXHR, exception) {
+                            let errores = "";
+                            console.log(jqXHR);
+                            obj = jqXHR.responseJSON.errors;
+                            Object.keys(obj).forEach(function(key) {
+                                errores += obj[key];
+                            });
+                            bootbox.alert('Ha ocurrido un error '+ errores );
+                        }
+                    });
+                } else {
+                    console.log("cobro cancelado");
+                }
+        });
 
-    });
-};
+        
+    }
+
+    function change_cobrar(id){
+        let cobrar = $('#cobrar_'+id).val();
+
+        let url = "{{ url('/ots_grabar_cobrable') }}";
+        let form = {	_token: "{{ csrf_token() }}",
+                        id_ot: id,
+                        cobrar: cobrar,
+                        _method: "POST"
+                    };
+        
+        swal({
+                title: "Confirma cambio de estado cobrable para esta Orden de Trabajo ?",
+                text: "Confirmar cambio?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#28a745",
+                confirmButtonText: "Si",
+                cancelButtonText: "No",
+                closeOnConfirm: true,
+                allowOutsideClick: false
+            }, function(isConfirm) {
+                if (isConfirm) {
+                    bootbox.dialog({ message: '<div class="text-center"><i class="fa fa-spin fa-spinner"></i> Loading...</div>', closeButton: true });
+                    $.ajax({
+                        url: url,
+                        type: "POST",
+                        dataType: "JSON",
+                        data: form,
+                        success: function(response) {
+                            bootbox.alert(response.msge);
+                        },
+                        error:function (jqXHR, exception) {
+                            let errores = "";
+                            console.log(jqXHR);
+                            obj = jqXHR.responseJSON.errors;
+                            Object.keys(obj).forEach(function(key) {
+                                errores += obj[key];
+                            });
+                            bootbox.alert('Ha ocurrido un error '+ errores );
+                        }
+                    });
+                } else {
+                    console.log("cambio cancelado");
+                }
+        });
+    }
+
+    function change_facturado(id){
+        let facturado = $('#facturado_'+id).val();
+
+        let url = "{{ url('/ots_grabar_facturado') }}";
+        let form = {	_token: "{{ csrf_token() }}",
+                        id_ot: id,
+                        facturado: facturado,
+                        _method: "POST"
+                    };
+        if(facturado == 1){
+            swal({
+                title: "Confirma cambio de estado facturado para esta Orden de Trabajo ?",
+                text: "Ingrese número de factura ",
+                type: "input",
+                showCancelButton: true,
+                confirmButtonColor: "#28a745",
+                confirmButtonText: "Si",
+                cancelButtonText: "No",
+                closeOnConfirm: true,
+                allowOutsideClick: false,
+                inputPlaceholder:'Ingrese numero de Factura' 
+                
+            }, function(inputValue) {
+                    if (inputValue === false) return false;
+                    if ((inputValue.trim() === "") && (facturado == 1)){
+                        bootbox.alert('No se encontró el número de factura ');
+                        return false;
+                    }
+                    bootbox.dialog({ message: '<div class="text-center"><i class="fa fa-spin fa-spinner"></i> Loading...</div>', closeButton: true });
+                    form.documento = inputValue;
+                    console.log("Nice!  número de documento: " + inputValue);
+                    $.ajax({
+                        url: url,
+                        type: "POST",
+                        dataType: "JSON",
+                        data: form,
+                        success: function(response) {
+                            bootbox.alert(response.msge);
+                        },
+                        error:function (jqXHR, exception) {
+                            let errores = "";
+                            console.log(jqXHR);
+                            obj = jqXHR.responseJSON.errors;
+                            Object.keys(obj).forEach(function(key) {
+                                errores += obj[key];
+                            });
+                            bootbox.alert('Ha ocurrido un error '+ errores );
+                        }
+                    });
+            });
+        } else {
+            swal({
+                title: "Confirma cambio de estado facturado para esta Orden de Trabajo ?",
+                text: "Confirma cambio a NO FACTURADO?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#28a745",
+                confirmButtonText: "Si",
+                cancelButtonText: "No",
+                closeOnConfirm: true,
+                allowOutsideClick: false
+                
+            }, function(isConfirm) {
+                if (isConfirm) {
+                    bootbox.dialog({ message: '<div class="text-center"><i class="fa fa-spin fa-spinner"></i> Loading...</div>', closeButton: true });
+                    $.ajax({
+                        url: url,
+                        type: "POST",
+                        dataType: "JSON",
+                        data: form,
+                        success: function(response) {
+                            bootbox.alert(response.msge);
+                        },
+                        error:function (jqXHR, exception) {
+                            let errores = "";
+                            console.log(jqXHR);
+                            obj = jqXHR.responseJSON.errors;
+                            Object.keys(obj).forEach(function(key) {
+                                errores += obj[key];
+                            });
+                            bootbox.alert('Ha ocurrido un error '+ errores );
+                        }
+                    });
+                }
+            });
+        }
+        
+
+
+    }
+
+    function enviar_documento(id_factura) {
+
+        var rvid=id_factura;
+
+        swal({
+            title: "Estas seguro de Enviar?",
+            text: "Se Enviará un e-mail al cliente",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: "Sí, Enviar Documento!",
+            cancelButtonText: "No, me arrepentí!",
+            closeOnConfirm: true,
+            closeOnCancel: true
+            }, function (isConfirm) {
+                if (isConfirm) {
+                    bootbox.dialog({ message: '<div class="text-center"><i class="fa fa-spin fa-spinner"></i> Loading...</div>', closeButton: true });
+                    $.get("{{url('/')}}/facturacion/enviar_documento/"+rvid+"", function (response) {
+                        let url = "{{ url('/ots_grabar_notificado') }}";
+                        let form = {	_token: "{{ csrf_token() }}",
+                                        id_ot: id,
+                                        notificado: notificado,
+                                        _method: "POST"
+                                    };
+                        swal("Exito!", "se ha enviado el documento exitosamente.", "success");
+
+                        $.ajax({
+                            url: url,
+                            type: "POST",
+                            dataType: "JSON",
+                            data: form,
+                            success: function(response) {
+                                bootbox.alert(response.msge);
+                            },
+                            error:function (jqXHR, exception) {
+                                let errores = "";
+                                console.log(jqXHR);
+                                obj = jqXHR.responseJSON.errors;
+                                Object.keys(obj).forEach(function(key) {
+                                    errores += obj[key];
+                                });
+                                bootbox.alert('Ha ocurrido un error al cambiar estado a notificado'+ errores );
+                            }
+                        });
+
+                   });
+                } else {
+                    swal("Cancelado", "No se ha enviado odocumento", "error");
+                }
+            });
+    }
+    
+
+    function cargarComentarios(ticket_id, crea, cliente, area) {
+        console.log('idtiket: ' + ticket_id);
+        $.ajax({
+            type:'GET',
+            dataType:'json',
+            url:`{{ url('/') }}/ticket/${ticket_id}/resumen_historico`,
+
+            success:function(data){
+
+                let comentarios = data.comentarios;
+                console.log('coment'+comentarios);
+                let auditorias = data.auditorias;
+                console.log('audit'+auditorias);
+                if (cliente !== null) {
+                    $('#encabezado_ticket').html('Id N° '+ ticket_id + ' ||  Creado Por: '+ crea + ' ||  Area: '+ area + ' || Cliente: '+cliente);
+                } else{
+                    $('#encabezado_ticket').html('Id N° '+ ticket_id + ' ||  Creado Por: '+ crea + ' ||  Area: '+ area );
+                }
+
+                let tabla_comentarios = `
+                        <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Fecha
+                                    </th>
+                                    <th>
+                                        Usuario
+                                    </th>
+                                    <th>
+                                        Area
+                                    </th>
+                                    <th>
+                                        Comentario
+                                    </th>
+                                </tr>
+                            </thead>
+                        <tbody>`;
+                    tabla_comentarios += '<tr><td></td><td></td><td></td><td></td></tr>';
+                    comentarios.forEach(c => {
+                        tabla_comentarios += `<tr><td>${c.created_at}</td><td>${c.usuario.nombre}</td><td>${c.usuario.area.nombre}</td><td>${c.comentario}</td></tr>`;
+                    });
+                tabla_comentarios += `</tbody></table></div>`;
+
+                $('#tabla_comentarios').html(tabla_comentarios);
+
+
+                /*tabla auditoria*/
+                let tabla_auditoria = `
+                        <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Fecha
+                                    </th>
+                                    <th>
+                                        Evento
+                                    </th>
+                                    <th>
+                                        Usuario
+                                    </th>
+                                    <th>
+                                        Comentario
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>`;
+                    auditorias.forEach(c => {
+                        tabla_auditoria += `<tr><td>${c.created_at}</td><td>${c.ticket_auditoria_evento.nombre}</td><td>${c.usuario.nombre}</td><td>${c.comentario}</td></tr>`;
+                });
+                tabla_auditoria += `</tbody></table></div>`;
+
+                $('#tabla_auditoria').html(tabla_auditoria);
+
+                $('#myModal_historial').modal('show');
+
+
+            }
+
+        });
+    }
 </script>
 @include('ticket_ot.entregas.jss')
 @stop
