@@ -148,11 +148,22 @@
                                         $estilo='text-danger';
                                         $saldo="";
                                         $pagos="";
-                                        if($factura->devoluciones->DevolucionAmount < $total){
-                                            $pagos=$factura->pagos->sum('Monto');
-                                            $saldo=$total-$factura->devoluciones->DevolucionAmount-$pagos;
+                                       /* for ($rv=0;$rv<=$factura->devoluciones->count();$rv++){
+                                            if ($factura->devoluciones[$rv]->DevolucionAnulada==0){
+                                                if($factura->devoluciones[$rv]->DevolucionAmount < $total){
+                                                    $pagos=$factura->pagos->sum('Monto');
+                                                    $saldo=$total-$factura->devoluciones->DevolucionAmount-$pagos;
+                                                      echo ('devolucion id'.$rv . 'monto: '.$factura->devoluciones[$rv]->DevolucionAmount)  
+                                                    }
+                                            }
+                                        }*/
 
-                                        }
+                                        if($factura->devoluciones->DevolucionAmount < $total){
+                                                    $pagos=$factura->pagos->sum('Monto');
+                                                    $saldo=$total-$factura->devoluciones->DevolucionAmount-$pagos;
+                                                      
+                                                    }
+                                        
 
                                     }
 
@@ -237,19 +248,20 @@
                                         <td>
                                             <small> <a href="{{$factura->UrlPdfBsale}}" title="ver documento" target="_blank"><i class="fa fa-file-pdf-o"></i> {{$factura->NumeroDocumento}}</a></small>
                                             @if ($factura->devoluciones != null)
-                                                @if ($factura->devoluciones->DevolucionAnulada == '1')
-                                                    |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small>
-                                                    | <a target="_blank" href="{{$factura->devoluciones->anulaciones->UrlPdfBsale}}">ND{{$factura->devoluciones->anulaciones->NumeroDocumento}}</a>
+                                            
+                                              
+                                                    @if ($factura->devoluciones->DevolucionAnulada == '1')
+                                                        |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small>
+                                                        | <a target="_blank" href="{{$factura->devoluciones->anulaciones->UrlPdfBsale}}">ND{{$factura->devoluciones->anulaciones->NumeroDocumento}}</a>
 
-                                                @else
-                                                    @if($factura->devoluciones->priceAdjustment == 1)
-                                                       |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small><small class="text-muted">-${{ number_format($factura->devoluciones->DevolucionAmount,0,',','.')}}  </small>
-                                                     @else
-                                                        |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small></small>
+                                                    @else
+                                                        @if($factura->devoluciones->priceAdjustment == 1)
+                                                           |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small><small class="text-muted">-${{ number_format($factura->devoluciones->DevolucionAmount,0,',','.')}}  </small>
+                                                         @else
+                                                            |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small></small>
+                                                        @endif
                                                     @endif
-                                                @endif
-
-
+                                                
                                             @endif
 
                                         </td>
