@@ -130,7 +130,7 @@ class TicketOtController extends Controller
         if (Auth::user()->tipo_usuario == 3){
             $tecnico = Auth::user()->id;
             $id_ticks = Ticket::select('id')->where('tecnico_id', $tecnico)->pluck('id')->toArray();
-            $data = ViewTicketsOts::whereIn('ticket_id', $id_ticks)->sortByDesc('created_at')->get();
+            $data = ViewTicketsOts::whereIn('ticket_id', $id_ticks)->orderByDesc('created_at')->get();
         } else {
             $data = ViewTicketsOts::orderByDesc('created_at')->get();
         }
