@@ -23,8 +23,7 @@ Route::group(['middleware' => ['auth']], function () {
       /*  Route::post('/register', function () {
             return view('auth.register');
         });*/
-
-    Route::get('/','HomeController@index' )->name('home');
+    
 
         // RUTAS PARA CLIENTES, SERVICIOS y OTS
 
@@ -57,7 +56,9 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('servicios/create/{factibilidad?}','ServicioController@create')->name('servicios.createf');
 
         // RUTAS OTs
+         
         Route::get('/ots_tickets', 'TicketOtController@tickets')->name('ots.tickets');
+
         Route::get('/ots/crear/{ticket}', 'TicketOtController@create_from_ticket')->name('ots.crear');
         Route::get('/ots/trabajos/{id}', 'TicketOtController@trabajos')->name('ots.trabajos');
         Route::get('/ots/equipos/{id}', 'TicketOtController@equipos')->name('ots.equipos');

@@ -162,8 +162,8 @@ class facturaController extends Controller
         $date = Carbon::now();
         $mes_actual= $date->format('F'); // July
         $mes_anterior= $date->subMonth()->format('F'); // June
-        $mes_actual="Diciembre";
-        $mes_anterior="Noviembre";
+        $mes_actual="Enero";
+        $mes_anterior="Diciembre";
         // dd($request->factura['rut']);
         // $servicio=Servicio::query()->with('clientes')->where('id','=',$servicio)->first();
         //dd($servicio);
@@ -301,8 +301,8 @@ class facturaController extends Controller
         $mes_actual= $date->format('F'); // July
         $mes_anterior= $date->subMonth()->format('F'); // June
 
-        $mes_actual="Diciembre";
-        $mes_anterior="Noviembre";
+        $mes_actual="Enero";
+        $mes_anterior="Diciembre";
 
         $TipoToken = $TipoToken;
         // $run = new Method;
