@@ -23,7 +23,8 @@ Route::group(['middleware' => ['auth']], function () {
       /*  Route::post('/register', function () {
             return view('auth.register');
         });*/
-    
+
+    Route::get('/','HomeController@index' )->name('home');
 
         // RUTAS PARA CLIENTES, SERVICIOS y OTS
 
