@@ -69,7 +69,7 @@ class HomeController extends Controller
                     ->OrderBy('ticket_auditoria.id', 'asc')->get();
 
                 $contador_tickets=DB::table('tickets')->select(DB::raw('ticket_estado.nombre as estado' ) , DB::raw('count(*) as cantidad '))
-                    ->where(DB::raw('YEAR(created_at)'),'=',2021)
+                    ->where(DB::raw('YEAR(created_at)'),'>=',2021)
                     ->join('ticket_estado', 'tickets.estado_id', '=', 'ticket_estado.id')
                     ->groupBy(DB::raw('estado_id'))
                     ->OrderBy('cantidad', 'desc')->get();
@@ -79,7 +79,7 @@ class HomeController extends Controller
                 $tot_ticket_cerrados=Ticket::query()->where('estado_id', '=','8')->get();*/
 
 
-                //dd($servicios->count());
+                dd($tikets_creados);
 
 
                 //*************CLIENTES********************************
@@ -145,8 +145,7 @@ class HomeController extends Controller
 
 
 
-                return view('home', ['servicios'=>$servicios1, 'servicios_nuevos'=>$servicios_nuevos, 'servicios_corte'=>$servicios_corte,'servicios_fin'=>$servicios_fin,'tservicios'=>$tservicios,'pendientes'=>$pendientes, 'nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino, 'total_clientes'=>$cont_clientes, 'promedios'=>$promedio_dias_pago ,
-                    'tickets_creados'=>$tikets_creados, 'tickets_gestionados'=>$tikets_gestionados, 'contador_tickets'=>$contador_tickets,'tot_ticket'=>$tot_ticket->count() ]);
+              //  return view('home', ['servicios'=>$servicios1, 'servicios_nuevos'=>$servicios_nuevos, 'servicios_corte'=>$servicios_corte,'servicios_fin'=>$servicios_fin,'tservicios'=>$tservicios,'pendientes'=>$pendientes, 'nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino, 'total_clientes'=>$cont_clientes, 'promedios'=>$promedio_dias_pago ,'tickets_creados'=>$tikets_creados, 'tickets_gestionados'=>$tikets_gestionados, 'contador_tickets'=>$contador_tickets,'tot_ticket'=>$tot_ticket->count() ]);
               
 
               /* }
