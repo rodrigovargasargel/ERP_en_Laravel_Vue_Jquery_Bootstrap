@@ -79,7 +79,7 @@ class HomeController extends Controller
                 $tot_ticket_cerrados=Ticket::query()->where('estado_id', '=','8')->get();*/
 
 
-                dd($tikets_creados);
+                //dd($tikets_creados);
 
 
                 //*************CLIENTES********************************
