@@ -268,7 +268,7 @@
             })
             tempArray2.forEach(function() {
 
-                console.log("holaaa gestionados!"+ tempArray2[cont2].cantidad);
+                console.log("holaaa gestionados!"+ tempArray2[cont2].cantidad + "Mes"+ tempArray2[cont2].mes );
                 sum_gestionados=parseInt(sum_gestionados)+parseInt(tempArray2[cont2].cantidad);
                 cont2=parseInt(cont2)+1;
 
@@ -304,8 +304,8 @@
 
             var data2 = [
 
-                [gd(2021, tempArray[0].mes,  tempArray[0].dia), tempArray[0].cantidad],
-                /*[gd(2021, 10, 1), 9] , [gd(2021, 10, 1), 9] , [gd(2021, 10, 4), 19] , [gd(2021, 10, 5), 8] ,
+                /*[gd(2021, tempArray[0].mes,  tempArray[0].dia), tempArray[0].cantidad],
+                [gd(2021, 10, 1), 9] , [gd(2021, 10, 1), 9] , [gd(2021, 10, 4), 19] , [gd(2021, 10, 5), 8] ,
                 [gd(2021, 10, 6), 5] , [gd(2021, 10, 7), 18] , [gd(2021, 10, 8), 7] , [gd(2021, 10, 9), 4] ,
                 [gd(2021, 10, 10), 2] , [gd(2021, 10, 11), 4] , [gd(2021, 10, 12), 6] , [gd(2021, 10, 13), 2] ,
                 [gd(2021, 10, 14), 3] , [gd(2021, 10, 15), 13] , [gd(2021, 10, 16), 1] , [gd(2021, 10, 17), 2] ,
@@ -331,10 +331,10 @@
             ];
             cont2=0;
             tempArray2.forEach(function() {
-                //console.log('mdia'+tempArray2[cont2].dia)
+                console.log('mdia'+tempArray2[cont2].dia + 'cantidad: '+tempArray2[cont2].cantidad + 'cont '+ cont2)
                 data3.push([gd(2021, tempArray2[cont2].mes, tempArray2[cont2].dia ), tempArray2[cont2].cantidad]);
 
-                sum_gestionados=parseInt(sum_gestionados)+parseInt(tempArray[cont2].cantidad);
+                sum_gestionados=parseInt(sum_gestionados)+parseInt(tempArray2[cont2].cantidad);
                 cont2=parseInt(cont2)+1;
             })
 

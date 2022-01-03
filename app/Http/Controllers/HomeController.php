@@ -145,7 +145,7 @@ class HomeController extends Controller
 
 
 
-              //  return view('home', ['servicios'=>$servicios1, 'servicios_nuevos'=>$servicios_nuevos, 'servicios_corte'=>$servicios_corte,'servicios_fin'=>$servicios_fin,'tservicios'=>$tservicios,'pendientes'=>$pendientes, 'nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino, 'total_clientes'=>$cont_clientes, 'promedios'=>$promedio_dias_pago ,'tickets_creados'=>$tikets_creados, 'tickets_gestionados'=>$tikets_gestionados, 'contador_tickets'=>$contador_tickets,'tot_ticket'=>$tot_ticket->count() ]);
+               return view('home', ['servicios'=>$servicios1, 'servicios_nuevos'=>$servicios_nuevos, 'servicios_corte'=>$servicios_corte,'servicios_fin'=>$servicios_fin,'tservicios'=>$tservicios,'pendientes'=>$pendientes, 'nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino, 'total_clientes'=>$cont_clientes, 'promedios'=>$promedio_dias_pago ,'tickets_creados'=>$tikets_creados, 'tickets_gestionados'=>$tikets_gestionados, 'contador_tickets'=>$contador_tickets,'tot_ticket'=>$tot_ticket->count() ]);
               
 
               /* }
