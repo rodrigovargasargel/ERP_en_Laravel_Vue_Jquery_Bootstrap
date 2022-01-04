@@ -40,7 +40,7 @@
 								</tr>
 								<tr>
 									<th class="text-right"> Servicio : </th>
-									<td class="borde-abajo"> {{ @$data->tickets->servicios->Conexion }}  {{ @$data->tickets->servicios->codigo }}</td>
+									<td class="borde-abajo"> {{ @$data->tickets->servicios->Conexion }}  {{ @$data->tickets->servicios->Codigo }}</td>
 									<th class="text-right"> Cliente : </th>
 									<td class="borde-abajo"> {{ @$data->tickets->clientes->nombre }} </td>
 								</tr>
