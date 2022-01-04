@@ -147,17 +147,24 @@
                                                    <td class="{{$clase}}"><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a></td>
                                                @else
                                                    @if($servicio->tipo_facturas->codigo != "FSMOC") <!-- si no son con OC-->
-                                                         <!-- si  son anuales-->
-                                                       @if (($servicio->tipo_facturas->codigo == "BSRA") || ($servicio->tipo_facturas->codigo == "FSRA"))
-                                                            @if($DeferenceInDays > 364 )
-                                                               <td class="{{$clase}}"><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3 {{$clase}}' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div><i class="fa fa-check"></i> Anual ok</td>
-                                                                @else
-                                                                <td><i class="fa fa-calendar"></i> Anual</td>
-                                                            @endif
 
-                                                       @else
-                                                           <td class="{{$clase}}"><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3 {{$clase}}' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div></td>
-                                                       @endif
+                                                           <!-- si son canje -->
+                                                        @if (($servicio->tipo_facturas->codigo == "CANJE")||($servicio->tipo_facturas->codigo == "CVT"))   
+
+                                                                <td><i class="text-danger fa fa-heart"></i> CANJE / CVT</td>
+                                                        @else        
+                                                                <!-- si  son anuales-->
+                                                               @if (($servicio->tipo_facturas->codigo == "BSRA") || ($servicio->tipo_facturas->codigo == "FSRA"))
+                                                                    @if($DeferenceInDays > 364 )
+                                                                       <td class="{{$clase}}"><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3 {{$clase}}' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div><i class="fa fa-check"></i> Anual ok</td>
+                                                                        @else
+                                                                        <td><i class="fa fa-calendar"></i> Anual</td>
+                                                                    @endif
+
+                                                               @else
+                                                                   <td class="{{$clase}}"><div id="factura{{$index}}"><input type='checkbox' class='js-switch_3 {{$clase}}' name='check[]' id="{{$index}}"   cliente="{{@$cliente->Rut}}" onchange="check_factura(this)"></div></td>
+                                                               @endif
+                                                         @endif <!--fin canje-->      
                                                     @else
                                                        <td><div id="factura{{$index}}"><a href="#" data-toggle="modal" id="{{$index}}" data-target="#myModal2" onclick="set_id(this)"><i class="fa fa-file"></i> (+)OC/HES</a> </div></td>
                                                    @endif
