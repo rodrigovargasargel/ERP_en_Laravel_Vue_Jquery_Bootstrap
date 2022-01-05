@@ -273,7 +273,7 @@ function clean_text($string)
                             $mail->FromName = "Teledata";				//Sets the From name of the message
                             $destinatario = 'rvargas@teledata.cl';
                             $ArrayCopiados = array();
-                            $copiados = 'rvargas@teledata.cl, fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl, fsanchez@teledata.cl, esalas@teledata.cl';
+                            $copiados = 'rvargas@teledata.cl, fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl';
                             //$copiados = 'varas.argel@gmail.com, rodrigo.vargas.ipla@gmail.com';
                             $ArrayCopiados = explode(", ", $copiados);
 
@@ -307,128 +307,5 @@ function clean_text($string)
 
 
 
-/*
-                $mail = new PHPMailer();
-                $mail->IsSMTP();	                            //Sets Mailer to send message using SMTP
-                $mail->SMTPAuth = true; 						//Sets SMTP authentication. Utilizes the Username and Password variables
-                $mail->Port = '587';							//Sets the default SMTP server port
-                //Sets the SMTP hosts of your Email hosting, this for gmail
-                //El puerto 587 es soportado por la mayoría de los servidores SMTP y es útil para conexiones no encriptadas (sin TLS)
-                $mail->SMTPSecure = 'tls';		                //Definmos la seguridad como TLS
-                //Usar autenticación SMTP
-                $mail->SMTPOptions = array(
-                    'ssl' => array('verify_peer' => false,'verify_peer_name' => false,'allow_self_signed' => true)
-                );//opciones para "saltarse" comprobación de certificados (hace posible del envío desde localhost)
-                //Esto es para activar el modo depuración. En entorno de pruebas lo mejor es 2, en producción siempre 0
-                // 0 = off (producción)
-                // 1 = client messages
-                // 2 = client and server messages
-                $mail->SMTPDebug  = 0;
-                $mail->CharSet = 'UTF-8';
-                $mail->Host = 'smtp.gmail.com';
-
-
-                $mail->Username = 'factibilidades@teledata.cl';		//Sets SMTP username
-                $mail->Password = '7stplusft';					//Sets SMTP password
-                $mail->setFrom('no-reply@gmail.com', 'no-reply Factibilidades Teledata');
-                $mail->From = $email_clear;					//Sets the From email address for the message
-                $mail->FromName = $name_clear;				//Sets the From name of the message
-                $destinatario = 'esalas@teledata.cl';
-                $ArrayCopiados = array();
-                $copiados = 'fpezzuto@teledata.cl, sergio@teledata.cl, kvalderas@teledata.cl, rvargas@teledata.cl, iposech@teledata.cl, fsanchez@teledata.cl';
-                //  $copiados = 'rvargas@teledata.cl, rodrigo.vargas.ipla@gmail.com';
-                $ArrayCopiados = explode(", ", $copiados);
-
-                //Para enviar un correo formateado en HTML lo cargamos con la siguiente función. Si no, puedes meterle directamente una cadena de texto.
-                $mail->MsgHTML($message);
-                //Y por si nos bloquean el contenido HTML (algunos correos lo hacen por seguridad) una versión alternativa en texto plano (también será válida para lectores de pantalla)
-                $mail->AltBody = $message;
-                $mail->WordWrap = 50;							//Sets word wrapping on the body of the message to a given number of characters
-                $mail->IsHTML(true);							//Sets message type to HTML
-                //    	$mail->AddAttachment($path);					//Adds an attachment from a path on the filesystem
-                $mail->Subject = 'Solicitud de factibilidad';				//Sets the Subject of the message
-                $mail->Body = $message;							//An HTML or plain text message body
-                $mail->AddAddress($destinatario);               //Adds a "To" address
-                foreach($ArrayCopiados as $copiado){
-                    $mail->addCC($copiado);
-                }
-
-
-
-
-
-
-
-
-
-                //RESPUESTA AUTOMÁTICA
-
-
-                $mail2 = new PHPMailer();
-                $mail2->IsSMTP();	                            //Sets Mailer to send message using SMTP
-                $mail2->SMTPAuth = true; 						//Sets SMTP authentication. Utilizes the Username and Password variables
-                $mail2->Port = '587';							//Sets the default SMTP server port
-                //Sets the SMTP hosts of your Email hosting, this for gmail
-                //El puerto 587 es soportado por la mayoría de los servidores SMTP y es útil para conexiones no encriptadas (sin TLS)
-                $mail2->SMTPSecure = 'tls';		                //Definimos la seguridad como TLS
-                //Usar autenticación SMTP
-                $mail2->SMTPOptions = array(
-                    'ssl' => array('verify_peer' => false,'verify_peer_name' => false,'allow_self_signed' => true)
-                );//opciones para "saltarse" comprobación de certificados (hace posible del envío desde localhost)
-                //Esto es para activar el modo depuración. En entorno de pruebas lo mejor es 2, en producción siempre 0
-                // 0 = off (producción)
-                // 1 = client messages
-                // 2 = client and server messages
-                $mail2->SMTPDebug  = 2;
-                $mail2->CharSet = 'UTF-8';
-                $mail2->Host = 'smtp.gmail.com';
-
-
-                $mail2->Username = 'factibilidades@teledata.cl';		//Sets SMTP username
-                $mail2->Password = '7stplusft';					//Sets SMTP password
-                $mail2->setFrom('no-reply@gmail.com', 'no-reply Factibilidades Teledata');
-                $mail2->From = 'factibilidades@teledata.cl';					//Sets the From email address for the message
-                $mail2->FromName = 'Teledata Web';				//Sets the From name of the message
-                $destinatario2 = $email_clear;
-                $ArrayCopiados2 = array();
-                $copiados2 = 'factibilidades@teledata.cl, kvalderas@teledata.cl, fpezzuto@teledata.cl, esalas@teledata.cl, iposech@teledata.cl, fsanchez@teledata.cl';
-                $ArrayCopiados2 = explode(", ", $copiados2);
-
-                //Para enviar un correo formateado en HTML lo cargamos con la siguiente función. Si no, puedes meterle directamente una cadena de texto.
-                $mail2->MsgHTML($respuesta_automatica);
-                //Y por si nos bloquean el contenido HTML (algunos correos lo hacen por seguridad) una versión alternativa en texto plano (también será válida para lectores de pantalla)
-                $mail2->AltBody = $respuesta_automatica;
-                $mail2->WordWrap = 50;							//Sets word wrapping on the body of the message to a given number of characters
-                $mail2->IsHTML(true);							//Sets message type to HTML
-                //    	$mail->AddAttachment($path);					//Adds an attachment from a path on the filesystem
-                $mail2->Subject = 'Respuesta a Solicitud de factibilidad';				//Sets the Subject of the message
-                $mail2->Body = $respuesta_automatica;							//An HTML or plain text message body
-                $mail2->AddAddress($destinatario2);               //Adds a "To" address
-                foreach($ArrayCopiados2 as $copiado){
-                    $mail2->addBCC($copiado);
-                }
-
-                //RESPUESTA AUTOMÁTICA
-
-
-
-
-
-
-
-
-                if( $mail->Send() && $mail2->Send())								//Send an Email. Return true on success or false on error
-                {
-
-                    echo $message = '<div class="alert alert-success text-center">Datos enviados Exitosamente.</div><hr><div class="alert alert-info">'.$message_muestra.'</div>';
-                    //            unlink($path);
-                }
-                else
-                {
-                    echo $message = '<div class="alert alert-danger text-center">Error al intentar enviar los datos '.$mail->ErrorInfo().'</div>';
-                }
-
-
-*/
 
 ?>
