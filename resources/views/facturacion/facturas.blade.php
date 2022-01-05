@@ -157,12 +157,14 @@
                                                     }
                                             }
                                         }*/
-
-                                        if($factura->devoluciones->DevolucionAmount < $total){
+                                        if (isset($factura->devoluciones))
+                                        {            
+                                                if($factura->devoluciones->DevolucionAmount < $total){
                                                     $pagos=$factura->pagos->sum('Monto');
                                                     $saldo=$total-$factura->devoluciones->DevolucionAmount-$pagos;
                                                       
                                                     }
+                                        }            
                                         
 
                                     }
@@ -284,12 +286,12 @@
                                                    @if ($saldo > 2)
 
                                                        <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" cliente="{{$factura->Rut}}" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i> </a>
-                                                       <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Débito" onclick="emitir_nd({{$factura->devoluciones->Id}})"><i class="fa fa-mail-forward"> </i></a>
+                                                       <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Débito {{@$factura->devoluciones->Id}}" onclick="emitir_nd({{@$factura->devoluciones->Id}})"><i class="fa fa-mail-forward"> </i></a>
                                                    @else
-                                                        <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Débito" onclick="emitir_nd({{$factura->devoluciones->Id}})"><i class="fa fa-mail-forward"> </i></a>
+                                                        <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Débito {{@$factura->devoluciones->Id}}" onclick="emitir_nd({{@$factura->devoluciones->Id}})"><i class="fa fa-mail-forward"> </i></a>
                                                    @endif
                                                 @else  <!-- si estatus es 3, que tiene nd anulacion -->
-                                               <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{$factura->Id}})" class="badge badge-success" > <i class="fa fa-send-o"></i></a>
+                                               <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{@$factura->Id}})" class="badge badge-success" > <i class="fa fa-send-o"></i></a>
 
                                                @if($saldo >1)
                                                    <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i></a>
