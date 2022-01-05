@@ -154,7 +154,7 @@ class TicketOtController extends Controller
                 if($c->notificado === 1){
                     $to_ret = '<span class="badge badge-info"> notificado</span>';
                     $to_ret .= '<span><small> <a href="'.url("/ots_ver_factura",$c->nro_documento).'" title="ver documento" target="_blank"><i class="fa fa-file-pdf-o"></i>'.@$c->NumeroDocumento.'</a></small></span>';
-                    $to_ret .= '<br><span class="badge badge-info"> $ '. @number_format($c->valor, 0, ',', '.') .'</span> ';
+                    $to_ret .= '<br><span class="badge badge-info"> '. $c->valor.'</span> ';
                     return $to_ret;
                 } else if($c->facturado === 1){
                     if (($area_usr == 7) || ($area_usr == 8))  {
@@ -165,10 +165,10 @@ class TicketOtController extends Controller
                             $to_ret .= ' <option value="0" > no facturado </option>';
                             $to_ret .= ' <option value="1" selected> facturado </option></select>';
                         }
-                        $to_ret .= '<br><span class="badge badge-info"> $ '. @number_format($c->valor, 0, ',', '.') .'</span> ';
+                        $to_ret .= '<br><span class="badge badge-info"> '. $c->valor .'</span> ';
                     } else {
                         $to_ret = '<span class="badge badge-info"> facturado </span> ';
-                        $to_ret .= '<br><span class="badge badge-info"> $ '. @number_format($c->valor, 0, ',', '.') .'</span> ';
+                        $to_ret .= '<br><span class="badge badge-info"> '. $c->valor .'</span> ';
                     }
                     return $to_ret;
                 } else if($c->cobrable === 1){
@@ -181,7 +181,7 @@ class TicketOtController extends Controller
                         $to_ret .= '<select onchange="change_cobrar('.$c->id.')" name="cobrable" id="cobrar_'.$c->id.'" class="form-control cobrable">';
                         $to_ret .= ' <option value="0" > no cobrar </option>';
                         $to_ret .= ' <option value="1" selected> cobrable </option></select>';
-                        $to_ret .= '<br><span class="badge badge-success"> $ '. @number_format($c->valor, 0, ',', '.') .'</span> ';
+                        $to_ret .= '<br><span class="badge badge-success"> '. $c->valor .'</span> ';
                     } elseif ($nivel_usr == 3) {
                         //$to_ret .= ' <span class="badge badge-success"> cobrable </span> ';
                         $to_ret .= '<select onchange="change_cobrar('.$c->id.')" name="cobrable" id="cobrar_'.$c->id.'" class="form-control cobrable">';
@@ -190,7 +190,7 @@ class TicketOtController extends Controller
                         $to_ret .= '<br> <input id="valor_'.$c->id.'" type="text" name="valor_cobro" class="form-control" onchange="valor_cobro('.$c->id.')" value="'.$c->valor.'">';
                     } else {
                         $to_ret .= ' <span class="badge badge-success">cobrable</span> ';
-                        $to_ret .= '<br><span class="badge badge-success"> $ '. @number_format($c->valor, 0, ',', '.') .'</span> ';
+                        $to_ret .= '<br><span class="badge badge-success"> '. $c->valor .'</span> ';
                     }
                     return $to_ret;
 
@@ -199,7 +199,7 @@ class TicketOtController extends Controller
                         $to_ret .= '<select onchange="change_cobrar('.$c->id.')" name="cobrable" id="cobrar_'.$c->id.'" class="form-control cobrable">';
                         $to_ret .= ' <option value="0" selected > no cobrar </option>';
                         $to_ret .= ' <option value="1" > cobrable </option></select>';
-                        $to_ret .= '<br><span class="badge badge-success"> $ '. @number_format($c->valor, 0, ',', '.') .'</span> ';
+                        $to_ret .= '<br><span class="badge badge-success"> '. $c->valor .'</span> ';
                     } else {
                         $to_ret = '<span class="badge badge-success"> no cobrar</span> ';
                     }
