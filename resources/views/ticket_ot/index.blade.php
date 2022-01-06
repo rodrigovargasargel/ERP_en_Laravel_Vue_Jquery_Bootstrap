@@ -590,7 +590,7 @@
     }
 
     function valor_cobro(id){
-        let valor = $('#valor_'+id).val().replace(",", "").replace(".", "").replace("-", "");
+        let valor = $('#valor_'+id).val();
         if ((valor == "") || (valor == null)){
             valor = 0;
         }
