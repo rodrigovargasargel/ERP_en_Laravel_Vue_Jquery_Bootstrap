@@ -375,7 +375,7 @@
                                 servicios = data.servicios;
                                 let opciones = ``;
                                 servicios.forEach(ser => {
-                                    opciones += `<option value="${ser.Id}">${ser.Codigo}</option>`;
+                                    opciones += `<option value="${ser.Id}">${ser.Codigo} ${ser.Conexion}</option>`;
                                 });
                                 /* for(var i=0; i<data.servicios.length; i++){
                                 // console.log('servicios2: '+data.servicios);
@@ -514,7 +514,7 @@
                                 servicios = data.servicios;
                                 let opciones = ``;
                                 servicios.forEach(ser => {
-                                    opciones += `<option value="${ser.Id}">${ser.Codigo}</option>`;
+                                    opciones += `<option value="${ser.Id}">${ser.Codigo}  ${ser.Conexion} </option>`;
                                 });
 
                                 $('#select_servicios').html(opciones);
