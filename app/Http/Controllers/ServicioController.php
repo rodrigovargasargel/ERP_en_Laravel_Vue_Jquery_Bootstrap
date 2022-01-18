@@ -63,13 +63,13 @@ class ServicioController extends Controller
               Cache::put('clientes', $clientes);
         }
       
-        if (Cache::has('servicios')){
-            $servicios=Cache::get('servicios');
-        }
-        else{
+       // if (Cache::has('servicios')){
+       //     $servicios=Cache::get('servicios');
+       // }
+       // else{
              $servicios = Servicio::with('clientes')->OrderByDesc('Id')->limit(25)->get();
-             Cache::put('servicios', $servicios);
-        }
+       //      Cache::put('servicios', $servicios);
+       // }
        
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->get();
         $estaciones = mantenedor_site::select('id', 'nombre')->get();
