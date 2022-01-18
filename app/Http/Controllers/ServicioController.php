@@ -54,7 +54,15 @@ class ServicioController extends Controller
 {
 
 	public function index(){
-        $clientes = Cliente::orderBy('nombre')->get();
+        if (Cache::has('clientes')){
+            $clientes=Cache::get('clientes');
+
+        }
+        else{
+              $clientes = Cliente::orderBy('nombre')->get();
+              Cache::put('clientes', $clientes);
+        }
+      
         if (Cache::has('servicios')){
             $servicios=Cache::get('servicios');
         }
@@ -77,8 +85,17 @@ class ServicioController extends Controller
         
         $usuarios = collect([]);
         $productos=producto::query()->with('marca')->with('modelo')->get();
-        if (isset($emilios->correo_usuarios))
-            $usuarios = User::select('email')->whereIn('id', ($emilios->correo_usuarios->pluck('usuarios_id')->toArray()))->get();
+        if (isset($emilios->correo_usuarios)){
+            
+            if (Cache::has('usuarios')){
+                $usuarios=Cache::get('usuarios');
+            }
+            else{
+                 $usuarios = User::select('email')->whereIn('id', ($emilios->correo_usuarios->pluck('usuarios_id')->toArray()))->get();
+                 Cache::put('usuarios', $usuarios);
+            }
+         }   
+           
 
        if (Cache::has('pendientes')){
 
