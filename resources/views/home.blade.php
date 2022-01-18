@@ -104,7 +104,7 @@
                         <ul class="stat-list">
                             <li>
                                 <h2 class="no-margins">{{$tot_ticket}}</h2>
-                                <h3>Total Tickets  año 2021</h3>
+                                <h3>Total Tickets  año 2021 - 22</h3>
                                 <div class="stat-percent">100% <i class="fa fa-level-up text-navy"></i></div>
                                 <div class="progress progress-mini">
                                     <div style="width: 100%;" class="progress-bar"></div>
@@ -113,7 +113,7 @@
                             @foreach($contador_tickets as $ct)
                                 <li>
                                     <h2 class="no-margins">{{$ct->cantidad}}</h2>
-                                    <h3> Tickets {{$ct->estado}} año 2021</h3>
+                                    <h3> Tickets {{$ct->estado}} año 2021 - 22</h3>
                                     <div class="stat-percent">{{number_format(($ct->cantidad/$tot_ticket)*100,'1',',','.')}}% </div>
                                     <div class="progress progress-mini">
                                         <div style="width:{{($ct->cantidad/$tot_ticket)*100}}%;" class="progress-bar"></div>
@@ -129,7 +129,7 @@
                     <div class="col-lg-3">
                         <div class="ibox float-e-margins">
                             <div class="ibox-title">
-                                <span class="label label-success pull-right">2021</span>
+                                <span class="label label-success pull-right">2021 - 22</span>
                                 <h5>Promedio Tickets Procesados x Dia</h5>
                             </div>
                             <div class="ibox-content">
@@ -276,7 +276,7 @@
 
             sum_procesados = parseInt(sum_gestionados)+parseInt(sum_creados);
             console.log('sumprocesados: '+sum_procesados);
-            prom_procesados=sum_procesados/30;
+            prom_procesados=sum_procesados/15;
             console.log('procesados: '+prom_procesados);
             prom_procesados=parseInt(prom_procesados);
             $('#promedios').html('<h1><strong>'+prom_procesados+'</h1></strong>');
