@@ -48,24 +48,47 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 
 class ServicioController extends Controller
 {
 
 	public function index(){
         $clientes = Cliente::orderBy('nombre')->get();
-        $servicios = Servicio::with('clientes')->OrderByDesc('Id')->limit(25)->get();
+        if (Cache::has('servicios')){
+            $servicios=Cache::get('servicios');
+        }
+        else{
+             $servicios = Servicio::with('clientes')->OrderByDesc('Id')->limit(25)->get();
+             Cache::put('servicios', $servicios);
+        }
+       
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->get();
         $estaciones = mantenedor_site::select('id', 'nombre')->get();
         $estados_activar = EstadoServicio::where('usar_en_pendiente', 1)->orderBy('nombre')->get();
         $estados = EstadoServicio::orderBy('nombre')->get();
-        $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();
+        if (Cache::has('emilios')){
+            $emilios=Cache::get('emilios');    
+        }
+        else{
+            $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();
+            Cache::put('emilios', $emilios);
+        }
+        
         $usuarios = collect([]);
         $productos=producto::query()->with('marca')->with('modelo')->get();
         if (isset($emilios->correo_usuarios))
             $usuarios = User::select('email')->whereIn('id', ($emilios->correo_usuarios->pluck('usuarios_id')->toArray()))->get();
 
+       if (Cache::has('pendientes')){
+
+            $pendientes = Cache::get('pendientes');
+       }
+       else{
         $pendientes = Servicio::where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
+            Cache::put('pendientes', $pendientes);
+       }
+        
         return view('servicios.index', ['clientes'=>$clientes, 'servicios'=>$servicios, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados, 'estados_activar'=>$estados_activar, 'usuarios'=>$usuarios,'pendientes'=>$pendientes, 'productos'=>$productos]);
     }
 
