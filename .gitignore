@@ -2,12 +2,8 @@
 /public/hot
 /public/storage
 /public/excels/factibilidades/
-/storage/*.key
+
 /vendor
-
-
-
-/storage
 
 
 composer.lock
