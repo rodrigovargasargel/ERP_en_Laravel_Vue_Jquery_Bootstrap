@@ -276,7 +276,7 @@
 
             sum_procesados = parseInt(sum_gestionados)+parseInt(sum_creados);
             console.log('sumprocesados: '+sum_procesados);
-            prom_procesados=sum_procesados/15;
+            prom_procesados=sum_procesados/30;
             console.log('procesados: '+prom_procesados);
             prom_procesados=parseInt(prom_procesados);
             $('#promedios').html('<h1><strong>'+prom_procesados+'</h1></strong>');
