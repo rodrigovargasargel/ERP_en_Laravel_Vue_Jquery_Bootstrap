@@ -57,6 +57,7 @@
                                         <th>RUT</th>
                                         <th>Num DTE</th>
                                         <th>Tipo DTE</th>
+                                        <th> Clase DTE </th>
                                         <th>Glosa</th>
                                         <th>Fecha_Emis DTE</th>
                                         <th>Fecha_Venc DTE</th>
@@ -92,7 +93,7 @@
                                                 $total_pagos=0;
 
                                                 ?>
-                                                 @if ($saldo > 2)
+                                                 @if ($saldo >= 2)
                                                 <tr>
 
                                                     <td>
@@ -107,6 +108,7 @@
                                                     <td >
                                                         <small>{{@$factura->cliente->tipoClientes->nombre}} </small>
                                                     </td>
+                                                    <td>{{@$factura->clasificacion->nombre}} </td>
                                                     <td >
                                                         <small>{{@$factura->detalle[0]->Concepto}}</small>
                                                     </td>

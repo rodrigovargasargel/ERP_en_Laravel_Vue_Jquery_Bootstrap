@@ -5,6 +5,10 @@
 
 /vendor
 
+/storage/*.key
+
+/storage
+
 
 composer.lock
 /public/class/methods_global/settings_mysql.php
