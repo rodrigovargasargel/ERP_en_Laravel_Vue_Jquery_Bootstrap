@@ -93,7 +93,7 @@
                                                 $total_pagos=0;
 
                                                 ?>
-                                                 @if ($saldo >= 2)
+                                                 @if ($saldo >= 0)
                                                 <tr>
 
                                                     <td>
