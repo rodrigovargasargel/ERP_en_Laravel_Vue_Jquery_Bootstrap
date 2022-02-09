@@ -85,7 +85,7 @@
 								</tr>
 								<tr>
 									<th class="text-right"> Estación : </th>
-									<td class="borde-abajo"> {{ @$ticket->estacion->nombre }} </td>
+									<td class="borde-abajo"> {{ @$data->tickets->estacion->nombre }} nanai </td>
 									<th class="text-right"> Técnico: </th>
 									<td class="borde-abajo"> {{ @$data->tickets->tecnico->nombre }} </td>
 									
