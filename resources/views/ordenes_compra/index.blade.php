@@ -126,10 +126,10 @@
     			<td> {{ @$row->proveedores->nombre }} </td>
                 <td> {{ @$row->condiciones->nombre }} </td>
     			<td> {{ @$row->oc_detalle->count() }} <i class="productos fa fa-eye" attr="{{ $row->id }}"></i> </td>
-                <td class="text-right"> {{ number_format( @$row->descuento,0,',','.')}}</td>
-                <td class="text-right"> {{ number_format( @$row->neto,0,',','.')}}</td>
-                <td class="text-right"> {{ number_format( @$row->total,0,',','.')}} </td>
-    			<td>
+                <td class="text-right"> {{ @$row->descuento }}</td> <!-- number_format( @$row->descuento,0,',','.') -->
+                <td class="text-right"> {{ @$row->neto }}</td> <!-- number_format( @$row->neto,0,',','.') -->
+                <td class="text-right"> {{ @$row->total }} </td> <!--  number_format( @$row->total,0,',','.')-->
+     			<td>
                     <span class="{{ @$row->badgesName() }}">
                         {{ @$row->statusName() }}
                     </span>

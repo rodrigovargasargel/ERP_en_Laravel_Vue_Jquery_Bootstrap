@@ -352,14 +352,24 @@
                     closeOnCancel: false },
                 function (isConfirm) {
                     if (isConfirm) {
-                        //console.log('holaa: '+ (dis.name));
-                        $.get("/mantenedores/bodegas_eliminar/"+dis.id+"", function  (response) {
+                        console.log('eliminando : '+ (dis.id) + ' '+ (dis.name));
+                        $.get("/mantenedores/productos_eliminar/"+dis.id+"", function  (response) {
 
                             exito=response.Success;
+                            console.log('exito ='+exito);    
+
+
+                            if (exito===true){
+                                 swal("Eliminado!", "Este registro ha sido eliminado.", "success");
+                                 $(dis).closest('tr').remove();
+                            }
+                            else{
+
+                                 swal("Ups", "hubo un error al elimimar este producto, pongase en contacto con el administrador del sistema", "error");
+                            }
                         });
 
-                        swal("Eliminado!", "Este registro ha sido eliminado.", "success");
-                        $(dis).closest('tr').remove();
+                       
 
                     } else {
                         swal("Cancelado", "Este registro aun sigue vigente :)", "error");

@@ -198,6 +198,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/mantenedores/productos_editar/{id}', 'productoController@editar')->name('mantenedores/productos_editar');
         Route::post('/mantenedores/productos_modificar', 'productoController@modificar')->name('mantenedores/productos_modificar');
         Route::post('/mantenedores/productos_agregar_archivos', 'productoController@subir_archivos')->name('mantenedores/productos_agregar_archivos');
+         Route::get('/mantenedores/productos_eliminar/{id}', 'productoController@eliminar')->name('mantenedores/productos_eliminar');
         Route::get('/cargar_marcas_modelos/{id}', 'productoController@cargar_marcas_modelos')->name('cargar_marcas_modelos');
         Route::get('/nuevo_tipo_producto/{id}', 'productoController@nuevo_tipo_producto')->name('nuevo_tipo_producto');
         Route::get('/nueva_marca_producto/{id}', 'productoController@nueva_marca_producto')->name('nueva_marca_producto');
