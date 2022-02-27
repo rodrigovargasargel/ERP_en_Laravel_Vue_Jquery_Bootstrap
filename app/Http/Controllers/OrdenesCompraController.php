@@ -469,6 +469,7 @@ class OrdenesCompraController extends Controller
                 $eq = OrdenesCompra::find($id)
                     ->update(['descuento' => 0]);
             }
+            $this->recalcula_total_oc($id);
         }
         return response()->json([ 'data'=>$descuento, 'id' => $id ], 200);
     }
@@ -598,6 +599,7 @@ class OrdenesCompraController extends Controller
                      $token_e = true;
                 }
             }              ///****  SI NO HAY PRODUCTOS DEVUELVO ERRORES
+            $this->recalcula_total_oc($oc->id);
             if (!$token_e) request()->validate(['productos' => 'required']);
         }
 
@@ -729,7 +731,7 @@ class OrdenesCompraController extends Controller
                 $msge_email = 'Orden de Compra registrada correctamente. No se encontró correo de aprobador para envío de E-mail... ';
             }            
         }
-
+        $this->recalcula_total_oc($oc->id);
         return redirect()->route('ocs.index')->with('success', $msge_email );
     }
 
@@ -757,6 +759,16 @@ class OrdenesCompraController extends Controller
         }
     }
 
+    public function destroy_detail(Request $request)
+    {
+        $status = "error";
+        if ($request->has('detalle_id') ){
+            $oc = OcDetalle::find($request->detalle_id)->ordenes_compras_id;
+            $status = OcDetalle::destroy($request->detalle_id);
+            $this->recalcula_total_oc($oc);
+        }
+        return response()->json(["success" => $status]);
+    }
 
     public function destroy($id)
     {

@@ -404,6 +404,7 @@
 	                    { data: 'Plan', name: 'Plan', width: '6% !important'},
 	                    { data: 'action', name: 'action', orderable: false, searchable: false, width: '10% !important'}
 	                 ],
+			"search": { "caseInsensitive": true },
 	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
 	    });
     });
