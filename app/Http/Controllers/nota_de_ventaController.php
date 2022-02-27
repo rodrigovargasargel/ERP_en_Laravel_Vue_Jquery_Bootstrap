@@ -81,10 +81,17 @@ class nota_de_ventaController extends Controller
             if ($id_nota) {
 
                 for ($i = 0; $i < $contador_detalle; $i++) {
+
                     if (isset($request->detalle[0]['detalle'][$i]['descripcion'])) {
+
+                        //RV dice: 05-01-22.. este if lo puse para asegurarme que el descuento nunca vaya vacio, pues generó errores al emitir la factura.
+                        $rv_fdescuento=$request->detalle[0]['detalle'][$i]['fdescuento'];
+                        if (($rv_fdescuento=="")||($rv_fdescuento==null))
+                            $rv_fdescuento=0; 
+                        // hasta aca el if
                         DB::table('nota_venta_detalle')->insertGetId(
 
-                            ['nota_venta_id' => $id_nota, 'concepto' => $request->detalle[0]['detalle'][$i]['descripcion'], 'valor' => $request->detalle[0]['detalle'][$i]['valor'], 'cantidad' => $request->detalle[0]['detalle'][$i]['cantidad'], 'precio' => $request->detalle[0]['detalle'][$i]['precio'], 'fdescuento' => $request->detalle[0]['detalle'][$i]['fdescuento'], 'descuento' => $request->detalle[0]['detalle'][$i]['descuento'], 'subtotal' => $request->detalle[0]['detalle'][$i]['subtotal'], 'iva' => $request->detalle[0]['detalle'][$i]['iva'], 'total' => $request->detalle[0]['detalle'][$i]['total'], 'servicio_id'=>$request->detalle[0]['detalle'][$i]['servicio_id']]
+                            ['nota_venta_id' => $id_nota, 'concepto' => $request->detalle[0]['detalle'][$i]['descripcion'], 'valor' => $request->detalle[0]['detalle'][$i]['valor'], 'cantidad' => $request->detalle[0]['detalle'][$i]['cantidad'], 'precio' => $request->detalle[0]['detalle'][$i]['precio'], 'fdescuento' => $rv_fdescuento , 'descuento' => $request->detalle[0]['detalle'][$i]['descuento'], 'subtotal' => $request->detalle[0]['detalle'][$i]['subtotal'], 'iva' => $request->detalle[0]['detalle'][$i]['iva'], 'total' => $request->detalle[0]['detalle'][$i]['total'], 'servicio_id'=>$request->detalle[0]['detalle'][$i]['servicio_id']]
                         );
                     }
                 }

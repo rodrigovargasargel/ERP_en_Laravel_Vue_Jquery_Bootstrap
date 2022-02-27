@@ -511,7 +511,7 @@
         });
 
         $(document).on('click', '.link_tickets', function() {
-           alert('hola' + this.id);
+          
            var index=this.id;
             // MAGIA: atrapo collection desde blade que viene del bakend
             var tempArray = <?php echo json_encode($servicios); ?>;

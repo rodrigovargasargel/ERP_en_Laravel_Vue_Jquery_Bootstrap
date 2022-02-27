@@ -10,6 +10,7 @@ use App\producto;
 use App\producto_archivo;
 use Illuminate\Http\Request;
 use PHPUnit\Exception;
+use App\existencia;
 
 
 class productoController extends Controller
@@ -180,6 +181,23 @@ class productoController extends Controller
             return response()
                 ->json(["Success" => False]);
         }
+
+    }
+
+
+     public function eliminar($id){
+        $hoy = date('Y-m-d H:i:s');
+        $sql=producto::find($id);
+       // $sql->deleted_at=$hoy;
+            $existencias=existencia::query()->where('producto_id','=',$id)->get();
+            if ($existencias->count() == 0)
+            {
+                 $sql->delete();
+                return response()->json(["Success"=>true]);
+            }        
+            else
+            return response()->json(["Success"=>false]); 
+        //return redirect()->route('mantenedores/bodegas');
 
     }
 }

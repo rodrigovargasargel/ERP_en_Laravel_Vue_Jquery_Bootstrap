@@ -148,11 +148,24 @@
                                         $estilo='text-danger';
                                         $saldo="";
                                         $pagos="";
-                                        if($factura->devoluciones->DevolucionAmount < $total){
-                                            $pagos=$factura->pagos->sum('Monto');
-                                            $saldo=$total-$factura->devoluciones->DevolucionAmount-$pagos;
-
-                                        }
+                                       /* for ($rv=0;$rv<=$factura->devoluciones->count();$rv++){
+                                            if ($factura->devoluciones[$rv]->DevolucionAnulada==0){
+                                                if($factura->devoluciones[$rv]->DevolucionAmount < $total){
+                                                    $pagos=$factura->pagos->sum('Monto');
+                                                    $saldo=$total-$factura->devoluciones->DevolucionAmount-$pagos;
+                                                      echo ('devolucion id'.$rv . 'monto: '.$factura->devoluciones[$rv]->DevolucionAmount)  
+                                                    }
+                                            }
+                                        }*/
+                                        if (isset($factura->devoluciones))
+                                        {            
+                                                if($factura->devoluciones->DevolucionAmount < $total){
+                                                    $pagos=$factura->pagos->sum('Monto');
+                                                    $saldo=$total-$factura->devoluciones->DevolucionAmount-$pagos;
+                                                      
+                                                    }
+                                        }            
+                                        
 
                                     }
 
@@ -237,19 +250,20 @@
                                         <td>
                                             <small> <a href="{{$factura->UrlPdfBsale}}" title="ver documento" target="_blank"><i class="fa fa-file-pdf-o"></i> {{$factura->NumeroDocumento}}</a></small>
                                             @if ($factura->devoluciones != null)
-                                                @if ($factura->devoluciones->DevolucionAnulada == '1')
-                                                    |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small>
-                                                    | <a target="_blank" href="{{$factura->devoluciones->anulaciones->UrlPdfBsale}}">ND{{$factura->devoluciones->anulaciones->NumeroDocumento}}</a>
+                                            
+                                              
+                                                    @if ($factura->devoluciones->DevolucionAnulada == '1')
+                                                        |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small>
+                                                        | <a target="_blank" href="{{$factura->devoluciones->anulaciones->UrlPdfBsale}}">ND{{$factura->devoluciones->anulaciones->NumeroDocumento}}</a>
 
-                                                @else
-                                                    @if($factura->devoluciones->priceAdjustment == 1)
-                                                       |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small><small class="text-muted">-${{ number_format($factura->devoluciones->DevolucionAmount,0,',','.')}}  </small>
-                                                     @else
-                                                        |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small></small>
+                                                    @else
+                                                        @if($factura->devoluciones->priceAdjustment == 1)
+                                                           |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small><small class="text-muted">-${{ number_format($factura->devoluciones->DevolucionAmount,0,',','.')}}  </small>
+                                                         @else
+                                                            |  <small class="text-danger"> <a href="{{$factura->devoluciones->UrlPdfBsale}}" title="ver NC" target="_blank"><i class="text-danger">NC{{$factura->devoluciones->NumeroDocumento}}</i></a></small></small>
+                                                        @endif
                                                     @endif
-                                                @endif
-
-
+                                                
                                             @endif
 
                                         </td>
@@ -272,12 +286,12 @@
                                                    @if ($saldo > 2)
 
                                                        <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" cliente="{{$factura->Rut}}" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i> </a>
-                                                       <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Débito" onclick="emitir_nd({{$factura->devoluciones->Id}})"><i class="fa fa-mail-forward"> </i></a>
+                                                       <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Débito {{@$factura->devoluciones->Id}}" onclick="emitir_nd({{@$factura->devoluciones->Id}})"><i class="fa fa-mail-forward"> </i></a>
                                                    @else
-                                                        <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Débito" onclick="emitir_nd({{$factura->devoluciones->Id}})"><i class="fa fa-mail-forward"> </i></a>
+                                                        <a href="#" class="badge badge-mint text-info  "  title="Generar Nota de Débito {{@$factura->devoluciones->Id}}" onclick="emitir_nd({{@$factura->devoluciones->Id}})"><i class="fa fa-mail-forward"> </i></a>
                                                    @endif
                                                 @else  <!-- si estatus es 3, que tiene nd anulacion -->
-                                               <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{$factura->Id}})" class="badge badge-success" > <i class="fa fa-send-o"></i></a>
+                                               <a href="#"  title="Enviar Documento al Cliente"  onclick="enviar_documento({{@$factura->Id}})" class="badge badge-success" > <i class="fa fa-send-o"></i></a>
 
                                                @if($saldo >1)
                                                    <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal" monto="{{$saldo}}" data-id="{{$factura->Id}}" title="Ingresar Pago" ><i class="fa fa-dollar"> </i></a>

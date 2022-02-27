@@ -42,7 +42,7 @@ class factura extends Model
     }
 
     public function devoluciones(){
-        return  $this->hasOne(devoluciones::class, 'FacturaId', 'Id');
+        return  $this->hasOne(devoluciones::class, 'FacturaId', 'Id')->where('DevolucionAnulada',0);
     }
 
     public function tipo(){

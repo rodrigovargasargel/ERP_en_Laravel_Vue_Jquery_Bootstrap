@@ -46,7 +46,7 @@
     <div class="col-md-12">
         <div class="ibox float-e-margins collapsed">
             <div class="ibox-title">
-                <h5><b> @php echo count($pendientes); @endphp Servicios pendientes de Activación: </b></h5>
+                <h1><b> @php echo count($pendientes); @endphp Servicios pendientes de Activación: </b></h1>
                 <div class="ibox-tools">
                     <a class="collapse-link">
                         <i class="fa fa-chevron-up"></i>
@@ -104,7 +104,7 @@
                         <ul class="stat-list">
                             <li>
                                 <h2 class="no-margins">{{$tot_ticket}}</h2>
-                                <h3>Total Tickets  año 2021</h3>
+                                <h3>Total Tickets  año 2021 - 22</h3>
                                 <div class="stat-percent">100% <i class="fa fa-level-up text-navy"></i></div>
                                 <div class="progress progress-mini">
                                     <div style="width: 100%;" class="progress-bar"></div>
@@ -113,8 +113,8 @@
                             @foreach($contador_tickets as $ct)
                                 <li>
                                     <h2 class="no-margins">{{$ct->cantidad}}</h2>
-                                    <h3> Tickets {{$ct->estado}} año 2021</h3>
-                                    <div class="stat-percent">{{number_format(($ct->cantidad/$tot_ticket)*100,'1',',','.')}}% <i class="fa fa-level-up text-navy"></i></div>
+                                    <h3> Tickets {{$ct->estado}} año 2021 - 22</h3>
+                                    <div class="stat-percent">{{number_format(($ct->cantidad/$tot_ticket)*100,'1',',','.')}}% </div>
                                     <div class="progress progress-mini">
                                         <div style="width:{{($ct->cantidad/$tot_ticket)*100}}%;" class="progress-bar"></div>
                                     </div>
@@ -123,6 +123,21 @@
                             <li>
 
                         </ul>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3">
+                        <div class="ibox float-e-margins">
+                            <div class="ibox-title">
+                                <span class="label label-success pull-right">2021 - 22</span>
+                                <h5>Promedio Tickets Procesados x Dia</h5>
+                            </div>
+                            <div class="ibox-content">
+                                <h1 class="no-margins"><div id="promedios"></div></h1>
+                                <!--<div class="stat-percent font-bold text-navy">% <i class="fa fa-level-up"></i></div>-->
+                                <small>Totalizando creados y gestionados  </small>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -170,12 +185,101 @@
             var cont=0;
             var cont2=0;
             var conta=0;
+            var sum_creados=0;
+            var sum_gestionados=0;
+            var sum_procesados=0;
+            var prom_procesados=0;
+            var options = {
+                responsive: true,
+                legend: {
+                    display: true,
+                    labels: {
+                        fontColor: 'rgb(255, 99, 132)'
+                    }
+                },
+                grid: {
+                    hoverable: true,
+                    borderWidth: 0,
+
+                    tooltips: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    hover: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    display: true,
+                    scaleLabel: {
+                        display: true
+
+                    }
+                },
+
+
+                xaxis: {
+                    mode: "time",
+                    tickSize: [3, "day"],
+                    tickLength: 0,
+                    axisLabel: "Date",
+                    axisLabelUseCanvas: true,
+                    axisLabelFontSizePixels: 12,
+                    axisLabelFontFamily: 'Arial',
+                    axisLabelPadding: 10,
+                    color: "#d5d5d5",
+                    display: true,
+                    scaleLabel: {
+                        display: true
+
+                    }
+                },
+                yaxes: [{
+                    position: "left",
+                    max: 30,
+                    color: "#c1b8c6",
+                    axisLabelUseCanvas: true,
+                    axisLabelFontSizePixels: 12,
+                    axisLabelFontFamily: 'Arial',
+                    axisLabelPadding: 2,
+                    display: true,
+                    scaleLabel: {
+                        display: true
+
+                    }
+
+                }, {
+                    position: "right",
+                    clolor: "#d5d5d5",
+                    axisLabelUseCanvas: true,
+                    axisLabelFontSizePixels: 12,
+                    axisLabelFontFamily: ' Arial',
+                    axisLabelPadding: 67
+                }
+                ]
+
+            };
 
             tempArray.forEach(function() {
 
-                console.log("holaaa!" +  tempArray[conta].mes + " "+ tempArray[conta].dia +" "+ tempArray[conta].cantidad);
+                console.log("holaaa Creados!" +  tempArray[conta].mes + " "+ tempArray[conta].dia +" "+ tempArray[conta].cantidad);
+                sum_creados=parseInt(sum_creados)+parseInt(tempArray[conta].cantidad);
                 conta=parseInt(conta)+1;
+
             })
+            tempArray2.forEach(function() {
+
+                console.log("holaaa gestionados!"+ tempArray2[cont2].cantidad + "Mes"+ tempArray2[cont2].mes );
+                sum_gestionados=parseInt(sum_gestionados)+parseInt(tempArray2[cont2].cantidad);
+                cont2=parseInt(cont2)+1;
+
+            })
+
+            sum_procesados = parseInt(sum_gestionados)+parseInt(sum_creados);
+            console.log('sumprocesados: '+sum_procesados);
+            prom_procesados=sum_procesados/30;
+            console.log('procesados: '+prom_procesados);
+            prom_procesados=parseInt(prom_procesados);
+            $('#promedios').html('<h1><strong>'+prom_procesados+'</h1></strong>');
             //var tkt_creados="[gd(2021, 10, "+tempArray[0].dia+"), "+tempArray[0].cantidad+"]";
             //var tkt_modificados="[gd(2021, 10, "+tempArray2[0].dia+"), "+tempArray2[0].cantidad+"]";
 
@@ -200,8 +304,8 @@
 
             var data2 = [
 
-                [gd(2021, tempArray[0].mes,  tempArray[0].dia), tempArray[0].cantidad],
-                /*[gd(2021, 10, 1), 9] , [gd(2021, 10, 1), 9] , [gd(2021, 10, 4), 19] , [gd(2021, 10, 5), 8] ,
+                /*[gd(2021, tempArray[0].mes,  tempArray[0].dia), tempArray[0].cantidad],
+                [gd(2021, 10, 1), 9] , [gd(2021, 10, 1), 9] , [gd(2021, 10, 4), 19] , [gd(2021, 10, 5), 8] ,
                 [gd(2021, 10, 6), 5] , [gd(2021, 10, 7), 18] , [gd(2021, 10, 8), 7] , [gd(2021, 10, 9), 4] ,
                 [gd(2021, 10, 10), 2] , [gd(2021, 10, 11), 4] , [gd(2021, 10, 12), 6] , [gd(2021, 10, 13), 2] ,
                 [gd(2021, 10, 14), 3] , [gd(2021, 10, 15), 13] , [gd(2021, 10, 16), 1] , [gd(2021, 10, 17), 2] ,
@@ -225,11 +329,15 @@
 
 
             ];
+            cont2=0;
             tempArray2.forEach(function() {
-                //console.log('mdia'+tempArray2[cont2].dia)
+                console.log('mdia'+tempArray2[cont2].dia + 'cantidad: '+tempArray2[cont2].cantidad + 'cont '+ cont2)
                 data3.push([gd(2021, tempArray2[cont2].mes, tempArray2[cont2].dia ), tempArray2[cont2].cantidad]);
+
+                sum_gestionados=parseInt(sum_gestionados)+parseInt(tempArray2[cont2].cantidad);
                 cont2=parseInt(cont2)+1;
             })
+
 
            // console.log("hello..+ " + data2);
            // console.log("holaaaa..+ " + data3);
@@ -239,18 +347,30 @@
                     label: "Tickets Gestionados ",
                     data: data3,
                     color: "#18b339",
+                    options: options,
+                    display: true,
+                    scaleLabel: {
+                        display: true
+
+                    },
                     bars: {
                         show: true,
                         align: "center",
                         barWidth: 24 * 60 * 60 * 900,
-                        lineWidth: 0
+                        lineWidth: 0,
+
                     }
 
                 }, {
                     label: "Tickets Creados",
                     data: data2,
-                    yaxis: 2,
-                    color: "#3717c6",
+                    display: true,
+                    scaleLabel: {
+                        display: true
+
+                    },
+                    //yaxis: 2,
+                    color: "#1c2ec6",
                     lines: {
                         lineWidth: 1,
                         show: true,
@@ -273,46 +393,7 @@
             ];
 
 
-            var options = {
-                xaxis: {
-                    mode: "time",
-                    tickSize: [3, "day"],
-                    tickLength: 0,
-                    axisLabel: "Date",
-                    axisLabelUseCanvas: true,
-                    axisLabelFontSizePixels: 12,
-                    axisLabelFontFamily: 'Arial',
-                    axisLabelPadding: 10,
-                    color: "#d5d5d5"
-                },
-                yaxes: [{
-                    position: "left",
-                    max: 30,
-                    color: "#d5d5d5",
-                    axisLabelUseCanvas: true,
-                    axisLabelFontSizePixels: 12,
-                    axisLabelFontFamily: 'Arial',
-                    axisLabelPadding: 2
-                }, {
-                    position: "right",
-                    clolor: "#d5d5d5",
-                    axisLabelUseCanvas: true,
-                    axisLabelFontSizePixels: 12,
-                    axisLabelFontFamily: ' Arial',
-                    axisLabelPadding: 67
-                }
-                ],
-                legend: {
-                    noColumns: 1,
-                    labelBoxBorderColor: "#000000",
-                    position: "nw"
-                },
-                grid: {
-                    hoverable: false,
-                    borderWidth: 0
 
-                }
-            };
 
             function gd(year, month, day) {
                 return new Date(year, month - 1, day).getTime();

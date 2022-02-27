@@ -138,7 +138,7 @@
                                         </td>
                                         <td><small>
                                             <a href="{{ url('/mantenedores/productos_editar/'.$producto->id) }}" ><i class="fa fa-edit" title="Editar Registro"></i></a> ||
-                                            <!--<a class="del" id="{{$producto->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a>-->
+                                            <a class="del" id="{{$producto->id}}" href="#" ><i class=" text-danger fa fa-trash" title="Eliminar Registro "></i></a>
                                             || <a data-toggle="modal" data-target="#myModal2"  data-id="{{$producto->id}}" class="open-Modal2"> <i class="fa fa-upload text-primary " title="Adjuntar Imagen o Ficha"></i></a>
                                             </small>
                                         </td>
@@ -352,14 +352,24 @@
                     closeOnCancel: false },
                 function (isConfirm) {
                     if (isConfirm) {
-                        //console.log('holaa: '+ (dis.name));
-                        $.get("/mantenedores/bodegas_eliminar/"+dis.id+"", function  (response) {
+                        console.log('eliminando : '+ (dis.id) + ' '+ (dis.name));
+                        $.get("/mantenedores/productos_eliminar/"+dis.id+"", function  (response) {
 
                             exito=response.Success;
+                            console.log('exito ='+exito);    
+
+
+                            if (exito===true){
+                                 swal("Eliminado!", "Este registro ha sido eliminado.", "success");
+                                 $(dis).closest('tr').remove();
+                            }
+                            else{
+
+                                 swal("Ups", "hubo un error al elimimar este producto, pongase en contacto con el administrador del sistema", "error");
+                            }
                         });
 
-                        swal("Eliminado!", "Este registro ha sido eliminado.", "success");
-                        $(dis).closest('tr').remove();
+                       
 
                     } else {
                         swal("Cancelado", "Este registro aun sigue vigente :)", "error");

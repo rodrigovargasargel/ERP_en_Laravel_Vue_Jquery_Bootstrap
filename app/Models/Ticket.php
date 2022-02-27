@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\User;
 use App\mantenedor_site;
 use App\Mail\EmailAsignaTicket;
+use  estacion;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Auth;
 
@@ -77,7 +78,7 @@ class Ticket extends Model
     }
     public function estacion()
     {
-        return $this->belongsTo(mantenedor_site::class, 'estacion_id');
+        return $this->belongsTo(mantenedor_site::class, 'estacion_id', 'id');
     }
 
     public function comentarios_tickets()

@@ -499,7 +499,7 @@
                         if (($('#cantidad').val()<=100)&&($('#cantidad').val()>=0)) {
                             $('#cantidad').css('border-color','#000000');
 
-                               if ($('#descuento').val()=="")
+                               if (($('#descuento').val()=="")||($('#descuento').val()==null))
                                    $('#descuento').val(0)
 
 
@@ -530,7 +530,7 @@
                             console.log('subt_item= '+subtotal_item+ '-'+subtotal_item2+ ' neto: '+neto+' iva:'+iva+' total: '+total);
 
                             var desc=$('#descuento_item').val()*0.01;
-                            console.log('desc: '+desc);
+                            console.log('descuento: '+desc);
                             var descuento=submonto*desc;
                             descuento=Math.round(descuento);
                             console.log('descuento: '+descuento);
