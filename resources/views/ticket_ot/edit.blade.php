@@ -138,10 +138,10 @@
 					<input type="hidden" name="longitudh"  id="longitudh" value="{{ @$ticket->longitud }}">
 				</div>
 			</div>
-			<div class="col-xs-6 col-sm-6 col-md-6 hidden comentario" >
+			<div class="col-xs-6 col-sm-6 col-md-6  comentario" >
 				<strong> * Comentario de estado OT <span class="lbl-comments"> </span>:</strong>
 				<div class="form-group ">
-					<input type="text" name="comentario" class="form-control" value="{{ old('comentario') }}">
+					<input type="text" name="comentario" class="form-control" value="">
 				</div>
 			</div>
 		</div>
@@ -151,6 +151,16 @@
 				<strong> Datos de Contacto (Nombre, teléfono, direccion):</strong>
 				<div class="form-group ">
 					<input type="text" name="descripcion" class="form-control" value="{{ $data->descripcion }}">
+				</div>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col-xs-7 col-sm-12 col-md-12">
+				<strong> Instrucción Especial:</strong>
+				<div class="form-group ">
+					<textarea rows="5" cols="150" name="instruccion_especial" id="instruccion_especial">{{ $data->instruccion_especial }}</textarea>
+					<div><label class="cacteres"><text class="text-info">1500</text></label> Caracteres</div>
 				</div>
 			</div>
 		</div>

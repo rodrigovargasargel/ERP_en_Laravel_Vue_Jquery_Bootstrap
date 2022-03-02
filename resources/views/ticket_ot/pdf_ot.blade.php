@@ -139,6 +139,21 @@
 		
 		<hr style="color:green">
 		
+		<br>
+		
+		<table class="bord3s sin-top" width="100%">
+			<tbody>
+				
+				<tr>
+					<td>
+					<h4 class="text-left"> Instrucción Especial: </h4>
+					{{ @$data->instruccion_especial }} 
+					</td>
+				</tr>
+				
+			</tbody>
+		</table>
+
 		@php ($cont = 0)
 		<br>
 
