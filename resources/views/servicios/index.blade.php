@@ -239,6 +239,7 @@
                         }
                     }
                 ],
+                "search": { "caseInsensitive": true },
                 "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
             });
         });

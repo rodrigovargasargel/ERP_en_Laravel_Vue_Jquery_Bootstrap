@@ -119,7 +119,6 @@
 				                    	@else
 				                    		{{ $data->estado_oc == $key ? 'selected' : '' }}
 				                    	@endif
-		                        	}}
 		                        	> 
 		                        		{{ $value }} 
 		                        	</option>
@@ -149,7 +148,6 @@
 				                    	@else
 				                    		{{ $data->estado_oc == $key ? 'selected' : '' }}
 				                    	@endif
-		                        	}}
 		                        	> 
 		                        		{{ $value }} 
 		                        	</option>
@@ -167,7 +165,6 @@
 				                    	@else
 				                    		{{ $data->estado_oc == $key ? 'selected' : '' }}
 				                    	@endif
-		                        	}}
 		                        	> 
 		                        		{{ $value }} 
 		                        	</option>
@@ -188,7 +185,6 @@
 				                    	@else
 				                    		{{ $data->estado_oc == $key ? 'selected' : '' }}
 				                    	@endif
-		                        	}}
 		                        	> 
 		                        		{{ $value }} 
 		                        	</option>
@@ -321,42 +317,38 @@
 						</div>
 						<div class="col-xs-6 col-sm-6 col-md-3">
 							<div class="form-group sin-bottom">
-								<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ old('producto.'.$x) != null ? old('producto.'.$x) : $value->producto_nombre }}" class="form-control chk-change" pos="{{$x}}" placeholder="Descripción adicional">
+								<input type="text" id="producto_{{ $x }}" name="producto[{{ $x }}]" value="{{ $value->producto_nombre }}" class="form-control chk-change" pos="{{$x}}" placeholder="Descripción adicional">
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-2 col-md-1">
 							<div class="form-group sin-bottom">
-								<input type="text" id="cantidad_{{ $x }}" name="cantidad[{{ $x }}]" value="{{ old('cantidad.'.$x) != null ? old('cantidad.'.$x) : $value->cantidad }}" class="form-control cant{{$x}} cant" pos="{{$x}}" placeholder="cantidad" title="Debe ingresar cantidad de equipos, si deja vacío se eliminará la fila">
+								<input type="text" id="cantidad_{{ $x }}" name="cantidad[{{ $x }}]" value="{{ $value->cantidad }}" class="form-control cant{{$x}} cant" pos="{{$x}}" placeholder="cantidad" title="Debe ingresar cantidad de equipos, si deja vacío se eliminará la fila">
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-3 col-md-1">
 							<div class="form-group sin-bottom">
-								<input type="text" id="precio_unit_{{ $x }}" name="precio_unit[{{ $x }}]" value="{{ old('precio_unit.'.$x) != null ? old('precio_unit.'.$x) : $value->precio_unit }}" class="form-control precio{{$x}} precio" pos="{{$x}}" placeholder="precio" title="precio por unidad">
+								<input type="text" id="precio_unit_{{ $x }}" name="precio_unit[{{ $x }}]" value="{{ $value->precio_unit }}" class="form-control precio{{$x}} precio" pos="{{$x}}" placeholder="precio" title="precio por unidad">
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-2 col-md-1">
 							<div class="form-group sin-bottom">
-								<input type="text" id="desc_valor_{{ $x }}" name="desc_valor[{{ $x }}]" value="{{ old('desc_valor.'.$x) != null ? old('desc_valor.'.$x) : $value->descuento_valor }}" class="form-control dscto{{$x}} dscto" pos="{{$x}}" placeholder="descuento" title="descuento">
+								<input type="text" id="desc_valor_{{ $x }}" name="desc_valor[{{ $x }}]" value="{{ $value->descuento_valor }}" class="form-control dscto{{$x}} dscto" pos="{{$x}}" placeholder="descuento" title="descuento">
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-3 col-md-2">
 							<div class="form-group sin-bottom">
-								<input type="text" id="total_{{ $x }}" name="total[{{ $x }}]" value="{{ old('total.'.$x) != null ? old('total.'.$x) : $value->total }}" class="form-control total{{$x}} total" pos="{{$x}}" placeholder="total" title="Total">
+								<input type="text" id="total_{{ $x }}" name="total[{{ $x }}]" value="{{ $value->total }}" class="form-control total{{$x}} total" pos="{{$x}}" placeholder="total" title="Total">
 							</div>
 						</div>
 						<div class="col-xs-4 col-sm-1 col-md-1">
 						@if ( (( $x + 1 ) >= $filas_visibles) && ($x > 14) )
-							<div class="btn btn-success btn-sm mas2" id="mas_{{$x}}" fila="{{$x}}">
+							<div class="btn btn-success btn-sm mas2" id="mas_{{$x}}" fila="{{$x}}" >
 								+
 							</div>
-							<div class="btn btn-danger btn-sm menos" id="menos_{{$x}}" fila="{{$x}}">
-								-
-							</div>
-						@else
-							<div class="btn btn-danger btn-sm menos" id="menos_{{$x}}" fila="{{$x}}">
-								-
-							</div>
 						@endif
+							<div class="btn btn-danger btn-sm menos" id="menos_{{$x}}" fila="{{$x}}" detalleid="{{$value->id}}">
+								-
+							</div>						
 						</div>
 					</div>
 					@php ( $x++ )
@@ -581,13 +573,37 @@
 
 	    	$('.menos').click(function(e){
 	    		let fila = $(e.target).attr('fila');
-	    		$("#cantidad_"+fila).val("");
+				let detalleid = parseInt($(e.target).attr('detalleid'));
+	    		/*$("#cantidad_"+fila).val("");
 	    		$("#precio_unit_"+fila).val("");
 	    		$("#desc_valor_"+fila).val("");
 	    		$("#total_"+fila).val("");
 	    		$("#producto_"+fila).val("");
 	    		$('#equipo_'+fila+' option[value=""]').attr("selected", true);
-	    		$('#equipo_'+fila).trigger('change.select2');
+	    		$('#equipo_'+fila).trigger('change.select2');*/
+
+				if(Number.isInteger(detalleid)){
+					$.ajax({
+						url: "{{ url('/oc/eliminar_fila' )}}",
+						type: "POST",
+						dataType: "JSON",
+						data: {_token: "{{ csrf_token() }}", detalle_id: detalleid},
+						success: function (data) {
+							console.log(data);
+							swal(
+								'',
+								'fila eliminada',
+								'success'
+							)
+							window.location.reload();
+							
+						},
+						error: function (data) {
+							console.log(data);
+						}
+					});
+				}
+				
 	    	});
 
 
