@@ -414,7 +414,8 @@ class TicketOtController extends Controller
             'nombre' => 'required',
             'equipo' => 'required',
             'cantidad' => 'required',
-            'descripcion' => 'required'            
+            'descripcion' => 'required',  
+            'comentario'=>'required'          
         ]);
 
         //valido que haya al menos 1 trabajo y 1 equipo
@@ -457,7 +458,10 @@ class TicketOtController extends Controller
         }
         $upd_ot = TicketOt::find($ot->id)->update([   'usuario_id' => Auth::user()->id,
                                                        'estado_id' => $estado,
-                                                       'descripcion' => $request->descripcion 
+                                                       'descripcion' => $request->descripcion, 
+                                                       
+                                                       'instruccion_especial'=>$request->instruccion_especial,
+                                                      
                                                    ]);
 
         //reviso si hay q actualizar el ticket
@@ -493,7 +497,7 @@ class TicketOtController extends Controller
 
         //auditoría
         $upd_ot = TicketOt::find($ot->id);
-        TicketAuditoria::grabaAuditoria( 2, $request->ticket_id, "Modificada OT ".$request->ticket_id." estado:".$upd_ot->ticket_estado->nombre." con ".$trabajos." trabajos creados o modificados y ".$equipos." equipos creados o modificados. Técnico:".$upd_ot->tickets->tecnico->nombre.". Fecha visita:".$upd_ot->tickets->fecha_visita );
+        TicketAuditoria::grabaAuditoria( 2, $request->ticket_id, "Modificada OT ".$request->ticket_id." estado:".$upd_ot->ticket_estado->nombre." con ".$trabajos." trabajos creados o modificados y ".$equipos." equipos creados o modificados. Técnico:".$upd_ot->tickets->tecnico->nombre.". Fecha visita:".$upd_ot->tickets->fecha_visita.". Instruccion Especial:".$request->instruccion_especial  );
 
         return redirect()->route('ots.index')->with('success','OT actualizada correctamente.');
     }
