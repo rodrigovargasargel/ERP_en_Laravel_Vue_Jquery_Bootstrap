@@ -165,14 +165,19 @@
 				@php ( $x = 0 )
 				@foreach ($ot_detalle as $value)
 					<div class="row show" id="filita{{ $x }}">
-						<div class="col-xs-10 col-sm-9 col-md-8">
-							<div class="form-group sin-bottom">
-								<select style="width:100%" name="nombre[{{ $x }}]" class="form-control nombre">
-			                        <option value=""> -- Seleccione o Ingrese uno nuevo -- </option>
-			                        @foreach($trabajos_ot as $fila )
-			                            <option value="{{$fila->nombre}}" {{ (strtoupper($value->nombre) == strtoupper($fila->nombre)) ? 'selected' : '' }}>{{$fila->nombre}}</option>
-			                        @endforeach
-			                    </select>
+						<div class="col-xs-10 col-sm-10 col-md-10">
+							<div class="col-xs-10 col-sm-11 col-md-11">
+								<div class="form-group sin-bottom">
+									<select style="width:100%" name="nombre[{{ $x }}]" class="form-control nombre">
+										<option value=""> -- Seleccione o Ingrese uno nuevo -- </option>
+										@foreach($trabajos_ot as $fila )
+											<option value="{{$fila->nombre}}" {{ (strtoupper($value->nombre) == strtoupper($fila->nombre)) ? 'selected' : '' }}>{{$fila->nombre}}</option>
+										@endforeach
+									</select>									
+								</div>
+							</div>
+							<div class="col-xs-2 col-sm-1 col-md-1">
+								<span id="remove_row_{{$value->id }}" onclick="eliminaTrabajo({{ $x }},{{ $value->id }})" class="btn btn-danger"><i class="fa fa-trash"></i></span>
 							</div>
 							<input type="hidden" name="ot_detalle[{{ $x }}]" value="{{ $value->id }}" class="form-control">
 						</div>
@@ -238,7 +243,7 @@
 				@php ( $x = 0 )
 				@foreach ($ot_equipos as $value)
 					<div class="row show" id="filita_{{ $x }}">
-						<div class="col-xs-10 col-sm-9 col-md-8">
+						<div class="col-xs-8 col-sm-8 col-md-8">
 							<div class="form-group sin-bottom">
 								<select style="width:100%" name="equipo[{{ $x }}]" class="form-control equipo">
 			                        <option value=""> -- Seleccione o Ingrese uno nuevo -- </option>
@@ -249,12 +254,13 @@
 							</div>
 							<input type="hidden" name="ot_equipos[{{ $x }}]" value="{{ $value->id }}" class="form-control">
 						</div>
-						<div class="col-xs-2 col-sm-3 col-md-3">
+						<div class="col-xs-2 col-sm-2 col-md-2">
 							<div class="form-group sin-bottom">
 								<input type="text" id="cantidad_{{ $x }}" name="cantidad[{{ $x }}]" value="{{ $value->cantidad }}" class="form-control" placeholder="1" title="Debe ingresar cantidad de equipos, si deja vacío se eliminará la fila">
 							</div>
 						</div>
-						<div class="col-xs-2 col-sm-2 col-md-1">
+						<div class="col-xs-2 col-sm-2 col-md-2">
+							<span id="remove_row_{{$value->id }}" onclick="eliminaEquipo({{ $x }},{{ $value->id }})" class="btn btn-danger"><i class="fa fa-trash"></i></span>
 						@if ( ( $x + 1 ) >= $filas_visibles )
 							<div class="btn btn-success btn-sm mas2" id="mas_{{$x}}" fila="{{$x}}">
 								+
@@ -322,7 +328,7 @@
 		<hr>
 		<div class="row">
 			<div class="col-xs-12 col-sm-12 col-md-12 text-center">
-				<button type="submit" class="ladda-button btn btn-default"  data-style="expand-left">Grabar</button>
+				<button type="submit" class="ladda-button btn btn-primary"  data-style="expand-left">Grabar</button>
 			</div>
 		</div>
 	</form>
@@ -338,6 +344,74 @@
 	</style>
 
 	<script type="text/javascript">
+		function eliminaTrabajo(fila,trabajito){
+			var token = $("meta[name='csrf-token']").attr("content");
+			console.log(fila,trabajito);
+
+			swal({ 
+					title: "¿Seguro(a) que desea eliminar Trabajo de la OT?", 
+					text: "se eliminará inmediatamente...", 
+					type: "warning", 
+					showCancelButton: true,
+					cancelButtonText: "Cancelar", 
+					confirmButtonColor: "#DD6B55 !important;", 
+					confirmButtonText: "Eliminar!", 
+					closeOnConfirm: true
+				},
+				function(isConfirm){
+					if(isConfirm){
+						$.ajax(
+						{
+							url: "{{url('ots/elimina_trabajo')}}",
+							type: 'POST',
+							data: {
+								"id": trabajito,
+								"_token": token,
+							},
+							success: function (){
+								console.log("eliminado");
+								$('#filita'+fila).html("");
+							}
+						});
+					}
+				}
+			);
+		}
+
+		function eliminaEquipo(fila,equipito){
+			var token = $("meta[name='csrf-token']").attr("content");
+			console.log(fila,equipito);
+
+			swal({ 
+					title: "¿Seguro(a) que desea eliminar Equipo de la OT?", 
+					text: "se eliminará inmediatamente...", 
+					type: "warning", 
+					showCancelButton: true,
+					cancelButtonText: "Cancelar", 
+					confirmButtonColor: "#DD6B55 !important;", 
+					confirmButtonText: "Eliminar!", 
+					closeOnConfirm: true
+				},
+				function(isConfirm){
+					if(isConfirm){
+						$.ajax(
+						{
+							url: "{{url('ots/elimina_equipo')}}",
+							type: 'POST',
+							data: {
+								"id": equipito,
+								"_token": token,
+							},
+							success: function (){
+								console.log("eliminado");
+								$('#filita_'+fila).html("");
+							}
+						});
+					}
+				}
+			);
+		}
+
 	    $(document).ready(function() {
 	    	$(window).keydown(function(event){
 			    if(event.keyCode == 13) {

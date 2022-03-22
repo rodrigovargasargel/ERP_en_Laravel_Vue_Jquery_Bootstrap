@@ -32,7 +32,7 @@ class OrdenesCompra extends Model
                 static::STATUS_PROCESO      => 'En Proceso',
                 static::STATUS_CREADA       => 'Creada',
                 static::STATUS_RECHAZADA    => 'Rechazada',
-                //static::STATUS_APROBADA     => 'Aprobada',
+                static::STATUS_APROBADA     => 'Aprobada',
                 static::STATUS_RECHAZO1     => 'Rechazada Finanzas',
                 static::STATUS_APROBADA1    => 'Aprobada Finanzas',
                 static::STATUS_RECHAZO2     => 'Rechazada Gerencia',
