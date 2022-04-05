@@ -98,6 +98,8 @@ Route::group(['middleware' => ['auth']], function () {
 
         Route::post('upload','ArchivoCotizacionController@upload');
         Route::post('archivo_cotizacion/{id}/eliminar','ArchivoCotizacionController@eliminar');
+
+
         /**============================ TICKETS =================================== */
         Route::resource('tickets','TicketController');
         Route::resource('ticket_estado','TicketEstadoController');
@@ -115,6 +117,8 @@ Route::group(['middleware' => ['auth']], function () {
 
         Route::get('/ticket_horarios','TicketController@bloques_horarios');
         Route::post('/ticket/{ticket_id}/comentar','TicketController@agregar_comentario');
+
+         Route::get('/rpt_ots','TicketOtController@rpt_ots');
 
         /**============================ TICKETS =================================== */
 
