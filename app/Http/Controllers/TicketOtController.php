@@ -34,9 +34,10 @@ use App\Mail\EmailCierreOt;
 use App\Mail\EmailCobroOt;
 use Illuminate\Support\Facades\Mail;
 
+use App\rpt_ots;
+
 class TicketOtController extends Controller
 {
-    private $enviar_email = true;   //  DEJAR TRUE PARA ENVIAR CORREOS
 
     public function __construct()
     {
@@ -1066,6 +1067,18 @@ class TicketOtController extends Controller
         }
 
         return json_encode($msge);
+    }
+
+
+    // Rv dice funcion creada en 2022 a peticion de iposech
+
+    public function rpt_ots(){
+
+        $rpt_ots=rpt_ots::all();
+
+        //dd($rpt_ots);
+         return view('ticket_ot.rpt_ots',['servicios'=>$rpt_ots]);
+        
     }
 
 }
