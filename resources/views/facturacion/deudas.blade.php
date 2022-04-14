@@ -93,7 +93,7 @@
                                                 $total_pagos=0;
 
                                                 ?>
-                                                <!-- @if ($saldo >= 0) -->
+                                                @if ($saldo >= 0) 
                                                 <tr>
 
                                                     <td>
@@ -136,7 +136,7 @@
 
 
                                                 </tr>
-                                               <!--  @endif -->
+                                               @endif
                                          <?php
                                         $total_saldo=$total_saldo+$saldo;
                                         ?>
