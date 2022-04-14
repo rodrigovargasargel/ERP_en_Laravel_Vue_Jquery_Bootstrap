@@ -120,8 +120,18 @@
                       <a href="{{ route('ocs.index') }}"><i class="glyphicon glyphicon-list-alt"> </i>Órdenes Compra <span class="nav-label"></span> </a>
                   </li>
                 @endif
+
+                  <li>
+                      <a href="{{ route('proyectos.index') }}"><i class="glyphicon glyphicon-list-alt"> </i>Proyectos <span class="nav-label"></span> </a>
+                  </li>
+
+                  <li>
+                      <a href="{{ route('recetas.index') }}"><i class="glyphicon glyphicon-list-alt"> </i>Recetas <span class="nav-label"></span> </a>
+                  </li>
+
               </ul>
             </li>
+            
 
             <li>
                 @if ((@Auth::user()->tipo_usuario ==1)|| (@Auth::user()->tipo_usuario ==0) ) )

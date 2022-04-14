@@ -125,6 +125,21 @@ Route::group(['middleware' => ['auth']], function () {
         /**============================ TICKETS CALENDARIO =================================== */
 
 
+        /**============================ PROYECTOS - RECETAS =================================== */
+        Route::resource('proyectos','ProyectoController');
+        Route::get('/proyectos_datatable', 'ProyectoController@datatable')->name('proyectos.datatable');
+
+        Route::resource('recetas','RecetaController');
+        Route::get('/recetas_datatable', 'RecetaController@datatable')->name('recetas.datatable');
+
+        Route::get('/receta/generar_oc/{id}', 'RecetaController@generar_oc');
+        Route::post('/receta_equipos', 'RecetaController@store_equipo');
+        Route::put('/receta_equipos/{id}', 'RecetaController@update_equipo');
+        Route::delete('/receta_equipos/{id}', 'RecetaController@destroy_equipo');
+
+        /**============================ PROYECTOS - RECETAS =================================== */
+
+
         /**============================ RUTAS FERMIN ============================== */
 
          Route::get('/UpdateMasiva', 'UpdateMasivaController@update_detalles')->name('UpdateMasiva');
@@ -153,6 +168,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/servicios/tipo_servicio/{tipo}/{prods?}', 'ServicioController@tipoServicio');
         Route::post('/servicios/filtro', 'ServicioController@lista_filtro');
         Route::post('/servicios/ppoe', 'ServicioController@usuarioPppoe');
+        Route::get('/servicios/tickets/{servicio}', 'ServicioController@tickets');
         Route::get('/logs/eventos', 'LogEventoController@show');
        // Route::get('/servicios/lista_informe', 'ServicioController@lista_informe')->name('/servicios/lista_informe');
         Route::get('/informes/lista_servicios', 'ServicioController@lista_informe')->name('/informes/lista_servicios');

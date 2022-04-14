@@ -63,6 +63,7 @@
     @include('servicios.modales.asignarTecnico')
     @include('servicios.modales.modal_EditarTarea')
     @include('servicios.modales.modalStatusServicio')
+    @include('servicios.modales.tickets')
     @include('servicios.show')
    
    
@@ -148,7 +149,7 @@
                                             {{ $row->Valor }}
                                         </td>
                                         <td>{{$row->plan_nombre}}</td>
-                                        <td><a href="#" class="link_tickets" id="{{$index}}">
+                                        <td><a href="#" class="link_tickets" id="{{$index}}" onclick="cargarTickets({{ $row->Id }})">
                                             <i class="text-success  fa fa-ticket"> {{$row->tickets->count()}}</i></a>
                                         </td>
                                         <td class="estado-servicio" cod="{{ $row->Codigo }}" status="{{ $row->EstatusServicio }}" finid="{{ $row->FechaInicioDesactivacion }}" ffind="{{ $row->FechaFinalDesactivacion }}" attr="{{ $row->Id }}">
@@ -513,12 +514,62 @@
         $(document).on('click', '.link_tickets', function() {
           
            var index=this.id;
+           
             // MAGIA: atrapo collection desde blade que viene del bakend
             var tempArray = <?php echo json_encode($servicios); ?>;
 
             console.log(tempArray[index].tickets);
         });
 
+        function cargarTickets(servicio){
+            $.ajax({
+                type:'GET',
+                dataType:'json',
+                url:`{{ url('/') }}/servicios/tickets/${servicio}`,
+
+                success:function(data){
+
+                    let tickets = data.tickets;
+                    let tabla_tickets = `
+                    <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                                <th>
+                                    ID
+                                </th>
+                                <th>
+                                    Fecha
+                                </th>
+                                <th>
+                                    Solicitante
+                                </th>
+                                <th>
+                                    Responsable
+                                </th>
+                                <th>
+                                    Area
+                                </th>
+                                <th>
+                                    Estado
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+                        tickets.forEach(ticket => {
+                            tabla_tickets += '<tr><td>'+ticket.id+'</td><td>'+ticket.fecha_visita+'</td><td>'+ticket.nombre_solicitante+'</td><td>'+
+                            ticket.usuario.nombre+'</td><td>'+ticket.ticket_area.nombre+'</td><td>'+ticket.ticket_estado.nombre+'</td></tr>'
+                        });
+                        tabla_tickets += `</tbody></table></div>`;
+
+                    $('#tabla_tickets').html(tabla_tickets);
+
+                     $('#modal_tickets').modal('show');
+
+
+                }
+
+            });
+        };
 
     </script>
 

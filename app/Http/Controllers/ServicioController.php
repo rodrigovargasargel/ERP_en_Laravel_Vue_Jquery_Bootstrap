@@ -787,5 +787,11 @@ class ServicioController extends Controller
         }
     }
 
+    public function tickets($servicio){
+        $tickets = Ticket::query()->with('usuario')->with('ticket_origen')->with('ticket_area')->with('ticket_estado')->where('servicios_id','=',$servicio)->get();
+        return \Response::json(["tickets"=>$tickets]);
+
+}
+
 
 }
