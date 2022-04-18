@@ -54,6 +54,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/oc/grabar/{id}', 'OrdenesCompraController@grabar_fila')->name('oc.grabar_fila');
         Route::post('/oc/grabar_descuento/{id}', 'OrdenesCompraController@grabar_descuento')->name('oc.grabar_descuento');
         Route::post('/oc/eliminar_fila', 'OrdenesCompraController@destroy_detail')->name('oc.eliminar_fila');
+        Route::get('/ocs_datatable/{estado?}', 'OrdenesCompraController@datatable')->name('oc.datatable');
 
         Route::get('servicios/create/{factibilidad?}','ServicioController@create')->name('servicios.createf');
 
@@ -137,9 +138,13 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/recetas_datatable', 'RecetaController@datatable')->name('recetas.datatable');
 
         Route::get('/receta/generar_oc/{id}', 'RecetaController@generar_oc');
+        Route::post('/receta/grabar_oc_receta', 'RecetaController@grabar_oc_receta');
+        
         Route::post('/receta_equipos', 'RecetaController@store_equipo');
         Route::put('/receta_equipos/{id}', 'RecetaController@update_equipo');
         Route::delete('/receta_equipos/{id}', 'RecetaController@destroy_equipo');
+        Route::get('/receta/ocs/{id}', 'RecetaController@receta_ocs');
+        Route::get('/receta/equipos/{id}', 'RecetaController@receta_equipos');
 
         /**============================ PROYECTOS - RECETAS =================================== */
 
@@ -169,6 +174,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/contactos/select/{cliente}', 'ContactoController@selectContactos');
         Route::get('/tipo_factura/select/{tipo}', 'ServicioController@selectTipoCobro');
 
+        Route::get('/servicios_datatable/{rut?}', 'ServicioController@datatable')->name('servicios.datatable');
         Route::get('/servicios/tipo_servicio/{tipo}/{prods?}', 'ServicioController@tipoServicio');
         Route::post('/servicios/filtro', 'ServicioController@lista_filtro');
         Route::post('/servicios/ppoe', 'ServicioController@usuarioPppoe');

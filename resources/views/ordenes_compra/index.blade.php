@@ -11,8 +11,6 @@
 <style type="text/css">.hr-sin-top{margin-top: 0px} .bordecitoh{ border-left: solid 2px rgb(26, 179, 148);}
 .select2-close-mask{z-index: 2099;} .select2-dropdown{z-index: 3051;}</style>
 
-<!-- <link href="{{ asset('css/plugins/carousel/style.css') }}" rel="stylesheet">  -->
-
 <div class="row wrapper border-bottom white-bg page-heading">
     <div class="col-lg-8">
         <h2>Teledata ERP</h2>
@@ -64,10 +62,10 @@
         @include('ordenes_compra.modales.create')
     @endif
     <div class="row">
-        <form name="filtro" method="post" action="{{ url('/ocs/filtro') }}">
+        <form name="filtro">
             <div class="col-md-6 pull-right ">
                 {{csrf_field()}}
-                <select class="selectpicker form-control " style="border-color: green;" name="status" id="status" data-live-search="true" onchange="this.form.submit()">
+                <select class="selectpicker form-control " style="border-color: green;" name="estado" id="estado">
                     <option value="">- Desde aquí puede filtrar por estado de Orden de Compra -</option>
                     @foreach(\App\Models\OrdenesCompra::availableStatus() as $key => $value )
                         <option value="{{$key}}"
@@ -107,61 +105,7 @@
     		</tr>
         </thead>
         <tbody>
-		@foreach ($data as $row)
-            <?php
-                   if(($row->pagada != null)&&($row->pagada != "NO"))
-                       $pagado="SI";
-                   else
-                       $pagado= "NO";
-                    ?>
-    		<tr>
-    			<td> {{ @$row->id }}
-                    @if ($row->estado_oc  >= OrdenesCompra::STATUS_APROBADA2)
-                        <a class="fa fa-file-pdf-o" href="{{ route('ocs.show', $row->id) }}" target=”_blank” title="VER"></a>
-                    @endif
-                </td>
-    			<td> {{ date('d-m-Y H:i', strtotime(@$row->fecha_oc)) }} </td>
-    			<td> {{ @$row->usuario_creador->nombre }} </td>
-                <td> {{ @$row->usuario_creador->area->nombre }} </td>
-    			<td> {{ @$row->proveedores->nombre }} </td>
-                <td> {{ @$row->condiciones->nombre }} </td>
-    			<td> {{ @$row->oc_detalle->count() }} <i class="productos fa fa-eye" attr="{{ $row->id }}"></i> </td>
-                <td class="text-right"> {{ @$row->descuento }}</td> <!-- number_format( @$row->descuento,0,',','.') -->
-                <td class="text-right"> {{ @$row->neto }}</td> <!-- number_format( @$row->neto,0,',','.') -->
-                <td class="text-right"> {{ @$row->total }} </td> <!--  number_format( @$row->total,0,',','.')-->
-     			<td>
-                    <span class="{{ @$row->badgesName() }}">
-                        {{ @$row->statusName() }}
-                    </span>
-                </td>
-                @if ((@Auth::user()->id == $row->usuarios_crea ) )
-                    <td>
-                    <select name="sel_pagado{{ @$row->id }}" id="sel_pagado{{ @$row->id }}" onchange="cambia_pagado({{ @$row->id }})">
-                        <option value="NO"  {{ $pagado == 'NO' ? 'selected' : ''}} >NO</option>
-                        <option value="SI"  {{ $pagado == 'SI' ? 'selected' : ''}} >SI</option>
-                        <option value="PARCIAL"  {{ $pagado == 'PARCIAL' ? 'selected' : ''}} >PARCIAL</option>
-
-
-                    </select>
-                        <div id="div{{$row->id}}"></div>
-                    </td>
-                @else
-                    <td>{{$pagado}}</td>
-
-                @endif
-
-    			<td>                    
-    				{{@$row->getCantComments($row->id)}}<a class="btn-sm fa fa-comments" attr="{{ $row->id }}" crea="{{ @$row->usuario_creador->nombre  }}" fecha="{{ @$row->fecha_solicitud }}" est="{{ $row->statusName() }}" title="COMENTARIOS"></a>
-
-    				@if ($row->estado_oc  <= OrdenesCompra::STATUS_APROBADA2)
-                        <a class="btn-sm fa fa-edit" href="{{ route('ocs.edit', $row->id) }}" title="EDITAR"></a>
-    				@endif
-                    @if (($row->estado_oc  == OrdenesCompra::STATUS_APROBADA2) && ((@Auth::user()->id == $row->usuarios_crea ) || (@Auth::user()->nivel_oc > 3) || (@Auth::user()->nivel_oc > 4)))
-                        <a class="btn-sm enviar fa fa-send" attr="{{ $row->id }}" crea="{{ @$row->usuario_creador->nombre  }}" fecha="{{ @$row->fecha_solicitud }}" est="{{ $row->statusName() }}" prov="{{ @$row->proveedores->nombre }}" email="{{ @$row->proveedores->correo }}"  title="ENVIAR POR EMAIL"></a>
-                    @endif
-    			</td>
-    		</tr>
-		@endforeach
+		
         </tbody>
 	</table>
     </div>
@@ -177,6 +121,7 @@
 <script src="{{ asset('js/plugins/carousel/custom.js') }}"></script>
 
 <script type="text/javascript">
+var url_data = "{{ url('ocs_datatable') }}/"
     function cambia_pagado(id){
         var valor = $('#sel_pagado'+id).val();
      //   var valor=$('select[id=sel_pagado]').val();
@@ -187,7 +132,7 @@
             $('#div'+id).html('Guardando..');
             $.ajax({
 
-                url: '/ocs/pagado/'+id+'/'+valor,
+                url: '{{ url("/") }}/ocs/pagado/'+id+'/'+valor,
                 type: "GET",
 
                 processData: false,
@@ -222,11 +167,15 @@
             }
         });
 
-        $('.dataTabless').DataTable({
+        tabla = $('.dataTabless').DataTable({
             pageLength: 25,
             responsive: true,
+            serverSide: true,
+            processing: true,
             order: [[0, "desc"]],
+            ajax:  url_data+$('#estado').val(),
             dom: '<"html5buttons"B>lTfgitp',
+            search: { caseInsensitive: true },
             buttons: [
                 {extend: 'excel', title: 'Solicitudes de Órdenes de Compra Teledata'},
                 {extend: 'pdf', title: 'Solicitudes de Órdenes de Compra Teledata'},
@@ -234,14 +183,33 @@
                     customize: function (win){
                         $(win.document.body).addClass('white-bg');
                         $(win.document.body).css('font-size', '10px');
-
                         $(win.document.body).find('table')
                             .addClass('compact')
                             .css('font-size', 'inherit');
                     }
                 }
             ],
+
+            columns: [
+                    { data: 'id', name: 'id', searchable: true, width: '5% !important' },
+                    { data: 'fecha_oc', name: 'fecha_oc', searchable: true, width: '10% !important'},
+                    { data: 'usuarios_crea', name: 'usuarios_crea', searchable: true, width: '10% !important'},
+                    { data: 'area', name: 'area', searchable: true, width: '5% !important'},
+                    { data: 'proveedor', name: 'proveedor', searchable: true, width: '15% !important'},
+                    { data: 'oc_condiciones_id', name: 'oc_condiciones_id', searchable: true, width: '5% !important'},
+                    { data: 'detalles', name: 'detalles', searchable: false, width: '15% !important'},
+                    { data: 'descuento', name: 'descuento', searchable: false, width: '5% !important'},
+                    { data: 'neto', name: 'neto', searchable: false, width: '5% !important'},
+                    { data: 'total', name: 'total', searchable: false, width: '5% !important'},
+                    { data: 'estado_oc', name: 'estado_oc', searchable: false, width: '5% !important'},
+                    { data: 'pagada', name: 'pagada', searchable: false, width: '10% !important'},
+                    { data: 'opciones', name: 'opciones', searchable: false, width: '5% !important'},
+                ],
             language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+        });
+
+        $('#estado').change(function(){
+            tabla.ajax.url(url_data+$('#estado').val()).load();
         });
 
         var l = $( '.ladda-button' ).ladda();

@@ -1,7 +1,8 @@
 @extends('layouts.app')
 @section('title', 'Listado de Proyectos')
 @section('content')
-<style type="text/css">.bg-info{background-color:#98bfbf; color:#ffffff;} .dataTabless>thead>tr>th{background-color: #2775c8!important;color:white!important;}</style>
+<style type="text/css">.bg-info{background-color:#98bfbf; color:#ffffff;}.dataTabless>thead>tr>th{background-color: #2775c8!important;color:white!important;}
+.tablita{border-collapse:separate;border-spacing: 10px 5px;}</style>
 <!-- 23c6c8 -->
 <div class="container-fluid">
 	<div class="row">
@@ -63,7 +64,7 @@
                     </div>
 
                     <div class="row">
-                        <table>
+                        <table class="tablita">
                             <thead>
                                 <tr>
                                     <th>Equipo</th>
@@ -90,6 +91,9 @@
         </div>
     </div>
 </div>
+
+@include('recetas.ver_equipos')
+@include('recetas.ver_ocs')
 
 @endsection
 
@@ -156,13 +160,69 @@
                         { data: 'nombre', name: 'nombre', width: '40% !important' },
                         { data: 'creada', name: 'creada', width: '10% !important'},
                         { data: 'actualizada', name: 'actualizada', width: '10% !important'},
-                        { data: 'ocs', name: 'ocs', width: '10% !important'},
                         { data: 'equipos', name: 'equipos', width: '10% !important'},
+                        { data: 'ocs', name: 'ocs', width: '10% !important'},
                         { data: 'opciones', name: 'opciones', width: '20% !important'},
                         ],
             language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
         });
 
+        $(document).on('click', '.ver-ordenes', function() {
+            $('#modal-ocs').modal('show');
+            // parametros para armar la data table
+            var id = $(this).attr('data-receta');
+            console.log("id", id);
+            var url = "{{ url('receta/ocs') }}/"+id;
+            try{
+                tablita = $('#tabla-ocs').DataTable({
+                    "autoWidth": false,
+                    "destroy": true,
+                    "paging": true,
+                    "searching": true,
+                    "processing": true,
+                    "serverSide": false,
+                    "order": [[0, 'desc']],
+                    "ajax": url,
+                    "columns": [
+                                { data: 'id', name: 'id', width: '8% !important' },
+                                { data: 'fecha_oc', name: 'fecha_oc', width: '20% !important'},
+                                { data: 'estado_oc', name: 'estado_oc', width: '12% !important'},
+                                { data: 'mantenedor_proveedores_id', name: 'mantenedor_proveedores_id', width: '50% !important'},
+                                { data: 'opciones', name: 'opciones', width: '10% !important'},
+                            ],
+                    "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+                });
+            } catch (e){
+                console.error(e);
+            }
+        });
+
+        $(document).on('click', '.ver-equipos', function() {
+            $('#modal-equipos').modal('show');
+            // parametros para armar la data table
+            var id = $(this).attr('data-receta');
+            console.log("id", id);
+            var url = "{{ url('receta/equipos') }}/"+id;
+            try{
+                tablita = $('#tabla-equipos').DataTable({
+                    "autoWidth": false,
+                    "destroy": true,
+                    "paging": true,
+                    "searching": true,
+                    "processing": true,
+                    "serverSide": false,
+                    "order": [[1, 'asc']],
+                    "ajax": url,
+                    "columns": [
+                                { data: 'cantidad', name: 'cantidad', width: '20% !important' },
+                                { data: 'productos_id', name: 'productos_id', width: '80% !important'},
+                            ],
+                    "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+                });
+            } catch (e){
+                console.error(e);
+            }
+        });
 
     });
 

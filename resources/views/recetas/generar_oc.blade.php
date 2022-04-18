@@ -1,36 +1,54 @@
 @extends('layouts.app')
 @section('title', 'Listado de Proyectos')
 @section('content')
-<style type="text/css">.bg-info{background-color:#98bfbf; color:#ffffff;} .dataTabless>thead>tr>th{background-color: #2775c8!important;color:white!important;}</style>
+<style type="text/css">.subtitle{ color:#2775c8; margin-bottom: 20px;} .titulos{color:#2775c8!important; text-decoration: underline; margin-bottom: 20px;}</style>
 <!-- 23c6c8 -->
 <div class="container-fluid">
 	<div class="row">
+        <div class="col-xs-9 col-sm-10 col-md-11">
+            <h2 class="text-center">Generar Órdenes de Compra desde una Receta</h2> 
+        </div>
+        <div class="col-xs-3 col-sm-2 col-md-1">
+            <a class="btn btn-primary" href="{{ route('recetas.index') }}"> Volver</a>
+        </div>
+        <hr>
+        <div class="alert alert-info" role="alert">
+            Paso 1: Seleccione Proveedor y haga click en el check ( <input class="form-check-input" type="checkbox"> ) ... Paso 2: Haga clic en los checks de los equipos que comprará a ese proveedor ... los equipos se asocian al proveedor que esté checkeado ... finalmente hacer click en el botón de generar Orden de Compra
+        </div>
 		<div class="col-lg-6">
-			<h2 class="text-center">Detalle de la Receta</h2>
+			<h3 class="text-center titulos">Detalle de la Receta</h3>
             <div class="col-lg-6">
-                <p>Nombre: {{$receta->nombre}}</p>
+                <h4 class="subtitle">Nombre: {{$receta->nombre}}</h4>
             </div>
-            <div class="row">
+            <div class="row" id="div_recetas">
                 @foreach ($receta->detalle as $fila)
-                    <div class="col-xs-12 col-sm-12 col-md-12">
-                        <div class="form-check form-switch" style="font-size:1.2em;">
-                            <input class="form-check-input recetas" type="checkbox" style="text-size-adjust: 2em" id="detalle_{{$fila->id}}" estado="0" value="{{$fila->id}}">
-                            <label class="form-check-label" for="detalle_{{$fila->id}}">{{$fila->productos->full_name}}</label>
+                    <div class="col-xs-12 col-sm-12 col-md-12" data-prov="0">
+                        <div class="form-check" style="font-size:1em; margin-bottom: 10px;">
+                            <input class="form-check-input recetas" type="checkbox" style="text-size-adjust: 2em" id="detalle_{{$fila->id}}" equipo="{{$fila->id}}" value="0">
+                            <label class="form-check-label" for="detalle_{{$fila->id}}">{{$fila->cantidad}} - {{$fila->productos->full_name}}</label>
                         </div>
                     </div>
                 @endforeach
             </div>
+            <div class="row">
+                <div class="col-md-3">
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group" id="genera_oc">
+                        <p class="control-label" for="button">&nbsp;</p>
+                        <button class="btn btn-primary pull-right" type="button" onclick="generar_ocs()"><i class="fa fa-plus"></i> Generar Ordenes de Compra</button>
+                    </div>
+                </div>
+            </div>
+
 		</div>
 		<div class="col-lg-6">
-            <h2 class="text-center">Proveedores a Asignar</h2>
-            <table class="table-condensed table-hover">
+            <h3 class="text-center titulos">Proveedores a Asignar</h3>
+            <div id="lista-proveedores">
                 @for ($i = 1; $i < 5; $i++)
-                    <div class="col-xs-12 col-sm-12 col-md-12">
+                    <div class="col-xs-12 col-sm-12 col-md-12" style="margin-bottom: 10px;">
                         <div class="col-xs-6 col-sm-4 col-md-3">
                             <strong>  Proveedor {{$i}}:</strong> 
-                        </div>
-                        <div class="col-xs-6 col-sm-8 col-md-9">
-                            <a href="#" id="link_prov_{{$i}}">ver OC</a>
                         </div>
                     </div>
                     <div class="col-xs-12 col-sm-12 col-md-12 div_proveedor" id="div_proveedor_{{$i}}">
@@ -38,7 +56,8 @@
                             <input class="form-check-input proveedores" type="checkbox" id="chk_prov_{{$i}}" value="0" attr="{{$i}}">
                         </div>
                         <div class="col-xs-10 col-sm-11 col-md-11">
-                            <select name="proveedor" id="opt_prov_{{$i}}" attr="{{$i}}" class="form-control proveedor">
+                            <select name="proveedor" id="opt_prov_{{$i}}" class="form-control proveedor">
+                                <option value=""> --- Seleccione Proveedor --- </option>
                                 @foreach($proveedores as $fila )
                                     <option value="{{$fila->id}}" > 
                                         {{ @$fila->rut }}-{{ @$fila->dv }} | {{@$fila->nombre}}
@@ -50,9 +69,11 @@
                             <p> * Acá se irán agregando los equipos seleccionados</p>
                         </div>
                     </div>
-                    <hr class="hr-sin-top">
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <hr>
+                    </div>
                 @endfor
-            </table>
+                </div>
 		</div>
 	</div>
 </div>
@@ -63,77 +84,24 @@
 @section('mijava')
 
 <script type="text/javascript">
-    let tabla;
     let seleccionado = 0;
 
-    let proyecto = {
-        id:0,
-        nombre:'',
-        latitud:'',
-        longitud:'',
-        bodega:'',
-    }
-
-    function cargar_datos(proyecto){
-        $('#nombre').val(proyecto.nombre);
-        $('#latitud').val(proyecto.latitud);
-        $('#longitud').val(proyecto.longitud);
-        $('#bodega').val(proyecto.bodega);
-        $('#bodega').trigger('change');
-    }
-
-    function limpiar_datos(){
-        proyecto = {
-            id:0,
-            nombre:'',
-            latitud:'',
-            longitud:'',
-            bodega:'',
-        }
-        this.cargar_datos(proyecto);
-    }
-
-
     $(document).ready(function(){
-        tabla = $('.dataTabless').DataTable({
-            pageLength: 20,
-            responsive: true,
-            serverSide: true,
-            processing: true,
-            order: [[0, "asc"]],
-            ajax:  "{{ url('proyectos_datatable') }}",
-            dom: '<"html5buttons"B>lTfgitp',
-            buttons: [
-                {extend: 'excel', title: 'Proyectos Teledata'},
-                {extend: 'pdf', title: 'Proyectos Teledata'},
-                {extend: 'print',
-                    customize: function (win){
-                        $(win.document.body).addClass('white-bg');
-                        $(win.document.body).css('font-size', '10px');
-                        $(win.document.body).find('table')
-                            .addClass('compact')
-                            .css('font-size', 'inherit');
-                    }
-                }
-            ],
-
-            columns: [
-                        { data: 'nombre', name: 'nombre', width: '30% !important' },
-                        { data: 'latitud', name: 'latitud', width: '10% !important'},
-                        { data: 'longitud', name: 'longitud', width: '10% !important'},
-                        { data: 'bodega', name: 'bodega', width: '30% !important'},
-                        { data: 'opciones', name: 'opciones', width: '20% !important'},
-                        ],
-            language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
-        });
+        seleccionado = 0;  //para que al recargar no se mantenga la variable seteda
+        checkboxes=document.getElementsByTagName('input'); //recorrer los checkbox para desmarcarlos
+		for(i=0;i<checkboxes.length;i++){
+			if(checkboxes[i].type == "checkbox"){
+				checkboxes[i].checked=false;
+			}
+		}
 
         $('.proveedores').click(function(){
             if (this.checked == true){
                 seleccionado = Number(this.getAttribute('attr'));
                 $('.proveedores').prop( "checked", false );
-                this.checked = true;
                 $('.div_proveedor').css( "background-color", "white" );
-                $('#div_proveedor_'+seleccionado).css( "background-color", "#e0f2f1" )
+                $('#div_proveedor_'+seleccionado).css( "background-color", "#e0f2f1" );
+                this.checked = true;
             } else {
                 seleccionado = 0;
             }
@@ -145,45 +113,82 @@
                     this.parentNode.fontSize = "10px";
                     let my_div = this.parentNode.parentNode;
                     document.getElementById('div_lista_'+seleccionado).appendChild(my_div);
+                    my_div.dataset.prov = seleccionado;
+                } else {
+                    this.checked=false;
+                    swal('No se detecta proveedor seleccionado ... ',"Debe seleccionar y marcar un proveedor para luego asignarle equipos",'error');
                 }
-
+            } else {
+                let my_div = this.parentNode.parentNode;
+                let fila_proveedor = my_div.dataset.prov;
+                if (Number(fila_proveedor) > 0) {
+                    document.getElementById('div_lista_'+fila_proveedor).removeChild(my_div);
+                    document.getElementById('div_recetas').appendChild(my_div);
+                    my_div.dataset.prov = 0;
+                }
             }
-
         });
 
     });
 
-
-    function grabar_formulario(){
-        let id = Number(proyecto.id);
-        let url = `{{ url('/') }}/proyectos`;
-        let tipo = "POST";
-        let accion = "Creado";
-        if (id > 0){
-            url=`{{ url('/') }}/proyectos/${id}`;
-            tipo = "PUT";
-            accion = "Modificado";
+    function generar_ocs(){
+        let hay_equipos = false; let chk_prov = false;
+        let proveedores = []; 
+        let equipos = [];
+        let id_equipo = 0;
+        for (let x = 1; x < 5; x++){
+            chk_prov = false; equipos = [];
+            proveedor = $('#opt_prov_'+x).val();
+            proveedor_txt = $(`#opt_prov_${x} option:selected`).text();
+            $('#div_lista_'+x).find('input').each(function() {
+                id_equipo = $(this).attr('equipo');
+                chk_prov = true;
+                hay_equipos = true;
+                equipos.push({"equipo":id_equipo});
+            })
+            if (chk_prov && ((proveedor == null) || (proveedor == ''))) {
+                swal('error',"Hay equipos sin proveedor seleccionado",'error');
+                return false;
+            }
+            if (chk_prov && (equipos.length > 0 )) {
+                proveedores.push({"proveedor":proveedor, "equipos":equipos});
+            }
         }
+        if (!hay_equipos && (proveedores.length < 1)) {
+            swal('No se han detectado equipos asociados a proveedores',"Debe ir seleccionando y marcando proveedores y checkando equipos para asignarlos al proveedor seleccionado",'error');
+            return false;
+        }
+        console.log("listita", proveedores);
+        grabar_formulario(proveedores);
+    }
 
-        proyecto = {
-            _method:tipo,
+    function grabar_formulario(listado){
+        let url = `{{ url('/') }}/receta/grabar_oc_receta`;
+        let url_oc = `{{ url('/ocs') }}/`;
+        data = {
             _token: "{{ csrf_token() }}",
-            nombre:$('#nombre').val(),
-            latitud:$('#latitud').val(),
-            longitud:$('#longitud').val(),
-            bodega:$('#bodega option:selected').val(),
+            listado:listado,
         }
-        console.log("proyecto",proyecto);
         $.ajax({
             url: url,
             type: "POST",
             dataType: "JSON",
-            data: proyecto,
+            data: data,
             success: function(response) {
-                console.log("response",response.data);
-                $('#modalFormulario').modal('hide');
-                bootbox.alert("Proyecto "+accion);
-                tabla.ajax.reload();
+                console.log("response",response);
+                //habilito los links para ver las OCs generadas
+                let html = ''; 
+                let lista = '';
+                let cant = 0;
+                response.data.forEach(fila => {
+                    html += `<h4><a target="_blank" class="btn-sm fa fa-edit" href="${url_oc}${fila.oc}/edit"> -> ${fila.rut}  ${fila.proveedor} | Nro OC: ${fila.oc} </a></h4>`;
+                    lista += fila.oc + ", ";
+                    cant++;
+                });
+
+                $('#lista-proveedores').html(html);
+                $('#genera_oc').html(cant + ' Órdenes generadas ->');
+                swal('Ordenes de Compra Creadas',`Nros: ${lista} puede editarlas haciendo clic en el listado que se ha generado`,'info');
             },
             error:function (jqXHR, exception) {
                 console.log(jqXHR);
@@ -198,35 +203,7 @@
     }
 
 
-    function modalFormulario(id) {
-        this.limpiar_datos();
-
-        if (id == 0){
-            $('.accion').html("Crear");
-        } else {
-            $.ajax({
-                type: 'GET',
-                dataType:'json',
-                url:`{{ url('/') }}/proyectos/${id}`,
-
-                success:function(datos){
-                    proyecto = {
-                        id:datos.data.id,
-                        nombre:datos.data.nombre,
-                        latitud:datos.data.latitud,
-                        longitud:datos.data.longitud,
-                        bodega:datos.data.bodega,
-                    }
-                    cargar_datos(proyecto);
-                    $('.title-nro').html(datos.nombre);
-                }
-
-            });
-            $('.accion').html("Editar");
-        }
-        $('#modalFormulario').modal('show');
-
-    }
+   
 </script>
 @stop
 <style scoped>
