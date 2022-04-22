@@ -46,7 +46,7 @@
                                     <th>Marca</th>
                                     <th>Modelo</th>
                                     <th>Descripcion</th>
-                                    <th>Unico</th>
+                                    <th>Tiene Mac</th>
                                     <th>Proveedor</th>
                                     <th>Stock Crítico</th>
                                     <th>Nivel Criticidad</th>
@@ -82,7 +82,13 @@
                                             </small>
                                         </td>
                                         <td><small>
-                                            {{@$producto->unico}}
+                                            <?php 
+                                               if($producto->unico==0)
+                                               $tiene_mac="SÍ";
+                                               else
+                                                $tiene_mac  = "NO";          
+                                            ?>
+                                            {{$tiene_mac}}
                                             </small>
                                         </td>
                                         <td><small>

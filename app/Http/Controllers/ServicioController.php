@@ -160,6 +160,8 @@ class ServicioController extends Controller
                                 return $cliente->only(['id', 'rut', 'nombre', 'telefono', 'contacto', 'tipo_cliente', 'tipoClientes']);
                             });
 
+       // dd($select_clientes);
+
         $grupos = GrupoServicio::orderBy('Nombre')->get();
         $tipo_cobro = TipoFactura::orderBy('descripcion')->get();
         $estaciones = mantenedor_site::select('id', 'nombre')->get();
@@ -385,7 +387,7 @@ class ServicioController extends Controller
 
         }
         //crea_ticket_envia_mail($origen, $area, $tipo, $estado, $nivel, $tecnico, $cliente, $servicio, $descripcion)
-        $msge_ticket = Ticket::crea_ticket_envia_mail(4, 3, 3, 1, 3, $model->IdUsuarioAsignado,  $dv->id, $servicios_id, "Ticket creado de forma automática al crear el servicio ". $model->Codigo . " para el cliente ".$dv->nombre);
+        $msge_ticket = Ticket::crea_ticket_envia_mail(4, 3, 3, 1, 3, $model->IdUsuarioAsignado,  $dv->id, $servicios_id, $request->Contacto,$request->Fono,"Ticket creado de forma automática al crear el servicio ". $model->Codigo . " para el cliente ".$dv->nombre);
 
         if (($msje_nv = "") && ($msge_email = "")) {
             \Session::flash('success', 'Servicio creado correctamente...'.$msge_ticket);

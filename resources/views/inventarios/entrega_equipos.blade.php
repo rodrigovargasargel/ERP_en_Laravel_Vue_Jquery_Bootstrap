@@ -91,9 +91,9 @@
                             </div>
 
                             <div class="destaciones" id="destaciones" style="display: none;">
-                                <div class="form-group"><label class="col-sm-2 control-label">Estación Teledata</label>
+                                <!-- <div class="form-group"><label class="col-sm-2 control-label">Estación Teledata</label>
 
-                                    <div class="col-sm-10">
+                                   <div class="col-sm-10">
                                         <select class="selectpicker form-control col-sm-10 form-control" style="border-color: green;" name="estacion" id="estacion" data-live-search="true" >
                                             <option value="">Seleccione Estación Teledata</option>
                                             @foreach($estaciones as $estacion)
@@ -102,7 +102,7 @@
 
                                         </select>
                                     </div>
-                                </div>
+                                </div>-->
                             </div>
 
                             <div id="tabla_entrega">

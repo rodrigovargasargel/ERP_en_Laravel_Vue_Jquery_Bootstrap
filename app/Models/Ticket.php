@@ -99,7 +99,7 @@ class Ticket extends Model
 
     }
 
-    public static function crea_ticket_envia_mail($origen, $area, $tipo, $estado, $nivel, $tecnico, $cliente, $servicio, $descripcion){
+    public static function crea_ticket_envia_mail($origen, $area, $tipo, $estado, $nivel, $tecnico, $cliente, $servicio,$contacto,$fono, $descripcion){
         try {
 
             $msge_email = '. Ticket NO creado... Error:';
@@ -114,7 +114,9 @@ class Ticket extends Model
                         'tecnico_id' => $tecnico,
                         'cliente_id' => $cliente,
                         'servicios_id' => $servicio,
-                        'descripcion' => $descripcion
+                        'descripcion' => $descripcion,
+                        'nombre_solicitante'=>$contacto,
+                        'contacto_solicitante'=>$fono
                     ]);
             $msge_email = '. Ticket Creado Correctamente';
 

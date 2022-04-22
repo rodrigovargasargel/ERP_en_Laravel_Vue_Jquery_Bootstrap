@@ -50,6 +50,8 @@
                                     <th>Persona a Cargo</th>
                                     <th>Telefono 2</th>
                                     <th>Fecha Contrato</th>
+                                    <th>Mes Contrato</th>
+                                    <th>Año Contrato</th>
                                     <th>Plan</th>
                                     <th>Renta UF</th>
                                     <th>Estado</th>
@@ -93,6 +95,12 @@
                                         </td>
                                         <td>
                                             {{@$cliente->fecha_creacion}}
+                                        </td>
+                                         <td>
+                                            {{@$cliente->mes_creacion}}
+                                        </td>
+                                         <td>
+                                            {{@$cliente->año_creacion}}
                                         </td>
                                         <td>
                                             {{@$cliente->PLAN}}

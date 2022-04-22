@@ -120,7 +120,7 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label for="">Unico?</label>
+                                        <label for="">Tiene Mac?</label>
                                         <select name="unico" class="form-control">
                                             <option value="0" {{ old('unico') == 0 ? 'selected' : '' }}>NO</option>
                                             <option value="1" {{ old('unico') == 1 ? 'selected' : '' }}>SÍ</option>

@@ -103,7 +103,7 @@
 											<select id="Rut" name="Rut" class="form-control selectpicker" data-live-search="true" validate="not_null" data-nombre="Cliente">
 												<option value="">-- Seleccione --</option>
 													@foreach ($select_clientes as $row )
-	                                                    <option class="text" nombre="{{$row['nombre']}}" iid="{{$row['id']}}" tipo="{{$row['tipo_cliente']}}" value="{{$row['rut']}}" fono="{{$row['telefono']}}" contacto="{{$row['contacto']}}" {{ old('Rut') == $row['rut'] ? 'selected' : '' }}>{{$row['rut']." - ".$row['nombre']." - ".$row['tipoClientes']['nombre']}}</option>
+	                                                    <option class="text" nombre="{{@$row['nombre']}}" iid="{{@$row['id']}}" tipo="{{@$row['tipo_cliente']}}" value="{{@$row['rut']}}" fono="{{@$row['telefono']}}" contacto="{{@$row['contacto']}}" {{ old('Rut') == $row['rut'] ? 'selected' : '' }}>{{@$row['rut']." - ".@$row['nombre']." - ".@$sow['tipoClientes']['nombre']}}</option>
 	                                                @endforeach
 											</select>
 											<span class="input-group-btn show-cliente">

@@ -88,8 +88,9 @@
 
                                     <th>Cliente</th>
                                     <th>Servicio</th>
-                                    <th>Responsable</th>
-                                    <th>Area</th>
+                                    <th>Creado Por</th>
+                                    <th>Area Actual</th>
+                                   <!-- <th>Tecnico Asignado</th>-->
                                     <th>Estado</th>
                                     <th>Archivos</th>
                                     <th>Opciones</th>
@@ -160,6 +161,7 @@
                                                 <span class="{{$badge}}"> {{@$ticket->estado}}</span>
                                             @endif
                                         </td>
+                                        <!--<td> Técnico</td>-->
 
                                         <td class="{{$clase}}">
                                             @if(@$ticket->archivos != null)

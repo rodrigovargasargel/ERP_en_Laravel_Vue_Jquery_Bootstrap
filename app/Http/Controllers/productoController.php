@@ -33,9 +33,9 @@ class productoController extends Controller
         $request->validate([
             'tipo_producto'=>'required',
             'marca'=>'required',
-            'modelo'=>'required',
+           
             'codigo_barra'=>'required',
-            'proveedor'=>'required',
+           
             'unico'=>'required',
         ]);
 
@@ -68,9 +68,9 @@ class productoController extends Controller
         $request->validate([
             'tipo_producto'=>'required',
             'marca'=>'required',
-            'modelo'=>'required',
+           
             'codigo_barra'=>'required',
-            'proveedor'=>'required',
+           
             'unico'=>'required',
         ]);
 
