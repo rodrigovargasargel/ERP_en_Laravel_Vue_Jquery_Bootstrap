@@ -93,6 +93,7 @@
     			<th> Fecha </th>
     			<th> Creado Por</th>
                 <th> Área </th>
+                <th> Proyecto </th>
     			<th> Proveedor</th>
                 <th> Condiciones</th>
     			<th> Detalle </th>
@@ -195,9 +196,10 @@ var url_data = "{{ url('ocs_datatable') }}/"
                     { data: 'fecha_oc', name: 'fecha_oc', searchable: true, width: '10% !important'},
                     { data: 'usuarios_crea', name: 'usuarios_crea', searchable: true, width: '10% !important'},
                     { data: 'area', name: 'area', searchable: true, width: '5% !important'},
+                    { data: 'proyectos_id', name: 'proyectos_id', searchable: true, width: '10% !important'},
                     { data: 'proveedor', name: 'proveedor', searchable: true, width: '15% !important'},
                     { data: 'oc_condiciones_id', name: 'oc_condiciones_id', searchable: true, width: '5% !important'},
-                    { data: 'detalles', name: 'detalles', searchable: false, width: '15% !important'},
+                    { data: 'detalles', name: 'detalles', searchable: false, width: '5% !important'},
                     { data: 'descuento', name: 'descuento', searchable: false, width: '5% !important'},
                     { data: 'neto', name: 'neto', searchable: false, width: '5% !important'},
                     { data: 'total', name: 'total', searchable: false, width: '5% !important'},

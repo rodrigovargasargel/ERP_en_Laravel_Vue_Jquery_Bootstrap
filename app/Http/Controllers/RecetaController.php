@@ -12,6 +12,7 @@ use App\Models\OrdenesCompra;
 use App\producto;
 use App\Models\Receta;
 use App\Models\RecetaEquipo;
+use App\Models\Proyecto;
 
 use DB;
 use DataTables;
@@ -158,6 +159,10 @@ class RecetaController extends Controller
     public function grabar_oc_receta(Request $request)
     {
         $inputs = $request->all();
+        $proyecto = null;
+        if (isset($inputs['proyecto'])) {
+            $proyecto = $inputs['proyecto'];
+        }
         //dd($inputs);
         $msge="";
         $data = [];
@@ -170,6 +175,7 @@ class RecetaController extends Controller
                                             'mantenedor_proveedores_id' => $value['proveedor'],
                                             'oc_condiciones_id' => 1 ,//@$value['condiciones'],
                                             'estado_oc' => 1,
+                                            'proyectos_id' => $proyecto,
                                             'observaciones' => ' ' ]);
 
                 OcComentario::create([  'usuarios_id' => @Auth::user()->id,
@@ -253,12 +259,12 @@ class RecetaController extends Controller
         $p = mantenedor_proveedor::select('id', 'rut', 'dv', 'nombre')->orderBy('nombre','asc')->get();
         $c = OcCondicion::select('id', 'nombre')->orderBy('nombre','asc')->get();
         $b = mantenedor_bodega::select('id', 'nombre')->orderBy('nombre')->get();
-
+        $proyectos = Proyecto::select('id', 'nombre')->get();
         $data = Receta::find($id);
         $detalle = RecetaEquipo::with('productos')->where('recetas_id', $id)->where('activo', 1)->get();
         $data->detalle = $detalle;
 
-        return view('recetas.generar_oc',['receta'=>$data,'proveedores'=>$p,'condiciones'=>$c,'bodegas'=>$b]);
+        return view('recetas.generar_oc',['receta'=>$data,'proyectos'=>$proyectos,'proveedores'=>$p,'condiciones'=>$c,'bodegas'=>$b]);
     }
 
 

@@ -247,16 +247,35 @@
 		        @endif
 			</div>
 			@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc == OrdenesCompra::STATUS_CREADA))
-				<div class="col-xs-12 col-sm-6 col-md-8">
+				<div class="col-xs-6 col-sm-6 col-md-3">
+					<strong> Proyecto (opcional):</strong>
+					<select name="proyecto" id="opt_proyectos" class="form-control proyectos">
+						<option value=""> --- Seleccione Proyecto (Opcional) --- </option>
+						@foreach($proyectos as $fila )
+							<option value="{{$fila->id}}" 
+								@if (collect(old('proyecto'))->contains($fila->id))
+									selected
+								@else
+									{{ @$data->proyectos_id == $fila->id ? 'selected' : '' }} 
+								@endif
+							> 
+								{{ @$fila->nombre}}
+							</option>
+						@endforeach
+					</select>
+				</div>
+			@endif
+			@if (($data->usuarios_crea == @Auth::user()->id) && ($data->estado_oc == OrdenesCompra::STATUS_CREADA))
+				<div class="col-xs-12 col-sm-12 col-md-5">
 					<strong> Observación:</strong>
 					<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') != null ? old('observaciones') : $data->observaciones }}">
 				</div>
 			@else
-				<div class="col-xs-12 col-sm-4 col-md-4">
+				<div class="col-xs-12 col-sm-6 col-md-3">
 					<strong> Observación Orden de Compra:</strong>
 					<p> {{ @$data->observaciones }} </p>
 				</div>
-				<div class="col-xs-12 col-sm-5 col-md-4">
+				<div class="col-xs-12 col-sm-6 col-md-2">
 					<strong> * Observación / Comentario:</strong>
 					<input type="text" name="observaciones" class="form-control" value="{{ old('observaciones') }}">
 				</div>
@@ -545,6 +564,11 @@
 	    	});
 
 	    	$('.proveedor').select2({
+				tags: false,
+				selectOnClose: true,
+	    	});
+
+			$('.proyectos').select2({
 				tags: false,
 				selectOnClose: true,
 	    	});

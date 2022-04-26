@@ -25,6 +25,7 @@
                     <th class="table-success"> Latitud  </th>
                     <th class="table-success"> Longitud </th>
                     <th class="table-success"> Bodega Asociada </th>
+                    <th class="table-success"> Ordenes Asociadas</th>
                     <th class="table-success"> Opciones </th>
                 </tr>
             </thead>
@@ -149,9 +150,10 @@
 
             columns: [
                         { data: 'nombre', name: 'nombre', width: '30% !important' },
-                        { data: 'latitud', name: 'latitud', width: '10% !important'},
-                        { data: 'longitud', name: 'longitud', width: '10% !important'},
-                        { data: 'bodega', name: 'bodega', width: '30% !important'},
+                        { data: 'latitud', name: 'latitud', width: '7% !important'},
+                        { data: 'longitud', name: 'longitud', width: '7% !important'},
+                        { data: 'bodega', name: 'bodega', width: '20% !important'},
+                        { data: 'ordenes', name: 'ordenes', width: '16% !important'},
                         { data: 'opciones', name: 'opciones', width: '20% !important'},
                         ],
             language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},

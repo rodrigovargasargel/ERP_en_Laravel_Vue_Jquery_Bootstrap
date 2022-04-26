@@ -12,6 +12,7 @@ use App\Models\OcComentario;
 use App\Models\OcCondicion;
 use App\Models\OcDetalle;
 use App\Models\OrdenesCompra;
+use App\Models\Proyecto;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -90,6 +91,9 @@ class OrdenesCompraController extends Controller
             })
             ->editColumn('usuarios_crea', function ($row) {
                 return @$row->usuario_creador->nombre;
+            })
+            ->editColumn('proyectos_id', function ($row) {
+                return @$row->proyectos->nombre;
             })
             ->editColumn('pagada', function ($row) {
                 $sel1 = ""; $sel2 = ""; $sel3 = "";
@@ -365,7 +369,8 @@ class OrdenesCompraController extends Controller
         $solicitudes = [];
         for ($i = 0; $i < 15 ; $i++) {
             ///****  GRABO LOS PRODUCTOS
-            if ((( !is_null($request->producto[$i]) && (trim($request->producto[$i] ) != ""))) &&
+            if ((( !is_null($request->producto[$i]) && (trim($request->producto[$i] ) != ""))
+                || ( isset($request->equipo[$i]) && (trim($request->equipo[$i] ) != ""))) &&
                   !is_null($request->cantidad[$i]) && (trim($request->cantidad[$i] ) != "") &&
                   !is_null($request->precio_unit[$i]) && (trim($request->precio_unit[$i] ) != "") &&
                   !is_null($request->total[$i]) && (trim($request->total[$i] ) != "") &&
@@ -659,7 +664,8 @@ class OrdenesCompraController extends Controller
         $condiciones = OcCondicion::query()->orderBy('nombre','asc')->get();
         $detalle = OcDetalle::where('ordenes_compras_id', $data->id)->get();
         $bodegas = mantenedor_bodega::select('id', 'nombre')->orderBy('nombre')->get();
-        return view('ordenes_compra.edit', compact('data','detalle','equipos','condiciones','proveedores','bodegas'));
+        $proyectos = Proyecto::select('id', 'nombre')->get();
+        return view('ordenes_compra.edit', compact('data','detalle','equipos','proyectos','condiciones','proveedores','bodegas'));
     }
 
     /**
@@ -714,6 +720,10 @@ class OrdenesCompraController extends Controller
         if ( isset($request->bodega) && ($oc->mantenedor_bodegas_id != $request->bodega )) {
             $oc->mantenedor_bodegas_id = $request->bodega; $token = true;
             $modificaciones .= " modificada a bodega ".$request->bodega;
+        }
+        if ( isset($request->proyecto) && ($oc->proyectos_id != $request->proyecto )) {
+            $oc->proyectos_id = $request->proyecto; $token = true;
+            $modificaciones .= " modificación de proyecto ".$request->proyecto;
         }
 
         if ( isset($request->estado_oc) && ( $oc->estado_oc != $request->estado_oc )) {

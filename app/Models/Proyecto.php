@@ -18,7 +18,9 @@ class Proyecto extends Model
         return $this->belongsTo(\App\mantenedor_bodega::class, 'mantenedor_bodegas_id');
     }
 
-    
+    public function ordenes_compras(){
+        return $this->hasMany(OrdenesCompra::class, 'proyectos_id');
+    }
 
 
 }

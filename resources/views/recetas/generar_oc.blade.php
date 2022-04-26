@@ -5,13 +5,25 @@
 <!-- 23c6c8 -->
 <div class="container-fluid">
 	<div class="row">
-        <div class="col-xs-9 col-sm-10 col-md-11">
+        <div class="col-xs-7 col-sm-8 col-md-9">
             <h2 class="text-center">Generar Órdenes de Compra desde una Receta</h2> 
         </div>
-        <div class="col-xs-3 col-sm-2 col-md-1">
+
+        <div class="col-xs-3 col-sm-3 col-md-2">
+            <div class="form-group" id="genera_oc">
+                <p class="control-label" for="button">&nbsp;</p>
+                <button class="btn btn-primary pull-right" type="button" onclick="generar_ocs()"><i class="fa fa-plus"></i> Generar Ordenes de Compra</button>
+            </div>
+        </div>
+
+        <div class="col-xs-2 col-sm-1 col-md-1">
+            <p class="control-label" for="button">&nbsp;</p>
             <a class="btn btn-primary" href="{{ route('recetas.index') }}"> Volver</a>
         </div>
-        <hr>
+    </div>
+    <hr>
+
+    <div>
         <div class="alert alert-info" role="alert">
             Paso 1: Seleccione Proveedor y haga click en el check ( <input class="form-check-input" type="checkbox"> ) ... Paso 2: Haga clic en los checks de los equipos que comprará a ese proveedor ... los equipos se asocian al proveedor que esté checkeado ... finalmente hacer click en el botón de generar Orden de Compra
         </div>
@@ -30,19 +42,18 @@
                     </div>
                 @endforeach
             </div>
-            <div class="row">
-                <div class="col-md-3">
-                </div>
-                <div class="col-md-3">
-                    <div class="form-group" id="genera_oc">
-                        <p class="control-label" for="button">&nbsp;</p>
-                        <button class="btn btn-primary pull-right" type="button" onclick="generar_ocs()"><i class="fa fa-plus"></i> Generar Ordenes de Compra</button>
-                    </div>
-                </div>
-            </div>
 
 		</div>
 		<div class="col-lg-6">
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                <select name="proyectos" id="opt_proyectos" class="form-control proyectos">
+                    <option value=""> --- Seleccione Proyecto (Opcional) --- </option>
+                    @foreach($proyectos as $fila )
+                        <option value="{{$fila->id}}"> {{@$fila->nombre}} </option>
+                    @endforeach
+                </select>
+            </div>
+
             <h3 class="text-center titulos">Proveedores a Asignar</h3>
             <div id="lista-proveedores">
                 @for ($i = 1; $i < 5; $i++)
@@ -73,7 +84,7 @@
                         <hr>
                     </div>
                 @endfor
-                </div>
+            </div>
 		</div>
 	</div>
 </div>
@@ -168,6 +179,7 @@
         data = {
             _token: "{{ csrf_token() }}",
             listado:listado,
+            proyecto:$('#opt_proyectos').val();,
         }
         $.ajax({
             url: url,
