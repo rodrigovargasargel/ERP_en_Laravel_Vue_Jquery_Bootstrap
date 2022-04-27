@@ -10,7 +10,13 @@ class producto extends Model
     protected $table = 'productos';
    // protected $fillable='nombre';
    // public $timestamps = false;
+   protected $appends = ['full_name'];
+
     use SoftDeletes;
+    
+    public function getFullNameAttribute($value){
+        return $this->descripcion. " " . @$this->marca->nombre . " " . @$this->modelo->nombre;
+    }
 
     public function marca(){
         return $this->belongsTo(mantenedor_marca::class, 'mantenedor_marca_id');

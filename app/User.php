@@ -64,6 +64,10 @@ class User extends Authenticatable
         return $this->hasMany(Comentario::class, 'usuarios_id', 'id');
     }
 
+    public function recetas()
+    {
+        return $this->hasMany(Receta::class, 'usuarios_id', 'id');
+    }
 
 
     public function asignado_servicio(){

@@ -10,7 +10,9 @@ class OcDetalle extends Model
 	use SoftDeletes;
     protected $table = 'oc_detalle';
 
-    protected $fillable = ['ordenes_compras_id', 'oc_solicitud_detalle_id','productos_id', 'cantidad', 'producto_nombre', 'descripcion_adicional','precio_unit', 'descuento_porc', 'descuento_valor', 'total'];
+    protected $fillable = ['ordenes_compras_id', 'oc_solicitud_detalle_id','productos_id', 
+            'cantidad', 'producto_nombre', 'descripcion_adicional','precio_unit', 
+            'descuento_porc', 'descuento_valor', 'total','receta_equipos_id'];
 
     public function productos() {
         return $this->belongsTo(\App\producto::class, 'productos_id', 'id');
@@ -18,6 +20,10 @@ class OcDetalle extends Model
 
     public function ordenes_compras() {
         return $this->belongsTo(OrdenesCompra::class, 'ordenes_compras_id', 'id');
+    }
+
+    public function receta_equipos() {
+        return $this->belongsTo(RecetaEquipo::class, 'receta_equipos_id', 'id');
     }
 
     public function oc_solicitud_detalle() {

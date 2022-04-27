@@ -54,6 +54,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/oc/grabar/{id}', 'OrdenesCompraController@grabar_fila')->name('oc.grabar_fila');
         Route::post('/oc/grabar_descuento/{id}', 'OrdenesCompraController@grabar_descuento')->name('oc.grabar_descuento');
         Route::post('/oc/eliminar_fila', 'OrdenesCompraController@destroy_detail')->name('oc.eliminar_fila');
+        Route::get('/ocs_datatable/{estado?}', 'OrdenesCompraController@datatable')->name('oc.datatable');
 
         Route::get('servicios/create/{factibilidad?}','ServicioController@create')->name('servicios.createf');
 
@@ -78,6 +79,8 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/ots_ver_factura/{id}', 'TicketOtController@ver_factura');
 
         Route::post('/ots/subir_foto', 'TicketOtController@subir_fotos')->name('ots.subir_foto');
+        Route::post('/ots/elimina_equipo', 'TicketOtController@elimina_equipo')->name('ots.elimina_equipo');
+        Route::post('/ots/elimina_trabajo', 'TicketOtController@elimina_trabajo')->name('ots.elimina_trabajo');
         Route::get('/otequipo/check_equipos/{id}/{statuss}', 'TicketOtController@check_equipos')->name('otequipo.check_equipos');
 
         /**============================ RUTAS FERMIN ============================== */
@@ -127,6 +130,25 @@ Route::group(['middleware' => ['auth']], function () {
         /**============================ TICKETS CALENDARIO =================================== */
 
 
+        /**============================ PROYECTOS - RECETAS =================================== */
+        Route::resource('proyectos','ProyectoController');
+        Route::get('/proyectos_datatable', 'ProyectoController@datatable')->name('proyectos.datatable');
+
+        Route::resource('recetas','RecetaController');
+        Route::get('/recetas_datatable', 'RecetaController@datatable')->name('recetas.datatable');
+
+        Route::get('/receta/generar_oc/{id}', 'RecetaController@generar_oc');
+        Route::post('/receta/grabar_oc_receta', 'RecetaController@grabar_oc_receta');
+        
+        Route::post('/receta_equipos', 'RecetaController@store_equipo');
+        Route::put('/receta_equipos/{id}', 'RecetaController@update_equipo');
+        Route::delete('/receta_equipos/{id}', 'RecetaController@destroy_equipo');
+        Route::get('/receta/ocs/{id}', 'RecetaController@receta_ocs');
+        Route::get('/receta/equipos/{id}', 'RecetaController@receta_equipos');
+
+        /**============================ PROYECTOS - RECETAS =================================== */
+
+
         /**============================ RUTAS FERMIN ============================== */
 
          Route::get('/UpdateMasiva', 'UpdateMasivaController@update_detalles')->name('UpdateMasiva');
@@ -152,9 +174,11 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/contactos/select/{cliente}', 'ContactoController@selectContactos');
         Route::get('/tipo_factura/select/{tipo}', 'ServicioController@selectTipoCobro');
 
+        Route::get('/servicios_datatable/{rut?}', 'ServicioController@datatable')->name('servicios.datatable');
         Route::get('/servicios/tipo_servicio/{tipo}/{prods?}', 'ServicioController@tipoServicio');
         Route::post('/servicios/filtro', 'ServicioController@lista_filtro');
         Route::post('/servicios/ppoe', 'ServicioController@usuarioPppoe');
+        Route::get('/servicios/tickets/{servicio}', 'ServicioController@tickets');
         Route::get('/logs/eventos', 'LogEventoController@show');
        // Route::get('/servicios/lista_informe', 'ServicioController@lista_informe')->name('/servicios/lista_informe');
         Route::get('/informes/lista_servicios', 'ServicioController@lista_informe')->name('/informes/lista_servicios');

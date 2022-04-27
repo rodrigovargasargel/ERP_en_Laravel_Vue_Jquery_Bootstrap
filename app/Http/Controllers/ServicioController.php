@@ -55,35 +55,82 @@ class ServicioController extends Controller
 
 	public function index(){
         
-              $clientes = Cliente::orderBy('nombre')->get();
-           
-             $servicios = Servicio::with('clientes')->OrderByDesc('Id')->limit(25)->get();
-       
+        $clientes = Cliente::orderBy('nombre')->get();           
+        //$servicios = Servicio::with('clientes')->OrderByDesc('Id')->limit(25)->get();       
        
         $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->get();
         $estaciones = mantenedor_site::select('id', 'nombre')->get();
         $estados_activar = EstadoServicio::where('usar_en_pendiente', 1)->orderBy('nombre')->get();
         $estados = EstadoServicio::orderBy('nombre')->get();
         
-            $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();
-            
+        $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();            
         
         $usuarios = collect([]);
         $productos=producto::query()->with('marca')->with('modelo')->get();
-        if (isset($emilios->correo_usuarios)){
-            
-           
-                 $usuarios = User::select('email')->whereIn('id', ($emilios->correo_usuarios->pluck('usuarios_id')->toArray()))->get();
-                
-         }   
-           
+        if (isset($emilios->correo_usuarios)){           
+            $usuarios = User::select('email')->whereIn('id', ($emilios->correo_usuarios->pluck('usuarios_id')->toArray()))->get();
+        }   
 
-      
         $pendientes = Servicio::where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
-            
-        
-        return view('servicios.index', ['clientes'=>$clientes, 'servicios'=>$servicios, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados, 'estados_activar'=>$estados_activar, 'usuarios'=>$usuarios,'pendientes'=>$pendientes, 'productos'=>$productos]);
+
+        return view('servicios.index', ['clientes'=>$clientes, 'tecnicos'=>$tecnicos, 'estaciones'=>$estaciones, 'estados'=>$estados, 'estados_activar'=>$estados_activar, 'usuarios'=>$usuarios,'pendientes'=>$pendientes, 'productos'=>$productos]);
+        // 'servicios'=>$servicios,
     }
+
+    public function datatable($rut = 0)
+    {
+        if (($rut != 0) && ($rut != null)) {
+            $data = Servicio::with('clientes')->where('Rut', $rut)->OrderByDesc('Id')->get();
+        } else {
+            $data = Servicio::with('clientes')->OrderByDesc('Id')->get();
+        }
+
+        return DataTables::of($data)
+            ->editColumn('IdServicio', function ($row) {
+                return @$row->tipo_servicios->servicio;
+            })
+            ->addColumn('cliente', function ($row) {
+                return @$row->clientes->nombre;
+            })
+            ->editColumn('Conexion', function ($row) {
+                return  $row->Conexion.' '.$row->Descripcion.' '.$row->Comentario.' '.$row->Referencia;
+            })
+            ->editColumn('EstatusServicio', function ($row) {
+                return '<span class="estado-servicio" cod="'.$row->Codigo.'" status="'.$row->EstatusServicio.'" finid="'.$row->FechaInicioDesactivacion.'" ffind="'.$row->FechaFinalDesactivacion.'" attr="'.$row->Id.'">
+                    '.@$row->estado_servicios->nombre.'</span>';
+            })
+            ->addColumn('tickets', function ($row) {
+                return '<a href="#" class="link_tickets" id="'.$row->Id.'" onclick="cargarTickets('.$row->Id.')">
+                <i class="text-success fa fa-ticket">'.$row->tickets->count().'</i></a>';
+            })
+            ->addColumn('opciones', function ($row)  {
+                $to_return = '';
+                if ( $row->EstatusServicio == 8 ){
+                    $to_return .= '<a class="btn-primary fa fa-user-plus fa-lg asignar-tecnico" title="Asignar a un Técnico"
+                                    cli="'.@$row->clientes->nombre.'" cod="'.$row->Codigo.'" tec="'.$row->IdUsuarioAsignado.'" serv="'.$row->Id.'"
+                                    ></a><span><bold> | </bold></span>';
+                }
+                
+                if (( $row->EstatusServicio == 8 ) && ( $row->IdUsuarioAsignado != NULL )){
+                    $to_return .= ' <a class="btn-success fa fa-check fa-lg activar" title="Activar" id-serv="'.$row->IdServicio.'" tipo="'.$row->tipo_servicios->servicio.'"
+                                    cli="'.@$row->clientes->nombre.'" cod="'.$row->Codigo.'" serv="'.$row->Id.'" ip="'.$row->InstaladoPor.'"
+                                    fi="'.is_null($row->FechaInstalacion) ? "" : @\DateTime::createFromFormat("Y-m-d", $row->FechaInstalacion)->format("d-m-Y").'" 
+                                    ppt="'.$row->UsuarioPppoeTeorico.'" upp="'.$row->UsuarioPppoe.'" st="'.$row->SenalTeorica.'" sf="'.$row->SenalFinal.'"
+                                    pe="'.$row->PosibleEstacion.'" ef="'.$row->EstacionFinal.'" est="'.$row->EstatusServicio.'" com="'.$row->Comentario.'" 
+                                    asig="'.$row->IdUsuarioAsignado.'" lin="'.@$row->trafico_generado->LineaTelefonica.'" pto="'.@$row->puerto_publico->PuertoTCPUDP.'" 
+                                    ipf="'.@$row->ip_fija->DireccionIPFija.'" link="'.@$row->UrlGraficos.'" ></a> <span><bold> | </bold></span>';
+                }
+                                                          
+
+                $to_return .= '<a class="fa fa-pencil-square-o fa-lg" href="'.route('servicios.edit',$row->Id).'" aria-hidden="true" title="Editar Servicio"></a>
+                                <span><bold> | </bold></span> <a class="fa fa-eye fa-lg ver-servicio" title="Ver detalle" cli="'.@$row->clientes->nombre.'" 
+                                cod="'.$row->Codigo.'" serv="'.$row->Id.'" id-serv="'.$row->IdServicio.'"></a>';
+                return $to_return;
+
+            })
+            ->rawColumns(['opciones', 'EstatusServicio', 'tickets'])->make(true);
+    }
+
 
     public function lista_filtro(Request $request){
         $clientes = Cliente::orderBy('nombre')->get();
@@ -788,6 +835,12 @@ class ServicioController extends Controller
             return "false";
         }
     }
+
+    public function tickets($servicio){
+        $tickets = Ticket::query()->with('usuario')->with('ticket_origen')->with('ticket_area')->with('ticket_estado')->where('servicios_id','=',$servicio)->get();
+        return \Response::json(["tickets"=>$tickets]);
+
+}
 
 
 }

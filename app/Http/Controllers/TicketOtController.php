@@ -728,6 +728,16 @@ class TicketOtController extends Controller
         //
     }
 
+    public function elimina_trabajo(Request $request){
+        $status = TicketOtDetalle::destroy($request->id);
+        return response()->json(["success" => $status]);
+    }
+
+    public function elimina_equipo(Request $request){
+        $status = TicketOtEquipo::destroy($request->id);
+        return response()->json(["success" => $status]);
+    }
+
     public function trabajos($id)
     {
         $trabajos = TicketOtDetalle::select('nombre', 'estado')->where('ticket_ot_id', $id)->orderBy('nombre')->get();

@@ -63,6 +63,7 @@
     @include('servicios.modales.asignarTecnico')
     @include('servicios.modales.modal_EditarTarea')
     @include('servicios.modales.modalStatusServicio')
+    @include('servicios.modales.tickets')
     @include('servicios.show')
    
    
@@ -88,10 +89,10 @@
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
                         <h5><i class=" fa fa-list"></i>  Lista de Servicios</h5>
-                        <form name="filtro" method="post" action="{{ url('/servicios/filtro') }}">
+                        <form name="filtro">
                             <div class="col-md-6 pull-right ">
                                 {{csrf_field()}}
-                                <select class="selectpicker form-control " style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="this.form.submit()">
+                                <select class="selectpicker form-control " style="border-color: green;" name="cliente" id="cliente" data-live-search="true">
                                     <option value="">- Desde aquí puede digitar y seleccionar un cliente -</option>
                                     @foreach($clientes as $cliente)
                                         <option value="{{$cliente->rut}}" rut="{{$cliente->rut}}">{{$cliente->nombre}}  {{$cliente->rut}}-{{$cliente->dv}}</option>
@@ -103,85 +104,24 @@
                     </div>
                     <div class="ibox-content">
                         <div class="table-responsive">
-                            <table class="table table-striped table-bordered table-hover dataTables-example" >
+                            <table class="table table-striped table-bordered table-hover tablaServicios" >
                                 <thead>
                                 <tr>
-                                    <th style="width:4% !important">Id</th>
-                                    <th style="width:15% !important">Tipo Servicio</th>
-                                    <th style="width:20% !important">Cliente</th>
+                                    <th style="width:5% !important">Id</th>
+                                    <th style="width:10% !important">Tipo Servicio</th>
+                                    <th style="width:15% !important">Cliente</th>
                                     <th style="width:6% !important">Código</th>
                                     <th style="width:7% !important">Direccion</th>
-                                    <th style="width:15% !important">Conexión Descripción Referencia</th>
+                                    <th style="width:22% !important">Conexión Descripción Referencia</th>
                                     <th style="width:8% !important">Fecha Instalación</th>
                                     <th style="width:5% !important">Valor UF</th>
-                                    <th style="width:8% !important">Plan</th>
-                                    <th>Tickets</th>
+                                    <th style="width:7% !important">Plan</th>
+                                    <th style="width:5% !important">Tickets</th>
                                     <th style="width:5% !important">Estado</th>
                                     <th style="width:5% !important">Accion(s)</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($servicios as $index=>$row)
-                                    <tr>
-                                        <td>
-                                            {{ $row->Id }}
-                                        </td>
-                                        <td>
-                                            {{ @$row->tipo_servicios->servicio }}
-                                        </td>
-                                        <td>
-                                            {{ @$row->clientes->nombre }}
-                                        </td>
-                                        <td>
-                                            {{ $row->Codigo }}
-                                        </td>
-                                        <td>
-                                            {{ $row->Direccion }}
-                                        </td>
-                                        <td>
-                                            {{ $row->Conexion }}  {{ $row->Descripcion }} {{ $row->Comentario }} {{ $row->Referencia }}
-                                        </td>
-                                        <td>
-                                            {{ $row->FechaInstalacion }}
-                                        </td>
-                                        <td>
-                                            {{ $row->Valor }}
-                                        </td>
-                                        <td>{{$row->plan_nombre}}</td>
-                                        <td><a href="#" class="link_tickets" id="{{$index}}">
-                                            <i class="text-success  fa fa-ticket"> {{$row->tickets->count()}}</i></a>
-                                        </td>
-                                        <td class="estado-servicio" cod="{{ $row->Codigo }}" status="{{ $row->EstatusServicio }}" finid="{{ $row->FechaInicioDesactivacion }}" ffind="{{ $row->FechaFinalDesactivacion }}" attr="{{ $row->Id }}">
-                                            {{ @$row->estado_servicios->nombre }}
-                                        </td>
-
-                                        <td>
-                                          @if ( $row->EstatusServicio == 8 )    
-                                            <a class="btn-primary fa fa-user-plus fa-lg asignar-tecnico" title="Asignar a un Técnico"
-                                                cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" tec="{{$row->IdUsuarioAsignado}}" serv="{{$row->Id}}"
-                                                ></a>
-                                            <span><bold> | </bold></span>
-                                          @endif
-                                            
-                                          @if (( $row->EstatusServicio == 8 ) && ( $row->IdUsuarioAsignado != NULL ))
-                                            <a class="btn-success fa fa-check fa-lg activar" title="Activar" id-serv="{{$row->IdServicio}}" tipo="{{$row->tipo_servicios->servicio}}"
-                                                cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" ip="{{$row->InstaladoPor}}"
-                                                fi="{{is_null($row->FechaInstalacion) ? '' : @\DateTime::createFromFormat('Y-m-d', $row->FechaInstalacion)->format('d-m-Y')}}" 
-                                                ppt="{{$row->UsuarioPppoeTeorico}}" upp="{{$row->UsuarioPppoe}}" st="{{$row->SenalTeorica}}" sf="{{$row->SenalFinal}}"
-                                                pe="{{$row->PosibleEstacion}}" ef="{{$row->EstacionFinal}}" est="{{$row->EstatusServicio}}" com="{{$row->Comentario}}" asig="{{$row->IdUsuarioAsignado}}" lin="{{@$row->trafico_generado->LineaTelefonica}}" pto="{{@$row->puerto_publico->PuertoTCPUDP}}" ipf="{{@$row->ip_fija->DireccionIPFija}}" link="{{@$row->UrlGraficos}}" 
-
-                                                ></a>
-                                            <span><bold> | </bold></span>                                            
-
-                                          @endif
-                                            <a class="fa fa-pencil-square-o fa-lg" href="{{route('servicios.edit',$row->Id)}}" aria-hidden="true" title="Editar Servicio"></a>
-                                            <span><bold> | </bold></span>
-
-                                            <a class="fa fa-eye fa-lg ver-servicio" title="Ver detalle" cli="{{$row->clientes->nombre}}" cod="{{$row->Codigo}}" serv="{{$row->Id}}" id-serv="{{$row->IdServicio}}"></a>
-
-                                        </td>
-                                    </tr>
-                                @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -199,6 +139,7 @@
         document.getElementById("btnPrint").onclick = function () {
             printElement(document.getElementById("printThis"));
         }
+        let url = "{{ url('servicios_datatable') }}/";
 
         function printElement(elem) {
             var domClone = elem.cloneNode(true);
@@ -218,29 +159,48 @@
 
 
         $(document).ready(function(){
-            $('.dataTables-example').DataTable({
+            tabla = $('.tablaServicios').DataTable({
                 pageLength: 25,
                 responsive: true,
-                order: [[ 0, "desc" ]],
+                serverSide: true,
+                processing: true,
+                order: [[0, "desc"]],
+                ajax:  url+$('#cliente').val(),
                 dom: '<"html5buttons"B>lTfgitp',
-                autoWidth: false,
+                search: { caseInsensitive: true },
                 buttons: [
-
-                    {extend: 'excel', title: 'Servicios'},
-                    {extend: 'pdf', title: 'Servicios'},
+                    {extend: 'excel', title: 'Servicios Teledata'},
+                    {extend: 'pdf', title: 'Servicios Teledata'},
                     {extend: 'print',
                         customize: function (win){
                             $(win.document.body).addClass('white-bg');
                             $(win.document.body).css('font-size', '10px');
-
                             $(win.document.body).find('table')
                                 .addClass('compact')
                                 .css('font-size', 'inherit');
                         }
                     }
                 ],
-                "search": { "caseInsensitive": true },
-                "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+
+                columns: [
+                            { data: 'Id', name: 'Id', width: '5% !important' },
+                            { data: 'IdServicio', name: 'IdServicio', width: '10% !important'},
+                            { data: 'cliente', name: 'cliente', width: '15% !important'},
+                            { data: 'Codigo', name: 'Codigo', width: '6% !important'},
+                            { data: 'Direccion', name: 'Direccion', width: '7% !important'},
+                            { data: 'Conexion', name: 'Conexion', width: '22% !important'},
+                            { data: 'FechaInstalacion', name: 'FechaInstalacion', width: '8% !important'},
+                            { data: 'Valor', name: 'Valor', width: '5% !important'},
+                            { data: 'plan_nombre', name: 'plan_nombre', width: '7% !important'},
+                            { data: 'tickets', name: 'tickets', width: '5% !important'},
+                            { data: 'EstatusServicio', name: 'EstatusServicio', width: '5% !important'},
+                            { data: 'opciones', name: 'opciones', width: '5% !important'},
+                            ],
+                language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+            });
+
+            $('#cliente').change(function(){
+                tabla.ajax.url(url+$('#cliente').val()).load();
             });
         });
         
@@ -276,7 +236,7 @@
                         bootbox.alert('Tecnico ( '+ data.cliente +' ) asignado correctamente . E-mail enviado a ' + data.email);
                         setTimeout('location.reload()', 5000);
                     } else {
-                        bootbox.alert('Ha ocurrido un error :-(  No se asignó el Técnico');
+                        bootbox.alert('Ha ocurrido un error...  No se asignó el Técnico');
                     }
                 },
                 error:function (jqXHR, exception) {
@@ -285,7 +245,7 @@
                     Object.keys(obj).forEach(function(key) {
                       errores += obj[key];
                     })
-                    bootbox.alert('Ha ocurrido un error :-( '+ errores );
+                    bootbox.alert('Ha ocurrido un error ... '+ errores );
                 }
             });
         });
@@ -353,7 +313,7 @@
                         bootbox.alert('Servicio ( '+ data.codigo +' ) actualizado correctamente . E-mail enviado a ' + data.email);
                         setTimeout('location.reload()', 5000);
                     } else {
-                        bootbox.alert('Ha ocurrido un error :-( '+ data.errors );
+                        bootbox.alert('Ha ocurrido un error ... '+ data.errors );
                     }
                 },
                 error:function (jqXHR, exception) {
@@ -366,7 +326,7 @@
                     }
                     document.getElementById("guardarTarea").disabled=false;
                     $('#modalTarea').modal('hide');
-                    bootbox.alert('Ha ocurrido un error, tal vez faltaron datos :-( '+ errores );
+                    bootbox.alert('Ha ocurrido un error, tal vez faltaron datos ... '+ errores );
                 }
             });
         });
@@ -494,7 +454,7 @@
                         bootbox.alert('Estado cambiado correctamente . E-mail enviado a ' + data.email);
                         setTimeout('location.reload()', 3000);
                     } else {
-                        bootbox.alert('Ha ocurrido un error :-(  No se cambió estado');
+                        bootbox.alert('Ha ocurrido un error ... No se cambió estado');
                     }
                     document.getElementById("updateEstatus").disabled = false;
                 },
@@ -504,21 +464,62 @@
                     Object.keys(obj).forEach(function(key) {
                       errores += obj[key];
                     })
-                    bootbox.alert('Ha ocurrido un error :-( '+ errores );
+                    bootbox.alert('Ha ocurrido un error ... '+ errores );
                     document.getElementById("updateEstatus").disabled = false;
                 }
             });
         });
 
-        $(document).on('click', '.link_tickets', function() {
-          
-           var index=this.id;
-            // MAGIA: atrapo collection desde blade que viene del bakend
-            var tempArray = <?php echo json_encode($servicios); ?>;
 
-            console.log(tempArray[index].tickets);
-        });
+        function cargarTickets(servicio){
+            $.ajax({
+                type:'GET',
+                dataType:'json',
+                url:`{{ url('/') }}/servicios/tickets/${servicio}`,
 
+                success:function(data){
+
+                    let tickets = data.tickets;
+                    let tabla_tickets = `
+                    <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                                <th>
+                                    ID
+                                </th>
+                                <th>
+                                    Fecha
+                                </th>
+                                <th>
+                                    Solicitante
+                                </th>
+                                <th>
+                                    Responsable
+                                </th>
+                                <th>
+                                    Area
+                                </th>
+                                <th>
+                                    Estado
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+                        tickets.forEach(ticket => {
+                            tabla_tickets += '<tr><td>'+ticket.id+'</td><td>'+ticket.fecha_visita+'</td><td>'+ticket.nombre_solicitante+'</td><td>'+
+                            ticket.usuario.nombre+'</td><td>'+ticket.ticket_area.nombre+'</td><td>'+ticket.ticket_estado.nombre+'</td></tr>'
+                        });
+                        tabla_tickets += `</tbody></table></div>`;
+
+                    $('#tabla_tickets').html(tabla_tickets);
+
+                     $('#modal_tickets').modal('show');
+
+
+                }
+
+            });
+        };
 
     </script>
 

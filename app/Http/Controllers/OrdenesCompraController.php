@@ -12,6 +12,7 @@ use App\Models\OcComentario;
 use App\Models\OcCondicion;
 use App\Models\OcDetalle;
 use App\Models\OrdenesCompra;
+use App\Models\Proyecto;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -59,6 +60,96 @@ class OrdenesCompraController extends Controller
 
         return view('ordenes_compra.index',['data'=>$data, 'proveedores'=>$proveedores, 'condiciones'=>$condiciones, 'bodegas'=>$bodegas]);
     }
+
+    
+    public function datatable($estado='')
+    {
+        if ((@Auth::user()->nivel_oc == 2) || (@Auth::user()->nivel_oc == 1)){
+            $user = @Auth::user()->id;
+            $ids = OrdenesCompra::select('id')->pluck('id')->toArray();
+
+            $data = OrdenesCompra::with(['oc_detalle'])
+                        ->whereIn('id', $ids)
+                        ->orderByDesc('fecha_oc');
+        } else {
+            $data = OrdenesCompra::with(['oc_detalle'])->orderByDesc('fecha_oc');
+        }
+        if ($estado != '') {
+            $data->where('estado_oc', $estado);
+        }
+        $data->get();
+
+        return DataTables::of($data)
+            ->editColumn('id', function ($row) {
+                if ($row->estado_oc  >= OrdenesCompra::STATUS_APROBADA2){
+                    return $row->id.' <a class="fa fa-file-pdf-o" href="'.route('ocs.show', $row->id).'" target=”_blank” title="VER"></a>';
+                }
+                return $row->id;
+            })
+            ->editColumn('fecha_oc', function ($row) {
+                return date('d-m-Y H:i', strtotime(@$row->fecha_oc));
+            })
+            ->editColumn('usuarios_crea', function ($row) {
+                return @$row->usuario_creador->nombre;
+            })
+            ->editColumn('proyectos_id', function ($row) {
+                return @$row->proyectos->nombre;
+            })
+            ->editColumn('pagada', function ($row) {
+                $sel1 = ""; $sel2 = ""; $sel3 = "";
+                if(($row->pagada != null) && ($row->pagada == "SI")){
+                    $pagado="SI";
+                    $sel1="selected";
+                } elseif(($row->pagada != null) && ($row->pagada == "PARCIAL")){
+                    $pagado="PARCIAL";
+                    $sel3="selected";
+                }else{
+                    $pagado= "NO";
+                    $sel2="selected";
+                }
+
+                if ((@Auth::user()->id == $row->usuarios_crea ) ){
+                    return '<td>
+                                <select name="sel_pagado'.$row->id.'" id="sel_pagado'.$row->id.'" onchange="cambia_pagado('.$row->id.')">
+                                    <option value="NO" '.$sel2.' >NO</option>
+                                    <option value="SI" '.$sel1.' >SI</option>
+                                    <option value="PARCIAL" '.$sel3.' >PARCIAL</option>
+                                </select>
+                                <div id="div'.$row->id.'"></div>
+                            </td>';
+                }else{
+                    return '<td>'.$pagado.'</td>';
+                }
+            })
+            ->editColumn('oc_condiciones_id', function ($row) {
+                return @$row->condiciones->nombre;
+            })
+            ->editColumn('estado_oc', function ($row) {
+                return '<span class="'. @$row->badgesName() .'">'.  @$row->statusName() .' </span>';
+            })
+            ->addColumn('area', function ($row) {
+                return @$row->usuario_creador->area->nombre;
+            })
+            ->addColumn('proveedor', function ($row) {
+                return @$row->proveedores->nombre;
+            })
+            ->addColumn('detalles', function ($row) {
+                return @$row->oc_detalle->count().' <i class="productos fa fa-eye" attr="'. $row->id .'"></i> ';
+            })
+            ->addColumn('opciones', function ($row)  {
+                $to_return = @$row->getCantComments($row->id).'<a class="btn-sm fa fa-comments" attr="'.$row->id.'" crea="'.@$row->usuario_creador->nombre.'" fecha="'.@$row->fecha_solicitud.'" est="'.$row->statusName().'" title="COMENTARIOS"></a>';
+                if ($row->estado_oc  <= OrdenesCompra::STATUS_APROBADA2)
+                    $to_return .= '<a class="btn-sm fa fa-edit" href="'.route('ocs.edit', $row->id).'" title="EDITAR"></a>';
+
+                if (($row->estado_oc  == OrdenesCompra::STATUS_APROBADA2) && ((@Auth::user()->id == $row->usuarios_crea ) || (@Auth::user()->nivel_oc > 3) || (@Auth::user()->nivel_oc > 4)))
+                $to_return .= '<a class="btn-sm enviar fa fa-send" attr="'.$row->id.'" crea="'.@$row->usuario_creador->nombre.'" fecha="'.@$row->fecha_solicitud.'" est="'.$row->statusName().'" prov="'.@$row->proveedores->nombre.'" email="'.@$row->proveedores->correo.'"  title="ENVIAR POR EMAIL"></a>';
+
+                return $to_return;
+            })
+            ->rawColumns(['opciones','detalles','estado_oc','id','pagada'])->make(true);
+    }
+
+
 
     public function lista_filtro(Request $request)
     {
@@ -278,7 +369,8 @@ class OrdenesCompraController extends Controller
         $solicitudes = [];
         for ($i = 0; $i < 15 ; $i++) {
             ///****  GRABO LOS PRODUCTOS
-            if ((( !is_null($request->producto[$i]) && (trim($request->producto[$i] ) != ""))) &&
+            if ((( !is_null($request->producto[$i]) && (trim($request->producto[$i] ) != ""))
+                || ( isset($request->equipo[$i]) && (trim($request->equipo[$i] ) != ""))) &&
                   !is_null($request->cantidad[$i]) && (trim($request->cantidad[$i] ) != "") &&
                   !is_null($request->precio_unit[$i]) && (trim($request->precio_unit[$i] ) != "") &&
                   !is_null($request->total[$i]) && (trim($request->total[$i] ) != "") &&
@@ -572,7 +664,8 @@ class OrdenesCompraController extends Controller
         $condiciones = OcCondicion::query()->orderBy('nombre','asc')->get();
         $detalle = OcDetalle::where('ordenes_compras_id', $data->id)->get();
         $bodegas = mantenedor_bodega::select('id', 'nombre')->orderBy('nombre')->get();
-        return view('ordenes_compra.edit', compact('data','detalle','equipos','condiciones','proveedores','bodegas'));
+        $proyectos = Proyecto::select('id', 'nombre')->get();
+        return view('ordenes_compra.edit', compact('data','detalle','equipos','proyectos','condiciones','proveedores','bodegas'));
     }
 
     /**
@@ -627,6 +720,10 @@ class OrdenesCompraController extends Controller
         if ( isset($request->bodega) && ($oc->mantenedor_bodegas_id != $request->bodega )) {
             $oc->mantenedor_bodegas_id = $request->bodega; $token = true;
             $modificaciones .= " modificada a bodega ".$request->bodega;
+        }
+        if ( isset($request->proyecto) && ($oc->proyectos_id != $request->proyecto )) {
+            $oc->proyectos_id = $request->proyecto; $token = true;
+            $modificaciones .= " modificación de proyecto ".$request->proyecto;
         }
 
         if ( isset($request->estado_oc) && ( $oc->estado_oc != $request->estado_oc )) {
