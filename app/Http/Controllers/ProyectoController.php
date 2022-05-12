@@ -24,25 +24,16 @@ class ProyectoController extends Controller
 
     public function datatable()
     {
-        $data = Proyecto::with('ordenes_compras')->orderBy('nombre')->get();
+        $data = Proyecto::orderBy('nombre')->get();
 
         return DataTables::of($data)
-            ->addColumn('bodega', function ($row) {
-                return @$row->mantenedor_bodegas->nombre ;
+            ->addColumn('bodega', function ($t) {
+                return @$t->mantenedor_bodegas->nombre ;
             })
-            ->addColumn('ordenes', function ($row)  {
-                $lista_ocs = '';
-                foreach ($row->ordenes_compras as $fila) {
-                    $lista_ocs .= '<a class="btn-sm fa fa-file" href="'.url('/ocs').'/'.$fila->id.'" title="Ver OC '.$fila->id.'"></a>';
-                }
-
-                return $lista_ocs;
+            ->addColumn('opciones', function ($a)  {
+                return '<a class="btn-sm fa fa-edit" onclick="modalFormulario('.$a->id.')" title="MODIFICAR"></a>';
             })
-            ->addColumn('opciones', function ($row)  {
-                return '<a class="btn-sm fa fa-edit" onclick="modalFormulario('.$row->id.')" title="MODIFICAR"></a>';
-            })
-
-            ->rawColumns(['opciones', 'ordenes'])->make(true);
+            ->rawColumns(['opciones'])->make(true);
     }
 
     /**
@@ -61,7 +52,7 @@ class ProyectoController extends Controller
         $data = Proyecto::create($request->except(['_method','_token','bodega']));
 
         return response()->json([
-            'data'=>$data->only('id')
+            'data'=>$data->only('id')->toArray()
         ], 200);
     }
 

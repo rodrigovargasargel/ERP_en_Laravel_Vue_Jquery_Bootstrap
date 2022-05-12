@@ -562,13 +562,13 @@ class ClienteController extends Controller
         $activos=0;
         $cc=0;
         $termino=0;
-        $clientes1=Cliente::query()->where('fecha_creacion','>','2021-01-01')->get();
+        $clientes1=Cliente::query()->where('fecha_creacion','>','2022-01-01')->get();
         $clientes=Cliente::all();
         $cont_clientes=$clientes->count();
         $clientes_nuevos=$clientes1->count();
-        //dd('nuevos: '.$clientes_nuevos);
+        //dd('nuevos: '.$clientes1);
 
-        foreach($clientes as $cliente){
+        foreach($clientes1 as $cliente){
             $servicios=Servicio::query()->where('Rut','=',$cliente->rut)->get();
                 if ($servicios->count() > 0){
 

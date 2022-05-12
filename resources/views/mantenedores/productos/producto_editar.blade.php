@@ -125,8 +125,8 @@
                                     <div class="form-group">
                                         <label for="">Tiene Mac?</label>
                                         <select name="unico" class="form-control">
-                                            <option value="0" {{ $consulta->unico == 0 ? 'selected' : '' }}>NO</option>
-                                            <option value="1" {{ $consulta->unico == 1 ? 'selected' : '' }}>SÍ</option>
+                                            <option value="0" {{ $consulta->unico == 0 ? 'selected' : '' }}>Sí</option>
+                                            <option value="1" {{ $consulta->unico == 1 ? 'selected' : '' }}>No</option>
                                         </select>
 
                                     </div>

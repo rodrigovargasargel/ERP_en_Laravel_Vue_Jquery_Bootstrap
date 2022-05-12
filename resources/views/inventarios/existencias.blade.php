@@ -339,7 +339,7 @@
 
                                 else{
                                     nomcliente  =data.mac[i].servicio.clientes.nombre;
-                                    servicio =data.mac[i].servicio.Direccion;
+                                    servicio =data.mac[i].servicio.Conexion;
                             }
                         }
                         else
