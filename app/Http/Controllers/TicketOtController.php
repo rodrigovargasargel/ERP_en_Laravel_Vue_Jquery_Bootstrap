@@ -665,21 +665,23 @@ class TicketOtController extends Controller
     public function grabarTrabajos($request, $ot){
         $trabajos = 0;
         for ($i = 0; $i < 10 ; $i++) {      ///****  GRABO LOS TRABAJOS
-            if ( !is_null($request->nombre[$i]) && (trim($request->nombre[$i]) != "") ) {
-                if ( isset($request->ot_detalle[$i]) ) {
-                    $det = TicketOtDetalle::find($request->ot_detalle[$i])
-                            ->update([      'nombre' => $request->nombre[$i],
-                                        'usuario_id' => Auth::user()->id ]);
-                } else {
-                    $det = TicketOtDetalle::create([  'ticket_ot_id' => $ot->id,
-                                                            'nombre' => $request->nombre[$i],
-                                                        'usuario_id' => Auth::user()->id
-                                                       ]);
-                }
-                $trabajos++;
-            } else { // si no hay datos, pero antes habia, los elimino
-                if ( isset($request->ot_detalle[$i]) ) { 
-                    $eq = TicketOtDetalle::find($request->ot_detalle[$i])->delete();
+            if (isset($request->nombre[$i])){
+                if ( !is_null($request->nombre[$i]) && (trim($request->nombre[$i]) != "") ) {
+                    if ( isset($request->ot_detalle[$i]) ) {
+                        $det = TicketOtDetalle::find($request->ot_detalle[$i])
+                                ->update([      'nombre' => $request->nombre[$i],
+                                            'usuario_id' => Auth::user()->id ]);
+                    } else {
+                        $det = TicketOtDetalle::create([  'ticket_ot_id' => $ot->id,
+                                                                'nombre' => $request->nombre[$i],
+                                                            'usuario_id' => Auth::user()->id
+                                                           ]);
+                    }
+                    $trabajos++;
+                } else { // si no hay datos, pero antes habia, los elimino
+                    if ( isset($request->ot_detalle[$i]) ) { 
+                        $eq = TicketOtDetalle::find($request->ot_detalle[$i])->delete();
+                    }
                 }
             }
         }
