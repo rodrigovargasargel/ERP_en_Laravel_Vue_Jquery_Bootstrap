@@ -179,7 +179,7 @@
         data = {
             _token: "{{ csrf_token() }}",
             listado:listado,
-            proyecto:$('#opt_proyectos').val();,
+            proyecto:$('#opt_proyectos').val(),
         }
         $.ajax({
             url: url,
