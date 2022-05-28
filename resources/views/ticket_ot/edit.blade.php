@@ -225,7 +225,8 @@
 
 
 				@for ($i = $x; $i < 10; $i++)
-					<div class="row hidden" id="filita{{ $i }}">
+				@php (old('nombre.'.$i) != '' ? $oculto = '': $oculto = 'hidden' )
+					<div class="row {{$oculto}}" id="filita{{ $i }}">
 						<div class="col-xs-10 col-sm-9 col-md-8">
 							<div class="form-group sin-bottom">
 								<select style="width:100%" name="nombre[{{ $i }}]" class="form-control nombre">
@@ -309,7 +310,8 @@
 				@endif
 
 				@for ($i = $x; $i < 15; $i++)
-					<div class="row hidden" id="filita_{{ $i }}">
+				    @php (old('equipo.'.$i) != '' ? $oculto = '': $oculto = 'hidden' )
+					<div class="row {{$oculto}}" id="filita_{{ $i }}">
 						<div class="col-xs-8 col-sm-7 col-md-8">
 
 							<div class="form-group sin-bottom">
