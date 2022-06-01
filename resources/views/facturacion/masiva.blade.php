@@ -143,8 +143,8 @@
                                                        }
 
                                                ?>
-                                               @if ($mes_facturacion==$mes_actual)
-                                                   <td class="{{$clase}}"><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}}</a></td>
+                                               @if (($mes_facturacion==$mes_actual) &&(@$cliente->ultima_factura->EstatusFacturacion==1))
+                                                   <td class="{{$clase}}"><a target="_blank" href="{{@$cliente->ultima_factura->UrlPdfBsale}}"><i class="fa fa-file-pdf-o"></i>{{@$cliente->ultima_factura->Id}} | {{@$cliente->ultima_factura->NumeroDocumento}} </a></td>
                                                @else
                                                    @if($servicio->tipo_facturas->codigo != "FSMOC") <!-- si no son con OC-->
 
