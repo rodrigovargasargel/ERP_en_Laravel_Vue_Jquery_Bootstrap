@@ -91,20 +91,31 @@ class facturaController extends Controller
        // $FechaUfApi = $run->fechaApiSbif($FechaUF);
         $FechaFacturacion = explode('/', $FechaUF);
         $FechaFacturacion = $FechaFacturacion[0].'/'.$FechaFacturacion[1].'/dias/'.$FechaFacturacion[2];
-       // $UF = $UfClass->getValue($FechaFacturacion);
-      // $UF = $UfClass->getValue(date('Y/m/d'));
+       
+        $date = Carbon::now()->locale('es');
+        $mes_actual= $date->monthName; // July
+        $date2= $date->subMonth(); // June
+        $mes_anterior=$date2->monthName;
+
         $ufi = new Uf;
         $UF = $ufi->getValue();
         $tipo_facturacion=mantenedor_tipo_factura::query()->orderBy('codigo')->get();
         $consulta = "No hay registros";
         $clientes=Cliente::all();
-        return view('facturacion.masiva',['mantenedor_tipo_factura'=>$tipo_facturacion,'consulta'=>$consulta,'uf'=>$UF,'fecha_uf'=>$FechaUF, 'clientes'=>$clientes]);
+        return view('facturacion.masiva',['mantenedor_tipo_factura'=>$tipo_facturacion,'consulta'=>$consulta,'uf'=>$UF,'fecha_uf'=>$FechaUF, 'clientes'=>$clientes, 'mes_anterior'=>$mes_anterior]);
     }
 
     public function masiva_get(Request $request){
         $tipo_factura=$request->tipo_factura;
         $UfClass = new Uf();
         $FechaUF = date('Y/m/d');
+
+        $date = Carbon::now()->locale('es');
+        $mes_actual= $date->monthName; // July
+        $date2= $date->subMonth(); // June
+        $mes_anterior=$date2->monthName;
+
+
         //sumo 1 mes
        // $FechaUF = date("Y/m/01",strtotime($FechaUF."+ 1 month"));
         // $FechaUfApi = $run->fechaApiSbif($FechaUF);
@@ -150,7 +161,7 @@ class facturaController extends Controller
         $tipo_factura_old=$request->tipo_factura;
        //$servicios=$clientes;
         $consulta = $clientes;
-        return view('facturacion.masiva',['mantenedor_tipo_factura'=>$tipo_facturacion,'consulta'=>$consulta,'uf'=>$UF,'fecha_uf'=>$FechaUF,'clientes'=>$clientes, 'tipo_factura_old'=>$tipo_factura_old]);
+        return view('facturacion.masiva',['mantenedor_tipo_factura'=>$tipo_facturacion,'consulta'=>$consulta,'uf'=>$UF,'fecha_uf'=>$FechaUF,'clientes'=>$clientes, 'tipo_factura_old'=>$tipo_factura_old, 'mes_anterior'=>$mes_anterior] );
     }
 
 
@@ -158,12 +169,13 @@ class facturaController extends Controller
         $mensaje="";
         $modo=1;
         $rv_estado=0;
-        Carbon::setLocale('es');
-        $date = Carbon::now();
-        $mes_actual= $date->format('F'); // July
-        $mes_anterior= $date->subMonth()->format('F'); // June
-        $mes_actual="Junio";
-        $mes_anterior="Mayo";
+
+        $date = Carbon::now()->locale('es');
+        $mes_actual= $date->monthName; // July
+        $date2= $date->subMonth(); // June
+        $mes_anterior=$date2->monthName;
+
+        
         // dd($request->factura['rut']);
         // $servicio=Servicio::query()->with('clientes')->where('id','=',$servicio)->first();
         //dd($servicio);

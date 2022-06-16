@@ -305,7 +305,10 @@ Route::group(['middleware' => ['auth']], function () {
        Route::get('/facturacion/nota_de_venta', 'nota_de_ventaController@show')->name('/facturacion/nota_de_venta');
        Route::get('/facturacion/nota_de_venta_nuevo', 'nota_de_ventaController@nuevo')->name('/facturacion/nota_de_venta_nuevo');
        Route::post('/facturacion/nota_de_venta_guardar', 'nota_de_ventaController@guardar')->name('/facturacion/nota_de_venta_guardar');
+       // el guardar2 corresponde a update/modificar
+       Route::post('/facturacion/nota_de_venta_guardar2', 'nota_de_ventaController@guardar2')->name('/facturacion/nota_de_venta_guardar2');
        Route::get('/facturacion/facturar_nota_venta/{id_nota_venta}/{modo}', 'facturaController@facturar_nota_venta')->name('/facturacion/facturar_nota_venta');
+       Route::get('/facturacion/nota_de_venta_editar/{id_nota_venta}', 'nota_de_ventaController@editar')->name('/facturacion/nota_de_venta_nuevo/editar');
        Route::get('/facturacion/enviar_documento/{id_factura}', 'facturaController@enviar_documento')->name('/facturacion/enviar_documento');
        Route::get('/facturacion/eliminar_nv/{id_factura}', 'nota_de_ventaController@eliminar_nv')->name('/facturacion/eliminar_nv');
        Route::get('/facturacion/morosidades', 'facturaController@morosidades')->name('/facturacion/morosidades');

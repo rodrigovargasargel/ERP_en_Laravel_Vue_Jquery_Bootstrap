@@ -21,7 +21,8 @@
     //$date = \Carbon\Carbon::now();
     //$mes_actual= $fecha1->format('F'); // July
     //echo $date->subMonth()->format('F'); // June
-
+    //$date = Carbon::now()->locale('es');
+    //echo $date->monthName;
 
     ?>
 
@@ -37,7 +38,7 @@
                     <a>Facturacion</a>
                 </li>
                 <li class="active">
-                    <strong>Facturación Masiva</strong> {{$mes_actual}}
+                    <strong>Facturación Masiva</strong> {{$mes_anterior}}
                 </li>
             </ol>
         </div>
@@ -65,6 +66,7 @@
                         <div class="col-lg-7">
                             <form name="filtro" method="post" action="{{ url('facturacion/masiva_get') }}">
                                 {{csrf_field()}}
+                                <label>{{$mes_anterior}}</label>
                                 <select class="form-control" style="border-color: green;" name="tipo_factura" id="tipo_factura" data-live-search="true" onchange="this.form.submit()" >
                                     <option value="">- Seleccione Tipo de Facturación-</option>
                                     <option value="todos">-Todos-</option>
