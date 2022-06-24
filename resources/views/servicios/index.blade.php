@@ -64,6 +64,7 @@
     @include('servicios.modales.modal_EditarTarea')
     @include('servicios.modales.modalStatusServicio')
     @include('servicios.modales.tickets')
+    @include('servicios.modales.historial')
     @include('servicios.show')
    
    
@@ -337,7 +338,7 @@
             $('#modalServicio').modal('show');
             let id = $(this).attr('serv');
             let tipoServ = $(this).attr('id-serv');
-            $('.titulito').html("Código servicio: " + $(this).attr('cod') + "<br> Cliente: " + $(this).attr('cli'));
+            $('.titulito').html("Servicio: " + $(this).attr('cod') + "<br> Cliente: " + $(this).attr('cli'));
             var nombrecliene=$(this).attr('cli');
             let url = "{{ url('/servicios') }}/"+id;
 
@@ -375,6 +376,38 @@
                          $('.rvNombreCliente').html(nombrecliene);
                         $('.tipos').hide();
                         $('.serv-'+tipoServ).show()
+
+                },
+                error:function (jqXHR, exception) {
+                    bootbox.alert('Error al traer los datos' );
+                }
+            });
+        });
+
+
+            // ######  ver historial de cambios en servicio #####
+
+
+         $(document).on('click', '.historial', function() {
+            $('#modalHistorial').modal('show');
+            let id = $(this).attr('serv');
+            let tipoServ = $(this).attr('id-serv');
+            $('.titulito').html("Servicio: " + $(this).attr('cod') + "<br> Cliente: " + $(this).attr('cli'));
+            var nombrecliene=$(this).attr('cli');
+            let url = "{{ url('/servicios/historial') }}/"+id;
+             $('#tabla_historial').empty();
+            $.ajax({
+                url: url,
+                type: 'GET',
+                success: function(data) {
+                    //console.log(data);
+                    data.forEach(function(word) {
+                      //  console.log(word);
+                        $("#tabla_historial").append("<tr><td>"+word.created_at+"</td> <td>"+word.tipo_evento+"</td> <td>"+word.usuarios.nombre+"</td><td>"+word.detalle+"</td></tr>");
+
+                        });
+                      
+                   //alert('historial ok');
 
                 },
                 error:function (jqXHR, exception) {

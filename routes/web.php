@@ -175,6 +175,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/tipo_factura/select/{tipo}', 'ServicioController@selectTipoCobro');
 
         Route::get('/servicios_datatable/{rut?}', 'ServicioController@datatable')->name('servicios.datatable');
+        Route::get('/servicios/historial/{id}', 'ServicioController@historial')->name('servicios.historial');
         Route::get('/servicios/tipo_servicio/{tipo}/{prods?}', 'ServicioController@tipoServicio');
         Route::post('/servicios/filtro', 'ServicioController@lista_filtro');
         Route::post('/servicios/ppoe', 'ServicioController@usuarioPppoe');

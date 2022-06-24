@@ -43,6 +43,7 @@ use App\Models\Ticket;
 use  App\Mail\EmailServicio;
 use App\Mail\EmailEstadoServicio;
 use App\Rules\TipoServicioRule;
+
 use Illuminate\Support\Facades\Mail;
 
 use Illuminate\Http\Request;
@@ -124,13 +125,22 @@ class ServicioController extends Controller
 
                 $to_return .= '<a class="fa fa-pencil-square-o fa-lg" href="'.route('servicios.edit',$row->Id).'" aria-hidden="true" title="Editar Servicio"></a>
                                 <span><bold> | </bold></span> <a class="fa fa-eye fa-lg ver-servicio" title="Ver detalle" cli="'.@$row->clientes->nombre.'" 
-                                cod="'.$row->Codigo.'" serv="'.$row->Id.'" id-serv="'.$row->IdServicio.'"></a>';
+                                cod="'.$row->Conexion.'" serv="'.$row->Id.'" id-serv="'.$row->IdServicio.'"></a> | 
+                                <a class="fa fa-commenting text-danger fa-lg historial" cli="'.@$row->clientes->nombre.'" 
+                                cod="'.$row->Conexion.'" serv="'.$row->Id.'" id-serv="'.$row->IdServicio.'"" aria-hidden="true" title="Historial de Cambios"></a>';
                 return $to_return;
 
             })
             ->rawColumns(['opciones', 'EstatusServicio', 'tickets'])->make(true);
     }
 
+    public function historial($id_servicio){
+
+        $logs=LogEvento::query()->where('id_tabla','=',$id_servicio)->with('usuarios')->get();
+        return $logs;
+
+
+    }
 
     public function lista_filtro(Request $request){
         $clientes = Cliente::orderBy('nombre')->get();
