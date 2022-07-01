@@ -309,12 +309,17 @@ class facturaController extends Controller
     public function sendFacturaBsaleFromMasiva($Cliente,$Detalles,$UF,$Tipo,$TipoToken,$getRegCity){
         // si se quiere enviar datos de prueba a la api usar el token 2 para pruebas
         Carbon::setLocale('es');
-        $date = Carbon::now();
+        /*$date = Carbon::now();
         $mes_actual= $date->format('F'); // July
         $mes_anterior= $date->subMonth()->format('F'); // June
 
         $mes_actual="Junio ";
-        $mes_anterior="Mayo";
+        $mes_anterior="Mayo"; */
+
+        $date = Carbon::now()->locale('es');
+        $mes_actual= $date->monthName; // July
+        $date2= $date->subMonth(); // June
+        $mes_anterior=$date2->monthName;
 
         $TipoToken = $TipoToken;
         // $run = new Method;
