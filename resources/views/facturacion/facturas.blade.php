@@ -539,7 +539,7 @@
               $.get("/facturacion/incobrable/"+id_factura+"/"+incobrable+ "/", function (response) {
                    // console.log(response.success)
                   if (response.success===true) {
-                      swal("wena!", "Ahora el DTE es Incobrable", "success");
+                      swal("Bien!", "Ahora el DTE es Incobrable", "success");
                       if(rut_cliente==="")
                       window.location.href = "{{ url('/facturacion/facturas') }}";
                       else
