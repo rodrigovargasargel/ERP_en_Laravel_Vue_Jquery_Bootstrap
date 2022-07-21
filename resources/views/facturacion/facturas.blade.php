@@ -182,7 +182,7 @@
                                          
 
                                         if(($saldo > 100)&& ($diff_dias > 90 )){
-                                            $incobrable="No pagado";
+                                            $incobrable="No pagado!";
                                             $incobrable_clase="badge badge-danger";
                                             if ($factura->categoria=="incobrable"){
                                              $incobrable= "incobrable!";
@@ -248,7 +248,7 @@
                                         </td>
                                           <td>
                                               @if (@Auth::user()->tipo_usuario ==1)
-                                                @if ($incobrable == "No pagado")
+                                                @if ($incobrable == "No pagado!")
                                                  <small  class="{{$incobrable_clase}}">{{$incobrable}} </small>
                                                   <select name="sel_incobrable" factura_id="{{$factura->Id}}" class="sel_incobrable" id="sel_incobrable">
                                                      <option value="">Cambiar</option>
