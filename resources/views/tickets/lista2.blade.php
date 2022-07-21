@@ -164,7 +164,7 @@
                                         <!--<td> Técnico</td>-->
 
                                         <td class="{{$clase}}">
-                                            @if(@$ticket->archivos != null)
+                                            @if((@$ticket->archivos != null)&&($ticket->ot  ==  null))
 
                                                     <?php
                                                     $archivoss=explode(',',$ticket->archivos);
@@ -229,7 +229,7 @@
                                             @if (($ticket->ot  !=  null) && ( (@Auth::user()->tipo_usuario ==1) || (@Auth::user()->tipo_usuario ==0) ))
 
                                                 @if($ticket->estado == "Ejecutado" )
-                                                    <a class="btn-sm fa fa-cog text-danger btn-cerrar cierre{{ $ticket->id }}" attr="{{ @$ticket->id }}" ot="{{ $ticket->id }}" estado="{{ "7" }}" title="CERRAR OT"></a>
+                                                    <a class="btn-sm fa fa-cog text-danger btn-cerrar cierre{{ $ticket->id }}" attr="{{ @$ticket->id }}" ot="{{ $ticket->id }}" estado="7" title="CERRAR OT"></a>
                                                 @endif
                                             @endif
 

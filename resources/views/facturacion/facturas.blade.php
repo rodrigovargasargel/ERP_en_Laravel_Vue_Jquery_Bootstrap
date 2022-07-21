@@ -179,15 +179,22 @@
 
                                     }
                                      /* RV dice: 10/08/2021 una nueva columna llamada categoria {cobrable, incobrable} si fecha_venc > 90 dias es incobrable */
-                                    if(($saldo > 100)&& ($diff_dias > 90 )){
-                                        $incobrable="No pagado";
-                                        $incobrable_clase="badge badge-danger";
+                                         
 
-                                    }
-                                    else{
-                                        $incobrable= "No pagado";
-                                        $incobrable_clase="badge badge-primary";
-                                    }
+                                        if(($saldo > 100)&& ($diff_dias > 90 )){
+                                            $incobrable="No pagado";
+                                            $incobrable_clase="badge badge-danger";
+                                            if ($factura->categoria=="incobrable"){
+                                             $incobrable= "incobrable!";
+                                             $incobrable_clase="badge badge-warning";   
+                                        }
+                                        }
+                                        else{
+                                            $incobrable= "No pagado";
+                                            $incobrable_clase="badge badge-primary";
+                                        }
+
+                                       
                                     if ($saldo <=100){
                                         $incobrable= "Pagado!";
                                         $incobrable_clase="badge badge-mint";
@@ -239,11 +246,22 @@
                                                 <small>{{$saldo}}</small>
                                             @endif
                                         </td>
-                                          <td class="{{$incobrable_clase}}">
+                                          <td>
                                               @if (@Auth::user()->tipo_usuario ==1)
-                                                 <small>{{$incobrable}} </small>
+                                                @if ($incobrable == "No pagado")
+                                                 <small  class="{{$incobrable_clase}}">{{$incobrable}} </small>
+                                                  <select name="sel_incobrable" factura_id="{{$factura->Id}}" class="sel_incobrable" id="sel_incobrable">
+                                                     <option value="">Cambiar</option>
+                                                    
+                                                     <option value="incobrable">Incobrable</option>
+                                                 </select>
+                                                 @else
+                                                    <small  class="{{$incobrable_clase}}">{{$incobrable}} </small>
+                                                 
+                                                 @endif
+                                                
                                              @else
-                                                 <small>{{$incobrable}}</small>
+                                                 <small  class="{{$incobrable_clase}}">{{$incobrable}}</small>
                                              @endif
                                          </td>
 
@@ -508,6 +526,39 @@
        });
 
 
+       //###################### incobrable 
+
+        $(".sel_incobrable").change(function() {
+            //alert( "Handler. : " + $(this).attr("factura_id") + " "+  $(this).val());
+            let incobrable = $(this).val();
+            console.log("incobrable: "+incobrable);
+            let id_factura=  $(this).attr("factura_id");
+            var rut_cliente=$('#rut_cliente').val();
+                     
+
+              $.get("/facturacion/incobrable/"+id_factura+"/"+incobrable+ "/", function (response) {
+                   // console.log(response.success)
+                  if (response.success===true) {
+                      swal("wena!", "Ahora el DTE es Incobrable", "success");
+                      if(rut_cliente==="")
+                      window.location.href = "{{ url('/facturacion/facturas') }}";
+                      else
+                          {
+                            //  var miurl="/"+rut_cliente;
+                          window.location.href = "{{ url('facturacion/lista_filtro2/'.$clienteold) }}";
+                          }
+                  }
+                  else{
+                      
+                      swal("¡Error!", response.msg, "error");
+                  }
+               });
+               
+
+
+        });
+
+        //################# cambia nc
 
        function cambia_nc(e){
            //alert(e.value);

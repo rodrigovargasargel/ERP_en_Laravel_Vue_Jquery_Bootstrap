@@ -1653,5 +1653,32 @@ class facturaController extends Controller
         return view('facturacion.rpt_dte',['facturas'=>$facturas, 'nc'=> $nc]);
     }
 
+    public function incobrable ($id_factura, $incobrable){
+
+         $hoy = date('Y-m-d H:i:s');
+        $sql=factura::find($id_factura);
+        $sql->categoria="incobrable";
+        $sql->save();
+        $affectedRows = factura::where("Id", $id_factura)->update(["categoria" => "incobrable"]);
+         $affectedRows = factura::where("Id", $id_factura)->update(["update_at" => $hoy]);
+         $affectedRows = factura::where("Id", $id_factura)->update(["IdUsuarioSession" => Auth::user()->id]);
+         
+         return response()
+                ->json(["success"=>true]);
+                /*
+        if ( ! $sql->save())
+            {
+              
+                     return response()
+                ->json(["Success"=>false]);
+            }
+            else{
+                return response()
+                ->json(["Success"=>true]);
+            }
+           
+            */
+    }
+
 
 }

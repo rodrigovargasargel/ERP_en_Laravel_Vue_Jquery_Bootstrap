@@ -568,7 +568,31 @@ class ClienteController extends Controller
         $clientes_nuevos=$clientes1->count();
         //dd('nuevos: '.$clientes1);
 
-        foreach($clientes1 as $cliente){
+        $servicios=Servicio::query()->get();
+
+        foreach ($servicios as $servicio){
+                           
+                            if ($servicio->EstatusServicio==1){
+                                if ($servicio->create_at >= "2022-01-01")
+                                $activos=$activos+1;
+                                
+                            }
+                            else{
+                               
+                                    if ($servicio->EstatusServicio==0)
+                                        if ($servicio->update_at >= "2022-01-01")
+                                        $termino=$termino+1;
+                                    if ($servicio->EstatusServicio==3)
+                                         if ($servicio->update_at >= "2022-01-01")
+                                        $cc=$cc+1;
+                                
+
+                                 }
+
+                        }
+
+
+       /* foreach($clientes1 as $cliente){
             $servicios=Servicio::query()->where('Rut','=',$cliente->rut)->get();
                 if ($servicios->count() > 0){
 
@@ -604,12 +628,12 @@ class ClienteController extends Controller
 
                 }
 
-            }
+            }*/
 
           $formas_de_pago=view_formas_de_pago::query()->orderBy('contador','desc')->get();
            // $promedio_dias_pago=view_promedio_dias_pagos::all();
             $promedio_dias_pago=view_promedio_dias_pagos::all();
-      //  dd('activos = '.$activos .  'Corte C: '.$cc. ' Termino: '.$termino . ' TOtal : '.$cont_clientes);
+     // dd('activos = '.$activos .  'Corte C: '.$cc. ' Termino: '.$termino . ' TOtal : '.$cont_clientes);
 
         return view('clientes.dashboard', ['nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino, 'formas_de_pago'=>$formas_de_pago, 'promedios'=>$promedio_dias_pago]);
 

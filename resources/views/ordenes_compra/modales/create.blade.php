@@ -23,7 +23,7 @@
 								<strong> Empresa:</strong>
 								<select style="width:100%" name="empresa" class="form-control empresa">
 									<option selected value="1"> -- TELEDATA -- </option>
-									<option value="0"> -- CBT -- </option>
+									<option value="0"> -- CVT -- </option>
 								</select>
 							</div>
 							<div class="col-xs-5 col-sm-2 col-md-2">

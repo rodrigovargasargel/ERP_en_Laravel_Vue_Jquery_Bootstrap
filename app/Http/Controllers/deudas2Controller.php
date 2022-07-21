@@ -18,7 +18,7 @@ class deudas2Controller extends Controller
         ini_set('memory_limit', '-1');
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         //$deudas=deudas2::query()->where('Deuda','>',1)->get();
-        $morosidades=factura::query()->with('detalle')->with('cliente')->with('clasificacion')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->orderBy('Id','Asc')->get();
+        $morosidades=factura::query()->with('detalle')->with('cliente')->with('clasificacion')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('categoria', '!=', 'incobrable')->orderBy('Id','Asc')->get();
        // dd($morosidades);
         set_time_limit($time_limit);
         ini_set('memory_limit', $memory_limit);

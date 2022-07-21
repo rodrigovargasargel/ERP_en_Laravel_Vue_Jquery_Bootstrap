@@ -41,54 +41,57 @@
 
 <div class="row">
     <div class="col-lg-3">
-        <div class="ibox float-e-margins">
+         <div class="ibox float-e-margins">
             <div class="ibox-title">
-                <span class="label label-success pull-right">Historico</span>
-                <h5>Clientes Activos</h5>
-            </div>
-            <div class="ibox-content">
-                <h1 class="no-margins">{{$activos}}</h1>
-                <!--<div class="stat-percent font-bold text-success">% <i class="fa fa-bolt"></i></div>-->
-                <small>Clientes Activos</small>
-            </div>
-        </div>
-    </div>
-    <div class="col-lg-3">
-        <div class="ibox float-e-margins">
-            <div class="ibox-title">
-                <span class="label label-success pull-right">2021</span>
+                <span class="label label-success pull-right">2022</span>
                 <h5>Clientes Nuevos</h5>
             </div>
             <div class="ibox-content">
                 <h1 class="no-margins">{{$nuevos}}</h1>
                 <!--<div class="stat-percent font-bold text-navy">% <i class="fa fa-level-up"></i></div>-->
-                <small>Clientes nuevos 2021</small>
+                <small>Clientes nuevos 2022</small>
+            </div>
+        </div>
+
+
+        
+    </div>
+    <div class="col-lg-3">
+       <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <span class="label label-success pull-right">2022</span>
+                <h5>Nuevos Servicios Activos</h5>
+            </div>
+            <div class="ibox-content">
+                <h1 class="no-margins">{{$activos}}</h1>
+                <!--<div class="stat-percent font-bold text-success">% <i class="fa fa-bolt"></i></div>-->
+                <small></small>
             </div>
         </div>
     </div>
     <div class="col-lg-3">
         <div class="ibox float-e-margins">
             <div class="ibox-title">
-                <span class="label label-success pull-right">Historico</span>
-                <h5>Clientes Corte Comercial</h5>
+                <span class="label label-success pull-right">2022</span>
+                <h5>Corte Comercial</h5>
             </div>
             <div class="ibox-content">
                 <h1 class="no-margins">{{$corte}}</h1>
                <!-- <div class="stat-percent font-bold text-warning">% <i class="fa fa-level-down"></i></div>-->
-                <small>Clientes con corte comercial</small>
+                <small>Servicios con corte comercial</small>
             </div>
         </div>
     </div>
     <div class="col-lg-3">
         <div class="ibox float-e-margins">
             <div class="ibox-title">
-                <span class="label label-success pull-right">Historico</span>
-                <h5>Clientes Termino de Contrato</h5>
+                <span class="label label-success pull-right">2022</span>
+                <h5>Termino de Contrato</h5>
             </div>
             <div class="ibox-content">
                 <h1 class="no-margins">{{$termino}}</h1>
                 <!-- <div class="stat-percent font-bold text-warning">% <i class="fa fa-level-down"></i></div>-->
-                <small>Clientes con Término de Contrato</small>
+                <small>Servicios con Término de Contrato</small>
             </div>
         </div>
     </div>
