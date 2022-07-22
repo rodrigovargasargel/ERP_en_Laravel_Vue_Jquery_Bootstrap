@@ -247,7 +247,7 @@
                                             @endif
                                         </td>
                                           <td>
-                                              @if (@Auth::user()->tipo_usuario ==1)
+                                              @if (@Auth::user()->nivel_fact ==4)
                                                 @if ($incobrable == "No pagado!")
                                                  <small  class="{{$incobrable_clase}}">{{$incobrable}} </small>
                                                   <select name="sel_incobrable" factura_id="{{$factura->Id}}" class="sel_incobrable" id="sel_incobrable">
