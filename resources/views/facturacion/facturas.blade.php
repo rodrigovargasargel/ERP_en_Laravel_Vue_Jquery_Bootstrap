@@ -208,7 +208,7 @@
                                     ?>
                                     <tr class="  {{$estilo}}">
                                        <td class="{{$estilo}}">
-                                           <input type="checkbox" name="check{{$factura->Id}}" id="check{{$factura->Id}}" monto="{{round( $total, 0, PHP_ROUND_HALF_UP)}}" onclick="suma_resta(this)">
+                                           <input type="checkbox" name="check{{$factura->Id}}" id="check{{$factura->Id}}" monto="{{round( $saldo, 0, PHP_ROUND_HALF_UP)}}" onclick="suma_resta(this)">
                                             <small> {{$factura->Id}}</small>
                                         </td>
                                         <td class="{{$estilo}}">
@@ -241,7 +241,8 @@
                                         </td>
                                         <td class="{{$estilo}}">
                                             @if($saldo != 0)
-                                            <small>{{number_format($saldo,0,',','.')}} </small>
+                                            <!--<small>{{number_format($saldo,0,',','.')}} </small>-->
+                                              <small>{{$saldo}} </small>
                                                 @else
                                                 <small>{{$saldo}}</small>
                                             @endif
@@ -454,7 +455,7 @@
                                                    <label></label>
                                                   <table class="table table-bordered">
                                                       <thead>
-                                                      <th>Descripcion </th><th>Cantidad</th><th>Valor</th><th>Nuevo Valor</th>
+                                                      <th>Descripcion </th><th>Cantidad</th><th>Valor</th><th>Valor a Descontar</th>
                                                       </thead>
                                                       <tbody  name="tb_nc_detalle" id="tb_nc_detalle"></tbody>
                                                   </table>
@@ -720,7 +721,7 @@
            var rut_cliente=$('#rut_cliente').val();
 
            swal({
-                   title: "Estas segura de Eliminar el pago?",
+                   title: "¿Estás segur@ de Eliminar el pago?",
                    text: "no vayas a equivocarte.",
                    type: "warning",
                    showCancelButton: true,

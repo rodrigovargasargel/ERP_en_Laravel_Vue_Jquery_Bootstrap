@@ -200,7 +200,7 @@
                                 <div class="col-lg-4">
                                     <div class="form-group">
                                         <label for="">Servicio</label>
-                                       <select name="servicios_id" value="{{old('servicios_id')}}" class="form-control" id="select_servicios">
+                                       <select name="servicios_id" value="{{old('servicios_id')}}"  id="select_servicios"  data-live-search="true">
                                         
                                         </select>
                                     </div>
@@ -327,7 +327,7 @@
                                 $("#select_servicios").empty();
                                 for(var i=0; i<data.servicios.length; i++){
                                 // console.log('servicios2: '+data.servicios);
-                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].mantenedor_servicios.servicio +" "+data.servicios[i].Descripcion+" "+data.servicios[i].Conexion+"</option>")
+                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].Codigo +"  **   "+data.servicios[i].Conexion+"</option>")
                                 }
 
                                 $("#select_servicios option[value='"+servicios_id+"']").prop('selected', true);
@@ -432,7 +432,7 @@
                     $("#select_cliente").change(function(){
 
                         var rut = $(this).children("option:selected").attr('rut');
-
+                          // $("#select_servicios").addClass( "selectpicker" );         
                         $.ajax({
 
                             url: "{{url('/inventarios/cargar_servicios')}}/"+rut,
@@ -448,8 +448,9 @@
                                 $("#select_servicios").empty();
                                 for(var i=0; i<data.servicios.length; i++){
                                 // console.log('servicios2: '+data.servicios);
-                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].mantenedor_servicios.servicio +" "+data.servicios[i].Descripcion+" "+data.servicios[i].Conexion+""+data.servicios[i].Direccion+"</option>")
+                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].Codigo  +" - "+data.servicios[i].Descripcion+"  - "+data.servicios[i].Conexion+"  -   "+data.servicios[i].Direccion+"</option>")
                                 }
+                                
 
                             },
                             error: function (data) {
