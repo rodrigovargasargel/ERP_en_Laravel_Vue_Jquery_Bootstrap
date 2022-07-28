@@ -242,9 +242,9 @@
                                         <td class="{{$estilo}}">
                                             @if($saldo != 0)
                                             <!--<small>{{number_format($saldo,0,',','.')}} </small>-->
-                                              <small>{{$saldo}} </small>
+                                              <small>{{round( $saldo, 0, PHP_ROUND_HALF_UP)}} </small>
                                                 @else
-                                                <small>{{$saldo}}</small>
+                                                <small>{{round( $saldo, 0, PHP_ROUND_HALF_UP)}}</small>
                                             @endif
                                         </td>
                                           <td>
