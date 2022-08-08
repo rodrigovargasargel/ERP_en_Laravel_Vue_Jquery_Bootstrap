@@ -319,11 +319,14 @@
         var id = $(this).attr('id-cli');
 
         $.get("{{ url('/clientes') }}/"+id, function(data) {
+        	console.log('hola: '+data);
         	$('.alias').html(data.rut);
             $('.nombresito').html(data.nombre);
         	$('.tipoCliente').html(data.tipo_clientes.nombre)
         	$('.giro').html(data.giro)
-        	$('.pac').html(data.posee_pac == 1 ? "SI" : "NO")
+        	$('.pac').html(data.posee_pac == 1 ? "SI" : "NO") 
+        	
+        	//$('.pac').html(data.posee_pac)
         	$('.prefactura').html(data.posee_prefactura == 1 ? "SI" : "NO" )
         	$('.claseCLiente').html(data.clase_clientes.nombre)
         	$('.giro').html(data.giro)

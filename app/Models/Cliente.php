@@ -58,5 +58,9 @@ class Cliente extends Model
         return $this->hasMany(Contacto::class, 'rut', 'rut');
     }
 
+    public function forma_pago(){
+          return $this->belongsTo(MantenedorFormaPago::class, 'posee_pac');
+    }
+
 
 }
