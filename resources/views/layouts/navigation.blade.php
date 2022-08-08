@@ -50,9 +50,12 @@
                             <li>
                                 <a href="{{ url('/ots') }}"><i class="fa fa-th"> OTs</i> <span class="nav-label"></span> </a>
                             </li>
-
-                             <li>
+                            <li>
                                 <a href="{{ url('/rpt_ots') }}" class="text-info"><i class="fa fa-dashboard text-info"> Reporte de OTs</i> <span class="nav-label"></span> </a>
+                            </li>
+
+                            <li>
+                                <a href="{{ url('/guias') }}" class="text-info"><i class="fa fa-truck"> Guias de Ddespacho</i> <span class="nav-label"></span> </a>
                             </li>
 
                         </ul>

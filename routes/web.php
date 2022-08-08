@@ -38,6 +38,8 @@ Route::group(['middleware' => ['auth']], function () {
             'ots'           => 'TicketOtController',
             'solicitudes'   => 'OcSolicitudController',
             'ocs'           => 'OrdenesCompraController',
+            'guias'           => 'GuiasDespachoController',
+
         ]);
 
         // RUTAS OCs y SOLICITUDES
@@ -58,6 +60,19 @@ Route::group(['middleware' => ['auth']], function () {
 
         Route::get('servicios/create/{factibilidad?}','ServicioController@create')->name('servicios.createf');
 
+        //  RUTAS GUIAS  
+        Route::get('/guia/send_guia_bsale/{id}/{tipo?}', 'GuiasDespachoController@send_guia_bsale')->name('guia.send_guia_bsale');
+        Route::get('/guia/get_guias_bsale', 'GuiasDespachoController@get_guias_bsale')->name('guia.get_guias_bsale');
+        Route::get('/guia/get_guia_detalle_bsale/{id}', 'GuiasDespachoController@get_guia_detalle_bsale')->name('guia.get_guia_detalle_bsale');
+        Route::get('/guia/get_guia_pdf_bsale/{id}', 'GuiasDespachoController@get_guia_pdf_bsale')->name('guia.get_guia_pdf_bsale');
+        Route::get('/guia/dataGuias/{estado?}', 'GuiasDespachoController@dataGuias')->name('guia.dataGuias');
+        Route::get('/guia/detalle/{id}', 'GuiasDespachoController@detalle')->name('guia.detalle');
+        Route::post('/guia/store_detalle', 'GuiasDespachoController@store_detalle');
+        Route::put('/guia/update_detalle/{id}', 'GuiasDespachoController@update_detalle');
+        Route::delete('/guia/detalle/{id}', 'GuiasDespachoController@destroy_detalle');
+        Route::get('/guia/guia_desde_ot/{id}', 'GuiasDespachoController@guia_desde_ot')->name('guia.guia_desde_ot');
+
+        
         // RUTAS OTs
          
         Route::get('/ots_tickets', 'TicketOtController@tickets')->name('ots.tickets');

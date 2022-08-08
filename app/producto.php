@@ -49,4 +49,7 @@ class producto extends Model
     public function oc_solicitud_detalle(){
         return $this->hasMany(Models\OcSolicitudDetalle::class,'productos_id');
     }
+    public function guias_detalle(){
+        return $this->hasMany(Models\GuiasDetalle::class,'productos_id');
+    }
 }

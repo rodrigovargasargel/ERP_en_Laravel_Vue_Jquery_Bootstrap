@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Auth;
 use App\User;
 
+use DB;
 use Config;
 use DataTables;
 use Barryvdh\DomPDF\Facade as PDF;
@@ -61,7 +62,111 @@ class OrdenesCompraController extends Controller
         return view('ordenes_compra.index',['data'=>$data, 'proveedores'=>$proveedores, 'condiciones'=>$condiciones, 'bodegas'=>$bodegas]);
     }
 
-    
+
+
+    public function datatable_test(Request $request, $estado='')
+    {
+        $user = @Auth::user()->id;
+
+        $data = DB::table('ordenes_compras')->select('ordenes_compras.*', 
+                            DB::raw('u.nombre AS usuario_creador, p.nombre AS proyectos, c.nombre AS oc_condiciones'),
+                            DB::raw('au.nombre AS area, pr.nombre AS proveedor, pr.correo AS proveedor_correo'),
+                            DB::raw('COUNT(det.id) AS detalles'))
+                ->leftJoin('oc_detalle AS det', 'ordenes_compras.id', '=', 'det.ordenes_compras_id')
+                ->leftJoin('usuarios AS u', 'ordenes_compras.usuarios_crea', '=', 'u.id')
+                ->leftJoin('ticket_area AS au', 'u.area_id', '=', 'au.id')
+                ->leftJoin('proyectos AS p', 'ordenes_compras.proyectos_id', '=', 'p.id')
+                ->leftJoin('oc_condiciones AS c', 'ordenes_compras.oc_condiciones_id', '=', 'c.id')
+                ->leftJoin('mantenedor_proveedores AS pr', 'ordenes_compras.mantenedor_proveedores_id', '=', 'pr.id');
+
+        /*if ((@Auth::user()->nivel_oc == 2) || (@Auth::user()->nivel_oc == 1)){
+            $ids = OrdenesCompra::select('id')->pluck('id')->toArray();
+
+            $data = OrdenesCompra::with(['oc_detalle'])
+                        ->whereIn('id', $ids)
+                        ->orderByDesc('fecha_oc');
+        } else {
+            $data = OrdenesCompra::with(['oc_detalle'])->orderByDesc('fecha_oc');
+        }*/
+        if ($estado != '') {
+            $data->where('estado_oc', $estado);
+        }
+        $data->groupBy('ordenes_compras.id')->get();
+        $data->orderByDesc('fecha_oc')->get();
+
+        return DataTables::of($data)
+            ->editColumn('id', function ($row) {
+                if ($row->estado_oc  >= OrdenesCompra::STATUS_APROBADA2){
+                    return $row->id.' <a class="fa fa-file-pdf-o" href="'.route('ocs.show', $row->id).'" target=”_blank” title="VER"></a>';
+                }
+                return $row->id;
+            })
+            ->editColumn('fecha_oc', function ($row) {
+                return date('d-m-Y H:i', strtotime(@$row->fecha_oc));
+            })
+            ->editColumn('pagada', function ($row) {
+                $sel1 = ""; $sel2 = ""; $sel3 = "";
+                if(($row->pagada != null) && ($row->pagada == "SI")){
+                    $pagado="SI";
+                    $sel1="selected";
+                } elseif(($row->pagada != null) && ($row->pagada == "PARCIAL")){
+                    $pagado="PARCIAL";
+                    $sel3="selected";
+                }else{
+                    $pagado= "NO";
+                    $sel2="selected";
+                }
+
+                if ((@Auth::user()->id == $row->usuarios_crea ) ){
+                    return '<td>
+                                <select name="sel_pagado'.$row->id.'" id="sel_pagado'.$row->id.'" onchange="cambia_pagado('.$row->id.')">
+                                    <option value="NO" '.$sel2.' >NO</option>
+                                    <option value="SI" '.$sel1.' >SI</option>
+                                    <option value="PARCIAL" '.$sel3.' >PARCIAL</option>
+                                </select>
+                                <div id="div'.$row->id.'"></div>
+                            </td>';
+                }else{
+                    return '<td>'.$pagado.'</td>';
+                }
+            })
+            ->editColumn('estado_oc', function ($row) {
+                return '<span class="'. OrdenesCompra::getBadgesText($row->estado_oc) .'">'. OrdenesCompra::getStatusText($row->estado_oc).' </span>';
+            })
+            ->editColumn('detalles', function ($row) {
+                return @$row->detalles.' <i class="productos fa fa-eye" attr="'. $row->id .'"></i> ';
+            })
+            ->addColumn('opciones', function ($row)  {
+                $to_return = OrdenesCompra::getCantComments($row->id).'<a class="btn-sm fa fa-comments" attr="'.$row->id.'" crea="'.@$row->usuario_creador.'" fecha="'.@$row->fecha_solicitud.'" est="'.OrdenesCompra::getStatusText($row->estado_oc).'" title="COMENTARIOS"></a>';
+                if ($row->estado_oc  <= OrdenesCompra::STATUS_APROBADA2)
+                    $to_return .= '<a class="btn-sm fa fa-edit" href="'.route('ocs.edit', $row->id).'" title="EDITAR"></a>';
+
+                if (($row->estado_oc  == OrdenesCompra::STATUS_APROBADA2) && ((@Auth::user()->id == $row->usuarios_crea ) || (@Auth::user()->nivel_oc > 3) || (@Auth::user()->nivel_oc > 4)))
+                $to_return .= '<a class="btn-sm enviar fa fa-send" attr="'.$row->id.'" crea="'.@$row->usuario_creador.'" fecha="'.@$row->fecha_solicitud.'" est="'.OrdenesCompra::getStatusText($row->estado_oc).'" prov="'.@$row->proveedor.'" email="'.@$row->proveedor_correo.'"  title="ENVIAR POR EMAIL"></a>';
+
+                return $to_return;
+            })
+            ->filter(function ($query) use ($request) {
+                if ($request->has('usuario_creador')) {
+                    $query->where('u.nombre', 'like', "%{$request->get('usuario_creador')}%");
+                }
+                if ($request->has('area')) {
+                    $query->where('au.nombre', 'like', "%{$request->get('area')}%");
+                }
+                if ($request->has('proyectos')) {
+                    $query->where('p.nombre', 'like', "%{$request->get('proyectos')}%");
+                }
+                if ($request->has('proveedor')) {
+                    $query->where('pr.nombre', 'like', "%{$request->get('proveedor')}%");
+                }
+                if ($request->has('oc_condiciones')) {
+                    $query->where('c.nombre', 'like', "%{$request->get('oc_condiciones')}%");
+                }
+            })
+            ->rawColumns(['opciones','detalles','estado_oc','id','pagada'])->make(true);
+    }
+
+
     public function datatable($estado='')
     {
         if ((@Auth::user()->nivel_oc == 2) || (@Auth::user()->nivel_oc == 1)){

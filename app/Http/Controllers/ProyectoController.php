@@ -52,7 +52,7 @@ class ProyectoController extends Controller
         $data = Proyecto::create($request->except(['_method','_token','bodega']));
 
         return response()->json([
-            'data'=>$data->only('id')->toArray()
+            'data'=>$data->only('id')
         ], 200);
     }
 
