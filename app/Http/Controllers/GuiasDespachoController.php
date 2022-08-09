@@ -209,6 +209,14 @@ class GuiasDespachoController extends Controller
         
     }
 
+    public function get_client_data($id){
+
+        $cliente = DB::table('personaempresa AS p')->selectRaw('CONCAT(rut, "-", dv) AS rut, c.nombre AS ciudad, giro, p.nombre, direccion, correo')
+                                ->leftJoin('ciudades AS c','p.ciudad','=','c.id')
+                                ->where('p.id', $id)
+                                ->first();
+        return $cliente;
+    }
 
     public function send_guia_bsale($id, $tipo=0){  // tipo es borrador o definitiva
 
@@ -227,6 +235,8 @@ class GuiasDespachoController extends Controller
 
         $data = GuiasDespacho::find($id);
         $detalle = GuiasDetalle::where('guias_despacho_id', $id)->get();
+        $cliente = $this->get_client_data($data->rut);
+
         $details = [];
 
         foreach ($detalle as $det) {
@@ -247,17 +257,17 @@ class GuiasDespachoController extends Controller
             "municipality" => $data->comuna_destino,
             "city" => $data->comuna_destino,
             "address" => $data->direccion_destino,
-            "declareSii" => $tipo,    // 0   no   1   si
+            "declareSii" => $tipo,    // 0 = borrador    1 = definitiva
             "recipient" => $data->destinatario,
             "details" => $details,                          
             "client" => [                                       
-                "code" => "76722248-3",
-                "municipality" => "Puerto Varas",
-                "activity" => "Telecomunicaciones",
-                "company" => "Teledata Chile SpA",
-                "city" => "PUERTO VARAS",
-                "email" => "informatico.alvarado@gmail.com",
-                "address" => "Terraplén 675"
+                "code" => $cliente->rut,
+                "municipality" => $cliente->ciudad != null ? $cliente->ciudad : "Puerto Varas",
+                "activity" => $cliente->giro,
+                "company" => $cliente->nombre,
+                "city" =>  $cliente->ciudad != null ? $cliente->ciudad : "Puerto Varas",
+                "email" => $cliente->correo,
+                "address" => $cliente->direccion,
 
                 // estos son los datos teledata
                 /* "code" => "76722248-3",
