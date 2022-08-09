@@ -543,12 +543,12 @@ class TicketOtController extends Controller
         $estadito = "Cerrado";
         // TICKET EJECUTADO   (si no se ha cerrado)
         $ticket = Ticket::find( $request->ticket_id );
-        if ($ticket->estado_id != 8) {
-            $ticket->update([ 'estado_id' => 7]);
+        //if ($ticket->estado_id != 8) {
+            $ticket->update([ 'estado_id' => 8]);
             $la_ot = TicketOt::where('ticket_id',$request->ticket_id)->first();
-            $la_ot->update([ 'estado_id' => 7]);
-            $estadito = "Ejecutado";
-        }
+            $la_ot->update([ 'estado_id' => 8]);
+            //$estadito = "Ejecutado";
+        //}
         
 
 
