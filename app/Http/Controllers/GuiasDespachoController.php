@@ -51,6 +51,9 @@ class GuiasDespachoController extends Controller
                                                 ->join('personaempresa AS p','gd.rut','=','p.id')
                                                 ->groupBy('gd.id')->get();
         return DataTables::of($data)
+            ->editColumn('nombre', function ($row) {
+                return $row->nombre.' <a class="fa fa-eye verCliente" attr="'.$row->rut.'" title="VER DATOS DEL CLIENTE"></a>';
+            })
             ->editColumn('detalles', function ($row) {
                 return $row->detalles.' <a class="fa fa-eye detalleGD" nro_gd="'.$row->nro_guia.'" attr="'.$row->id.'" title="VER"></a>';
             })
@@ -74,7 +77,7 @@ class GuiasDespachoController extends Controller
 
                 return $to_return;
             })
-            ->rawColumns(['detalles','opciones'])->make(true);
+            ->rawColumns(['nombre','detalles','opciones'])->make(true);
     }
 
 
@@ -209,13 +212,18 @@ class GuiasDespachoController extends Controller
         
     }
 
-    public function get_client_data($id){
+    public function get_client_data($id,$tipo=0){  /// tipo es para diferenciar la respuesta del front  a la del controller
 
         $cliente = DB::table('personaempresa AS p')->selectRaw('CONCAT(rut, "-", dv) AS rut, c.nombre AS ciudad, giro, p.nombre, direccion, correo')
                                 ->leftJoin('ciudades AS c','p.ciudad','=','c.id')
-                                ->where('p.id', $id)
-                                ->first();
-        return $cliente;
+                                ->where('p.id', $id);
+                                
+        if ($tipo == 0) {
+            return $cliente->first();
+        } else {
+            return DataTables::of($cliente->get())->make(true); 
+        }
+        
     }
 
     public function send_guia_bsale($id, $tipo=0){  // tipo es borrador o definitiva

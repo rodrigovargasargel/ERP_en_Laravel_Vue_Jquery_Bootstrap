@@ -20,6 +20,7 @@
 
 	@include('layouts.message')
     @include('guias.modal_detalle_gd')
+    @include('guias.modal_cliente')
 
     <!-- formulario -->
     <div class="container-fluid">
@@ -294,6 +295,39 @@
 
         }
     });
+
+    $(document).on('click', '.verCliente', function() {
+        $('#modal-cliente').modal('show');
+        // parametros para armar la data table
+        var id = $(this).attr('attr');
+
+        var url = "{{ url('guia/get_client_data') }}/"+id+"/1";
+        console.log(url);
+        try{
+            $('#tabla_cliente').DataTable({
+            	"autoWidth": false,
+            	"destroy": true,
+            	"paging": true,
+        		"searching": true,
+    	        "processing": true,
+    	        "serverSide": false,
+    	        "order": [[1, 'asc']],
+    	        "ajax": url,
+    	        "columns": [
+    	                    { data: 'rut', name: 'rut'},
+    	                    { data: 'nombre', name: 'nombre'},
+                            { data: 'giro', name: 'giro'},
+                            { data: 'direccion', name: 'direccion'},
+                            { data: 'ciudad', name: 'ciudad'},
+                            { data: 'correo', name: 'correo'},
+    	                 ],
+    	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+    	    });
+        } catch (e){
+            console.error(e);
+        }
+    });
+
 
     function puedo_grabar(){
         let rut = document.getElementById('rut').value
