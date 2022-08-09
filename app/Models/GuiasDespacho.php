@@ -9,8 +9,8 @@ class GuiasDespacho extends Model
     protected $table = 'guias_despacho';
     public $timestamps = true;
 
-    protected $fillable = [ 'nro_guia', 'id_bsale', 'id_guide_bsale', 'fecha', 'rut', 'tipo_guia' , 'ticket_ot_id', 
-                            'direccion_destino', 'destinatario', 'comuna_destino', 'usuarios_id'];
+    protected $fillable = [ 'nro_guia', 'id_bsale', 'id_guide_bsale', 'fecha', 'rut', 'tipo_guia', 'ticket_ot_id', 
+                            'direccion_destino', 'destinatario', 'comuna_destino', 'usuarios_id', 'urlPDF'];
 
     const GUIA_VENTA                = 1;
     const GUIA_VENTA_EFECTUAR       = 2;

@@ -35,10 +35,10 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="control-label"> Cliente: </label>
-                                    <select class="selectpicker form-control" name="rut" id="rut" data-live-search="true">
+                                    <select class="selectpicker form-control" name="rut" id="rut" data-live-search="true" onchange="cargaDireccion()">
                                         <option value="">-Digite y Seleccione-</option>
                                         @foreach($clientes as $cliente)
-                                            <option value="{{$cliente->id}}" rut="{{$cliente->rut}}">{{$cliente->rut}}-{{$cliente->dv}} | {{$cliente->nombre}}</option>
+                                            <option value="{{$cliente->id}}" rut="{{$cliente->rut}}" direccion="{{$cliente->direccion}}">{{$cliente->rut}}-{{$cliente->dv}} | {{$cliente->nombre}}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -93,13 +93,13 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <p class="control-label" for="button">Debe Grabar el encabezado para mostrar la opción de agregar detalle a la Guía de Despacho...</p>
+                                    <p class="control-label pAddDetalle" for="button">Debe Grabar el encabezado para mostrar la opción de agregar detalle a la Guía de Despacho...</p>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <p class="control-label" for="button">&nbsp;</p>
-                                    <button class="btn btn-primary pull-right" type="button" onclick="agregar_fila()"><i class="fa fa-plus" onclick="agregar_fila()"></i> Agregar detalle </button>
+                                    <button class="btn btn-primary pull-right btnAddDetalle" type="button" onclick="agregar_fila()"><i class="fa fa-plus" onclick="agregar_fila()"></i> Agregar detalle </button>
                                 </div>
                             </div>
                         </div>
@@ -107,11 +107,11 @@
                             <table class="tablita">
                                 <thead>
                                     <tr>
-                                        <th>Cantidad</th>
-                                        <th>Equipo</th>
-                                        <th>Observaciones</th>
-                                        <th>Valor</th>
-                                        <th>Opciones</th>
+                                        <th  width="10%">Cantidad</th>
+                                        <th  width="35%">Equipo</th>
+                                        <th  width="35%">Observaciones</th>
+                                        <th  width="10%">Valor</th>
+                                        <th  width="10%">Opciones</th>
                                     </tr>
                                 </thead>
                                 <tbody id="detalle_list">
@@ -132,14 +132,15 @@
         <table class="table table-bordered dataTabless">
             <thead>
                 <tr>
-                    <th class="table-success"> Fecha  </th>
-                    <th class="table-success"> Cliente </th>
-                    <th class="table-success"> Direccion Destino </th>
-                    <th class="table-success"> Ticket/OT </th>
-                    <th class="table-success"> N° Guía </th>
-                    <th class="table-success"> Tipo Guía </th>
-                    <th class="table-success"> Detalles </th>
-                    <th class="table-success"> Opciones </th>
+                    <th class="table-success" width="3%"> ID  </th>
+                    <th class="table-success" width="7%"> Fecha  </th>
+                    <th class="table-success" width="20%"> Cliente </th>
+                    <th class="table-success" width="28%"> Direccion Destino </th>
+                    <th class="table-success" width="7%"> Ticket/OT </th>
+                    <th class="table-success" width="7%"> N° Guía </th>
+                    <th class="table-success" width="10%"> Tipo Guía </th>
+                    <th class="table-success" width="5%"> Detalles </th>
+                    <th class="table-success" width="13%"> Opciones </th>
                 </tr>
             </thead>
             <tbody>
@@ -159,14 +160,15 @@
     let filas = 0;
     let guia_id = 0;
     let equipos = {!! json_encode($equipos) !!};
-
+    let tabla_datos = null;
     let guias = {
         id:0,
         rut:'',
         fecha:'',
         tipo_guia:5,
         direccion_destino:'',
-        observaciones:''
+        comuna_destino:'',
+        destinatario:''
     }
 
     let detalle = {
@@ -180,21 +182,31 @@
     function cargar_datos(data){
         $('#fecha').val(data.fecha);
         $('#rut').val(data.rut);
-        $('#tipo_guia').val(data.tipo_guia);
-        $('#direccion_destino').val(data.direccion_destino);
-        $('#observaciones').val(data.observaciones);
         $('#rut').trigger('change');
+
+        $('#tipo_guia').val(data.tipo_guia);
         $('#tipo_guia').trigger('change');
 
+        $('#direccion_destino').val(data.direccion_destino);
+        $('#comuna_destino').val(data.comuna_destino);
+        $('#destinatario').val(data.destinatario);
+        console.log(data);
         if (data.detalle != null) {
-            console.log("data detalle")
             data.detalle.forEach(function(fila){
-                console.log("filas", fila)
+                //console.log("filas", fila)
                 agregar_fila(fila);
             });
         } else {
             console.log("no detalle data")
         }
+    }
+
+    function cargaDireccion(){
+        let datito = $('#rut option:selected').attr('direccion');
+        if ($('#direccion_destino').val() == "") {
+            $('#direccion_destino').val(datito) 
+        }
+        console.log( "direccion_destino",$('#direccion_destino').val() , "datito", datito)
     }
 
     function limpiar_datos(){
@@ -204,13 +216,13 @@
 
 
     $(document).ready(function(){
-        $('.dataTabless').DataTable({
+        tabla_datos = $('.dataTabless').DataTable({
             pageLength: 20,
             //pagingType: "full_numbers",
             responsive: true,
             serverSide: true,
             processing: true,
-            order: [[4, "desc"]],
+            order: [[0, "desc"]],
             ajax:  "{{ url('guia/dataGuias') }}",
             dom: '<"html5buttons"B>lTfgitp',
             buttons: [
@@ -228,10 +240,11 @@
                 }
             ],
             columns: [
-                        { data: 'fecha', name: 'fecha', width: '10% !important'},
+                        { data: 'id', name: 'id', width: '5% !important'},
+                        { data: 'fecha', name: 'fecha', width: '7% !important'},
                         { data: 'nombre', name: 'nombre', width: '20% !important'},
-                        { data: 'direccion_destino', name: 'direccion_destino', width: '30% !important'},
-                        { data: 'ticket_id', name: 'ticket_id', width: '7% !important'},
+                        { data: 'direccion_destino', name: 'direccion_destino', width: '28% !important'},
+                        { data: 'ticket_id', name: 'ticket_id', width: '7% !important' },
                         { data: 'nro_guia', name: 'nro_guia', width: '7% !important'},
                         { data: 'tipo_guia', name: 'tipo_guia', width: '10% !important'},
                         { data: 'detalles', name: 'detalles', width: '6% !important'},
@@ -243,6 +256,10 @@
 
         var l = $( '.ladda-button' ).ladda();
 
+    });
+
+    $('#modalFormulario').on('hidden.bs.modal', function () {
+        tabla_datos.ajax.reload();
     });
 
 
@@ -297,6 +314,7 @@
 
     function grabar_formulario(){
         if (!puedo_grabar()) {
+            bootbox.alert('<p class="text-danger"><b>Debe completar los datos para crear la Guía</b></p>' );
             return false;
         }
 
@@ -330,6 +348,8 @@
                 guia_id = response.data.id;
                 $('.title-nro').html(guia_id);
                 $('.evento').html("Modificar");
+                $('.btnAddDetalle').css('visibility', 'visible');
+                $('.pAddDetalle').css('visibility', 'hidden');
                 bootbox.alert("Guía Despacho " + accion);
                 
                 tabla.ajax.reload();
@@ -353,7 +373,11 @@
         if (id == 0){
             $('.evento').html("Crear");
             $('.accion').html("Crear");
+            $('.btnAddDetalle').css('visibility', 'hidden');
+            $('.pAddDetalle').css('visibility', 'visible');
         } else {
+            $('.btnAddDetalle').css('visibility', 'visible');
+            $('.pAddDetalle').css('visibility', 'hidden');
             $.ajax({
                 type: 'GET',
                 dataType:'json',
@@ -368,6 +392,7 @@
                         direccion_destino:datos.data.direccion_destino,
                         comuna_destino:datos.data.comuna_destino,
                         destinatario:datos.data.destinatario,
+                        detalle:datos.data.detalle,
                     }
                     cargar_datos(guia);
                     $('.title-nro').html(datos.id);
@@ -407,7 +432,7 @@
         tds.innerHTML = td;
         tr.appendChild(tds);
                  
-        td = `<input name="observaciones[${filas}]" id="observaciones_${filas}" type="text" value="${data.observaciones}"
+        td = `<input name="observaciones[${filas}]" id="observaciones_${filas}" type="text" value="${data.observaciones ? data.observaciones : '' }"
             onchange="graba_detalle(${filas})" placeholder="Observaciones" class="form-control input-sm">`;
         tds = document.createElement("td");
         tds.innerHTML = td;
@@ -446,7 +471,7 @@
             let form = {
                     _token: "{{ csrf_token() }}",
                     _method: tipo,
-                    guias_despacho_id:guia_id,
+                    guias_despacho_id: guia_id,
                     equipo: equipo,
                     cantidad: cantidad,
                     observaciones: observaciones,
@@ -515,6 +540,30 @@
             }
         );
     };
+
+    $(document).on('click', '.generaPdf', function(e){
+	        var link = this.href;
+            
+	        e.preventDefault();
+	        swal({ 
+	                title: "¿Confirma Generación de Guía de Despacho?", 
+	                text: "Este proceso demora algunos segundos...", 
+	                type: "warning", 
+	                showCancelButton: true,
+	                cancelButtonText: "Cancelar", 
+	                cancelButtonColor: "#339933",
+	                confirmButtonColor: "#5cb85c",
+	                confirmButtonText: "¿Confirmar!", 
+	                closeOnConfirm: true
+	            },
+	            function(isConfirm){
+	                if(isConfirm){
+                        window.open(link, '_blank');
+                        setTimeout('location.reload()', 3000);
+	                }
+	            }
+	        );
+	    });
 
 </script>
 @stop

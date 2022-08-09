@@ -45,7 +45,7 @@ class GuiasDespachoController extends Controller
     public function dataGuias($estado='')
     {
         $data = DB::table('guias_despacho AS gd')->select('gd.id', 'gd.fecha', 'nro_guia', 'id_guide_bsale', 'p.nombre', 'gd.rut', 'tipo_guia', 'ticket_ot_id', 'direccion_destino',
-                                                    'gd.destinatario', 'comuna_destino', DB::raw('COUNT(gdet.guias_despacho_id) AS detalles, ot.ticket_id') )
+                                                    'gd.destinatario', 'comuna_destino', DB::raw('COUNT(gdet.guias_despacho_id) AS detalles, ot.ticket_id'), 'gd.urlPDF' )
                                                 ->leftJoin('guias_detalle AS gdet','gd.id','=','gdet.guias_despacho_id')
                                                 ->leftJoin('ticket_ot AS ot','gd.ticket_ot_id','=','ot.id')
                                                 ->join('personaempresa AS p','gd.rut','=','p.id')
@@ -59,12 +59,18 @@ class GuiasDespachoController extends Controller
             })
             ->addColumn('opciones', function ($a)  {
                 $to_return = "";
-                if(($a->nro_guia == "") || ($a->nro_guia == NULL))
-                    $to_return .= '<a class="btn-sm fa fa-edit fa-lg" onclick="modalFormulario('.$a->id.')" title="MODIFICAR"></a> | 
-                                    <a class="btn-sm fa fa-eye fa-lg" href="'.route('guia.send_guia_bsale', $a->id).'" target=”_blank”  title="GENERAR PDF BORRADOR"></a> | 
-                                    <a class="btn-sm fa fa-paper-plane fa-lg" href="'.route('guia.send_guia_bsale', [$a->id,1]).'" target=”_blank”  title="GENERAR GUIA PDF SII"></a>';
-                else
+                if(($a->nro_guia == "") || ($a->nro_guia == NULL)){
+                    $to_return .= '<a class="btn-sm fa fa-edit fa-lg" onclick="modalFormulario('.$a->id.')" title="MODIFICAR"></a>';
+                    if ($a->detalles > 0) {
+                        $to_return .= ' | <a class="generaPdf btn-sm fa fa-eye fa-lg" href="'.route('guia.send_guia_bsale', $a->id).'" target=”_blank” tipo="0" title="GENERAR PDF BORRADOR"></a> | 
+                                    <a class="generaPdf btn-sm fa fa-paper-plane fa-lg" href="'.route('guia.send_guia_bsale', [$a->id,1]).'" target=”_blank” tipo="1" title="GENERAR GUIA PDF SII"></a>';
+                    }
+                    
+                } elseif (($a->urlPDF != "") && ($a->urlPDF != NULL)){
+                    $to_return .= '<a class="btn-sm fa fa-file-pdf-o fa-lg" href="'.$a->urlPDF.'" target=”_blank”  title="VER GUIA PDF SII"></a>';
+                } else {
                     $to_return .= '<a class="btn-sm fa fa-file-pdf-o fa-lg" href="'.route('guia.get_guia_pdf_bsale', $a->id_guide_bsale).'" target=”_blank”  title="GUIA PDF SII"></a>';
+                }
 
                 return $to_return;
             })
@@ -190,6 +196,11 @@ class GuiasDespachoController extends Controller
         //Esto es sólo para poder visualizar lo que se está retornando
         $guiaBsale = json_decode($response, true);
         if (isset($guiaBsale["urlPdf"])) {
+            $guide = GuiasDespacho::where('id_guide_bsale', $id)->first();
+            if (isset($guide->id)) {
+                $guide->urlPDF = $guiaBsale["urlPdf"];
+                $guide->save();
+            }
             return redirect($guiaBsale["urlPdf"]);
         } else {
             return "No se encontró documento solicitado o no se pudo cargar";
@@ -238,15 +249,24 @@ class GuiasDespachoController extends Controller
             "address" => $data->direccion_destino,
             "declareSii" => $tipo,    // 0   no   1   si
             "recipient" => $data->destinatario,
-            "details" => $details,
-            "client" => [
-                "code" => "76722248-3",  	
+            "details" => $details,                          
+            "client" => [                                       
+                "code" => "76722248-3",
                 "municipality" => "Puerto Varas",
                 "activity" => "Telecomunicaciones",
                 "company" => "Teledata Chile SpA",
                 "city" => "PUERTO VARAS",
                 "email" => "informatico.alvarado@gmail.com",
                 "address" => "Terraplén 675"
+
+                // estos son los datos teledata
+                /* "code" => "76722248-3",
+                "municipality" => "Puerto Varas",
+                "activity" => "Telecomunicaciones",
+                "company" => "Teledata Chile SpA",
+                "city" => "PUERTO VARAS",
+                "email" => "informatico.alvarado@gmail.com",
+                "address" => "Terraplén 675" */
             ]
         );
         //dd($body);
@@ -278,7 +298,7 @@ class GuiasDespachoController extends Controller
         //Esto es sólo para poder visualizar lo que se está retornando
         $respuesta = json_decode($response, true);
 
-        if ($tipo == 1) {
+        if (($tipo == 1) && (isset($respuesta["guide"]["id"]))) {
             $data->id_bsale = $respuesta["id"];
             $data->id_guide_bsale = $respuesta["guide"]["id"];
             $data->nro_guia = $respuesta["guide"]["number"];
