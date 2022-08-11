@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Auth;
 use App\User;
 
+use DB;
 use Config;
 use DataTables;
 use Barryvdh\DomPDF\Facade as PDF;
@@ -61,11 +62,24 @@ class OrdenesCompraController extends Controller
         return view('ordenes_compra.index',['data'=>$data, 'proveedores'=>$proveedores, 'condiciones'=>$condiciones, 'bodegas'=>$bodegas]);
     }
 
-    
-    public function datatable($estado='')
+
+
+    public function datatable(Request $request, $estado='')
     {
-        if ((@Auth::user()->nivel_oc == 2) || (@Auth::user()->nivel_oc == 1)){
-            $user = @Auth::user()->id;
+        $user = @Auth::user()->id;
+
+        $data = DB::table('ordenes_compras')->select('ordenes_compras.*', 
+                            DB::raw('u.nombre AS usuario_creador, p.nombre AS proyectos, c.nombre AS oc_condiciones'),
+                            DB::raw('au.nombre AS area, pr.nombre AS proveedor, pr.correo AS proveedor_correo'),
+                            DB::raw('COUNT(det.id) AS detalles'))
+                ->leftJoin('oc_detalle AS det', 'ordenes_compras.id', '=', 'det.ordenes_compras_id')
+                ->leftJoin('usuarios AS u', 'ordenes_compras.usuarios_crea', '=', 'u.id')
+                ->leftJoin('ticket_area AS au', 'u.area_id', '=', 'au.id')
+                ->leftJoin('proyectos AS p', 'ordenes_compras.proyectos_id', '=', 'p.id')
+                ->leftJoin('oc_condiciones AS c', 'ordenes_compras.oc_condiciones_id', '=', 'c.id')
+                ->leftJoin('mantenedor_proveedores AS pr', 'ordenes_compras.mantenedor_proveedores_id', '=', 'pr.id');
+
+        /*if ((@Auth::user()->nivel_oc == 2) || (@Auth::user()->nivel_oc == 1)){
             $ids = OrdenesCompra::select('id')->pluck('id')->toArray();
 
             $data = OrdenesCompra::with(['oc_detalle'])
@@ -73,11 +87,12 @@ class OrdenesCompraController extends Controller
                         ->orderByDesc('fecha_oc');
         } else {
             $data = OrdenesCompra::with(['oc_detalle'])->orderByDesc('fecha_oc');
-        }
+        }*/
         if ($estado != '') {
             $data->where('estado_oc', $estado);
         }
-        $data->get();
+        $data->groupBy('ordenes_compras.id')->get();
+        $data->orderByDesc('fecha_oc')->get();
 
         return DataTables::of($data)
             ->editColumn('id', function ($row) {
@@ -88,12 +103,6 @@ class OrdenesCompraController extends Controller
             })
             ->editColumn('fecha_oc', function ($row) {
                 return date('d-m-Y H:i', strtotime(@$row->fecha_oc));
-            })
-            ->editColumn('usuarios_crea', function ($row) {
-                return @$row->usuario_creador->nombre;
-            })
-            ->editColumn('proyectos_id', function ($row) {
-                return @$row->proyectos->nombre;
             })
             ->editColumn('pagada', function ($row) {
                 $sel1 = ""; $sel2 = ""; $sel3 = "";
@@ -121,34 +130,41 @@ class OrdenesCompraController extends Controller
                     return '<td>'.$pagado.'</td>';
                 }
             })
-            ->editColumn('oc_condiciones_id', function ($row) {
-                return @$row->condiciones->nombre;
-            })
             ->editColumn('estado_oc', function ($row) {
-                return '<span class="'. @$row->badgesName() .'">'.  @$row->statusName() .' </span>';
+                return '<span class="'. OrdenesCompra::getBadgesText($row->estado_oc) .'">'. OrdenesCompra::getStatusText($row->estado_oc).' </span>';
             })
-            ->addColumn('area', function ($row) {
-                return @$row->usuario_creador->area->nombre;
-            })
-            ->addColumn('proveedor', function ($row) {
-                return @$row->proveedores->nombre;
-            })
-            ->addColumn('detalles', function ($row) {
-                return @$row->oc_detalle->count().' <i class="productos fa fa-eye" attr="'. $row->id .'"></i> ';
+            ->editColumn('detalles', function ($row) {
+                return @$row->detalles.' <i class="productos fa fa-eye" attr="'. $row->id .'"></i> ';
             })
             ->addColumn('opciones', function ($row)  {
-                $to_return = @$row->getCantComments($row->id).'<a class="btn-sm fa fa-comments" attr="'.$row->id.'" crea="'.@$row->usuario_creador->nombre.'" fecha="'.@$row->fecha_solicitud.'" est="'.$row->statusName().'" title="COMENTARIOS"></a>';
+                $to_return = OrdenesCompra::getCantComments($row->id).'<a class="btn-sm fa fa-comments" attr="'.$row->id.'" crea="'.@$row->usuario_creador.'" fecha="'.@$row->fecha_solicitud.'" est="'.OrdenesCompra::getStatusText($row->estado_oc).'" title="COMENTARIOS"></a>';
                 if ($row->estado_oc  <= OrdenesCompra::STATUS_APROBADA2)
                     $to_return .= '<a class="btn-sm fa fa-edit" href="'.route('ocs.edit', $row->id).'" title="EDITAR"></a>';
 
                 if (($row->estado_oc  == OrdenesCompra::STATUS_APROBADA2) && ((@Auth::user()->id == $row->usuarios_crea ) || (@Auth::user()->nivel_oc > 3) || (@Auth::user()->nivel_oc > 4)))
-                $to_return .= '<a class="btn-sm enviar fa fa-send" attr="'.$row->id.'" crea="'.@$row->usuario_creador->nombre.'" fecha="'.@$row->fecha_solicitud.'" est="'.$row->statusName().'" prov="'.@$row->proveedores->nombre.'" email="'.@$row->proveedores->correo.'"  title="ENVIAR POR EMAIL"></a>';
+                $to_return .= '<a class="btn-sm enviar fa fa-send" attr="'.$row->id.'" crea="'.@$row->usuario_creador.'" fecha="'.@$row->fecha_solicitud.'" est="'.OrdenesCompra::getStatusText($row->estado_oc).'" prov="'.@$row->proveedor.'" email="'.@$row->proveedor_correo.'"  title="ENVIAR POR EMAIL"></a>';
 
                 return $to_return;
             })
+            /*->filter(function ($query) use ($request) {
+                if ($request->has('usuario_creador')) {
+                    $query->where('u.nombre', 'like', "%{$request->get('usuario_creador')}%");
+                }
+                if ($request->has('area')) {
+                    $query->where('au.nombre', 'like', "%{$request->get('area')}%");
+                }
+                if ($request->has('proyectos')) {
+                    $query->where('p.nombre', 'like', "%{$request->get('proyectos')}%");
+                }
+                if ($request->has('proveedor')) {
+                    $query->where('pr.nombre', 'like', "%{$request->get('proveedor')}%");
+                }
+                if ($request->has('oc_condiciones')) {
+                    $query->where('c.nombre', 'like', "%{$request->get('oc_condiciones')}%");
+                }
+            })*/
             ->rawColumns(['opciones','detalles','estado_oc','id','pagada'])->make(true);
     }
-
 
 
     public function lista_filtro(Request $request)
@@ -568,7 +584,7 @@ class OrdenesCompraController extends Controller
 
     public function productos($id)
     {
-        $productos = OcDetalle::select('id', 'productos_id', 'producto_nombre', 'cantidad')->where('ordenes_compras_id', $id)->get();
+        $productos = OcDetalle::select('id', 'productos_id', 'producto_nombre', 'cantidad', 'total')->where('ordenes_compras_id', $id)->get();
         return DataTables::of($productos)
                     ->editColumn('productos_id', function ($t) {
                         return @$t->productos->marca->nombre." " .@$t->productos->modelo->nombre;

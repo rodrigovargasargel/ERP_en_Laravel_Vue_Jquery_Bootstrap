@@ -238,6 +238,13 @@ class TicketOtController extends Controller
                 else
                     $to_return .= '<a class="btn-sm fa fa-file-image-o images hidden image'.$a->id.'" href="'.route('ots.imagenes', $a->id).'" target=”_blank”  title="IMAGENES OT"></a>';
                 
+                // aca poner los estados y nivel o area que pueden generar guías ...
+                if(($a->ot_gd == NULL) || ($a->ot_gd == '')){
+                    $to_return .= '<a class="btn-sm fa fa-truck" href="'.route('guia.guia_desde_ot', $a->id).'" title="GENERAR GUIA DE DESPACHO"></a>';
+                } else {
+                    $to_return .= '<a class="btn-sm fa fa-file" href="'.route('guia.guia_desde_ot', $a->id).'" title="VER GUIA DE DESPACHO"></a>'; //mostrar_guia_ot
+                }
+
                     return $to_return;
             })
             ->rawColumns(['ticket_id', 'detalles','equipos','cobrable','opciones'])->make(true);
@@ -536,12 +543,12 @@ class TicketOtController extends Controller
         $estadito = "Cerrado";
         // TICKET EJECUTADO   (si no se ha cerrado)
         $ticket = Ticket::find( $request->ticket_id );
-        if ($ticket->estado_id != 8) {
-            $ticket->update([ 'estado_id' => 7]);
+        //if ($ticket->estado_id != 8) {
+            $ticket->update([ 'estado_id' => 8]);
             $la_ot = TicketOt::where('ticket_id',$request->ticket_id)->first();
-            $la_ot->update([ 'estado_id' => 7]);
-            $estadito = "Ejecutado";
-        }
+            $la_ot->update([ 'estado_id' => 8]);
+            //$estadito = "Ejecutado";
+        //}
         
 
 

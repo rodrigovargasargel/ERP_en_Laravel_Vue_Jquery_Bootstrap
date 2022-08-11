@@ -14,6 +14,7 @@
 						            <th style="width:10% !important">Cant</th>
 						            <th style="width:45% !important">Equipo / material</th>
 						            <th style="width:40% !important">Descripción</th>
+						            <th style="width:40% !important">Valor Total</th>
 						        </tr>
 						    </thead>
 						    <tbody></tbody>
