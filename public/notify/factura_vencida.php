@@ -271,10 +271,10 @@ function clean_text($string)
                             $mail->setFrom('no-reply@gmail.com', 'no-reply Factibilidades Teledata');
                             $mail->From = "teledatadte@teledata.cl";					//Sets the From email address for the message
                             $mail->FromName = "Teledata";				//Sets the From name of the message
-                            $destinatario = 'rvargas@teledata.cl';
+                            $destinatario = $main_mail;
                             $ArrayCopiados = array();
                             //$copiados = 'rvargas@teledata.cl, fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl';
-                            $copiados = 'varas.argel@gmail.com, rodrigo.vargas.ipla@gmail.com';
+                            $copiados = 'vargas@teledata.cl';
                             $ArrayCopiados = explode(", ", $copiados);
 
                             //Para enviar un correo formateado en HTML lo cargamos con la siguiente función. Si no, puedes meterle directamente una cadena de texto.
