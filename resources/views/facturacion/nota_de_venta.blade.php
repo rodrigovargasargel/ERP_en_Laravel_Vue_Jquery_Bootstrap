@@ -93,7 +93,7 @@
                                             <small>{{$fecha1}}</small>
                                         </td>
                                         <td>
-                                            <small>{{$compra->cliente->nombre}}</small>
+                                            <small>{{@$compra->cliente->nombre}}</small>
                                         </td>
                                         <td>
                                             <small>{{number_format($neto,0,',','.')}}</small>

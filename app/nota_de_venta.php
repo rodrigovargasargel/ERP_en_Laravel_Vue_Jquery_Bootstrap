@@ -33,6 +33,7 @@ class nota_de_venta extends Model
         return  $this->belongsTo(factura::class, 'factura_id','Id');
     }
     public function  hes(){
+        
         return $this->hasMany(nota_venta_hes::class, 'nota_venta_id');
     }
 

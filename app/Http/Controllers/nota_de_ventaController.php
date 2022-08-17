@@ -9,6 +9,7 @@ use App\mantenedor_tipo_pago_bsale;
 use App\Models\Cliente;
 use App\nota_de_venta;
 use App\nota_venta_detalle;
+use App\nota_venta_hes;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -28,7 +29,7 @@ class nota_de_ventaController extends Controller
         $sesenta_dias_antes=$endDate->toDateString();
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         //$tipo_pago= mantenedor_tipo_pago::query()->get();
-        $consulta = nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('hes')->with('factura')->with('clasificacion')->where('fecha','>=',$sesenta_dias_antes)->orderBy('id', 'desc')->get();
+        $consulta = nota_de_venta::query()->with('nota_venta_detalle')->with('responsable')->with('cliente')->with('hes')->with('factura')->with('clasificacion')->orderBy('id', 'desc')->get();
 
         //  dd($consulta[0]);
         return view('facturacion.nota_de_venta', ['consulta' => $consulta,'clientes'=>$clientes]);
@@ -171,7 +172,7 @@ class nota_de_ventaController extends Controller
                 }
 
                                 //ahora inserto los hes
-                                 /*
+                                 
                                  for ($i = 0; $i < $cont_hes; $i++) {
                                       // $num_hes = $request->hes[0]['hes'][$i]['num_hes'];
                                             // dd($num_hes);
@@ -181,7 +182,7 @@ class nota_de_ventaController extends Controller
                                              ['nota_venta_id' => $id_nota, 'num_hes' => $request->hes[0]['hes'][$i]['num_hes'], 'fecha_hes' => $request->hes[0]['hes'][$i]['fecha_hes']]
                                          );
                                      }
-                                    } */
+                                    } 
                 DB::commit();
             }
 
@@ -236,8 +237,10 @@ class nota_de_ventaController extends Controller
 
     public function editar($id_nv){
         $hoy = date('Y-m-d H:i:s');
+        //$sql=nota_de_venta::query()->where('id','=',$id_nv)->get();
         $sql=nota_de_venta::find($id_nv);
         $detalle=nota_venta_detalle::query()->where('nota_venta_id',$id_nv)->get();
+        $hes=nota_venta_hes::query()->where('nota_venta_id',$id_nv)->get();
 
         
 
@@ -248,7 +251,7 @@ class nota_de_ventaController extends Controller
        // $uf=28688;
         $clientes = Cliente::query()->orderBy('nombre', 'asc')->get();
         $tipo_pago_bsale = mantenedor_tipo_pago_bsale::query()->where('activo', '=', 1)->get();
-        return view('facturacion.nota_de_venta_editar', ['clientes' => $clientes, 'tipo_pago_bsale' => $tipo_pago_bsale, 'uf' => $uf, 'clasificacion'=>$clasificacion, 'nv'=>$sql, 'nv_det'=>$detalle]);
+        return view('facturacion.nota_de_venta_editar', ['clientes' => $clientes, 'tipo_pago_bsale' => $tipo_pago_bsale, 'uf' => $uf, 'clasificacion'=>$clasificacion, 'nv'=>$sql, 'nv_det'=>$detalle, 'hes'=>$hes]);
 
         }
 

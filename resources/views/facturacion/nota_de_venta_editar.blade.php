@@ -77,7 +77,34 @@
 
                                                         </select>
                                                     </div>
-                                                    <label class="text-success" id="label_hes"> {{$nv->numero_hes}} </label>
+                                                    <label class="text-success" id="label_hes"> 
+                                                        <div class="form-group">
+                                                            
+                                                            @if($hes->count() > 0)
+                                                                <table class="table">
+                                                                    <thead class="text-info">
+                                                                        <th>id</th>
+                                                                        <th>Numero Hes</th>
+                                                                        <th>Fecha Hes</th>
+                                                                        
+                                                                    </thead>
+                                                                    @foreach($hes as $hess)
+                                                                        <tr>
+                                                                            <td>{{$hess->id}}</td>
+                                                                            <td>{{$hess->num_hes}}</td>
+                                                                            <td>{{$hess->fecha_hes}}</td>
+                                                                            <!--<td><i class="fa fa-trash"></td>-->
+                                                                        </tr>
+                                                                    @endforeach
+                                                                </table>
+
+                                                            @endif
+                                                           
+
+                                                        </div>
+
+                                                     </label>
+                                                            
                                                 </div>
                                                 <div class="form-group">
                                                     <label>Referencia </label>
