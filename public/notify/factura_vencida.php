@@ -183,7 +183,7 @@ function clean_text($string)
                  <div class="mensaje">
                      <br>
                      <p>
-                     <br>Estimado Cliente '.utf8_encode($row["nombre"]).',  Destinatarios:  '.$main_mail.', '.$cc.' </br>
+                     <br>Estimado Cliente '.utf8_encode($row["nombre"]).': </br>
                      </p>
                      <br>Le recordamos que el DTE Nro <a href="'.$row["UrlPdfBsale"].'" target="_blank">   '.$row["NumeroDocumento"].' </a>, Por un monto de $ <a href="'.$row["UrlPdfBsale"].'" target="_blank"> '.number_format( $row["monto"],0,',','.').' </a>  Vence hoy.</br> 
                      </p>
@@ -274,7 +274,7 @@ function clean_text($string)
                             $destinatario = $main_mail;
                             $ArrayCopiados = array();
                             //$copiados = 'rvargas@teledata.cl, fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl';
-                            $copiados = 'vargas@teledata.cl';
+                            $copiados = 'rvargas@teledata.cl';
                             $ArrayCopiados = explode(", ", $copiados);
 
                             //Para enviar un correo formateado en HTML lo cargamos con la siguiente función. Si no, puedes meterle directamente una cadena de texto.
