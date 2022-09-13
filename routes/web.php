@@ -20,8 +20,7 @@ Route::group(['middleware' => ['auth']], function () {
             return view('home');
         });
 
-      /*  Route::post('/register', function () {
-            return view('auth.register');
+       /*Route::post('/register', );
         });*/
 
     Route::get('/','HomeController@index' )->name('home');

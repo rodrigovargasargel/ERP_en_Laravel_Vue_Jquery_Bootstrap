@@ -6,6 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class deudas2 extends Model
 {
-    protected $table = 'deudas2';
+    protected $table = 'deudas';
     public $timestamps = false;
 }

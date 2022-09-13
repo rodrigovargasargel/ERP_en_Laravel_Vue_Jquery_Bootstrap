@@ -113,7 +113,7 @@
 
                                     <div class="col-lg-12 table-responsive">
 
-                                        <table class=" table table-stripped  table-bordered " >
+                                        <table class=" table table-stripped  table-bordered table-hover dataTables-example " >
                                             <thead>
                                                 <tr>
                                                     <th data-toggle="true">Elije</th>
@@ -255,6 +255,19 @@
 
 
             });*/
+
+             $('.dataTables-example').DataTable({
+                pageLength: 10,
+                responsive: true,
+                order: [[ 1, "asc" ]],
+                dom: '<"html5buttons"B>lTfgitp',
+                buttons: [
+
+                    {extend: 'excel', title: 'Lista  de Productos e Insumos en Bodega Teledata'},
+                   
+                ]
+
+            });
 
         });
 
@@ -450,6 +463,8 @@
 
         })
 
+
+        
 
 
     </script>

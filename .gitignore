@@ -1,13 +1,13 @@
 /node_modules
 /public/hot
-/public/storage
+
 /public/excels/factibilidades/
 
 /vendor
 
 /storage/*.key
 
-/storage
+S
 
 
 composer.lock
