@@ -1,0 +1,292 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\User;
+use App\Models\Proyecto;
+use App\Models\Rendicion;
+use App\Models\RendicionTipo;
+use App\Models\RendicionDetalle;
+use Illuminate\Support\Facades\Auth;
+
+use DataTables;
+
+class RendicionController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    { 
+        $tipos = RendicionTipo::select('id','tipo')->get();
+        $proyectos = Proyecto::select('id','nombre')->get();
+        $usuarios = User::select('id', 'nombre')->get();
+        return view('rendiciones.index',['tipos'=>$tipos,'proyectos'=>$proyectos,'usuarios'=>$usuarios]);
+    }
+
+    public function datatable()
+    {
+        $data = Rendicion::orderByDesc('created_at')->get();
+        $usuarios = User::select('id', 'nombre')->get();
+
+        return DataTables::of($data)
+            ->editColumn('usuarios_id', function ($t) use($usuarios) {
+                $dato = $usuarios->where('id', $t->usuarios_id)->first();
+                return @$dato->nombre ;
+            })
+            ->editColumn('fecha_rendicion', function ($t) {
+                return @date('d-m-Y',strtotime($t->fecha_rendicion));
+            })
+            ->editColumn('vobo1', function ($t) use($usuarios) {
+                $dato = $usuarios->where('id', $t->vobo1)->first();
+                return @$dato->nombre ;
+            })
+            ->editColumn('rendido', function ($t) {
+                return $t->rendido.' <a class="fa fa-eye detalleRend" attr="'.$t->id.'" title="VER"></a>';
+            })
+            ->addColumn('opciones', function ($t)  {
+                return '<a class="btn-sm fa fa-edit" onclick="modalFormulario('.$t->id.')" title="MODIFICAR"></a>';
+            })
+            ->rawColumns(['opciones'])->make(true);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'fecha'=>'required',
+        ]);
+
+        $request['usuarios_id'] = @$request['usuario'];
+        $request['fecha_rendicion'] = $request['fecha'];
+        $data = Rendicion::create($request->except(['_method','_token','usuario','fecha']));
+
+        return response()->json([
+            'data'=>$data->only('id')
+        ], 200);
+    }
+
+
+    /**
+     * Store a newly rendicion detail in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store_detalle(Request $request)
+    {
+        
+
+        $request->validate([
+            'rendiciones_id'=>'required',
+            'tipo'=>'required',
+            'fecha'=>'required',
+            'comprobante'=>'required',
+            'valor'=>'required',
+        ]);
+
+        $user_rend = Rendicion::find($request['rendiciones_id']);
+        if ( $this->tengoAcceso($user_rend) ) {
+            $request['rendicion_tipos_id'] = $request['tipo'];
+            $data = RendicionDetalle::create($request->except(['_method','_token','tipo']));
+            return response()->json([
+                'data'=>$data->only('id')
+            ], 200);
+        } else {
+            request()->validate(['usuario' => ' Usuario Incorrecto']);
+        }
+
+    }
+
+    private function tengoAcceso($data){
+        $status = false;
+        $user_logged = Auth::user()->id;
+        if ( isset($data->usuarios_id) && ($user_logged == $data->usuarios_id )) {
+            $status = true;
+        }
+        return $status;
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        $data = Rendicion::find($id);
+        if (isset($data->fecha_rendicion)){
+            $data->fecha_rendicion = date('Y-m-d', strtotime($data->fecha_rendicion));
+        }
+        if ( $this->tengoAcceso($data) ) {
+            $detalle = RendicionDetalle::where('rendiciones_id', $id)->get();
+            $data->detalle = $detalle;
+            return response()->json([
+                'data'=>$data->toArray()
+            ], 200);
+        } else {
+            return response()->json(['error' => 'Usuario sin Permisos']);
+        }
+    }
+
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, Rendicion $data)
+    {
+        $request->validate([
+            'monto_recibido'=>'required',
+            'fecha_rendicion'=>'required',
+            'usuarios_id'=>'required',
+        ]);
+        
+        if ( $this->tengoAcceso($data) ) {
+            $data->fill($request->except(['_method','_token']))->save();
+
+            return response()->json([
+                'data'=>$data->only('id')
+            ], 200);
+        } else {
+            request()->validate(['usuario' => 'Usuario sin Permisos']);
+        }
+    }
+
+
+    /**
+     * Update the specified detail resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update_detalle(Request $request, $id)
+    {
+        $request->validate([
+            'rendiciones_id'=>'required',
+            'tipo'=>'required',
+            'fecha'=>'required',
+            'comprobante'=>'required',
+            'valor'=>'required',
+        ]);
+
+        $detalle = RendicionDetalle::find($id);
+        if (isset($detalle->rendiciones_id)) {
+            $data = Rendicion::find($detalle->rendiciones_id);
+            if ( $this->tengoAcceso($data) ) {
+                $detalle->tipo = $request['tipo'];
+                $detalle->proyectos_id = $request['proyectos_id'];
+                $detalle->fecha = $request['fecha'];
+                $detalle->comprobante = $request['comprobante'];
+                $detalle->descripcion = $request['descripcion'];
+                $detalle->valor = $request['valor'];
+                if ($request->has('archivo')) {
+                    $detalle->archivo = $request['archivo'];
+                }
+                $detalle->save();
+                return response()->json([
+                    'data'=>$detalle->only('id')
+                ], 200);
+            } else {
+                request()->validate(['usuario' => 'Usuario sin Permisos']);
+            }
+        } else {
+            request()->validate(['usuario' => 'Usuario sin Permisos']);
+        }
+        
+    }
+
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        $data = Rendicion::find($id);
+        if ( $this->tengoAcceso($data) ) {
+            $status = $data->destroy();
+            return response()->json(["success" => $status]);
+        } else {
+            request()->validate(['usuario' => 'Usuario sin Permisos']);
+        }  
+        
+    }
+
+
+    /**
+     * Remove the specified detail resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy_detalle( $id)
+    {
+        $detalle = RendicionDetalle::find($id);
+        if(isset($detalle->id)){
+            $data = Rendicion::find($detalle->rendiciones_id);
+            if ( $this->tengoAcceso($data) ) {
+                $det = RendicionDetalle::find($id)->delete();
+                return response()->json([
+                    'data'=>$detalle->only('id')
+                ], 200);
+            } else {
+                request()->validate(['usuario' => 'Usuario sin Permisos']);
+            } 
+        } else {
+            return response()->json([
+                'data'=>['id' => 0]
+            ], 200);
+        }
+    }
+
+    public function subir_fotos(Request $request){
+        $msg = "";
+        $cont = 0;
+        $path = '';
+        if (($request->arr_fotos != null) || ($request->arr_fotos != "")) {
+            foreach ($request->arr_fotos as $photo) {
+                $extension = $photo->extension();
+                $filename = $photo->store('public/archivos');
+                $path = str_replace('public/archivos/', '', $filename);
+
+                if ($request->has('detalle_id') && ( $request->detalle_id > 0)) {
+                    $detalle = RendicionDetalle::find($request->detalle_id);
+                    if (isset($detalle->rendiciones_id)) {
+                        $data = Rendicion::find($detalle->rendiciones_id);
+                        if ( $this->tengoAcceso($data) ) {
+                            $detalle->archivo = $path;
+                            $detalle->save();
+                        } else {
+                            request()->validate(['usuario' => 'Usuario sin Permisos']);
+                        }
+                    } else {
+                        request()->validate(['archivo' => 'ID detalle recibido no se encuentra']);
+                    }
+                }
+                $cont++;
+            }
+            $msg = "OK ".$cont." Imagen(es) Guardada(s)";
+        } else {
+            $msg = "ERROR, no hay imagenes";
+            return response()->json([ 'success' => true, 'mensaje' => $msg  ], 400);
+        }
+        return response()->json([ 'success' => true, 'mensaje' => $msg, 'path' => $path ], 200);
+   }
+
+}

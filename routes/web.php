@@ -38,7 +38,8 @@ Route::group(['middleware' => ['auth']], function () {
             'ots'           => 'TicketOtController',
             'solicitudes'   => 'OcSolicitudController',
             'ocs'           => 'OrdenesCompraController',
-            'guias'           => 'GuiasDespachoController',
+            'guias'         => 'GuiasDespachoController',
+            'rendiciones'   => 'RendicionController',
 
         ]);
 
@@ -72,6 +73,15 @@ Route::group(['middleware' => ['auth']], function () {
         Route::delete('/guia/detalle/{id}', 'GuiasDespachoController@destroy_detalle');
         Route::get('/guia/guia_desde_ot/{id}', 'GuiasDespachoController@guia_desde_ot')->name('guia.guia_desde_ot');
         Route::get('/guia/get_client_data/{id}/{tipo}', 'GuiasDespachoController@get_client_data');
+
+
+        //RUTAS RENDICIONES
+        Route::get('/rendicion/detalle/{id}', 'RendicionController@detalle')->name('rendicion.detalle');
+        Route::post('/rendicion/store_detalle', 'RendicionController@store_detalle');
+        Route::put('/rendicion/update_detalle/{id}', 'RendicionController@update_detalle');
+        Route::delete('/rendicion/detalle/{id}', 'RendicionController@destroy_detalle');
+        Route::get('/rendicion/datatable', 'RendicionController@datatable')->name('rendicion.datatable');
+        Route::post('/rendicion/subir_foto', 'RendicionController@subir_fotos')->name('rendicion.subir_foto');
 
         // RUTAS OTs
          
