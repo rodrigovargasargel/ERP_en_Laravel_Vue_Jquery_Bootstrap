@@ -211,12 +211,12 @@
 						@if ($data->empresa == 0 )
 							selected
 						@endif
-						> -- CBT -- </option>
+						> -- CVT -- </option>
 					</select>
 				@else
 					<p>
 						@if ($data->empresa == 0 )
-							CBT
+							CVT
 						@else
 							TELEDATA
 						@endif
