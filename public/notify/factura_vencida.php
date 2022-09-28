@@ -19,6 +19,7 @@ $telefono = '';
 $mensaje = '';
 $cc="";
 $contador=0;
+$hoy = date('Y-m-d H:i:s');
 function clean_text($string)
 {
     $string = trim($string);
@@ -292,8 +293,17 @@ function clean_text($string)
                             }
 
 
-                            $mail->Send();
+                           // $mail->Send();
+                                
 
+
+                            $insert="insert into mail_envio_cobranza values ('', '".$row["Rut"] . " ', '".$row["nombre"]."','".$main_mail."','".$row["NumeroDocumento"]."','".$row["Id"]."', '".$row["UrlPdfBsale"]."', '".$row["$hoy"]."' )";
+
+                            $result=$conn->query($insert);
+
+                            echo $insert;
+
+                        
                         }
                     } else {
                         echo "0 results".$result->num_rows;
@@ -305,7 +315,7 @@ function clean_text($string)
                 }
                     $conn->close();
 
-
+            
 
 
 ?>
