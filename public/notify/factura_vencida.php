@@ -293,13 +293,13 @@ function clean_text($string)
                             }
 
 
-                           // $mail->Send();
+                            $mail->Send();
                                 
 
 
-                            $insert="insert into mail_envio_cobranza values ('', '".$row["Rut"] . " ', '".$row["nombre"]."','".$main_mail."','".$row["NumeroDocumento"]."','".$row["Id"]."', '".$row["UrlPdfBsale"]."', '".$row["$hoy"]."' )";
+                            $insert="insert into mail_envios_cobranzas values ('', '".$row["Rut"] . " ', '".$row["nombre"]."','".$main_mail."','".$row["NumeroDocumento"]."','".$row["Id"]."', '".$row["UrlPdfBsale"]."', '".$hoy."' )";
 
-                            $result=$conn->query($insert);
+                            $insertar_pico=$conn->query($insert);
 
                             echo $insert;
 
