@@ -1,0 +1,227 @@
+@extends('layouts.app')
+@section('title', 'Listado de Documentos de Terceros')
+@section('content')
+
+<style type="text/css">.bg-info{background-color:#98bfbf; color:#ffffff;}
+                        .dataTabless>thead>tr>th{background-color: #2775c8!important;color:white!important;}
+                        .tablita{border-collapse:separate;border-spacing: 10px 5px;}</style>
+<div class="container-fluid">
+	<div class="row">
+		<div class="col-sm-8 col-lg-8">
+			<h2 class="text-center">Listado de Documentos de Terceros</h2>
+		</div>
+		<div class="col-sm-4  col-lg-4">
+            <div class="col-sm-3 col-lg-3">
+                <div class="form-group">
+                    <label> Mes </label>
+                    <select name="mes" id="mes" class="form-control" >
+                        <option value="">--- Seleccione Mes --- </option>
+                        @for ($i = 1; $i < 13; $i++)
+                            <option value="{{$i}}">{{str_pad($i, 2, "0", STR_PAD_LEFT)}} - {{ $meses[(date("m", mktime(0, 0, 0, $i, 10)) -1)] }}</option>
+                        @endfor
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-3 col-lg-3">
+                <div class="form-group">
+                    <label> Año </label>
+                    <select name="periodo" id="periodo" class="form-control" >
+                        <option value=""> --- Seleccione Periodo --- </option>
+                        <option value="{{date("Y")}}">{{date("Y")}}</option>
+                        <option value="{{date("Y", strtotime('-1 year'))}}">{{date("Y", strtotime('-1 year'))}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-6 head-list" style="padding: 10px;">
+                <button class="btn btn-success pull-right" onclick="actualizarPeriodo()" ><i class="fa fa-plus"></i> <b>Actualizar Periodo</b> </button>
+            </div>
+		</div>
+	</div>
+
+	<hr class="hr-sin-top">
+
+	@include('layouts.message')
+    @include('guias.modal_cliente')
+
+    <div  class="table-responsive">
+        <table class="table table-bordered dataTabless">
+            <thead>
+                <tr>
+                    <th class="table-success" width="6%"> Tipo Doc  </th>
+                    <th class="table-success" width="7%"> Documento  </th>
+                    <th class="table-success" width="7%"> Fecha Emisión </th>
+                    <th class="table-success" width="7%"> Recepcion SII </th>
+                    <th class="table-success" width="4%"> Año </th>
+                    <th class="table-success" width="3%"> Mes </th>
+                    <th class="table-success" width="9%"> RUT </th>
+                    <th class="table-success" width="29%"> Cliente </th>
+                    <th class="table-success" width="7%"> Total </th>
+                    <th class="table-success" width="4%"> Considerar </th>
+                    <th class="table-success" width="7%"> SII Status </th>
+                    <th class="table-success" width="10%"> Opciones </th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+    </div>
+	<p class="text-center text-primary"><small> -- . -- </small></p>
+</div>
+
+@endsection
+
+@section('mijava')
+
+<script type="text/javascript">
+    let tabla_datos;
+
+
+    $(document).ready(function(){
+        tabla_datos = $('.dataTabless').DataTable({
+            pageLength: 20,
+            //pagingType: "full_numbers",
+            responsive: true,
+            serverSide: true,
+            processing: true,
+            order: [[0, "desc"]],
+            ajax:  "{{ url('docs3/dataTerceros') }}",
+            dom: '<"html5buttons"B>lTfgitp',
+            buttons: [
+                {extend: 'excel', title: 'Documentos de Terceros - Teledata'},
+                {extend: 'pdf', title: 'Documentos de Terceros - Teledata'},
+                {extend: 'print',
+                    customize: function (win){
+                        $(win.document.body).addClass('white-bg');
+                        $(win.document.body).css('font-size', '10px');
+
+                        $(win.document.body).find('table')
+                            .addClass('compact')
+                            .css('font-size', 'inherit');
+                    }
+                }
+            ],
+            columns: [
+                        { data: 'tipo_documento', name: 'tipo_documento', width: '6% !important'},
+                        { data: 'nro_documento', name: 'nro_documento', width: '7% !important'},
+                        { data: 'fecha_emision', name: 'fecha_emision', width: '7% !important'},
+                        { data: 'recepcion_sii', name: 'recepcion_sii', width: '7% !important'},
+                        { data: 'year', name: 'year', width: '4% !important' },
+                        { data: 'mes', name: 'mes', width: '3% !important' },
+                        { data: 'client_code', name: 'client_code', width: '9% !important'},
+                        { data: 'client_activity', name: 'client_activity', width: '29% !important'},
+                        { data: 'monto_total', name: 'monto_total', class:'text-right', width: '7% !important'},
+                        { data: 'considerar', name: 'considerar', class:'text-center', width: '4% !important'},
+                        { data: 'sii_status', name: 'sii_status', width: '7% !important'},
+                        { data: 'opciones', name: 'opciones', width: '10% !important'}
+                    ],
+            language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+        });
+
+    });
+
+    $('#modalFormulario').on('hidden.bs.modal', function () {
+        tabla_datos.ajax.reload();
+    });
+
+
+    $(document).on('click', '.verCliente', function() {
+        $('#modal-cliente').modal('show');
+        // parametros para armar la data table
+        var id = $(this).attr('attr');
+
+        var url = "{{ url('guia/get_client_data') }}/"+id+"/1";
+        console.log(url);
+        try{
+            $('#tabla_cliente').DataTable({
+            	"autoWidth": false,
+            	"destroy": true,
+            	"paging": true,
+        		"searching": true,
+    	        "processing": true,
+    	        "serverSide": false,
+    	        "order": [[1, 'asc']],
+    	        "ajax": url,
+    	        "columns": [
+    	                    { data: 'rut', name: 'rut'},
+    	                    { data: 'nombre', name: 'nombre'},
+                            { data: 'giro', name: 'giro'},
+                            { data: 'direccion', name: 'direccion'},
+                            { data: 'ciudad', name: 'ciudad'},
+                            { data: 'correo', name: 'correo'},
+    	                 ],
+    	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+    	    });
+        } catch (e){
+            console.error(e);
+        }
+    });
+
+
+    function actualizarPeriodo(fila){
+        let mes = $('#mes option:selected').val()
+        let periodo = $('#periodo option:selected').val()
+
+        if (!mes || !periodo) {
+            bootbox.alert("Primero seleccione Mes y Año");
+            return;
+        }
+        swal({ 
+                title: "¿Seguro(a) que desea actualizar este período?", 
+                text: "Este proceso demora varios segundos...", 
+                type: "warning", 
+                showCancelButton: true,
+                cancelButtonText: "Cancelar", 
+                confirmButtonColor: "#DD6B55 !important;", 
+                confirmButtonText: "Si, dale no más!", 
+                closeOnConfirm: true
+            },
+            function(isConfirm){
+                if(isConfirm){
+                    let dialoguito = bootbox.dialog({ message: '<div class="text-center"><i class="fa fa-spin fa-spinner"></i> Conectando a BSale...</div>', closeButton: true });
+                    $.ajax({
+                        url: "{{url('docs3/get_docs3_bsale')}}/"+periodo+"/"+mes,
+                        type: 'GET',
+                        success: function (data){
+                            dialoguito.modal('hide');
+                            tabla_datos.ajax.reload();
+                            bootbox.alert("Proceso concluido");
+                        },
+                        error: function (data) {
+                            dialoguito.modal('hide');
+                            bootbox.alert(data);
+                        }
+                    });
+                    
+                }
+            }
+        );
+    };
+
+
+    $(document).on('click', '.generaPdf', function(e){
+        var link = this.href;
+        
+        e.preventDefault();
+        swal({ 
+                title: "¿Confirma Generación de Guía de Despacho?", 
+                text: "Este proceso demora algunos segundos...", 
+                type: "warning", 
+                showCancelButton: true,
+                cancelButtonText: "Cancelar", 
+                cancelButtonColor: "#339933",
+                confirmButtonColor: "#5cb85c",
+                confirmButtonText: "¿Confirmar!", 
+                closeOnConfirm: true
+            },
+            function(isConfirm){
+                if(isConfirm){
+                    window.open(link, '_blank');
+                    setTimeout('location.reload()', 3000);
+                }
+            }
+        );
+    });
+
+</script>
+@stop
