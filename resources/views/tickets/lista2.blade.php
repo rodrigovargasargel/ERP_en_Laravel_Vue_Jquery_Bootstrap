@@ -528,12 +528,12 @@
         $('#form_archivos').on('submit',function(e) {
             e.preventDefault(e);
             var dis=this;
-            // console.log( id_report);
+            console.log( id_report);
             console.log(dis);
             $.ajax({
 
                 url: '{{url('/')}}/ticket/subir_archivos',
-                type: $(dis).attr("method"),
+                type: "POST",
                 dataType: "JSON",
                 data: new FormData(this),
                 processData: false,
