@@ -100,8 +100,8 @@ class GuiasDespachoController extends Controller
     public function get_guias_bsale(){
 
         $variables_globales = variables_globales::query()->get();
-        // $access_token = $variables_globales[0]['token_produccion'];
-        $access_token = $variables_globales[0]['token_prueba'];
+         $access_token = $variables_globales[0]['token_produccion'];
+        //$access_token = $variables_globales[0]['token_prueba'];
 
         $url = 'https://api.bsale.cl/v1/shippings.json?limit=5&offset=53';
 
@@ -135,8 +135,8 @@ class GuiasDespachoController extends Controller
     public function get_guia_detalle_bsale($id){
 
         $variables_globales = variables_globales::query()->get();
-        // $access_token = $variables_globales[0]['token_produccion'];
-        $access_token = $variables_globales[0]['token_prueba'];
+         $access_token = $variables_globales[0]['token_produccion'];
+        //$access_token = $variables_globales[0]['token_prueba'];
 
         //$url='https://api.bsale.cl/v1/shippings/'.(int)$id.'/details.json';
         $url='https://api.bsale.cl/v1/documents/'.(int)$id.'/details.json';
@@ -171,8 +171,8 @@ class GuiasDespachoController extends Controller
     public function get_guia_pdf_bsale($id){
 
         $variables_globales = variables_globales::query()->get();
-        // $access_token = $variables_globales[0]['token_produccion'];
-        $access_token = $variables_globales[0]['token_prueba'];
+        $access_token = $variables_globales[0]['token_produccion'];
+        //$access_token = $variables_globales[0]['token_prueba'];
 
         $url='https://api.bsale.cl/v1/documents/'.(int)$id.'.json';
         $headers = array(
@@ -229,8 +229,8 @@ class GuiasDespachoController extends Controller
     public function send_guia_bsale($id, $tipo=0){  // tipo es borrador o definitiva
 
         $variables_globales = variables_globales::query()->get();
-        // $access_token = $variables_globales[0]['token_produccion'];
-        $access_token = $variables_globales[0]['token_prueba'];
+         $access_token = $variables_globales[0]['token_produccion'];
+        //$access_token = $variables_globales[0]['token_prueba'];
 
         $url='https://api.bsale.cl/v1/shippings.json';
 
