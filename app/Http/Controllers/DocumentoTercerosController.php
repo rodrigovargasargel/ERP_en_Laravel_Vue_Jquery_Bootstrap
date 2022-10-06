@@ -61,7 +61,8 @@ class DocumentoTercerosController extends Controller
                 if (($a->urlPDF != "") && ($a->urlPDF != NULL)){
                     $to_return .= '<a class="btn-sm fa fa-file-pdf-o fa-lg" href="'.$a->urlPDF.'" target=”_blank”  title="VER DOCUMENTO PDF SII"></a>';
                 } else {
-                    $to_return .= '<a class="btn-sm fa fa-file-pdf-o fa-lg" href="'.url('docs3/get_docs_pdf_bsale', $a->id_bsale).'" target=”_blank”  title="TRAER PDF DESDE SII"></a>';
+                    $to_return .= '<a class="btn-sm fa fa-close fa-lg" href="#"  title="NO TIENE PDF"></a>';
+                   // $to_return .= '<a class="btn-sm fa fa-file-pdf-o fa-lg" href="'.url('docs3/get_docs_pdf_bsale', $a->id_bsale).'" target=”_blank”  title="TRAER PDF DESDE SII"></a>';
                 }
                 return $to_return;
             })
