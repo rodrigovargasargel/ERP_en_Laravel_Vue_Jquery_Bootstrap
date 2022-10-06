@@ -160,6 +160,9 @@
                             <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2" class="text-success"><i class="fa fa-files-o text-success"> </i> Gestión de DTE Emitidos</span> </a>
                         </li>
 
+                        <li>
+                            <a href="{{ url('/docs3') }}" ><i class="fa fa-envelope"> </i>Documentos de Terceros <span class="nav-label"></span> </a>
+                        </li>
                                 @if (@Auth::user()->tipo_usuario !=4 )
                                      <li>
 

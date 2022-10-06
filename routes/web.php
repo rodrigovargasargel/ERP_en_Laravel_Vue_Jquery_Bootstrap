@@ -72,6 +72,14 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/guia/guia_desde_ot/{id}', 'GuiasDespachoController@guia_desde_ot')->name('guia.guia_desde_ot');
         Route::get('/guia/get_client_data/{id}/{tipo}', 'GuiasDespachoController@get_client_data');
 
+
+        // DOCUMENTOS DE TERCEROS
+        Route::get('/docs3/get_docs3_bsale/{year}/{mes}', 'DocumentoTercerosController@get_docs3_bsale')->name('docs3.get_docs3_bsale');
+        Route::get('/docs3/get_docs_pdf_bsale', 'DocumentoTercerosController@get_docs_pdf_bsale')->name('docs3.get_docs_pdf_bsale');
+        Route::get('/docs3/dataTerceros/{documento?}', 'DocumentoTercerosController@dataTerceros')->name('docs3.dataTerceros');
+        Route::get('/docs3', 'DocumentoTercerosController@index')->name('docs3.index');
+
+
         // RUTAS OTs
          
         Route::get('/ots_tickets', 'TicketOtController@tickets')->name('ots.tickets');
