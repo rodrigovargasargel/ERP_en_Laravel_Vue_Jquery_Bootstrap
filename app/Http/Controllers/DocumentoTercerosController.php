@@ -76,8 +76,8 @@ class DocumentoTercerosController extends Controller
             $documentos = DocumentoTerceros::where('correo_enviado', 0)->get();
             if($documentos->count() > 0) {
                 $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
-                //$cc = 'teledatadte@teledata.cl';
-                $cc = 'jdanielalv@gmail.com';
+                $cc = 'teledatadte@teledata.cl';
+                //$cc = 'jdanielalv@gmail.com';
                 $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
                 Mail::to($usuarios)->cc($cc)->send(new EmailDocumentosNuevos($documentos,1));
                 if (Mail::failures()) {
