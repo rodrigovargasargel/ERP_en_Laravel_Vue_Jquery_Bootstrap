@@ -48,13 +48,20 @@ class DocumentoTercerosController extends Controller
                 return ' <span title="'.@$find->documento.'" >'.$row->tipo_documento.' '.@$find->nombre_corto.'</a>';
             })
             ->editColumn('client_code', function ($row) {
-                return $row->client_code.' <a class="fa fa-eye verCliente" attr="'.$row->rut.'" title="VER DATOS DEL PROVEEDOR"></a>';
+                return $row->client_code.' <a class="fa fa-eye verCliente" attr="'.$row->rut.'" 
+                rut="'.$row->client_code.'" name="'.$row->client_activity.'" 
+                title="VER DATOS DEL PROVEEDOR"></a>';
             })
             ->editColumn('monto_total', function ($row) {
                 return @number_format($row->monto_total,0,',','.');
             })
             ->editColumn('considerar', function ($row) {
                 return $row->considerar == 1 ? "SI" : "NO";
+            })
+            ->addColumn('status_color', function ($row) use ($doc_sii) {
+                $find = $doc_sii->where('id', $row->tipo_documento)->first();
+                $te_das_color = isset($find->color) ? $find->color: '';
+                return $te_das_color;
             })
             ->addColumn('opciones', function ($a)  {
                 $to_return = "";
@@ -92,8 +99,70 @@ class DocumentoTercerosController extends Controller
             } else {
                 return 0;
             }
-            
         }
+    }
+
+    public function get_docs3_dia(){
+        $year = date("Y");;
+        $mes = date("m");;
+
+        $respuesta = $this->consulta_docs3_bsale($year, $mes);
+
+        if (isset($respuesta["count"])) {
+            $cant = $respuesta["count"];
+            $offset = 0;
+        }
+
+        if (isset($respuesta["items"])) {
+            foreach ($respuesta["items"] as $value) {
+                if (isset($value["id"])) {
+                    $doc = DocumentoTerceros::where('id_bsale',$value["id"])->first();
+                    if( $value["id"] == 6898 ) dd($value);
+
+                    if (isset($doc->id)) {
+                        // ya existe ... se actualiza
+                        $doc->tipo_documento = $value["codeSii"];
+                        $doc->nro_documento = $value["number"];
+                        $doc->fecha_emision = @date('Y-m-d', $value["emissionDate"]);
+                        $doc->recepcion_sii = @date('Y-m-d', $value["siiReceptionDate"]);
+                        $doc->rut = $value["clientCode"];
+                        $doc->client_code = $value["clientCode"];
+                        $doc->client_activity = $value["clientActivity"];
+                        $doc->year = $value["year"];
+                        $doc->mes = $value["month"];
+                        $doc->monto_total = $value["totalAmount"];
+                        $doc->considerar = $value["include"];
+                        $doc->sii_status = @implode(",", $value["siiStatus"]);
+                        $doc->urlPDF = @$value["urlPdf"];
+                        $doc->save();
+                    } else {
+                        $doc = new DocumentoTerceros;
+                        $doc->id_bsale = $value["id"];
+                        $doc->tipo_documento = $value["codeSii"];
+                        $doc->nro_documento = $value["number"];
+                        $doc->fecha_emision = @date('Y-m-d', $value["emissionDate"]);
+                        $doc->recepcion_sii = @date('Y-m-d', $value["siiReceptionDate"]);
+                        $doc->rut = $value["clientCode"];
+                        $doc->client_code = $value["clientCode"];
+                        $doc->client_activity = $value["clientActivity"];
+                        $doc->year = $value["year"];
+                        $doc->mes = $value["month"];
+                        $doc->monto_neto = $value["netAmount"];
+                        $doc->monto_iva = $value["ivaAmount"];
+                        $doc->monto_total = $value["totalAmount"];
+                        $doc->considerar = $value["include"];
+                        $doc->sii_status = @implode(",", $value["siiStatus"]);
+                        $doc->urlPDF = @$value["urlPdf"];
+                        $doc->save();
+                    }
+                }
+            }
+        }
+
+        $this->enviar_correo_docs_nuevos();
+        return response()->json([
+            'data'=>"OK"
+        ], 200);
     }
 
     public function get_docs3_bsale($year, $mes){
@@ -244,22 +313,40 @@ class DocumentoTercerosController extends Controller
         } else {
             return "No se encontró documento solicitado o no se pudo cargar";
         }
-        
-        
     }
 
-    public function get_client_data($id,$tipo=0){  /// tipo es para diferenciar la respuesta del front  a la del controller
+    public function get_client_data($id, $tipo = 0){  /// tipo es para diferenciar la respuesta del front  a la del controller
+        $data = DB::table('documento_terceros AS d3')->where('rut', $id)->get();
 
-        $cliente = DB::table('personaempresa AS p')->selectRaw('CONCAT(rut, "-", dv) AS rut, c.nombre AS ciudad, giro, p.nombre, direccion, correo')
-                                ->leftJoin('ciudades AS c','p.ciudad','=','c.id')
-                                ->where('p.id', $id);
         if ($tipo == 0) {
             return $cliente->first();
         } else {
-            return DataTables::of($cliente->get())->make(true);
+            $doc_sii = DocumentoSii::get();
+            return DataTables::of($data)
+                ->editColumn('tipo_documento', function ($row) use ($doc_sii) {
+                    $find = $doc_sii->where('id', $row->tipo_documento)->first();
+                    return ' <span title="'.@$find->documento.'" >'.$row->tipo_documento.' '.@$find->nombre_corto.'</a>';
+                })->editColumn('monto_neto', function ($row) {
+                    return @number_format($row->monto_neto,0,',','.');
+                })->editColumn('monto_iva', function ($row) {
+                    return @number_format($row->monto_iva,0,',','.');
+                })->editColumn('monto_total', function ($row) {
+                    return @number_format($row->monto_total,0,',','.');
+                })
+            ->rawColumns(['tipo_documento'])->make(true);
         }
     }
 
+    public function get_client_data2($id){  /// tipo es para diferenciar la respuesta del front  a la del controller
+        $data = DB::table('personaempresa AS p')->selectRaw('CONCAT(rut, "-", dv) AS rutdv, p.*, c.nombre AS ciudad_nombre')
+                                ->leftJoin('ciudades AS c','p.ciudad','=','c.id')
+                                ->where('p.rut', $id)
+                                ->get();
+
+        return response()->json([
+            'data'=>$data
+        ], 200);
+    }
 
     /**
      * Show the form for creating a new resource.

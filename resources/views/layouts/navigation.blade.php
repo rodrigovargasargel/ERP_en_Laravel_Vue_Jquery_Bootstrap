@@ -156,13 +156,13 @@
                             </li>
                         @endif
                         <li>
-
                             <a href="{{ url('/facturacion/facturas') }}" id="toggleSpinners2" class="text-success"><i class="fa fa-files-o text-success"> </i> Gestión de DTE Emitidos</span> </a>
                         </li>
 
                         <li>
                             <a href="{{ url('/docs3') }}" ><i class="fa fa-envelope"> </i>Documentos de Terceros <span class="nav-label"></span> </a>
                         </li>
+
                                 @if (@Auth::user()->tipo_usuario !=4 )
                                      <li>
 
@@ -233,7 +233,9 @@
                                <a href="{{ url('/mantenedores/sites') }}"><i class="fa fa-map-marker"> Estaciones</i> <span class="nav-label"> </span> </a>
                            </li>
 
-
+                            <li>
+                                <a href="{{ url('/documentos_sii/create') }}" ><i class="fa fa-envelope"> </i>Documentos del SII <span class="nav-label"></span> </a>
+                            </li>
                            <li>
                                <a href="{{ url('/mantenedores/proveedores') }}"><i class="fa fa-dropbox"> Proveedores</i> <span class="nav-label"></span> </a>
                            </li>
