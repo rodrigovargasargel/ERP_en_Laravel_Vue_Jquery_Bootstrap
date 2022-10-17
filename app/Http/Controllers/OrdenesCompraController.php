@@ -77,8 +77,8 @@ class OrdenesCompraController extends Controller
                 ->leftJoin('ticket_area AS au', 'u.area_id', '=', 'au.id')
                 ->leftJoin('proyectos AS p', 'ordenes_compras.proyectos_id', '=', 'p.id')
                 ->leftJoin('oc_condiciones AS c', 'ordenes_compras.oc_condiciones_id', '=', 'c.id')
-                ->leftJoin('mantenedor_proveedores AS pr', 'ordenes_compras.mantenedor_proveedores_id', '=', 'pr.id');
-
+                ->leftJoin('mantenedor_proveedores AS pr', 'ordenes_compras.mantenedor_proveedores_id', '=', 'pr.id')
+                ->whereNull('ordenes_compras.deleted_at');
         /*if ((@Auth::user()->nivel_oc == 2) || (@Auth::user()->nivel_oc == 1)){
             $ids = OrdenesCompra::select('id')->pluck('id')->toArray();
 
@@ -491,7 +491,9 @@ class OrdenesCompraController extends Controller
         $solicitudes = [];
         $eq = new OcDetalle;
         $eq->id = 0;
-        if ((( !is_null($request->producto) && (trim($request->producto) != ""))) &&
+
+        if ((( !is_null($request->producto) && (trim($request->producto) != ""))
+                || (isset($request->equipo) && (trim($request->equipo) != ""))) &&
                 !is_null($request->cantidad) && (trim($request->cantidad) != "") &&
                 !is_null($request->precio_unit) && (trim($request->precio_unit) != "") &&
                 !is_null($request->total) && (trim($request->total) != "") &&
