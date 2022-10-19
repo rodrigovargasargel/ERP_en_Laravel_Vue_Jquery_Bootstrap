@@ -113,7 +113,7 @@
 
                                     <div class="col-lg-12 table-responsive">
 
-                                        <table class=" table table-stripped  table-bordered table-hover dataTables-example " >
+                                        <table class=" table table-stripped  table-bordered table-hover dataTables-example " id="datable_eixtencias" >
                                             <thead>
                                                 <tr>
                                                     <th data-toggle="true">Elije</th>
@@ -289,6 +289,11 @@
                     //console.log(data.msg)
                     if (data.Success===true){
                         $('#tabla_detalle').empty();
+                        var table = $('#datable_eixtencias').DataTable();
+                        var newData=data;
+                        table.clear();
+                        
+
                         var i;
                         var estilo="visibility: hidden";
                         for (i=0;i<=data.coleccion.length-1; i++) {
@@ -322,7 +327,9 @@
 
                         $('#btn_entregar').attr("disabled", false);
 
-
+                         //table.draw();  
+                        // recarga_datatatable();
+                        datatable.clear().rows.add(newData).draw();
                     }
                     else{
                         $('#tabla_detalle').empty();
@@ -344,6 +351,21 @@
             valor=parseInt(0);
             $('#equipos_para_entrega').val(valor);
             $('#lbl_num_equipos').html(valor);
+        }
+
+        function recarga_datatatable(){
+             $('.dataTables-example').DataTable({
+                pageLength: 10,
+                responsive: true,
+                order: [[ 1, "asc" ]],
+                dom: '<"html5buttons"B>lTfgitp',
+                buttons: [
+
+                    {extend: 'excel', title: 'Lista  de Productos e Insumos en Bodega Teledata'},
+                   
+                ]
+
+            });
         }
 
         function muestra_cliente(r){

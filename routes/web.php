@@ -37,8 +37,8 @@ Route::group(['middleware' => ['auth']], function () {
             'ots'           => 'TicketOtController',
             'solicitudes'   => 'OcSolicitudController',
             'ocs'           => 'OrdenesCompraController',
-            'guias'           => 'GuiasDespachoController',
-
+            'guias'         => 'GuiasDespachoController',
+            'documentos_sii'=> 'DocumentoSiiController',
         ]);
 
         // RUTAS OCs y SOLICITUDES
@@ -74,11 +74,13 @@ Route::group(['middleware' => ['auth']], function () {
 
 
         // DOCUMENTOS DE TERCEROS
+        Route::get('/docs3/get_docs3_dia', 'DocumentoTercerosController@get_docs3_dia')->name('docs3.get_docs3_dia');
         Route::get('/docs3/get_docs3_bsale/{year}/{mes}', 'DocumentoTercerosController@get_docs3_bsale')->name('docs3.get_docs3_bsale');
         Route::get('/docs3/get_docs_pdf_bsale', 'DocumentoTercerosController@get_docs_pdf_bsale')->name('docs3.get_docs_pdf_bsale');
         Route::get('/docs3/dataTerceros/{documento?}', 'DocumentoTercerosController@dataTerceros')->name('docs3.dataTerceros');
         Route::get('/docs3', 'DocumentoTercerosController@index')->name('docs3.index');
-
+        Route::get('/docs3/get_client_data/{id}/{tipo}', 'DocumentoTercerosController@get_client_data');
+        Route::get('/docs3/get_client_data2/{id}/', 'DocumentoTercerosController@get_client_data2');
 
         // RUTAS OTs
          

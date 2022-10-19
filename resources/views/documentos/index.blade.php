@@ -41,7 +41,7 @@
 	<hr class="hr-sin-top">
 
 	@include('layouts.message')
-    @include('guias.modal_cliente')
+    @include('documentos.modal_cliente')
 
     <div  class="table-responsive">
         <table class="table table-bordered dataTabless">
@@ -84,7 +84,7 @@
             responsive: true,
             serverSide: true,
             processing: true,
-            order: [[0, "desc"]],
+            order: [[3, "desc"]],
             ajax:  "{{ url('docs3/dataTerceros') }}",
             dom: '<"html5buttons"B>lTfgitp',
             buttons: [
@@ -103,7 +103,7 @@
             ],
             columns: [
                         { data: 'tipo_documento', name: 'tipo_documento', width: '6% !important'},
-                        { data: 'nro_documento', name: 'nro_documento', width: '7% !important'},
+                        { data: 'nro_documento', name: 'nro_documento',  width: '7% !important'},
                         { data: 'fecha_emision', name: 'fecha_emision', width: '7% !important'},
                         { data: 'recepcion_sii', name: 'recepcion_sii', width: '7% !important'},
                         { data: 'year', name: 'year', width: '4% !important' },
@@ -115,6 +115,11 @@
                         { data: 'sii_status', name: 'sii_status', width: '7% !important'},
                         { data: 'opciones', name: 'opciones', width: '10% !important'}
                     ],
+            createdRow: (row, data, dataIndex, cells) => {
+                $(cells[0]).css('background-color', data.status_color)
+                $(cells[1]).css('background-color', data.status_color)
+                $(cells[8]).css('background-color', data.status_color)
+            },
             language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
         });
 
@@ -127,10 +132,29 @@
 
     $(document).on('click', '.verCliente', function() {
         $('#modal-cliente').modal('show');
-        // parametros para armar la data table
-        var id = $(this).attr('attr');
+        let id = $(this).attr('attr');
+        let rut = $(this).attr('rut');
+        let name = $(this).attr('name');
 
-        var url = "{{ url('guia/get_client_data') }}/"+id+"/1";
+        $.ajax({
+            url: "{{url('docs3/get_client_data2')}}/"+id,
+            type: 'GET',
+            success: function (data){
+                let info = data.data
+                console.log(info);
+                $('#datos_cli').html("RUT: " + rut + "  " + name + 
+                "... Teléfono: " + (info.fono ? info.fono : '') + 
+                "  Contacto: " + (info.contacto  ? info.contacto : '') + 
+                "  Dirección: " + (info.direccion  ? info.direccion : '')  )
+            },
+            error: function (data) {
+                console.log(data);
+            }
+        });
+
+        // parametros para armar la data table
+
+        var url = "{{ url('docs3/get_client_data') }}/"+id+"/1";
         console.log(url);
         try{
             $('#tabla_cliente').DataTable({
@@ -140,15 +164,16 @@
         		"searching": true,
     	        "processing": true,
     	        "serverSide": false,
-    	        "order": [[1, 'asc']],
+    	        "order": [[1, 'desc']],
     	        "ajax": url,
     	        "columns": [
-    	                    { data: 'rut', name: 'rut'},
-    	                    { data: 'nombre', name: 'nombre'},
-                            { data: 'giro', name: 'giro'},
-                            { data: 'direccion', name: 'direccion'},
-                            { data: 'ciudad', name: 'ciudad'},
-                            { data: 'correo', name: 'correo'},
+                            { data: 'tipo_documento', name: 'tipo_documento'},
+    	                    { data: 'fecha_emision', name: 'fecha_emision'},
+    	                    { data: 'nro_documento', class:'text-right', name: 'nro_documento'},
+                            { data: 'client_activity', name: 'client_activity'},
+                            { data: 'monto_neto', class:'text-right', name: 'monto_neto'},
+                            { data: 'monto_iva', class:'text-right', name: 'monto_iva'},
+                            { data: 'monto_total', class:'text-right', name: 'monto_total'},
     	                 ],
     	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
     	    });

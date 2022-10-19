@@ -6,7 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 class DocumentoSii extends Model
 {
     protected $table = "documentos_sii";
-
-    protected $fillable = ['id', 'documento', 'es_de_compra'];
+    public $timestamps = false;
+    
+    protected $fillable = ['id','documento','nombre_corto','es_de_compra','enviar_correo','color'];
 
 }
