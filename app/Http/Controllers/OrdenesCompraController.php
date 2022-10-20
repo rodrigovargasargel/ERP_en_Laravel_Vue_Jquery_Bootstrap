@@ -96,10 +96,12 @@ class OrdenesCompraController extends Controller
 
         return DataTables::of($data)
             ->editColumn('id', function ($row) {
+                $empresa = "Teledata";
+                if ($row->empresa == 0) $empresa = "CVT";
                 if ($row->estado_oc  >= OrdenesCompra::STATUS_APROBADA2){
-                    return $row->id.' <a class="fa fa-file-pdf-o" href="'.route('ocs.show', $row->id).'" target=”_blank” title="VER"></a>';
+                    return $row->id.' <a class="fa fa-file-pdf-o" href="'.route('ocs.show', $row->id).'" target=”_blank” title="VER"></a> '.$empresa;
                 }
-                return $row->id;
+                return $row->id . " ".$empresa;
             })
             ->editColumn('fecha_oc', function ($row) {
                 return date('d-m-Y H:i', strtotime(@$row->fecha_oc));

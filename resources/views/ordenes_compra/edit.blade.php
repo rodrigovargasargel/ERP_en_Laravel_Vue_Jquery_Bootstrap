@@ -155,10 +155,10 @@
 		                    @endforeach
 		                </select>
 		            @elseif ($data->usuarios_crea == @Auth::user()->id)
-						@if ($data->estado_oc < OrdenesCompra::STATUS_APROBADA1)
+						@if ($data->estado_oc < OrdenesCompra::STATUS_APROBADA)
 							<select style="width:100%" name="estado_oc" class="form-control">
 								@foreach(OrdenesCompra::availableStatus() as $key => $value )
-									@if ($key < OrdenesCompra::STATUS_APROBADA1)
+									@if ($key < OrdenesCompra::STATUS_APROBADA)
 			                        	<option value="{{$key}}"
 		                        		@if (collect(old('estado_oc'))->contains($key))
 				                    		selected
@@ -211,12 +211,12 @@
 						@if ($data->empresa == 0 )
 							selected
 						@endif
-						> -- CBT -- </option>
+						> -- CVT -- </option>
 					</select>
 				@else
 					<p>
 						@if ($data->empresa == 0 )
-							CBT
+							CVT
 						@else
 							TELEDATA
 						@endif
