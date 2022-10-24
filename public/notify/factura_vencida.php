@@ -186,7 +186,7 @@ function clean_text($string)
                      <p>
                      <br>Estimado Cliente '.utf8_encode($row["nombre"]).': </br>
                      </p>
-                     <br>Le recordamos que el DTE Nro <a href="'.$row["UrlPdfBsale"].'" target="_blank">   '.$row["NumeroDocumento"].' </a>, Por un monto de $ <a href="'.$row["UrlPdfBsale"].'" target="_blank"> '.number_format( $row["monto"],0,',','.').' </a>  Vence hoy.</br> 
+                     <br>Le recordamos que el DTE Nro <a href="'.$row["UrlPdfBsale"].'" target="_blank">   '.$row["NumeroDocumento"].' </a>, Por un monto de $ <a href="'.$row["UrlPdfBsale"].'" target="_blank"> '.number_format( $row["monto"],0,',','.').' </a>  está vencido.</br> 
                      </p>
                      <p>
                      <p> Deuda anterior: '.$respuesta.'</p>
