@@ -46,9 +46,12 @@ class Usuario_Controller extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show()
     {
-        //
+        
+        $consulta=  User::query()->where('estado_navbar','=',1)->get();
+        //dd ($consulta);
+        return view('mantenedores.usuarios.index',['consulta'=>$consulta]);
     }
 
     /**

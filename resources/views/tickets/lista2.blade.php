@@ -164,7 +164,7 @@
                                         <!--<td> Técnico</td>-->
 
                                         <td class="{{$clase}}">
-                                            @if((@$ticket->archivos != null)&&($ticket->ot  ==  null))
+                                            @if((@$ticket->archivos != null))
 
                                                     <?php
                                                     $archivoss=explode(',',$ticket->archivos);

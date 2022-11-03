@@ -641,14 +641,14 @@ class OrdenesCompraController extends Controller
         if ( $this->enviar_email && ($detalle->count() > 0 ) && ($data->estado_oc  == OrdenesCompra::STATUS_APROBADA2 )){
             $cc_user = User::select('email')->where('id', @Auth::user()->id)->first();
             $cc = 'esalas@teledata.cl';  // dejar email de envío si no hay email del que está logueado
-            $cco= 'jcorrea@teledata.cl';
+            $cco= 'esalas@teledata.cl';
             if (isset($cc_user->email)) $cc = $cc_user->email;
 
             $oc = OrdenesCompra::find($data->id);
             if ( isset($oc->proveedores->correo) && filter_var($oc->proveedores->correo, FILTER_VALIDATE_EMAIL)) {
                 Mail::to($oc->proveedores->correo)
-                ->cc($cco)
-                    ->bcc($cc)
+                ->cc($cc)
+                    ->bcc($cco)
                 ->send(new EmailEnviaOC($oc, $pdf));
                 if (Mail::failures()) {
                     $msge_email = " error al enviar email a proveedor ... ";
