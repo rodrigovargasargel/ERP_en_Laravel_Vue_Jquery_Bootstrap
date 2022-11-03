@@ -107,6 +107,10 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/ots/elimina_trabajo', 'TicketOtController@elimina_trabajo')->name('ots.elimina_trabajo');
         Route::get('/otequipo/check_equipos/{id}/{statuss}', 'TicketOtController@check_equipos')->name('otequipo.check_equipos');
 
+            //dashboard ot
+        Route::get('/ots/dashboard_tecnico', 'view_tickets_ot_tecnico@index')->name('ots.dashboard');
+
+
         /**============================ RUTAS FERMIN ============================== */
         Route::resource('contacto_factibilidad', 'Contacto_FactibilidadController');
         Route::resource('estados','EstadoController');

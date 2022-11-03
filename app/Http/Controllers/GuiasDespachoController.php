@@ -100,7 +100,7 @@ class GuiasDespachoController extends Controller
     public function get_guias_bsale(){
 
         $variables_globales = variables_globales::query()->get();
-         $access_token = $variables_globales[0]['token_produccion'];
+        $access_token = $variables_globales[0]['token_produccion'];
         //$access_token = $variables_globales[0]['token_prueba'];
 
         $url = 'https://api.bsale.cl/v1/shippings.json?limit=5&offset=53';
@@ -229,7 +229,7 @@ class GuiasDespachoController extends Controller
     public function send_guia_bsale($id, $tipo=0){  // tipo es borrador o definitiva
 
         $variables_globales = variables_globales::query()->get();
-         $access_token = $variables_globales[0]['token_produccion'];
+        $access_token = $variables_globales[0]['token_produccion'];
         //$access_token = $variables_globales[0]['token_prueba'];
 
         $url='https://api.bsale.cl/v1/shippings.json';
@@ -326,7 +326,7 @@ class GuiasDespachoController extends Controller
         if (isset($respuesta["guide"]["id"])) {
             return redirect('/guia/get_guia_pdf_bsale/'.$respuesta["guide"]["id"]);
         } else {
-            return "No se generó guia ...";
+            return "No se generó guia, revise que los valores  no esten en cero ...";
         }
         
 
