@@ -29,7 +29,7 @@
                     <a>Facturacion</a>
                 </li>
                 <li class="active">
-                    <strong>Pagos</strong>
+                    <strong>Deudas</strong>
                 </li>
             </ol>
         </div>
@@ -61,10 +61,10 @@
                                         <th>Glosa</th>
                                         <th>Fecha_Emis DTE</th>
                                         <th>Fecha_Venc DTE</th>
-                                        <th>Monto Total</th>
-                                        <th>Monto Pagado</th>
-                                        <th>Anulado</th>
-                                        <th>Total Deuda</th>
+                                        <th>Año</th>
+                                        <th>Mes</th>
+                                        <th>Total</th>
+                                        
 
 
                                     </tr>
@@ -74,7 +74,9 @@
                                     @foreach($facturas as $index=>$factura)
 
                                                 <?php
-                                                $fecha1=Carbon::parse($factura->FechaFacturacion);
+                                                $total=round( $factura->total, 0, PHP_ROUND_HALF_UP);
+                                                //echo $factura ;
+                                                /*$fecha1=Carbon::parse($factura->FechaFacturacion);
                                                 $fecha1=$fecha1->format('d-m-Y');
                                                 $fecha2=Carbon::parse($factura->FechaVencimiento);
                                                 $fecha2=$fecha2->format('d-m-Y');
@@ -93,59 +95,54 @@
                                                 $total_pagos=0;
 
                                                 ?>
-                                                @if ($saldo >= 0) 
+                                                @if ($saldo >= 0) */
+                                                ?>
                                                 <tr>
 
                                                     <td>
-                                                        <small>{{@$factura->cliente->nombre}}</small>
+                                                        <small>{{@$factura->cliente}}</small>
                                                     </td>
                                                     <td>
-                                                        <small>{{@$factura->cliente->rut}}-{{@$factura->cliente->dv}}</small>
+                                                        <small>{{@$factura->rut}}-{{@$factura->dv}}</small>
                                                     </td>
                                                     <td >
                                                         <small>{{@$factura->NumeroDocumento}} </small>
                                                     </td>
+                                                     <td>{{@$factura->nombre}} </td>
+                                                      <td>{{@$factura->clase}} </td>
                                                     <td >
-                                                        <small>{{@$factura->cliente->tipoClientes->nombre}} </small>
+                                                        <small>{{@$factura->glosa}} </small>
                                                     </td>
-                                                    <td>{{@$factura->clasificacion->nombre}} </td>
-                                                    <td >
-                                                        <small>{{@$factura->detalle[0]->Concepto}}</small>
-                                                    </td>
-                                                    <td >
+                                                      <td >
                                                         <small>{{@$factura->FechaFacturacion}}</small>
                                                     </td>
                                                     <td >
                                                         <small>{{@$factura->FechaVencimiento}}</small>
                                                     </td>
-                                                    <td align="right">
-                                                        <small>{{$total}} </small>
+                                                    <td >
+                                                        <small>{{@$factura->año}} </small>
                                                     </td>
-                                                    <td  align="right">
-                                                        <small>{{$pagos}}  </small>
-                                                    </td>
-                                                    <td  align="right">
-                                                        <small> {{$devolucion}} </small>
-                                                    </td>
+                                                    <td >
+                                                        <small>{{@$factura->mes}} </small>
+                                                    </td>                                                    
+                                                    
+                                                  
+                                                   
 
-                                                    <td  align="right">
+                                                   
 
-                                                        <small> {{$saldo}} </small>
-
-                                                    </td>
-
+                                                   <td>{{$total}}</td>
+                                                    
 
                                                 </tr>
-                                               @endif
-                                         <?php
-                                        $total_saldo=$total_saldo+$saldo;
-                                        ?>
+                                            
+                                         
 
 
                                     @endforeach
                                     <div>
                                         <h4>
-                                        <span class="pull-right text-bold"  name="total_saldo" id="total_saldo" >MONTO TOTAL VENCIDOS: $ {{number_format($total_saldo,0,',','.')}}</span>
+                                        <!--<span class="pull-right text-bold"  name="total_saldo" id="total_saldo" >MONTO TOTAL VENCIDOS: $ {{number_format($total_saldo,0,',','.')}}</span>-->
                                         </h4>
                                     </div>
                                 </tbody>

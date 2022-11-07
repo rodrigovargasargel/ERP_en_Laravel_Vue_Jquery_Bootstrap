@@ -360,7 +360,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('/facturacion/rpt_dte_filtro/', 'facturaController@rpt_dte_filtro')->name('/facturacion/rpt_dte_filtro');
 
 
-    Route::get('/facturacion/deudas', 'deudas2Controller@show')->name('/facturacion/deudas');
+    Route::get('/facturacion/deudas', 'DeudasController@show')->name('/facturacion/deudas');
     Route::post('/facturacion/guardar_nc', 'facturaController@guardar_nc')->name('/facturacion/guardar_nc');
     Route::get('/facturacion/guardar_nd/{id_devolucion}', 'facturaController@guardar_nd')->name('/facturacion/guardar_nd');
      Route::get('/facturacion/incobrable/{id_factura}/{incobrable}', 'facturaController@incobrable')->name('/facturacion/incobrable/');
