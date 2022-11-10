@@ -1649,8 +1649,11 @@ class facturaController extends Controller
             $nc=devoluciones::query()->with('factura')
                 ->whereBetween('FechaDevolucion', [$from, $to])
                 ->orderBy('Id','Desc')->get();
+            $nd=anulaciones::query()
+             ->whereBetween('FechaAnulacion', [$from, $to])
+                ->orderBy('Id','Desc')->get();     
        //  dd('hola'. $from .' '. $to.' ' .$facturas);
-        return view('facturacion.rpt_dte',['facturas'=>$facturas, 'nc'=> $nc]);
+        return view('facturacion.rpt_dte',['facturas'=>$facturas, 'nc'=> $nc,'nd'=>$nd]);
     }
 
     public function incobrable ($id_factura, $incobrable){

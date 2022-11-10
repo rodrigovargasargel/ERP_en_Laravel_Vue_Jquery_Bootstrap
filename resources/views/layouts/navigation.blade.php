@@ -58,6 +58,10 @@
                                 <a href="{{ url('/guias') }}" class="text-info"><i class="fa fa-truck"> Guias de Ddespacho</i> <span class="nav-label"></span> </a>
                             </li>
 
+                            <li>
+                                <a href="{{ url('dashboard/tickets') }}"><i class="fa fa-dashboard"> </i>Dashboard  <span class="nav-label"></span> </a>
+                            </li>
+
                         </ul>
 
                 </li>
@@ -263,9 +267,9 @@
                        <li>
                            <a href="{{ url('/mantenedores/productos') }}"><i class="fa fa-shopping-bag"> Equipos</i> <span class="nav-label"></span> </a>
                        </li>
-                       <li>
+                       <!--<li>
                            <a href="{{ url('/mantenedores/usuarios') }}"><i class="fa fa-user-circle-o"> Usuarios</i> <span class="nav-label"></span> </a>
-                       </li>
+                       </li>-->
                      @endif
 
                 </ul>

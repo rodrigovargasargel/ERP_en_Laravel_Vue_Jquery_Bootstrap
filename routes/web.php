@@ -108,7 +108,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/otequipo/check_equipos/{id}/{statuss}', 'TicketOtController@check_equipos')->name('otequipo.check_equipos');
 
             //dashboard ot
-        Route::get('/ots/dashboard_tecnico', 'view_tickets_ot_tecnico@index')->name('ots.dashboard');
+        Route::get('/ots/dashboard_tecnico', 'view_tickets_ot_tecnicoController@index')->name('ots.dashboard');
 
 
         /**============================ RUTAS FERMIN ============================== */
@@ -150,7 +150,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/ticket/{ticket_id}/comentar','TicketController@agregar_comentario');
 
          Route::get('/rpt_ots','TicketOtController@rpt_ots');
-
+         
         /**============================ TICKETS =================================== */
 
         /**============================ TICKETS CALENDARIO =================================== */
@@ -281,7 +281,7 @@ Route::group(['middleware' => ['auth']], function () {
 
        Route::get('/mantenedores/planes', 'PlanController@index')->name('/mantenedores/planes');
 
-       Route::get('/mantenedores/usuarios', 'Usuario_Controller@show')->name('mantenedores/usuarios');
+       //dasg::get('/mantenedores/usuarios', 'Usuario_Controller@show')->name('mantenedores/usuarios');
 
 
        // inventarios, existencias, bodega
@@ -375,6 +375,7 @@ Route::group(['middleware' => ['auth']], function () {
     /**=========== DASGHBOARD ============ */
 
     Route::get('/dashboard/factibilidades', 'Contacto_FactibilidadController@dashboard')->name('/dashboard/factibilidades');
+    Route::get('/dashboard/tickets', 'TicketController@dashboard')->name('/dashboard/tickets');
     /**=========== DASGHBOARD ============ */
 
     /**=========== Rutas Fermin ============ */

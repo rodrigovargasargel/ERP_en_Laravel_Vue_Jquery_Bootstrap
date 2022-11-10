@@ -24,7 +24,7 @@ use App\Models\MotivoCorreo;
 use App\User;
 use App\Models\Contacto;
 use App\Models\Giro;
-
+use App\view_servicios;
 
 use App\methods;                    //eliminar esto
 
@@ -562,18 +562,25 @@ class ClienteController extends Controller
         $activos=0;
         $cc=0;
         $termino=0;
-        $clientes1=Cliente::query()->where('fecha_creacion','>','2022-01-01')->get();
+        $clientes1=Cliente::query()->where('fecha_creacion','>','2022-01-01')->where('state','=','1')->get(); //solo clientes activos
         $clientes=Cliente::all();
-        $cont_clientes=$clientes->count();
+        $cont_clientes=$clientes1->count();
         $clientes_nuevos=$clientes1->count();
-        //dd('nuevos: '.$clientes1);
+        
+        $clientes_activos = view_servicios::groupBy('nombre')
+                        ->selectRaw('count(*) as servicios, Rut,dv, nombre')
+                        ->where('estado','=','Activo') 
+                        ->get();
+         //dd($clientes_activos   );                   
 
         $servicios=Servicio::query()->get();
-
+        $lista_servicios_activos=view_servicios::query()->where('estado','=','Activo')->where('fecha_creacion','>=',"2022-01-01")->get();
+        $lista_servicios_cc=view_servicios::query()->where('estado','=','Corte Comercial')->where('fecha_modificacion','>=',"2022-01-01")->get();
+        $lista_servicios_tc=view_servicios::query()->where('estado','=','Término de contrato')->where('fecha_modificacion','>=',"2022-01-01")->get();
         foreach ($servicios as $servicio){
                            
                             if ($servicio->EstatusServicio==1){
-                                if ($servicio->create_at >= "2022-01-01")
+                                
                                 $activos=$activos+1;
                                 
                             }
@@ -631,11 +638,12 @@ class ClienteController extends Controller
             }*/
 
           $formas_de_pago=view_formas_de_pago::query()->orderBy('contador','desc')->get();
+        //  dd($formas_de_pago);
            // $promedio_dias_pago=view_promedio_dias_pagos::all();
             $promedio_dias_pago=view_promedio_dias_pagos::all();
      // dd('activos = '.$activos .  'Corte C: '.$cc. ' Termino: '.$termino . ' TOtal : '.$cont_clientes);
 
-        return view('clientes.dashboard', ['nuevos'=>$clientes_nuevos, 'activos'=>$activos,'corte'=>$cc, 'termino'=>$termino, 'formas_de_pago'=>$formas_de_pago, 'promedios'=>$promedio_dias_pago]);
+        return view('clientes.dashboard', ['nuevos'=>$clientes_nuevos,'clientes_activos'=>$clientes_activos ,'list_clientes_nuevos'=>$clientes1, 'activos'=>$activos, 'lista_servicios_activos'=>$lista_servicios_activos,'corte'=>$cc, 'lscc'=>$lista_servicios_cc,'termino'=>$termino,'lstc'=>$lista_servicios_tc, 'formas_de_pago'=>$formas_de_pago, 'promedios'=>$promedio_dias_pago]);
 
     }
 
