@@ -574,6 +574,7 @@ class ClienteController extends Controller
          //dd($clientes_activos   );                   
 
         $servicios=Servicio::query()->get();
+         $servicios_a=view_servicios::query()->where('estado','=','Activo')->get();
         $lista_servicios_activos=view_servicios::query()->where('estado','=','Activo')->where('fecha_creacion','>=',"2022-01-01")->get();
         $lista_servicios_cc=view_servicios::query()->where('estado','=','Corte Comercial')->where('fecha_modificacion','>=',"2022-01-01")->get();
         $lista_servicios_tc=view_servicios::query()->where('estado','=','Término de contrato')->where('fecha_modificacion','>=',"2022-01-01")->get();
@@ -643,7 +644,7 @@ class ClienteController extends Controller
             $promedio_dias_pago=view_promedio_dias_pagos::all();
      // dd('activos = '.$activos .  'Corte C: '.$cc. ' Termino: '.$termino . ' TOtal : '.$cont_clientes);
 
-        return view('clientes.dashboard', ['nuevos'=>$clientes_nuevos,'clientes_activos'=>$clientes_activos ,'list_clientes_nuevos'=>$clientes1, 'activos'=>$activos, 'lista_servicios_activos'=>$lista_servicios_activos,'corte'=>$cc, 'lscc'=>$lista_servicios_cc,'termino'=>$termino,'lstc'=>$lista_servicios_tc, 'formas_de_pago'=>$formas_de_pago, 'promedios'=>$promedio_dias_pago]);
+        return view('clientes.dashboard', ['nuevos'=>$clientes_nuevos,'clientes_activos'=>$clientes_activos ,'list_clientes_nuevos'=>$clientes1, 'activos'=>$activos, 'lista_servicios_activos'=>$lista_servicios_activos,'corte'=>$cc, 'lscc'=>$lista_servicios_cc,'termino'=>$termino,'lstc'=>$lista_servicios_tc, 'formas_de_pago'=>$formas_de_pago, 'promedios'=>$promedio_dias_pago, 'servicios_a'=>$servicios_a]);
 
     }
 

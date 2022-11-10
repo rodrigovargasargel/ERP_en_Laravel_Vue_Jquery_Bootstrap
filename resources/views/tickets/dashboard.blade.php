@@ -25,7 +25,7 @@
                     <a>Tickets</a>
                 </li>
                 <li class="active">
-                    <strong>Lista2</strong>
+                    <strong>dashboard</strong>
                 </li>
             </ol>
         </div>

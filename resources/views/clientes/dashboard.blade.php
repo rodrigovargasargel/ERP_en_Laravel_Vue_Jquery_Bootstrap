@@ -221,14 +221,14 @@
             <div class="ibox-title">
                 <span class="label label-success pull-right">2022</span>
                 <h5>Servicios Activos</h5>
-                <span class="pull-right"><button onclick="exportTableToExcel('tblData4')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
+                <span class="pull-right"><button onclick="exportTableToExcel('tblData9')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
             </div>
             <div class="ibox-content">
                 <h1 class="no-margins">{{$activos}}</h1>
                 <!--<div class="stat-percent font-bold text-success">% <i class="fa fa-bolt"></i></div>-->
                 <small></small>
 
-                <table border="1" class="table table-bordered" id="tblData4" style="display:none;">
+                <table border="1" class="table table-bordered" id="tblData9" style="display:none;">
                             <thead>
                                 <th>RUT</th>
                                 <th>Cliente</th>
@@ -239,9 +239,11 @@
                                 <th>Fecha Creacion</th>
                                 <th>Plan</th>
                                 <th>Velocidad</th>
+                                <th>Edtado</th>
                             </thead>
                             <tbody>
-                            @foreach($lista_servicios_activos as $index=>$activados)
+                            @foreach($servicios_a as $index=>$activados)
+                           
                                 <tr>
                                     <td>{{@$activados->Rut}}-{{@$activados->dv}}</td>
                                     <td>{{@$activados->nombre}}</td>
@@ -252,7 +254,9 @@
                                     <td>{{@$activados->fecha_creacion}}</td>
                                     <td>{{@$activados->PLAN}}</td>
                                     <td>{{@$activados->Velocidad}}</td>
+                                    <td>{{@$activados->EstatuServicio}}</td>
                                 </tr>
+                             
                             @endforeach
                             </tbody>
                         </table>
