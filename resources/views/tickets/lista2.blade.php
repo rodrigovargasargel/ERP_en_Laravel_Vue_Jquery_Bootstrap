@@ -120,7 +120,7 @@
                                             {{@$ticket->updated_at}}
                                         </td>
                                         <td class="{{$clase}}">
-                                            @if($ticket->area=="Logística")
+                                            @if($ticket->area=="Logistica")
                                             {{@$ticket->nombre_tipo}}
                                                 @endif
                                         </td>
@@ -222,7 +222,7 @@
                                             @if (($ticket->ot  !=  null))
                                                 @php ($fila = $ticket->ot)
                                                 <a target="_blank" class="fa fa-eye {{$clase}}" title="VER OT" href="{{ route('ots.show', $fila) }}"></a>
-                                            @elseif (($ticket->area == "Logística")&&($ticket->estado != "Cerrado"))
+                                            @elseif (($ticket->area == "Logistica")&&($ticket->estado != "Cerrado"))
                                                 <a class="fa fa-copy {{$clase}}" title="CREAR OT" href="{{ route('ots.crear',$ticket->id) }}"></a>
                                             @endif
 

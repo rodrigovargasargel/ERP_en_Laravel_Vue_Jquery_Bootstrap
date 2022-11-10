@@ -108,7 +108,9 @@
             </div>
         </div>   
         <div class=row> 
-            <div><h2>Año 2022</h2></div>
+            <div><h2>Año 2022</h2>
+        {{$tickets_actual}}
+        </div>
             <div class="table-responsive">
             <table class="table table-striped table-bordered table-hover dataTables-example" >
                            
@@ -152,11 +154,11 @@
                                     for($i=$corte;$i<=7;$i++){ ?>
                                    
                                         @if($ticket->estado==$estados[$i]->nombre)
-                                        <td headers="{{$ticket->estado}}">{{$ticket->area}} -{{$ticket->estado}}- {{$ticket->cantidad}}</td>
+                                        <td headers="{{$ticket->estado}}"><small>{{$ticket->area}} -{{$ticket->estado}}-</small> <h3> {{$ticket->cantidad}}</h3></td>
                                         <?php $bandera1=$i+1; ?>
-                                        @break
+                                        <?php break; ?>
                                         @else
-                                        <td></td>
+                                        <td>bandera1= {{$bandera1}} - {{$estados[$i]->nombre}}</td>
                                         @endif
                                     <?php } ?>
                                
