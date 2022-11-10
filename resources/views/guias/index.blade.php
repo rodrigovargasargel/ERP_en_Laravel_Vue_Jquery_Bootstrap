@@ -577,26 +577,44 @@
 
     $(document).on('click', '.generaPdf', function(e){
 	        var link = this.href;
-            
 	        e.preventDefault();
-	        swal({ 
-	                title: "¿Confirma Generación de Guía de Despacho?", 
-	                text: "Este proceso demora algunos segundos...", 
-	                type: "warning", 
-	                showCancelButton: true,
-	                cancelButtonText: "Cancelar", 
-	                cancelButtonColor: "#339933",
-	                confirmButtonColor: "#5cb85c",
-	                confirmButtonText: "¿Confirmar!", 
-	                closeOnConfirm: true
-	            },
-	            function(isConfirm){
-	                if(isConfirm){
-                        window.open(link, '_blank');
-                        setTimeout('location.reload()', 3000);
-	                }
-	            }
-	        );
+            let id = $(this).attr('gd');
+
+            $.ajax({
+                type: 'GET',
+                dataType:'json',
+                url: "{{url('guia/validar_guia')}}/"+id,
+
+                success:function(datos){
+                    console.log(datos)
+                    if (datos.data == "NO") {
+                        bootbox.alert('Ha ocurrido un error ...  no se puede crear guia sin detalle o con cantidades o valores menores a 1' );
+                        return;
+                    } else if (datos.data != "SI") {
+                        bootbox.alert('Ha ocurrido un error desconocido' );
+                        return;
+                    } else {
+                        swal({ 
+                                title: "¿Confirma Generación de Guía de Despacho?", 
+                                text: "Este proceso demora algunos segundos...", 
+                                type: "warning", 
+                                showCancelButton: true,
+                                cancelButtonText: "Cancelar", 
+                                cancelButtonColor: "#339933",
+                                confirmButtonColor: "#5cb85c",
+                                confirmButtonText: "¿Confirmar!", 
+                                closeOnConfirm: true
+                            },
+                            function(isConfirm){
+                                if(isConfirm){
+                                    window.open(link, '_blank');
+                                    setTimeout('location.reload()', 3000);
+                                }
+                            }
+                        );
+                    }
+                }
+            });
 	    });
 
 </script>

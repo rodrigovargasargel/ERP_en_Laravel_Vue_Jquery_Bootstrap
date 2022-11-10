@@ -25,12 +25,14 @@ class EmailAsignaOC extends Mailable
     public $arr_titulo = array( OrdenesCompra::STATUS_PROCESO => "Orden de Compra en proceso de creación", 
                                 OrdenesCompra::STATUS_CREADA => "Orden de Compra pendiente de aprobación", 
                                 OrdenesCompra::STATUS_RECHAZADA => "Orden de Compra rechazada",
+                                OrdenesCompra::STATUS_APROBADA => "Orden de Compra aprobada",
                                 OrdenesCompra::STATUS_RECHAZO1 => "Orden de Compra rechazada por Finanzas",
                                 OrdenesCompra::STATUS_APROBADA1 => "Orden de Compra aprobada por Finanzas",
                                 OrdenesCompra::STATUS_RECHAZO2 => "Orden de Compra rechazada por Gerencia",
                                 OrdenesCompra::STATUS_APROBADA2 => "Orden de Compra aprobada por Gerencia",
                                 OrdenesCompra::STATUS_ENVIADA => "Orden de Compra enviada a proveedor"
                             );
+
 
     public function __construct(OrdenesCompra $oc, $tipo)
     {

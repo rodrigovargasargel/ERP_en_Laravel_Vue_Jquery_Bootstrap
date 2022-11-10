@@ -72,6 +72,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::delete('/guia/detalle/{id}', 'GuiasDespachoController@destroy_detalle');
         Route::get('/guia/guia_desde_ot/{id}', 'GuiasDespachoController@guia_desde_ot')->name('guia.guia_desde_ot');
         Route::get('/guia/get_client_data/{id}/{tipo}', 'GuiasDespachoController@get_client_data');
+        Route::get('/guia/validar_guia/{id}', 'GuiasDespachoController@validar_guia');
 
 
         // DOCUMENTOS DE TERCEROS
