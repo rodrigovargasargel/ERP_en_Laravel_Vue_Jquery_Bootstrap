@@ -220,7 +220,7 @@
        <div class="ibox float-e-margins">
             <div class="ibox-title">
                 <span class="label label-success pull-right">2022</span>
-                <h5> Totsl Servicios Activos</h5>
+                <h5> Total Servicios Activos</h5>
                 <span class="pull-right"><button onclick="exportTableToExcel('tblData9')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
             </div>
             <div class="ibox-content">
