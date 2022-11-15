@@ -560,12 +560,19 @@ class ClienteController extends Controller
 
     public function dashboard(){
         $activos=0;
+        $activos21=0;
         $cc=0;
+        $cc21=0;
         $termino=0;
-        $clientes1=Cliente::query()->where('fecha_creacion','>','2022-01-01')->where('state','=','1')->get(); //solo clientes activos
+        $termino21=0;
+        $from='2021-01-01';
+        $to='2022-01-01';
+        $clientes1=Cliente::query()->where('fecha_creacion','>','2022-01-01')->where('state','=','1')->get(); //solo clientes activos del 2022
+        $clientes21=Cliente::query()->whereBetween('fecha_creacion', [$from, $to])->where('state','=','1')->get(); //solo clientes activos del 2021
         $clientes=Cliente::all();
         $cont_clientes=$clientes1->count();
         $clientes_nuevos=$clientes1->count();
+        $clientes_nuevos21=$clientes1->count();
         
         $clientes_activos = view_servicios::groupBy('nombre')
                         ->selectRaw('count(*) as servicios, Rut,dv, nombre')
@@ -575,32 +582,45 @@ class ClienteController extends Controller
 
         $servicios=Servicio::query()->get();
          $servicios_a=view_servicios::query()->where('estado','=','Activo')->get();
+         $lst_servicios_a21=view_servicios::query()->where('estado','=','Activo')->whereBetween('fecha_creacion', [$from, $to])->get();
         $lista_servicios_activos=view_servicios::query()->where('estado','=','Activo')->where('fecha_creacion','>=',"2022-01-01")->get();
         $lista_servicios_cc=view_servicios::query()->where('estado','=','Corte Comercial')->where('fecha_modificacion','>=',"2022-01-01")->get();
         $lista_servicios_tc=view_servicios::query()->where('estado','=','Término de contrato')->where('fecha_modificacion','>=',"2022-01-01")->get();
+        $lst_srv_tc_21=view_servicios::query()->where('estado','=','Término de contrato')->whereBetween('fecha_modificacion', [$from, $to])->get();
+        $lst_srv_cc_21=view_servicios::query()->where('estado','=','Corte Comercial')->whereBetween('fecha_modificacion', [$from, $to])->get();
         foreach ($servicios as $servicio){
                            
                             if ($servicio->EstatusServicio==1){
                                 
                                 $activos=$activos+1;
+                                if (($servicio->create_at >= "2021-01-01")&& ($servicio->create_at < "2022-01-01"))
+                                         $activos21=$activos21+1;   
+                                        
                                 
                             }
                             else{
                                
-                                    if ($servicio->EstatusServicio==0)
+                                    if ($servicio->EstatusServicio==0){
                                         if ($servicio->update_at >= "2022-01-01")
                                         $termino=$termino+1;
-                                    if ($servicio->EstatusServicio==3)
+                                        if (($servicio->update_at >= "2021-01-01")&& ($servicio->update_at < "2022-01-01"))
+                                         $termino21=$termino21+1;   
+                                        }
+                                    if ($servicio->EstatusServicio==3){
                                          if ($servicio->update_at >= "2022-01-01")
                                         $cc=$cc+1;
+                                        if (($servicio->update_at >= "2021-01-01")&& ($servicio->update_at < "2022-01-01"))
+                                            $cc21=$cc21+1;
                                 
-
+                                        }    
                                  }
 
                         }
 
 
-       /* foreach($clientes1 as $cliente){
+       /* 
+         ->whereBetween('FechaFacturacion', [$from, $to])
+       foreach($clientes1 as $cliente){
             $servicios=Servicio::query()->where('Rut','=',$cliente->rut)->get();
                 if ($servicios->count() > 0){
 
@@ -644,7 +664,7 @@ class ClienteController extends Controller
             $promedio_dias_pago=view_promedio_dias_pagos::all();
      // dd('activos = '.$activos .  'Corte C: '.$cc. ' Termino: '.$termino . ' TOtal : '.$cont_clientes);
 
-        return view('clientes.dashboard', ['nuevos'=>$clientes_nuevos,'clientes_activos'=>$clientes_activos ,'list_clientes_nuevos'=>$clientes1, 'activos'=>$activos, 'lista_servicios_activos'=>$lista_servicios_activos,'corte'=>$cc, 'lscc'=>$lista_servicios_cc,'termino'=>$termino,'lstc'=>$lista_servicios_tc, 'formas_de_pago'=>$formas_de_pago, 'promedios'=>$promedio_dias_pago, 'servicios_a'=>$servicios_a]);
+        return view('clientes.dashboard', ['nuevos'=>$clientes_nuevos,'clientes_activos'=>$clientes_activos ,'list_clientes_nuevos'=>$clientes1, 'activos'=>$activos, 'activos21'=>$activos21,'lst_servicios_a21'=>$lst_servicios_a21 ,'lista_servicios_activos'=>$lista_servicios_activos,'corte'=>$cc, 'cc21'=>$cc21,'lscc'=>$lista_servicios_cc,'lst_srv_cc_21'=>$lst_srv_cc_21,'termino'=>$termino,'termino21'=>$termino21,'lstc'=>$lista_servicios_tc,'lst_srv_tc_21'=>$lst_srv_tc_21, 'formas_de_pago'=>$formas_de_pago, 'promedios'=>$promedio_dias_pago, 'servicios_a'=>$servicios_a, 'clientes21'=>$clientes21]);
 
     }
 

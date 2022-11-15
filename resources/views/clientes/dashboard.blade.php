@@ -220,7 +220,7 @@
        <div class="ibox float-e-margins">
             <div class="ibox-title">
                 <span class="label label-success pull-right">2022</span>
-                <h5>Servicios Activos</h5>
+                <h5> Totsl Servicios Activos</h5>
                 <span class="pull-right"><button onclick="exportTableToExcel('tblData9')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
             </div>
             <div class="ibox-content">
@@ -312,6 +312,208 @@
             </div>
         </div>
     </div>
+
+    <div class="col-lg-3">
+        <div class="ibox float-e-margins" >
+            <div class="ibox-title" style="background-color:lightgrey; "">
+                 <h5>Clientes nuevos en 2021</h5>
+                <span class="label label-success pull-right">2021</span>
+                <span class=" pull-right"><button onclick="exportTableToExcel('tblData11')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
+               
+            </div>
+            <div class="ibox-content">
+                <h1 class="no-margins">{{$clientes21->count()}}</h1>
+
+                 <table border="1" class="table table-bordered" id="tblData11" style="display:none;">
+                            <thead>
+                                <th>RUT</th>
+                                <th>Cliente</th>
+                                <th>Giro</th>
+                                <th>Direccion</th>
+                                <th>Correo</th>
+                                <th>Contacto</th>
+                                <th>Fecha Creacion</th>
+                                <th>Tipo Cliente</th>
+                                <th>Comentario</th>
+                            </thead>
+                            <tbody>
+                            @foreach($clientes21 as $index=>$activados)
+                                <tr>
+                                    <td>{{@$activados->rut}}-{{@$activados->dv}}</td>
+                                    <td>{{@$activados->nombre}}</td>
+                                    <td>{{@$activados->giro}}</td>
+                                    <td>{{@$activados->direccion}}</td>
+                                    <td>{{@$activados->correo}}</td>
+                                    <td>{{@$activados->contacto}}</td>
+                                    <td>{{@$activados->fecha_creacion}}</td>
+                                    <td>{{@$activados->tipo_cliente}}</td>
+                                    <td>{{@$activados->comentario}}</td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
+                <!-- <div class="stat-percent font-bold text-warning">% <i class="fa fa-level-down"></i></div>-->
+                <small>Clientes nuevos en  2021 </small>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-lg-3">
+        <div class="ibox float-e-margins" >
+            <div class="ibox-title" style="background-color:lightgrey; "">
+                 <h5>Servicios Activados 2021</h5>
+                <span class="label label-success pull-right">2021</span>
+                <span class=" pull-right"><button onclick="exportTableToExcel('tblData10')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
+               
+            </div>
+            <div class="ibox-content">
+                <h1 class="no-margins">{{$activos21}}</h1>
+
+                 <table border="1" class="table table-bordered" id="tblData10" style="display:none;">
+                            <thead>
+                                <th>RUT</th>
+                                <th>Cliente</th>
+                                <th>descripcion</th>
+                                <th>Codigo</th>
+                                <th>Conexion</th>
+                                <th>Valor UF</th>
+                                <th>Fecha Creacion</th>
+                                <th>Fecha Modificacion</th>
+                                <th>Plan</th>
+                                <th>Velocidad</th>
+                                <th>Estado</th>
+                            </thead>
+                            <tbody>
+                            @foreach($lst_servicios_a21 as $index=>$activados)
+                                <tr>
+                                    <td>{{@$activados->Rut}}-{{@$activados->dv}}</td>
+                                    <td>{{@$activados->nombre}}</td>
+                                    <td>{{@$activados->descripcion}}</td>
+                                    <td>{{@$activados->codigo}}</td>
+                                    <td>{{@$activados->conexion}}</td>
+                                    <td>{{@$activados->valor}}</td>
+                                    <td>{{@$activados->fecha_creacion}}</td>
+                                    <td>{{@$activados->fecha_modificacion}}</td>
+                                    <td>{{@$activados->PLAN}}</td>
+                                    <td>{{@$activados->Velocidad}}</td>
+                                     <td>{{@$activados->estado}}</td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
+
+                <!-- <div class="stat-percent font-bold text-warning">% <i class="fa fa-level-down"></i></div>-->
+                <small>Servicios Activados  2021 </small>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="col-lg-3">
+        <div class="ibox float-e-margins" >
+            <div class="ibox-title" style="background-color:lightgrey; "">
+                 <h5>Termino de Contrato 2021</h5>
+                <span class="label label-success pull-right">2021</span>
+                <span class=" pull-right"><button onclick="exportTableToExcel('tblData7')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
+               
+            </div>
+            <div class="ibox-content">
+                <h1 class="no-margins">{{$termino21}}</h1>
+
+                 <table border="1" class="table table-bordered" id="tblData7" style="display:none;">
+                            <thead>
+                                <th>RUT</th>
+                                <th>Cliente</th>
+                                <th>descripcion</th>
+                                <th>Codigo</th>
+                                <th>Conexion</th>
+                                <th>Valor UF</th>
+                                <th>Fecha Creacion</th>
+                                <th>Fecha Corte</th>
+                                <th>Plan</th>
+                                <th>Velocidad</th>
+                                <th>Estado</th>
+                            </thead>
+                            <tbody>
+                            @foreach($lst_srv_tc_21 as $index=>$activados)
+                                <tr>
+                                    <td>{{@$activados->Rut}}-{{@$activados->dv}}</td>
+                                    <td>{{@$activados->nombre}}</td>
+                                    <td>{{@$activados->descripcion}}</td>
+                                    <td>{{@$activados->codigo}}</td>
+                                    <td>{{@$activados->conexion}}</td>
+                                    <td>{{@$activados->valor}}</td>
+                                    <td>{{@$activados->fecha_creacion}}</td>
+                                    <td>{{@$activados->fecha_modificacion}}</td>
+                                    <td>{{@$activados->PLAN}}</td>
+                                    <td>{{@$activados->Velocidad}}</td>
+                                     <td>{{@$activados->estado}}</td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
+
+                <!-- <div class="stat-percent font-bold text-warning">% <i class="fa fa-level-down"></i></div>-->
+                <small>Servicios con Término de Contrato 2021</small>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-lg-3">
+        <div class="ibox float-e-margins" >
+            <div class="ibox-title" style="background-color:lightgrey; "">
+                 <h5>Corte Comercial 2021</h5>
+                <span class="label label-success pull-right">2021</span>
+                <span class=" pull-right"><button onclick="exportTableToExcel('tblData8')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
+               
+            </div>
+            <div class="ibox-content">
+                <h1 class="no-margins">{{$cc21}}</h1>
+
+                 <table border="1" class="table table-bordered" id="tblData8" style="display:none;">
+                            <thead>
+                                <th>RUT</th>
+                                <th>Cliente</th>
+                                <th>descripcion</th>
+                                <th>Codigo</th>
+                                <th>Conexion</th>
+                                <th>Valor UF</th>
+                                <th>Fecha Creacion</th>
+                                <th>Fecha Corte</th>
+                                <th>Plan</th>
+                                <th>Velocidad</th>
+                                <th>Estado</th>
+                            </thead>
+                            <tbody>
+                            @foreach($lst_srv_cc_21 as $index=>$activados)
+                                <tr>
+                                    <td>{{@$activados->Rut}}-{{@$activados->dv}}</td>
+                                    <td>{{@$activados->nombre}}</td>
+                                    <td>{{@$activados->descripcion}}</td>
+                                    <td>{{@$activados->codigo}}</td>
+                                    <td>{{@$activados->conexion}}</td>
+                                    <td>{{@$activados->valor}}</td>
+                                    <td>{{@$activados->fecha_creacion}}</td>
+                                    <td>{{@$activados->fecha_modificacion}}</td>
+                                    <td>{{@$activados->PLAN}}</td>
+                                    <td>{{@$activados->Velocidad}}</td>
+                                     <td>{{@$activados->estado}}</td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
+
+                <!-- <div class="stat-percent font-bold text-warning">% <i class="fa fa-level-down"></i></div>-->
+                <small>Servicios con Corte Comercial 2021</small>
+            </div>
+        </div>
+    </div>
+    
+
+     
 </div>
 
 </div>
