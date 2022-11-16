@@ -567,18 +567,22 @@ class ClienteController extends Controller
         $termino21=0;
         $from='2021-01-01';
         $to='2022-01-01';
-        $clientes1=Cliente::query()->where('fecha_creacion','>','2022-01-01')->where('state','=','1')->get(); //solo clientes activos del 2022
-        $clientes21=Cliente::query()->whereBetween('fecha_creacion', [$from, $to])->where('state','=','1')->get(); //solo clientes activos del 2021
-        $clientes=Cliente::all();
+        $clientes1=Cliente::query()->where('fecha_creacion','>','2022-01-01')->where('state','=','1')->get(); //solo clientes activos nuevos del 2022
+        $clientes21=Cliente::query()->whereBetween('fecha_creacion', [$from, $to])->where('state','=','1')->get(); //solo clientes activos nuevos del 2021
+        $clientes=Cliente::query()->where('state','=','1')->get(); //todos los clientes activos
+        $clientes_activos=$clientes; //todos los clientes activos se van para el front con este nombre de variable
+        $clientes_21=Cliente::query()->where('fecha_creacion','<','2022-01-01')->where('state','=','1')->get(); //clientes activos hasta 2021
         $cont_clientes=$clientes1->count();
         $clientes_nuevos=$clientes1->count();
         $clientes_nuevos21=$clientes1->count();
         
-        $clientes_activos = view_servicios::groupBy('nombre')
+        /*$clientes_activos = view_servicios::groupBy('nombre')
                         ->selectRaw('count(*) as servicios, Rut,dv, nombre')
                         ->where('estado','=','Activo') 
-                        ->get();
-         //dd($clientes_activos   );                   
+                        ->get();*/
+         //dd($clientes_activos   );  
+         
+
 
         $servicios=Servicio::query()->get();
          $servicios_a=view_servicios::query()->where('estado','=','Activo')->get();
@@ -664,7 +668,7 @@ class ClienteController extends Controller
             $promedio_dias_pago=view_promedio_dias_pagos::all();
      // dd('activos = '.$activos .  'Corte C: '.$cc. ' Termino: '.$termino . ' TOtal : '.$cont_clientes);
 
-        return view('clientes.dashboard', ['nuevos'=>$clientes_nuevos,'clientes_activos'=>$clientes_activos ,'list_clientes_nuevos'=>$clientes1, 'activos'=>$activos, 'activos21'=>$activos21,'lst_servicios_a21'=>$lst_servicios_a21 ,'lista_servicios_activos'=>$lista_servicios_activos,'corte'=>$cc, 'cc21'=>$cc21,'lscc'=>$lista_servicios_cc,'lst_srv_cc_21'=>$lst_srv_cc_21,'termino'=>$termino,'termino21'=>$termino21,'lstc'=>$lista_servicios_tc,'lst_srv_tc_21'=>$lst_srv_tc_21, 'formas_de_pago'=>$formas_de_pago, 'promedios'=>$promedio_dias_pago, 'servicios_a'=>$servicios_a, 'clientes21'=>$clientes21]);
+        return view('clientes.dashboard', ['nuevos'=>$clientes_nuevos,'clientes_activos'=>$clientes_activos ,'list_clientes_nuevos'=>$clientes1, 'activos'=>$activos, 'activos21'=>$activos21,'lst_servicios_a21'=>$lst_servicios_a21 ,'lista_servicios_activos'=>$lista_servicios_activos,'corte'=>$cc, 'cc21'=>$cc21,'lscc'=>$lista_servicios_cc,'lst_srv_cc_21'=>$lst_srv_cc_21,'termino'=>$termino,'termino21'=>$termino21,'lstc'=>$lista_servicios_tc,'lst_srv_tc_21'=>$lst_srv_tc_21, 'formas_de_pago'=>$formas_de_pago, 'promedios'=>$promedio_dias_pago, 'servicios_a'=>$servicios_a, 'clientes21'=>$clientes21, 'clientes_21'=>$clientes_21]);
 
     }
 
