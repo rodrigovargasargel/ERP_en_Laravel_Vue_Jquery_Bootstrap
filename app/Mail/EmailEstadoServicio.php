@@ -23,7 +23,8 @@ class EmailEstadoServicio extends Mailable
     public $servicio;
     public $tipo;
     public $arr_titulo = array( 
-                                1 => "Cambio Estado Servicio"
+                                1 => "Cambio Estado Servicio",
+                                2=> "Corte de Servicio"
                             );
 
     public function __construct(Servicio $servicio, $tipo)

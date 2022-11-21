@@ -13,6 +13,7 @@ use App\Helpers\Uf;
 use App\Models\Plan;
 
 use App\Models\Cliente;
+use App\Models\Contacto; 
 use App\Models\Servicio;
 use App\Models\LogEvento;
 use App\mantenedor_site;   // Estaciones
@@ -578,15 +579,50 @@ class ServicioController extends Controller
                 $msge['email'] = "ninguno";
                 if (isset($request->correo ) && ($request->correo == "1")) {
 
+                    $cambiostado=1;
+                    $cc="rvargas@teledata.cl";
+                     $contactList = [];
+
                     $emilios = MotivoCorreo::with('correo_usuarios')->with('correo_usuarios.usuarios')->where('nombre', 'cambio-estado')->first();
                     if (isset($emilios->correo_usuarios)){
                         $users_ids = $emilios->correo_usuarios->pluck('usuarios_id')->toArray();
                         $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
                         $servicio = Servicio::find($servicio->Id);
 
-                        Mail::to($usuarios)
-                           // ->cc('teledatadte@teledata.cl')
-                        ->send(new EmailEstadoServicio($servicio, 1 ));
+                        if ($servicio->EstatusServicio == '3')
+                        {
+
+                        $cliente=Cliente::query()->where('rut','=',$servicio->Rut)->get();
+                        //dd($cliente);
+                        $correo_destino=$cliente[0]->correo; //. ','.$factura->cliente->correo;
+
+                        $contactos=Contacto::query()->where('rut', $cliente[0]->rut)->get();
+                         if ($contactos){
+                           
+                              $i=0;
+
+                             // Fill the array element
+                                 foreach($contactos as $contact){
+                                $contactList[$i] = $contact->correo;
+                                 $i++;
+                            }
+
+                             
+
+                         
+
+                         }
+                         array_push($contactList, $correo_destino);
+                            $cc=$contactList;
+                         //$cc="varas.argel@gmail.com";
+                         $cambiostado=2;
+                        }
+                       
+
+                        Mail::to($usuarios)                     
+                       
+                         ->cc($cc)
+                        ->send(new EmailEstadoServicio($servicio, $cambiostado ));
 
                         if (Mail::failures()) {
                             $msge['email']  = " No se pudo enviar e-mail ";

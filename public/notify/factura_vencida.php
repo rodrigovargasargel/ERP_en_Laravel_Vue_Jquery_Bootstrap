@@ -191,16 +191,24 @@ function clean_text($string)
                      <p>
                      <p> Deuda anterior: '.$respuesta.'</p>
                      <br>
-                      Favor regularizar el pago para evitar la suspensión de sus servicios
+                     Le recordamos que al tener un documento emitido y otro vencido, (es decir 2 documentos impagos), es motivo de aplicar corte comercial de forma automática, por lo tanto, le sugerimos que pueda regularizar el pago cuanto antes, para evitar ésta posible futura suspensión.
+
                     </br>
                      <br>
-                     Si al momento de recibir este mail usted ya pagó esta cuenta, le pedimos no considerarlo.
+                     <strong>
+                     Si al momento de recibir este correo, que es generado automáticamente por nuestro sistema Erp, usted ya ha cancelado su deuda, le rogamos NO considerar este mensaje por favor.
+                     </strong>
                     </br>
-                        Ante cualquier duda o consulta nos puede escribir al siguiente correo: pagos@teledata.cl o contactarnos a los teléfonos: +65 2566600, Opción 1. 
+                        Ante cualquier duda o consulta en relación a sus pagos realizados y estado de cuenta, nos puede escribir al siguiente correo y/o whatsapp, para tomar contacto con usted.
                     </b>
                      </p>
-                     <p><b>Muchas Gracias,</b></p>
-                     <p>Área Comercial Teledata  </p>
+                        <p><b>pagos@teledata.cl  </b></p>
+                     <p>Teléfonos: +65 2566600, Opción 3. </p>
+                     <br>Whatsapp +569 94792563</br>
+
+                     <p><b>Saluda Atte.,</b></p>
+                     <p>Dpto. de Cobranza y Pagos  </p>
+                     <br>Teledata Chile Spa</br>
                  </div>
                   
                  <p></p>
@@ -275,7 +283,7 @@ function clean_text($string)
                             $destinatario = $main_mail;
                             $ArrayCopiados = array();
                             //$copiados = 'rvargas@teledata.cl, fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl';
-                            $copiados = 'rvargas@teledata.cl';
+                            $copiados = 'rvargas@teledata.cl, pagos@teledata.cl';
                             $ArrayCopiados = explode(", ", $copiados);
 
                             //Para enviar un correo formateado en HTML lo cargamos con la siguiente función. Si no, puedes meterle directamente una cadena de texto.
