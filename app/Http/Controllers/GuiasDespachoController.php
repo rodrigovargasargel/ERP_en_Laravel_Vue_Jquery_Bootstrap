@@ -65,8 +65,8 @@ class GuiasDespachoController extends Controller
                 if(($a->nro_guia == "") || ($a->nro_guia == NULL)){
                     $to_return .= '<a class="btn-sm fa fa-edit fa-lg" onclick="modalFormulario('.$a->id.')" title="MODIFICAR"></a>';
                     if ($a->detalles > 0) {
-                        $to_return .= ' | <a class="generaPdf btn-sm fa fa-eye fa-lg" href="'.route('guia.send_guia_bsale', $a->id).'" target=”_blank” tipo="0" title="GENERAR PDF BORRADOR"></a> | 
-                                    <a class="generaPdf btn-sm fa fa-paper-plane fa-lg" href="'.route('guia.send_guia_bsale', [$a->id,1]).'" target=”_blank” tipo="1" title="GENERAR GUIA PDF SII"></a>';
+                        $to_return .= ' | <a class="generaPdf btn-sm fa fa-eye fa-lg" href="'.route('guia.send_guia_bsale', $a->id).'" target=”_blank” gd="'.$a->id.'" title="GENERAR PDF BORRADOR"></a> | 
+                                    <a class="generaPdf btn-sm fa fa-paper-plane fa-lg" href="'.route('guia.send_guia_bsale', [$a->id,1]).'" target=”_blank” gd="'.$a->id.'" title="GENERAR GUIA PDF SII"></a>';
                     }
                     
                 } elseif (($a->urlPDF != "") && ($a->urlPDF != NULL)){
@@ -211,6 +211,25 @@ class GuiasDespachoController extends Controller
         
         
     }
+
+
+    public function validar_guia($id){
+        $detalle = GuiasDetalle::where('guias_despacho_id', $id)->get();
+
+        $ok = "SI";
+        if ( !$detalle || $detalle->count() < 1) {
+            $ok = "NO";
+        }
+        foreach ($detalle as $det) {
+            if (!$det->cantidad || !$det->valor) {
+                $ok = "NO";
+            }
+        }
+        return response()->json([
+            'data'=>$ok
+        ], 200);
+    }
+
 
     public function get_client_data($id,$tipo=0){  /// tipo es para diferenciar la respuesta del front  a la del controller
 
