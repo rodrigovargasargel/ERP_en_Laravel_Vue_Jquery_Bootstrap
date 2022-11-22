@@ -24,7 +24,7 @@ class EmailEstadoServicio extends Mailable
     public $tipo;
     public $arr_titulo = array( 
                                 1 => "Cambio Estado Servicio",
-                                2=> "Corte de Servicio"
+                                2=> "Aviso de Corte Comercial "
                             );
 
     public function __construct(Servicio $servicio, $tipo)
@@ -41,7 +41,13 @@ class EmailEstadoServicio extends Mailable
      */
     public function build()
     {
-        return $this->subject('Servicio código '.$this->servicio->Codigo)
+        $asunto="Modificación Servicio código ";
+        if ($this->tipo==2){
+
+            $asunto="Aviso de Corte Comercial Serv. Cod: ";
+        }
+
+        return $this->subject($asunto. $this->servicio->Codigo)
         ->markdown('emails.estado-servicio')
         ->with([
             'servicio' => $this->servicio,
