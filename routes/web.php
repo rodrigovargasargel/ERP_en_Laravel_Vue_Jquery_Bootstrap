@@ -363,6 +363,7 @@ Route::group(['middleware' => ['auth']], function () {
 
     Route::get('/facturacion/deudas', 'DeudasController@show')->name('/facturacion/deudas');
     Route::post('/facturacion/guardar_nc', 'facturaController@guardar_nc')->name('/facturacion/guardar_nc');
+     Route::post('/facturacion/guardar_nc_prueba', 'facturaController@guardar_nc_pruebas')->name('/facturacion/guardar_nc_prueba');
     Route::get('/facturacion/guardar_nd/{id_devolucion}', 'facturaController@guardar_nd')->name('/facturacion/guardar_nd');
      Route::get('/facturacion/incobrable/{id_factura}/{incobrable}', 'facturaController@incobrable')->name('/facturacion/incobrable/');
     //incobrable/"++"/"+

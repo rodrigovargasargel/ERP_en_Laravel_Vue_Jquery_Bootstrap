@@ -59,28 +59,31 @@
     
     <hr>
 
-    <h4 class="sub-titulo">Fecha de Instalación: <span class="parrafo">{{$servicio->FechaInstalacion}}</span></h4>
-    @if (($servicio->IdServicio == 1) || ($servicio->IdServicio == 2))
-      <h4 class="sub-titulo">Usuario Pppoe: <span class="parrafo">{{$servicio->UsuarioPppoe}}</span> || Señal Final: <span class="parrafo">{{$servicio->SenalFinal}}</span></h4>
-      <h4 class="sub-titulo">Estacion Final: <span class="parrafo">{{$servicio->EstacionFinal}}</span></h4>
-    @elseif ($servicio->IdServicio == 3)
-      <h4 class="sub-titulo">Puerto TCP/UDP: <span class="parrafo">{{@$servicio->puerto_publico->PuertoTCPUDP}}</span></h4>
-      <h4 class="sub-titulo">Descripción: <span class="parrafo">{{@$servicio->puerto_publico->Descripcion}}</span></h4>
-    @elseif ($servicio->IdServicio == 4)
-      <h4 class="sub-titulo">Direccion IP Fija: <span class="parrafo">{{@$servicio->ip_fija->DireccionIPFija}}</span></h4>
-      <h4 class="sub-titulo">Descripción: <span class="parrafo">{{@$servicio->ip_fija->Descripcion}}</span></h4>
-    @elseif ($servicio->IdServicio == 5)
-      <h4 class="sub-titulo">Descripción: <span class="parrafo">{{@$servicio->mantencion_red->Descripcion}}</span></h4>
-    @elseif ($servicio->IdServicio == 6)
-      <h4 class="sub-titulo">Linea Telefonica (tráfico): <span class="parrafo">{{@$servicio->trafico_generado->LineaTelefonica}}</span></h4>
-      <h4 class="sub-titulo">Descripción: <span class="parrafo">{{@$servicio->trafico_generado->Descripcion}}</span></h4>
-    @elseif ($servicio->IdServicio == 7)
-      <h4 class="sub-titulo">Nombre Servicio Extra: <span class="parrafo">{{$servicio->NombreServicioExtra}}</span></h4>
-    @endif
+    @if ($servicio->estado_servicios->nombre  != "Corte Comercial" )
 
-    <h4 class="sub-titulo">Comentario: <span class="parrafo">{{$servicio->Comentario}}</span></h4>
+        <h4 class="sub-titulo">Fecha de Instalación: <span class="parrafo">{{$servicio->FechaInstalacion}}</span></h4>
+        @if (($servicio->IdServicio == 1) || ($servicio->IdServicio == 2))
+          <h4 class="sub-titulo">Usuario Pppoe: <span class="parrafo">{{$servicio->UsuarioPppoe}}</span> || Señal Final: <span class="parrafo">{{$servicio->SenalFinal}}</span></h4>
+          <h4 class="sub-titulo">Estacion Final: <span class="parrafo">{{$servicio->EstacionFinal}}</span></h4>
+        @elseif ($servicio->IdServicio == 3)
+          <h4 class="sub-titulo">Puerto TCP/UDP: <span class="parrafo">{{@$servicio->puerto_publico->PuertoTCPUDP}}</span></h4>
+          <h4 class="sub-titulo">Descripción: <span class="parrafo">{{@$servicio->puerto_publico->Descripcion}}</span></h4>
+        @elseif ($servicio->IdServicio == 4)
+          <h4 class="sub-titulo">Direccion IP Fija: <span class="parrafo">{{@$servicio->ip_fija->DireccionIPFija}}</span></h4>
+          <h4 class="sub-titulo">Descripción: <span class="parrafo">{{@$servicio->ip_fija->Descripcion}}</span></h4>
+        @elseif ($servicio->IdServicio == 5)
+          <h4 class="sub-titulo">Descripción: <span class="parrafo">{{@$servicio->mantencion_red->Descripcion}}</span></h4>
+        @elseif ($servicio->IdServicio == 6)
+          <h4 class="sub-titulo">Linea Telefonica (tráfico): <span class="parrafo">{{@$servicio->trafico_generado->LineaTelefonica}}</span></h4>
+          <h4 class="sub-titulo">Descripción: <span class="parrafo">{{@$servicio->trafico_generado->Descripcion}}</span></h4>
+        @elseif ($servicio->IdServicio == 7)
+          <h4 class="sub-titulo">Nombre Servicio Extra: <span class="parrafo">{{$servicio->NombreServicioExtra}}</span></h4>
+        @endif
 
-    <h5 class="sub-titulo">( Usuario: <span class="parrafo">{{$usuario}}</span> )</h5>
+        <h4 class="sub-titulo">Comentario: <span class="parrafo">{{$servicio->Comentario}}</span></h4>
+
+        <h5 class="sub-titulo">( Usuario: <span class="parrafo">{{$usuario}}</span> )</h5>
+     @endif   
 
 </div>
   <div class="footer">
