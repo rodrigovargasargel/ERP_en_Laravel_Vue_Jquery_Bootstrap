@@ -468,7 +468,7 @@
                                            </div>
 
                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-info" data-dismiss="modal" id="btn_ncprueba">Ver Documento de Pruebas</button>
+                                            <!--<button type="button" class="btn btn-info" data-dismiss="modal" id="btn_ncprueba">Ver Documento de Pruebas</button>-->
                                            <button type="submit" class="btn btn-danger" name="btnguardar_nc" id="btnguardar_nc" >Generar NC</button>
                                            <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
 
