@@ -589,7 +589,7 @@ class ServicioController extends Controller
                         $usuarios = User::select('email')->whereIn('id', $users_ids)->get();
                         $servicio = Servicio::find($servicio->Id);
 
-                        if ($servicio->EstatusServicio == '3')
+                        if ($servicio->EstatusServicio == '3') //corte comercial
                         {
 
                         $cliente=Cliente::query()->where('rut','=',$servicio->Rut)->get();

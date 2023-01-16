@@ -83,7 +83,7 @@
         <h4 class="sub-titulo">Comentario: <span class="parrafo">{{$servicio->Comentario}}</span></h4>
 
         <h5 class="sub-titulo">( Usuario: <span class="parrafo">{{$usuario}}</span> )</h5>
-     @elseif
+     @else
          <h4 class="sub-titulo">Motivo del Corte : <span class="parrafo"> Documentos Impagos </span></h4>
      @endif   
 

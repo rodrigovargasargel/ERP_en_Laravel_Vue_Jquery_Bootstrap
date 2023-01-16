@@ -1004,6 +1004,7 @@ class facturaController extends Controller
 
     /// ********* NC devolucionesss **********************************
     ///  NOTA DE CREDITO
+   /*
     public function guardar_nc(Request $request){
 
           // echo 'Dentro de sendDevolucionBsale DetallesSeleccionados es '.$DetallesSeleccionados; echo "\n";
@@ -1171,6 +1172,10 @@ class facturaController extends Controller
 
     }
 
+    */
+
+
+
 
      public function guardar_nc_pruebas(Request $request){
 
@@ -1270,7 +1275,8 @@ class facturaController extends Controller
 
     }
 
-    public function sendDevolucionBsale($Cliente,$DocumentoIdBsale,$Motivo,$TipoTokenn, $tipoNotaCredito , $DetallesSeleccionados) {
+/*
+    public function sendDevolucionBsale($Cliente,$DocumentoIdBsale,$Motivo,$TipoTokenn, $tipoNotaCredito , $DetallesSeleccionados= false) {
 
        //dd($DetallesSeleccionados);
         $TipoToken=$TipoTokenn;
@@ -1393,30 +1399,14 @@ class facturaController extends Controller
               $DevolucionBsale['status'] = 0;
           }
 
-          dd($DevolucionBsale);
-        //  return $DevolucionBsale;
+          //dd($DevolucionBsale);
+        return $DevolucionBsale;
 
           //********* get documento url
-            /*$DevolucionIdBsale =$DocumentoId;
-            dd($DevolucionIdBsale);
-             $DocumentoBsale = $this->getDocumentoBsale($DevolucionIdBsale,$TipoToken);
-
-         if($DocumentoBsale['status'] == 1){
-              $UrlPdf = $DocumentoBsale['urlPdf'];
-              $NumeroDocumento = $DocumentoBsale['number'];
-          }else{
-              $response_array['Message'] = $DocumentoBsale['Message'];
-              $response_array['status'] = 'Documento';
-              dd($response_array);
-             // return;
-          }
-          if($UrlPdf){
-            dd($UrlPdf);
-          }
-        dd($DevolucionBsale); */
+          
     }
 
-    public function getDetallesDocumentoBsale($referenceDocumentId,$access_token, $type, $DetallesSeleccionados){
+    public function getDetallesDocumentoBsale($referenceDocumentId,$access_token, $type, $DetallesSeleccionados = false){
         //dd($referenceDocumentId);
         $url='https://api.bsale.cl/v1/documents/'.$referenceDocumentId.'/details.json';
         // echo 'Dentro de getDetallesDocumentoBsale getDetallesDocumentoBsale es '.print_r($getDetallesDocumentoBsale); echo "\n"; exit;
@@ -1459,6 +1449,441 @@ class facturaController extends Controller
                 }else{
                     // devolución para ajustar el precio de los productos
                     $unitValue = $Detalle['netUnitValue'];
+                   // $unitValue = 0;
+
+                }
+
+                if($type == 2 OR $type == 3){
+                    $quantity = 0;
+                    if ($type==2)
+                        $quantity=$DetallesSeleccionados[$contDet]['quantity'];
+                }else{
+                    //cuando el tipo de nc =1 osea anulacion de factura
+                   $quantity = $Detalle['quantity'];
+                  //  $quantity = 0.0;
+
+                }
+
+
+
+
+                    // echo "Entro en otro tipo"; "\n";
+                    $detail = array("documentDetailId" => $documentDetailId, "unitValue" => $unitValue, "quantity" => $quantity);
+                    array_push($details,$detail);
+
+                $contDet++;
+            }
+        }
+
+        //dd($details);
+        return $details;
+    }
+    public function getDocumentoBsale($Id,$TipoToken){
+
+        $variables_globales=variables_globales::query()->get();
+        if($TipoToken == 1){
+
+            $access_token = $variables_globales[0]['token_produccion'];
+        }else{
+
+            $access_token = $variables_globales[0]['token_prueba'];
+        }
+
+
+        $url='https://api.bsale.cl/v1/documents/'.$Id.'.json?expand=[details]';
+
+        // Inicia cURL
+        $session = curl_init($url);
+
+        // Indica a cURL que retorne data
+        curl_setopt($session, CURLOPT_RETURNTRANSFER, true);
+
+        // Configura cabeceras
+        $headers = array(
+            'access_token: ' . $access_token,
+            'Accept: application/json',
+            'Content-Type: application/json'
+        );
+        curl_setopt($session, CURLOPT_HTTPHEADER, $headers);
+
+        // Ejecuta cURL
+        $response = curl_exec($session);
+
+        // Cierra la sesión cURL
+        curl_close($session);
+
+        //Esto es sólo para poder visualizar lo que se está retornando
+        $DocumentoBsale = json_decode($response, true);
+        $DocumentoId = isset($DocumentoBsale['id']) ? trim($DocumentoBsale['id']) : "";
+        if($DocumentoId){
+            $DocumentoBsale['status'] = 1;
+        }else{
+            $Message = $DocumentoBsale['error'];
+            $DocumentoBsale = array();
+            $DocumentoBsale['Message'] = $Message;
+            $DocumentoBsale['status'] = 0;
+        }
+        return $DocumentoBsale;
+    }
+
+    */
+
+    /////  ====   hubo un error grande con las nc el 10-01-2023 al tratar de meter una vista previa de la nc 
+    //// la siguiente funcion es un codido rescatado de un respaldo antiguo que  funcionaba ... uff fucionó.. menos mal, la Grace ya estaba hecha una fiera mas de una semana sin poder hacer NC 
+
+        public function guardar_nc(Request $request){
+
+          // echo 'Dentro de sendDevolucionBsale DetallesSeleccionados es '.$DetallesSeleccionados; echo "\n";
+          $DevolucionBsale="";
+          $rut=$request->rut_cliente;
+          $motive=$request->motive;
+          $referenceDocumentId=$request->referenceDocumentId;
+          $TipoToken=1;
+          $tipoNotaCredito = $request->tipoNotaCredito;
+          $DetallesSeleccionados=false;
+          $Cliente=Cliente::query()->with('contacto')->where('rut','=',$rut)->first();
+
+                  $details = array();
+                  $cont=0;
+              if($tipoNotaCredito==2){
+
+
+                  foreach($request->nuevo_valor as $nuevo_monto){
+
+                          $detail = array(
+                              "documentDetailId" => intval($request->documentDetailIdBsale[$cont]),
+                              "unitValue"        => floatval($nuevo_monto),
+                              "quantity"         => floatval($request->quantity[$cont]));
+                          array_push($details,$detail);
+                          $cont=$cont+1;
+                      }
+              }
+
+        $response_array = array();
+
+              $Factura = factura::query()->where('Id','=',$request->fid)->first();
+
+              if($Factura)
+              {
+
+                  $Rut = $Factura['Rut'];
+                  $DocumentoIdBsale = $Factura['DocumentoIdBsale'];
+
+
+                  if($Cliente){
+                      // echo 'Dentro de storeDevolucion DetallesSeleccionados es '.$DetallesSeleccionados; echo "\n";
+                      $DevolucionBsale = $this->sendDevolucionBsale($Cliente,$DocumentoIdBsale,$request->motive,1, $tipoNotaCredito, $details);
+
+                      if($DevolucionBsale['status'] == 1){
+                          $DevolucionIdBsale = $DevolucionBsale['id'];
+                          $priceAdjustment = $DevolucionBsale['priceAdjustment'];
+                          $editTexts = $DevolucionBsale['editTexts'];
+                          $DevolucionAmount = (double)$DevolucionBsale['amount'];
+                          $NotaCredito = $DevolucionBsale['credit_note'];
+                          $DocumentoIdBsale = $NotaCredito['id'];
+
+                          $DocumentoBsale = $this->getDocumentoBsale($DocumentoIdBsale,1);
+                          if($DocumentoBsale['status'] == 1){
+                              $UrlPdf = $DocumentoBsale['urlPdf'];
+                              $NumeroDocumento = $DocumentoBsale['number'];
+                              $response_array['status'] = 1;
+                              $response_array['Message'] ="Nota de Credito se Generó con Exito : ";
+
+                              $up_factura = DB::table('facturas')
+                                  ->where('Id', $request->fid)
+                                  ->update(['EstatusFacturacion' => 2]);
+
+                              if ($up_factura)
+                                  $response_array['Message']=$response_array['Message']. "Cambió EstatusFacturacion =2 ";
+                              else
+                                  $response_array['Message']=$response_array['Message']. "No se Cambió EstatusFacturacion";
+                          }else{
+                              $response_array['Message'] = 'se hizo el proceso pero no tengo nada para mostrar '. $DocumentoBsale['Message'];
+                              $response_array['status'] = 'Documento';
+                              //dd(json_encode($response_array));
+                              //return;
+                          }
+
+
+                          ////***********************+INSERT ***********************************
+
+                          $devoluciones=new devoluciones;
+                          //    ('".$Id."', '".."', '".."', '".."','".."', , ,'".."', '0', '".."', '".."', '".."' )";
+                          $devoluciones->FacturaId=$request->fid;
+                          $devoluciones->DevolucionIdBsale=$DevolucionIdBsale;
+                          $devoluciones->DocumentoIdBsale=$DocumentoIdBsale;
+                          $devoluciones->Motivo=$request->motive;
+                          $devoluciones->FechaDevolucion=NOW();
+                          $devoluciones->HoraDevolucion=NOW();
+                          $devoluciones->UrlPdfBsale=$UrlPdf;
+                          $devoluciones->NumeroDocumento=$NumeroDocumento;
+                          $devoluciones->DevolucionAnulada=0;
+                          $devoluciones->create_at=NOW();
+                          $devoluciones->update_at=NOW();
+                          $devoluciones->DevolucionAmount=$DevolucionAmount;
+                          $devoluciones->priceAdjustment=$priceAdjustment;
+                          $devoluciones->editTexts=$editTexts;
+                          $devoluciones->save();
+
+                          $LastInsertId = $devoluciones->Id;
+
+
+
+                              $espacios2 = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+                              $espacios = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+                              $Factura["espacios"]=$espacios;
+                              $Factura["espacios2"]=$espacios2;
+                              $usermail=Auth::user()->email;
+
+                                  if (($usermail=="")||($usermail==null))
+                                      $correo_destino2='teledatadte@teledata.cl';
+                                  else
+                                      $correo_destino2=$usermail;
+
+                              $cc="fpezzuto@teledata.cl";
+                              $Factura["nombreusuario"]=Auth::user()->nombre;
+                              $Factura["NumeroDocumento"]=$NumeroDocumento;
+                              $Factura["UrlPdfBsale"]=$UrlPdf;
+
+                          if (($Cliente->correo=="")||($Cliente->correo==null))
+                              $correo_destino='fpezzuto@teledata.cl';
+                          else
+                              $correo_destino=$Cliente->correo; //. ','.$factura->cliente->correo;
+
+                          $contactos=Contacto::query()->where('rut', $Cliente->rut)->get();
+                          if ($contactos){
+                              $contactList = [];
+                              $i=0;
+
+                              // Fill the array element
+                              foreach($contactos as $contact){
+                                  $contactList[$i] = $contact->correo;
+                                  $i++;
+                              }
+
+                              array_push($contactList, "rvargas@teledata.cl");
+                              array_push($contactList, "fpezzuto@teledata.cl");
+
+                              $cc=$contactList;
+
+                          }
+
+                              Mail::to($correo_destino)->cc($cc)->bcc($correo_destino2)->send(new envia_nc($Factura));
+
+
+
+                      }else{
+                          $response_array['Message'] = "Error de Bsale, ".$DevolucionBsale['Message'];
+                          $response_array['tipo'] = 'Devolucion';
+                          $response_array['status'] = 0;
+                          //dd (json_encode($response_array));
+                          return response()
+                              ->json(["response_array"=>$response_array ]);
+                      }
+
+
+                  }else{
+                      $response_array['status'] = 4;
+                  }
+              }else{
+                  $response_array['status'] = 3;
+              }
+
+
+
+
+        return response()
+            ->json(["response_array"=>$response_array, "nc_documento"=>$DevolucionBsale]);
+
+
+    }
+
+
+    public function sendDevolucionBsale($Cliente,$DocumentoIdBsale,$Motivo,$TipoToken, $tipoNotaCredito , $DetallesSeleccionados = false) {
+
+       //dd($DetallesSeleccionados);
+        $TipoToken=1;
+
+        $variables_globales=variables_globales::query()->get();
+        if($TipoToken == 1){
+
+            $access_token = $variables_globales[0]['token_produccion'];
+        }else{
+
+            $access_token = $variables_globales[0]['token_prueba'];
+        }
+
+
+        if($tipoNotaCredito != 2){
+            $details = $this->getDetallesDocumentoBsale($DocumentoIdBsale,$access_token, $tipoNotaCredito, $DetallesSeleccionados);
+        }else{
+            $details = $this->getDetallesDocumentoBsale($DocumentoIdBsale,$access_token, $tipoNotaCredito, $DetallesSeleccionados);
+        }
+
+        //dd($details);
+        if($Cliente['provincia']){
+            $Provincia = $Cliente['provincia'];
+        }else{
+            $Provincia = 'Llanquihue';
+        }
+
+        if($Cliente['ciudad']){
+            $Ciudad = $Cliente['ciudad'];
+        }else{
+            $Ciudad = 'Puerto Varas';
+        }
+
+       // dd($details);
+        $client = array(
+            "code"          => $Cliente['rut'].'-'.$Cliente['dv'],
+            "firstName"     => $Cliente['contacto'],
+            "lastName"      => "",
+            "email"         => $Cliente['correo'],
+            "phone"         => $Cliente['telefono'],
+            "address"       => $Cliente['direccion'],
+            "company"       => $Cliente['nombre'],
+            "city"          => $Provincia,
+            "municipality"  => $Ciudad,
+            "activity"      => $Cliente['giro']
+        );
+
+        //CREACION DE LA DEVOLUCION
+
+        $url='https://api.bsale.cl/v1/returns.json';
+
+        // Inicia cURL
+        $session = curl_init($url);
+
+        // Indica a cURL que retorne data
+        curl_setopt($session, CURLOPT_RETURNTRANSFER, true);
+        // Activa SSL
+        // curl_setopt($handle, CURLOPT_SSL_VERIFYHOST, true);
+
+        // $rvtoken=$access_token;
+        $rvtoken="e0b1793372fd0a5477794e167dd72a1824a95d2c"; //para cosultar el detalle del documento el token siempre es produccion.
+        // Configura cabeceras
+        $headers = array(
+            'access_token: ' . $rvtoken,
+            'Accept: application/json',
+            'Content-Type: application/json'
+        );
+        curl_setopt($session, CURLOPT_HTTPHEADER, $headers);
+
+        // Indica que se va ser una petición POST
+        curl_setopt($session, CURLOPT_POST, true);
+        $priceAdjustment = 0;
+        $editTexts = 0;
+        if($tipoNotaCredito == 2){
+            $priceAdjustment = 1;
+        }
+        if($tipoNotaCredito == 3){
+            $editTexts = 1;
+        }
+        //CONSTRUCCION DEL ARRAY DE DEVOLUCION
+
+        $array = array(
+            "documentTypeId"        => 2,
+            "officeId"              => 1,
+            "referenceDocumentId"   => $DocumentoIdBsale,
+            "emissionDate"          => time(),
+            "expirationDate"        => time(),
+            "motive"                => $Motivo,
+            "declareSii"            => 1,
+            "priceAdjustment"       => $priceAdjustment,
+            "editTexts"             => $editTexts,
+            "type"                  => 0,
+            "details"               => $details,
+            "client"                => $client
+        );
+        // Parsea a JSON
+        $data = json_encode($array);
+        //dd($data);
+        // Agrega parámetros
+        curl_setopt($session, CURLOPT_POSTFIELDS, $data);
+
+        // Ejecuta cURL
+        $response = curl_exec($session);
+        //dd($response);
+        // // Cierra la sesión cURL
+        curl_close($session);
+
+          //Esto es sólo para poder visualizar lo que se está retornando
+          $DevolucionBsale = json_decode($response, true);
+          $DocumentoId = isset($DevolucionBsale['id']) ? trim($DevolucionBsale['id']) : "";
+          if($DocumentoId){
+              $DevolucionBsale['status'] = 1;
+          }else{
+              $Message = $DevolucionBsale['error'];
+              $DevolucionBsale = array();
+              $DevolucionBsale['Message'] = $Message;
+              $DevolucionBsale['status'] = 0;
+          }
+
+         // dd($DevolucionBsale);
+          return $DevolucionBsale;
+
+          //********* get documento url
+            /*$DevolucionIdBsale =$DocumentoId;
+            dd($DevolucionIdBsale);
+             $DocumentoBsale = $this->getDocumentoBsale($DevolucionIdBsale,$TipoToken);
+
+         if($DocumentoBsale['status'] == 1){
+              $UrlPdf = $DocumentoBsale['urlPdf'];
+              $NumeroDocumento = $DocumentoBsale['number'];
+          }else{
+              $response_array['Message'] = $DocumentoBsale['Message'];
+              $response_array['status'] = 'Documento';
+              dd($response_array);
+             // return;
+          }
+          if($UrlPdf){
+            dd($UrlPdf);
+          }
+        dd($DevolucionBsale); */
+    }
+
+    public function getDetallesDocumentoBsale($referenceDocumentId,$access_token, $type, $DetallesSeleccionados){
+        //dd($referenceDocumentId);
+        $url='https://api.bsale.cl/v1/documents/'.$referenceDocumentId.'/details.json';
+        // echo 'Dentro de getDetallesDocumentoBsale getDetallesDocumentoBsale es '.print_r($getDetallesDocumentoBsale); echo "\n"; exit;
+        // Inicia cURL
+
+       // dd('holaa '.$url);
+        $session = curl_init($url);
+
+        // Indica a cURL que retorne data
+        curl_setopt($session, CURLOPT_RETURNTRANSFER, true);
+
+        // Configura cabeceras
+       // $rvtoken=$access_token;
+        $rvtoken="e0b1793372fd0a5477794e167dd72a1824a95d2c"; //para cosultar el detalle del documento el token siempre es produccion.
+        $headers = array(
+            'access_token: ' . $rvtoken,
+            'Accept: application/json',
+            'Content-Type: application/json'
+        );
+        curl_setopt($session, CURLOPT_HTTPHEADER, $headers);
+
+        // Ejecuta cURL
+        $response = curl_exec($session);
+       // dd('hello' . $response);
+        // Cierra la sesión cURL
+        curl_close($session);
+        $DetallesBsale = json_decode($response, true);
+        $details = array();
+
+
+        if(isset($DetallesBsale['items'])){
+            $contDet=0;
+            foreach($DetallesBsale['items'] as $Detalle){
+                $documentDetailId = $Detalle['id'];
+                if($type == 2 OR $type == 3){
+                    $unitValue = 0;
+                    if ($type==2)
+                        $unitValue=$DetallesSeleccionados[$contDet]['unitValue'];
+                }else{
+                    // devolución para ajustar el precio de los productos
+                    $unitValue = $Detalle['netUnitValue'];
 
                 }
 
@@ -1468,7 +1893,6 @@ class facturaController extends Controller
                         $quantity=$DetallesSeleccionados[$contDet]['quantity'];
                 }else{
                    $quantity = $Detalle['quantity'];
-                    //$quantity = 0;
 
                 }
 
