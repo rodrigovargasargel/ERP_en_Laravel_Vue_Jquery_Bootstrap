@@ -27,6 +27,7 @@ class OrdenesCompra extends Model
     const STATUS_RECHAZO2       =   6;
     const STATUS_APROBADA2      =   7;
     const STATUS_ENVIADA        =   8;
+    const STATUS_BACKORDER        =  -1;
 
     public static function availableStatus()
     {
@@ -41,6 +42,7 @@ class OrdenesCompra extends Model
                 static::STATUS_RECHAZO2     => 'Rechazada Gerencia',
                 static::STATUS_APROBADA2    => 'Aprobada Gerencia',
                 static::STATUS_ENVIADA      => 'Enviada',
+                static::STATUS_BACKORDER      => 'Backorder',
             ];
         } catch (Exception $e) {
             return '';
@@ -61,6 +63,7 @@ class OrdenesCompra extends Model
                 static::STATUS_RECHAZO2     => 'badge badge-danger',
                 static::STATUS_APROBADA2    => 'badge badge-success',
                 static::STATUS_ENVIADA      => 'badge badge-primary',
+                static::STATUS_BACKORDER      => 'fa fa-check',
             ];
         } catch (Exception $e) {
             return '';

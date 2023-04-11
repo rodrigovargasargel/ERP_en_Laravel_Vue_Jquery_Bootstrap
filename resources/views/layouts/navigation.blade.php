@@ -164,7 +164,7 @@
                         </li>
 
                         <li>
-                            <a href="{{ url('/docs3') }}" ><i class="fa fa-envelope"> </i>Documentos de Terceros <span class="nav-label"></span> </a>
+                            <a href="{{ url('/docs3') }}" ><i class="text-danger fa fa-shopping-cart"> </i>Compras y Gastos <span class="nav-label"></span> </a>
                         </li>
 
                                 @if (@Auth::user()->tipo_usuario !=4 )

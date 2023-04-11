@@ -43,14 +43,14 @@
     <div class="col-lg-3">
          <div class="ibox float-e-margins">
             <div class="ibox-title">
-                <span class="label label-success pull-right">2022</span>
+                <span class="label label-success pull-right">2023</span>
                 <h5>Clientes Nuevos</h5>
                 <span class="pull-right"><button onclick="exportTableToExcel('tblData2')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
             </div>
             <div class="ibox-content">
                 <h1 class="no-margins">{{$nuevos}}</h1>
                 <!--<div class="stat-percent font-bold text-navy">% <i class="fa fa-level-up"></i></div>-->
-                <small>Clientes nuevos 2022</small>
+                <small>Clientes nuevos 2023</small>
 
                 <table border="1" class="table table-bordered" id="tblData2" style="display:none;">
                             <thead>
@@ -89,14 +89,14 @@
         <div class="col-lg-3">
             <div class="ibox float-e-margins">
                     <div class="ibox-title">
-                        <span class="label label-success pull-right">2022</span>
+                        <span class="label label-success pull-right">2023</span>
                         <h5>Clientes Activos</h5>
                         <span class="pull-right"><button onclick="exportTableToExcel('tblData3')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
                     </div>
                         <div class="ibox-content">
                             <h1 class="no-margins">{{$clientes_activos->count()}}</h1>
                             <!--<div class="stat-percent font-bold text-navy">% <i class="fa fa-level-up"></i></div>-->
-                            <small>Clientes Activos 2022</small>
+                            <small>Clientes Activos 2023</small>
 
                             <table border="1" class="table table-bordered" id="tblData3" style="display:none;">
                                         <thead>
@@ -123,7 +123,7 @@
                 <div class="ibox float-e-margins" >
                     <div class="ibox-title" style="background-color:lightgrey; "">
                         <h5>Clientes nuevos</h5>
-                        <span class="label label-success pull-right">2021</span>
+                        <span class="label label-success pull-right">2022</span>
                         <span class=" pull-right"><button onclick="exportTableToExcel('tblData11')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
                
                     </div>
@@ -159,7 +159,7 @@
                                </tbody>
                             </table>
                 
-                        <small>Clientes nuevos   2021 </small>
+                        <small>Clientes nuevos   2022 </small>
                     </div>
                  </div>
         </div>  
@@ -169,7 +169,7 @@
                 <div class="ibox float-e-margins" >
                     <div class="ibox-title" style="background-color:lightgrey; "">
                         <h5>Clientes Activos</h5>
-                        <span class="label label-success pull-right">2021</span>
+                        <span class="label label-success pull-right">2022</span>
                         <span class=" pull-right"><button onclick="exportTableToExcel('tblData12')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
                
                     </div>
@@ -205,7 +205,7 @@
                                </tbody>
                             </table>
                 
-                        <small>Clientes nuevos en  2021 </small>
+                        <small>Clientes nuevos en  2022 </small>
                     </div>
                  </div>
 
@@ -217,7 +217,7 @@
     <div class="col-lg-3">
        <div class="ibox float-e-margins">
             <div class="ibox-title">
-                <span class="label label-success pull-right">2022</span>
+                <span class="label label-success pull-right">2023</span>
                 <h5>Nuevos Servicios Activos</h5>
                 <span class="pull-right"><button onclick="exportTableToExcel('tblData4')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
             </div>
@@ -264,7 +264,7 @@
     <div class="col-lg-3">
        <div class="ibox float-e-margins">
             <div class="ibox-title">
-                <span class="label label-success pull-right">2022</span>
+                <span class="label label-success pull-right">2023</span>
                 <h5> Total Servicios Activos</h5>
                 <span class="pull-right"><button onclick="exportTableToExcel('tblData9')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
             </div>
@@ -315,7 +315,7 @@
         <div class="ibox float-e-margins">
             <div class="ibox-title">
                 <h5>Corte Comercial</h5>
-                <span class="label label-success pull-right">2022</span>
+                <span class="label label-success pull-right">2023</span>
                  <span class=" pull-right"><button onclick="exportTableToExcel('tblData5')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
                 
             </div>
@@ -365,7 +365,7 @@
         <div class="ibox float-e-margins">
             <div class="ibox-title">
                  <h5>Termino de Contrato</h5>
-                <span class="label label-success pull-right">2022</span>
+                <span class="label label-success pull-right">2023</span>
                 <span class=" pull-right"><button onclick="exportTableToExcel('tblData6')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
                
             </div>
@@ -418,7 +418,7 @@
         <div class="ibox float-e-margins" >
             <div class="ibox-title" style="background-color:lightgrey; "">
                  <h5>Nuevos Servicios Activos</h5>
-                <span class="label label-success pull-right">2021</span>
+                <span class="label label-success pull-right">2022</span>
                 <span class=" pull-right"><button onclick="exportTableToExcel('tblData10')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
                
             </div>
@@ -459,7 +459,7 @@
                         </table>
 
                 <!-- <div class="stat-percent font-bold text-warning">% <i class="fa fa-level-down"></i></div>-->
-                <small>nuevos Servicios Activos  2021 </small>
+                <small>nuevos Servicios Activos  2022 </small>
             </div>
         </div>
     </div>
@@ -470,7 +470,7 @@
         <div class="ibox float-e-margins" >
             <div class="ibox-title" style="background-color:lightgrey; "">
                  <h5>Termino de Contrato</h5>
-                <span class="label label-success pull-right">2021</span>
+                <span class="label label-success pull-right">2022</span>
                 <span class=" pull-right"><button onclick="exportTableToExcel('tblData7')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
                
             </div>
@@ -511,7 +511,7 @@
                         </table>
 
                 <!-- <div class="stat-percent font-bold text-warning">% <i class="fa fa-level-down"></i></div>-->
-                <small>Servicios con Término de Contrato 2021</small>
+                <small>Servicios con Término de Contrato 2022</small>
             </div>
         </div>
     </div>
@@ -521,7 +521,7 @@
         <div class="ibox float-e-margins" >
             <div class="ibox-title" style="background-color:lightgrey; "">
                  <h5>Corte Comercial</h5>
-                <span class="label label-success pull-right">2021</span>
+                <span class="label label-success pull-right">2022</span>
                 <span class=" pull-right"><button onclick="exportTableToExcel('tblData8')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
                
             </div>
@@ -562,7 +562,7 @@
                         </table>
 
                 <!-- <div class="stat-percent font-bold text-warning">% <i class="fa fa-level-down"></i></div>-->
-                <small>Servicios con Corte Comercial 2021</small>
+                <small>Servicios con Corte Comercial 2022</small>
             </div>
         </div>
     </div>

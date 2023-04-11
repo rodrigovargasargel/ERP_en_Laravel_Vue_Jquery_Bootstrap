@@ -44,12 +44,14 @@
 						<tbody>
 							@if($data->empresa == 1)
 								<tr><td> Teledata Chile SPA </td></tr>
-								<tr><td> Terraplén 675, Puerto Varas </td></tr>
+								<tr><td> Santa Rosa 575, Oficina 31 </td></tr>
+								<tr><td> Edificio Central Lake, Puerto Varas </td></tr>
 								<tr><td> 76.722.248−3 </td></tr>
 								<tr><td> 56-652566600 </td></tr>
 							@else
 								<tr><td> CVT TELECOMUNICACIONES LTDA </td></tr>
-								<tr><td> Terraplén 675, Puerto Varas </td></tr>
+								<tr><td> Santa Rosa 575, Oficina 31 </td></tr>
+								<tr><td> Edificio Central Lake, Puerto Varas </td></tr>
 								<tr><td> 77.950.980−K </td></tr>
 								<tr><td> 56-652566600 </td></tr>
 							@endif

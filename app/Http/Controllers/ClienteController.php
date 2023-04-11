@@ -565,13 +565,13 @@ class ClienteController extends Controller
         $cc21=0;
         $termino=0;
         $termino21=0;
-        $from='2021-01-01';
-        $to='2022-01-01';
-        $clientes1=Cliente::query()->where('fecha_creacion','>','2022-01-01')->where('state','=','1')->get(); //solo clientes activos nuevos del 2022
-        $clientes21=Cliente::query()->whereBetween('fecha_creacion', [$from, $to])->where('state','=','1')->get(); //solo clientes activos nuevos del 2021
+        $from='2022-01-01';
+        $to='2023-01-01';
+        $clientes1=Cliente::query()->where('fecha_creacion','>','2023-01-01')->where('state','=','1')->get(); //solo clientes activos nuevos del 2023
+        $clientes21=Cliente::query()->whereBetween('fecha_creacion', [$from, $to])->where('state','=','1')->get(); //solo clientes activos nuevos del 2022
         $clientes=Cliente::query()->where('state','=','1')->get(); //todos los clientes activos
         $clientes_activos=$clientes; //todos los clientes activos se van para el front con este nombre de variable
-        $clientes_21=Cliente::query()->where('fecha_creacion','<','2022-01-01')->where('state','=','1')->get(); //clientes activos hasta 2021
+        $clientes_21=Cliente::query()->where('fecha_creacion','<','2023-01-01')->where('state','=','1')->get(); //clientes activos hasta 2022
         $cont_clientes=$clientes1->count();
         $clientes_nuevos=$clientes1->count();
         $clientes_nuevos21=$clientes1->count();
@@ -587,9 +587,9 @@ class ClienteController extends Controller
         $servicios=Servicio::query()->get();
          $servicios_a=view_servicios::query()->where('estado','=','Activo')->get();
          $lst_servicios_a21=view_servicios::query()->where('estado','=','Activo')->whereBetween('fecha_creacion', [$from, $to])->get();
-        $lista_servicios_activos=view_servicios::query()->where('estado','=','Activo')->where('fecha_creacion','>=',"2022-01-01")->get();
-        $lista_servicios_cc=view_servicios::query()->where('estado','=','Corte Comercial')->where('fecha_modificacion','>=',"2022-01-01")->get();
-        $lista_servicios_tc=view_servicios::query()->where('estado','=','Término de contrato')->where('fecha_modificacion','>=',"2022-01-01")->get();
+        $lista_servicios_activos=view_servicios::query()->where('estado','=','Activo')->where('fecha_creacion','>=',"2023-01-01")->get();
+        $lista_servicios_cc=view_servicios::query()->where('estado','=','Corte Comercial')->where('fecha_modificacion','>=',"2023-01-01")->get();
+        $lista_servicios_tc=view_servicios::query()->where('estado','=','Término de contrato')->where('fecha_modificacion','>=',"2023-01-01")->get();
         $lst_srv_tc_21=view_servicios::query()->where('estado','=','Término de contrato')->whereBetween('fecha_modificacion', [$from, $to])->get();
         $lst_srv_cc_21=view_servicios::query()->where('estado','=','Corte Comercial')->whereBetween('fecha_modificacion', [$from, $to])->get();
         foreach ($servicios as $servicio){
@@ -597,7 +597,7 @@ class ClienteController extends Controller
                             if ($servicio->EstatusServicio==1){
                                 
                                 $activos=$activos+1;
-                                if (($servicio->create_at >= "2021-01-01")&& ($servicio->create_at < "2022-01-01"))
+                                if (($servicio->create_at >= "2022-01-01")&& ($servicio->create_at < "2023-01-01"))
                                          $activos21=$activos21+1;   
                                         
                                 
@@ -605,15 +605,15 @@ class ClienteController extends Controller
                             else{
                                
                                     if ($servicio->EstatusServicio==0){
-                                        if ($servicio->update_at >= "2022-01-01")
+                                        if ($servicio->update_at >= "2023-01-01")
                                         $termino=$termino+1;
-                                        if (($servicio->update_at >= "2021-01-01")&& ($servicio->update_at < "2022-01-01"))
+                                        if (($servicio->update_at >= "2023-01-01")&& ($servicio->update_at < "2023-01-01"))
                                          $termino21=$termino21+1;   
                                         }
                                     if ($servicio->EstatusServicio==3){
-                                         if ($servicio->update_at >= "2022-01-01")
+                                         if ($servicio->update_at >= "2023-01-01")
                                         $cc=$cc+1;
-                                        if (($servicio->update_at >= "2021-01-01")&& ($servicio->update_at < "2022-01-01"))
+                                        if (($servicio->update_at >= "2022-01-01")&& ($servicio->update_at < "2023-01-01"))
                                             $cc21=$cc21+1;
                                 
                                         }    
@@ -673,7 +673,7 @@ class ClienteController extends Controller
     }
 
     public function informacion_comercial(){
-
+ 
         $informacion_comercial = view_informacion_comercial::query()->where('estado','=','Activo')->where('Rut','>',1)->orderBy('nombre')->get();
        // dd($informacion_comercial);
         return view('clientes.informacion_comercial',['informacion_comercial'=>$informacion_comercial]);
