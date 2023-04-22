@@ -10,7 +10,7 @@ class Rendicion extends Model
     use SoftDeletes;
     protected $table = 'rendiciones';
 
-    protected $fillable = ['usuarios_id','monto_rendido','monto_recibido','fecha_rendicion',
+    protected $fillable = ['fecha_rendicion','usuarios_id','monto_recibido','monto_rendido',
                             'estado','vobo1','fecha_vobo1','vobo2','fecha_vobo2','fecha_pago',
                             'observaciones'];
     protected $hidden = ['created_at','deleted_at','updated_at'];
@@ -29,6 +29,14 @@ class Rendicion extends Model
 
     public function rendicion_detalles() {
         return $this->hasMany(RendicionDetalle::class, 'rendiciones_id', 'id');
+    }
+
+    public function rendicion_archivos() {
+        return $this->hasMany(RendicionArchivo::class, 'rendiciones_id', 'id');
+    }
+
+    public function rendicion_ots() {
+        return $this->hasMany(RendicionOt::class, 'rendiciones_id', 'id');
     }
 
 }

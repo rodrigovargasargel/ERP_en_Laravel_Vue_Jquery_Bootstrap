@@ -82,7 +82,8 @@ Route::group(['middleware' => ['auth']], function () {
         Route::delete('/rendicion/detalle/{id}', 'RendicionController@destroy_detalle');
         Route::get('/rendicion/datatable', 'RendicionController@datatable')->name('rendicion.datatable');
         Route::post('/rendicion/subir_foto', 'RendicionController@subir_fotos')->name('rendicion.subir_foto');
-
+        Route::post('/rendicion/subir_img_rendicion', 'RendicionController@subir_img_rendicion')->name('rendicion.subir_img_rendicion');
+        
         // RUTAS OTs
          
         Route::get('/ots_tickets', 'TicketOtController@tickets')->name('ots.tickets');

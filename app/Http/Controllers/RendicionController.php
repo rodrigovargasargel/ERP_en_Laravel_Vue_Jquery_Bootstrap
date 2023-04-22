@@ -5,8 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\User;
 use App\Models\Proyecto;
+use App\Models\TicketOt;
 use App\Models\Rendicion;
+use App\Models\RendicionOt;
 use App\Models\RendicionTipo;
+use App\Models\RendicionArchivo;
 use App\Models\RendicionDetalle;
 use Illuminate\Support\Facades\Auth;
 
@@ -21,9 +24,13 @@ class RendicionController extends Controller
      */
     public function index()
     { 
+        $user_logged = Auth::user()->id;
+
         $tipos = RendicionTipo::select('id','tipo')->get();
         $proyectos = Proyecto::select('id','nombre')->get();
-        $usuarios = User::select('id', 'nombre')->get();
+
+        $usuarios = User::select('id', 'nombre')->where('id', $user_logged)->get();
+
         return view('rendiciones.index',['tipos'=>$tipos,'proyectos'=>$proyectos,'usuarios'=>$usuarios]);
     }
 
@@ -62,12 +69,11 @@ class RendicionController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'fecha'=>'required',
+            'fecha_rendicion'=>'required',
         ]);
 
         $request['usuarios_id'] = @$request['usuario'];
-        $request['fecha_rendicion'] = $request['fecha'];
-        $data = Rendicion::create($request->except(['_method','_token','usuario','fecha']));
+        $data = Rendicion::create($request->except(['_method','_token','usuario']));
 
         return response()->json([
             'data'=>$data->only('id')
@@ -146,13 +152,14 @@ class RendicionController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Rendicion $data)
+    public function update(Request $request, $id)
     {
         $request->validate([
             'monto_recibido'=>'required',
             'fecha_rendicion'=>'required',
-            'usuarios_id'=>'required',
+            //'usuarios_id'=>'required',
         ]);
+        $data = Rendicion::find($id);
         
         if ( $this->tengoAcceso($data) ) {
             $data->fill($request->except(['_method','_token']))->save();
@@ -161,7 +168,7 @@ class RendicionController extends Controller
                 'data'=>$data->only('id')
             ], 200);
         } else {
-            request()->validate(['usuario' => 'Usuario sin Permisos']);
+            return response()->json(['error' => 'Usuario sin Permisos']);
         }
     }
 
@@ -187,8 +194,7 @@ class RendicionController extends Controller
         if (isset($detalle->rendiciones_id)) {
             $data = Rendicion::find($detalle->rendiciones_id);
             if ( $this->tengoAcceso($data) ) {
-                $detalle->tipo = $request['tipo'];
-                $detalle->proyectos_id = $request['proyectos_id'];
+                $detalle->rendicion_tipos_id = $request['tipo'];
                 $detalle->fecha = $request['fecha'];
                 $detalle->comprobante = $request['comprobante'];
                 $detalle->descripcion = $request['descripcion'];
@@ -197,6 +203,10 @@ class RendicionController extends Controller
                     $detalle->archivo = $request['archivo'];
                 }
                 $detalle->save();
+                if ($request->has('ots_rendicion') && ( $request['ots_rendicion'] != '')) {
+                    $this->grabar_ots($detalle, $request['ots_rendicion']);
+                }
+
                 return response()->json([
                     'data'=>$detalle->only('id')
                 ], 200);
@@ -209,6 +219,22 @@ class RendicionController extends Controller
         
     }
 
+    public function grabar_ots($detalle, $ots){
+        RendicionOt::where('rendicion_detalles_id', $detalle->id)->delete();
+        $lista_ots = explode(",", $ots);
+        foreach ($lista_ots as $value) {
+            if (is_numeric($value)) {
+                $tkt = TicketOt::where('ticket_id', $value)->first();
+                if(isset($tkt)) {
+                    RendicionOt::create([
+                        'rendiciones_id' => $detalle->rendiciones_id,
+                        'rendicion_detalles_id' => $detalle->id,
+                        'ticket_ot_id' => $value
+                    ]);
+                }
+            }
+        }
+    }
 
     /**
      * Remove the specified resource from storage.
@@ -255,17 +281,56 @@ class RendicionController extends Controller
         }
     }
 
+
+    // para subir foto en la rendicion
+    public function subir_archivo(Request $request){
+        $msg = "";
+        $cont = 0;
+        $path = '';
+        if (($request->arr_fotos != null) || ($request->arr_fotos != "")) {
+            foreach ($request->arr_fotos as $photo) {
+                if ($request->has('id') && ( $request->id > 0)) {
+                    $extension = $photo->extension();
+                    $filename = $photo->store('public/archivos');
+                    $path = str_replace('public/archivos/', '', $filename);
+
+                    $data = Rendicion::find($request->id);
+                    if (isset($detalle->id)) {
+                        if ( $this->tengoAcceso($data) ) {
+                            $detalle = new RendicionArchivo;
+                            $detalle->rendiciones_id = $request->id;
+                            $detalle->archivo = $path;
+                            $detalle->save();
+                        } else {
+                            request()->validate(['usuario' => 'Usuario sin Permisos']);
+                        }
+                    } else {
+                        request()->validate(['archivo' => 'ID rendicion recibido no se encuentra']);
+                    }
+                }
+                $cont++;
+            }
+            $msg = "OK ".$cont." Imagen(es) Guardada(s)";
+        } else {
+            $msg = "ERROR, no hay imagenes";
+            return response()->json([ 'success' => true, 'mensaje' => $msg  ], 400);
+        }
+        return response()->json([ 'success' => true, 'mensaje' => $msg, 'path' => $path ], 200);
+    }
+
+
+    // para subir foto en el detalle
     public function subir_fotos(Request $request){
         $msg = "";
         $cont = 0;
         $path = '';
         if (($request->arr_fotos != null) || ($request->arr_fotos != "")) {
             foreach ($request->arr_fotos as $photo) {
-                $extension = $photo->extension();
-                $filename = $photo->store('public/archivos');
-                $path = str_replace('public/archivos/', '', $filename);
-
                 if ($request->has('detalle_id') && ( $request->detalle_id > 0)) {
+                    $extension = $photo->extension();
+                    $filename = $photo->store('public/archivos');
+                    $path = str_replace('public/archivos/', '', $filename);
+
                     $detalle = RendicionDetalle::find($request->detalle_id);
                     if (isset($detalle->rendiciones_id)) {
                         $data = Rendicion::find($detalle->rendiciones_id);
@@ -287,6 +352,42 @@ class RendicionController extends Controller
             return response()->json([ 'success' => true, 'mensaje' => $msg  ], 400);
         }
         return response()->json([ 'success' => true, 'mensaje' => $msg, 'path' => $path ], 200);
-   }
+    }
 
+    
+    // para subir foto en el detalle
+    public function subir_img_rendicion(Request $request){
+        $msg = "";
+        $cont = 0;
+        $path = '';
+        if (($request->arr_fotos != null) || ($request->arr_fotos != "")) {
+            foreach ($request->arr_fotos as $photo) {
+                if ($request->has('rendicion_id') && ( $request->rendicion_id > 0)) {
+                    $extension = $photo->extension();
+                    $filename = $photo->store('public/archivos');
+                    $path = str_replace('public/archivos/', '', $filename);
+
+                    $data = Rendicion::find($request->rendicion_id);
+                    if (isset($data->id)) {
+                        if ( $this->tengoAcceso($data) ) {
+                            $ra = new RendicionArchivo;
+                            $ra->rendiciones_id = $request->rendicion_id;
+                            $ra->archivo = $path;
+                            $ra->save();
+                        } else {
+                            request()->validate(['usuario' => 'Usuario sin Permisos']);
+                        }
+                    } else {
+                        request()->validate(['archivo' => 'No se encuentra rendición']);
+                    }
+                }
+                $cont++;
+            }
+            $msg = "OK ".$cont." Imagen(es) Guardada(s)";
+        } else {
+            $msg = "ERROR, no hay imagenes";
+            return response()->json([ 'success' => true, 'mensaje' => $msg  ], 400);
+        }
+        return response()->json([ 'success' => true, 'mensaje' => $msg, 'cantidad' => $cont ], 200);
+    }
 }

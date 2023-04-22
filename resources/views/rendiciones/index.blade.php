@@ -38,7 +38,7 @@
                     </div>
                     <div class="modal-body">
                         <div class="row">
-                            <div class="col-md-4">
+                            <div class="col-md-2">
                                 <div class="form-group">
                                     <label class="control-label"> Usuario: </label>
                                     <select class="selectpicker form-control" name="usuario" id="usuario" data-live-search="true" >
@@ -50,7 +50,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <div class="form-group">
                                     <label> Fecha Rendición </label>
                                     <input id="fecha" name="fecha" type="date" class="form-control input-sm">
@@ -64,7 +64,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-12">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="control-label" for="observaciones"> Observaciones </label>
                                     <input id="observaciones" name="observaciones" type="text" placeholder="Observaciones" class="form-control input-sm">
@@ -80,10 +80,32 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <p class="control-label pAddDetalle" for="button">Debe Grabar el encabezado para mostrar la opción de agregar detalle a la Rendición...</p>
+                                <div class="form-group pAddDetalle">
+                                    <p class="control-label " for="button">Debe Grabar el encabezado para mostrar la opción de agregar detalle a la Rendición...</p>
                                 </div>
                                 <div class="bg-info" id="visor"> </div>
+
+                                <div class="form-group btnAddDetalle col-md-6">
+                                    <label class="control-label " for="ots"> OTs relacionadas ( separar por comas , ) </label>
+                                    <input id="ots" name="ots" type="text" placeholder="ots relacionadas" class="form-control input-sm">
+                                </div>
+
+                                <div class="form-group btnAddDetalle col-md-1">
+                                    <a target="_blank" class="lightbox" id="ver_imagenes" href="{{url('/')}}/rendicion/imagenes/0">
+                                        <span id="cantidad_imagenes"></span> &nbsp;<i class="fa fa-image"></i> 
+                                    </a>
+                                </div>
+
+                                <div class="form-group btnAddDetalle col-md-4">
+                                    <form method="post" id="form-images" enctype="multipart">
+                                        {{ csrf_field() }}
+                                    </form>
+                                
+                                    <label class="control-label " for="img_rendicion"> Comprobantes de la rendición </label>
+                                    <input name="img_rendicion" id="img_rendicion" type="file" value="" multiple
+                                        onchange="carga_img_rendicion(this)"  class="form-control input-sm">
+                                </div>
+                                
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
@@ -97,11 +119,12 @@
                                 <thead>
                                     <tr>
                                         <th  width="10%">Tipo</th>
-                                        <th  width="20%">Proyecto</th>
+                                        <th  width="15%">OTs relacionadas</th>
                                         <th  width="10%">Nro. Comprobante</th>
                                         <th  width="10%">Fecha</th>
                                         <th  width="30%">Descripción</th>
                                         <th  width="10%">Valor</th>
+                                        <th  width="5%"></th>
                                         <th  width="10%">Archivo</th>
                                     </tr>
                                 </thead>
@@ -148,11 +171,9 @@
 @section('mijava')
 
 <script type="text/javascript">
-    let tabla;
     let filas = 0;
     let rendicion_id = 0;
     let tipos = {!! json_encode($tipos) !!};
-    let proyectos = {!! json_encode($proyectos) !!};
     let tabla_datos = null;
     let rendicion = {
         id:0,
@@ -166,7 +187,7 @@
     let detalle = {
         id:0,
         tipo:'',
-        proyecto:'',
+        ots_rendicion:'',
         comprobante:'',
         descripcion:'',
         fecha:'',
@@ -180,10 +201,12 @@
         $('#usuario').trigger('change');
 
         $('#recibido').val(data.recibido);
-
+        $('#ver_imagenes').attr("href", `{{url('/')}}/rendicion/imagenes/${data.id}`);
+        
         $('#estado').val(data.estado);
-        $('#observaciones').val(data.observaciones + " " + data.fecha);
+        $('#observaciones').val(data.observaciones);
         console.log(data);
+        document.getElementById("detalle_list").innerHTML = "";
         if (data.detalle != null) {
             data.detalle.forEach(function(fila){
                 //console.log("filas", fila)
@@ -195,7 +218,8 @@
     }
 
     function limpiar_datos(){
-        $('#detalle_list').html('');
+        document.getElementById("detalle_list").innerHTML = "";
+        document.getElementById("visor").innerHTML = "";
         cargar_datos(rendicion);
     }
 
@@ -267,7 +291,7 @@
     	        "order": [[1, 'asc']],
     	        "ajax": url,
     	        "columns": [
-    	                    { data: 'proyecto', name: 'proyecto', width: '10% !important' },
+    	                    { data: 'ots_rendicion', name: 'ots_rendicion', width: '10% !important' },
     	                    { data: 'tipo', name: 'tipo', width: '20% !important'},
                             { data: 'comprobante', name: 'comprobante', width: '20% !important'},
                             { data: 'descripcion', name: 'descripcion', width: '10% !important'},
@@ -323,9 +347,9 @@
         rendicion = {
             _method:tipo,
             _token: "{{ csrf_token() }}",
-            usuario:$('#usuario option:selected').val(),
-            fecha:$('#fecha').val(),
-            recibido:$('#recibido').val(),
+            usuarios_id:$('#usuario option:selected').val(),
+            fecha_rendicion:$('#fecha').val(),
+            monto_recibido:$('#recibido').val(),
             observaciones:$('#observaciones').val(),
         }
         console.log("rendicion",rendicion);
@@ -335,19 +359,24 @@
             dataType: "JSON",
             data: rendicion,
             success: function(response) {
-                console.log("response",response.data);
-                rendicion_id = response.data.id;
-                $('.title-nro').html(rendicion_id);
-                $('.evento').html("Modificar");
-                $('.btnAddDetalle').css('visibility', 'visible');
-                $('.pAddDetalle').css('visibility', 'hidden');
-                bootbox.alert("Rendición " + accion);
+                if (response.error){
+                    bootbox.alert('Ha ocurrido un error: '+ response.error );
+                } else {
+                    rendicion_id = response.data.id;
+                    $('.title-nro').html(rendicion_id);
+                    $('.evento').html("Modificar");
+                    $('.btnAddDetalle').css('visibility', 'visible');
+                    $('.pAddDetalle').css('visibility', 'hidden');
+                    bootbox.alert("Rendición " + accion);
+                }
                 
-                tabla.ajax.reload();
+                
+                tabla_datos.ajax.reload();
             },
-            error:function (jqXHR, exception) {
+            error: function (jqXHR, exception) {
+                errores = null;
                 console.log(jqXHR);
-                obj = jqXHR.responseJSON.errors;
+                obj = jqXHR.responseJSON ? jqXHR.responseJSON.errors : jqXHR.statusText;
                 Object.keys(obj).forEach(function(key) {
                     errores += obj[key];
                 });
@@ -359,6 +388,7 @@
 
 
     function modalFormulario(id) {
+        
         limpiar_datos();
         rendicion_id = id;
         if (id == 0){
@@ -367,6 +397,7 @@
             $('.btnAddDetalle').css('visibility', 'hidden');
             $('.pAddDetalle').css('visibility', 'visible');
             $('#modalFormulario').modal({show:true, keyboard:false, backdrop:'static'});
+            document.getElementById("detalle_list").innerHTML = "";
         } else {
             $('.btnAddDetalle').css('visibility', 'visible');
             $('.pAddDetalle').css('visibility', 'hidden');
@@ -407,6 +438,7 @@
         let tr = document.createElement("tr");
         tr.id = `row_${filas}`;
         let tds = document.createElement("td");
+        data.ots_rendicion = data.ots_rendicion ? data.ots_rendicion : document.getElementById('ots').value;
         
         let td = `<select name="tipo[${filas}]" id="tipo_${filas}" class="form-control detalles"
                     onchange="graba_detalle(${filas})" ><option value="">-Seleccione-</option>`;
@@ -421,16 +453,8 @@
         tds.innerHTML = td;
         tr.appendChild(tds);
 
-        td = `<select name="proyecto[${filas}]" id="proyecto_${filas}" class="form-control detalles"
-                    onchange="graba_detalle(${filas})" ><option value="">-Seleccione-</option>`;
-                proyectos.forEach((item) => {
-                    if (item.id == data.proyectos_id) {
-                        td += `<option value="${item.id}" selected>${item.nombre}</option>`;
-                    } else {
-                        td += `<option value="${item.id}">${item.nombre}</option>`;
-                    }
-                });
-            td += `</select>`;
+        td = `<input name="ots_rendicion[${filas}]" id="ots_rendicion_${filas}" type="text" value="${data.ots_rendicion}"
+            onchange="graba_detalle(${filas})" placeholder="OTs relacionada" class="form-control input-sm">`;
         tds = document.createElement("td");
         tds.innerHTML = td;
         tr.appendChild(tds);
@@ -460,6 +484,16 @@
         tds.innerHTML = td;
         tr.appendChild(tds);
 
+        td = '';
+        if (data.archivo) {
+            td = `<a target="_blank" class="lightbox" href="{{url('/')}}/storage/archivos/${data.archivo}">
+                    <img src="{{url('/')}}/storage/archivos/${data.archivo}" alt="" class="img-responsive" style="max-width:30px; max-height:30px; border:3px solid blue;">
+                </a>`
+        }
+        tds = document.createElement("td");
+        tds.innerHTML = td;
+        tr.appendChild(tds);
+
         td = `<input name="archivo[${filas}]" id="archivo_${filas}" type="file" value="${data.archivo}" multiple
             onchange="carga_foto(this)" data_id=${filas} class="form-control filita_${filas} input-sm">`;
         tds = document.createElement("td");
@@ -478,7 +512,7 @@
 
     function graba_detalle(fila){
         let tipo_r = $('#tipo_'+fila+' option:selected').val();
-        let proyecto = $('#proyecto_'+fila+' option:selected').val();
+        let ots_rendicion = $('#ots_rendicion_'+fila).val();
         let fecha = $('#fecha_'+fila).val();
         let comprobante = $('#comprobante_'+fila).val();
         let descripcion = $('#descripcion_'+fila).val();
@@ -498,7 +532,7 @@
                     _method: tipo,
                     rendiciones_id: rendicion_id,
                     tipo: tipo_r,
-                    proyectos_id: proyecto,
+                    ots_rendicion: ots_rendicion,
                     fecha: fecha,
                     comprobante: comprobante,
                     descripcion: descripcion,
@@ -632,6 +666,76 @@
                     $('#visor').html(data.mensaje);
                     $('.filita_'+pos).addClass('bordered-blue');
                     $('#archivo_'+pos).val(data.path);
+                },
+                error: function(xhr, textStatus, errorThrown ) {
+                    if (textStatus == 'timeout') {
+                        this.tryCount++;
+
+                        if (this.tryCount <= this.retryLimit) {
+                            //try again
+                            $('#visor').html('Error al cargar archivo... intento ' +  tryCount + ' de: ' + retryLimit);
+                            $.ajax(this);
+                            return;
+                        } else {
+                            $('#visor').html('Error al cargar archivo... se agotaron los intentos ');
+                        }
+                        return;
+                    }
+                    if (xhr.status == 500) {
+                        $('#visor').html('Error al cargar archivo... error de servidor');
+                    } else if (xhr.status == 400) {
+                        if ( (xhr.responseJSON != null) && (xhr.responseJSON.mensaje != null) ){
+                            $('#visor').html('Error al cargar archivo...' + xhr.responseJSON.mensaje);
+                        } else {
+                            $('#visor').html('Error al cargar archivo...' + textStatus);
+                        }
+                    } else {
+                        if ( xhr.responseJSON.mensaje != null ){
+                            $('#visor').html('Error al cargar archivo...' + xhr.responseJSON.mensaje);
+                        } else {
+                            $('#visor').html('Error al cargar archivo... error desconocido');
+                        }                    
+                    }
+                }
+            });
+        }
+    }
+
+
+    function carga_img_rendicion(e){
+
+        let fileArray = e.files;
+        let form = $('#form-images')[0];
+        let formData = new FormData(form);
+        let largo = fileArray.length;
+
+        let html='<span class="text-muted loading circle fa-2x">'+largo+'</span>';
+        $('#visor').html(html);
+
+        // formData.enctype
+        for (var i = 0; i < largo; i++) {
+            console.log(i);
+            formData.append('arr_fotos[]', e.files[i]);
+            formData.append('rendicion_id', rendicion_id);
+
+            $.ajax({
+
+                type: "POST",
+                method: "POST",
+                url: "{{url('/')}}/rendicion/subir_img_rendicion",
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                dataType: "JSON",
+                data: formData,
+                tryCount: 0,
+                retryLimit: 10,
+                cache: false,
+                contentType: false,
+                processData: false,
+
+                success: function(data) {
+                    $('#visor').html(data.mensaje);
+                    $('#img_rendicion').addClass('bordered-blue');
+                    $('#cantidad_imagenes').val(data.cantidad);
                 },
                 error: function(xhr, textStatus, errorThrown ) {
                     if (textStatus == 'timeout') {
