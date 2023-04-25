@@ -52,6 +52,7 @@
                                     <th>Servicio</th>
                                     <th>Código</th>
                                     <th>Conexión</th>
+                                    <th>Direccion </th>
                                     <th>Valor UF</th>
                                     <th>Estado</th>
                                     <th>Fecha Creación</th>
@@ -88,6 +89,9 @@
                                         </td>
                                         <td>
                                             {{$servicio->conexion}}
+                                        </td>
+                                        <td>
+                                            {{$servicio->Direccion}}
                                         </td>
                                         <td>
                                             {{$servicio->Valor}}

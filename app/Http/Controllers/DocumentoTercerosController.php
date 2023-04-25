@@ -53,7 +53,7 @@ class DocumentoTercerosController extends Controller
                 title="VER DATOS DEL PROVEEDOR"></a>';
             })
             ->editColumn('monto_total', function ($row) {
-                return @number_format($row->monto_total,0,',','.');
+                return $row->monto_total;
             })
             ->editColumn('considerar', function ($row) {
                 return $row->considerar == 1 ? "SI" : "NO";
@@ -66,7 +66,8 @@ class DocumentoTercerosController extends Controller
             ->addColumn('opciones', function ($a)  {
                 $to_return = "";
                 if (($a->urlPDF != "") && ($a->urlPDF != NULL)){
-                    $to_return .= '<a class="btn-sm fa fa-file-pdf-o fa-lg" href="'.$a->urlPDF.'" target=”_blank”  title="VER DOCUMENTO PDF SII"></a>';
+                    $to_return .= '<a class="btn-sm fa fa-file-pdf-o fa-lg" href="'.$a->urlPDF.'" target=”_blank”  title="VER DOCUMENTO PDF SII"></a> || 
+                        <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal"  data-id="1" title="Ingresar Pago" ><i class="fa fa-dollar"> </i></a>';
                 } else {
                     $to_return .= '<a class="btn-sm fa fa-close fa-lg" href="#"  title="NO TIENE PDF"></a>';
                    // $to_return .= '<a class="btn-sm fa fa-file-pdf-o fa-lg" href="'.url('docs3/get_docs_pdf_bsale', $a->id_bsale).'" target=”_blank”  title="TRAER PDF DESDE SII"></a>';
@@ -332,7 +333,7 @@ class DocumentoTercerosController extends Controller
                 })->editColumn('monto_iva', function ($row) {
                     return @number_format($row->monto_iva,0,',','.');
                 })->editColumn('monto_total', function ($row) {
-                    return @number_format($row->monto_total,0,',','.');
+                    return $row->monto_total;
                 })
             ->rawColumns(['tipo_documento'])->make(true);
         }

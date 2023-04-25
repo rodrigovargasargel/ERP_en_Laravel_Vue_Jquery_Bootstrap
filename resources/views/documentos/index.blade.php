@@ -69,6 +69,49 @@
 	<p class="text-center text-primary"><small> -- . -- </small></p>
 </div>
 
+<div>
+    <!**********************MODALES ***********************************-->
+                       <!******************************************************************-->
+
+                       <!***********PAGOS****************************-->
+                       <div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+                           <div class="modal-dialog">
+                               <div class="modal-content animated bounceInRight">
+
+                                   <div class="modal-header">
+                                      <h2> <i class="fa fa-dollar"> Efectuar Recaudacion</i></h2>
+                                      <label class="text-danger ">Función No Disponible aun :(</label>
+                                   </div>
+                                   <div class="modal-body">
+                                       <h3>Monto a recaudar: $<span id="monto_a_pagar"> </span></h3>
+
+                                       <div class="dropbox">
+                                           <input type="hidden" name="factura_id" id="factura_id">
+                                           <input type="hidden" name="rut_cliente" id="rut_cliente"  value="">
+                                           <input type="number"  class="form-control" placeholder="Ingrese pago" name="montopago" id="montopago">
+                                       </div>
+                                       <div class="form-group">
+                                           <label>Fecha de Pago</label>
+                                           <input type="date"  class="form-control" value="<?php echo date('Y-m-d'); ?>" name="fechapago" id="fechapago">
+                                       </div>
+
+                                       <div class="form-group">
+                                           <label class="text-danger "> Estamos trabajando para usted..! :)
+                                           </label>
+                                           
+                                       </div>
+                                   </div>
+                                   <div class="modal-footer">
+                                       <button style="display:none;" type="button" class="btn btn-primary" name="btnguardar_pago" id="btnguardar_pago" onclick="">Guardar Pago</button>
+                                       <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+
+                                   </div>
+                               </div>
+                           </div>
+                       </div>
+
+    </div>
+
 @endsection
 
 @section('mijava')
@@ -247,6 +290,18 @@
             }
         );
     });
+
+     $(document).on("click", ".open-Modal", function () {  //pagar factura
+            var factura_id = $(this).data('id');
+            var monto= $(this).attr('monto');
+            $('#monto_a_pagar').html(new Intl.NumberFormat("de-DE").format(monto) );
+            $('#montopago').val(monto);
+            $('#factura_id').val(factura_id);
+
+           // alert('fid: '+factura_id+ 'monto: '+monto);
+
+        });
+
 
 </script>
 @stop
