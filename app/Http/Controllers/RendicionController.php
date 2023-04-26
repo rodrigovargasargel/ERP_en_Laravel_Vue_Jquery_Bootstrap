@@ -35,8 +35,25 @@ class RendicionController extends Controller
     }
 
     public function datatable()
-    {
-        $data = Rendicion::orderByDesc('created_at')->get();
+    {   // se mostrarán las rendiciones según el nivel_rendicion de cada uno:
+        // al nivel 1 se le muestran solo sus rendiciones.. 
+        // al nivel 2 se le muestran las propias y las de su area
+        // al nivel 3 se le muestran todas
+
+        $user_logged = Auth::user();
+        $data = new Rendicion;
+        if ($user_logged->nivel_rendicion == 3) {
+            $data = Rendicion::orderByDesc('created_at')->get();
+        } elseif ($user_logged->nivel_rendicion == 2) {
+            $usuarios = User::select('id')->where('area_id', $user_logged->area_id)
+                            ->where('nivel_rendicion','<', 2)->get()->pluck('id');
+            $usuarios->push($user_logged->id);
+
+            $data = Rendicion::whereIn('usuarios_id', $usuarios)->orderByDesc('created_at')->get();
+        } else {
+            $data = Rendicion::where('usuarios_id', $user_logged->id)->orderByDesc('created_at')->get();
+        }  
+
         $usuarios = User::select('id', 'nombre')->get();
 
         return DataTables::of($data)
@@ -45,11 +62,16 @@ class RendicionController extends Controller
                 return @$dato->nombre ;
             })
             ->editColumn('fecha_rendicion', function ($t) {
-                return @date('d-m-Y',strtotime($t->fecha_rendicion));
+                return @date('d-m-Y',strtotime(@$t->fecha_rendicion));
             })
             ->editColumn('vobo1', function ($t) use($usuarios) {
-                $dato = $usuarios->where('id', $t->vobo1)->first();
-                return @$dato->nombre ;
+                if (!$t->vobo1) {
+                    $dato = '<a class="darVobo1 btn-sm fa fa-check fa-lg" href="'.route('rendicion.dar_vobo1', [$t->id,1]).'" target=”_blank” rend="'.$t->id.'" title="DAR PRIMER VISTO BUENO"></a>';
+                } else {
+                    $dato = $usuarios->where('id', $t->vobo1)->first();
+                    $dato = @$dato->nombre;
+                }
+                return $dato;
             })
             ->editColumn('rendido', function ($t) {
                 return $t->rendido.' <a class="fa fa-eye detalleRend" attr="'.$t->id.'" title="VER"></a>';
@@ -57,7 +79,7 @@ class RendicionController extends Controller
             ->addColumn('opciones', function ($t)  {
                 return '<a class="btn-sm fa fa-edit" onclick="modalFormulario('.$t->id.')" title="MODIFICAR"></a>';
             })
-            ->rawColumns(['opciones'])->make(true);
+            ->rawColumns(['opciones', 'vobo1'])->make(true);
     }
 
     /**
@@ -72,7 +94,7 @@ class RendicionController extends Controller
             'fecha_rendicion'=>'required',
         ]);
 
-        $request['usuarios_id'] = @$request['usuario'];
+        //$request['usuarios_id'] = @$request['usuario'];
         $data = Rendicion::create($request->except(['_method','_token','usuario']));
 
         return response()->json([
@@ -103,6 +125,8 @@ class RendicionController extends Controller
         if ( $this->tengoAcceso($user_rend) ) {
             $request['rendicion_tipos_id'] = $request['tipo'];
             $data = RendicionDetalle::create($request->except(['_method','_token','tipo']));
+            $suma = RendicionDetalle::where('rendiciones_id', $user_rend->id)->sum('valor');
+            $user_rend->update([ 'monto_rendido' => $suma]);
             return response()->json([
                 'data'=>$data->only('id')
             ], 200);
@@ -114,9 +138,13 @@ class RendicionController extends Controller
 
     private function tengoAcceso($data){
         $status = false;
-        $user_logged = Auth::user()->id;
-        if ( isset($data->usuarios_id) && ($user_logged == $data->usuarios_id )) {
-            $status = true;
+        $user_logged = Auth::user();
+        if ( isset($data->usuarios_id)) {   // agregar las otras condiciones
+            $usuario = User::select('area_id')->where('id', $data->usuarios_id)->first();
+            if (($user_logged->id == $data->usuarios_id ) || 
+                (($user_logged->nivel_rendicion == 2) && ($user_logged->area_id == $usuario->area_id ))) {
+                $status = true;
+            }
         }
         return $status;
     }
@@ -129,13 +157,29 @@ class RendicionController extends Controller
      */
     public function show($id)
     {
+
         $data = Rendicion::find($id);
         if (isset($data->fecha_rendicion)){
             $data->fecha_rendicion = date('Y-m-d', strtotime($data->fecha_rendicion));
         }
         if ( $this->tengoAcceso($data) ) {
             $detalle = RendicionDetalle::where('rendiciones_id', $id)->get();
+            $ots = RendicionOt::select('rendicion_detalles_id','ticket_ot_id')->where('rendiciones_id', $id)->get();
+            $detalle = $detalle->map( function($fila) use($ots){
+                $aguja = $ots->where('rendicion_detalles_id', $fila->id)->first();
+                if($aguja){
+                    $fila->ots_rendicion = $aguja->ticket_ot_id;
+                } else {
+                    $fila->ots_rendicion = "";
+                }
+                return $fila;
+            });
+            $comprobantes = RendicionArchivo::where('rendiciones_id', $id)->get();
+            $ots = $ots->pluck('ticket_ot_id');
+            $data->comprobantes = $comprobantes;
             $data->detalle = $detalle;
+            $data->ots = $ots;
+
             return response()->json([
                 'data'=>$data->toArray()
             ], 200);
@@ -206,7 +250,8 @@ class RendicionController extends Controller
                 if ($request->has('ots_rendicion') && ( $request['ots_rendicion'] != '')) {
                     $this->grabar_ots($detalle, $request['ots_rendicion']);
                 }
-
+                $suma = RendicionDetalle::where('rendiciones_id', $data->id)->sum('valor');
+                $data->update([ 'monto_rendido' => $suma]);
                 return response()->json([
                     'data'=>$detalle->only('id')
                 ], 200);
@@ -268,6 +313,7 @@ class RendicionController extends Controller
             $data = Rendicion::find($detalle->rendiciones_id);
             if ( $this->tengoAcceso($data) ) {
                 $det = RendicionDetalle::find($id)->delete();
+                $det = RendicionOt::where('rendicion_detalles_id',$id)->delete();
                 return response()->json([
                     'data'=>$detalle->only('id')
                 ], 200);
@@ -390,4 +436,22 @@ class RendicionController extends Controller
         }
         return response()->json([ 'success' => true, 'mensaje' => $msg, 'cantidad' => $cont ], 200);
     }
+
+    public function dar_vobo1($id)
+    {
+        $data = Rendicion::find($id);
+        $user_logged = Auth::user();
+
+        if ( $this->tengoAcceso($data) ) {
+            $data->update(['vobo1' => $user_logged->id, 'fecha_vobo1'=> date('Y-m-d') ]);
+
+            return response()->json([
+                'data'=>$data->only('id')
+            ], 200);
+        } else {
+            return response()->json(['error' => 'Usuario sin Permisos']);
+        }
+    }
+
+
 }

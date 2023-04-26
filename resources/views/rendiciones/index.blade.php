@@ -3,7 +3,7 @@
 @section('content')
 <style type="text/css">.bg-info{background-color:#98bfbf; color:#ffffff;} .modal-lg{width: 85% !important;}
                         .dataTabless>thead>tr>th{background-color: #2775c8!important;color:white!important;}
-                        .tablita{border-collapse:separate;border-spacing: 10px 5px;} 
+                        .tablita{border-collapse:separate;border-spacing: 10px 5px;} .lightbox{min-width: 10px; min-height: 10px;}
                         .bordered-blue{border: #2775c8 2px solid}</style>
 <div class="container-fluid">
 	<div class="row">
@@ -24,12 +24,15 @@
 
 	<hr class="hr-sin-top">
 
-	@include('layouts.message')
-    @include('rendiciones.modal_detalle')
+	
 
     <!-- formulario -->
     <div class="container-fluid">
-        <div id="modalFormulario" class="modal fade" role="dialog">
+        @include('layouts.message')
+        @include('rendiciones.modal_detalle')
+        @include('rendiciones.modal_ots')
+        
+        <div id="modalFormulario" class="modal fade" role="dialog" style="z-index:999;">
             <div class="modal-dialog modal-lg" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -73,41 +76,38 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <div class="form-group">
                                     <p class="control-label" for="button">&nbsp;</p>
                                     <button class="btn btn-primary pull-right" type="button" onclick="grabar_formulario()"><i class="fa fa-save" onclick="grabar_formulario()"></i> <span class="evento" onclick="grabar_formulario()">Grabar</span> Encabezado </button>
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-8">
                                 <div class="form-group pAddDetalle">
                                     <p class="control-label " for="button">Debe Grabar el encabezado para mostrar la opción de agregar detalle a la Rendición...</p>
                                 </div>
                                 <div class="bg-info" id="visor"> </div>
 
-                                <div class="form-group btnAddDetalle col-md-6">
-                                    <label class="control-label " for="ots"> OTs relacionadas ( separar por comas , ) </label>
+                                <div class="form-group btnAddDetalle col-md-5">
+                                    <label class="control-label " for="ots"> OTs relacionadas ( separar por comas , ) &nbsp; <i class="fa fa-eye fa-2x ver-ots" aria-hidden="true" title="VER MIS OTs"></i> </label>
                                     <input id="ots" name="ots" type="text" placeholder="ots relacionadas" class="form-control input-sm">
                                 </div>
 
-                                <div class="form-group btnAddDetalle col-md-1">
-                                    <a target="_blank" class="lightbox" id="ver_imagenes" href="{{url('/')}}/rendicion/imagenes/0">
-                                        <span id="cantidad_imagenes"></span> &nbsp;<i class="fa fa-image"></i> 
-                                    </a>
-                                </div>
-
-                                <div class="form-group btnAddDetalle col-md-4">
-                                    <form method="post" id="form-images" enctype="multipart">
-                                        {{ csrf_field() }}
-                                    </form>
-                                
+                                <div class="form-group btnAddDetalle col-md-5">
                                     <label class="control-label " for="img_rendicion"> Comprobantes de la rendición </label>
                                     <input name="img_rendicion" id="img_rendicion" type="file" value="" multiple
                                         onchange="carga_img_rendicion(this)"  class="form-control input-sm">
+
+                                    <form method="post" id="form-images" enctype="multipart">
+                                        {{ csrf_field() }}
+                                    </form>
                                 </div>
-                                
+
+                                <div class="form-group btnAddDetalle col-md-1">
+                                    <span id="cantidad_imagenes"></span> 
+                                </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <div class="form-group">
                                     <p class="control-label" for="button">&nbsp;</p>
                                     <button class="btn btn-primary pull-right btnAddDetalle" type="button" onclick="agregar_fila()"><i class="fa fa-plus" onclick="agregar_fila()"></i> Agregar detalle </button>
@@ -201,11 +201,10 @@
         $('#usuario').trigger('change');
 
         $('#recibido').val(data.recibido);
-        $('#ver_imagenes').attr("href", `{{url('/')}}/rendicion/imagenes/${data.id}`);
         
         $('#estado').val(data.estado);
         $('#observaciones').val(data.observaciones);
-        console.log(data);
+        console.log("data",data);
         document.getElementById("detalle_list").innerHTML = "";
         if (data.detalle != null) {
             data.detalle.forEach(function(fila){
@@ -214,6 +213,24 @@
             });
         } else {
             console.log("no detalle data")
+        }
+        if (data.comprobantes != null) {
+            my_html = ""
+            data.comprobantes.forEach(function(fila){
+                my_html += "<i style='min-width:40px'>" + crear_html_archivo(fila.archivo) + "</i>" ;
+            });
+            $('#cantidad_imagenes').html(my_html)
+        } else {
+            $('#cantidad_imagenes').html("sin comprobantes")
+        }
+        if (data.ots != null) {
+            my_html = ""
+            data.ots.forEach(function(fila){
+                my_html += fila+",";
+            });
+            $('#ots').val(my_html)
+        } else {
+            $('#ots').val("")
         }
     }
 
@@ -308,7 +325,34 @@
         }
     });
 
+    $(document).on('click', '.ver-ots', function() {
+        $('#modal-ots').modal('show');
+        // parametros para armar la data table
 
+        var url = "{{ url('ots_ver_mis_ot') }}";
+        try{
+            tablita = $('#tabla_ver_ots').DataTable({
+                "autoWidth": false,
+                "destroy": true,
+                "paging": true,
+                "searching": true,
+                "processing": true,
+                "serverSide": false,
+                "order": [[0, 'desc']],
+                "ajax": url,
+                "columns": [
+                            { data: 'ticket_id', name: 'id', width: '10% !important' },
+                            { data: 'nombre_tipo', name: 'tipo', width: '15% !important'},
+                            { data: 'cliente', name: 'cliente', width: '35% !important'},
+                            { data: 'Conexion', name: 'servicio', width: '25% !important'},
+                            { data: 'fecha_visita', name: 'fecha', width: '15% !important'},
+                        ],
+                "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+            });
+        } catch (e){
+            console.error(e);
+        }
+    });
 
 
     function puedo_grabar(){
@@ -337,11 +381,11 @@
 
         let url = `{{ url('/') }}/rendiciones`;
         let tipo = "POST";
-        let accion = "Creado";
+        let accion = "Creada";
         if (rendicion_id > 0){
             url=`{{ url('/') }}/rendiciones/${rendicion_id}`;
             tipo = "PUT";
-            accion = "Modificado";
+            accion = "Modificada";
         }
 
         rendicion = {
@@ -369,8 +413,6 @@
                     $('.pAddDetalle').css('visibility', 'hidden');
                     bootbox.alert("Rendición " + accion);
                 }
-                
-                
                 tabla_datos.ajax.reload();
             },
             error: function (jqXHR, exception) {
@@ -383,7 +425,6 @@
                 bootbox.alert('Ha ocurrido un error '+ errores );
             }
         });
-
     }
 
 
@@ -415,25 +456,24 @@
                             recibido:datos.data.monto_recibido,
                             observaciones:datos.data.observaciones,
                             detalle:datos.data.detalle,
+                            comprobantes:datos.data.comprobantes,
+                            ots:datos.data.ots,
                         }
                         cargar_datos(rendicion);
                         $('.title-nro').html(datos.id);
                         $('#modalFormulario').modal({show:true, keyboard:false, backdrop:'static'});
-
                     } else {
                         bootbox.alert('<p class="text-danger"><b> Error '+datos.error+'</b></p>' );
                     }
-                    
                 }
             });
             $('.evento').html("Modificar");
             $('.accion').html("Editar");
         }
-
     }
 
+
     function agregar_fila(data=detalle){
-        console.log("data",data)
         filas += 1;
         let tr = document.createElement("tr");
         tr.id = `row_${filas}`;
@@ -452,7 +492,7 @@
             td += `</select>`;
         tds.innerHTML = td;
         tr.appendChild(tds);
-
+                // TODO:   only colocar las ots de la fila
         td = `<input name="ots_rendicion[${filas}]" id="ots_rendicion_${filas}" type="text" value="${data.ots_rendicion}"
             onchange="graba_detalle(${filas})" placeholder="OTs relacionada" class="form-control input-sm">`;
         tds = document.createElement("td");
@@ -484,11 +524,10 @@
         tds.innerHTML = td;
         tr.appendChild(tds);
 
-        td = '';
+        td = `<span class="td-img-${filas}"></span>`;
         if (data.archivo) {
-            td = `<a target="_blank" class="lightbox" href="{{url('/')}}/storage/archivos/${data.archivo}">
-                    <img src="{{url('/')}}/storage/archivos/${data.archivo}" alt="" class="img-responsive" style="max-width:30px; max-height:30px; border:3px solid blue;">
-                </a>`
+            td = crear_html_archivo(data.archivo);
+            td = `<span class="td-img-${filas}">${td}</span>`
         }
         tds = document.createElement("td");
         tds.innerHTML = td;
@@ -509,6 +548,11 @@
 
     }
 
+    function crear_html_archivo(archivo){
+        return `<a target="_blank" class="lightbox" href="{{url('/')}}/storage/archivos/${archivo}">
+                    <img src="{{url('/')}}/storage/archivos/${archivo}" alt="" class="img-responsive" style="max-width:30px; max-height:30px; min-width:20px; min-height:20px; border:3px solid blue;">
+                </a>`;
+    }
 
     function graba_detalle(fila){
         let tipo_r = $('#tipo_'+fila+' option:selected').val();
@@ -519,7 +563,7 @@
         let valor = $('#valor_'+fila).val();
         let archivo = $('#archivo_'+fila).val();
         let detalle = $('#detalle_'+fila).val();
-        console.log("detalle", detalle, "tipo_r", tipo_r,  "fecha", fecha, "comprobante", comprobante);
+
         if(((tipo_r != "") && (fecha != "") && (comprobante != "")) && (Number(valor) != NaN) && (Number(valor) != 0) && (Number(rendicion_id) > 0)){
             let url = "{{url('/rendicion/store_detalle')}}";
             let tipo = "POST";
@@ -637,13 +681,11 @@
         pos = pos.replace('"', '');
 
         let detalle = $('#detalle_'+pos).val();
-        console.log("detalle", detalle);
         let html='<span class="text-muted loading circle fa-2x">'+largo+'</span>';
         $('#visor').html(html);
 
         // formData.enctype
         for (var i = 0; i < largo; i++) {
-            console.log(i);
             formData.append('arr_fotos[]', e.files[i]);
             formData.append('detalle_id', detalle);
             formData.append('rendicion_id', rendicion_id);
@@ -665,7 +707,8 @@
                 success: function(data) {
                     $('#visor').html(data.mensaje);
                     $('.filita_'+pos).addClass('bordered-blue');
-                    $('#archivo_'+pos).val(data.path);
+                    let htmlf = crear_html_archivo(data.path)
+                    $('.td-img-'+pos).html(htmlf);
                 },
                 error: function(xhr, textStatus, errorThrown ) {
                     if (textStatus == 'timeout') {
@@ -714,7 +757,6 @@
 
         // formData.enctype
         for (var i = 0; i < largo; i++) {
-            console.log(i);
             formData.append('arr_fotos[]', e.files[i]);
             formData.append('rendicion_id', rendicion_id);
 
@@ -770,6 +812,40 @@
             });
         }
     }
+
+
+    $(document).on('click', '.darVobo1', function(e){
+        var link = this.href;
+        e.preventDefault();
+        let id = $(this).attr('rend');
+
+        swal({ 
+                title: `¿Confirma 1ra Aprobación de Rendición ${id} ?`, 
+                text: "Aprobación de Rendición...", 
+                type: "warning", 
+                showCancelButton: true,
+                cancelButtonText: "Cancelar", 
+                cancelButtonColor: "#339933",
+                confirmButtonColor: "#5cb85c",
+                confirmButtonText: "¿Confirmar!", 
+                closeOnConfirm: true
+            },
+            function(isConfirm){
+                if(isConfirm){
+                    $.ajax({
+                        type: 'GET',
+                        dataType:'json',
+                        url: "{{url('rendicion/vobo1')}}/"+id,
+                        success:function(datos){
+                            bootbox.alert('Rendición Aprobada' );
+
+                        }
+                    });
+                    tabla_datos.ajax.reload();
+                }
+            }
+        );
+    });
 
 </script>
 @stop

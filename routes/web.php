@@ -95,6 +95,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/rendicion/datatable', 'RendicionController@datatable')->name('rendicion.datatable');
         Route::post('/rendicion/subir_foto', 'RendicionController@subir_fotos')->name('rendicion.subir_foto');
         Route::post('/rendicion/subir_img_rendicion', 'RendicionController@subir_img_rendicion')->name('rendicion.subir_img_rendicion');
+        Route::get('/rendicion/vobo1/{id}', 'RendicionController@dar_vobo1')->name('rendicion.dar_vobo1');
         
         // RUTAS OTs
          
@@ -120,6 +121,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/ots/elimina_equipo', 'TicketOtController@elimina_equipo')->name('ots.elimina_equipo');
         Route::post('/ots/elimina_trabajo', 'TicketOtController@elimina_trabajo')->name('ots.elimina_trabajo');
         Route::get('/otequipo/check_equipos/{id}/{statuss}', 'TicketOtController@check_equipos')->name('otequipo.check_equipos');
+        Route::get('/ots_ver_mis_ot', 'TicketOtController@ver_mis_ot')->name('ots.ver_mis_ot');
 
         /**============================ RUTAS FERMIN ============================== */
         Route::resource('contacto_factibilidad', 'Contacto_FactibilidadController');

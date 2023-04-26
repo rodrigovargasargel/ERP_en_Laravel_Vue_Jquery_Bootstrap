@@ -1090,4 +1090,14 @@ class TicketOtController extends Controller
         
     }
 
+    public function ver_mis_ot(){
+        $tecnico = Auth::user()->id;
+        $data = ViewTicketsOts::select('ticket_id', 'nombre_tipo', 'cliente', 'Conexion', 'fecha_visita')
+                                ->where('tecnico_id', $tecnico)->orderByDesc('ticket_id')->get();
+
+        return DataTables::of($data)->editColumn('fecha_visita', function ($t) {
+                        return @date("d-m-Y", @strtotime($t->fecha_visita));
+            })->make(true);
+    }
+
 }
