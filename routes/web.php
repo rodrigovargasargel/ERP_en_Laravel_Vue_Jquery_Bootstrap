@@ -39,6 +39,8 @@ Route::group(['middleware' => ['auth']], function () {
             'ocs'           => 'OrdenesCompraController',
             'guias'         => 'GuiasDespachoController',
             'documentos_sii'=> 'DocumentoSiiController',
+            'rendiciones'   => 'RendicionController',
+
         ]);
 
         // RUTAS OCs y SOLICITUDES
@@ -83,6 +85,17 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/docs3/get_client_data/{id}/{tipo}', 'DocumentoTercerosController@get_client_data');
         Route::get('/docs3/get_client_data2/{id}/', 'DocumentoTercerosController@get_client_data2');
 
+
+        //RUTAS RENDICIONES
+        Route::get('/rendicion/detalle/{id}', 'RendicionController@detalle')->name('rendicion.detalle');
+        Route::post('/rendicion/store_detalle', 'RendicionController@store_detalle');
+        Route::put('/rendicion/update_detalle/{id}', 'RendicionController@update_detalle');
+        Route::delete('/rendicion/detalle/{id}', 'RendicionController@destroy_detalle');
+        Route::get('/rendicion/datatable', 'RendicionController@datatable')->name('rendicion.datatable');
+        Route::post('/rendicion/subir_foto', 'RendicionController@subir_fotos')->name('rendicion.subir_foto');
+        Route::post('/rendicion/subir_img_rendicion', 'RendicionController@subir_img_rendicion')->name('rendicion.subir_img_rendicion');
+        Route::get('/rendicion/vobo1/{id}', 'RendicionController@dar_vobo1')->name('rendicion.dar_vobo1');
+        
         // RUTAS OTs
          
         Route::get('/ots_tickets', 'TicketOtController@tickets')->name('ots.tickets');
@@ -107,6 +120,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/ots/elimina_equipo', 'TicketOtController@elimina_equipo')->name('ots.elimina_equipo');
         Route::post('/ots/elimina_trabajo', 'TicketOtController@elimina_trabajo')->name('ots.elimina_trabajo');
         Route::get('/otequipo/check_equipos/{id}/{statuss}', 'TicketOtController@check_equipos')->name('otequipo.check_equipos');
+        Route::get('/ots_ver_mis_ot', 'TicketOtController@ver_mis_ot')->name('ots.ver_mis_ot');
 
             //dashboard ot
         Route::get('/ots/dashboard_tecnico', 'view_tickets_ot_tecnicoController@index')->name('ots.dashboard');

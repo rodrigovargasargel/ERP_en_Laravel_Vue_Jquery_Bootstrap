@@ -24,7 +24,6 @@ use App\Models\TicketAuditoria;
 use App\Models\Checklist;
 use App\Models\ChecklistRespuesta;
 use App\Models\TicketChecklist;
-use App\ViewTicketsDashboard;
 
 use Auth;
 use DB;
@@ -839,14 +838,5 @@ class TicketController extends Controller
         return response()->json([
             'data'=>$ticket
         ], 200);
-    }
-
-    public function dashboard(){
-        $estados=TicketEstado::query()->orderby('nombre','asc')->get();
-        $tickets_anterior=ViewTicketsDashboard::query()->where('año','=','2021')->orderby('area','asc')->orderby('estado','asc')->get();
-        $tickets_actual=ViewTicketsDashboard::query()->where('año','=','2022')->orderby('area','asc')->orderby('estado','asc')->get();
-        //dd($tickets);
-
-        return view('tickets.dashboard', ['tickets_anterior'=>$tickets_anterior,'tickets_actual'=>$tickets_actual, 'estados'=>$estados]);
     }
 }

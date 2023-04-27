@@ -67,4 +67,8 @@ class TicketOt extends Model
         return $this->hasMany(TicketOtImagen::class, 'ticket_ot_id', 'id');
     }
 
+    public function rendicion_ots() {
+        return $this->hasMany(RendicionOt::class, 'ticket_ot_id', 'id');
+    }
+
 }
