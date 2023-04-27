@@ -55,7 +55,7 @@
                             <form name="filtro" id="filtro" method="put" action="{{ url('tickets/show') }}">
                                 {{csrf_field()}} {{ method_field('PUT') }}
                                 <div class="col-lg-3 pull-left" >
-
+                                   <input type="button" class="btn btn-danger" name="TraerTickets" value="Traer Todos los Tickets" onclick=" $('#toggleSpinners').click(); this.form.submit();">     
                                 </div>
                                 <div class="col-lg-9">
                                     <select class="selectpicker form-control " style="border-color: green;" name="area" id="area" data-live-search="true" onchange="$('#toggleSpinners').click(); this.form.submit()" >
