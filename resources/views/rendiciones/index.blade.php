@@ -4,18 +4,50 @@
 <style type="text/css">.bg-info{background-color:#98bfbf; color:#ffffff;} .modal-lg{width: 85% !important;}
                         .dataTabless>thead>tr>th{background-color: #2775c8!important;color:white!important;}
                         .tablita{border-collapse:separate;border-spacing: 10px 5px;} .lightbox{min-width: 10px; min-height: 10px;}
-                        .bordered-blue{border: #2775c8 2px solid}</style>
+                        .bordered-blue{border: #2775c8 2px solid}
+                        .arrow,.step .circle{width:25px;height:25px;display:flex}.arrow,.flowchart,.step{display:flex}*{box-sizing:border-box;font-family:Arial,sans-serif}.flowchart{justify-content:center;align-items:center;flex-wrap:wrap;}.step{flex-direction:column;align-items:center;margin:5px}.step .circle{border-radius:50%;background-color:#17a2b8;color:#fff;justify-content:center;align-items:center;font-weight:700;font-size:20px;margin-bottom:10px}.arrow:after,.arrow:before{content:"";display:block;position:absolute;top:50%;transform:translate(-50%,-50%)}.step .labels{font-size:16px;text-align:center;width:90px;background-color:#28a745;color:#fff;}.arrow{justify-content:center;align-items:center;position:relative}.arrow:before{width:20px;height:2px;background-color:#555;left:50%}.arrow:after{width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:10px solid #555;left:100%}.arrow.first:before{left:90%}.arrow.last:after{display:none}
+</style>
 <div class="container-fluid">
 	<div class="row">
-		<div class="col-lg-8">
+		<div class="col-lg-4">
 			<h2 class="text-center">Listado de Rendiciones</h2>
 		</div>
-		<div class="col-lg-3">
+		<div class="col-lg-8">
+            <div class="flowchart">
+                <div class="step">
+                    <div class="circle">1</div>
+                    <div class="labels" title="Click en + Nueva Rendición para crear">Crear</div>
+                </div>
+                <div class="arrow"></div>
+                <div class="step">
+                    <div class="circle">2</div>
+                    <div class="labels" title="Click en Botón de envío de columna Estado">Enviar</div>
+                </div>
+                <div class="arrow"></div>
+                <div class="step">
+                    <div class="circle">3</div>
+                    <div class="labels" title="Aparecerá el Nombre de Aprobador(a) si está OK">Vo.Bo. 1</div>
+                </div>
+                <div class="arrow"></div>
+                <div class="step">
+                    <div class="circle">4</div>
+                    <div class="labels" title="Aparecerá Aprobador(a) de Finanzas si está OK">Vo.Bo. 2</div>
+                </div>
+                <div class="arrow"></div>
+                <div class="step">
+                    <div class="circle">5</div>
+                    <div class="labels" title="Aparecerá la fecha en columna Fecha Pago">Pago</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-3">
             <div class="head-list" style="padding: 10px;">
                 <button class="btn btn-success pull-right" onclick="modalFormulario(0)" ><i class="fa fa-plus"></i> <b>Nueva Rendición</b> </button>
             </div>
 		</div>
-        <div class="col-lg-3">
+        <div class="col-lg-2">
             <form method="post" id="form-fotos" enctype="multipart">
                 {{ csrf_field() }}
             </form>
@@ -148,14 +180,15 @@
                 <tr>
                     <th class="table-success" width="3%"> ID  </th>
                     <th class="table-success" width="7%"> Fecha  </th>
-                    <th class="table-success" width="17%"> Usuario </th>
-                    <th class="table-success" width="7%"> Monto Recibido </th>
+                    <th class="table-success" width="15%"> Usuario </th>
+                    <th class="table-success" width="6%"> Monto Recibido </th>
                     <th class="table-success" width="7%"> Monto Rendido </th>
-                    <th class="table-success" width="7%"> Estado</th>
-                    <th class="table-success" width="15%"> Vo. Bo. </th>
+                    <th class="table-success" width="18%"> Observaciones </th>
+                    <th class="table-success" width="8%"> Estado</th>
+                    <th class="table-success" width="12%"> Vo. Bo. 1 </th>
+                    <th class="table-success" width="12%"> Vo. Bo. Finanzas</th>
                     <th class="table-success" width="7%"> Fecha Pago </th>
-                    <th class="table-success" width="20%"> Observaciones </th>
-                    <th class="table-success" width="10%"> Opciones </th>
+                    <th class="table-success" width="5%"> Editar </th>
                 </tr>
             </thead>
             <tbody>
@@ -258,26 +291,29 @@
                     customize: function (win){
                         $(win.document.body).addClass('white-bg');
                         $(win.document.body).css('font-size', '10px');
-
                         $(win.document.body).find('table')
                             .addClass('compact')
                             .css('font-size', 'inherit');
                     }
                 }
             ],
+            columnDefs: [
+                { targets: 3, render: $.fn.dataTable.render.number('.', ',', 0, '') },
+                { targets: 4, render: $.fn.dataTable.render.number('.', ',', 0, '') }
+            ],
             columns: [
-                        { data: 'id', name: 'id', width: '3% !important'},
-                        { data: 'fecha_rendicion', name: 'fecha_rendicion', width: '7% !important'},
-                        { data: 'usuarios_id', name: 'usuarios_id', width: '17% !important'},
-                        { data: 'monto_recibido', name: 'monto_recibido', class:'text-right', width: '7% !important'},
-                        { data: 'monto_rendido', name: 'monto_rendido', class:'text-right', width: '7% !important' },
-                        { data: 'estado', name: 'estado', width: '7% !important'},
-                        { data: 'vobo1', name: 'vobo1', width: '15% !important'},
-                        { data: 'fecha_pago', name: 'fecha_pago', width: '7% !important'},
-                        { data: 'observaciones', name: 'observaciones', width: '20% !important'},
-                        { data: 'opciones', name: 'opciones', width: '10% !important'}
-                    ],
-           
+                { data: 'id', name: 'id', width: '3% !important'},
+                { data: 'fecha_rendicion', name: 'fecha_rendicion', width: '7% !important'},
+                { data: 'usuarios_id', name: 'usuarios_id', width: '15% !important'},
+                { data: 'monto_recibido', name: 'monto_recibido', class:'text-right', width: '6% !important'},
+                { data: 'monto_rendido', name: 'monto_rendido', class:'text-right', width: '7% !important' },
+                { data: 'observaciones', name: 'observaciones', width: '20% !important'},
+                { data: 'estado', name: 'estado', width: '6% !important'},
+                { data: 'vobo1', name: 'vobo1', width: '12% !important'},
+                { data: 'vobo2', name: 'vobo2', width: '12% !important'},
+                { data: 'fecha_pago', name: 'fecha_pago', width: '7% !important'},
+                { data: 'opciones', name: 'opciones', width: '5% !important'}
+            ],
             language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
         });
 
@@ -838,10 +874,120 @@
                         url: "{{url('rendicion/vobo1')}}/"+id,
                         success:function(datos){
                             bootbox.alert('Rendición Aprobada' );
+                            tabla_datos.ajax.reload();
+                        }
+                    });
+                }
+            }
+        );
+    });
+
+
+    $(document).on('click', '.darVobo2', function(e){
+        var link = this.href;
+        e.preventDefault();
+        let id = $(this).attr('rend');
+
+        swal({ 
+                title: `¿Confirma Aprobación de Finanzas a Rendición ${id} ?`, 
+                text: "Aprobación de Finanzas...", 
+                type: "warning", 
+                showCancelButton: true,
+                cancelButtonText: "Cancelar", 
+                cancelButtonColor: "#339933",
+                confirmButtonColor: "#5cb85c",
+                confirmButtonText: "¿Confirmar!", 
+                closeOnConfirm: true
+            },
+            function(isConfirm){
+                if(isConfirm){
+                    $.ajax({
+                        type: 'GET',
+                        dataType:'json',
+                        url: "{{url('rendicion/vobo2')}}/"+id,
+                        success:function(datos){
+                            if (datos.error) {
+                                bootbox.alert('Error: ' + datos.error );
+                            } else {
+                                bootbox.alert('Rendición Aprobada' );
+                            }
+                            tabla_datos.ajax.reload();
 
                         }
                     });
-                    tabla_datos.ajax.reload();
+                }
+            }
+        );
+    });
+
+    $(document).on('click', '.enviaRend', function(e){
+        var link = this.href;
+        e.preventDefault();
+        let id = $(this).attr('rend');
+
+        swal({ 
+                title: `¿Confirma Envío de Rendición ${id} ?`, 
+                text: "Rendición se enviará para primera aprobación...", 
+                type: "warning", 
+                showCancelButton: true,
+                cancelButtonText: "Cancelar", 
+                cancelButtonColor: "#339933",
+                confirmButtonColor: "#5cb85c",
+                confirmButtonText: "¿Confirmar!", 
+                closeOnConfirm: true
+            },
+            function(isConfirm){
+                if(isConfirm){
+                    $.ajax({
+                        type: 'GET',
+                        dataType:'json',
+                        url: "{{url('rendicion/enviar')}}/"+id,
+                        success:function(datos){
+                            if (datos.error) {
+                                bootbox.alert('Error: ' + datos.error );
+                            } else {
+                                bootbox.alert('Rendición Enviada' );
+                            }
+                            tabla_datos.ajax.reload();
+                        }
+                    });
+                }
+            }
+        );
+    });
+
+
+    $(document).on('click', '.fechaPago', function(e){
+        var link = this.href;
+        e.preventDefault();
+        let id = $(this).attr('rend');
+
+        swal({ 
+                title: `¿Confirma Fecha de pago a rendición ${id} ?`, 
+                text: "Se agregará fecha de pago de hoy a rendición...", 
+                type: "warning", 
+                showCancelButton: true,
+                cancelButtonText: "Cancelar", 
+                cancelButtonColor: "#339933",
+                confirmButtonColor: "#5cb85c",
+                confirmButtonText: "¿Confirmar!", 
+                closeOnConfirm: true
+            },
+            function(isConfirm){
+                if(isConfirm){
+                    $.ajax({
+                        type: 'GET',
+                        dataType:'json',
+                        url: "{{url('rendicion/fecha_pago')}}/"+id,
+                        success:function(datos){
+                            if (datos.error) {
+                                bootbox.alert('Error: ' + datos.error );
+                            } else {
+                                bootbox.alert('Fecha OK' );
+                            }
+                            tabla_datos.ajax.reload();
+                        }
+                    });
                 }
             }
         );

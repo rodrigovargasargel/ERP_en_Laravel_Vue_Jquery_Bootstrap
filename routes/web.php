@@ -96,6 +96,9 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/rendicion/subir_foto', 'RendicionController@subir_fotos')->name('rendicion.subir_foto');
         Route::post('/rendicion/subir_img_rendicion', 'RendicionController@subir_img_rendicion')->name('rendicion.subir_img_rendicion');
         Route::get('/rendicion/vobo1/{id}', 'RendicionController@dar_vobo1')->name('rendicion.dar_vobo1');
+        Route::get('/rendicion/vobo2/{id}', 'RendicionController@dar_vobo2')->name('rendicion.dar_vobo2');
+        Route::get('/rendicion/enviar/{id}', 'RendicionController@enviar')->name('rendicion.enviar');
+        Route::get('/rendicion/fecha_pago/{id}', 'RendicionController@fecha_pago')->name('rendicion.fecha_pago');
         
         // RUTAS OTs
          
