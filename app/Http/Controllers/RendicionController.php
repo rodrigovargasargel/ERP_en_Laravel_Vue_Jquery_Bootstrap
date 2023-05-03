@@ -114,14 +114,52 @@ class RendicionController extends Controller
                 }
                 return $dato;
             })
-            ->editColumn('rendido', function ($t) {
-                return $t->rendido.' <a class="fa fa-eye detalleRend" attr="'.$t->id.'" title="VER"></a>';
+            ->editColumn('id', function ($t) {
+                $dato = $t->id.' <a class="btn-md fa fa-eye detalleRend" attr="'.$t->id.'" title="VER"></a>';
+                return $dato;
             })
             ->addColumn('opciones', function ($t)  {
-                return '<a class="btn-sm fa fa-edit" onclick="modalFormulario('.$t->id.')" title="MODIFICAR"></a>';
+                return '<a class="btn-md fa fa-edit" onclick="modalFormulario('.$t->id.')" title="MODIFICAR"></a>';
             })
-            ->rawColumns(['opciones', 'vobo1', 'vobo2', 'estado', 'fecha_pago'])->make(true);
+            ->rawColumns(['estado', 'vobo1', 'vobo2', 'id', 'fecha_pago', 'opciones'])->make(true);
     }
+
+
+    public function detalle($id)
+    {
+        $user_logged = Auth::user();
+        $data = RendicionDetalle::where('rendiciones_id', $id)->get();
+        $tipos = RendicionTipo::select('id','tipo')->get();
+        $ots = RendicionOt::select('rendicion_detalles_id','ticket_ot_id')->where('rendiciones_id', $id)->get();
+
+        return DataTables::of($data)
+            ->addColumn('tipo', function ($t) use($tipos) {
+                $dato = $tipos->where('id', $t->rendicion_tipos_id)->first();
+                return @$dato->tipo ;
+            })
+            ->editColumn('fecha', function ($t) {
+                return @date('d-m-Y',strtotime(@$t->fecha));
+            })
+            ->editColumn('archivo', function ($t)  {
+                $data = "";
+                if ($t->archivo) {
+                    $data = '<a target="_blank" class="lightbox" href="'.url('/').'/storage/archivos/'.$t->archivo.'">
+                                <img src="'.url('/').'/storage/archivos/'.$t->archivo.'" alt="" class="img-responsive" style="max-width:30px; max-height:30px; min-width:20px; min-height:20px; border:3px solid blue;">
+                            </a>';
+                }
+                return $data;
+            })
+            ->addColumn('ots_rendicion', function ($t) use($ots) {
+                $data = "";
+                $dato = $ots->where('rendicion_detalles_id',$t->id )->pluck('ticket_ot_id')->toArray();
+                if ($dato && ($dato != [])) {
+                    $data = @implode($dato,",");
+                }
+                return $data;
+            })
+            ->rawColumns(['archivo'])->make(true);
+    }
+
 
     /**
      * Store a newly created resource in storage.
@@ -180,7 +218,7 @@ class RendicionController extends Controller
         $user_logged = Auth::user();
         if ( isset($data->usuarios_id)) {   // agregar las otras condiciones
             $usuario = User::select('area_id')->where('id', $data->usuarios_id)->first();
-            if (($user_logged->id == $data->usuarios_id ) || 
+            if (($user_logged->id == $data->usuarios_id ) || ($user_logged->nivel_rendicion == 3) ||
                 (($user_logged->nivel_rendicion == 2) && ($user_logged->area_id == $usuario->area_id ))) {
                 $status = true;
             }

@@ -150,13 +150,12 @@
                             <table class="tablita">
                                 <thead>
                                     <tr>
-                                        <th  width="10%">Tipo</th>
-                                        <th  width="15%">OTs relacionadas</th>
+                                        <th  width="10%">OTs relacionadas</th>
+                                        <th  width="20%">Tipo</th>
                                         <th  width="10%">Nro. Comprobante</th>
                                         <th  width="10%">Fecha</th>
                                         <th  width="30%">Descripción</th>
                                         <th  width="10%">Valor</th>
-                                        <th  width="5%"></th>
                                         <th  width="10%">Archivo</th>
                                     </tr>
                                 </thead>
@@ -178,9 +177,9 @@
         <table class="table table-bordered dataTabless">
             <thead>
                 <tr>
-                    <th class="table-success" width="3%"> ID  </th>
+                    <th class="table-success" width="5%"> ID  </th>
                     <th class="table-success" width="7%"> Fecha  </th>
-                    <th class="table-success" width="15%"> Usuario </th>
+                    <th class="table-success" width="13%"> Usuario </th>
                     <th class="table-success" width="6%"> Monto Recibido </th>
                     <th class="table-success" width="7%"> Monto Rendido </th>
                     <th class="table-success" width="18%"> Observaciones </th>
@@ -248,16 +247,17 @@
             console.log("no detalle data")
         }
         if (data.comprobantes != null) {
-            my_html = ""
+            let  my_html = '<div class="card-group">';
             data.comprobantes.forEach(function(fila){
-                my_html += "<i style='min-width:40px'>" + crear_html_archivo(fila.archivo) + "</i>" ;
+                my_html += '<div class="card"><div class="col-md-1">' + crear_html_archivo(fila.archivo) + '</div></div>';
             });
+            my_html += '</div>';
             $('#cantidad_imagenes').html(my_html)
         } else {
             $('#cantidad_imagenes').html("sin comprobantes")
         }
         if (data.ots != null) {
-            my_html = ""
+            let my_html = ""
             data.ots.forEach(function(fila){
                 my_html += fila+",";
             });
@@ -302,13 +302,13 @@
                 { targets: 4, render: $.fn.dataTable.render.number('.', ',', 0, '') }
             ],
             columns: [
-                { data: 'id', name: 'id', width: '3% !important'},
+                { data: 'id', name: 'id', width: '5% !important'},
                 { data: 'fecha_rendicion', name: 'fecha_rendicion', width: '7% !important'},
-                { data: 'usuarios_id', name: 'usuarios_id', width: '15% !important'},
+                { data: 'usuarios_id', name: 'usuarios_id', width: '13% !important'},
                 { data: 'monto_recibido', name: 'monto_recibido', class:'text-right', width: '6% !important'},
                 { data: 'monto_rendido', name: 'monto_rendido', class:'text-right', width: '7% !important' },
-                { data: 'observaciones', name: 'observaciones', width: '20% !important'},
-                { data: 'estado', name: 'estado', width: '6% !important'},
+                { data: 'observaciones', name: 'observaciones', width: '18% !important'},
+                { data: 'estado', name: 'estado', width: '8% !important'},
                 { data: 'vobo1', name: 'vobo1', width: '12% !important'},
                 { data: 'vobo2', name: 'vobo2', width: '12% !important'},
                 { data: 'fecha_pago', name: 'fecha_pago', width: '7% !important'},
@@ -329,10 +329,30 @@
     $(document).on('click', '.detalleRend', function() {
         $('#modal-detalle-rend').modal('show');
         // parametros para armar la data table
-        var id = $(this).attr('attr');
-        $(".nro_rend").html(rendicion_id);
+        let id = $(this).attr('attr');
+        $(".nro_rend").html(id);
 
-        var url = "{{ url('rendicion/detalle') }}/"+id;
+        $.ajax({
+            type: 'GET',
+            dataType:'json',
+            url:`{{ url('/') }}/rendiciones/${id}`,
+
+            success:function(datos){
+                if (!datos.error) {
+                    my_html = '<div class="card-group">';
+                    datos.data.comprobantes.forEach(function(fila){
+                        my_html += `<div class="card"><div class="col-md-1"> ${crear_html_archivo(fila.archivo)} </div></div>` ;
+                    });
+                    my_html += `</div>`;
+                    $('#comprobantess').html(my_html);
+                } else {
+                    bootbox.alert('<p class="text-danger"><b> Error '+datos.error+'</b></p>' );
+                }
+            }
+        });
+
+
+        let url = "{{ url('rendicion/detalle') }}/"+id;
         try{
             tablita = $('#tabla_detalle_rend').DataTable({
             	"autoWidth": false,
@@ -341,17 +361,19 @@
         		"searching": true,
     	        "processing": true,
     	        "serverSide": false,
-    	        "order": [[1, 'asc']],
+    	        "order": [[2, 'asc']],
     	        "ajax": url,
+                "columnDefs": [
+                    { targets: 6, render: $.fn.dataTable.render.number('.', ',', 0, '') },
+                ],
     	        "columns": [
-    	                    { data: 'ots_rendicion', name: 'ots_rendicion', width: '10% !important' },
-    	                    { data: 'tipo', name: 'tipo', width: '20% !important'},
-                            { data: 'comprobante', name: 'comprobante', width: '20% !important'},
-                            { data: 'descripcion', name: 'descripcion', width: '10% !important'},
+                            { data: 'ots_rendicion', name: 'ots_rendicion', width: '10% !important' },
+                            { data: 'tipo', name: 'tipo', width: '20% !important'},
                             { data: 'fecha', name: 'fecha', width: '10% !important'},
-                            { data: 'valor', name: 'valor', width: '10% !important'},
+                            { data: 'comprobante', name: 'comprobante', width: '10% !important'},
                             { data: 'archivo', name: 'archivo', width: '10% !important'},
-                            { data: 'revisado', name: 'revisado', width: '10% !important'},
+                            { data: 'descripcion', name: 'descripcion', width: '30% !important'},
+                            { data: 'valor', name: 'valor', width: '10% !important'},
     	                 ],
     	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
     	    });
@@ -360,36 +382,6 @@
 
         }
     });
-
-    $(document).on('click', '.ver-ots', function() {
-        $('#modal-ots').modal('show');
-        // parametros para armar la data table
-
-        var url = "{{ url('ots_ver_mis_ot') }}";
-        try{
-            tablita = $('#tabla_ver_ots').DataTable({
-                "autoWidth": false,
-                "destroy": true,
-                "paging": true,
-                "searching": true,
-                "processing": true,
-                "serverSide": false,
-                "order": [[0, 'desc']],
-                "ajax": url,
-                "columns": [
-                            { data: 'ticket_id', name: 'id', width: '10% !important' },
-                            { data: 'nombre_tipo', name: 'tipo', width: '15% !important'},
-                            { data: 'cliente', name: 'cliente', width: '35% !important'},
-                            { data: 'Conexion', name: 'servicio', width: '25% !important'},
-                            { data: 'fecha_visita', name: 'fecha', width: '15% !important'},
-                        ],
-                "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
-            });
-        } catch (e){
-            console.error(e);
-        }
-    });
-
 
     function puedo_grabar(){
         let usuario = document.getElementById('usuario').value
@@ -586,7 +578,7 @@
 
     function crear_html_archivo(archivo){
         return `<a target="_blank" class="lightbox" href="{{url('/')}}/storage/archivos/${archivo}">
-                    <img src="{{url('/')}}/storage/archivos/${archivo}" alt="" class="img-responsive" style="max-width:30px; max-height:30px; min-width:20px; min-height:20px; border:3px solid blue;">
+                    <img src="{{url('/')}}/storage/archivos/${archivo}" alt="" style="max-width:40px; max-height:40px; min-width:30px; min-height:20px; border:3px solid blue;">
                 </a>`;
     }
 
