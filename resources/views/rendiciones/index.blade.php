@@ -94,7 +94,7 @@
 
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label class="control-label" for="recibido"> Valor Recibido </label>
+                                    <label class="control-label" for="recibido"> Fondo por Rendir </label>
                                     <input id="recibido" name="recibido" type="text" placeholder="Valor Recibido" class="form-control input-sm">
                                 </div>
                             </div>
@@ -125,7 +125,7 @@
                                     <input id="ots" name="ots" type="text" placeholder="ots relacionadas" class="form-control input-sm">
                                 </div>
 
-                                <div class="form-group btnAddDetalle col-md-5">
+                                <div class="form-group btnAddDetalle col-md-5" style="display:none">
                                     <label class="control-label " for="img_rendicion"> Comprobantes de la rendición </label>
                                     <input name="img_rendicion" id="img_rendicion" type="file" value="" multiple
                                         onchange="carga_img_rendicion(this)"  class="form-control input-sm">
@@ -150,13 +150,17 @@
                             <table class="tablita">
                                 <thead>
                                     <tr>
-                                        <th  width="10%">OTs relacionadas</th>
-                                        <th  width="20%">Tipo</th>
-                                        <th  width="10%">Nro. Comprobante</th>
-                                        <th  width="10%">Fecha</th>
-                                        <th  width="30%">Descripción</th>
-                                        <th  width="10%">Valor</th>
-                                        <th  width="10%">Archivo</th>
+                                        <th width="10%">*Tipo</th>
+                                        <th width="10%">OTs relacionadas</th>
+                                        <th width="10%">Proyecto</th>
+                                        <th width="10%">Tipo Comprob.</th>
+                                        <th width="10%">*Nro. Comprobante</th>
+                                        <th width="10%">*Fecha</th>
+                                        <th width="15%">Descripción</th>
+                                        <th width="7%">*Valor</th>
+                                        <th width="6%"></th>
+                                        <th width="7%">Archivo</th>
+                                        <th width="5%">Eliminar</th>
                                     </tr>
                                 </thead>
                                 <tbody id="detalle_list">
@@ -206,6 +210,8 @@
     let filas = 0;
     let rendicion_id = 0;
     let tipos = {!! json_encode($tipos) !!};
+    let proyectos = {!! json_encode($proyectos) !!};
+    let tipo_comprobantes = ['boleta', 'factura', 'vale']
     let tabla_datos = null;
     let rendicion = {
         id:0,
@@ -220,12 +226,15 @@
         id:0,
         tipo:'',
         ots_rendicion:'',
+        proyectos_id:'',
+        tipo_comprob:'',
         comprobante:'',
-        descripcion:'',
         fecha:'',
+        descripcion:'',
         valor:0,
         archivo:'',
     }
+
 
     function cargar_datos(data){
         $('#fecha').val(data.fecha);
@@ -383,6 +392,37 @@
         }
     });
 
+
+    $(document).on('click', '.ver-ots', function() {
+        $('#modal-ots').modal('show');
+        // parametros para armar la data table
+
+        var url = "{{ url('ots_ver_mis_ot') }}";
+        try{
+            tablita = $('#tabla_ver_ots').DataTable({
+                "autoWidth": false,
+                "destroy": true,
+                "paging": true,
+                "searching": true,
+                "processing": true,
+                "serverSide": false,
+                "order": [[0, 'desc']],
+                "ajax": url,
+                "columns": [
+                            { data: 'ticket_id', name: 'id', width: '10% !important' },
+                            { data: 'nombre_tipo', name: 'tipo', width: '15% !important'},
+                            { data: 'cliente', name: 'cliente', width: '35% !important'},
+                            { data: 'Conexion', name: 'servicio', width: '25% !important'},
+                            { data: 'fecha_visita', name: 'fecha', width: '15% !important'},
+                        ],
+                "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
+            });
+        } catch (e){
+            console.error(e);
+        }
+    });
+
+
     function puedo_grabar(){
         let usuario = document.getElementById('usuario').value
         let fecha = document.getElementById('fecha').value
@@ -527,6 +567,35 @@
         tds.innerHTML = td;
         tr.appendChild(tds);
     
+        td = `<select name="proyecto[${filas}]" id="proyecto_${filas}" class="form-control"
+                    onchange="graba_detalle(${filas})" ><option value="">-Seleccione-</option>`;
+                proyectos.forEach((item) => {
+                    if (item.id == data.proyectos_id) {
+                        td += `<option value="${item.id}" selected>${item.nombre}</option>`;
+                    } else {
+                        td += `<option value="${item.id}">${item.nombre}</option>`;
+                    }
+                });
+        td += `</select>`;
+        tds = document.createElement("td");
+        tds.innerHTML = td;
+        tr.appendChild(tds);
+
+        td = `<select name="tipo_comprob[${filas}]" id="tipo_comprob_${filas}" class="form-control"
+                    onchange="graba_detalle(${filas})" >`;
+                tipo_comprobantes.forEach((item) => {
+                    if (item == data.tipo_comprob) {
+                        td += `<option value="${item}" selected>${item}</option>`;
+                    } else {
+                        td += `<option value="${item}">${item}</option>`;
+                    }
+                });
+        td += `</select>`;
+        tds = document.createElement("td");
+        tds.innerHTML = td;
+        tr.appendChild(tds);
+
+
         td = `<input name="comprobante[${filas}]" id="comprobante_${filas}" type="text" value="${data.comprobante}"
             onchange="graba_detalle(${filas})" placeholder="Nro Comprobante" class="form-control input-sm">
             <input type="hidden" id="detalle_${filas}" value="${data.id}">`;
@@ -554,8 +623,8 @@
 
         td = `<span class="td-img-${filas}"></span>`;
         if (data.archivo) {
-            td = crear_html_archivo(data.archivo);
-            td = `<span class="td-img-${filas}">${td}</span>`
+            // td = crear_html_archivo(data.archivo);
+            td = `<span class="td-img-${filas}">${crear_html_archivo(data.archivo)}</span>`
         }
         tds = document.createElement("td");
         tds.innerHTML = td;
@@ -578,15 +647,17 @@
 
     function crear_html_archivo(archivo){
         return `<a target="_blank" class="lightbox" href="{{url('/')}}/storage/archivos/${archivo}">
-                    <img src="{{url('/')}}/storage/archivos/${archivo}" alt="" style="max-width:40px; max-height:40px; min-width:30px; min-height:20px; border:3px solid blue;">
+                    <img src="{{url('/')}}/storage/archivos/${archivo}" alt="" style="max-width:30px; max-height:30px; min-width:30px; min-height:20px; border:3px solid blue;">
                 </a>`;
     }
 
     function graba_detalle(fila){
         let tipo_r = $('#tipo_'+fila+' option:selected').val();
         let ots_rendicion = $('#ots_rendicion_'+fila).val();
-        let fecha = $('#fecha_'+fila).val();
+        let proyecto = $('#proyecto_'+fila).val();
+        let tipo_comprob = $('#tipo_comprob_'+fila).val();
         let comprobante = $('#comprobante_'+fila).val();
+        let fecha = $('#fecha_'+fila).val();
         let descripcion = $('#descripcion_'+fila).val();
         let valor = $('#valor_'+fila).val();
         let archivo = $('#archivo_'+fila).val();
@@ -605,8 +676,10 @@
                     rendiciones_id: rendicion_id,
                     tipo: tipo_r,
                     ots_rendicion: ots_rendicion,
-                    fecha: fecha,
+                    proyectos_id: proyecto,
+                    tipo_comprob: tipo_comprob,
                     comprobante: comprobante,
+                    fecha: fecha,
                     descripcion: descripcion,
                     valor: valor,
                     archivo: archivo,

@@ -43,13 +43,18 @@ class RendicionController extends Controller
         $user_logged = Auth::user();
         $data = new Rendicion;
         if ($user_logged->nivel_rendicion == 3) {
-            $data = Rendicion::orderByDesc('created_at')->get();
+            $data = Rendicion::where('usuarios_id', $user_logged->id)
+                                ->orWhere(function ($q) {
+                                    $q->whereNotNull('vobo1');
+                                })
+                                ->orderByDesc('created_at')->get();
         } elseif ($user_logged->nivel_rendicion == 2) {
             $usuarios = User::select('id')->where('area_id', $user_logged->area_id)
                             ->where('nivel_rendicion','<', 2)->get()->pluck('id');
-            $usuarios->push($user_logged->id);
-
-            $data = Rendicion::whereIn('usuarios_id', $usuarios)->orderByDesc('created_at')->get();
+            $data = Rendicion::where('usuarios_id', $user_logged->id)
+                        ->orWhere(function ($q) use($usuarios) {
+                            $q->where('estado', '>', 1)->whereIn('usuarios_id', $usuarios);
+                        })->orderByDesc('created_at')->get();
         } else {
             $data = Rendicion::where('usuarios_id', $user_logged->id)->orderByDesc('created_at')->get();
         }  
@@ -316,6 +321,8 @@ class RendicionController extends Controller
             if ( $this->tengoAcceso($data) ) {
                 $detalle->rendicion_tipos_id = $request['tipo'];
                 $detalle->fecha = $request['fecha'];
+                $detalle->proyectos_id = $request['proyectos_id'];
+                $detalle->tipo_comprob = $request['tipo_comprob'];
                 $detalle->comprobante = $request['comprobante'];
                 $detalle->descripcion = $request['descripcion'];
                 $detalle->valor = $request['valor'];
