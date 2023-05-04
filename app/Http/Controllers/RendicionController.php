@@ -13,6 +13,9 @@ use App\Models\RendicionArchivo;
 use App\Models\RendicionDetalle;
 use Illuminate\Support\Facades\Auth;
 
+use App\Mail\EmailRendiciones;
+use Illuminate\Support\Facades\Mail;
+
 use DataTables;
 
 class RendicionController extends Controller
@@ -527,9 +530,10 @@ class RendicionController extends Controller
 
         if ( $this->tengoAcceso($data) ) {
             $data->update(['vobo1' => $user_logged->id, 'fecha_vobo1'=> date('Y-m-d') ]);
-
+            $email = $this->send_emails($user_logged, $id, $data, 'vobo2');
             return response()->json([
-                'data'=>$data->only('id')
+                'data'=>$data->only('id'),
+                'email'=>$email,
             ], 200);
         } else {
             return response()->json(['error' => 'Usuario sin Permisos']);
@@ -544,9 +548,10 @@ class RendicionController extends Controller
 
         if ( ($data->vobo1) && ($user_logged->nivel_rendicion == 3 )) {
             $data->update(['vobo2' => $user_logged->id, 'fecha_vobo2'=> date('Y-m-d') ]);
-
+            $email = $this->send_emails($user_logged, $id, $data, 'finanzas');
             return response()->json([
-                'data'=>$data->only('id')
+                'data'=>$data->only('id'),
+                'email'=>$email,
             ], 200);
         } else {
             return response()->json(['error' => 'Usuario sin Permisos']);
@@ -561,9 +566,10 @@ class RendicionController extends Controller
 
         if ( $user_logged->id == $data->usuarios_id ) {
             $data->update(['estado' => 2 ]);
-
+            $email = $this->send_emails($user_logged, $id, $data, 'vobo1');
             return response()->json([
-                'data'=>$data->only('id')
+                'data'=>$data->only('id'),
+                'email'=>$email,
             ], 200);
         } else {
             return response()->json(['error' => 'Usuario sin Permisos']);
@@ -577,13 +583,54 @@ class RendicionController extends Controller
 
         if ( ($data->vobo2) && ($user_logged->nivel_rendicion == 3) ) {
             $data->update(['fecha_pago' => date('Y-m-d') ]);
-
+            $email = $this->send_emails($user_logged, $id, $data, 'pago');
             return response()->json([
-                'data'=>$data->only('id')
+                'data'=>$data->only('id'),
+                'email'=>$email,
             ], 200);
         } else {
             return response()->json(['error' => 'Usuario sin Permisos']);
         }
+    }
+
+
+    private function send_emails($user_logged, $id, $rendicion, $motivo){
+        $enviar_email = true; // CAMBIAR A FALSE PARA NO ENVIAR COREO.
+
+        $msge_email = $user_logged->nombre. ' ha enviado rendición Nro '.$id.'... espera su aprobación para continuar el proceso.'; // ENVIO CORREO PARA APROBACION 1
+        $titulo = "Se solicita aprobación rendición Nro. ".$id;
+        $user_crea = User::find($rendicion->usuarios_id);
+        $mail_to = null;
+
+        if ($motivo == "vobo1") {
+            $mail_to = User::where('area_id', $user_crea->area_id)
+                    ->where('nivel_rendicion', 2)->get();
+        } elseif ($motivo == "vobo2") {
+            $msge_email = $user_logged->nombre. ' ha enviado rendición Nro '.$id.' para aprobación de finanzas.'; // ENVIO CORREO PARA APROBACION 2
+            $mail_to = User::where('nivel_rendicion', 3)->get();
+        } elseif ($motivo == "finanzas") {
+            $titulo = "Visto bueno finanzas rendición Nro. ".$id;
+            $msge_email = ' Se ha dado visto bueno de finanzas a rendición Nro '.$id; // ENVIO CORREO POR APROBACION 2
+            $mail_to = $user_crea;
+        } elseif ($motivo == "pago") {
+            $titulo = "Pago o cierre de rendición Nro. ".$id;
+            $msge_email = ' Se ha registrado el pago o cierre de rendición Nro '.$id; // ENVIO CORREO POR PAGO
+            $mail_to = $user_crea;
+        }
+
+        $msge_return = "No se encontraron destinatarios de correo";
+        if ( $mail_to ) {
+            $usuarios = $mail_to->pluck('email')->toArray();
+            $cc = $user_crea->email;
+            Mail::to($usuarios)->cc($cc)->send(new EmailRendiciones($id, $motivo, $titulo, $rendicion, $msge_email));
+            if (Mail::failures()) {
+                $msge_return = " Rendición modificada correctamente, pero hubo error al enviar emails a usuarios ... ";
+            } else {
+                $msge_return = 'Rendición modificada correctamente. E-mail enviado a '.implode(', ', $usuarios);
+            }
+        }
+
+        return $msge_return;
     }
 
 }
