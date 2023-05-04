@@ -167,6 +167,7 @@
         $(document).ready(function () {
 
             // Set idle time
+
             $( document ).idleTimer( 3600000 ); //una hora
 
             $('#toggleSpinners').on('click', function(){
@@ -190,18 +191,19 @@
 
         $( document ).on( "idle.idleTimer", function(event, elem, obj){
             swal({
-                    title: "¡TU SESIÓN HA CADUCADO!",
-                    text: "Ya ha pasado mas de una hora, tendrás que volver al logIn!",
+                    title: "¿deseas cerrar tu sesion?",
+                    text: "Ya ha pasado mas de una hora de inactividad!",
                     type: "warning",
-                    showCancelButton: false,
+                    
                     confirmButtonColor: "#DD6B55",
-                    confirmButtonText: "OK!",
-                    cancelButtonText: "Ir al LogIn",
+                    confirmButtonText: "Seguir en el ERP",
+                    cancelButtonText: "Seguir en el ERP",
                     closeOnConfirm: false,
                     closeOnCancel: false },
                 function (isConfirm) {
                     if (isConfirm) {
-                        window.location.href = "{{ url('logout') }}";
+                        //window.location.href = "{{ url('logout') }}";
+                        swal('Muy Bien','Sigamos entonces','success');
                     }
 
 
