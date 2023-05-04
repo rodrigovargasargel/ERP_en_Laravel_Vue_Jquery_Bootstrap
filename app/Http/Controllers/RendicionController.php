@@ -52,8 +52,7 @@ class RendicionController extends Controller
                                 })
                                 ->orderByDesc('created_at')->get();
         } elseif ($user_logged->nivel_rendicion == 2) {
-            $usuarios = User::select('id')->where('area_id', $user_logged->area_id)
-                            ->where('nivel_rendicion','<', 2)->get()->pluck('id');
+            $usuarios = User::select('id')->where('nivel_rendicion','<', 2)->get()->pluck('id');
             $data = Rendicion::where('usuarios_id', $user_logged->id)
                         ->orWhere(function ($q) use($usuarios) {
                             $q->where('estado', '>', 1)->whereIn('usuarios_id', $usuarios);
@@ -225,9 +224,9 @@ class RendicionController extends Controller
         $status = false;
         $user_logged = Auth::user();
         if ( isset($data->usuarios_id)) {   // agregar las otras condiciones
-            $usuario = User::select('area_id')->where('id', $data->usuarios_id)->first();
+            $usuario = User::find($data->usuarios_id);
             if (($user_logged->id == $data->usuarios_id ) || ($user_logged->nivel_rendicion == 3) ||
-                (($user_logged->nivel_rendicion == 2) && ($user_logged->area_id == $usuario->area_id ))) {
+                (($user_logged->nivel_rendicion == 2) && ($usuario->nivel_rendicion <= 2 ))) {
                 $status = true;
             }
         }
@@ -603,8 +602,7 @@ class RendicionController extends Controller
         $mail_to = null;
 
         if ($motivo == "vobo1") {
-            $mail_to = User::where('area_id', $user_crea->area_id)
-                    ->where('nivel_rendicion', 2)->get();
+            $mail_to = User::where('nivel_rendicion', 2)->get();
         } elseif ($motivo == "vobo2") {
             $msge_email = $user_logged->nombre. ' ha enviado rendición Nro '.$id.' para aprobación de finanzas.'; // ENVIO CORREO PARA APROBACION 2
             $mail_to = User::where('nivel_rendicion', 3)->get();
