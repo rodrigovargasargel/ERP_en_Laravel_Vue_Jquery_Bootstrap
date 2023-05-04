@@ -43,13 +43,18 @@ class RendicionController extends Controller
         $user_logged = Auth::user();
         $data = new Rendicion;
         if ($user_logged->nivel_rendicion == 3) {
-            $data = Rendicion::orderByDesc('created_at')->get();
+            $data = Rendicion::where('usuarios_id', $user_logged->id)
+                                ->orWhere(function ($q) {
+                                    $q->whereNotNull('vobo1');
+                                })
+                                ->orderByDesc('created_at')->get();
         } elseif ($user_logged->nivel_rendicion == 2) {
             $usuarios = User::select('id')->where('area_id', $user_logged->area_id)
                             ->where('nivel_rendicion','<', 2)->get()->pluck('id');
-            $usuarios->push($user_logged->id);
-
-            $data = Rendicion::whereIn('usuarios_id', $usuarios)->orderByDesc('created_at')->get();
+            $data = Rendicion::where('usuarios_id', $user_logged->id)
+                        ->orWhere(function ($q) use($usuarios) {
+                            $q->where('estado', '>', 1)->whereIn('usuarios_id', $usuarios);
+                        })->orderByDesc('created_at')->get();
         } else {
             $data = Rendicion::where('usuarios_id', $user_logged->id)->orderByDesc('created_at')->get();
         }  
@@ -64,23 +69,102 @@ class RendicionController extends Controller
             ->editColumn('fecha_rendicion', function ($t) {
                 return @date('d-m-Y',strtotime(@$t->fecha_rendicion));
             })
-            ->editColumn('vobo1', function ($t) use($usuarios) {
-                if (!$t->vobo1) {
-                    $dato = '<a class="darVobo1 btn-sm fa fa-check fa-lg" href="'.route('rendicion.dar_vobo1', [$t->id,1]).'" target=”_blank” rend="'.$t->id.'" title="DAR PRIMER VISTO BUENO"></a>';
+            ->editColumn('estado', function ($t) {
+                $estado = "No válido";
+                if ($t->estado == 1) {
+                    $estado = 'Pendiente - <a class="enviaRend btn-sm fa fa-paper-plane fa-lg" href="'.route('rendicion.enviar', [$t->id,1]).'" target=”_blank” rend="'.$t->id.'" title="ENVIAR RENDICION"></a>';
+                } elseif ($t->estado == 2) {
+                    $estado = "Enviado";
+                }
+                if ($t->vobo1 != null) {
+                    $estado = "Vo.Bo. 1";
+                }
+                if ($t->vobo2 != null) {
+                    $estado = "Vo.Bo. 2";
+                }
+                if (($t->vobo2 != null) && ($t->fecha_pago != null)) {
+                    $estado = "Pagada";
+                }
+                return $estado;
+            })
+            ->editColumn('vobo1', function ($t) use($usuarios, $user_logged) {
+                if (!$t->vobo1 && ($user_logged->nivel_rendicion == 2)) {  // TODO: se puede agregar al nivel 3 aca ???
+                    $dato = '<a class="darVobo1 btn-sm fa fa-check fa-lg" href="'.route('rendicion.dar_vobo1', [$t->id,1]).'" target="_blank" rend="'.$t->id.'" title="DAR PRIMER VISTO BUENO"></a>';
                 } else {
                     $dato = $usuarios->where('id', $t->vobo1)->first();
                     $dato = @$dato->nombre;
                 }
                 return $dato;
             })
-            ->editColumn('rendido', function ($t) {
-                return $t->rendido.' <a class="fa fa-eye detalleRend" attr="'.$t->id.'" title="VER"></a>';
+            ->editColumn('vobo2', function ($t) use($usuarios, $user_logged) {
+                $dato = "";
+                if ($t->vobo1) {
+                    if (!$t->vobo2 && ($user_logged->nivel_rendicion == 3)) {
+                        $dato = '<a class="darVobo2 btn-sm fa fa-check fa-lg" href="'.route('rendicion.dar_vobo2', [$t->id,1]).'" target="_blank" rend="'.$t->id.'" title="DAR VISTO BUENO FINANZAS"></a>';
+                    } else {
+                        $dato = $usuarios->where('id', $t->vobo2)->first();
+                        $dato = @$dato->nombre;
+                    }
+                }
+                return $dato;
+            })
+            ->editColumn('fecha_pago', function ($t) use($usuarios, $user_logged) {
+                $dato = "";
+                if ($t->vobo2) {
+                    if (!$t->fecha_pago && ($user_logged->nivel_rendicion == 3)) {
+                        $dato = '<a class="fechaPago btn-sm fa fa-check fa-lg" href="'.route('rendicion.fecha_pago', [$t->id,1]).'" target="_blank" rend="'.$t->id.'" title="INDICAR FECHA DE PAGO"></a>';
+                    } elseif ($t->fecha_pago) {
+                        $dato =  @date('d-m-Y',strtotime(@$t->fecha_pago));
+                    }
+                }
+                return $dato;
+            })
+            ->editColumn('id', function ($t) {
+                $dato = $t->id.' <a class="btn-md fa fa-eye detalleRend" attr="'.$t->id.'" title="VER"></a>';
+                return $dato;
             })
             ->addColumn('opciones', function ($t)  {
-                return '<a class="btn-sm fa fa-edit" onclick="modalFormulario('.$t->id.')" title="MODIFICAR"></a>';
+                return '<a class="btn-md fa fa-edit" onclick="modalFormulario('.$t->id.')" title="MODIFICAR"></a>';
             })
-            ->rawColumns(['opciones', 'vobo1'])->make(true);
+            ->rawColumns(['estado', 'vobo1', 'vobo2', 'id', 'fecha_pago', 'opciones'])->make(true);
     }
+
+
+    public function detalle($id)
+    {
+        $user_logged = Auth::user();
+        $data = RendicionDetalle::where('rendiciones_id', $id)->get();
+        $tipos = RendicionTipo::select('id','tipo')->get();
+        $ots = RendicionOt::select('rendicion_detalles_id','ticket_ot_id')->where('rendiciones_id', $id)->get();
+
+        return DataTables::of($data)
+            ->addColumn('tipo', function ($t) use($tipos) {
+                $dato = $tipos->where('id', $t->rendicion_tipos_id)->first();
+                return @$dato->tipo ;
+            })
+            ->editColumn('fecha', function ($t) {
+                return @date('d-m-Y',strtotime(@$t->fecha));
+            })
+            ->editColumn('archivo', function ($t)  {
+                $data = "";
+                if ($t->archivo) {
+                    $data = '<a target="_blank" class="lightbox" href="'.url('/').'/storage/archivos/'.$t->archivo.'">
+                                <img src="'.url('/').'/storage/archivos/'.$t->archivo.'" alt="" class="img-responsive" style="max-width:30px; max-height:30px; min-width:20px; min-height:20px; border:3px solid blue;">
+                            </a>';
+                }
+                return $data;
+            })
+            ->addColumn('ots_rendicion', function ($t) use($ots) {
+                $data = "";
+                $dato = $ots->where('rendicion_detalles_id',$t->id )->pluck('ticket_ot_id')->toArray();
+                if ($dato && ($dato != [])) {
+                    $data = @implode($dato,",");
+                }
+                return $data;
+            })
+            ->rawColumns(['archivo'])->make(true);
+    }
+
 
     /**
      * Store a newly created resource in storage.
@@ -111,8 +195,6 @@ class RendicionController extends Controller
      */
     public function store_detalle(Request $request)
     {
-        
-
         $request->validate([
             'rendiciones_id'=>'required',
             'tipo'=>'required',
@@ -141,7 +223,7 @@ class RendicionController extends Controller
         $user_logged = Auth::user();
         if ( isset($data->usuarios_id)) {   // agregar las otras condiciones
             $usuario = User::select('area_id')->where('id', $data->usuarios_id)->first();
-            if (($user_logged->id == $data->usuarios_id ) || 
+            if (($user_logged->id == $data->usuarios_id ) || ($user_logged->nivel_rendicion == 3) ||
                 (($user_logged->nivel_rendicion == 2) && ($user_logged->area_id == $usuario->area_id ))) {
                 $status = true;
             }
@@ -157,7 +239,6 @@ class RendicionController extends Controller
      */
     public function show($id)
     {
-
         $data = Rendicion::find($id);
         if (isset($data->fecha_rendicion)){
             $data->fecha_rendicion = date('Y-m-d', strtotime($data->fecha_rendicion));
@@ -240,6 +321,8 @@ class RendicionController extends Controller
             if ( $this->tengoAcceso($data) ) {
                 $detalle->rendicion_tipos_id = $request['tipo'];
                 $detalle->fecha = $request['fecha'];
+                $detalle->proyectos_id = $request['proyectos_id'];
+                $detalle->tipo_comprob = $request['tipo_comprob'];
                 $detalle->comprobante = $request['comprobante'];
                 $detalle->descripcion = $request['descripcion'];
                 $detalle->valor = $request['valor'];
@@ -453,5 +536,54 @@ class RendicionController extends Controller
         }
     }
 
+
+    public function dar_vobo2($id)
+    {
+        $data = Rendicion::find($id);
+        $user_logged = Auth::user();
+
+        if ( ($data->vobo1) && ($user_logged->nivel_rendicion == 3 )) {
+            $data->update(['vobo2' => $user_logged->id, 'fecha_vobo2'=> date('Y-m-d') ]);
+
+            return response()->json([
+                'data'=>$data->only('id')
+            ], 200);
+        } else {
+            return response()->json(['error' => 'Usuario sin Permisos']);
+        }
+    }
+
+
+    public function enviar($id)
+    {
+        $data = Rendicion::find($id);
+        $user_logged = Auth::user();
+
+        if ( $user_logged->id == $data->usuarios_id ) {
+            $data->update(['estado' => 2 ]);
+
+            return response()->json([
+                'data'=>$data->only('id')
+            ], 200);
+        } else {
+            return response()->json(['error' => 'Usuario sin Permisos']);
+        }
+    }
+
+    public function fecha_pago($id)
+    {
+        $data = Rendicion::find($id);
+        $user_logged = Auth::user();
+
+        if ( ($data->vobo2) && ($user_logged->nivel_rendicion == 3) ) {
+            $data->update(['fecha_pago' => date('Y-m-d') ]);
+
+            return response()->json([
+                'data'=>$data->only('id')
+            ], 200);
+        } else {
+            return response()->json(['error' => 'Usuario sin Permisos']);
+        }
+    }
 
 }

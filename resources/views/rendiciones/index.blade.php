@@ -4,18 +4,50 @@
 <style type="text/css">.bg-info{background-color:#98bfbf; color:#ffffff;} .modal-lg{width: 85% !important;}
                         .dataTabless>thead>tr>th{background-color: #2775c8!important;color:white!important;}
                         .tablita{border-collapse:separate;border-spacing: 10px 5px;} .lightbox{min-width: 10px; min-height: 10px;}
-                        .bordered-blue{border: #2775c8 2px solid}</style>
+                        .bordered-blue{border: #2775c8 2px solid}
+                        .arrow,.step .circle{width:25px;height:25px;display:flex}.arrow,.flowchart,.step{display:flex}*{box-sizing:border-box;font-family:Arial,sans-serif}.flowchart{justify-content:center;align-items:center;flex-wrap:wrap;}.step{flex-direction:column;align-items:center;margin:5px}.step .circle{border-radius:50%;background-color:#17a2b8;color:#fff;justify-content:center;align-items:center;font-weight:700;font-size:20px;margin-bottom:10px}.arrow:after,.arrow:before{content:"";display:block;position:absolute;top:50%;transform:translate(-50%,-50%)}.step .labels{font-size:16px;text-align:center;width:90px;background-color:#28a745;color:#fff;}.arrow{justify-content:center;align-items:center;position:relative}.arrow:before{width:20px;height:2px;background-color:#555;left:50%}.arrow:after{width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:10px solid #555;left:100%}.arrow.first:before{left:90%}.arrow.last:after{display:none}
+</style>
 <div class="container-fluid">
 	<div class="row">
-		<div class="col-lg-8">
+		<div class="col-lg-4">
 			<h2 class="text-center">Listado de Rendiciones</h2>
 		</div>
-		<div class="col-lg-3">
+		<div class="col-lg-8">
+            <div class="flowchart">
+                <div class="step">
+                    <div class="circle">1</div>
+                    <div class="labels" title="Click en + Nueva Rendición para crear">Crear</div>
+                </div>
+                <div class="arrow"></div>
+                <div class="step">
+                    <div class="circle">2</div>
+                    <div class="labels" title="Click en Botón de envío de columna Estado">Enviar</div>
+                </div>
+                <div class="arrow"></div>
+                <div class="step">
+                    <div class="circle">3</div>
+                    <div class="labels" title="Aparecerá el Nombre de Aprobador(a) si está OK">Vo.Bo. 1</div>
+                </div>
+                <div class="arrow"></div>
+                <div class="step">
+                    <div class="circle">4</div>
+                    <div class="labels" title="Aparecerá Aprobador(a) de Finanzas si está OK">Vo.Bo. 2</div>
+                </div>
+                <div class="arrow"></div>
+                <div class="step">
+                    <div class="circle">5</div>
+                    <div class="labels" title="Aparecerá la fecha en columna Fecha Pago">Pago</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-3">
             <div class="head-list" style="padding: 10px;">
                 <button class="btn btn-success pull-right" onclick="modalFormulario(0)" ><i class="fa fa-plus"></i> <b>Nueva Rendición</b> </button>
             </div>
 		</div>
-        <div class="col-lg-3">
+        <div class="col-lg-2">
             <form method="post" id="form-fotos" enctype="multipart">
                 {{ csrf_field() }}
             </form>
@@ -62,7 +94,7 @@
 
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label class="control-label" for="recibido"> Valor Recibido </label>
+                                    <label class="control-label" for="recibido"> Fondo por Rendir </label>
                                     <input id="recibido" name="recibido" type="text" placeholder="Valor Recibido" class="form-control input-sm">
                                 </div>
                             </div>
@@ -93,7 +125,7 @@
                                     <input id="ots" name="ots" type="text" placeholder="ots relacionadas" class="form-control input-sm">
                                 </div>
 
-                                <div class="form-group btnAddDetalle col-md-5">
+                                <div class="form-group btnAddDetalle col-md-5" style="display:none">
                                     <label class="control-label " for="img_rendicion"> Comprobantes de la rendición </label>
                                     <input name="img_rendicion" id="img_rendicion" type="file" value="" multiple
                                         onchange="carga_img_rendicion(this)"  class="form-control input-sm">
@@ -118,14 +150,17 @@
                             <table class="tablita">
                                 <thead>
                                     <tr>
-                                        <th  width="10%">Tipo</th>
-                                        <th  width="15%">OTs relacionadas</th>
-                                        <th  width="10%">Nro. Comprobante</th>
-                                        <th  width="10%">Fecha</th>
-                                        <th  width="30%">Descripción</th>
-                                        <th  width="10%">Valor</th>
-                                        <th  width="5%"></th>
-                                        <th  width="10%">Archivo</th>
+                                        <th width="10%">*Tipo</th>
+                                        <th width="10%">OTs relacionadas</th>
+                                        <th width="10%">Proyecto</th>
+                                        <th width="10%">Tipo Comprob.</th>
+                                        <th width="10%">*Nro. Comprobante</th>
+                                        <th width="10%">*Fecha</th>
+                                        <th width="15%">Descripción</th>
+                                        <th width="7%">*Valor</th>
+                                        <th width="6%"></th>
+                                        <th width="7%">Archivo</th>
+                                        <th width="5%">Eliminar</th>
                                     </tr>
                                 </thead>
                                 <tbody id="detalle_list">
@@ -146,16 +181,17 @@
         <table class="table table-bordered dataTabless">
             <thead>
                 <tr>
-                    <th class="table-success" width="3%"> ID  </th>
+                    <th class="table-success" width="5%"> ID  </th>
                     <th class="table-success" width="7%"> Fecha  </th>
-                    <th class="table-success" width="17%"> Usuario </th>
-                    <th class="table-success" width="7%"> Monto Recibido </th>
+                    <th class="table-success" width="13%"> Usuario </th>
+                    <th class="table-success" width="6%"> Monto Recibido </th>
                     <th class="table-success" width="7%"> Monto Rendido </th>
-                    <th class="table-success" width="7%"> Estado</th>
-                    <th class="table-success" width="15%"> Vo. Bo. </th>
+                    <th class="table-success" width="18%"> Observaciones </th>
+                    <th class="table-success" width="8%"> Estado</th>
+                    <th class="table-success" width="12%"> Vo. Bo. 1 </th>
+                    <th class="table-success" width="12%"> Vo. Bo. Finanzas</th>
                     <th class="table-success" width="7%"> Fecha Pago </th>
-                    <th class="table-success" width="20%"> Observaciones </th>
-                    <th class="table-success" width="10%"> Opciones </th>
+                    <th class="table-success" width="5%"> Editar </th>
                 </tr>
             </thead>
             <tbody>
@@ -174,6 +210,8 @@
     let filas = 0;
     let rendicion_id = 0;
     let tipos = {!! json_encode($tipos) !!};
+    let proyectos = {!! json_encode($proyectos) !!};
+    let tipo_comprobantes = ['boleta', 'factura', 'vale']
     let tabla_datos = null;
     let rendicion = {
         id:0,
@@ -188,12 +226,15 @@
         id:0,
         tipo:'',
         ots_rendicion:'',
+        proyectos_id:'',
+        tipo_comprob:'',
         comprobante:'',
-        descripcion:'',
         fecha:'',
+        descripcion:'',
         valor:0,
         archivo:'',
     }
+
 
     function cargar_datos(data){
         $('#fecha').val(data.fecha);
@@ -215,16 +256,17 @@
             console.log("no detalle data")
         }
         if (data.comprobantes != null) {
-            my_html = ""
+            let  my_html = '<div class="card-group">';
             data.comprobantes.forEach(function(fila){
-                my_html += "<i style='min-width:40px'>" + crear_html_archivo(fila.archivo) + "</i>" ;
+                my_html += '<div class="card"><div class="col-md-1">' + crear_html_archivo(fila.archivo) + '</div></div>';
             });
+            my_html += '</div>';
             $('#cantidad_imagenes').html(my_html)
         } else {
             $('#cantidad_imagenes').html("sin comprobantes")
         }
         if (data.ots != null) {
-            my_html = ""
+            let my_html = ""
             data.ots.forEach(function(fila){
                 my_html += fila+",";
             });
@@ -258,26 +300,29 @@
                     customize: function (win){
                         $(win.document.body).addClass('white-bg');
                         $(win.document.body).css('font-size', '10px');
-
                         $(win.document.body).find('table')
                             .addClass('compact')
                             .css('font-size', 'inherit');
                     }
                 }
             ],
+            columnDefs: [
+                { targets: 3, render: $.fn.dataTable.render.number('.', ',', 0, '') },
+                { targets: 4, render: $.fn.dataTable.render.number('.', ',', 0, '') }
+            ],
             columns: [
-                        { data: 'id', name: 'id', width: '3% !important'},
-                        { data: 'fecha_rendicion', name: 'fecha_rendicion', width: '7% !important'},
-                        { data: 'usuarios_id', name: 'usuarios_id', width: '17% !important'},
-                        { data: 'monto_recibido', name: 'monto_recibido', class:'text-right', width: '7% !important'},
-                        { data: 'monto_rendido', name: 'monto_rendido', class:'text-right', width: '7% !important' },
-                        { data: 'estado', name: 'estado', width: '7% !important'},
-                        { data: 'vobo1', name: 'vobo1', width: '15% !important'},
-                        { data: 'fecha_pago', name: 'fecha_pago', width: '7% !important'},
-                        { data: 'observaciones', name: 'observaciones', width: '20% !important'},
-                        { data: 'opciones', name: 'opciones', width: '10% !important'}
-                    ],
-           
+                { data: 'id', name: 'id', width: '5% !important'},
+                { data: 'fecha_rendicion', name: 'fecha_rendicion', width: '7% !important'},
+                { data: 'usuarios_id', name: 'usuarios_id', width: '13% !important'},
+                { data: 'monto_recibido', name: 'monto_recibido', class:'text-right', width: '6% !important'},
+                { data: 'monto_rendido', name: 'monto_rendido', class:'text-right', width: '7% !important' },
+                { data: 'observaciones', name: 'observaciones', width: '18% !important'},
+                { data: 'estado', name: 'estado', width: '8% !important'},
+                { data: 'vobo1', name: 'vobo1', width: '12% !important'},
+                { data: 'vobo2', name: 'vobo2', width: '12% !important'},
+                { data: 'fecha_pago', name: 'fecha_pago', width: '7% !important'},
+                { data: 'opciones', name: 'opciones', width: '5% !important'}
+            ],
             language: {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
         });
 
@@ -293,10 +338,30 @@
     $(document).on('click', '.detalleRend', function() {
         $('#modal-detalle-rend').modal('show');
         // parametros para armar la data table
-        var id = $(this).attr('attr');
-        $(".nro_rend").html(rendicion_id);
+        let id = $(this).attr('attr');
+        $(".nro_rend").html(id);
 
-        var url = "{{ url('rendicion/detalle') }}/"+id;
+        $.ajax({
+            type: 'GET',
+            dataType:'json',
+            url:`{{ url('/') }}/rendiciones/${id}`,
+
+            success:function(datos){
+                if (!datos.error) {
+                    my_html = '<div class="card-group">';
+                    datos.data.comprobantes.forEach(function(fila){
+                        my_html += `<div class="card"><div class="col-md-1"> ${crear_html_archivo(fila.archivo)} </div></div>` ;
+                    });
+                    my_html += `</div>`;
+                    $('#comprobantess').html(my_html);
+                } else {
+                    bootbox.alert('<p class="text-danger"><b> Error '+datos.error+'</b></p>' );
+                }
+            }
+        });
+
+
+        let url = "{{ url('rendicion/detalle') }}/"+id;
         try{
             tablita = $('#tabla_detalle_rend').DataTable({
             	"autoWidth": false,
@@ -305,17 +370,19 @@
         		"searching": true,
     	        "processing": true,
     	        "serverSide": false,
-    	        "order": [[1, 'asc']],
+    	        "order": [[2, 'asc']],
     	        "ajax": url,
+                "columnDefs": [
+                    { targets: 6, render: $.fn.dataTable.render.number('.', ',', 0, '') },
+                ],
     	        "columns": [
-    	                    { data: 'ots_rendicion', name: 'ots_rendicion', width: '10% !important' },
-    	                    { data: 'tipo', name: 'tipo', width: '20% !important'},
-                            { data: 'comprobante', name: 'comprobante', width: '20% !important'},
-                            { data: 'descripcion', name: 'descripcion', width: '10% !important'},
+                            { data: 'ots_rendicion', name: 'ots_rendicion', width: '10% !important' },
+                            { data: 'tipo', name: 'tipo', width: '20% !important'},
                             { data: 'fecha', name: 'fecha', width: '10% !important'},
-                            { data: 'valor', name: 'valor', width: '10% !important'},
+                            { data: 'comprobante', name: 'comprobante', width: '10% !important'},
                             { data: 'archivo', name: 'archivo', width: '10% !important'},
-                            { data: 'revisado', name: 'revisado', width: '10% !important'},
+                            { data: 'descripcion', name: 'descripcion', width: '30% !important'},
+                            { data: 'valor', name: 'valor', width: '10% !important'},
     	                 ],
     	        "language": {url: '{{url("/")}}/json/lenguaje_tata_table.json'},
     	    });
@@ -324,6 +391,7 @@
 
         }
     });
+
 
     $(document).on('click', '.ver-ots', function() {
         $('#modal-ots').modal('show');
@@ -499,6 +567,35 @@
         tds.innerHTML = td;
         tr.appendChild(tds);
     
+        td = `<select name="proyecto[${filas}]" id="proyecto_${filas}" class="form-control"
+                    onchange="graba_detalle(${filas})" ><option value="">-Seleccione-</option>`;
+                proyectos.forEach((item) => {
+                    if (item.id == data.proyectos_id) {
+                        td += `<option value="${item.id}" selected>${item.nombre}</option>`;
+                    } else {
+                        td += `<option value="${item.id}">${item.nombre}</option>`;
+                    }
+                });
+        td += `</select>`;
+        tds = document.createElement("td");
+        tds.innerHTML = td;
+        tr.appendChild(tds);
+
+        td = `<select name="tipo_comprob[${filas}]" id="tipo_comprob_${filas}" class="form-control"
+                    onchange="graba_detalle(${filas})" >`;
+                tipo_comprobantes.forEach((item) => {
+                    if (item == data.tipo_comprob) {
+                        td += `<option value="${item}" selected>${item}</option>`;
+                    } else {
+                        td += `<option value="${item}">${item}</option>`;
+                    }
+                });
+        td += `</select>`;
+        tds = document.createElement("td");
+        tds.innerHTML = td;
+        tr.appendChild(tds);
+
+
         td = `<input name="comprobante[${filas}]" id="comprobante_${filas}" type="text" value="${data.comprobante}"
             onchange="graba_detalle(${filas})" placeholder="Nro Comprobante" class="form-control input-sm">
             <input type="hidden" id="detalle_${filas}" value="${data.id}">`;
@@ -526,8 +623,8 @@
 
         td = `<span class="td-img-${filas}"></span>`;
         if (data.archivo) {
-            td = crear_html_archivo(data.archivo);
-            td = `<span class="td-img-${filas}">${td}</span>`
+            // td = crear_html_archivo(data.archivo);
+            td = `<span class="td-img-${filas}">${crear_html_archivo(data.archivo)}</span>`
         }
         tds = document.createElement("td");
         tds.innerHTML = td;
@@ -550,15 +647,17 @@
 
     function crear_html_archivo(archivo){
         return `<a target="_blank" class="lightbox" href="{{url('/')}}/storage/archivos/${archivo}">
-                    <img src="{{url('/')}}/storage/archivos/${archivo}" alt="" class="img-responsive" style="max-width:30px; max-height:30px; min-width:20px; min-height:20px; border:3px solid blue;">
+                    <img src="{{url('/')}}/storage/archivos/${archivo}" alt="" style="max-width:30px; max-height:30px; min-width:30px; min-height:20px; border:3px solid blue;">
                 </a>`;
     }
 
     function graba_detalle(fila){
         let tipo_r = $('#tipo_'+fila+' option:selected').val();
         let ots_rendicion = $('#ots_rendicion_'+fila).val();
-        let fecha = $('#fecha_'+fila).val();
+        let proyecto = $('#proyecto_'+fila).val();
+        let tipo_comprob = $('#tipo_comprob_'+fila).val();
         let comprobante = $('#comprobante_'+fila).val();
+        let fecha = $('#fecha_'+fila).val();
         let descripcion = $('#descripcion_'+fila).val();
         let valor = $('#valor_'+fila).val();
         let archivo = $('#archivo_'+fila).val();
@@ -577,8 +676,10 @@
                     rendiciones_id: rendicion_id,
                     tipo: tipo_r,
                     ots_rendicion: ots_rendicion,
-                    fecha: fecha,
+                    proyectos_id: proyecto,
+                    tipo_comprob: tipo_comprob,
                     comprobante: comprobante,
+                    fecha: fecha,
                     descripcion: descripcion,
                     valor: valor,
                     archivo: archivo,
@@ -838,10 +939,120 @@
                         url: "{{url('rendicion/vobo1')}}/"+id,
                         success:function(datos){
                             bootbox.alert('Rendición Aprobada' );
+                            tabla_datos.ajax.reload();
+                        }
+                    });
+                }
+            }
+        );
+    });
+
+
+    $(document).on('click', '.darVobo2', function(e){
+        var link = this.href;
+        e.preventDefault();
+        let id = $(this).attr('rend');
+
+        swal({ 
+                title: `¿Confirma Aprobación de Finanzas a Rendición ${id} ?`, 
+                text: "Aprobación de Finanzas...", 
+                type: "warning", 
+                showCancelButton: true,
+                cancelButtonText: "Cancelar", 
+                cancelButtonColor: "#339933",
+                confirmButtonColor: "#5cb85c",
+                confirmButtonText: "¿Confirmar!", 
+                closeOnConfirm: true
+            },
+            function(isConfirm){
+                if(isConfirm){
+                    $.ajax({
+                        type: 'GET',
+                        dataType:'json',
+                        url: "{{url('rendicion/vobo2')}}/"+id,
+                        success:function(datos){
+                            if (datos.error) {
+                                bootbox.alert('Error: ' + datos.error );
+                            } else {
+                                bootbox.alert('Rendición Aprobada' );
+                            }
+                            tabla_datos.ajax.reload();
 
                         }
                     });
-                    tabla_datos.ajax.reload();
+                }
+            }
+        );
+    });
+
+    $(document).on('click', '.enviaRend', function(e){
+        var link = this.href;
+        e.preventDefault();
+        let id = $(this).attr('rend');
+
+        swal({ 
+                title: `¿Confirma Envío de Rendición ${id} ?`, 
+                text: "Rendición se enviará para primera aprobación...", 
+                type: "warning", 
+                showCancelButton: true,
+                cancelButtonText: "Cancelar", 
+                cancelButtonColor: "#339933",
+                confirmButtonColor: "#5cb85c",
+                confirmButtonText: "¿Confirmar!", 
+                closeOnConfirm: true
+            },
+            function(isConfirm){
+                if(isConfirm){
+                    $.ajax({
+                        type: 'GET',
+                        dataType:'json',
+                        url: "{{url('rendicion/enviar')}}/"+id,
+                        success:function(datos){
+                            if (datos.error) {
+                                bootbox.alert('Error: ' + datos.error );
+                            } else {
+                                bootbox.alert('Rendición Enviada' );
+                            }
+                            tabla_datos.ajax.reload();
+                        }
+                    });
+                }
+            }
+        );
+    });
+
+
+    $(document).on('click', '.fechaPago', function(e){
+        var link = this.href;
+        e.preventDefault();
+        let id = $(this).attr('rend');
+
+        swal({ 
+                title: `¿Confirma Fecha de pago a rendición ${id} ?`, 
+                text: "Se agregará fecha de pago de hoy a rendición...", 
+                type: "warning", 
+                showCancelButton: true,
+                cancelButtonText: "Cancelar", 
+                cancelButtonColor: "#339933",
+                confirmButtonColor: "#5cb85c",
+                confirmButtonText: "¿Confirmar!", 
+                closeOnConfirm: true
+            },
+            function(isConfirm){
+                if(isConfirm){
+                    $.ajax({
+                        type: 'GET',
+                        dataType:'json',
+                        url: "{{url('rendicion/fecha_pago')}}/"+id,
+                        success:function(datos){
+                            if (datos.error) {
+                                bootbox.alert('Error: ' + datos.error );
+                            } else {
+                                bootbox.alert('Fecha OK' );
+                            }
+                            tabla_datos.ajax.reload();
+                        }
+                    });
                 }
             }
         );

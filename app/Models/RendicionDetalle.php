@@ -10,7 +10,7 @@ class RendicionDetalle extends Model
     public $timestamps = false;
 
     protected $fillable = ['rendiciones_id', 'rendicion_tipos_id', 'proyectos_id', 'comprobante',
-                            'descripcion', 'fecha', 'valor', 'archivo', 'revisado'];
+                            'tipo_comprob', 'descripcion', 'fecha', 'valor', 'archivo', 'revisado'];
 
     public function rendicion_tipos() {
         return $this->belongsTo(RendicionTipo::class, 'rendicion_tipos_id', 'id');
