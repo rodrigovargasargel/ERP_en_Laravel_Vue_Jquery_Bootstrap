@@ -92,7 +92,8 @@ class RendicionController extends Controller
             })
             ->editColumn('vobo1', function ($t) use($usuarios, $user_logged) {
                 if (!$t->vobo1 && ($user_logged->nivel_rendicion == 2)) {  // TODO: se puede agregar al nivel 3 aca ???
-                    $dato = '<a class="darVobo1 btn-sm fa fa-check fa-lg" href="'.route('rendicion.dar_vobo1', [$t->id,1]).'" target="_blank" rend="'.$t->id.'" title="DAR PRIMER VISTO BUENO"></a>';
+                    $dato = '<a class="darVobo1 btn-sm fa fa-check fa-lg" href="'.route('rendicion.dar_vobo1', [$t->id,1]).'" target="_blank" rend="'.$t->id.'" title="DAR PRIMER VISTO BUENO"></a>
+                            | <a class="rechazoVobo1 btn-sm fa fa-close fa-lg bg-danger" href="'.route('rendicion.rechazo_vobo1', [$t->id,1]).'" target="_blank" rend="'.$t->id.'" title="RECHAZAR, DEVOLVER AL USUARIO"></a>';
                 } else {
                     $dato = $usuarios->where('id', $t->vobo1)->first();
                     $dato = @$dato->nombre;
@@ -127,8 +128,12 @@ class RendicionController extends Controller
                 return $dato;
             })
             ->addColumn('opciones', function ($t)  {
-                return '<a class="fa fa-edit" onclick="modalFormulario('.$t->id.')" title="MODIFICAR"></a>
-                       | <a class="fa fa-file" href="'.route('rendicion.rendicion_pdf', [$t->id]).'" target="_blank" title="VER PDF"></a>';
+                if (($t->estado == 1) && ($t->vobo1 == null)) {
+                    $dato = '<a class="fa fa-edit" onclick="modalFormulario('.$t->id.')" title="MODIFICAR"></a>';
+                } else {
+                    $dato = '<a class="fa fa-file" href="'.route('rendicion.rendicion_pdf', [$t->id]).'" target="_blank" title="VER PDF"></a>';
+                }
+                return $dato;
             })
             ->rawColumns(['estado', 'vobo1', 'vobo2', 'id', 'fecha_pago', 'opciones'])->make(true);
     }
@@ -553,6 +558,22 @@ class RendicionController extends Controller
         }
     }
 
+    public function rechazo_vobo1($id)
+    {
+        $data = Rendicion::find($id);
+        $user_logged = Auth::user();
+
+        if ( $this->tengoAcceso($data) ) {
+            $data->update(['vobo1' => null, 'fecha_vobo1'=> null, 'estado'=> 1 ]);
+            $email = $this->send_emails($user_logged, $id, $data, 'rechazo');
+            return response()->json([
+                'data'=>$data->only('id'),
+                'email'=>$email,
+            ], 200);
+        } else {
+            return response()->json(['error' => 'Usuario sin Permisos']);
+        }
+    }
 
     public function dar_vobo2($id)
     {
@@ -617,6 +638,10 @@ class RendicionController extends Controller
 
         if ($motivo == "vobo1") {
             $mail_to = User::where('nivel_rendicion', 2)->get();
+        } elseif ($motivo == "rechazo") {
+            $titulo = "Rendición ".$id." ha sido rechazada.";
+            $msge_email = 'Se ha rechazado la rendición Nro '.$id.' ... revise la información enviada y realice las correcciones'; // ENVIO CORREO POR RECHAZO
+            $mail_to = $user_crea;
         } elseif ($motivo == "vobo2") {
             $msge_email = $user_logged->nombre. ' ha enviado rendición Nro '.$id.' para aprobación de finanzas.'; // ENVIO CORREO PARA APROBACION 2
             $mail_to = User::where('nivel_rendicion', 3)->get();
@@ -631,7 +656,7 @@ class RendicionController extends Controller
         }
 
         $msge_return = "No se encontraron destinatarios de correo";
-        if ( $mail_to ) {
+        if ( $mail_to && $enviar_email ) {
             $usuarios = $mail_to->pluck('email')->unique()->toArray();
             $cc = $user_crea->email;
             Mail::to($usuarios)->cc($cc)->send(new EmailRendiciones($id, $motivo, $titulo, $rendicion, $msge_email));

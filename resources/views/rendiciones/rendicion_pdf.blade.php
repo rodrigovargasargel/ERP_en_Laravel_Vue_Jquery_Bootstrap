@@ -86,7 +86,7 @@
 		@php ($facturas = 0)
 		@php ($otros = 0)
 		@php ($cont = 0)
-		@if ($data->vobo2 !== null)
+		@if (($data->vobo1 !== null) || ($data->estado == 2))
 			<table class="sin-top" width="100%">
 				<tbody>
 					<thead>
@@ -193,7 +193,7 @@
 				</thead>
 			</table>
 		@else
-			<h2> R  E  N  D  C  I  Ó  N  &nbsp;  A Ú N   &nbsp;  N O  &nbsp;  H A  &nbsp;  S I D O  &nbsp;  A P R O B A D A  </h2>
+			<h2> R  E  N  D  C  I  Ó  N  &nbsp;  A Ú N   &nbsp;  N O  &nbsp;  H A  &nbsp;  S I D O  &nbsp;  E N V I A D A  </h2>
 		@endif
 		
 
