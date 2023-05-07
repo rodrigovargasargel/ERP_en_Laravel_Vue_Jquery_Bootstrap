@@ -100,6 +100,13 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/rendicion/enviar/{id}', 'RendicionController@enviar')->name('rendicion.enviar');
         Route::get('/rendicion/fecha_pago/{id}', 'RendicionController@fecha_pago')->name('rendicion.fecha_pago');
         
+        Route::get('/rendicion/tipo_rendiciones', 'RendicionController@tipo_rendiciones')->name('rendicion.tipo_rendiciones');
+        Route::post('/rendicion/store_tipo', 'RendicionController@store_tipo')->name('rendicion.store_tipo');
+        Route::post('/rendicion/update_tipo/{id}', 'RendicionController@update_tipo')->name('rendicion.update_tipo');
+        Route::get('/rendicion/tipo/{id}', 'RendicionController@show_tipo')->name('rendicion.show_tipo');
+        Route::get('/rendicion/rendicion_pdf/{id}', 'RendicionController@rendicion_pdf')->name('rendicion.rendicion_pdf');
+        
+
         // RUTAS OTs
          
         Route::get('/ots_tickets', 'TicketOtController@tickets')->name('ots.tickets');
