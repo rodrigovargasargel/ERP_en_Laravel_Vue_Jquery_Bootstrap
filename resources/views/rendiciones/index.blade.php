@@ -914,6 +914,38 @@
         }
     }
 
+    $(document).on('click', '.rechazoVobo1', function(e){
+        var link = this.href;
+        e.preventDefault();
+        let id = $(this).attr('rend');
+
+        swal({ 
+                title: `¿Confirma rechazo de Rendición ${id} ?`, 
+                text: " Usuario que envió rendición podrá volver a modificarla para reenviarla...", 
+                type: "warning", 
+                showCancelButton: true,
+                cancelButtonText: "Cancelar", 
+                cancelButtonColor: "#339933",
+                confirmButtonColor: "#5cb85c",
+                confirmButtonText: "¿Confirmar!", 
+                closeOnConfirm: true
+            },
+            function(isConfirm){
+                if(isConfirm){
+                    $.ajax({
+                        type: 'GET',
+                        dataType:'json',
+                        url: "{{url('rendicion/rechazo_vobo1')}}/"+id,
+                        success:function(datos){
+                            bootbox.alert('Rendición Rechazada' );
+                            tabla_datos.ajax.reload();
+                        }
+                    });
+                }
+            }
+        );
+    });
+
 
     $(document).on('click', '.darVobo1', function(e){
         var link = this.href;

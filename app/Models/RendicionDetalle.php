@@ -24,4 +24,8 @@ class RendicionDetalle extends Model
         return $this->hasMany(RendicionOt::class, 'rendicion_detalles_id', 'id');
     }
 
+    public function proyectos() {
+        return $this->belongsTo(Proyecto::class, 'proyectos_id', 'id');
+    }
+
 }

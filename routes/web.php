@@ -95,10 +95,18 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/rendicion/subir_foto', 'RendicionController@subir_fotos')->name('rendicion.subir_foto');
         Route::post('/rendicion/subir_img_rendicion', 'RendicionController@subir_img_rendicion')->name('rendicion.subir_img_rendicion');
         Route::get('/rendicion/vobo1/{id}', 'RendicionController@dar_vobo1')->name('rendicion.dar_vobo1');
+        Route::get('/rendicion/rechazo_vobo1/{id}', 'RendicionController@rechazo_vobo1')->name('rendicion.rechazo_vobo1');
         Route::get('/rendicion/vobo2/{id}', 'RendicionController@dar_vobo2')->name('rendicion.dar_vobo2');
         Route::get('/rendicion/enviar/{id}', 'RendicionController@enviar')->name('rendicion.enviar');
         Route::get('/rendicion/fecha_pago/{id}', 'RendicionController@fecha_pago')->name('rendicion.fecha_pago');
         
+        Route::get('/rendicion/tipo_rendiciones', 'RendicionController@tipo_rendiciones')->name('rendicion.tipo_rendiciones');
+        Route::post('/rendicion/store_tipo', 'RendicionController@store_tipo')->name('rendicion.store_tipo');
+        Route::post('/rendicion/update_tipo/{id}', 'RendicionController@update_tipo')->name('rendicion.update_tipo');
+        Route::get('/rendicion/tipo/{id}', 'RendicionController@show_tipo')->name('rendicion.show_tipo');
+        Route::get('/rendicion/rendicion_pdf/{id}', 'RendicionController@rendicion_pdf')->name('rendicion.rendicion_pdf');
+        
+
         // RUTAS OTs
          
         Route::get('/ots_tickets', 'TicketOtController@tickets')->name('ots.tickets');

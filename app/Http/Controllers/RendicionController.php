@@ -17,6 +17,7 @@ use App\Mail\EmailRendiciones;
 use Illuminate\Support\Facades\Mail;
 
 use DataTables;
+use Barryvdh\DomPDF\Facade as PDF;
 
 class RendicionController extends Controller
 {
@@ -29,7 +30,7 @@ class RendicionController extends Controller
     { 
         $user_logged = Auth::user()->id;
 
-        $tipos = RendicionTipo::select('id','tipo')->get();
+        $tipos = RendicionTipo::select('id','tipo')->where('activo', 1)->get();
         $proyectos = Proyecto::select('id','nombre')->get();
 
         $usuarios = User::select('id', 'nombre')->where('id', $user_logged)->get();
@@ -91,7 +92,8 @@ class RendicionController extends Controller
             })
             ->editColumn('vobo1', function ($t) use($usuarios, $user_logged) {
                 if (!$t->vobo1 && ($user_logged->nivel_rendicion == 2)) {  // TODO: se puede agregar al nivel 3 aca ???
-                    $dato = '<a class="darVobo1 btn-sm fa fa-check fa-lg" href="'.route('rendicion.dar_vobo1', [$t->id,1]).'" target="_blank" rend="'.$t->id.'" title="DAR PRIMER VISTO BUENO"></a>';
+                    $dato = '<a class="darVobo1 btn-sm fa fa-check fa-lg" href="'.route('rendicion.dar_vobo1', [$t->id,1]).'" target="_blank" rend="'.$t->id.'" title="DAR PRIMER VISTO BUENO"></a>
+                            | <a class="rechazoVobo1 btn-sm fa fa-close fa-lg bg-danger" href="'.route('rendicion.rechazo_vobo1', [$t->id,1]).'" target="_blank" rend="'.$t->id.'" title="RECHAZAR, DEVOLVER AL USUARIO"></a>';
                 } else {
                     $dato = $usuarios->where('id', $t->vobo1)->first();
                     $dato = @$dato->nombre;
@@ -126,7 +128,12 @@ class RendicionController extends Controller
                 return $dato;
             })
             ->addColumn('opciones', function ($t)  {
-                return '<a class="btn-md fa fa-edit" onclick="modalFormulario('.$t->id.')" title="MODIFICAR"></a>';
+                if (($t->estado == 1) && ($t->vobo1 == null)) {
+                    $dato = '<a class="fa fa-edit" onclick="modalFormulario('.$t->id.')" title="MODIFICAR"></a>';
+                } else {
+                    $dato = '<a class="fa fa-file" href="'.route('rendicion.rendicion_pdf', [$t->id]).'" target="_blank" title="VER PDF"></a>';
+                }
+                return $dato;
             })
             ->rawColumns(['estado', 'vobo1', 'vobo2', 'id', 'fecha_pago', 'opciones'])->make(true);
     }
@@ -136,7 +143,7 @@ class RendicionController extends Controller
     {
         $user_logged = Auth::user();
         $data = RendicionDetalle::where('rendiciones_id', $id)->get();
-        $tipos = RendicionTipo::select('id','tipo')->get();
+        $tipos = RendicionTipo::select('id','tipo')->where('activo', 1)->get();
         $ots = RendicionOt::select('rendicion_detalles_id','ticket_ot_id')->where('rendiciones_id', $id)->get();
 
         return DataTables::of($data)
@@ -269,6 +276,18 @@ class RendicionController extends Controller
         } else {
             return response()->json(['error' => 'Usuario sin Permisos']);
         }
+    }
+
+
+    public function rendicion_pdf($id)
+    {
+        $data = Rendicion::where('id', $id)->first();
+        $detalle = RendicionDetalle::where('rendiciones_id', $id)->get();
+        $ots = RendicionOt::select('rendicion_detalles_id','ticket_ot_id')->where('rendiciones_id', $id)->get();
+
+        $pdf = PDF::setPaper('letter', 'landscape')->loadView('rendiciones.rendicion_pdf', compact('data', 'detalle', 'ots' ));
+
+        return $pdf->stream();
     }
 
 
@@ -539,6 +558,22 @@ class RendicionController extends Controller
         }
     }
 
+    public function rechazo_vobo1($id)
+    {
+        $data = Rendicion::find($id);
+        $user_logged = Auth::user();
+
+        if ( $this->tengoAcceso($data) ) {
+            $data->update(['vobo1' => null, 'fecha_vobo1'=> null, 'estado'=> 1 ]);
+            $email = $this->send_emails($user_logged, $id, $data, 'rechazo');
+            return response()->json([
+                'data'=>$data->only('id'),
+                'email'=>$email,
+            ], 200);
+        } else {
+            return response()->json(['error' => 'Usuario sin Permisos']);
+        }
+    }
 
     public function dar_vobo2($id)
     {
@@ -603,6 +638,10 @@ class RendicionController extends Controller
 
         if ($motivo == "vobo1") {
             $mail_to = User::where('nivel_rendicion', 2)->get();
+        } elseif ($motivo == "rechazo") {
+            $titulo = "Rendición ".$id." ha sido rechazada.";
+            $msge_email = 'Se ha rechazado la rendición Nro '.$id.' ... revise la información enviada y realice las correcciones'; // ENVIO CORREO POR RECHAZO
+            $mail_to = $user_crea;
         } elseif ($motivo == "vobo2") {
             $msge_email = $user_logged->nombre. ' ha enviado rendición Nro '.$id.' para aprobación de finanzas.'; // ENVIO CORREO PARA APROBACION 2
             $mail_to = User::where('nivel_rendicion', 3)->get();
@@ -617,8 +656,8 @@ class RendicionController extends Controller
         }
 
         $msge_return = "No se encontraron destinatarios de correo";
-        if ( $mail_to ) {
-            $usuarios = $mail_to->pluck('email')->toArray();
+        if ( $mail_to && $enviar_email ) {
+            $usuarios = $mail_to->pluck('email')->unique()->toArray();
             $cc = $user_crea->email;
             Mail::to($usuarios)->cc($cc)->send(new EmailRendiciones($id, $motivo, $titulo, $rendicion, $msge_email));
             if (Mail::failures()) {
@@ -630,5 +669,69 @@ class RendicionController extends Controller
 
         return $msge_return;
     }
+
+
+    public function tipo_rendiciones(){
+        $user_logged = Auth::user()->nivel_rendicion;
+        if ($user_logged != 3) {  // solo usuarios con el nivel 3 pueden modificar esto
+            return response()->json(['error' => 'Nothing to do Here !!! ']);
+        }
+        $data = RendicionTipo::get();
+
+        return view('rendiciones.tipos',['data'=>$data]);
+    }
+        
+
+    public function store_tipo(Request $request)
+    {
+        // Validar los datos enviados en la solicitud
+        $request->validate([
+            'tipo' => 'required',
+            'descripcion' => 'required',
+            'activo' => 'required|in:0,1',
+        ]);
+
+        // Crear un nuevo registro de RendicionTipo con los datos recibidos
+        $rendicionTipo = new RendicionTipo();
+        $rendicionTipo->tipo = $request->tipo;
+        $rendicionTipo->descripcion = $request->descripcion;
+        $rendicionTipo->activo = $request->activo;
+        $rendicionTipo->save();
+
+        return response()->json(['data' => 'Tipo de Rendicion creada']);
+    }
+
+    public function update_tipo(Request $request, $id)
+    {
+        // Validar los datos enviados en la solicitud
+        $request->validate([
+            'tipo' => 'required',
+            'descripcion' => 'required',
+            'activo' => 'required|in:0,1',
+        ]);
+
+        // Buscar el registro existente de RendicionTipo por su ID
+        $rendicionTipo = RendicionTipo::findOrFail($id);
+
+        // Actualizar los campos del registro con los datos recibidos
+        $rendicionTipo->tipo = $request->tipo;
+        $rendicionTipo->descripcion = $request->descripcion;
+        $rendicionTipo->activo = $request->activo;
+        $rendicionTipo->save();
+
+        return response()->json(['data' => 'Tipo de Rendicion modificada']);
+    }
+
+
+    public function show_tipo($id)
+    {
+        $data = RendicionTipo::find($id);
+
+        return response()->json([
+            'data'=>$data->toArray()
+        ], 200);
+        
+    }
+
 
 }

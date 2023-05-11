@@ -239,6 +239,11 @@
                            <li>
                                <a href="{{ url('/mantenedores/costos') }}"><i class="fa fa-dollar"> Costos</i> <span class="nav-label"></span> </a>
                            </li>
+                           @if(@Auth::user()->nivel_rendicion ==3) 
+                           <li>
+                                <a href="{{ url('/mantenedores/tipo_rendiciones') }}"><i class="fa fa-file"> Tipos en Rendiciones</i> <span class="nav-label"> </span> </a>
+                            </li>
+                           @endif
                            <li>
                                <a href="{{ url('/mantenedores/sites') }}"><i class="fa fa-map-marker"> Estaciones</i> <span class="nav-label"> </span> </a>
                            </li>
