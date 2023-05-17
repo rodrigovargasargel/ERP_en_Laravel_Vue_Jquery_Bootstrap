@@ -270,15 +270,17 @@ class ServicioController extends Controller
         //'Rut', 'Grupo', 'TipoFactura', 'Valor', 'Descuento', 'IdServicio', 'Codigo', 'Descripcion', 'EstatusInstalacion', 'FechaInstalacion', 'InstaladoPor', 'Comentario', 'UsuarioPppoe', 'Conexion', 'IdUsuarioSession', 'Direccion', 'Latitud', 'Longitud', 'Referencia', 'Contacto', 'Fono', 'FechaComprometidaInstalacion', 'PosibleEstacion', 'Equipamiento', 'SenalTeorica','IdUsuarioAsignado','SenalFinal', 'EstacionFinal', 'EstatusFacturacion', 'CostoInstalacion', 'FacturarSinInstalacion', 'CostoInstalacionDescuento', 'UsuarioPppoeTeorico', 'FechaFacturacion', 'FechaInicioDesactivacion', 'FechaFinalDesactivacion', 'FechaUltimoCobro', 'NombreServicioExtra', 'EstatusServicio', 'tipo_moneda', 'create_at', 'update_at', 'CostoInstalacionBackup', 'descuentoTemporal'
         //dd($request->all());
         $dv = Cliente::where('Rut', $request->Rut)->first();
-        $ultimo = Servicio::where('Rut', $request->Rut)->orderByDesc('Id')->first();
+       // $request->Rut)->orderByDesc('Id')->first();
+         $ultimo = Servicio::query()->orderByDesc('Id')->first();
         $Correlativo = "01";
         $fechita = date('Y-m-d');
         if (isset($ultimo->Id)) {
-            $Correlativo = intval(substr($ultimo->Codigo, -2));
+            /*$Correlativo = intval(substr($ultimo->Codigo, -2));
             $Correlativo++;
             if ($Correlativo < 9){
                 $Correlativo = "0".$Correlativo; 
-            }
+            }*/
+            $Correlativo = $ultimo->Id + 1;
         }
 
         $codigo = TipoFactura::where('id', $request->TipoFactura)->first();

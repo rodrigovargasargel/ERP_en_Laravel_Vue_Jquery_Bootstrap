@@ -43,7 +43,7 @@
                 <div class="ibox float-e-margins">
 
                     <div class="ibox-title">
-                        <h5>Crear Ticket <small> </small></h5>
+                        <h5>Crear Ticket <small>{{@Auth::user()->nivel}} </small></h5>
 
                     </div>
 
@@ -116,8 +116,13 @@
                                         <label for="">Area</label>
                                         <select name="area_id" id="area_id" value="{{old('area_id')}}" class="form-control">
                                             <option value="">Seleccione Area</option>
+                                            <!-- condicion if para que nivel 1 no pueda seleccionar logistica id=3) -->
                                             @foreach ($areas as $a)
+                                                @if((@Auth::user()->nivel != 1) || ($a->id!=3))
+                                                
+                                                
                                                 <option value="{{$a->id}}" {{old('area_id')==$a->id?'selected':''}}>{{$a->nombre}}</option>
+                                               @endif
                                             @endforeach
                                         </select>
 

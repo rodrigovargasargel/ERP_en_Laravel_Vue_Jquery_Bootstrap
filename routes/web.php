@@ -138,6 +138,7 @@ Route::group(['middleware' => ['auth']], function () {
 
 
         /**============================ RUTAS FERMIN ============================== */
+        
         Route::resource('contacto_factibilidad', 'Contacto_FactibilidadController');
         Route::resource('estados','EstadoController');
         Route::resource('planes','PlanController');
