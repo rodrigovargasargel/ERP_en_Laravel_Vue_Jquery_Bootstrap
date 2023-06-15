@@ -11,7 +11,7 @@ use App\existencias_traslados;
 use App\mantenedor_bodega;
 use App\personaempresa;
 use App\producto;
-use App\Models\servicio;
+use App\Models\Servicio;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Collection as RV_coleccion;
