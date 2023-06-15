@@ -43,7 +43,7 @@
                 <div class="ibox float-e-margins">
 
                     <div class="ibox-title">
-                        <h5>Crear Ticket <small>{{@Auth::user()->nivel}} </small></h5>
+                        <h5>Crear Ticket <small> </small></h5>
 
                     </div>
 
@@ -63,6 +63,39 @@
                     <div class="ibox-content">
                         <form name="frmTicket" method="post" action="{{ route('tickets.store') }}">
                             {{csrf_field()}}
+                            <div class="row">
+                                <div class="col-lg-4" style="background-color: #D2F5B3">
+                                    <div class="form-group">
+                                        <label for="">Cliente</label>
+                                        <select value="{{old('cliente_id')}}"  style="border-color: green;" class="selectpicker col-sm-10 form-control" name="cliente_id" id="select_cliente"   data-live-search="true">
+                                            <option value="">Seleccione Cliente</option>
+                                            @foreach($clientes as $c)
+                                                <option value="{{$c->id}}" rut="{{$c->rut}}" {{old('cliente_id')==$c->id?'selected':''}}>{{$c->nombre}} {{$c->rut}}-{{$c->dv}}</option>
+                                            @endforeach
+
+                                        </select>
+                                    </div>
+                               </div> 
+                            </div>   
+
+                            <div class="row">   
+                                  
+                                <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <label for="">Servicio</label>
+                                           <select name="servicios_id" style="border-color: green;" class="col-sm-10 form-control " value="{{old('servicios_id')}}"  id="select_servicios"  data-live-search="true">
+                                            
+                                            </select>
+                                            <div class="btn_modal_cliente" id="btn_modal_cliente" style="display: none;">
+                                                <a href="#" class="btn btn-info"   data-toggle="modal" data-target="#myModal"> Ver Cliente</a>
+                                            </div>
+                                            <div class="detalle_cliente" id="detalle_cliente"></div>
+                                        </div>
+                                </div>
+                                    
+                                
+                            </div>
+                            <hr>
                             <div class="row">
                                 <div class="col-lg-4">
                                     <div class="form-group">
@@ -185,31 +218,10 @@
                                 </div>
                             </div>
                             
-                            <div class="row">
-                                <div class="col-lg-4">
-                                    <div class="form-group">
-                                        <label for="">Cliente</label>
-                                        <select value="{{old('cliente_id')}}"  style="border-color: green;" class="selectpicker col-sm-10 form-control" name="cliente_id" id="select_cliente"   data-live-search="true">
-                                            <option value="">Seleccione Cliente</option>
-                                            @foreach($clientes as $c)
-                                                <option value="{{$c->id}}" rut="{{$c->rut}}" {{old('cliente_id')==$c->id?'selected':''}}>{{$c->nombre}}</option>
-                                            @endforeach
-
-                                        </select>
-                                    </div>
-                                    
-                                </div>
-                            </div>
+                           
 
                             <div class="row">
-                                <div class="col-lg-4">
-                                    <div class="form-group">
-                                        <label for="">Servicio</label>
-                                       <select name="servicios_id" value="{{old('servicios_id')}}"  id="select_servicios"  data-live-search="true">
-                                        
-                                        </select>
-                                    </div>
-                                </div>
+                               
                                 <div class="col-lg-4 hidden" id="fecha">
                                     <div class="form-group">
                                         <label for="">Fecha Visita</label>
@@ -278,6 +290,20 @@
         
 
     </div>
+                <!--  $#$########## MODALES #################   -->
+
+                <div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+                           <div class="modal-dialog">
+                               <div class="modal-content animated bounceInRight">
+
+                                   <div class="modal-header">
+                                      <h2>  Información de cliente </h2>
+                                   </div>
+                                   <div class="modal-body" id="modal-body">
+                                   </div>
+                                </div>
+                            </div>
+                </div>       
         @endsection
 <!-- tus funciones javascript locales -->
         @section('mijava')
@@ -450,14 +476,55 @@
                             //dataType: 'json',
                             success: function (data) {
                                 console.log('servicios: '+data.servicios.length);
+                                console.log(data);
+                                $("#detalle_cliente").html(data.servicios[0]);
                                 $("#select_servicios").empty();
+                                //$("#select_servicios").addClass("selectpicker"); 
+                                $("#select_servicios").addClass("col-sm-10");
+                                $("#select_servicios").addClass("form-control ");
+                                var htm_cliente= "Cliente: " +data.servicios[0].Contacto+" </br>Codigo: "+ data.servicios[0].Codigo +  "</br>" ;
+                                htm_cliente= htm_cliente +"Conexion : "+data.servicios[0].Conexion+"  -   "+data.servicios[0].Direccion+"</br>";
+                                 htm_cliente= htm_cliente +"Tipo de Servicio : "+data.servicios[0].mantenedor_servicios.servicio+"</br>";
+                                 htm_cliente= htm_cliente +"Creado : "+data.servicios[0].create_at+"</br>";
+                                 htm_cliente= htm_cliente +"Latitud : "+data.servicios[0].Latitud+"  -   Longitud: "+data.servicios[0].Longitud+"</br>"
+                                htm_cliente= htm_cliente +"PosibleEstacion : "+data.servicios[0].PosibleEstacion+"</br>";
+                                 htm_cliente= htm_cliente +"UrlGraficos : "+data.servicios[0].UrlGraficos+"</br>";
+                                 htm_cliente= htm_cliente +"UsuarioPppoe : "+data.servicios[0].UsuarioPppoe+"</br>";
+
+                                  htm_cliente= htm_cliente +"<hr></br>";
+                                  htm_cliente= htm_cliente +"Velocidad : "+data.servicios[0].arriendo_equipos.Velocidad+"</br>";
+                                  htm_cliente= htm_cliente +"Plan : "+data.servicios[0].arriendo_equipos.Plan+"</br>";
+                                  htm_cliente= htm_cliente +"Estado : "+data.servicios[0].estado_servicios.nombre+"</br>";
+                                    
+                                   htm_cliente= htm_cliente +"<hr></br>";
+                                  htm_cliente= htm_cliente +"Nro Ultima Factura : "+data.servicios[0].ultima_factura.NumeroDocumento+"</br>";
+                                  htm_cliente= htm_cliente +"Fecha Facturacion : "+data.servicios[0].ultima_factura.FechaFacturacion+"</br>"; 
+                                  htm_cliente= htm_cliente +"Fecha Vencimiento : "+data.servicios[0].ultima_factura.FechaVencimiento+"</br>";  
+                                   htm_cliente= htm_cliente +"Url Factura : "+data.servicios[0].ultima_factura.UrlPdfBsale+"</br>";
+                                   if (data.servicios[0].ultima_factura.pagos.length !== 0){
+                                     htm_cliente= htm_cliente +"Fecha Pago : "+data.servicios[0].ultima_factura.pagos[0].FechaPago+"</br>"; 
+                                      htm_cliente= htm_cliente +"Monto Pagado : "+data.servicios[0].ultima_factura.pagos[0].Monto+"</br>";
+
+                                   }
+                                     
+                                    else
+                                        htm_cliente= htm_cliente +" <label class='text-danger'> Pagos : NO PAGADO</label></br>";  
+                                       
+                                        
+                                  
+                               
+
                                 for(var i=0; i<data.servicios.length; i++){
                                 // console.log('servicios2: '+data.servicios);
-                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].Codigo  +" - "+data.servicios[i].Descripcion+"  - "+data.servicios[i].Conexion+"  -   "+data.servicios[i].Direccion+"</option>")
+                                    $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].Codigo  +" - "+data.servicios[i].Descripcion+"  - "+data.servicios[i].Conexion+"  -   "+data.servicios[i].Direccion+ " " +data.servicios[i].estado_servicios.nombre+"</option>")
                                 }
-                                
 
-                            },
+                                $("#modal-body").html(htm_cliente);
+                                $("#btn_modal_cliente").css('display','block');
+
+                                 
+
+               },
                             error: function (data) {
 
                                 swal("ERROR", "NO ha seleccionado ningun cliente", "error");

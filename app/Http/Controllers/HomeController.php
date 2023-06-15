@@ -12,6 +12,20 @@ use Illuminate\Http\Request;
 use App\Models\ViewTicketsOts;
 use Auth;
 use DB;
+
+use App\Models\ticket_archivo;
+use App\Models\TicketOt;
+use App\view_tickets;
+use App\mantenedor_site;
+use App\Models\TicketOrigen;
+use App\Models\TicketTipo;
+use App\Models\TicketArea;
+use App\Models\TicketEstado;
+use App\Models\TicketComentario;
+use App\Models\TicketNivel;
+use App\Models\TicketPrioridad;
+use App\Models\TicketHorario;
+use App\User;
 session_start();
 
 class HomeController extends Controller
@@ -35,6 +49,33 @@ class HomeController extends Controller
     {
        // if (Auth::user()->nivel !=1)
        // {
+           
+           if ((Auth::user()->nivel ==1) &&(Auth::user()->tipo_usuario !=3)){
+
+                $ticket_origen = TicketOrigen::all();
+                $ticket_tipo = TicketTipo::all();
+                $ticket_area = TicketArea::all();
+                $ticket_prioridad = TicketPrioridad::all();
+                $clientes = Cliente::all();
+                $estaciones = mantenedor_site::query()->orderBy('nombre')->get();
+                $tecnicos = User::where('tipo_usuario',3)->orderBy('nombre')->get();
+                $tickets_estados = TicketEstado::all();
+                $ticket_niveles = TicketNivel::all();
+                $ticket_horarios = TicketHorario::all();
+
+                    return view('tickets.crear',[
+                        'origenes'=> $ticket_origen,
+                        'tipos'=>$ticket_tipo,
+                        'areas'=>$ticket_area,
+                        'prioridades'=>$ticket_prioridad,
+                        'clientes'=>$clientes,
+                        'estaciones'=>$estaciones,
+                        'tecnicos'=>$tecnicos,
+                        'estados'=>$tickets_estados,
+                        'niveles'=>$ticket_niveles,
+                        'ticket_horarios' => $ticket_horarios
+                    ]);
+           }
 
 
                 $_SESSION['idUsuario']=Auth::user()->id;

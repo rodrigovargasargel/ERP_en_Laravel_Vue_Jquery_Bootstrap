@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use Factura;
+//use Factura;
 use Illuminate\Database\Eloquent\Model;
 
 class Servicio extends Model
@@ -102,9 +102,12 @@ class Servicio extends Model
     }
     public function ultima_factura(){
         //return $this->hasOne(\Factura::class, 'Rut','Rut')->latest();
-        return $this->hasOne(Factura::class, 'Rut','Rut')->where('EstatusFacturacion','!=',0)->latest();
+        return $this->hasOne(Factura::class, 'Rut','Rut')->where('EstatusFacturacion','!=',0)->with('pagos')->latest();
        // return $this->hasOne(\App\factura::getConnection,'Rut','Rut')->orderBy('create_at', 'desc')->first();
       //  return factura::query()->where('Rut','=',$this->Rut)->orderBy('create_at', 'desc')->first();
+    }
+     public function mantenedor_servicios(){
+        return  $this->belongsTo(mantenedor_servicio::class,'IdServicio','IdServicio');
     }
 
 

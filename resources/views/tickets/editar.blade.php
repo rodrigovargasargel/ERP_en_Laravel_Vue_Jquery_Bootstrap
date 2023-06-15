@@ -120,7 +120,9 @@
                                         <select name="area_id" id="area_id" value="{{old('area_id',$ticket->area_id)}}" class="form-control">
                                             <option value="">Seleccione Area</option>
                                             @foreach ($areas as $a)
+                                             @if((@Auth::user()->nivel != 1) || ($a->id!=3))
                                                 <option value="{{$a->id}}" {{old('area_id',$ticket->area_id)==$a->id?'selected':''}}>{{$a->nombre}}</option>
+                                               @endif 
                                             @endforeach
                                         </select>
 

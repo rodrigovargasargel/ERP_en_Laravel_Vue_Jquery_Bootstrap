@@ -11,7 +11,7 @@ use App\existencias_traslados;
 use App\mantenedor_bodega;
 use App\personaempresa;
 use App\producto;
-use App\servicio;
+use App\Models\servicio;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Collection as RV_coleccion;
@@ -459,8 +459,8 @@ class existencias_trasladoController extends Controller
 
     }
     public function cargar_servicios($id_cliente){
-        $servicios=servicio::query()->with('mantenedor_servicios')->where('Rut',$id_cliente)->get();
-       // dd($servicios);
+        $servicios=servicio::query()->with('estado_servicios')->with('mantenedor_servicios')->with('ultima_factura')->where('Rut',$id_cliente)->orderBy('Conexion','asc')->get();
+        //dd($servicios);
         return response()
             ->json(["servicios"=>$servicios]);
     }
