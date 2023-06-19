@@ -487,29 +487,34 @@
                                  htm_cliente= htm_cliente +"Tipo de Servicio : "+data.servicios[0].mantenedor_servicios.servicio+"</br>";
                                  htm_cliente= htm_cliente +"Creado : "+data.servicios[0].create_at+"</br>";
                                  htm_cliente= htm_cliente +"Latitud : "+data.servicios[0].Latitud+"  -   Longitud: "+data.servicios[0].Longitud+"</br>"
-                                htm_cliente= htm_cliente +"PosibleEstacion : "+data.servicios[0].PosibleEstacion+"</br>";
+                                 htm_cliente= htm_cliente +"PosibleEstacion : "+data.servicios[0].PosibleEstacion+"</br>";
                                  htm_cliente= htm_cliente +"UrlGraficos : "+data.servicios[0].UrlGraficos+"</br>";
                                  htm_cliente= htm_cliente +"UsuarioPppoe : "+data.servicios[0].UsuarioPppoe+"</br>";
 
-                                  htm_cliente= htm_cliente +"<hr></br>";
-                                  htm_cliente= htm_cliente +"Velocidad : "+data.servicios[0].arriendo_equipos.Velocidad+"</br>";
-                                  htm_cliente= htm_cliente +"Plan : "+data.servicios[0].arriendo_equipos.Plan+"</br>";
-                                  htm_cliente= htm_cliente +"Estado : "+data.servicios[0].estado_servicios.nombre+"</br>";
+                                 htm_cliente= htm_cliente +"<hr></br>";
+                                 htm_cliente= htm_cliente +"Velocidad : "+data.servicios[0].arriendo_equipos.Velocidad+"</br>";
+                                 htm_cliente= htm_cliente +"Plan : "+data.servicios[0].arriendo_equipos.Plan+"</br>";
+                                 htm_cliente= htm_cliente +"Estado : "+data.servicios[0].estado_servicios.nombre+"</br>";
                                     
-                                   htm_cliente= htm_cliente +"<hr></br>";
-                                  htm_cliente= htm_cliente +"Nro Ultima Factura : "+data.servicios[0].ultima_factura.NumeroDocumento+"</br>";
-                                  htm_cliente= htm_cliente +"Fecha Facturacion : "+data.servicios[0].ultima_factura.FechaFacturacion+"</br>"; 
-                                  htm_cliente= htm_cliente +"Fecha Vencimiento : "+data.servicios[0].ultima_factura.FechaVencimiento+"</br>";  
-                                   htm_cliente= htm_cliente +"Url Factura : "+data.servicios[0].ultima_factura.UrlPdfBsale+"</br>";
-                                   if (data.servicios[0].ultima_factura.pagos.length !== 0){
-                                     htm_cliente= htm_cliente +"Fecha Pago : "+data.servicios[0].ultima_factura.pagos[0].FechaPago+"</br>"; 
-                                      htm_cliente= htm_cliente +"Monto Pagado : "+data.servicios[0].ultima_factura.pagos[0].Monto+"</br>";
+                                 htm_cliente= htm_cliente +"<hr></br>";
 
-                                   }
-                                     
-                                    else
-                                        htm_cliente= htm_cliente +" <label class='text-danger'> Pagos : NO PAGADO</label></br>";  
-                                       
+                                    if (data.servicios[0].ultima_factura !== null)
+                                    {
+                                     htm_cliente= htm_cliente +"Nro Ultima Factura : "+data.servicios[0].ultima_factura.NumeroDocumento+"</br>";
+                                     htm_cliente= htm_cliente +"Fecha Facturacion : "+data.servicios[0].ultima_factura.FechaFacturacion+"</br>"; 
+                                     htm_cliente= htm_cliente +"Fecha Vencimiento : "+data.servicios[0].ultima_factura.FechaVencimiento+"</br>";  
+                                     htm_cliente= htm_cliente +"Url Factura : "+data.servicios[0].ultima_factura.UrlPdfBsale+"</br>";
+                                       if (data.servicios[0].ultima_factura.pagos.length !== 0){
+                                         htm_cliente= htm_cliente +"Fecha Pago : "+data.servicios[0].ultima_factura.pagos[0].FechaPago+"</br>"; 
+                                          htm_cliente= htm_cliente +"Monto Pagado : "+data.servicios[0].ultima_factura.pagos[0].Monto+"</br>";
+
+                                       }
+                                         
+                                        else{
+                                            htm_cliente= htm_cliente +" <label class='text-danger'> Pagos : NO PAGADO</label></br>";
+                                        }
+                                     }         
+                                           
                                         
                                   
                                
