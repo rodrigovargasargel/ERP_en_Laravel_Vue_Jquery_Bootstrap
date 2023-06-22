@@ -61,7 +61,7 @@
                     </div>
 
                     <div class="ibox-content">
-                        <form name="frmTicket" method="post" action="{{ route('tickets.store') }}">
+                        <form name="frmTicket" method="post" action="{{ route('tickets.store') }}" enctype="multipart/form-data"  >
                             {{csrf_field()}}
                             <div class="row">
                                 <div class="col-lg-4" style="background-color: #D2F5B3">
@@ -246,26 +246,12 @@
                                 </div>
                             </div>
 
-                            {{-- <div class="row">
-                                
-                                
-                                <div class="col-lg-4">
-                                    <div class="form-group">
-                                        <label for="">Estado Ticket</label>
-                                        <select name="estado_id" id="select_estado" class="form-control" value="{{old('estado_id')}}">
-                                            <option value="">Seleccione Estado</option>
-                                            @foreach ($estados as $e)
-                                                <option value="{{$e->id}}" {{ old('estado_id') == $e->id ? 'selected' : '' }}>{{$e->nombre}}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                            </div> --}}
+                        
 
 
                             <div class="row">
                                 
-                                <div class="col-lg-12">
+                                <div class="col-lg-6">
                                     <div class="form-group">
                                         <label for="">Descripción <small>(Máx. 1500 caracteres)</small></label>
                                         <textarea maxlength="1500" name="descripcion" value="{{old('descripcion')}}" id="" cols="30" rows="5" class="form-control">{{old('descripcion')}}</textarea>
@@ -275,9 +261,63 @@
 
                             <div class="row">
                                 <div class="col-lg-12">
-                                    <div class="form-group">
+                                    <div class="    col-lg-6">
+                                        <div class="form-group col-lg-3">
+                                            <a data-toggle="modal" data-target="#myModal2"   class="btn btn-primary open-Modal2"> <i class="fa fa-upload" title="Adjuntar Imagen o Ficha"></i> Subir Adjunto</a>
+                                        </div>
+                                        <div class="form-group col-lg-3">
                                         <button  class="ladda-button btn btn-primary"  data-style="expand-left"  type="submit" onclick=""><i class="fa fa-save"></i> Crear</button>
+                                        </div>
                                     </div>
+                                </div>
+                            </div>
+                              <!-- ###################### subir archivos ########################## -->
+               
+                             <div class="modal inmodal" id="myModal2" tabindex="-1" role="dialog" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <form name="form_archivos" id="form_archivos" enctype="multipart/form-data" class="form-horizontal" method="post">
+                                        {{csrf_field()}}
+                                        <div class="modal-content animated bounceInRight">
+                                            <div class="modal-header">
+                                                <h4 class="modal-title">Subir Imagen o Archivos  del Ticket  <i class="fa fa-upload"></i></h4>
+                                                <div>
+                                                    @if (count($errors)>0)
+                                                        <div class="alert alert-danger">
+                                                            <ul>
+                                                                @foreach($errors->all() as $error)
+                                                                    <li>{{$error}}
+                                                                    </li>
+                                                                @endforeach
+                                                            </ul>
+                                                        </div>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                            <div class="modal-body">
+
+                                                <input type="hidden" name="id_report" id="id_report" value="">
+                                                <div class="ibox-content">
+                                                    <div class="row">
+
+                                                        <div class="col-lg-12">
+                                                            <div class="fileinput fileinput-new " data-provides="fileinput">
+                                                                                                                     <span class="btn btn-default btn-file "><text class="text-success" >Puede Seleccionar varios a la vez</text>
+                                                                                                                     <input type="file" class="form-control" id="archivo[]" name="archivo[]" multiple/>
+                                                                                                                     </span>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+
+
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-white" data-dismiss="modal">Agregar</button>
+                                                
+                                            </div>
+                                        </div>
+                                    </form>
                                 </div>
                             </div>
                         </form>
@@ -303,7 +343,10 @@
                                    </div>
                                 </div>
                             </div>
-                </div>       
+                </div> 
+
+              
+      
         @endsection
 <!-- tus funciones javascript locales -->
         @section('mijava')

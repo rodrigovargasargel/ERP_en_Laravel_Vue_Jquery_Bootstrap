@@ -137,7 +137,11 @@ class TicketController extends Controller
     public function store(Request $request)
     {
         //$request->flash();
-        $inputs = $request->all();
+        //$inputs = \Illuminate\Http\Request::capture();
+        //$inputs->replace($request->except(['archivo']));
+        $inputs = $request->except(['archivo']);
+        $inputs2 = $request->all();
+       // dd($inputs);
         $inputs['estado_id'] = 1; //por defecto estado creado
         $inputs['usuarios_id'] = Auth::user()->id;
         
@@ -194,7 +198,7 @@ class TicketController extends Controller
             $destino_email = 'tkt-area-tec1';
             if ($ticket->area_id == 2) $destino_email = 'tkt-area-tec2';
             if ($ticket->area_id == 3) $destino_email = 'tkt-area-logist';
-            if ($ticket->area_id == 4) $destino_email = 'tkt-area-comerc';
+            if ($ticket->area_id == 7) $destino_email = 'tkt-area-comerc';
             if ($ticket->area_id == 8) $destino_email = 'tkt-area-admin';
 
             $emilios = MotivoCorreo::with('correo_usuarios.usuarios')->where('nombre', $destino_email)->first();
@@ -215,6 +219,24 @@ class TicketController extends Controller
                 }
             }
 
+            // ######### subida de archivos ################
+              // dd($request->archivo);
+              //if (($inputs2["archivo"]->count() != null) || ($inputs2["archivo"]->count() != "")) 
+            
+                  if (($request->archivo != null) || ($request->archivo != ""))      
+              {
+                  foreach ($request->archivo  as $photo) {
+                    //dd($photo   );
+                    $filename = $photo->store('public/archivos');
+                    $path = str_replace('public/', '/', $filename);
+                    $sql2 = New ticket_archivo();
+                    $sql2->ticket_id = $ticket->id;
+                    $sql2->path = $path;
+                    $sql2->save();
+
+                }
+            }
+                
 
             return redirect()->route('tickets.index')->withInput(array('msg' => $msge_email));
         } catch (\Throwable $th) {
