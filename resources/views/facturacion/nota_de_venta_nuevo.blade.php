@@ -348,7 +348,7 @@
             id_=e.value;
             rut=$('option:selected', e).attr('rut');
 
-             alert('cambio cliente'+id_  + "RUT: "+rut)
+             //alert('cambio cliente'+id_  + "RUT: "+rut)
             $.ajax({
 
                 url: '/inventarios/cargar_servicios/'+rut,
