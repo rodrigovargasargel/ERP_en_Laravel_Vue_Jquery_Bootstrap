@@ -58,7 +58,7 @@
                                                 <div class="form-group">
                                                     <label>Numero OC</label>
 
-                                                    <input type="number" name="oc" id="oc" class="form-control" value="{{old('oc')}}">
+                                                    <input type="text" name="oc" id="oc" class="form-control" value="{{old('oc')}}">
                                                 </div>
 
                                                 <div class="form-group"><label class=" control-label">Cuántos HES?</label>
@@ -70,7 +70,7 @@
                                                             <option value="3">3</option>
                                                             <option value="4">4</option>
                                                             <option value="5">5</option>
-                                                            <option value="6">6</option>
+                                                            <option value="6">6</option>*0
                                                             <option value="7">7</option>
                                                             <option value="8">8</option>
                                                             <option value="9">9</option>
@@ -348,7 +348,7 @@
             id_=e.value;
             rut=$('option:selected', e).attr('rut');
 
-            // alert('cambio cliente'+id_  + "RUT: "+rut)
+             alert('cambio cliente'+id_  + "RUT: "+rut)
             $.ajax({
 
                 url: '/inventarios/cargar_servicios/'+rut,
