@@ -84,6 +84,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/docs3', 'DocumentoTercerosController@index')->name('docs3.index');
         Route::get('/docs3/get_client_data/{id}/{tipo}', 'DocumentoTercerosController@get_client_data');
         Route::get('/docs3/get_client_data2/{id}/', 'DocumentoTercerosController@get_client_data2');
+        Route::get('/documento_tercero/guardar_pago/{id}/{monto}/{fecha}/{tipo}', 'DocumentoTercerosController@guardar_pago');
 
 
         //RUTAS RENDICIONES

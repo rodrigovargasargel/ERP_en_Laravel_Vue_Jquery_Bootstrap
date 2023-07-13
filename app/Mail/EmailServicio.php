@@ -45,7 +45,7 @@ class EmailServicio extends Mailable
      */
     public function build()
     {
-        return $this->subject('Servicio código '.$this->servicio->Codigo)
+        return $this->subject('Servicio código '.$this->servicio->Codigo.' Desde '.$this->usuario)
         ->markdown('emails.mail-servicios')
         ->with([
             'servicio' => $this->servicio,

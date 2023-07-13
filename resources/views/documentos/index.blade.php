@@ -79,16 +79,26 @@
                                <div class="modal-content animated bounceInRight">
 
                                    <div class="modal-header">
-                                      <h2> <i class="fa fa-dollar"> Efectuar Recaudacion</i></h2>
-                                      <label class="text-danger ">Función No Disponible aun :(</label>
+                                      <h2> <i class="fa fa-dollar"> Efectuar Recaudación </i></h2>
+                                      <label class="text-danger "></label>
                                    </div>
                                    <div class="modal-body">
                                        <h3>Monto a recaudar: $<span id="monto_a_pagar"> </span></h3>
 
                                        <div class="dropbox">
                                            <input type="hidden" name="factura_id" id="factura_id">
-                                           <input type="hidden" name="rut_cliente" id="rut_cliente"  value="">
-                                           <input type="number"  class="form-control" placeholder="Ingrese pago" name="montopago" id="montopago">
+                                          <!-- <input type="text" name="rut_cliente" id="rut_cliente"  value="">-->
+                                           <input type="text"  class="form-control"  name="montopago" id="montopago">
+                                       </div>
+                                       <div class="form-group">
+                                           <label>Forma de Pago</label>
+                                          
+                                            <select name="sel_forma_pago"  id="sel_forma_pago"class="form-control">
+                                                @foreach ($forma_pago as $fpago)
+                                                <option value="{{$fpago->nombre}}">{{$fpago->nombre}}</option>
+                                                @endforeach
+                                            </select>
+
                                        </div>
                                        <div class="form-group">
                                            <label>Fecha de Pago</label>
@@ -96,13 +106,13 @@
                                        </div>
 
                                        <div class="form-group">
-                                           <label class="text-danger "> Estamos trabajando para usted..! :)
+                                           <label class="text-danger "> 
                                            </label>
                                            
                                        </div>
                                    </div>
                                    <div class="modal-footer">
-                                       <button style="display:none;" type="button" class="btn btn-primary" name="btnguardar_pago" id="btnguardar_pago" onclick="">Guardar Pago</button>
+                                       <button style="display:block;" type="button" class="btn btn-primary" name="btnguardar_pago" id="btnguardar_pago" onclick="guardar_pago()">Guardar Pago</button>
                                        <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
 
                                    </div>
@@ -291,6 +301,8 @@
         );
     });
 
+        //****************** PAGOS *****************************************
+
      $(document).on("click", ".open-Modal", function () {  //pagar factura
             var factura_id = $(this).data('id');
             var monto= $(this).attr('monto');
@@ -301,6 +313,46 @@
            // alert('fid: '+factura_id+ 'monto: '+monto);
 
         });
+
+     function guardar_pago(){
+           var id_factura=$('#factura_id').val();
+           var monto=$('#montopago').val();
+           var fecha_pago=$('#fechapago').val();
+           var tipo_pago=$('select[id=sel_forma_pago]').val();
+           //var rut_cliente=$('#rut_cliente').val();
+           //var maxmonto=$('#monto_a_pagar').html();
+          // maxmonto=maxmonto.replace(".", "", "gi");
+
+           if ((parseInt(monto) >= 1) ){ //&& (parseInt(monto) <= parseInt(maxmonto))
+               $('#btnguardar_pago').attr('disabled','true');
+             //  alert(monto +" "+fecha_pago+" "+tipo_pago+" "+maxmonto);
+
+              $.get("/documento_tercero/guardar_pago/"+id_factura+"/"+monto+"/"+fecha_pago+"/"+tipo_pago, function (response) {
+                   // console.log(response.success)
+                  if (response.success===true) {
+                        console.log(response.data);
+                        $('#div_pago'+response.data).html('<label id="div_pago'+response.data+'"> <a href="#" class="badge badge-warning open-Modal"  onclick="" data-toggle="modal" data-target="#myModal2"  data-id="1" title="Ver Pago" ><i class="fa fa-eye"> </i>Pagado</a></label>')
+                        $("#btnguardar_pago").attr('disabled','false');
+                        $("#myModal").modal("toggle")
+                        
+                        swal("Exito!", response.data, "success");
+                      
+                        
+                          
+                  }
+                  else{
+                      $('#btnguardar_pago').attr('disabled','false');
+                      swal("Error!", response.msg, "error");
+                  }
+               });
+
+           }
+           else{
+               swal('Cometiste un error', 'El monto digitado debe ser entre 1 y '+new Intl.NumberFormat("de-DE").format(maxmonto), 'error');
+           }
+
+       }
+
 
 
 </script>

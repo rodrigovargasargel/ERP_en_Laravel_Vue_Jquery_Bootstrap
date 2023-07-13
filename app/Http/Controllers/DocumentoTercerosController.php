@@ -13,6 +13,8 @@ use App\Mail\EmailDocumentosNuevos;
 use Illuminate\Support\Facades\Mail;
 
 use App\Models\Cliente;
+use App\Models\documento_tercero_formapago;
+use App\Models\documento_tercero_pago;
 use App\variables_globales;
 use App\Models\DocumentoSii;
 use App\Models\DocumentoTerceros;
@@ -31,8 +33,9 @@ class DocumentoTercerosController extends Controller
         $fecha = date('d-m-Y');
         $data = DocumentoTerceros::query()->orderBy('recepcion_sii', 'desc')->get();
         $meses = array("Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre");
+        $forma_pago=documento_tercero_formapago::all();
 
-        return view('documentos.index', ['fecha' => $fecha, 'data'=>$data, 'meses'=>$meses]);
+        return view('documentos.index', ['fecha' => $fecha, 'data'=>$data, 'meses'=>$meses, 'forma_pago'=>$forma_pago]);
     }
 
 
@@ -65,9 +68,15 @@ class DocumentoTercerosController extends Controller
             })
             ->addColumn('opciones', function ($a)  {
                 $to_return = "";
+
                 if (($a->urlPDF != "") && ($a->urlPDF != NULL)){
-                    $to_return .= '<a class="btn-sm fa fa-file-pdf-o fa-lg" href="'.$a->urlPDF.'" target=”_blank”  title="VER DOCUMENTO PDF SII"></a> || 
-                        <a href="#" class="badge badge-primary open-Modal"  onclick="" data-toggle="modal" data-target="#myModal"  data-id="1" title="Ingresar Pago" ><i class="fa fa-dollar"> </i></a>';
+                    $to_return .= '<a class="btn-sm fa fa-file-pdf-o fa-lg" href="'.$a->urlPDF.'" target=”_blank”  title="VER DOCUMENTO PDF SII"></a>-';
+                    if($a->pagado==1)
+                         $to_return .= '
+                        <label id="div_pago'.$a->id.'"> <a href="#" class="badge badge-warning open-Modal"  onclick="" data-toggle="modal" data-target="#myModal2"  data-id="1" title="Ver Pago" ><i class="fa fa-eye"> </i>Pagado</a></label>';
+                        else
+                    $to_return .= '
+                        <label id="div_pago'.$a->id.'"> <a href="#" class="badge badge-primary open-Modal"  data-toggle="modal" data-target="#myModal"   monto="'.$a->monto_total.'" data-id="'.$a->id.'"   title="Ingresar Pago" ><i class="fa fa-dollar"> </i></a></label>';
                 } else {
                     $to_return .= '<a class="btn-sm fa fa-close fa-lg" href="#"  title="NO TIENE PDF"></a>';
                    // $to_return .= '<a class="btn-sm fa fa-file-pdf-o fa-lg" href="'.url('docs3/get_docs_pdf_bsale', $a->id_bsale).'" target=”_blank”  title="TRAER PDF DESDE SII"></a>';
@@ -446,6 +455,43 @@ class DocumentoTercerosController extends Controller
     {
         //
     }
+    public function guardar_pago($id, $monto, $fecha, $fpago)
+    {
+
+        //dd("holaaa ".$id, $monto, $fecha, $fpago);
+        $hoy = date('Y-m-d H:i:s');    
+        $sql=new documento_tercero_pago;
+        $sql->documento_id=$id;
+        $sql->usuario_id=Auth::user()->id;
+        $sql->monto=$monto;
+        $sql->forma_pago=$fpago;
+        $sql->created_at=$hoy;
+        $sql->updated_at=$hoy;
+        if($sql->save())
+        {
+
+
+        $documento= DocumentoTerceros::find($id);
+        $documento->pagado=1;
+        $documento->save();
+
+        return response()->json([
+            'data'=>$id, 'success'=>true
+        ], 200);
+
+
+        }
+        else{
+             return response()->json([
+            'data'=>0, 'success'=>false
+        ], 200);
+
+        }
+
+
+
+    }
+        
 
 
 }

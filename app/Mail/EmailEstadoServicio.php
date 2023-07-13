@@ -41,7 +41,7 @@ class EmailEstadoServicio extends Mailable
      */
     public function build()
     {
-        $asunto="Modificación Servicio código ";
+        $asunto="Modificación Servicio código Desde ".$this->usuario;
         if ($this->tipo==2){
 
             $asunto="Aviso de Corte Comercial Serv. Cod: ";
