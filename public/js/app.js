@@ -2783,7 +2783,7 @@ var buscar = function buscar(items, term) {
         ocultable: false
       }, /*{titulo:'Estaciones de Prueba',tipo:'columna',path:'estaciones_de_prueba',input:'texto',key:'estaciones_de_prueba',ancho:'mediano',visible:true,ocultable:false},*/
       /* {titulo:'Distancia',tipo:'columna',path:'distancia',input:'texto',key:'distancia',ancho:'mediano',visible:true,ocultable:false},
-       {titulo:'Torre',tipo:'columna',path:'torre.nombre',input:'select',key:'mantenedor_site_id',opciones:[],path_opcion:'nombre',ancho:'mediano',visible:true,ocultable:false},*/
+      {titulo:'Torre',tipo:'columna',path:'torre.nombre',input:'select',key:'mantenedor_site_id',opciones:[],path_opcion:'nombre',ancho:'mediano',visible:true,ocultable:false},*/
       {
         titulo: 'Estado 1',
         tipo: 'columna',
@@ -2933,7 +2933,7 @@ var buscar = function buscar(items, term) {
     this.cargarTipoClientes();
     this.cargarEstados();
     this.cargarEstados2();
-    this.cargarTorres();
+    //this.cargarTorres();
     // this.cargarPlanes();
     this.cargarPreventa();
     this.cargarEstadosContrato();
@@ -2990,7 +2990,7 @@ var buscar = function buscar(items, term) {
               _context2.next = 2;
               return _this2.axios.get('/tipo_clientes').then(function (res) {
                 _this2.tipo_clientes = res.data.data;
-                _this2.cabeceras[3].opciones = _this2.tipo_clientes;
+                _this2.cabeceras[4].opciones = _this2.tipo_clientes;
                 console.log('tipo_clientes', _this2.tipo_clientes);
               })["catch"](function (error) {
                 console.log('error', error);
@@ -3011,7 +3011,7 @@ var buscar = function buscar(items, term) {
               _context3.next = 2;
               return _this3.axios.get('/estados/tipo/1').then(function (res) {
                 _this3.estados = res.data.data;
-                _this3.cabeceras[16].opciones = res.data.data;
+                _this3.cabeceras[13].opciones = res.data.data;
                 console.log('estados', _this3.estados);
               })["catch"](function (error) {
                 console.log('error', error);
@@ -3032,7 +3032,7 @@ var buscar = function buscar(items, term) {
               _context4.next = 2;
               return _this4.axios.get('/estados/tipo/2').then(function (res) {
                 _this4.estados_2 = res.data.data;
-                _this4.cabeceras[24].opciones = _this4.estados_2;
+                _this4.cabeceras[18].opciones = _this4.estados_2;
                 console.log('estados', _this4.estados_2);
               })["catch"](function (error) {
                 console.log('error', error);
@@ -3053,7 +3053,7 @@ var buscar = function buscar(items, term) {
               _context5.next = 2;
               return _this5.axios.get('/estados_contrato').then(function (res) {
                 _this5.estados_contrato = res.data.data;
-                _this5.cabeceras[19].opciones = res.data.data;
+                _this5.cabeceras[20].opciones = res.data.data;
                 console.log('estados', _this5.estados_contrato);
               })["catch"](function (error) {
                 console.log('error', error);
@@ -3065,17 +3065,26 @@ var buscar = function buscar(items, term) {
         }, _callee5);
       }))();
     },
-    cargarTorres: function cargarTorres() {
+    /*async cargarTorres(){
+        await this.axios.get('/torres').then((res)=>{
+            this.torres = res.data.data;
+            this.cabeceras[13].opciones = this.torres;
+            console.log('torres',this.torres);
+        }).catch((error)=>{
+            console.log('error',error);
+        });
+    },*/
+    cargarPreventa: function cargarPreventa() {
       var _this6 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
         return _regeneratorRuntime().wrap(function _callee6$(_context6) {
           while (1) switch (_context6.prev = _context6.next) {
             case 0:
               _context6.next = 2;
-              return _this6.axios.get('/torres').then(function (res) {
-                _this6.torres = res.data.data;
-                _this6.cabeceras[15].opciones = _this6.torres;
-                console.log('torres', _this6.torres);
+              return _this6.axios.get('/preventa_factibilidades').then(function (res) {
+                _this6.preventas = res.data.data;
+                _this6.cabeceras[9].opciones = _this6.preventas;
+                console.log('preventas', _this6.preventas);
               })["catch"](function (error) {
                 console.log('error', error);
               });
@@ -3086,17 +3095,17 @@ var buscar = function buscar(items, term) {
         }, _callee6);
       }))();
     },
-    cargarPreventa: function cargarPreventa() {
+    cargarPlanes: function cargarPlanes() {
       var _this7 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee7() {
         return _regeneratorRuntime().wrap(function _callee7$(_context7) {
           while (1) switch (_context7.prev = _context7.next) {
             case 0:
               _context7.next = 2;
-              return _this7.axios.get('/preventa_factibilidades').then(function (res) {
-                _this7.preventas = res.data.data;
-                _this7.cabeceras[8].opciones = _this7.preventas;
-                console.log('preventas', _this7.preventas);
+              return _this7.axios.get('/planes').then(function (res) {
+                _this7.planes = res.data.data;
+                _this7.cabeceras[17].opciones = _this7.planes;
+                console.log('planes', _this7.planes);
               })["catch"](function (error) {
                 console.log('error', error);
               });
@@ -3107,17 +3116,16 @@ var buscar = function buscar(items, term) {
         }, _callee7);
       }))();
     },
-    cargarPlanes: function cargarPlanes() {
+    cargarComentarioFactibilidades: function cargarComentarioFactibilidades() {
       var _this8 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee8() {
         return _regeneratorRuntime().wrap(function _callee8$(_context8) {
           while (1) switch (_context8.prev = _context8.next) {
             case 0:
               _context8.next = 2;
-              return _this8.axios.get('/planes').then(function (res) {
-                _this8.planes = res.data.data;
-                _this8.cabeceras[17].opciones = _this8.planes;
-                console.log('planes', _this8.planes);
+              return _this8.axios.get('/comentarios_factibilidades').then(function (res) {
+                _this8.comentarios_factibilidades = res.data.data;
+                _this8.cabeceras[14].opciones = _this8.comentarios_factibilidades;
               })["catch"](function (error) {
                 console.log('error', error);
               });
@@ -3126,26 +3134,6 @@ var buscar = function buscar(items, term) {
               return _context8.stop();
           }
         }, _callee8);
-      }))();
-    },
-    cargarComentarioFactibilidades: function cargarComentarioFactibilidades() {
-      var _this9 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee9() {
-        return _regeneratorRuntime().wrap(function _callee9$(_context9) {
-          while (1) switch (_context9.prev = _context9.next) {
-            case 0:
-              _context9.next = 2;
-              return _this9.axios.get('/comentarios_factibilidades').then(function (res) {
-                _this9.comentarios_factibilidades = res.data.data;
-                _this9.cabeceras[18].opciones = _this9.comentarios_factibilidades;
-              })["catch"](function (error) {
-                console.log('error', error);
-              });
-            case 2:
-            case "end":
-              return _context9.stop();
-          }
-        }, _callee9);
       }))();
     },
     /* async cargarFactibilidades(){
@@ -3171,75 +3159,75 @@ var buscar = function buscar(items, term) {
       this.cargarFactibilidades();
     },
     cargarFactibilidades: function cargarFactibilidades() {
-      var _this10 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee11() {
+      var _this9 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee10() {
         var hasta, desde, url;
-        return _regeneratorRuntime().wrap(function _callee11$(_context11) {
-          while (1) switch (_context11.prev = _context11.next) {
+        return _regeneratorRuntime().wrap(function _callee10$(_context10) {
+          while (1) switch (_context10.prev = _context10.next) {
             case 0:
               //this.factibilidades = [];
-              hasta = _this10.moment().format('YYYY-MM-DD');
-              desde = _this10.moment(hasta).subtract(30, 'days').format('YYYY-MM-DD'); //let url = `/contacto_factibilidad/${desde}/${hasta}`;
-              url = "/contacto_factibilidad?page=".concat(_this10.pagina);
+              hasta = _this9.moment().format('YYYY-MM-DD');
+              desde = _this9.moment(hasta).subtract(30, 'days').format('YYYY-MM-DD'); //let url = `/contacto_factibilidad/${desde}/${hasta}`;
+              url = "/contacto_factibilidad?page=".concat(_this9.pagina);
               console.log(desde, hasta);
-              _context11.next = 6;
-              return _this10.axios.get(url).then( /*#__PURE__*/function () {
-                var _ref = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee10(res) {
-                  return _regeneratorRuntime().wrap(function _callee10$(_context10) {
-                    while (1) switch (_context10.prev = _context10.next) {
+              _context10.next = 6;
+              return _this9.axios.get(url).then( /*#__PURE__*/function () {
+                var _ref = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee9(res) {
+                  return _regeneratorRuntime().wrap(function _callee9$(_context9) {
+                    while (1) switch (_context9.prev = _context9.next) {
                       case 0:
-                        _this10.factibilidades = _this10.factibilidades.concat(res.data.data.data);
+                        _this9.factibilidades = _this9.factibilidades.concat(res.data.data.data);
                         console.log('factibilidades', res.data.data);
                         //formula a usar para los select
                         // this.factibilidades[0]['email'] = 1;
-                        _this10.searched = _this10.factibilidades;
-                        _this10.progreso_1 = false;
+                        _this9.searched = _this9.factibilidades;
+                        _this9.progreso_1 = false;
                         // this.searched.forEach(item => {
                         // vue set se puede usar para agregar un nuevo key y valor a un objeto
                         //     Vue.set(item, 'edicion', false)
                         // });
-                        console.log('factibilidades searched', _this10.searched);
+                        console.log('factibilidades searched', _this9.searched);
                       case 5:
                       case "end":
-                        return _context10.stop();
+                        return _context9.stop();
                     }
-                  }, _callee10);
+                  }, _callee9);
                 }));
                 return function (_x) {
                   return _ref.apply(this, arguments);
                 };
               }())["catch"](function (error) {
                 console.log('error', error);
-                _this10.progreso_1 = false;
+                _this9.progreso_1 = false;
               });
             case 6:
+            case "end":
+              return _context10.stop();
+          }
+        }, _callee10);
+      }))();
+    },
+    actualizar_item: function actualizar_item(datos) {
+      var _this10 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee11() {
+        return _regeneratorRuntime().wrap(function _callee11$(_context11) {
+          while (1) switch (_context11.prev = _context11.next) {
+            case 0:
+              console.log('actualizar item', datos);
+              Vue.set(_this10.searched, datos.index, datos.item);
+            case 2:
             case "end":
               return _context11.stop();
           }
         }, _callee11);
       }))();
     },
-    actualizar_item: function actualizar_item(datos) {
+    guardar: function guardar(item, index) {
       var _this11 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee12() {
+        var dividir, body;
         return _regeneratorRuntime().wrap(function _callee12$(_context12) {
           while (1) switch (_context12.prev = _context12.next) {
-            case 0:
-              console.log('actualizar item', datos);
-              Vue.set(_this11.searched, datos.index, datos.item);
-            case 2:
-            case "end":
-              return _context12.stop();
-          }
-        }, _callee12);
-      }))();
-    },
-    guardar: function guardar(item, index) {
-      var _this12 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee13() {
-        var dividir, body;
-        return _regeneratorRuntime().wrap(function _callee13$(_context13) {
-          while (1) switch (_context13.prev = _context13.next) {
             case 0:
               console.log('guardando item', item);
               if (item.rut_completo.includes('-')) {
@@ -3247,24 +3235,24 @@ var buscar = function buscar(items, term) {
                 item.rut = dividir[0];
                 item.dv = dividir[1];
               }
-              _this12.progreso_2 = true;
+              _this11.progreso_2 = true;
               body = {}; // let keys = Object.keys(item);
               // keys.forEach(k => {
               //     body[k]=item[k];
               // });
-              _context13.next = 6;
-              return _this12.axios.put("/contacto_factibilidad/".concat(item.id), item).then(function (res) {
+              _context12.next = 6;
+              return _this11.axios.put("/contacto_factibilidad/".concat(item.id), item).then(function (res) {
                 console.log('item actualizado', res);
                 var actualizado = res.data.data;
-                _this12.mensaje = res.data.mensaje;
+                _this11.mensaje = res.data.mensaje;
                 //actualizar el item del array de objetos para que quede reactivo
-                Vue.set(_this12.searched, index, actualizado);
+                Vue.set(_this11.searched, index, actualizado);
                 // this.searched.$set(index, actualizado);
                 // this.searched[index]=res.data.data;
-                _this12.progreso_2 = false;
+                _this11.progreso_2 = false;
               })["catch"](function (error) {
                 console.log('error', error);
-                _this12.progreso_2 = false;
+                _this11.progreso_2 = false;
               });
             case 6:
               // console.log('keys',keys);
@@ -3272,9 +3260,9 @@ var buscar = function buscar(items, term) {
               console.log('body_2', item);
             case 7:
             case "end":
-              return _context13.stop();
+              return _context12.stop();
           }
-        }, _callee13);
+        }, _callee12);
       }))();
     },
     abrirComentarios: function abrirComentarios(item, index, modo_edicion) {
@@ -3289,29 +3277,29 @@ var buscar = function buscar(items, term) {
       this.$emit('nueva_factibilidad');
     },
     cargarUsuarios: function cargarUsuarios() {
-      var _this13 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee15() {
-        return _regeneratorRuntime().wrap(function _callee15$(_context15) {
-          while (1) switch (_context15.prev = _context15.next) {
+      var _this12 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee14() {
+        return _regeneratorRuntime().wrap(function _callee14$(_context14) {
+          while (1) switch (_context14.prev = _context14.next) {
             case 0:
-              _context15.next = 2;
-              return _this13.axios.get("/usuarios").then( /*#__PURE__*/function () {
-                var _ref2 = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee14(res) {
-                  return _regeneratorRuntime().wrap(function _callee14$(_context14) {
-                    while (1) switch (_context14.prev = _context14.next) {
+              _context14.next = 2;
+              return _this12.axios.get("/usuarios").then( /*#__PURE__*/function () {
+                var _ref2 = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee13(res) {
+                  return _regeneratorRuntime().wrap(function _callee13$(_context13) {
+                    while (1) switch (_context13.prev = _context13.next) {
                       case 0:
-                        _this13.usuarios = res.data.data;
-                        _context14.next = 3;
-                        return _this13.usuarios.forEach(function (u) {
+                        _this12.usuarios = res.data.data;
+                        _context13.next = 3;
+                        return _this12.usuarios.forEach(function (u) {
                           u.usuario = "@".concat(u.usuario);
                         });
                       case 3:
-                        console.log('usuarios', _this13.usuarios);
+                        console.log('usuarios', _this12.usuarios);
                       case 4:
                       case "end":
-                        return _context14.stop();
+                        return _context13.stop();
                     }
-                  }, _callee14);
+                  }, _callee13);
                 }));
                 return function (_x2) {
                   return _ref2.apply(this, arguments);
@@ -3321,9 +3309,9 @@ var buscar = function buscar(items, term) {
               });
             case 2:
             case "end":
-              return _context15.stop();
+              return _context14.stop();
           }
-        }, _callee15);
+        }, _callee14);
       }))();
     },
     // async guardarComentario(item){
@@ -3367,50 +3355,50 @@ var buscar = function buscar(items, term) {
       return "";
     },
     generarExcel: function generarExcel() {
-      var _this14 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee17() {
-        return _regeneratorRuntime().wrap(function _callee17$(_context17) {
-          while (1) switch (_context17.prev = _context17.next) {
+      var _this13 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee16() {
+        return _regeneratorRuntime().wrap(function _callee16$(_context16) {
+          while (1) switch (_context16.prev = _context16.next) {
             case 0:
-              _this14.progreso_2 = true;
-              console.log('fechas excel', _this14.fechas_excel);
-              _context17.next = 4;
-              return _this14.axios.get("/contacto_factibilidades/excel/".concat(_this14.fechas_excel[0], "/").concat(_this14.fechas_excel[1])).then( /*#__PURE__*/function () {
-                var _ref3 = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee16(res) {
-                  return _regeneratorRuntime().wrap(function _callee16$(_context16) {
-                    while (1) switch (_context16.prev = _context16.next) {
+              _this13.progreso_2 = true;
+              console.log('fechas excel', _this13.fechas_excel);
+              _context16.next = 4;
+              return _this13.axios.get("/contacto_factibilidades/excel/".concat(_this13.fechas_excel[0], "/").concat(_this13.fechas_excel[1])).then( /*#__PURE__*/function () {
+                var _ref3 = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee15(res) {
+                  return _regeneratorRuntime().wrap(function _callee15$(_context15) {
+                    while (1) switch (_context15.prev = _context15.next) {
                       case 0:
                         // console.log('excel',res);
                         window.location.href = res.data.url;
-                        _this14.progreso_2 = false;
+                        _this13.progreso_2 = false;
                       case 2:
                       case "end":
-                        return _context16.stop();
+                        return _context15.stop();
                     }
-                  }, _callee16);
+                  }, _callee15);
                 }));
                 return function (_x3) {
                   return _ref3.apply(this, arguments);
                 };
               }())["catch"](function (error) {
                 console.log('error', error);
-                _this14.progreso_2 = false;
+                _this13.progreso_2 = false;
               });
             case 4:
             case "end":
-              return _context17.stop();
+              return _context16.stop();
           }
-        }, _callee17);
+        }, _callee16);
       }))();
     },
     eliminar: function eliminar(item) {
-      var _this15 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee19() {
-        return _regeneratorRuntime().wrap(function _callee19$(_context19) {
-          while (1) switch (_context19.prev = _context19.next) {
+      var _this14 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee18() {
+        return _regeneratorRuntime().wrap(function _callee18$(_context18) {
+          while (1) switch (_context18.prev = _context18.next) {
             case 0:
               // Use sweetalert2
-              _this15.$swal({
+              _this14.$swal({
                 title: "\xBFEliminar Solicitud N\xB0 ".concat(item.id, "?"),
                 // text: `Esta seguro de eliminar la factibilidad N° ${item.id}`,
                 type: "warning",
@@ -3422,19 +3410,19 @@ var buscar = function buscar(items, term) {
                 width: "500px",
                 closeOnConfirm: true
               }).then( /*#__PURE__*/function () {
-                var _ref4 = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee18(resultado) {
-                  return _regeneratorRuntime().wrap(function _callee18$(_context18) {
-                    while (1) switch (_context18.prev = _context18.next) {
+                var _ref4 = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee17(resultado) {
+                  return _regeneratorRuntime().wrap(function _callee17$(_context17) {
+                    while (1) switch (_context17.prev = _context17.next) {
                       case 0:
                         console.log('resultado', resultado);
                         if (!resultado.value) {
-                          _context18.next = 4;
+                          _context17.next = 4;
                           break;
                         }
-                        _context18.next = 4;
-                        return _this15.axios["delete"]("/contacto_factibilidad/".concat(item.id)).then(function (res) {
-                          _this15.cargarFactibilidades();
-                          _this15.$swal({
+                        _context17.next = 4;
+                        return _this14.axios["delete"]("/contacto_factibilidad/".concat(item.id)).then(function (res) {
+                          _this14.cargarFactibilidades();
+                          _this14.$swal({
                             title: "Factibilidad N\xB0 ".concat(item.id, " Eliminada"),
                             icon: "success",
                             showCancelButton: false,
@@ -3448,9 +3436,9 @@ var buscar = function buscar(items, term) {
                         });
                       case 4:
                       case "end":
-                        return _context18.stop();
+                        return _context17.stop();
                     }
-                  }, _callee18);
+                  }, _callee17);
                 }));
                 return function (_x4) {
                   return _ref4.apply(this, arguments);
@@ -3458,9 +3446,9 @@ var buscar = function buscar(items, term) {
               }());
             case 1:
             case "end":
-              return _context19.stop();
+              return _context18.stop();
           }
-        }, _callee19);
+        }, _callee18);
       }))();
     },
     formatearFecha: function formatearFecha(fecha) {
@@ -3471,7 +3459,7 @@ var buscar = function buscar(items, term) {
       this.mensaje = '';
     },
     handleFileObject: function handleFileObject() {
-      var _this16 = this;
+      var _this15 = this;
       var input = document.getElementById("input_archivos").files;
       var archivos = [];
       var formData = new FormData();
@@ -3486,7 +3474,7 @@ var buscar = function buscar(items, term) {
           'Content-Type': "multipart/form-data; charset=utf-8; boundary=" + Math.random().toString().substr(2)
         }
       }).then(function (response) {
-        Vue.set(_this16.searched, _this16.index, response.data.data);
+        Vue.set(_this15.searched, _this15.index, response.data.data);
         $('#input_archivos').val('');
         $('#modal_upload').modal('hide');
         //this.cargarFactibilidades()
