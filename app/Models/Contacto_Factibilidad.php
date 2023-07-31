@@ -18,7 +18,7 @@ class Contacto_Factibilidad extends Model
     protected $fillable = ['rut','dv','fecha_cotizacion','nombre','email','telefono','mensaje','ubicacion','latitud','longitud','distancia',
     'ip','tipo_formulario_id','estados_id','planes_id','mantenedor_site_id','mantenedor_tipo_cliente_id','comentarios_factibilidades_id','estaciones_de_prueba',
     'tipo_cliente_factibilidades_id','preventa_factibilidades_id','estado_contrato_factibilidades_id','nro_servicio','plan_inicial','habilitacion',
-    'nro_documentos','estados_id_2','fecha_instalacion','fecha_activacion','fecha_respuesta'];
+    'nro_documentos','estados_id_2','fecha_instalacion','fecha_activacion','fecha_respuesta','creado_por','responsable'];
 
     protected $appends = ['rut_completo','nombre_estado','edicion','cantidad_comentarios','fecha_solicitud','codigo_servicio'];
 
@@ -47,7 +47,7 @@ class Contacto_Factibilidad extends Model
 
     public function tipo_cliente()
     {
-        return $this->belongsTo(mantenedor_tipo_cliente::class,'mantenedor_tipo_cliente_id');
+        return $this->belongsTo(clase_cliente::class,'mantenedor_tipo_cliente_id');
     }
 
     public function comentarios()

@@ -1,0 +1,40 @@
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([[10],{
+
+/***/ "./node_modules/vue-cal/dist/i18n/el.es.js":
+/*!*************************************************!*\
+  !*** ./node_modules/vue-cal/dist/i18n/el.es.js ***!
+  \*************************************************/
+/*! exports provided: allDay, am, createEvent, dateFormat, day, default, deleteEvent, month, months, monthsGenitive, noEvent, pm, today, week, weekDays, year, years */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "allDay", function() { return v; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "am", function() { return h; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "createEvent", function() { return Y; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "dateFormat", function() { return l; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "day", function() { return m; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return E; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "deleteEvent", function() { return M; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "month", function() { return n; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "months", function() { return e; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "monthsGenitive", function() { return t; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "noEvent", function() { return r; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "pm", function() { return D; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "today", function() { return y; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "week", function() { return o; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "weekDays", function() { return a; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "year", function() { return d; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "years", function() { return s; });
+/**
+  * vue-cal v3.11.0
+  * (c) 2022 Antoni Andre <antoniandre.web@gmail.com>
+  * @license MIT
+  */
+const a = ["\u0394\u03B5\u03C5\u03C4\u03AD\u03C1\u03B1", "\u03A4\u03C1\u03AF\u03C4\u03B7", "\u03A4\u03B5\u03C4\u03AC\u03C1\u03C4\u03B7", "\u03A0\u03AD\u03BC\u03C0\u03C4\u03B7", "\u03A0\u03B1\u03C1\u03B1\u03C3\u03BA\u03B5\u03C5\u03AE", "\u03A3\u03AC\u03B2\u03B2\u03B1\u03C4\u03BF", "\u039A\u03C5\u03C1\u03B9\u03B1\u03BA\u03AE"], e = ["\u0399\u03B1\u03BD\u03BF\u03C5\u03AC\u03C1\u03B9\u03BF\u03C2", "\u03A6\u03B5\u03B2\u03C1\u03BF\u03C5\u03AC\u03C1\u03B9\u03BF\u03C2", "\u039C\u03AC\u03C1\u03C4\u03B9\u03BF\u03C2", "\u0391\u03C0\u03C1\u03AF\u03BB\u03B9\u03BF\u03C2", "\u039C\u03AC\u03B9\u03BF\u03C2", "\u0399\u03BF\u03CD\u03BD\u03B9\u03BF\u03C2", "\u0399\u03BF\u03CD\u03BB\u03B9\u03BF\u03C2", "\u0391\u03CD\u03B3\u03BF\u03C5\u03C3\u03C4\u03BF\u03C2", "\u03A3\u03B5\u03C0\u03C4\u03AD\u03BC\u03B2\u03C1\u03B9\u03BF\u03C2", "\u039F\u03BA\u03C4\u03CE\u03B2\u03C1\u03B9\u03BF\u03C2", "\u039D\u03BF\u03AD\u03BC\u03B2\u03C1\u03B9\u03BF\u03C2", "\u0394\u03B5\u03BA\u03AD\u03BC\u03B2\u03C1\u03B9\u03BF\u03C2"], t = ["\u0399\u03B1\u03BD\u03BF\u03C5\u03B1\u03C1\u03AF\u03BF\u03C5", "\u03A6\u03B5\u03B2\u03C1\u03BF\u03C5\u03B1\u03C1\u03AF\u03BF\u03C5", "\u039C\u03B1\u03C1\u03C4\u03AF\u03BF\u03C5", "\u0391\u03C0\u03C1\u03B9\u03BB\u03AF\u03BF\u03C5", "\u039C\u03B1\u0390\u03BF\u03C5", "\u0399\u03BF\u03C5\u03BD\u03AF\u03BF\u03C5", "\u0399\u03BF\u03C5\u03BB\u03AF\u03BF\u03C5", "\u0391\u03C5\u03B3\u03BF\u03CD\u03C3\u03C4\u03BF\u03C5", "\u03A3\u03B5\u03C0\u03C4\u03B5\u03BC\u03B2\u03C1\u03AF\u03BF\u03C5", "\u039F\u03BA\u03C4\u03C9\u03B2\u03C1\u03AF\u03BF\u03C5", "\u039D\u03BF\u03B5\u03BC\u03B2\u03C1\u03AF\u03BF\u03C5", "\u0394\u03B5\u03BA\u03B5\u03BC\u03B2\u03C1\u03AF\u03BF\u03C5"], s = "\u0388\u03C4\u03B7", d = "\u0388\u03C4\u03BF\u03C2", n = "\u039C\u03AE\u03BD\u03B1", o = "\u0395\u03B2\u03B4\u03BF\u03BC\u03AC\u03B4\u03B1", m = "\u0397\u03BC\u03AD\u03C1\u03B1", y = "\u03A3\u03AE\u03BC\u03B5\u03C1\u03B1", r = "\u039A\u03B1\u03BD\u03AD\u03BD\u03B1 \u03C3\u03C5\u03BC\u03B2\u03AC\u03BD", v = "\u0397\u03BC\u03B5\u03C1\u03AE\u03C3\u03B9\u03BF \u03C3\u03C5\u03BC\u03B2\u03AC\u03BD", M = "\u0394\u03B9\u03B1\u03B3\u03C1\u03B1\u03C6\u03AE", Y = "\u0394\u03B7\u03BC\u03B9\u03BF\u03C5\u03C1\u03B3\u03AF\u03B1 \u03C3\u03C5\u03BC\u03B2\u03AC\u03BD\u03C4\u03BF\u03C2", l = "dddd D MMMMG YYYY", h = "\u03C0.\u03BC.", D = "\u03BC.\u03BC.", E = { weekDays: a, months: e, monthsGenitive: t, years: "\u0388\u03C4\u03B7", year: "\u0388\u03C4\u03BF\u03C2", month: "\u039C\u03AE\u03BD\u03B1", week: "\u0395\u03B2\u03B4\u03BF\u03BC\u03AC\u03B4\u03B1", day: "\u0397\u03BC\u03AD\u03C1\u03B1", today: "\u03A3\u03AE\u03BC\u03B5\u03C1\u03B1", noEvent: "\u039A\u03B1\u03BD\u03AD\u03BD\u03B1 \u03C3\u03C5\u03BC\u03B2\u03AC\u03BD", allDay: "\u0397\u03BC\u03B5\u03C1\u03AE\u03C3\u03B9\u03BF \u03C3\u03C5\u03BC\u03B2\u03AC\u03BD", deleteEvent: "\u0394\u03B9\u03B1\u03B3\u03C1\u03B1\u03C6\u03AE", createEvent: "\u0394\u03B7\u03BC\u03B9\u03BF\u03C5\u03C1\u03B3\u03AF\u03B1 \u03C3\u03C5\u03BC\u03B2\u03AC\u03BD\u03C4\u03BF\u03C2", dateFormat: "dddd D MMMMG YYYY", am: "\u03C0.\u03BC.", pm: "\u03BC.\u03BC." };
+
+
+
+/***/ })
+
+}]);

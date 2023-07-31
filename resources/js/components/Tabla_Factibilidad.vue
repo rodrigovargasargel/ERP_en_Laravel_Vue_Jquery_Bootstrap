@@ -388,8 +388,10 @@ export default {
     data:()=>({
         cabeceras:[
             {titulo:'F',tipo:'no_modificable',key:'tipo_formulario_id',ancho:'chico',visible:true,ocultable:false},
+
             {titulo:'N°',tipo:'no_modificable',path:'id',input:'texto',key:'id',ancho:'chico',visible:true,ocultable:false},
             {titulo:'Fecha',tipo:'no_modificable',path:'created_at',input:'fecha',key:'created_at',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Responsable',tipo:'columna',path:'responsable',input:'texto',key:'responsable',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Tipo Cliente',tipo:'columna',path:'tipo_cliente.nombre',input:'select',key:'mantenedor_tipo_cliente_id',opciones:[],path_opcion:'nombre',ancho:'mediano',visible:true,ocultable:false},
             /* {titulo:'Fecha Cotización',tipo:'fecha',path:'fecha_cotizacion',input:'fecha',key:'fecha_cotizacion',ancho:'mediano',visible:true,ocultable:false}, */
             {titulo:'Nombre',tipo:'columna',path:'nombre',input:'texto',key:'nombre',ancho:'mediano',visible:true,ocultable:false},
@@ -398,22 +400,21 @@ export default {
             {titulo:'Teléfono',tipo:'columna',path:'telefono',input:'texto',key:'telefono',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Pre-venta',tipo:'columna',path:'preventa_factibilidad.nombre',input:'select',key:'preventa_factibilidades_id',opciones:[],path_opcion:'nombre',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Mensaje',tipo:'columna',path:'mensaje',input:'texto',key:'mensaje',ancho:'muy_grande',visible:true,ocultable:true},
-            {titulo:'Ubicación',tipo:'columna',path:'ubicacion',input:'texto',key:'ubicacion',ancho:'mediano',visible:true,ocultable:false},
+           /* {titulo:'Ubicación',tipo:'columna',path:'ubicacion',input:'texto',key:'ubicacion',ancho:'mediano',visible:false,ocultable:true},*/
             {titulo:'Latitud',tipo:'columna',path:'latitud',input:'texto',key:'latitud',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Longitud',tipo:'columna',path:'longitud',input:'texto',key:'longitud',ancho:'mediano',visible:true,ocultable:false},
-            {titulo:'Estaciones de Prueba',tipo:'columna',path:'estaciones_de_prueba',input:'texto',key:'estaciones_de_prueba',ancho:'mediano',visible:true,ocultable:false},
-            {titulo:'Distancia',tipo:'columna',path:'distancia',input:'texto',key:'distancia',ancho:'mediano',visible:true,ocultable:false},
-            {titulo:'Torre',tipo:'columna',path:'torre.nombre',input:'select',key:'mantenedor_site_id',opciones:[],path_opcion:'nombre',ancho:'mediano',visible:true,ocultable:false},
+            /*{titulo:'Estaciones de Prueba',tipo:'columna',path:'estaciones_de_prueba',input:'texto',key:'estaciones_de_prueba',ancho:'mediano',visible:true,ocultable:false},*/
+           /* {titulo:'Distancia',tipo:'columna',path:'distancia',input:'texto',key:'distancia',ancho:'mediano',visible:true,ocultable:false},
+            {titulo:'Torre',tipo:'columna',path:'torre.nombre',input:'select',key:'mantenedor_site_id',opciones:[],path_opcion:'nombre',ancho:'mediano',visible:true,ocultable:false},*/
             {titulo:'Estado 1',tipo:'columna',path:'estado.estado',input:'select',key:'estados_id',opciones:[],path_opcion:'estado',ancho:'mediano',visible:true,ocultable:false},
             // {titulo:'Plan',tipo:'columna',path:'plan.nombre',input:'select',key:'planes_id',opciones:[],path_opcion:'nombre',ancho:'mediano'},
-            {titulo:'Fecha de Respuesta',tipo:'fecha',path:'fecha_respuesta',input:'fecha',key:'fecha_respuesta',ancho:'mediano',visible:true,ocultable:false},
-
+           /* {titulo:'Fecha de Respuesta',tipo:'fecha',path:'fecha_respuesta',input:'fecha',key:'fecha_respuesta',ancho:'mediano',visible:true,ocultable:false*/
             {titulo:'Comentario',tipo:'columna',path:'comentario_factibilidad.comentario',input:'select',key:'comentarios_factibilidades_id',opciones:[],path_opcion:'comentario',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Contrato',tipo:'columna',path:'estado_contrato.estado',input:'select',key:'estado_contrato_factibilidades_id',opciones:[],path_opcion:'estado',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'N° de Servicio',tipo:'columna',path:'nro_servicio',input:'texto',key:'nro_servicio',ancho:'mediano',visible:true,ocultable:false},            
-            {titulo:'Plan Inicial',tipo:'columna',path:'plan_inicial',input:'texto',key:'plan_inicial',ancho:'mediano',visible:true,ocultable:false},
+           /* {titulo:'Plan Inicial',tipo:'columna',path:'plan_inicial',input:'texto',key:'plan_inicial',ancho:'mediano',visible:true,ocultable:false},*/
             {titulo:'Habilitación',tipo:'columna',path:'habilitacion',input:'texto',key:'habilitacion',ancho:'mediano',visible:true,ocultable:false},
-            {titulo:'N° Documentos',tipo:'columna',path:'nro_documentos',input:'texto',key:'nro_documentos',ancho:'mediano',visible:true,ocultable:false},
+           /* {titulo:'N° Documentos',tipo:'columna',path:'nro_documentos',input:'texto',key:'nro_documentos',ancho:'mediano',visible:true,ocultable:false},*/
             {titulo:'Estado 2',tipo:'columna',path:'estado_2.estado',input:'select',key:'estados_id_2',opciones:[],path_opcion:'estado',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Fecha Instalación',tipo:'fecha',path:'fecha_instalacion',input:'fecha',key:'fecha_instalacion',ancho:'mediano',visible:true,ocultable:false},
             {titulo:'Fecha Activación',tipo:'fecha',path:'fecha_activacion',input:'fecha',key:'fecha_activacion',ancho:'mediano',visible:true,ocultable:false},

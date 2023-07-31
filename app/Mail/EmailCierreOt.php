@@ -30,6 +30,7 @@ class EmailCierreOt extends Mailable
     {
         $this->ticket = $ticket;
         $this->tipo = $tipo;
+         $this->usuario = Auth::user()->nombre;
     }
 
     /**
@@ -39,7 +40,7 @@ class EmailCierreOt extends Mailable
      */
     public function build()
     {
-        return $this->subject($this->arr_titulo[$this->tipo].$this->ticket->id)
+        return $this->subject(  $this->usuario. " Hace " $this->arr_titulo[$this->tipo].$this->ticket->id)
         ->markdown('emails.cierra-ot')
         ->with([
                     'ticket' => $this->ticket,

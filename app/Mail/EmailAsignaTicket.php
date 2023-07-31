@@ -50,7 +50,7 @@ class EmailAsignaTicket extends Mailable
      */
     public function build()
     {
-        return $this->subject('Asignación '.$this->arr_tipo[$this->tipo].$this->ticket->id. 'Desde: ' .$this->usuario)
+        return $this->subject($this->usuario . ' Modificó   '.$this->arr_tipo[$this->tipo]. " ".$this->ticket->id )
         ->markdown('emails.asigna-ticket')
         ->with([
             'ticket' => $this->ticket,

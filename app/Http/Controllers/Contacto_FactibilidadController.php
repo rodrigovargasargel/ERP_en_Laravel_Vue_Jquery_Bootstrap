@@ -58,6 +58,8 @@ class Contacto_FactibilidadController extends Controller
         $input['tipo_formulario_id'] = 1;
         //por defecto el estado es 8 (Sin Estado)
         $input['estados_id'] = 8;
+        $input['creado_por'] = Auth::user()->id;
+        $input['responsable'] = Auth::user()->nombre;
         $factibilidad = Contacto_Factibilidad::create($input);
         $factibilidad->save();
 
@@ -166,6 +168,8 @@ class Contacto_FactibilidadController extends Controller
         $contacto->estados_id_2 = $input['estados_id_2'];
         $contacto->fecha_instalacion = $input['fecha_instalacion'];
         $contacto->fecha_activacion = $input['fecha_activacion'];
+        $contacto->responsable = $input['responsable'];
+        $contacto->modificado_por=Auth::user()->id;;
 
 
 
