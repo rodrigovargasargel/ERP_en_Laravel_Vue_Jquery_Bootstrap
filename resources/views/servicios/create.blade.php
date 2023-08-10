@@ -172,7 +172,7 @@
 									<div class="col-md-4 form-group">
 										<label class="campo-Valor">*Valor</label>
 										<div class="form-group">
-											<input type="number" id="Valor" name="Valor" class="form-control" validate="not_null" data-nombre="Valor" value="{{old('Valor')}}" min="0.0" max="1000.0" step="0.1">
+											<input type="number" id="Valor" name="Valor" class="form-control" validate="not_null" data-nombre="Valor" value="{{old('Valor')}}" min="0.0" max="1000.0" step="0.01">
 										</div>
 									</div>
 									<div class="col-md-1 form-group">
