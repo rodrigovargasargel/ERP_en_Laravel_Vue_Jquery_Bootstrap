@@ -154,7 +154,7 @@
                             <div class="row">
                                 <div class="col-lg-4 " id="tipo">
                                     <div class="form-group">
-                                        <label for="">Tipo <span class="text-danger"> * Campo Obligatorio *</span></label>
+                                        <label for="">Tipo <span class="text-danger"> * Tipo de Ticket *</span></label>
                                         <select name="tipo_id" id="tipo_id" value="{{old('tipo_id')}}" class="form-control">
                                             <option value="">Seleccione Tipo</option>
                                            

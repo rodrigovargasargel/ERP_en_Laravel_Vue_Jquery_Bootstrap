@@ -123,7 +123,7 @@
                                 
                                 <div class="col-lg-4 " id="tipo">
                                     <div class="form-group">
-                                        <label >Tipo  <span class="text-danger"> * Campo Obligatorio *</span></label>
+                                        <label >Tipo  <span class="text-danger"> * Tipo de Ticket *</span></label>
                                         <option value="">Seleccione Tipo</option>
                                         <select name="tipo_id" value="{{old('tipo_id',$ticket->tipo_id)}}" class="form-control">
                                             <option value="">Seleccione Tipo</option>
