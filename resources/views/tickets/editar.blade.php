@@ -77,19 +77,7 @@
 
                                     </div>
                                 </div>
-                                <div class="col-lg-4 hidden" id="tipo">
-                                    <div class="form-group">
-                                        <label >Tipo  <span class="text-danger"> * Campo Obligatorio *</span></label>
-                                        <option value="">Seleccione Tipo</option>
-                                        <select name="tipo_id" value="{{old('tipo_id',$ticket->tipo_id)}}" class="form-control">
-                                            <option value="">Seleccione Tipo</option>
-                                            @foreach ($tipos as $t)
-                                                <option value="{{$t->id}}" {{old('tipo_id',$ticket->tipo_id)==$t->id?'selected':''}}>{{$t->nombre}}</option>
-                                            @endforeach
-                                        </select>
-
-                                    </div>
-                                </div>
+                                
                                 
                             </div>
 
@@ -130,6 +118,22 @@
                                 </div>
                                 
                                 
+                            </div>
+                            <div class="row">
+                                
+                                <div class="col-lg-4 " id="tipo">
+                                    <div class="form-group">
+                                        <label >Tipo  <span class="text-danger"> * Campo Obligatorio *</span></label>
+                                        <option value="">Seleccione Tipo</option>
+                                        <select name="tipo_id" value="{{old('tipo_id',$ticket->tipo_id)}}" class="form-control">
+                                            <option value="">Seleccione Tipo</option>
+                                            @foreach ($tipos as $t)
+                                                <option value="{{$t->id}}" {{old('tipo_id',$ticket->tipo_id)==$t->id?'selected':''}}>{{$t->nombre}}</option>
+                                            @endforeach
+                                        </select>
+
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="row">
@@ -293,7 +297,8 @@
             <script>
                 let servicios = [];
                 $(document).ready(function() {
-
+                    //var tempArray = <?php echo json_encode($tipos); ?>;
+                   // console.log("ayay:"+tempArray);
                     var nivel_usuario = {!! json_encode(Auth::user()->nivel)!!};
                     var clientes = {!! json_encode($clientes)!!};
 
@@ -329,7 +334,7 @@
                                 $("#fecha").removeClass("hidden");
                                 $("#hora").removeClass("hidden");
 
-                                $('#tipo').removeClass('hidden');
+                               // $('#tipo').removeClass('hidden');
                                 $('#tecnico').removeClass('hidden');
                                 $('#estacion').removeClass('hidden');
                             }
@@ -337,7 +342,7 @@
                             $( "#fecha" ).addClass( "hidden" );
                             $( "#hora" ).addClass( "hidden" );
 
-                            $('#tipo').addClass('hidden');
+                            //$('#tipo').addClass('hidden');
                             $('#tecnico').addClass('hidden');
                             $('#estacion').addClass('hidden');
                     }
@@ -401,6 +406,21 @@
 
                     $("#area_id").change(function(){
                         var id = $(this).children("option:selected").val();
+
+                        /*var tempArray = <?php echo json_encode($tipos); ?>;
+                        //console.log('chao '+tempArray[0].nombre);
+                         var conta=0;
+                         $("#tipo_id").empty(); 
+                         $("#tipo_id").append('<option value="0">-Seleccione-</option>');  
+                            tempArray.forEach(function(entry) {
+                                if (tempArray[conta].area_id==id){
+                                    console.log("holaaa: "+tempArray[conta]);
+                                    $("#tipo_id").append('<option value="'+tempArray[conta].id+'">'+tempArray[conta].nombre+'</option>');
+                                     }
+                        
+                                conta=conta+1;
+                    });*/
+
                         if(id == 3){
                             /*seleccionando por defecto nivel Terreno cuando el area sea Torre Control*/
                             $("#nivel_id option[value='3']").prop('selected', true);
@@ -408,7 +428,7 @@
                                 $("#fecha").removeClass("hidden");
                                 $("#hora").removeClass("hidden");
 
-                                $('#tipo').removeClass('hidden');
+                                //$('#tipo').removeClass('hidden');
                                 $('#tecnico').removeClass('hidden');
                                 $('#estacion').removeClass('hidden');
                             }
@@ -417,7 +437,7 @@
                             $( "#fecha" ).addClass( "hidden" );
                             $( "#hora" ).addClass( "hidden" );
 
-                            $('#tipo').addClass('hidden');
+                           // $('#tipo').addClass('hidden');
                             $('#tecnico').addClass('hidden');
                             $('#estacion').addClass('hidden');
                         }
@@ -435,7 +455,7 @@
                                 $("#fecha").removeClass("hidden");
                                 $("#hora").removeClass("hidden");
 
-                                $('#tipo').removeClass('hidden');
+                               // $('#tipo').removeClass('hidden');
                                 $('#tecnico').removeClass('hidden');
                                 $('#estacion').removeClass('hidden');
                             }
@@ -446,7 +466,7 @@
                             $( "#fecha" ).addClass( "hidden" );
                             $( "#hora" ).addClass( "hidden" );
 
-                            $('#tipo').addClass('hidden');
+                           // $('#tipo').addClass('hidden');
                             $('#tecnico').addClass('hidden');
                             $('#estacion').addClass('hidden');
 

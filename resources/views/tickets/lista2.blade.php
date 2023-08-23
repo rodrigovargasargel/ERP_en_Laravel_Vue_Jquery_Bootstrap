@@ -90,7 +90,7 @@
                                     <th>Servicio</th>
                                     <th>Creado Por</th>
                                     <th>Area Actual</th>
-                                   <!-- <th>Tecnico Asignado</th>-->
+                                  
                                     <th>Estado</th>
                                     <th>Archivos</th>
                                     <th>Opciones</th>
@@ -120,9 +120,7 @@
                                             {{@$ticket->updated_at}}
                                         </td>
                                         <td class="{{$clase}}">
-                                            @if($ticket->area=="Logistica")
                                             {{@$ticket->nombre_tipo}}
-                                                @endif
                                         </td>
                                         <td class="{{$clase}}">
                                             {{@$ticket->nombre_solicitante}}
@@ -154,6 +152,7 @@
                                         <td class="{{$clase}}">
                                             {{@$ticket->area}}
                                         </td>
+                                        
                                         <td class="{{$clase}}">
                                             @if(@$ticket->ticket_estado->nombre =="Ejecutado")
                                                 <span class="badge badge-primary"> {{@$ticket->estado}}</span>

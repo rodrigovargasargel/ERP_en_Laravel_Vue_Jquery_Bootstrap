@@ -110,18 +110,7 @@
                                     </div>
                                 </div>
 
-                                <div class="col-lg-4 hidden" id="tipo">
-                                    <div class="form-group">
-                                        <label for="">Tipo <span class="text-danger"> * Campo Obligatorio *</span></label>
-                                        <select name="tipo_id" id="tipo_id" value="{{old('tipo_id')}}" class="form-control">
-                                            <option value="">Seleccione Tipo</option>
-                                            @foreach ($tipos as $t)
-                                                <option value="{{$t->id}}" {{old('tipo_id')==$t->id?'selected':''}}>{{$t->nombre}}</option>
-                                            @endforeach
-                                        </select>
-
-                                    </div>
-                                </div>
+                                
                                 
                             </div>
                             <div class="row">
@@ -161,6 +150,18 @@
 
                                     </div>
                                 </div>   
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-4 " id="tipo">
+                                    <div class="form-group">
+                                        <label for="">Tipo <span class="text-danger"> * Campo Obligatorio *</span></label>
+                                        <select name="tipo_id" id="tipo_id" value="{{old('tipo_id')}}" class="form-control">
+                                            <option value="">Seleccione Tipo</option>
+                                           
+                                        </select>
+
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="row">
@@ -352,6 +353,18 @@
         @section('mijava')
             <script>
                 $(document).ready(function() {
+                    /* cargando tipos de tickes para filtrar segun area seleccionada */    
+                    var tempArray = <?php echo json_encode($tipos); ?>;
+                    var cont=0;
+                    //console.log(tempArray);
+                    tempArray.forEach(function(entry) {
+                        if (tempArray[cont].area_id==1){
+                            console.log(tempArray[cont]);
+                             $("#tipo_id").append('<option value="'+tempArray[cont].id+'">'+tempArray[cont].nombre+'</option>');
+                        }
+                        
+                        cont=cont+1;
+                    });
 
                     /*marcando por defecto estado creado*/
                     $("#select_estado option[value='1']").prop('selected', true);
@@ -418,7 +431,22 @@
                     }
 
                     $("#area_id").change(function(){
+
+
                         var id = $(this).children("option:selected").val();
+                         var conta=0;
+                         $("#tipo_id").empty(); 
+                         $("#tipo_id").append('<option value="">-Seleccione-</option>');  
+                            tempArray.forEach(function(entry) {
+                                if (tempArray[conta].area_id==id){
+                                    console.log("holaa:"+tempArray[conta]);
+                                    $("#tipo_id").append('<option value="'+tempArray[conta].id+'">'+tempArray[conta].nombre+'</option>');
+                                     }
+                        
+                                conta=conta+1;
+                    });
+                            
+
                         if(id == 3){
                             /*seleccionando por defecto nivel Terreno cuando el area sea Torre Control*/
                             $("#nivel_id option[value='3']").prop('selected', true);
@@ -436,7 +464,7 @@
                             $( "#fecha" ).addClass( "hidden" );
                             $( "#hora" ).addClass( "hidden" );
 
-                            $('#tipo').addClass('hidden');
+                            //$('#tipo').addClass('hidden');
                             $('#tecnico').addClass('hidden');
                             $('#estacion').addClass('hidden');
                         }
@@ -470,7 +498,7 @@
                             $( "#fecha" ).addClass( "hidden" );
                             $( "#hora" ).addClass( "hidden" );
 
-                            $('#tipo').addClass('hidden');
+                           // $('#tipo').addClass('hidden');
                             $('#tecnico').addClass('hidden');
                             $('#estacion').addClass('hidden');
 
