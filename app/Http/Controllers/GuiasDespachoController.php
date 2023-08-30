@@ -65,7 +65,7 @@ class GuiasDespachoController extends Controller
                 if(($a->nro_guia == "") || ($a->nro_guia == NULL)){
                     $to_return .= '<a class="btn-sm fa fa-edit fa-lg" onclick="modalFormulario('.$a->id.')" title="MODIFICAR"></a>';
                     if ($a->detalles > 0) {
-                        $to_return .= ' | <a class="generaPdf btn-sm fa fa-eye fa-lg" href="'.route('guia.send_guia_bsale', $a->id).'" target=”_blank” gd="'.$a->id.'" title="GENERAR PDF BORRADOR"></a> | 
+                        $to_return .= ' | <a class="generaPdf btn-sm fa fa-eye fa-lg" href="'.route('guia.send_guia_bsale', [$a->id,0]).'" target=”_blank” gd="'.$a->id.'" title="GENERAR PDF BORRADOR"></a> | 
                                     <a class="generaPdf btn-sm fa fa-paper-plane fa-lg" href="'.route('guia.send_guia_bsale', [$a->id,1]).'" target=”_blank” gd="'.$a->id.'" title="GENERAR GUIA PDF SII"></a>';
                     }
                     
@@ -168,10 +168,14 @@ class GuiasDespachoController extends Controller
         return $guiaBsale;
     }
 
-    public function get_guia_pdf_bsale($id){
+    public function get_guia_pdf_bsale($id, $tipo){
 
         $variables_globales = variables_globales::query()->get();
+        if ($tipo==1)
         $access_token = $variables_globales[0]['token_produccion'];
+        else 
+        $access_token = $variables_globales[0]['token_prueba'];
+        //$access_token = $variables_globales[0]['token_produccion'];
         //$access_token = $variables_globales[0]['token_prueba'];
 
         $url='https://api.bsale.cl/v1/documents/'.(int)$id.'.json';
@@ -245,12 +249,15 @@ class GuiasDespachoController extends Controller
         
     }
 
-    public function send_guia_bsale($id, $tipo=0){  // tipo es borrador o definitiva
+    public function send_guia_bsale($id, $tipo){  // tipo es borrador o definitiva
 
         $variables_globales = variables_globales::query()->get();
+        if ($tipo==1)
         $access_token = $variables_globales[0]['token_produccion'];
-        //$access_token = $variables_globales[0]['token_prueba'];
+        else 
+        $access_token = $variables_globales[0]['token_prueba'];
 
+        //dd ($access_token);
         $url='https://api.bsale.cl/v1/shippings.json';
 
         // Configura cabeceras
@@ -343,7 +350,7 @@ class GuiasDespachoController extends Controller
         }
         
         if (isset($respuesta["guide"]["id"])) {
-            return redirect('/guia/get_guia_pdf_bsale/'.$respuesta["guide"]["id"]);
+            return redirect('/guia/get_guia_pdf_bsale/'.$respuesta["guide"]["id"].'/'.$tipo);
         } else {
             return "No se generó guia, revise que los valores  no esten en cero ...";
         }

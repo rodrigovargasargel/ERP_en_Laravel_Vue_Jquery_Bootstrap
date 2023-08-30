@@ -773,7 +773,13 @@ class OrdenesCompraController extends Controller
             && ($oc->usuarios_crea == @Auth::user()->id)
             && ($oc->estado_oc < OrdenesCompra::STATUS_APROBADA)) {
             $oc->observaciones = $request->observaciones; $token = true;
-            $modificaciones .= " nueva observacion";
+            $modificaciones .= " con una nueva observacion";
+        }
+
+        if ($oc->empresa != $request->empresa){
+
+            $oc->empresa = $request->empresa; 
+            $modificaciones .= "  y cambio de Empresa";
         }
 
 

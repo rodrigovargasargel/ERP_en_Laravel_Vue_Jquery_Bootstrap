@@ -65,7 +65,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/guia/send_guia_bsale/{id}/{tipo?}', 'GuiasDespachoController@send_guia_bsale')->name('guia.send_guia_bsale');
         Route::get('/guia/get_guias_bsale', 'GuiasDespachoController@get_guias_bsale')->name('guia.get_guias_bsale');
         Route::get('/guia/get_guia_detalle_bsale/{id}', 'GuiasDespachoController@get_guia_detalle_bsale')->name('guia.get_guia_detalle_bsale');
-        Route::get('/guia/get_guia_pdf_bsale/{id}', 'GuiasDespachoController@get_guia_pdf_bsale')->name('guia.get_guia_pdf_bsale');
+        Route::get('/guia/get_guia_pdf_bsale/{id}/{tipo}', 'GuiasDespachoController@get_guia_pdf_bsale')->name('guia.get_guia_pdf_bsale');
         Route::get('/guia/dataGuias/{estado?}', 'GuiasDespachoController@dataGuias')->name('guia.dataGuias');
         Route::get('/guia/detalle/{id}', 'GuiasDespachoController@detalle')->name('guia.detalle');
         Route::post('/guia/store_detalle', 'GuiasDespachoController@store_detalle');

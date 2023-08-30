@@ -112,7 +112,7 @@
                                         <th  width="35%">Equipo</th>
                                         <th  width="35%">Observaciones</th>
                                         <th  width="10%">Valor</th>
-                                        <th  width="10%">Opciones</th>
+                                        <th  width="10%">Opcionesss</th>
                                     </tr>
                                 </thead>
                                 <tbody id="detalle_list">
