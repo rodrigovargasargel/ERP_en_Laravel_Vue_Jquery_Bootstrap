@@ -341,6 +341,7 @@ class GuiasDespachoController extends Controller
 
         //Esto es sólo para poder visualizar lo que se está retornando
         $respuesta = json_decode($response, true);
+        dd($respuesta);
 
         if (($tipo == 1) && (isset($respuesta["guide"]["id"]))) {
             $data->id_bsale = $respuesta["id"];
@@ -356,7 +357,7 @@ class GuiasDespachoController extends Controller
         }
         
 
-        dd($respuesta);
+       // dd($respuesta);
 
        /* $response = Http::post($url, [
             'Headers' => $headers,

@@ -30,7 +30,9 @@ class EmailAsignaOC extends Mailable
                                 OrdenesCompra::STATUS_APROBADA1 => "Orden de Compra aprobada por Finanzas",
                                 OrdenesCompra::STATUS_RECHAZO2 => "Orden de Compra rechazada por Gerencia",
                                 OrdenesCompra::STATUS_APROBADA2 => "Orden de Compra aprobada por Gerencia",
-                                OrdenesCompra::STATUS_ENVIADA => "Orden de Compra enviada a proveedor"
+                                OrdenesCompra::STATUS_ENVIADA => "Orden de Compra enviada a proveedor",
+                                
+                                OrdenesCompra::STATUS_BACKORDER => "Orden de Compra en backorder"
                             );
 
 

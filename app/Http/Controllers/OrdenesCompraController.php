@@ -702,7 +702,7 @@ class OrdenesCompraController extends Controller
             //'condiciones' => 'required',
             'observaciones' => 'required'
         ]);
-
+        
         if (($oc->usuarios_crea == @Auth::user()->id) && ($oc->estado_oc < OrdenesCompra::STATUS_APROBADA1)){
             $token_e = false;
             for ($i = 0; $i < 15 ; $i++) {     ///****  VALIDO QUE HAYAN EQUIPOS
@@ -748,25 +748,31 @@ class OrdenesCompraController extends Controller
 
         if ( isset($request->estado_oc) && ( $oc->estado_oc != $request->estado_oc )) {
             $oc->estado_oc = $request->estado_oc; $token = true; $cambio_estado = true;
+            
             if (($request->estado_oc == OrdenesCompra::STATUS_APROBADA2)  && (@Auth::user()->nivel_oc == 3)) {
                 $modificaciones .=  ". Finanzas realiza autorización excepcional de Gerencia." ;
+                //dd($request->empresa );
+
             }
             if (($request->estado_oc == OrdenesCompra::STATUS_CREADA) && ($request->empresa == 0)  && (@Auth::user()->id == $oc->usuarios_crea)) {
-                $modificaciones .=  ". Orden CBT autorizada." ;
+                $modificaciones .=  ". Orden CVT autorizada." ;
                 $oc->aprobacion1 = @Auth::user()->id;
                 $oc->aprobacion2 = @Auth::user()->id;
                 $oc->estado_oc = OrdenesCompra::STATUS_APROBADA2;
                 if(isset($request->observaciones) && ($request->observaciones != "")) $oc->observaciones = $request->observaciones;
+                
             }
 
             $modificaciones .= " nuevo estado = ".OrdenesCompra::getStatusText($request->estado_oc);
             if ((($request->estado_oc == OrdenesCompra::STATUS_RECHAZO1) || ($request->estado_oc == OrdenesCompra::STATUS_APROBADA1)) && (@Auth::user()->nivel_oc == 3)) {
                 $oc->aprobacion1 = @Auth::user()->id;
                 $oc->fecha_aprobacion1 = date('Y-m-d H:i');
+                
             }
             if ((($request->estado_oc == OrdenesCompra::STATUS_RECHAZO2) || ($request->estado_oc == OrdenesCompra::STATUS_APROBADA2)) && (@Auth::user()->nivel_oc == 4)) {
                 $oc->aprobacion2 = @Auth::user()->id;
                 $oc->fecha_aprobacion2 = date('Y-m-d H:i');
+               
             }
         }
         if (($oc->observaciones != $request->observaciones ) 
@@ -774,13 +780,15 @@ class OrdenesCompraController extends Controller
             && ($oc->estado_oc < OrdenesCompra::STATUS_APROBADA)) {
             $oc->observaciones = $request->observaciones; $token = true;
             $modificaciones .= " con una nueva observacion";
+          
         }
 
-        if ($oc->empresa != $request->empresa){
-
+        if (($oc->empresa != $request->empresa)&&($request->empresa != null)){
+            //dd('holaa: '.$request->empresa);
             $oc->empresa = $request->empresa; 
             $modificaciones .= "  y cambio de Empresa";
         }
+
 
 
         if ($token) $oc->save();
