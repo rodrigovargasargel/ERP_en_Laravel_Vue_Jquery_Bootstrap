@@ -314,7 +314,7 @@ class GuiasDespachoController extends Controller
             ]
         );
         //dd($body);
-
+        //hola 
         // Inicia cURL
         $session = curl_init($url);
 
@@ -341,7 +341,7 @@ class GuiasDespachoController extends Controller
 
         //Esto es sólo para poder visualizar lo que se está retornando
         $respuesta = json_decode($response, true);
-        dd($respuesta);
+        //dd($respuesta);
 
         if (($tipo == 1) && (isset($respuesta["guide"]["id"]))) {
             $data->id_bsale = $respuesta["id"];
