@@ -83,7 +83,8 @@
                                 <div class="col-lg-4">
                                         <div class="form-group">
                                             <label for="">Servicio</label>
-                                           <select name="servicios_id" style="border-color: green;" class="col-sm-10 form-control " value="{{old('servicios_id')}}"  id="select_servicios"  data-live-search="true">
+                                           <select name="servicios_id" style="border-color: green;" class=" col-sm-10 form-control " value="{{old('servicios_id')}}"  id="select_servicios"  data-live-search="true">
+                                            <option value="">-Selecione-</option>
                                             
                                             </select>
                                             <div class="btn_modal_cliente" id="btn_modal_cliente" style="display: none;">
@@ -591,10 +592,11 @@
                                
 
                                 for(var i=0; i<data.servicios.length; i++){
-                                // console.log('servicios2: '+data.servicios);
+                                 console.log('servicios2: '+data.servicios);
                                     $("#select_servicios").append("<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].Codigo  +" - "+data.servicios[i].Descripcion+"  - "+data.servicios[i].Conexion+"  -   "+data.servicios[i].Direccion+ " " +data.servicios[i].estado_servicios.nombre+"</option>")
                                 }
-
+                                 //$("#select_servicios").addClass("selectpicker");
+                                 $("#select_servicios").selectpicker('refresh');     
                                 $("#modal-body").html(htm_cliente);
                                 $("#btn_modal_cliente").css('display','block');
 

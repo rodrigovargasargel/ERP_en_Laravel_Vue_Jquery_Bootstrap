@@ -137,7 +137,7 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-lg-4">
+                                <div class="col-lg-4" style="display: none;">
                                     <div class="form-group">
                                         <label for="">Nivel</label>
                                         <select name="nivel_id" id="nivel_id" value="{{old('nivel_id',$ticket->nivel_id)}}" class="form-control">
@@ -382,7 +382,7 @@
                                 servicios = data.servicios;
                                 let opciones = ``;
                                 servicios.forEach(ser => {
-                                    opciones += `<option value="${ser.Id}">${ser.Codigo} ${ser.Conexion}</option>`;
+                                    opciones += `<option if(`+servicios_id+` == `+ser.Id+`) selected  value="${ser.Id}">${ser.Codigo} ${ser.Conexion}</option>`;
                                 });
                                 /* for(var i=0; i<data.servicios.length; i++){
                                 // console.log('servicios2: '+data.servicios);
@@ -391,6 +391,7 @@
                                 } */
                                 $('#select_servicios').html(opciones);
                                 console.log('opciones',opciones);
+                                //$("#select_servicios").selectpicker('refresh'); 
                                 //$("#select_servicios option[value='"+servicios_id+"']").prop('selected', true);
 
 
@@ -540,6 +541,7 @@
                                 });
 
                                 $('#select_servicios').html(opciones);
+                                $("#select_servicios").selectpicker('refresh'); 
                                 console.log('opciones',opciones);
                             },
                             error: function (data) {
