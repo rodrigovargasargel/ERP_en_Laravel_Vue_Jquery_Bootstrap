@@ -10,6 +10,7 @@
                 <th> Area </th>
                 <th>Creado Por</th>
                 <th> Estado</th>
+                <th> Tipo</th>
                 <th >Comentario</th>
 
             </tr>

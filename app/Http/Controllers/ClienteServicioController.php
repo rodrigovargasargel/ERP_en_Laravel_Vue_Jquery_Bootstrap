@@ -73,9 +73,9 @@ class ClienteServicioController extends Controller
 
 	public function tickets($id_cliente){
 
-	        $tickets=Ticket::query()->with('usuario')->with('ticket_origen')->with('ticket_area')->with('ticket_estado')->where('cliente_id','=',$id_cliente);
+	        $tickets=Ticket::query()->with('usuario')->with('ticket_origen')->with('ticket_area')->with('ticket_estado')->with('ticket_tipo')
+                    ->where('cliente_id','=',$id_cliente);
             return DataTables::of($tickets)
-
                 ->rawColumns(['tickets'])
                 ->make(true);
 

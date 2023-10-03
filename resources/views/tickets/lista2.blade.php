@@ -54,16 +54,26 @@
                         <div class="col-lg-8 ">
                             <form name="filtro" id="filtro" method="put" action="{{ url('tickets/show') }}">
                                 {{csrf_field()}} {{ method_field('PUT') }}
-                                <div class="col-lg-3 pull-left" >
-                                   <input type="button" class="btn btn-danger" name="TraerTickets" value="Traer Todos los Tickets" onclick=" $('#toggleSpinners').click(); this.form.submit();">     
+                                
+                                <div class="col-lg-5">
+                                 <select value="{{old('cliente_id')}}"  style="border-color: green;" class="selectpicker col-sm-10 form-control" name="cliente" id="cliente"   data-live-search="true" onchange="$('#toggleSpinners').click(); this.form.submit()">
+                                            <option value="0">Seleccione Cliente</option>
+                                            @foreach($clientes as $c)
+                                                <option value="{{$c->rut}}" rut="{{$c->rut}}" {{old('cliente_id')==$c->id?'selected':''}}>{{$c->nombre}} {{$c->rut}}-{{$c->dv}}</option>
+                                            @endforeach
+
+                                        </select>
                                 </div>
-                                <div class="col-lg-9">
+                                                                <div class="col-lg-4">
                                     <select class="selectpicker form-control " style="border-color: green;" name="area" id="area" data-live-search="true" onchange="$('#toggleSpinners').click(); this.form.submit()" >
                                         <option value=0>-Todas las Areas-</option>
                                         @foreach($areas as $area)
                                             <option value="{{$area->id}}" {{ $areaold ==$area->id ? 'selected' : '' }} id="{{$area->id}}">{{$area->nombre}} </option>
                                         @endforeach
                                     </select>
+                                </div>
+                                <div class="col-lg-3 pull-right " >
+                                   <input type="button" class="btn btn-danger" name="TraerTickets" value="Traer Todos los Tickets" onclick=" $('#toggleSpinners').click(); this.form.submit();">     
                                 </div>
 
                             </form>

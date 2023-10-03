@@ -47,8 +47,9 @@ class TicketController extends Controller
        //dd($tickets);
         $tickets2= view_tickets::query()->where('estado','<>', 'Cerrado')->get();
        // dd($tickets2);
+        $clientes = Cliente::all();
         $areas = TicketArea::all();
-        return view('tickets.lista2',['tickets'=>$tickets2, 'areas'=>$areas]);
+        return view('tickets.lista2',['tickets'=>$tickets2, 'areas'=>$areas, 'clientes'=>$clientes  ]);
 
     }
 
@@ -61,7 +62,7 @@ class TicketController extends Controller
          $checklists = Checklist::with(['secciones','secciones.parametros'])->get();
          //dd($checklists);
          return view('tickets.detalle',['ticket'=>$ticket,'checklists'=>$checklists,'respuestas'=>$respuestas]);*/
-
+         $clientes = Cliente::all();    
         if ($request->area !=0)
                     //$tickets = Ticket::with(['ticket_origen'])->with('usuario')->with('archivos')->where('area_id','=',$request->area)->orderby('id','desc')->get();
         $tickets= view_tickets::query()->where('area_id','=',$request->area)->get();
@@ -71,12 +72,22 @@ class TicketController extends Controller
 
             if($request->submit == "TraerTickets")
                  $tickets= view_tickets::query()->get();
+
+
         $areas = TicketArea::all();
         $area_old=$request->area;
 
+         if ($request->cliente !=0) {
+         $tickets= view_tickets::query()->where('rut','=',$request->cliente)->get();
+         $cliente_old=$request->cliente ;
+         }
+         else{
 
+           $tickets= view_tickets::query()->get(); 
+           $cliente_old =0;
+         }          
         // dd($tickets);
-        return view('tickets.lista2',['tickets'=>$tickets, 'areas'=>$areas, 'area_old'=>$area_old]);
+        return view('tickets.lista2',['tickets'=>$tickets, 'areas'=>$areas, 'area_old'=>$area_old, 'clientes'=>$clientes, 'cliente_old'=>$cliente_old ]);
     }
 
 

@@ -442,6 +442,7 @@
                 { data: 'ticket_area.nombre', name: 'Area'},
                 { data: 'usuario.nombre', name: 'Usuario'},
                 { data: 'ticket_estado.nombre', name: 'Estado'},
+                { data: 'ticket_tipo.nombre', name: 'ticket_tipo'},
                 { data: 'descripcion', name: 'descripcion'}
 
 
