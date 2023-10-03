@@ -60,7 +60,7 @@
                                  <select   style="border-color: green;" class="selectpicker col-sm-10 form-control text-success" name="cliente" id="cliente"   data-live-search="true" onchange="$('#toggleSpinners').click(); this.form.submit()">
                                             <option value="0">-Seleccione Cliente-</option>
                                             @foreach($clientes as $c)
-                                                <option value="{{$c->rut}}" rut="{{$c->rut}}" {{old('cliente_id')==$c->id?'selected':''}}>{{$c->nombre}} {{$c->rut}}-{{$c->dv}}</option>
+                                                <option value="{{$c->rut}}" rut="{{$c->rut}}" >{{$c->nombre}} {{$c->rut}}-{{$c->dv}}</option>
                                             @endforeach
 
                                         </select>
