@@ -67,7 +67,7 @@ class TicketController extends Controller
 
             if($request->submit == "TraerTickets")
                  $tickets= view_tickets::query()->get();
-             
+
         if ($request->area !=0)
                     //$tickets = Ticket::with(['ticket_origen'])->with('usuario')->with('archivos')->where('area_id','=',$request->area)->orderby('id','desc')->get();
         $tickets= view_tickets::query()->where('area_id','=',$request->area)->get();
@@ -82,6 +82,7 @@ class TicketController extends Controller
          if ($request->cliente !=0) {
          $tickets= view_tickets::query()->where('rut','=',$request->cliente)->get();
          $cliente_old=$request->cliente ;
+          $area_old=0;
          }
          else{
 
