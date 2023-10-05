@@ -74,7 +74,7 @@
                                     </select>
                                 </div>
                                 <div class="col-lg-2 pull-right " >
-                                   <input type="button" class="btn btn-danger" name="TraerTickets" value="Traer Todos los Tickets" onclick=" $('#toggleSpinners').click(); this.form.submit();">     
+                                   <input type="button" class="btn btn-danger" id="TraerTickets" name="TraerTickets" value="Traer Todos los Tickets" onclick=" $('#toggleSpinners').click(); this.form.submit();">     
                                 </div>
 
                             </form>
