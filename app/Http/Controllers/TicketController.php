@@ -63,14 +63,7 @@ class TicketController extends Controller
          //dd($checklists);
          return view('tickets.detalle',['ticket'=>$ticket,'checklists'=>$checklists,'respuestas'=>$respuestas]);*/
          $clientes = Cliente::all();    
-        
-
-            if($request->submit == "TraerTickets")
-                 $tickets= view_tickets::query()->get();
-
-                   
-
-
+                            
         $areas = TicketArea::all();
         $area_old=$request->area;
 
@@ -81,16 +74,19 @@ class TicketController extends Controller
          }
          else{
 
-            if ($request->area !=0)
-                    
+            if ($request->area !=0)                    
                 $tickets= view_tickets::query()->where('area_id','=',$request->area)->get();
-                else
-            
+                else            
                  $tickets= view_tickets::query()->where('estado','<>', 'Cerrado')->get(); 
+
+            
 
          
            $cliente_old =0;
          } 
+
+         if($request->submit == "TraerTickets")
+                 $tickets= view_tickets::query()->get();
 
          
         // dd($tickets);
