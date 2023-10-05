@@ -77,19 +77,21 @@ class TicketController extends Controller
          }
          else{
 
-            if ($request->area !=0)                    
-                $tickets= view_tickets::query()->where('area_id','=',$request->area)->get();
-                else  
-                {   
+            if ($request->area !=0) {
 
-                   
+
+                $tickets= view_tickets::query()->where('area_id','=',$request->area)->get();
+                }   
+               
+                else  
+                {                    
                     
 
                    
                         $tickets= view_tickets::query()->get();
                         $area_old=0;
                  }
-             }
+             
 
             
 
