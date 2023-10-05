@@ -85,7 +85,7 @@ class TicketController extends Controller
                    
                     
 
-                    else{
+                   
                         $tickets= view_tickets::query()->get();
                         $area_old=0;
                  }
