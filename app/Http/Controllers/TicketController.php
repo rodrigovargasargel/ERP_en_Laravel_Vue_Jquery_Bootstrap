@@ -76,8 +76,11 @@ class TicketController extends Controller
 
             if ($request->area !=0)                    
                 $tickets= view_tickets::query()->where('area_id','=',$request->area)->get();
-                else            
+                else  
+                {          
                  $tickets= view_tickets::query()->where('estado','<>', 'Cerrado')->get(); 
+                 $area_old=0;
+             }
 
             
 
