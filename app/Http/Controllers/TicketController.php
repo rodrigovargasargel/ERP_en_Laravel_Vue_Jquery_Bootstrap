@@ -309,9 +309,9 @@ class TicketController extends Controller
         $ticket_niveles = TicketNivel::all();
         $ticket_horarios = TicketHorario::all();
         
-        if($ticket->nivel_id == 2 || $ticket->nivel_id == 3){
-            $tecnicos = User::where('tipo_usuario',$ticket->nivel_id)->orderBy('nombre')->get();
-        }
+        
+        $tecnicos = User::where('tipo_usuario','3')->orderBy('nombre')->get();
+        
 
         return view('tickets.editar',[
             'origenes'=> $ticket_origen,

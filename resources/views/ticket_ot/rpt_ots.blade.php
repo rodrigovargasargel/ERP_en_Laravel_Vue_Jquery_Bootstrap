@@ -32,21 +32,7 @@
 
         </div>
     </div>
-        <div class="wrapper wrapper-content animated fadeInRight">
-            <div class="row">
-                
-            </div>
-            <div class="row">
-                <table class="table">
-                    <thead>
-                        <th>Técnico Asigano</th>
-                        <th>Asignado y Agendado</th>
-                        <th>Ejecutado</th>
-                        <th>Cerrado</th>
-                    </thead>
-                </table>
-            </div>
-        </div>    
+          
 
     <div class="wrapper wrapper-content animated fadeInRight">
         <div class="row">

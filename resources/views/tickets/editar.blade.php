@@ -125,7 +125,7 @@
                                     <div class="form-group">
                                         <label >Tipo  <span class="text-danger"> * Tipo de Ticket *</span></label>
                                         <option value="">Seleccione Tipo</option>
-                                        <select name="tipo_id" value="{{old('tipo_id',$ticket->tipo_id)}}" class="form-control">
+                                        <select name="tipo_id" value="{{old('tipo_id',$ticket->tipo_id)}}" class="selectpicker form-control" data-live-search="true">
                                             <option value="">Seleccione Tipo</option>
                                             @foreach ($tipos as $t)
                                                 <option value="{{$t->id}}" {{old('tipo_id',$ticket->tipo_id)==$t->id?'selected':''}}>{{$t->nombre}}</option>
@@ -152,7 +152,7 @@
                                 <div class="col-lg-4 hidden" id="tecnico">
                                     <div class="form-group" >
                                             <label for="">Técnico</label>
-                                            <select value="{{old('tecnico_id',$ticket->tecnico_id)}}" name="tecnico_id" id="select_tecnicos" class="form-control">
+                                            <select value="{{old('tecnico_id',$ticket->tecnico_id)}}" name="tecnico_id" id="select_tecnicos" class=" selectpicker form-control" data-live-search="true">
                                                 <option value="">Seleccione Técnico</option>
                                                 @foreach ($tecnicos as $t)
                                                     <option value="{{$t->id}}" {{old('tecnico_id',$ticket->tecnico_id)==$t->id?'selected':''}}>{{$t->nombre}}</option>
@@ -164,7 +164,7 @@
                                 <div class="col-lg-4 hidden" id="estacion">
                                     <div class="form-group">
                                             <label for="">Estacion</label>
-                                            <select value="{{old('estacion_id',$ticket->estacion_id)}}" name="estacion_id" class="form-control">
+                                            <select value="{{old('estacion_id',$ticket->estacion_id)}}" name="estacion_id" class="selectpicker form-control" data-live-search="true">
                                                 <option value="">Seleccione Estación</option>
                                                 @foreach ($estaciones as $e)
                                                     <option value="{{$e->id}}" {{old('estacion_id',$ticket->estacion_id)==$e->id?'selected':''}}>{{$e->nombre}}</option>
@@ -195,7 +195,7 @@
                                 <div class="col-lg-4">
                                     <div class="form-group">
                                         <label for="">Servicio</label>
-                                    <select name="servicios_id" value="{{old('servicios_id',$ticket->servicios_id)}}" class="form-control" id="select_servicios">
+                                    <select name="servicios_id" value="{{old('servicios_id',$ticket->servicios_id)}}" class="form-control" id="select_servicios" data-live-search="true" >
                                         
                                         </select>
                                     </div>
@@ -353,7 +353,7 @@
                     var cliente_id = {!! json_encode(old('cliente_id',$ticket->cliente_id)) !!};
                     console.log('cliente_id',cliente_id);
                     if(cliente_id){
-                        console.log('siiiiiiiiii');
+                        //console.log('siiiiiiiiii');
                         //viejo  codigo buscar rut
                         var opcion = $('#select_cliente').find('option:selected');
                         var rut = opcion.attr("rut"); 
@@ -376,20 +376,24 @@
 
                             //dataType: 'json',
                             success: function (data) {
-                                console.log('serviciosssssssssssssssss: ',data.servicios);
+                                console.log('serviciosssssssssssssssss: ',servicios_id);
                                 //$("#select_servicios").empty();
                                 servicios = [];
                                 servicios = data.servicios;
-                                let opciones = ``;
+                                var opciones = '';
                                 servicios.forEach(ser => {
-                                    opciones += `<option if(`+servicios_id+` == `+ser.Id+`) selected  value="${ser.Id}">${ser.Codigo} ${ser.Conexion}</option>`;
+                                    opciones += '<option if('+servicios_id+' == '+ser.Id+') "selected"  value="'+ser.Id+'" >'+ser.Codigo+' '+ ser.Conexion + '</option>';
                                 });
+
                                 /* for(var i=0; i<data.servicios.length; i++){
                                 // console.log('servicios2: '+data.servicios);
                                 opciones += "<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].mantenedor_servicios.servicio +" "+data.servicios[i].Descripcion+" "+data.servicios[i].Conexion+"</option>";
                                     //$("#select_servicios").append("<option value='"+data.servicios[i].Id+"'> "+data.servicios[i].mantenedor_servicios.servicio +" "+data.servicios[i].Descripcion+" "+data.servicios[i].Conexion+"</option>")
                                 } */
-                                $('#select_servicios').html(opciones);
+                               // $("#select_servicios").selectpicker("refresh");
+                                $("#select_servicios").html(opciones);
+                                $("#select_servicios").selectpicker("refresh");
+                                   
                                 console.log('opciones',opciones);
                                 //$("#select_servicios").selectpicker('refresh'); 
                                 //$("#select_servicios option[value='"+servicios_id+"']").prop('selected', true);
