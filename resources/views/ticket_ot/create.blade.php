@@ -122,6 +122,15 @@
 					<input type="text" name="descripcion" class="form-control" value="{{ old('descripcion') }}">
 				</div>
 			</div>
+			<!--
+			<div class="col-xs-12 col-sm-6 col-md-8">
+				<strong> Instruccion especial:</strong>
+				<div class="form-group ">
+			<textarea name="instruccion" cols=10 rows="5"  class="form-control" value="{{ old('instruccion') }}">
+			</textarea>
+				</div>
+			</div>
+			-->
 		</div>
 
 		<hr>

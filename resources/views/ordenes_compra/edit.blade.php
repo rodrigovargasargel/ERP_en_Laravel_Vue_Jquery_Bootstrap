@@ -207,11 +207,13 @@
 							selected
 						@endif						
 						> -- TELEDATA -- </option>
-						<option value="0"
-						@if ($data->empresa == 0 )
-							selected
-						@endif
-						> -- CVT -- </option>
+							@if (@Auth::user()->empresa_id == 2)
+								<option value="0"
+								@if ($data->empresa == 0 )
+									selected
+								@endif
+								> -- CVT -- </option>
+							@endif
 					</select>
 				@else
 					<p>

@@ -190,6 +190,8 @@ function clean_text($string)
                      </p>
                      <p>
                      <p> Deuda anterior: '.$respuesta.'</p>
+                     <p> Puede Pagar en el siguiente Link:  <h3><a target="_blank" href="https://teledata.cl/"> Pague Aquí </a></h3>
+                     <p>
                      <br>
                      Le recordamos que al tener un documento emitido y otro vencido, (es decir 2 documentos impagos), es motivo de aplicar corte comercial de forma automática, por lo tanto, le sugerimos que pueda regularizar el pago cuanto antes, para evitar ésta posible futura suspensión.
 

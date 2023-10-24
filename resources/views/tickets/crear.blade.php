@@ -197,7 +197,7 @@
                                 <div class="col-lg-4 hidden" id="tecnico">
                                     <div class="form-group">
                                             <label for="">Técnico</label>
-                                            <select value="{{old('tecnico_id')}}" name="tecnico_id" id="select_tecnicos" class="form-control" >
+                                            <select value="{{old('tecnico_id')}}" name="tecnico_id" id="select_tecnicos" class="selectpicker form-control" data-live-search="true" >
                                                 <option value="">Seleccione Técnico</option>
                                                 @foreach ($tecnicos as $t)
                                                     <option value="{{$t->id}}" {{old('tecnico_id')==$t->id?'selected':''}}>{{$t->nombre}}</option>
