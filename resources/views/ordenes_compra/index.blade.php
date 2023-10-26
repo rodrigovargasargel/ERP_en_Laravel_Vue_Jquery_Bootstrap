@@ -169,7 +169,7 @@ var url_data = "{{ url('ocs_datatable') }}/"
         });
 
         tabla = $('.dataTabless').DataTable({
-            pageLength: 25,
+            pageLength: 1000,
             responsive: true,
             serverSide: true,
             processing: true,
@@ -178,8 +178,8 @@ var url_data = "{{ url('ocs_datatable') }}/"
             dom: '<"html5buttons"B>lTfgitp',
             search: { caseInsensitive: true },
             buttons: [
-                {extend: 'excel', title: 'Solicitudes de Órdenes de Compra Teledata'},
-                {extend: 'pdf', title: 'Solicitudes de Órdenes de Compra Teledata'},
+                {extend: 'excel', title: 'Órdenes de Compra Teledata'},
+                {extend: 'pdf', title: 'Órdenes de Compra Teledata'},
                 {extend: 'print',
                     customize: function (win){
                         $(win.document.body).addClass('white-bg');
