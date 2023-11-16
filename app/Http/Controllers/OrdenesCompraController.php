@@ -624,6 +624,7 @@ class OrdenesCompraController extends Controller
      * @param  \App\OrdenesCompra  $ordenesCompra
      * @return \Illuminate\Http\Response
      */
+
     public function show(OrdenesCompra $oc)
     {
         $data = $oc;
@@ -815,6 +816,9 @@ class OrdenesCompraController extends Controller
             $usuarios = collect([]);
             if ($oc->estado_oc == OrdenesCompra::STATUS_CREADA ) {
                 $usuarios = User::select('email')->where('nivel_oc', 3)->get();
+                if ($request->empresa==0)
+                    $usuarios = User::select('email')->where('empresa_id', 2)->get();
+
                 $cc_user = User::select('email')->where('id', $oc->usuarios_crea)->first();
             } elseif ( $oc->estado_oc == OrdenesCompra::STATUS_RECHAZO1 ) {
                 $usuarios = User::select('email')->where('id', @Auth::user()->id)->get();
@@ -832,6 +836,11 @@ class OrdenesCompraController extends Controller
                                                               $q->where('id', @Auth::user()->id)
                                                                 ->orWhere('nivel_oc','>', 2);
                                                           })->get();
+                
+        //***** cuando la oc es de CVT envia correos solo a usuarios cvt
+                if ($request->empresa==0)
+                    $usuarios = User::select('email')->where('empresa_id', 2)->get();
+
                 $cc_user = User::select('email')->where('id', $oc->usuarios_crea)->first();
             }
 
@@ -856,7 +865,7 @@ class OrdenesCompraController extends Controller
                     foreach ($usuarios as $value) {
                         $emilio .= " - " . $value;
                     }
-                    $msge_email = 'Orden de Compra registrada correctamente. E-mail enviado a '.$emilio;
+                    $msge_email = 'Orden de Compra registrada correctamente.'.$request->empresa .' E-mail enviado a '.$emilio;
                 }
             } else {
                 $msge_email = 'Orden de Compra registrada correctamente. No se encontró correo de aprobador para envío de E-mail... ';

@@ -313,7 +313,8 @@ class TicketOtController extends Controller
         $new_ot = TicketOt::create([   'ticket_id' => $request->ticket_id,
                                        'usuario_id' => Auth::user()->id,
                                        'estado_id' => $estado,
-                                       'descripcion' => $request->descripcion ]);
+                                       'descripcion' => $request->descripcion,
+                                       'instruccion_especial'=>$request->instruccion_especial, ]);
 
         TicketComentario::create([  'usuarios_id' => Auth::user()->id,
                                     'comentario' => $request->descripcion,
