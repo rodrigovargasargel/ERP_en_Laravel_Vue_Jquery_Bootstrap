@@ -124,7 +124,7 @@
 			</div>
 		
 			<div class="col-xs-12 col-sm-6 col-md-8">
-				<strong class="text-danger"> Instruccion especial:</strong>
+				<strong class="text-danger"> Instrucción Especial:</strong>
 				<div class="form-group ">
 			<textarea style="border-color: green;" name="instruccion_especial" id="instruccion_especial" cols=10 rows="5"  class="form-control" value="{{ old('instruccion_especial') }}">{{ old('instruccion_especial') }}
 			</textarea>
