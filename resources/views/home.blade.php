@@ -288,8 +288,8 @@
 
 
 
-           // console.log(tkt_creados);
-           // console.log(tkt_modificados);
+            console.log("creados: "+tkt_creados);
+            console.log("modificados: "+tkt_modificados);
             //Flot Bar Chart
 
 
@@ -339,8 +339,8 @@
             })
 
 
-           // console.log("hello..+ " + data2);
-           // console.log("holaaaa..+ " + data3);
+            console.log("hello..+ " + data2);
+            console.log("holaaaa..+ " + data3);
 
             var dataset = [
                 {

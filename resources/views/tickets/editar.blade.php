@@ -382,7 +382,11 @@
                                 servicios = data.servicios;
                                 var opciones = '';
                                 servicios.forEach(ser => {
-                                    opciones += '<option if('+servicios_id+' == '+ser.Id+') "selected"  value="'+ser.Id+'" >'+ser.Codigo+' '+ ser.Conexion + '</option>';
+                                    if(servicios_id == ser.Id)
+                                    opciones += '<option  selected="selected" value="'+ser.Id+'" >'+ser.Codigo+' '+ ser.Conexion + '</option>';
+                                    else
+                                        opciones += '<option   value="'+ser.Id+'" >'+ser.Codigo+' '+ ser.Conexion + '</option>';
+
                                 });
 
                                 /* for(var i=0; i<data.servicios.length; i++){
