@@ -63,6 +63,11 @@ class facturaController extends Controller
             $cliente_old=null;
         }
 
+        if (($request->id_doc != null) && ($request->id_doc != "")){
+            $facturas=factura::query()->with('clasificacion')->with('detalle')->with('cliente')->with('pagos')->with('devoluciones')->where('EstatusFacturacion','!=',0)->where('Id','=',$request->id_doc)->orderBy('Id','Desc')->get();
+            $cliente_old=null;
+        }
+
             // dd($facturas);
         return view('facturacion.facturas',['facturas'=>$facturas,'clientes'=>$clientes, 'tipo_pago'=>$tipo_pago,'cliente_old'=>$cliente_old]);
 

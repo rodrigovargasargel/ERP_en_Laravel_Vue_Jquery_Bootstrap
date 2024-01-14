@@ -52,9 +52,12 @@
                                 <form name="filtro" id="filtro" method="post" action="{{ url('facturacion/lista_filtro') }}">
                                     {{csrf_field()}}
                                     <div class="col-lg-3 pull-left" >
+                                    <input type="number" class="form-control" name="id_doc" id="id_doc" placeholder="ID de  Documento" >
+                                    </div>
+                                    <div class="col-lg-3 pull-left" >
                                     <input type="number" class="form-control" name="num_doc" id="num_doc" placeholder="Numero Documento" >
                                     </div>
-                                    <div class="col-lg-9">
+                                    <div class="col-lg-6">
                                     <select class="selectpicker form-control " style="border-color: green;" name="cliente" id="cliente" data-live-search="true" onchange="$('#toggleSpinners').click(); this.form.submit()" >
                                         <option value="">-Digite y Seleccione Cliente-</option>
                                         @foreach($clientes as $cliente)
@@ -517,6 +520,19 @@
        //*****************FILTRO NUM DOC*********************************
 
        $('#num_doc').keypress(function(event){
+           var keycode = (event.keyCode ? event.keyCode : event.which);
+           //console.log('hola: '+keycode);
+           if(keycode === 13){
+               //console.log('le achuntaste: '+keycode);
+               $('#toggleSpinners').click();
+               $('#filtro').submit();
+
+           }
+       });
+
+       //*****************FILTRO ID DOC*********************************
+
+       $('#id_doc').keypress(function(event){
            var keycode = (event.keyCode ? event.keyCode : event.which);
            //console.log('hola: '+keycode);
            if(keycode === 13){
