@@ -231,13 +231,14 @@
                                             <small>{{$concepto['Concepto']}} </small>
                                         </td>
                                         <td class="{{$estilo}}">
-                                            <small>{{number_format($total,0,',','.')}} </small>
+                                            <small>{{number_format($total,0,'.',',')}} </small>
+                                          <!--<small>{{$total}} </small>-->
                                         </td>
 
 
                                         <td class="{{$estilo}}">
                                             @if($pagos > 0)
-                                               <a href="#" title="Ver Pagos"  data-toggle="modal" data-target="#myModal2" onclick="modal_pagos(this)" id="{{$index}}"> <small><i class="fa fa-eye"></i> {{number_format($pagos,0,',','.')}} </small></a>
+                                               <a href="#" title="Ver Pagos"  data-toggle="modal" data-target="#myModal2" onclick="modal_pagos(this)" id="{{$index}}"> <small><i class="fa fa-eye"></i> {{number_format($pagos,0,'.',',')}} </small></a>
                                                 @else
                                                 <small>{{$pagos}} </small>
                                                 @endif
@@ -343,7 +344,7 @@
 
                            </tbody>
                            <tfoot>
-                           <tr><td colspan="5"></td><td id="tot_neto">Total Facturado: </td><td id="tot_tot"><label>{{number_format($total_facturado,0,',','.')}}</label></td><td id="tot_pago">Total Saldo :</td><td id="tot_saldo"><label>{{number_format($total_saldo,0,',','.')}}</label></td><td><label>{{number_format($total_afavor,0,',','.')}}</label></td><td></td></tr>
+                           <tr><td colspan="5"></td><td id="tot_neto">Total Facturado: </td><td id="tot_tot"><label>{{number_format($total_facturado,0,'.',',')}}</label></td><td id="tot_pago">Total Saldo :</td><td id="tot_saldo"><label>{{number_format($total_saldo,0,'.',',')}}</label></td><td><label>{{number_format($total_afavor,0,'.',',')}}</label></td><td></td></tr>
                            </tfoot>
 
                        </table>
