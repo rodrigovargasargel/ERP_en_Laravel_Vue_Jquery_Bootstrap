@@ -51,6 +51,7 @@
                                     <th>Nombre Cliente</th>
                                     <th>Servicio</th>
                                     <th>Código</th>
+                                    <th>Grupo</th>
                                     <th>Conexión</th>
                                     <th>Direccion </th>
                                     <th>Valor UF</th>
@@ -86,6 +87,9 @@
                                         </td>
                                         <td>
                                             {{$servicio->codigo}}
+                                        </td>
+                                         <td>
+                                            {{$servicio->grupo}}
                                         </td>
                                         <td>
                                             {{$servicio->conexion}}
