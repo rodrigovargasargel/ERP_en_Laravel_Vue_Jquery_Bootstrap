@@ -52,10 +52,10 @@ display: inline-block;
 <div class=" text-center justify-content-center">
     <div class="loginscreen animated fadeInRight text-center justify-content-center" >
         <div class="row text-center justify-content-center">
-            <div class=" text-center col-lg-6 col-lg-offset-2 justify-content-center" style="opacity: 0.6; padding-top: 100px;">
+            <div class=" text-center col-lg-6 col-lg-offset-2 justify-content-center" style="opacity: 0.8; padding-top: 100px;">
                 <div class="ibox float-e-margins text-center justify-content-center">
                     <div class="ibox-title">
-                        <span><img  src="{!! asset('img/logo_blanco.png')  !!}"> <h3 style="color: #0a0a0a;"><strong>TELEDATA ERP</strong> </h3></span>
+                        <span><img  src="{!! asset('img/logo_grande.png')  !!}"> <h3 style="color: #0a0a0a;"><strong>ERP</strong> </h3></span>
                     </div>
 
                     <div class= "ibox-content text-center justify-content-center"  >
