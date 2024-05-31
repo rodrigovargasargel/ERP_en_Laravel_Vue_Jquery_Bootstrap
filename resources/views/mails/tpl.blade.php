@@ -322,6 +322,10 @@
                                         </b><br><br>
 
                                         <hr>
+
+                                        <b>Puede Pagar online en el siguiente Link</b><br><br>
+                                        <b><a href="https://www.teledata.cl">Pague Aquí</a></b><br><br>
+
                                         <b>Para transferencia o depósitos, los datos de nuestra cuenta son:</b><br><br>
                                         RAZÓN SOCIAL:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>TELEDATA CHILE SPA.</b><br>
                                         RUT:              &nbsp; <b>76.722.248-3</b><br>
