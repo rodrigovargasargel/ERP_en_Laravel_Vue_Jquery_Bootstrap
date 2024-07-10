@@ -48,7 +48,7 @@
         <div class="ibox float-e-margins collapsed">
             <div class="ibox-title">
                 <div></div>
-                <h1><b> @php echo count($pendientes); @endphp Servicios pendientes de Activaciónnn: </b></h1>
+                <h1><b> @php echo count($pendientes); @endphp Servicios pendientes de Activación: </b></h1>
                 <div class="ibox-tools">
                     <a class="collapse-link">
                         <i class="fa fa-chevron-up"></i>
