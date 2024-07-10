@@ -44,10 +44,10 @@
 <h3><img src="{!! asset('img/logo_ico.png') !!}">  DASHBOARD - {{@Auth::user()->nombre}}</h3> <h4 class="text-success"></h4>
 <div class="row">
     <div class="col-md-12">
-        <div>@php echo ("hii ". $tickets_creados);@endphp</div>
+        <div></div>
         <div class="ibox float-e-margins collapsed">
             <div class="ibox-title">
-                <div>@php echo ("hii ". $tickets_gestionados);@endphp</div>
+                <div></div>
                 <h1><b> @php echo count($pendientes); @endphp Servicios pendientes de Activaciónnn: </b></h1>
                 <div class="ibox-tools">
                     <a class="collapse-link">
