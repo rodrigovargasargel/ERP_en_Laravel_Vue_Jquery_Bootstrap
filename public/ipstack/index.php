@@ -4,7 +4,7 @@
 <?php
 
 	// set IP address and API access key
-$ip = 'http://44.217.55.253/';
+$ip = '44.217.55.253';
 $access_key = '55178963d428d612498794c3a758af1c';
 
 // Initialize CURL:
