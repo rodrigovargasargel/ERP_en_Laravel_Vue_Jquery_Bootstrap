@@ -41,7 +41,7 @@ echo "<table border='1'>
 <tr>
 <td> Continente: </td><td>".$api_result['continent_name']."</td>
 </tr>
-</table>"
+</table>";
 
  function getIp()
 {
