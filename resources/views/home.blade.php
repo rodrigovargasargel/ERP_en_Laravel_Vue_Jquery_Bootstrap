@@ -44,9 +44,11 @@
 <h3><img src="{!! asset('img/logo_ico.png') !!}">  DASHBOARD - {{@Auth::user()->nombre}}</h3> <h4 class="text-success"></h4>
 <div class="row">
     <div class="col-md-12">
+        <div>@php echo ("hii ". $tickets_creados);@endphp</div>
         <div class="ibox float-e-margins collapsed">
             <div class="ibox-title">
-                <h1><b> @php echo count($pendientes); @endphp Servicios pendientes de Activación: </b></h1>
+                <div>@php echo ("hii ". $tickets_gestionados);@endphp</div>
+                <h1><b> @php echo count($pendientes); @endphp Servicios pendientes de Activaciónnn: </b></h1>
                 <div class="ibox-tools">
                     <a class="collapse-link">
                         <i class="fa fa-chevron-up"></i>
@@ -104,7 +106,7 @@
                         <ul class="stat-list">
                             <li>
                                 <h2 class="no-margins">{{$tot_ticket}}</h2>
-                                <h3>Total Tickets  año 2021 - 22</h3>
+                                <h3>Total Tickets  </h3>
                                 <div class="stat-percent">100% <i class="fa fa-level-up text-navy"></i></div>
                                 <div class="progress progress-mini">
                                     <div style="width: 100%;" class="progress-bar"></div>
@@ -113,7 +115,7 @@
                             @foreach($contador_tickets as $ct)
                                 <li>
                                     <h2 class="no-margins">{{$ct->cantidad}}</h2>
-                                    <h3> Tickets {{$ct->estado}} año 2021 - 22</h3>
+                                    <h3> Tickets {{$ct->estado}} año 2024</h3>
                                     <div class="stat-percent">{{number_format(($ct->cantidad/$tot_ticket)*100,'1',',','.')}}% </div>
                                     <div class="progress progress-mini">
                                         <div style="width:{{($ct->cantidad/$tot_ticket)*100}}%;" class="progress-bar"></div>
@@ -129,7 +131,7 @@
                     <div class="col-lg-3">
                         <div class="ibox float-e-margins">
                             <div class="ibox-title">
-                                <span class="label label-success pull-right">2021 - 22</span>
+                                <span class="label label-success pull-right">2024</span>
                                 <h5>Promedio Tickets Procesados x Dia</h5>
                             </div>
                             <div class="ibox-content">
@@ -183,6 +185,7 @@
             var tempArray2 = <?php echo json_encode($tickets_gestionados); ?>;
            //console.log("holaaa"+ tempArray);
             var cont=0;
+            var contn=0;
             var cont2=0;
             var conta=0;
             var sum_creados=0;
@@ -261,7 +264,7 @@
 
             tempArray.forEach(function() {
 
-                console.log("holaaa Creados!" +  tempArray[conta].mes + " "+ tempArray[conta].dia +" "+ tempArray[conta].cantidad);
+                console.log("holaaa Creados!" +  tempArray[conta].mes + "  "+ tempArray[conta].cantidad);
                 sum_creados=parseInt(sum_creados)+parseInt(tempArray[conta].cantidad);
                 conta=parseInt(conta)+1;
 
@@ -276,12 +279,12 @@
 
             sum_procesados = parseInt(sum_gestionados)+parseInt(sum_creados);
             console.log('sumprocesados: '+sum_procesados);
-            prom_procesados=sum_procesados/30;
+            prom_procesados=sum_procesados;
             console.log('procesados: '+prom_procesados);
             prom_procesados=parseInt(prom_procesados);
-            $('#promedios').html('<h1><strong>'+prom_procesados+'</h1></strong>');
-            //var tkt_creados="[gd(2021, 10, "+tempArray[0].dia+"), "+tempArray[0].cantidad+"]";
-            //var tkt_modificados="[gd(2021, 10, "+tempArray2[0].dia+"), "+tempArray2[0].cantidad+"]";
+            $('#promedios').html('<h1><strong>prooo'+prom_procesados+'</h1></strong>');
+            var tkt_creados="[gd(20 10, "+tempArray[0].mes+"), "+tempArray[0].cantidad+"]";
+            var tkt_modificados="[gd(2024, 10, "+tempArray2[0].mes+"), "+tempArray2[0].cantidad+"]";
 
 
 
@@ -312,19 +315,20 @@
                 [gd(2021, 10, 18), 1] , [gd(2021, 10, 19), 7] , [gd(2021, 10, 20), 10] , [gd(2021, 10, 21), 8] ,
                 [gd(2021, 10, 22), 5] , [gd(2021, 10, 23), 3] , [gd(2021, 10, 24), 3] , [gd(2021, 10, 25), 11] ,
                 [gd(2021, 10, 26), 5]
-                /*[gd(2012, 3, 1), 7], [gd(2012, 3, 2), 6], [gd(2012, 3, 3), 4], [gd(2012, 3, 4), 8],
-              /*/
+                /*[gd(2012, 3, 1), 7], [gd(2012, 3, 2), 6], [gd(2012, 3, 3), 4], [gd(2012, 3, 4), 8],*/
+              
             ];
 
             tempArray.forEach(function() {
-
-                data2.push([gd(2021, tempArray[cont].mes, tempArray[cont].dia ), tempArray[cont].cantidad]);
-                cont=parseInt(cont)+1;
+                
+                console.log ('mesi '+tempArray[contn].mes + " dia: "+tempArray[contn].dia+ "canr "+tempArray[contn].cantidad);
+                data2.push([gd(2024, tempArray[contn].mes,tempArray[contn].dia ), tempArray[contn].cantidad]);
+                contn=parseInt(contn)+1;
             })
 
-            var data3 = [
+           /* var data3 = [
 
-                [gd(2021, tempArray2[0].mes,  tempArray2[0].dia), tempArray2[0].cantidad],
+                [gd(2024, tempArray2[0].mes,  tempArray2[0].dia), tempArray2[0].cantidad],
 
 
 
@@ -339,11 +343,11 @@
             })
 
 
-            console.log("hello..+ " + data2);
-            console.log("holaaaa..+ " + data3);
+            console.log("hellocito..+ " + data2);
+            console.log("holaaaacito..+ " + data3);*/
 
             var dataset = [
-                {
+                /*{
                     label: "Tickets Gestionados ",
                     data: data3,
                     color: "#18b339",
@@ -361,7 +365,7 @@
 
                     }
 
-                }, {
+                },*/ {
                     label: "Tickets Creados",
                     data: data2,
                     display: true,

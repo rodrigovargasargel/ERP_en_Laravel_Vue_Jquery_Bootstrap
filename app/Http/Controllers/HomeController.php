@@ -84,43 +84,45 @@ class HomeController extends Controller
                     ->where('EstatusServicio','=',1)->get();
                 $servicios_nuevos=\App\Models\Servicio::query()->with('clientes')
                     ->where('EstatusServicio','=',1)
-                    ->where('FechaInstalacion','>=' ,'2021-01-01')->orderBy('FechaInstalacion','desc')->get();
+                    ->where('FechaInstalacion','>=' ,'2024-01-01')->orderBy('FechaInstalacion','desc')->get();
 
                 $servicios_corte=\App\Models\Servicio::query()->with('clientes')
-                    ->where('EstatusServicio','=',3) ->where('update_at','>=', '2021-01-01')->get();
+                    ->where('EstatusServicio','=',3) ->where('update_at','>=', '2024-01-01')->get();
 
                 $servicios_fin=\App\Models\Servicio::query()->with('clientes')
                     ->where('EstatusServicio','=',0)
-                    ->where('FechaInicioDesactivacion','>=' ,'2021-01-01')->orderBy('FechaInicioDesactivacion', 'desc')->get();
+                    ->where('FechaInicioDesactivacion','>=' ,'2024-01-01')->orderBy('FechaInicioDesactivacion', 'desc')->get();
                 $pendientes = Servicio::with('cliente')->where('EstatusServicio', 8)->orderBy('FechaComprometidaInstalacion')->get();
 
-                $tikets_creados=DB::table('view_tickets')->select(DB::raw('MONTH(created_at) AS mes' ), DB::raw('DAY(created_at) AS dia' ), DB::raw('COUNT(*) as cantidad' ))
+                $tikets_creados=DB::table('view_tickets')->select(DB::raw('MONTH(created_at) AS mes' ),  DB::raw('DAY(updated_at) AS dia' ), DB::raw('COUNT(*) as cantidad' ))
 
-                    ->where (DB::raw('YEAR(created_at)'),'=',2022)
-                    ->whereBetween (DB::raw('created_at'),  [DB::raw('CURDATE() - INTERVAL 30 DAY'  ), DB::raw('CURDATE()')])
-                    ->groupBy(DB::raw('DAY(created_at)'))
-                    ->OrderBy('view_tickets.id', 'asc')->get();
+
+                   ->where (DB::raw('created_at'),'>=', '2023-01-01' )
+                   ->where (DB::raw('MONTH(created_at)'),'=', '1' )
+                    ->groupBy(DB::raw('day(created_at)'))
+                    
+                    ->OrderBy('view_tickets.created_at', 'asc')->get();
 
                 $tikets_gestionados=DB::table('ticket_auditoria')->select(DB::raw('MONTH(created_at) AS mes' ), DB::raw('DAY(updated_at) AS dia' ), DB::raw('COUNT(*) as cantidad' ))
 
-                    ->where (DB::raw('YEAR(updated_at)'),'=',2022)
+                    ->where (DB::raw('YEAR(updated_at)'),'=',2024)
                     ->where (DB::raw('evento_id'),'=',2)
-                    ->whereBetween (DB::raw('created_at'),  [DB::raw('CURDATE() - INTERVAL 30 DAY'  ), DB::raw('CURDATE()')])
+                    ->whereBetween (DB::raw('created_at'),  [DB::raw('CURDATE() - INTERVAL 200 DAY'  ), DB::raw('CURDATE()')])
                     ->groupBy(DB::raw('DAY(updated_at)'))
                     ->OrderBy('ticket_auditoria.id', 'asc')->get();
 
                 $contador_tickets=DB::table('tickets')->select(DB::raw('ticket_estado.nombre as estado' ) , DB::raw('count(*) as cantidad '))
-                    ->where(DB::raw('YEAR(created_at)'),'>=',2021)
+                    ->where(DB::raw('YEAR(created_at)'),'>=',2024)
                     ->join('ticket_estado', 'tickets.estado_id', '=', 'ticket_estado.id')
                     ->groupBy(DB::raw('estado_id'))
                     ->OrderBy('cantidad', 'desc')->get();
                 $tot_ticket=Ticket::query()->where('created_at','>=','2021-01-01')->get();
-                /*$tot_tickets_creados=Ticket::query()->where('estado_id', '=','1')->get();
+                $tot_tickets_creados=Ticket::query()->where('estado_id', '=','1')->get();
                 $tot_ticket_agendados=Ticket::query()->where('estado_id', '=','3')->get();
-                $tot_ticket_cerrados=Ticket::query()->where('estado_id', '=','8')->get();*/
+                $tot_ticket_cerrados=Ticket::query()->where('estado_id', '=','8')->get();
 
 
-                //dd($tikets_creados);
+               // dd($tikets_creados);
 
 
                 //*************CLIENTES********************************
