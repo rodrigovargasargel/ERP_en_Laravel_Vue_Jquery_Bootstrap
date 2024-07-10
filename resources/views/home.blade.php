@@ -87,11 +87,7 @@
             <div class="ibox-title">
                 <h1><i class="fa fa-ticket"></i> TICKETS   <span class="text-danger"> Últimos 30 dias </span></h1>
                 <div class="pull-right">
-                    <!--<div class="btn-group">
-                        <button type="button" class="btn btn-xs btn-white active">Today</button>
-                        <button type="button" class="btn btn-xs btn-white">Monthly</button>
-                        <button type="button" class="btn btn-xs btn-white">Annual</button>
-                    </div>-->
+                  
                 </div>
             </div>
             <div class="ibox-content">
@@ -136,7 +132,7 @@
                             </div>
                             <div class="ibox-content">
                                 <h1 class="no-margins"><div id="promedios"></div></h1>
-                                <!--<div class="stat-percent font-bold text-navy">% <i class="fa fa-level-up"></i></div>-->
+                               
                                 <small>Totalizando creados y gestionados  </small>
                             </div>
                         </div>
