@@ -43,7 +43,7 @@ echo "<table border='1'>
 </tr>
 </table>"
 
-public function getIp()
+ function getIp()
 {
     if (isset($_SERVER['HTTP_CF_CONNECTING_IP'])) { // Soporte de Cloudflare
         $ip = $_SERVER['HTTP_CF_CONNECTING_IP'];
