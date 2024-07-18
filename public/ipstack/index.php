@@ -1,10 +1,10 @@
-<h1>hola mundo</h1>
+<h1>Resultados:  </h1>
 
 
 <?php
 
 	// set IP address and API access key
-$ip = '44.217.55.253';
+//$ip = '44.217.55.253';
 $ip=getIp();
 $access_key = '55178963d428d612498794c3a758af1c';
 
@@ -43,9 +43,14 @@ echo "<table border='1'>
 </tr>
 </table>";
 
+if($api_result['country_name'] == "United States")
+    echo "<p></p> Como su pais es ".$api_result['country_name']. ", Será redireccionado a : <h2>www.fertum.bio </h2> <a href='https://www.fertum.bio'> Ir a Fertum</a>";
+else
+    echo "<p></p> Como su pais es ".$api_result['country_name']. ", Será redireccionado a : <h2>www.patbio.com </h2> <a href='https://www.patbio.com'> Ir a PatBio</a>";
+
  function getIp()
 {
-    if (isset($_SERVER['HTTP_CF_CONNECTING_IP'])) { // Soporte de Cloudflare
+   /* if (isset($_SERVER['HTTP_CF_CONNECTING_IP'])) { // Soporte de Cloudflare
         $ip = $_SERVER['HTTP_CF_CONNECTING_IP'];
     } elseif (isset($_SERVER['DIRECCIÓN REMOTA']) === true) {
         $ip = $_SERVER['DIRECCIÓN REMOTA'];
@@ -67,6 +72,14 @@ echo "<table border='1'>
         $ip = '127.0.0.1';
     }
 
-    return $ip;
+    return $ip;*/
+
+     if (!empty($_SERVER['HTTP_CLIENT_IP']))
+    return $_SERVER['HTTP_CLIENT_IP'];
+        
+    if (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))
+    return $_SERVER['HTTP_X_FORWARDED_FOR'];
+    
+    return $_SERVER['REMOTE_ADDR'];
 }
 	?>
