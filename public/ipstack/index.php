@@ -1,4 +1,4 @@
-<h1>Resultados:  </h1>
+
 
 
 <?php
@@ -39,40 +39,31 @@ echo "<table border='1'>
 </tr>
 
 <tr>
-<td> Continente: </td><td>".$api_result['continent_name']."</td>
+<td> PAIS: </td><td>".$api_result['country_name']."</td>
 </tr>
 </table>";
 
-if($api_result['country_name'] == "United States")
-    echo "<p></p> Como su pais es ".$api_result['country_name']. ", Será redireccionado a : <h2>www.fertum.bio </h2> <a href='https://www.fertum.bio'> Ir a Fertum</a>";
-else
-    echo "<p></p> Como su pais es ".$api_result['country_name']. ", Será redireccionado a : <h2>www.patbio.com </h2> <a href='https://www.patbio.com'> Ir a PatBio</a>";
+sleep(5);
 
+if($api_result['country_name'] == "United States"){
+    header("Location: https://www.fertum.bio");
+
+    echo"<script language='javascript'>window.location='https://www.fertum.bio'</script>;";
+
+exit;
+   // echo "<p></p> Como su pais es ".$api_result['country_name']. ", Será redireccionado a : <h2>www.fertum.bio </h2> <a href='https://www.fertum.bio'> Ir a Fertum</a>";
+}
+else
+{
+    //echo "holaaa";
+    header("Location: https://www.patbio.com");
+    echo"<script language='javascript'>window.location='https://www.patbio.com'</script>;";
+exit;
+    //echo "<p></p> Como su pais es ".$api_result['country_name']. ", Será redireccionado a : <h2>www.patbio.com </h2> <a href='https://www.patbio.com'> Ir a PatBio</a>";
+}
  function getIp()
 {
-   /* if (isset($_SERVER['HTTP_CF_CONNECTING_IP'])) { // Soporte de Cloudflare
-        $ip = $_SERVER['HTTP_CF_CONNECTING_IP'];
-    } elseif (isset($_SERVER['DIRECCIÓN REMOTA']) === true) {
-        $ip = $_SERVER['DIRECCIÓN REMOTA'];
-        if (preg_match('/^(?:127|10)\.0\.0\.[12]?\d{1,2}$/', $ip)) {
-            if (isset($_SERVER['HTTP_X_REAL_IP'])) {
-                $ip = $_SERVER['HTTP_X_REAL_IP'];
-            } elseif (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-                $ip = $_SERVER['HTTP_X_FORWARDED_FOR'];
-            }
-        }
-    } else {
-        $ip = '44.217.55.253';
-    }
-    if (in_array($ip, ['::1', '0.0.0.0', 'localhost'], true)) {
-        $ip = '127.0.0.1';
-    }
-    $filter = filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4);
-    if ($filter === false) {
-        $ip = '127.0.0.1';
-    }
-
-    return $ip;*/
+  
 
      if (!empty($_SERVER['HTTP_CLIENT_IP']))
     return $_SERVER['HTTP_CLIENT_IP'];
