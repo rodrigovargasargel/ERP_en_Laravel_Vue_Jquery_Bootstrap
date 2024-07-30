@@ -9,6 +9,13 @@ const options = {
 
 async function myfunction() {
   console.log('Inside of myfunction');
+  try {
+    const response = await fetch(url, options);
+    const result = await response.text();
+    console.log( "Resultadoss: " + result);
+} catch (error) {
+    console.error(error);
+}
 }
 
 // Here we wait for the myfunction to finish
@@ -26,14 +33,8 @@ function start() {
 (async() => {
   console.log('before start');
 
-  //await start();
-  try {
-    const response = await fetch(url, options);
-    const result = await response.text();
-    console.log(result);
-} catch (error) {
-    console.error(error);
-}
+  await start();
+  
   
   console.log('after start');
 })();
