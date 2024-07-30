@@ -1,4 +1,20 @@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fetch/3.6.20/fetch.js" integrity="sha512-HcIFTco6s7ipvn1hPSsztqwgA0u1BlgMmFCUS1qCEyT76pSP1F5//mawE+95ZRQ3U1LxtyIMyT6+tyJg36UOew==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
+  
+  <script>
+    const url = "https://api.ipstack.com/44.217.55.253?access_key=45968cc952c5f091493aa373eac1c16f";
+const options = {
+    method: "GET",
+};
+
+try {
+    const response = await fetch(url, options);
+    const result = await response.text();
+    console.log(result);
+} catch (error) {
+    console.error(error);
+}
+</script>
 <body>
     
     <div>
@@ -12,10 +28,10 @@
 	// set IP address and API access key
 $ip = '44.217.55.253';
 //$ip=getIp();
-$access_key = '55178963d428d612498794c3a758af1c';
+$access_key = '45968cc952c5f091493aa373eac1c16f';
 
 // Initialize CURL:
-$ch = curl_init('http://api.ipstack.com/'.$ip.'?access_key='.$access_key.'');
+$ch = curl_init('https://api.ipstack.com/'.$ip.'?access_key='.$access_key.'');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
 // Store the data:
