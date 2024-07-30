@@ -4,8 +4,8 @@
 <?php
 
 	// set IP address and API access key
-//$ip = '44.217.55.253';
-$ip=getIp();
+$ip = '44.217.55.253';
+//$ip=getIp();
 $access_key = '55178963d428d612498794c3a758af1c';
 
 // Initialize CURL:
@@ -46,20 +46,20 @@ echo "<table border='1'>
 sleep(5);
 
 if($api_result['country_name'] == "United States"){
-    header("Location: https://www.fertum.bio");
+    /*header("Location: https://www.fertum.bio");
 
     echo"<script language='javascript'>window.location='https://www.fertum.bio'</script>;";
 
-exit;
-   // echo "<p></p> Como su pais es ".$api_result['country_name']. ", Será redireccionado a : <h2>www.fertum.bio </h2> <a href='https://www.fertum.bio'> Ir a Fertum</a>";
+exit;*/
+    echo "<p></p> Como su pais es ".$api_result['country_name']. ", Será redireccionado a : <h2>www.fertum.bio </h2> <a href='https://www.fertum.bio'> Ir a Fertum</a>";
 }
 else
 {
     //echo "holaaa";
-    header("Location: https://www.patbio.com");
+   /* header("Location: https://www.patbio.com");
     echo"<script language='javascript'>window.location='https://www.patbio.com'</script>;";
-exit;
-    //echo "<p></p> Como su pais es ".$api_result['country_name']. ", Será redireccionado a : <h2>www.patbio.com </h2> <a href='https://www.patbio.com'> Ir a PatBio</a>";
+exit;*/
+    echo "<p></p> Como su pais es ".$api_result['country_name']. ", Será redireccionado a : <h2>www.patbio.com </h2> <a href='https://www.patbio.com'> Ir a PatBio</a>";
 }
  function getIp()
 {
