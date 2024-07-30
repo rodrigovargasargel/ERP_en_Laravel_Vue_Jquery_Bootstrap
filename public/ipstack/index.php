@@ -1,8 +1,17 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fetch/3.6.20/fetch.js" integrity="sha512-HcIFTco6s7ipvn1hPSsztqwgA0u1BlgMmFCUS1qCEyT76pSP1F5//mawE+95ZRQ3U1LxtyIMyT6+tyJg36UOew==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
+  <script type="application/javascript">
+  var ipecita;
+  function getIP(json) {
+   console.log("Tu ip es: ", json.ip);
+    ipecita=json.ip;
+  }
   
+</script>
+ <script type="application/javascript" src="https://api.ipify.org?format=jsonp&callback=getIP"></script>
+
   <script>
-    const url = "https://api.ipstack.com/44.217.55.253?access_key=45968cc952c5f091493aa373eac1c16f";
+    const url = "https://api.ipstack.com/"+ipecita+"?access_key=45968cc952c5f091493aa373eac1c16f";
 const options = {
     method: "GET",
 };
