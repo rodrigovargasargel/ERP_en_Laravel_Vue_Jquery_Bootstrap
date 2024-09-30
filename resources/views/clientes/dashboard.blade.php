@@ -159,7 +159,7 @@
                                </tbody>
                             </table>
                 
-                        <small>Clientes nuevos   2023 </small>
+                        <small>Clientes nuevos en   2023 </small>
                     </div>
                  </div>
         </div>  
@@ -205,7 +205,7 @@
                                </tbody>
                             </table>
                 
-                        <small>Clientes imgresaros en  2023 </small>
+                        <small> </small>
                     </div>
                  </div>
 
@@ -218,7 +218,7 @@
        <div class="ibox float-e-margins">
             <div class="ibox-title">
                 <span class="label label-success pull-right">2024</span>
-                <h5>Nuevos Servicios Activos en 2024</h5>
+                <h5>Nuevos Servicios Activados en 2024</h5>
                 <span class="pull-right"><button onclick="exportTableToExcel('tblData4')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button> 
             </div>
             <div class="ibox-content">
