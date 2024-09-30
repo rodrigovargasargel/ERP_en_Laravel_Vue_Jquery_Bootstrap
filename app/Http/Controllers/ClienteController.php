@@ -572,7 +572,7 @@ class ClienteController extends Controller
         $clientes21=Cliente::query()->whereBetween('fecha_creacion', [$from, $to])->where('state','=','1')->get(); //solo clientes activos nuevos del 2022
         $clientes=Cliente::query()->where('state','=','1')->get(); //todos los clientes activos
         $clientes_activos=$clientes; //todos los clientes activos se van para el front con este nombre de variable
-        $clientes_21=Cliente::query()->where('fecha_creacion','<','2023-01-01')->where('state','=','1')->get(); //clientes activos hasta 2022
+        $clientes_21=Cliente::query()->where('fecha_creacion','<','2024-01-01')->where('state','=','1')->get(); //clientes activos hasta 2022
         $cont_clientes=$clientes1->count();
         $clientes_nuevos=$clientes1->count();
         $clientes_nuevos21=$clientes1->count();
