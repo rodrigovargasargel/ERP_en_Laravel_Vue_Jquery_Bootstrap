@@ -6,6 +6,7 @@ use App\mantenedor_tipo_pago;
 use App\Models\Servicio;
 use App\Models\Ticket;
 use App\view_formas_de_pago;
+use App\view_forma_pago2;
 use App\view_informacion_comercial;
 use App\view_promedio_dias_pagos;
 use DataTables;
@@ -565,9 +566,9 @@ class ClienteController extends Controller
         $cc21=0;
         $termino=0;
         $termino21=0;
-        $from='2022-01-01';
-        $to='2023-01-01';
-        $clientes1=Cliente::query()->where('fecha_creacion','>','2023-01-01')->where('state','=','1')->get(); //solo clientes activos nuevos del 2023
+        $from='2023-01-01';
+        $to='2023-12-31';
+        $clientes1=Cliente::query()->where('fecha_creacion','>','2024-01-01')->where('state','=','1')->get(); //solo clientes activos nuevos del 2024
         $clientes21=Cliente::query()->whereBetween('fecha_creacion', [$from, $to])->where('state','=','1')->get(); //solo clientes activos nuevos del 2022
         $clientes=Cliente::query()->where('state','=','1')->get(); //todos los clientes activos
         $clientes_activos=$clientes; //todos los clientes activos se van para el front con este nombre de variable
@@ -589,15 +590,15 @@ class ClienteController extends Controller
          $lst_servicios_a21=view_servicios::query()->where('estado','=','Activo')->whereBetween('fecha_creacion', [$from, $to])->get();
         $lista_servicios_activos=view_servicios::query()->where('estado','=','Activo')->where('fecha_creacion','>=',"2023-01-01")->get();
         $lista_servicios_cc=view_servicios::query()->where('estado','=','Corte Comercial')->where('fecha_modificacion','>=',"2023-01-01")->get();
-        $lista_servicios_tc=view_servicios::query()->where('estado','=','Término de contrato')->where('fecha_modificacion','>=',"2023-01-01")->get();
-        $lst_srv_tc_21=view_servicios::query()->where('estado','=','Término de contrato')->whereBetween('fecha_modificacion', [$from, $to])->get();
+        $lista_servicios_tc=view_servicios::query()->where('estado_id','=','0')->where('fecha_modificacion','>=',"2024-01-01")->get();
+        $lst_srv_tc_21=view_servicios::query()->where('estado_id','=','0')->whereBetween('fecha_modificacion', [$from, $to])->get();
         $lst_srv_cc_21=view_servicios::query()->where('estado','=','Corte Comercial')->whereBetween('fecha_modificacion', [$from, $to])->get();
         foreach ($servicios as $servicio){
                            
                             if ($servicio->EstatusServicio==1){
                                 
                                 $activos=$activos+1;
-                                if (($servicio->create_at >= "2022-01-01")&& ($servicio->create_at < "2023-01-01"))
+                                if (($servicio->create_at >= "2023-01-01")&& ($servicio->create_at < "2024-01-01"))
                                          $activos21=$activos21+1;   
                                         
                                 
@@ -605,15 +606,15 @@ class ClienteController extends Controller
                             else{
                                
                                     if ($servicio->EstatusServicio==0){
-                                        if ($servicio->update_at >= "2023-01-01")
+                                        if ($servicio->update_at >= "2024-01-01")
                                         $termino=$termino+1;
-                                        if (($servicio->update_at >= "2023-01-01")&& ($servicio->update_at < "2023-01-01"))
+                                        if (($servicio->update_at >= "2023-01-01")&& ($servicio->update_at < "2024-01-01"))
                                          $termino21=$termino21+1;   
                                         }
                                     if ($servicio->EstatusServicio==3){
-                                         if ($servicio->update_at >= "2023-01-01")
+                                         if ($servicio->update_at >= "2024-01-01")
                                         $cc=$cc+1;
-                                        if (($servicio->update_at >= "2022-01-01")&& ($servicio->update_at < "2023-01-01"))
+                                        if (($servicio->update_at >= "2023-01-01")&& ($servicio->update_at < "2024-01-01"))
                                             $cc21=$cc21+1;
                                 
                                         }    
@@ -662,7 +663,7 @@ class ClienteController extends Controller
 
             }*/
 
-          $formas_de_pago=view_formas_de_pago::query()->orderBy('contador','desc')->get();
+          $formas_de_pago=view_forma_pago2::query()->orderBy('contador','desc')->get();
         //  dd($formas_de_pago);
            // $promedio_dias_pago=view_promedio_dias_pagos::all();
             $promedio_dias_pago=view_promedio_dias_pagos::all();

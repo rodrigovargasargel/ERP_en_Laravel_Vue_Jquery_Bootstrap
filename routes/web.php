@@ -205,7 +205,7 @@ Route::group(['middleware' => ['auth']], function () {
         /**============================ PROYECTOS - RECETAS =================================== */
 
 
-        /**============================ RUTAS FERMIN ============================== */
+        /**============================ RUTAS CLIENTES  Y SERVICIOS ============================== */
 
          Route::get('/UpdateMasiva', 'UpdateMasivaController@update_detalles')->name('UpdateMasiva');
 
@@ -240,15 +240,20 @@ Route::group(['middleware' => ['auth']], function () {
        // Route::get('/servicios/lista_informe', 'ServicioController@lista_informe')->name('/servicios/lista_informe');
         Route::get('/informes/lista_servicios', 'ServicioController@lista_informe')->name('/informes/lista_servicios');
 
+  // ****************  HOME *************************************
 
         Route::get('/main', 'HomeController@index')->name("main");
         Route::get('/minor', 'HomeController@index')->name("minor");
 
         Route::get('/home', 'HomeController@index')->name('home');
 
+
+        // ************** CLIENTES **********
         
         Route::get('/cliente/{id?}', 'ClienteController@showClase')->name('cliente');
         
+        // *********************** MANTENEDORES  ***********************
+
         Route::get('/mantenedores/bodegas', 'mantenedor_bodegaController@show')->name('mantenedores/bodegas');
         Route::get('/mantenedores/bodegas_nuevo', 'mantenedor_bodegaController@nuevo')->name('mantenedores/bodegas_nuevo');
         Route::post('/mantenedores/bodegas_guardar', 'mantenedor_bodegaController@guardar')->name('mantenedores/bodegas_guardar');
@@ -407,7 +412,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/dashboard/tickets', 'TicketController@dashboard')->name('/dashboard/tickets');
     /**=========== DASGHBOARD ============ */
 
-    /**=========== Rutas Fermin ============ */
+    /**=========== Rutas FACTIBILIDADES ============ */
        Route::get('/factibilidades', 'Contacto_FactibilidadController@vista')->name('factibilidades');
        Route::get('/factibilidades/{id}', 'Contacto_FactibilidadController@ver')->name('factibilidades.ver');
        Route::get('/torres','mantenedor_siteController@index')->name('/torres');

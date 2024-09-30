@@ -108,9 +108,9 @@
                                         <tbody>
                                         @foreach($clientes_activos as $index=>$activados)
                                             <tr>
-                                                <td>{{@$activados->Rut}}-{{@$activados->dv}}</td>
+                                                <td>{{@$activados->rut}}-{{@$activados->dv}}</td>
                                                 <td>{{@$activados->nombre}}</td>
-                                                <td>{{@$activados->servicios}}</td>
+                                                <td>{{@$activados->servicios->count()}}</td>
                                                                               </tr>
                                         @endforeach
                                         </tbody>
@@ -583,7 +583,7 @@
             <div class="col-lg-6">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title " style="background-color: aquamarine">
-                        <h5>Distribución según formas de pago (mover mouse sobre el gráfico)</h5>
+                        <h5>Distribución según formas de pago últimos 3 meses (mover mouse sobre el gráfico)</h5>
                     </div>
                     <div class="ibox-content">
                         <div>
@@ -600,7 +600,7 @@
                     <table class="table">
                       <thead class="">
                         <th bgcolor="aqua">Forma de Pago</th>
-                        <th bgcolor="aqua"> Nro Clientes</th>
+                        <th bgcolor="aqua"> Pagos realizados ultimos 3 meses</th>
                       </thead>
                         <tbody>
                             @foreach($formas_de_pago as $fpago)
