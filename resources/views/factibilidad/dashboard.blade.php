@@ -40,7 +40,7 @@
                         <h2> <i class="fa fa-eye"> Detalle de Servicios</i></h2>
                     </div>
                     <div class="modal-body">
-                        <div> <strong>Tabla de servicios activados 2022</strong><span class="pull-right"><button onclick="exportTableToExcel('tblData2')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button>  </span></div>
+                        <div> <strong>Tabla de servicios activados 2024</strong><span class="pull-right"><button onclick="exportTableToExcel('tblData2')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button>  </span></div>
                         <table border="1" class="table table-bordered" id="tblData2">
                             <thead>
                                 <th>Contador</th>
@@ -78,7 +78,7 @@
         <div class="row">
            <div class="col-lg-7">
             <div class="table-responsive">
-                <div><strong>Cantidad Mensual de Factibilidades según estado año 2022</strong><span class="pull-right"><button onclick="exportTableToExcel('tblnum')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button></div>
+                <div><strong>Cantidad Mensual de Factibilidades según estado año 2024</strong><span class="pull-right"><button onclick="exportTableToExcel('tblnum')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button></div>
                 <table border="1" id="tblnum" class="table table-striped table-bordered">
 
                     <thead>
@@ -187,7 +187,7 @@
            </div>
             <div class="col-lg-5">
                 <div class="table-responsive">
-                    <div><strong>Cantidad Mensual de Factibilidades a Servicio Activo año 2022</strong><span class="pull-right"><button onclick="exportTableToExcel('tblsrv')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button>
+                    <div><strong> Servicio Activados año 2024</strong><span class="pull-right"><button onclick="exportTableToExcel('tblsrv')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button>
                     <a href="#" class="open-Modal"  title="Ver Detalle" data-toggle="modal" data-target="#modal" ><i class="fa fa-eye"> </i></a></div>
                     <table id="tblsrv" border="1" title="Cantidad Mensual de Factibilidades a Servicio Activo" class="table table-bordered">
                         <thead>
@@ -255,7 +255,7 @@
         <div class="row">
             <div class="col-lg-7">
                 <div class="table-responsive">
-                    <div> <strong>Proporción Mensual de Factibilidades según estado año 2022</strong><span class="pull-right"><button onclick="exportTableToExcel('tblData')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button>  </span></div>
+                    <div> <strong>Proporción Mensual de Factibilidades según estado año 2024</strong><span class="pull-right"><button onclick="exportTableToExcel('tblData')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button>  </span></div>
                     <table  id="tblData" class="table table-striped table-bordered " border="1">
                         <thead>
                         <th>Estado/MES</th>
@@ -352,11 +352,11 @@
 
                     </table>
                 </div>
-
+            
             </div>
-            <div class="col-lg-5">
+            <!--<div class="col-lg-5">
                 <div class="table-responsive">
-                    <div> <strong>Tasa de Conversión Mensual de Factibilidades año 2022</strong><span class="pull-right"><button onclick="exportTableToExcel('tblconversion')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button>  </span></div>
+                    <div> <strong>Tasa de Conversión Mensual de Factibilidades año 2024</strong><span class="pull-right"><button onclick="exportTableToExcel('tblconversion')" class="text-info"><i class="fa fa-file-excel-o"></i> Excel</button>  </span></div>
                     <table border="1" class="table table-bordered" id="tblconversion">
                         <thead>
                         <th>Mes</th>
@@ -379,7 +379,7 @@
                         </tbody>
                     </table>
                 </div>
-            </div>
+            </div>-->
         </div>
 
 

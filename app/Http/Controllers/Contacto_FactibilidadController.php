@@ -258,7 +258,7 @@ class Contacto_FactibilidadController extends Controller
     public function dashboard(){
         $sql=DB::table('contacto_factibilidades')->select(DB::raw('MONTH(contacto_factibilidades.created_at) as mes' ),'estados_id' , 'estados.estado as estado',DB::raw('count(*) as total'))
            ->where('estados_id','!=',null)
-            ->where(DB::raw('YEAR(contacto_factibilidades.created_at)'),'=',2022)
+            ->where(DB::raw('YEAR(contacto_factibilidades.created_at)'),'=',2024)
            ->join('estados','estados.id','=','contacto_factibilidades.estados_id')
             ->groupBy(DB::raw('MONTH(contacto_factibilidades.created_at)'))->groupBy('estados_id')->get();
 
@@ -266,23 +266,23 @@ class Contacto_FactibilidadController extends Controller
 
        $estados=Estado::query()->where('tipo_estado','!=',2)->orderBy('estado')->get();
            // dd ($estados);
+       // Servicios activos
         $sql2=DB::table('servicios')->select(DB::raw('MONTH(servicios.create_at) as mes' ), DB::raw('count(*) as cantidad' ))
             ->where('EstatusServicio','=',1)
-            ->where (DB::raw('YEAR(servicios.create_at)'),'=','2022')
+            ->where (DB::raw('YEAR(servicios.create_at)'),'=','2024')
             ->groupBy(DB::raw('MONTH(servicios.create_at)'))->get();
 
         $sabana=Servicio::query()->with('clientes')
-            ->where (DB::raw('YEAR(servicios.create_at)'),'=','2022')->where('EstatusServicio','=','1')->get();
+            ->where (DB::raw('YEAR(servicios.create_at)'),'=','2024')->where('EstatusServicio','=','1')->get();
 
         $servicios_activados=DB::table('servicios')->select(DB::raw('MONTH(servicios.create_at) as mes' ), DB::raw('count(*) as cantidad' ))
             ->where('EstatusServicio','=',1)
-            ->where (DB::raw('YEAR(servicios.create_at)'),'=','2022')
-            ->where (DB::raw('MONTH(servicios.FechaInstalacion)'),'=','mes')
-            ->where(DB::raw('servicios.UrlGraficos'),'!=',null)
+            ->where (DB::raw('YEAR(servicios.create_at)'),'=','2024')
+           
             ->groupBy(DB::raw('MONTH(servicios.create_at)'))->get();
         $act_enero=DB::table('servicios')->select(DB::raw('MONTH(servicios.create_at) as mes' ), DB::raw('count(*) as cantidad' ))
             ->where('EstatusServicio','=',1)
-            ->where (DB::raw('YEAR(servicios.create_at)'),'=','2022')
+            ->where (DB::raw('YEAR(servicios.create_at)'),'=','2024')
             ->where (DB::raw('MONTH(servicios.create_at)'),'=','7')
             ->where (DB::raw('MONTH(servicios.FechaInstalacion)'),'=','7')
             ->where(DB::raw('servicios.UrlGraficos'),'!=',null)

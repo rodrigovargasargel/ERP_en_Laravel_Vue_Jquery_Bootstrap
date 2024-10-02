@@ -572,7 +572,7 @@ class ClienteController extends Controller
         $clientes21=Cliente::query()->whereBetween('fecha_creacion', [$from, $to])->where('state','=','1')->get(); //solo clientes activos nuevos del 2022
         $clientes=Cliente::query()->where('state','=','1')->get(); //todos los clientes activos
         $clientes_activos=$clientes; //todos los clientes activos se van para el front con este nombre de variable
-        $clientes_21=Cliente::query()->where('fecha_creacion','<','2024-01-01')->where('state','=','1')->get(); //clientes activos hasta 2022
+        $clientes_21=Cliente::query()->where('fecha_creacion','<','2024-01-01')->where('state','=','1')->get(); //
         $cont_clientes=$clientes1->count();
         $clientes_nuevos=$clientes1->count();
         $clientes_nuevos21=$clientes1->count();
@@ -588,8 +588,8 @@ class ClienteController extends Controller
         $servicios=Servicio::query()->get();
          $servicios_a=view_servicios::query()->where('estado','=','Activo')->get();
          $lst_servicios_a21=view_servicios::query()->where('estado','=','Activo')->whereBetween('fecha_creacion', [$from, $to])->get();
-        $lista_servicios_activos=view_servicios::query()->where('estado','=','Activo')->where('fecha_creacion','>=',"2023-01-01")->get();
-        $lista_servicios_cc=view_servicios::query()->where('estado','=','Corte Comercial')->where('fecha_modificacion','>=',"2023-01-01")->get();
+        $lista_servicios_activos=view_servicios::query()->where('estado','=','Activo')->where('fecha_creacion','>=',"2024-01-01")->get();
+        $lista_servicios_cc=view_servicios::query()->where('estado','=','Corte Comercial')->where('fecha_modificacion','>=',"2024-01-01")->get();
         $lista_servicios_tc=view_servicios::query()->where('estado_id','=','0')->where('fecha_modificacion','>=',"2024-01-01")->get();
         $lst_srv_tc_21=view_servicios::query()->where('estado_id','=','0')->whereBetween('fecha_modificacion', [$from, $to])->get();
         $lst_srv_cc_21=view_servicios::query()->where('estado','=','Corte Comercial')->whereBetween('fecha_modificacion', [$from, $to])->get();
