@@ -894,14 +894,9 @@ class TicketController extends Controller
 
     public function dashboard(){
 
-       // $tickets= view_tickets::query()->get();
-
-        //total_ticktes=$tickets->count();
-
-        $ticket_por_pool=view_tickets::query()
-
-         ->select('area', 'estado', DB::raw('count(*) as cantidad'))
-        ->groupBy('area', 'estado')
+       $tickets = view_tickets::query()
+        ->select('area', 'estado as estado_ticket', DB::raw('count(*) as cantidad'))
+        ->groupBy('area', 'estado_ticket')
         ->get();
 
     // Inicializar las variables para almacenar las áreas y los tickets
@@ -909,29 +904,42 @@ class TicketController extends Controller
     $estadoTickets = [];
     $matriz = [];
 
+    // Variables para totales
+    $totalTickets = 0;
+    $totalCerrados = 0;
+    $totalOtros = 0;
+
     // Organizar los datos
-    foreach ($ticket_por_pool as $ticket) {
+    foreach ($tickets as $ticket) {
         $area = $ticket->area;
-        $estado = $ticket->estado;
+        $estado_ticket = $ticket->estado_ticket;
         $cantidad = $ticket->cantidad;
 
         // Almacenar las áreas y estado_ticket únicos
         if (!in_array($area, $areas)) {
             $areas[] = $area;
         }
-        if (!in_array($estado, $estadoTickets)) {
-            $estadoTickets[] = $estado;
+        if (!in_array($estado_ticket, $estadoTickets)) {
+            $estadoTickets[] = $estado_ticket;
         }
 
         // Crear la matriz, indexando por estado_ticket y área
-        $matriz[$estado][$area] = $cantidad;
+        $matriz[$estado_ticket][$area] = $cantidad;
+
+        // Calcular los totales
+        $totalTickets += $cantidad;
+
+        if (strtolower($estado_ticket) == 'cerrado') {
+            $totalCerrados += $cantidad;
+        } else {
+            $totalOtros += $cantidad;
+        }
     }
 
-           // dd($matriz);
-    // Pasar las áreas, estadoTickets y matriz a la vista
-    return view('tickets.dashboard2', compact('areas', 'estadoTickets', 'matriz'));
-}
+    // Pasar las áreas, estadoTickets, matriz y totales a la vista
+    return view('tickets.dashboard2', compact('areas', 'estadoTickets', 'matriz', 'totalTickets', 'totalCerrados', 'totalOtros'));
 
     }
+}    
 
 

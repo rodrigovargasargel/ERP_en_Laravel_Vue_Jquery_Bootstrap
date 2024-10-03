@@ -3,6 +3,7 @@
     Tickets
 @endsection
 @section('content')
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,6 +11,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Matriz de Tickets</title>
     <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .dashboard {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .dashboard-item {
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            width: 150px;
+            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .dashboard-item h2 {
+            font-size: 3rem;
+            margin: 0;
+            color: #333;
+        }
+        .dashboard-item p {
+            font-size: 2rem;
+            margin: 0;
+            color: #555;
+        }
         table {
             width: 100%;
             border-collapse: collapse;
@@ -27,10 +55,30 @@
     </style>
 </head>
 <body>
-    <div class=row>
-    <div class="col-lg-6">	
-    <h1>Matriz de Tickets por Área</h1>
+	<div class="row">
+		<div class="col-lg-6">
+    <h1>Dashboard de Tickets</h1>
+    <hr></hr>
+    <div class="dashboard">
+        <div class="dashboard-item">
+            <h2>{{ $totalTickets }}</h2>
+            <p>Total de Tickets</p>
+        </div>
+        <div class="dashboard-item">
+            <h2>{{ $totalCerrados }}</h2>
+            <p>Tickets Cerrados</p>
+        </div>
+        <div class="dashboard-item" style="background-color: #8cdd8f">
+            <h2>{{ $totalOtros }}</h2>
+            <p>Tickets Abiertos</p>
+        </div>
+    </div>
+    </div>
+    </div>
 
+    <div class="row">
+    	<div class="col-lg-6">
+    <h1>Matriz de Tickets por Área</h1>
 
     <table>
         <thead>
@@ -60,10 +108,11 @@
             @endforeach
         </tbody>
     </table>
-
 </div>
 </div>
 </body>
 </html>
+
+
 
 @endsection
