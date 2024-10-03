@@ -24,6 +24,7 @@ use App\Models\TicketAuditoria;
 use App\Models\Checklist;
 use App\Models\ChecklistRespuesta;
 use App\Models\TicketChecklist;
+use App\view_ticket_por_pool;
 
 use Auth;
 use DB;
@@ -890,4 +891,47 @@ class TicketController extends Controller
             'data'=>$ticket
         ], 200);
     }
+
+    public function dashboard(){
+
+       // $tickets= view_tickets::query()->get();
+
+        //total_ticktes=$tickets->count();
+
+        $ticket_por_pool=view_tickets::query()
+
+         ->select('area', 'estado', DB::raw('count(*) as cantidad'))
+        ->groupBy('area', 'estado')
+        ->get();
+
+    // Inicializar las variables para almacenar las áreas y los tickets
+    $areas = [];
+    $estadoTickets = [];
+    $matriz = [];
+
+    // Organizar los datos
+    foreach ($ticket_por_pool as $ticket) {
+        $area = $ticket->area;
+        $estado = $ticket->estado;
+        $cantidad = $ticket->cantidad;
+
+        // Almacenar las áreas y estado_ticket únicos
+        if (!in_array($area, $areas)) {
+            $areas[] = $area;
+        }
+        if (!in_array($estado, $estadoTickets)) {
+            $estadoTickets[] = $estado;
+        }
+
+        // Crear la matriz, indexando por estado_ticket y área
+        $matriz[$estado][$area] = $cantidad;
+    }
+
+           // dd($matriz);
+    // Pasar las áreas, estadoTickets y matriz a la vista
+    return view('tickets.dashboard2', compact('areas', 'estadoTickets', 'matriz'));
 }
+
+    }
+
+
