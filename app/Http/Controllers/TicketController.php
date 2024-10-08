@@ -24,7 +24,7 @@ use App\Models\TicketAuditoria;
 use App\Models\Checklist;
 use App\Models\ChecklistRespuesta;
 use App\Models\TicketChecklist;
-use App\view_ticket_por_pool;
+use App\view_tickets_ot_tecnico;
 
 use Auth;
 use DB;
@@ -936,10 +936,58 @@ class TicketController extends Controller
         }
     }
 
+    $tecnicos=User::query()->where('tipo_usuario','=','3')->where('estado','=','1')->get();
+
     // Pasar las áreas, estadoTickets, matriz y totales a la vista
-    return view('tickets.dashboard2', compact('areas', 'estadoTickets', 'matriz', 'totalTickets', 'totalCerrados', 'totalOtros'));
+    return view('tickets.dashboard2', compact('areas', 'estadoTickets', 'matriz', 'totalTickets', 'totalCerrados', 'totalOtros', 'tecnicos'));
 
     }
+
+    // Controlador para obtener los datos filtrados por técnico mediante AJAX
+public function obtenerDatosPorTecnico(Request $request)
+{
+    $tecnicoSeleccionado = $request->input('tecnico', '');
+
+    // Consulta de tickets filtrada por técnico
+    $tickets = view_tickets_ot_tecnico::query()
+        ->select('mes', 'estado', 'cantidad')
+        ->where('tecnico_id', $tecnicoSeleccionado)
+        ->where('ano','2024')
+        ->orderBy('mes')
+        ->get();
+
+           // dd($tickets);
+
+    // Inicializar las variables para almacenar los estados y meses
+    $meses = [];
+    $estados = [];
+    $matriz = [];
+
+    // Organizar los datos
+    foreach ($tickets as $ticket) {
+        $mes = $ticket->mes;
+        $estado = $ticket->estado;
+        $cantidad = $ticket->cantidad;
+
+        // Almacenar los meses y estados únicos
+        if (!in_array($mes, $meses)) {
+            $meses[] = $mes;
+        }
+        if (!in_array($estado, $estados)) {
+            $estados[] = $estado;
+        }
+
+        // Crear la matriz, indexando por mes y estado
+        $matriz[$mes][$estado] = $cantidad;
+    }
+
+    // Retornar los datos necesarios en formato JSON
+    return response()->json([
+        'mes' => $meses,
+        'estado' => $estados,
+        'matriz' => $matriz,
+    ]);
+}
 }    
 
 

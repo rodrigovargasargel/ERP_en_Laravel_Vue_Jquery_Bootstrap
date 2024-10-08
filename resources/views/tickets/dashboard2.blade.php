@@ -110,9 +110,116 @@
     </table>
 </div>
 </div>
+
+<p></p>
+<br></br>
+<div class="row">
+    <div class="col-lg-6">
+    <p></p>
+    <h2>Filtros  Técnicos </h2>
+
+    <!-- Formulario para seleccionar el técnico -->
+    <form method="GET" action="" class="form-control">
+        
+        <select name="tecnico" id="tecnico" class="form-control" >
+            <option value="">-- Seleccionar Técnico --</option>
+            @foreach ($tecnicos as $tecnico)
+                <option value="{{ $tecnico->id }}" >
+                    {{ $tecnico->nombre }}
+                </option>
+            @endforeach
+        </select>
+    </form>
+</div>
+</div>
+ 
+       
+<div class="row">
+    <div class="col-lg-6">
+         <hr></hr>
+         <div class=" col-lg-8">   
+        <h2 >Matriz de Tickets por Técnico 2024</h2>
+        </div>
+        <div class="col-lg-4">
+        <a href="" class="pull-right"><i class="fa fa-file-excel-o"></i>  Excel</a>
+        </div>
+     
+
+    <table id="tablaTickets">
+        <thead>
+            <tr>
+                <th>Mes</th>
+                <!-- Aquí se generarán dinámicamente las cabeceras de estado -->
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Aquí se generarán dinámicamente las filas con los datos -->
+        </tbody>
+    </table>
+
+</div>
+</div>
 </body>
+
 </html>
-
-
-
 @endsection
+@section('mijava')
+ <script>
+       
+            // Detectar cambios en el select de técnico
+            $('#tecnico').on('change', function() {
+                var tecnico = $(this).val();
+                //alert('hola');
+
+                if (tecnico) {
+                    // Hacer la llamada AJAX para obtener los datos del técnico seleccionado
+                    $.ajax({
+                        url: '{{ url("/obtener-datos-tecnico") }}',
+                        type: 'GET',
+                        data: { tecnico: tecnico },
+                        success: function(response) {
+                            //alert('exito!');
+                            // Limpiar la tabla antes de insertar nuevos datos
+                            $('#tablaTickets thead tr').html('<th>Mes</th>');
+                            $('#tablaTickets tbody').empty();
+
+                            //console.log(response);
+
+                            // Insertar las cabeceras de los estados
+                            $.each(response.estado, function(index, estado) {
+                                $('#tablaTickets thead tr').append('<th>' + estado + '</th>');
+                            });
+
+                            // Insertar las filas con los meses y los datos
+                            $.each(response.mes, function(index, mes) {
+                                var fila = '<tr><td>' + mes + '</td>';
+
+                                // Agregar las columnas para cada estado
+                                $.each(response.estado, function(i, estado) {
+                                    var cantidad = response.matriz[mes] && response.matriz[mes][estado] ? response.matriz[mes][estado] : 0;
+                                    fila += '<td>' + cantidad + '</td>';
+                                });
+
+                                fila += '</tr>';
+                                $('#tablaTickets tbody').append(fila);
+                            });
+                        },
+                        error: function(xhr) {
+                            //alert('fracaso!');
+                            console.log(xhr.responseText);
+                        }
+                    });
+                } else {
+                    // Si no se selecciona un técnico, limpiar la tabla
+                    $('#tablaTickets thead tr').html('<th>Mes</th>');
+                    $('#tablaTickets tbody').empty();
+                }
+            });
+        
+    </script>
+
+
+
+
+
+ @endsection   

@@ -410,6 +410,9 @@ Route::group(['middleware' => ['auth']], function () {
 
     Route::get('/dashboard/factibilidades', 'Contacto_FactibilidadController@dashboard')->name('/dashboard/factibilidades');
     Route::get('/dashboard/tickets', 'TicketController@dashboard')->name('/dashboard/tickets');
+
+    // Ruta para obtener los datos filtrados por técnico vía AJAX
+Route::get('/obtener-datos-tecnico','TicketController@obtenerDatosPorTecnico')->name('/dashboard/tickets_tecnico');
     /**=========== DASGHBOARD ============ */
 
     /**=========== Rutas FACTIBILIDADES ============ */
