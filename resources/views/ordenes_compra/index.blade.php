@@ -93,7 +93,7 @@
     			<th> Fecha </th>
     			<th> Creado Por</th>
                 <th> Área </th>
-                <th> Proyecto </th>
+                <th> Observaciones </th>
     			<th> Proveedor</th>
                 <th> Condiciones</th>
     			<th> Detalle </th>

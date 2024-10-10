@@ -69,7 +69,7 @@ class OrdenesCompraController extends Controller
         $user = @Auth::user()->id;
 
         $data = DB::table('ordenes_compras')->select('ordenes_compras.*', 
-                            DB::raw('u.nombre AS usuario_creador, p.nombre AS proyectos, c.nombre AS oc_condiciones'),
+                            DB::raw('u.nombre AS usuario_creador, observaciones AS proyectos, c.nombre AS oc_condiciones'),
                             DB::raw('au.nombre AS area, pr.nombre AS proveedor, pr.correo AS proveedor_correo'),
                             DB::raw('COUNT(det.id) AS detalles'))
                 ->leftJoin('oc_detalle AS det', 'ordenes_compras.id', '=', 'det.ordenes_compras_id')
