@@ -258,7 +258,7 @@ class TicketOtController extends Controller
         $ticket->longitud = @$ticket->servicios->Longitud;
         $ticket->latitud = @$ticket->servicios->Latitud;
         $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->where('nombre', 'Creado')->orderBy('nombre')->get();
-        $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
+        $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->where('estado','1')->orderBy('nombre')->get();
 
         $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->orderBy('nombre')->get();
         $equipos = producto::with(['modelo', 'marca'])->select('id', 'mantenedor_marca_id', 'mantenedor_modelo_id', 'codigo_barra', 'descripcion')->get();
@@ -398,7 +398,7 @@ class TicketOtController extends Controller
         $ticket->latitud = @$ticket->servicios->Latitud;
         $estados = TicketEstado::select('id', 'nombre')->where('es_ot', 1)->orderBy('id')->get();
         $equipos = producto::with(['modelo', 'marca'])->select('id','codigo_barra','descripcion', 'mantenedor_marca_id', 'mantenedor_modelo_id')->get();
-        $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->orderBy('nombre')->get();
+        $tecnicos = User::select('id', 'nombre')->where('tipo_usuario', 3)->where('estado',1)->orderBy('nombre')->get();
         $trabajos_ot = TicketOtDetalle::select('nombre')->distinct()->orderBy('nombre')->get();
         $ot_detalle = TicketOtDetalle::where('ticket_ot_id', $data->id)->get();
         $ot_equipos = TicketOtEquipo::where('ticket_ot_id', $data->id)->get();

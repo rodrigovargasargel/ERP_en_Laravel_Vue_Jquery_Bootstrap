@@ -136,7 +136,7 @@ class TicketController extends Controller
         $ticket_prioridad = TicketPrioridad::all();
         $clientes = Cliente::all();
         $estaciones = mantenedor_site::query()->orderBy('nombre')->get();
-        $tecnicos = User::where('tipo_usuario',3)->orderBy('nombre')->get();
+        $tecnicos = User::where('tipo_usuario',3)->where('estado',1)->orderBy('nombre')->get();
         $tickets_estados = TicketEstado::all();
         $ticket_niveles = TicketNivel::all();
         $ticket_horarios = TicketHorario::all();
@@ -311,7 +311,7 @@ class TicketController extends Controller
         $ticket_horarios = TicketHorario::all();
         
         
-        $tecnicos = User::where('tipo_usuario','3')->orderBy('nombre')->get();
+        $tecnicos = User::where('tipo_usuario','3')->where('estado',1)->orderBy('nombre')->get();
         
 
         return view('tickets.editar',[
