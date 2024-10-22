@@ -564,8 +564,8 @@
                                  htm_cliente= htm_cliente +"UsuarioPppoe : "+data.servicios[0].UsuarioPppoe+"</br>";
 
                                  htm_cliente= htm_cliente +"<hr></br>";
-                                 htm_cliente= htm_cliente +"Velocidad : "+data.servicios[0].arriendo_equipos.Velocidad+"</br>";
-                                 htm_cliente= htm_cliente +"Plan : "+data.servicios[0].arriendo_equipos.Plan+"</br>";
+                                /* htm_cliente= htm_cliente +"Velocidad : "+data.servicios[0].arriendo_equipos.Velocidad+"</br>";
+                                 htm_cliente= htm_cliente +"Plan : "+data.servicios[0].arriendo_equipos.Plan+"</br>"; */
                                  htm_cliente= htm_cliente +"Estado : "+data.servicios[0].estado_servicios.nombre+"</br>";
                                     
                                  htm_cliente= htm_cliente +"<hr></br>";
