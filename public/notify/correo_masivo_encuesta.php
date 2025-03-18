@@ -145,7 +145,7 @@ function clean_text($string)
                  </head>
                  <body>
                  <div class="titulo">
-                     Su opinión es valiosa
+                     Actualización Números de Atención
                  </div>
                  <div class="mensaje">
                      <br>
@@ -156,15 +156,17 @@ function clean_text($string)
                             Estimado Cliente,
                             <br><br>
 
-                            Como parte de nuestro proceso de mejora, lo invitamos a responder una breve encuesta, la cual consta de tres preguntas,  favor ingrese al link que le dejamos a continuación,
+                            En Teledata Chile, trabajamos constantemente para ofrecer el mejor servicio. Por ello, queremos informarle que hemos actualizado nuestros números telefónicos de atención al cliente. <br>
+
+A partir de ahora, puede contactarnos a través de los siguientes números:
                      </br> 
                      </p>
-                     <p>
-                     <p> https://teledata.limesurvey.net/884933?lang=es-informal</p>
+                     <p>+56 65 287 0300</p>
+                     <p>+56 9 8153 4249</p>
                      <br>
-                     Los datos son completamente anónimos y nos servirán para seguir mejorando nuestro servicio.
+                     Le recordamos que también puede comunicarse con nosotros a través de nuestro correo electrónico asistencia@teledata.cl o mediante nuestro sitio web https://home.teledata.cl/
                       <br>  
-                      Su opinión es importante para nosotros, <br> gracias por su tiempo.
+                      Agradecemos su comprensión y quedamos a su disposición para cualquier consulta. <br> Saludos cordiales.
 
                     </br>
                                        
@@ -219,7 +221,7 @@ function clean_text($string)
                             $mail->WordWrap = 50;							//Sets word wrapping on the body of the message to a given number of characters
                             $mail->IsHTML(true);							//Sets message type to HTML
                             //    	$mail->AddAttachment($path);					//Adds an attachment from a path on the filesystem
-                            $mail->Subject = 'Aviso importante';				//Sets the Subject of the message
+                            $mail->Subject = 'Actualización Números de Atención';				//Sets the Subject of the message
                             $mail->Body = $message;							//An HTML or plain text message body
                             $mail->AddAddress($destinatario);               //Adds a "To" address
                             foreach($ArrayCopiados as $copiado){

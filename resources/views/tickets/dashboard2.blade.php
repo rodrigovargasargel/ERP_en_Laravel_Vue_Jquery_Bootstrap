@@ -88,6 +88,7 @@
                 @foreach ($areas as $area)
                     <th>{{ $area }}</th>
                 @endforeach
+                <th>Totales</th>
             </tr>
         </thead>
         <tbody>
@@ -96,14 +97,22 @@
                 <tr>
                     <!-- Primera columna: el estado del ticket -->
                     <td>{{ $estado_ticket }}</td>
-
+                    <?php 
+                    $total=0;
+                    ?>
                     <!-- Iterar sobre las áreas para rellenar la matriz -->
-                    @foreach ($areas as $area)
+                   @foreach ($areas as $area)
                         <td>
-                            <!-- Verificar si hay datos para esa combinación de estado_ticket y área -->
-                            {{ $matriz[$estado_ticket][$area] ?? 0 }}
+                        <!-- Verificar si hay datos para esa combinación de estado_ticket y área -->
+                         <?php 
+                        $valor = $matriz[$estado_ticket][$area] ?? 0; 
+                        $total += $valor; // Sumamos el valor al total
+                         ?>
+                        {{ $valor }}
                         </td>
                     @endforeach
+                    <!-- Agregamos un <td> para mostrar la suma total al final de la fila -->
+                    <td><strong>{{ $total }}</strong></td>
                 </tr>
             @endforeach
         </tbody>

@@ -131,7 +131,7 @@ class TicketController extends Controller
     public function create()
     {
         $ticket_origen = TicketOrigen::all();
-        $ticket_tipo = TicketTipo::all();
+        $ticket_tipo = TicketTipo::query()->where('id','>','1')->get();
         $ticket_area = TicketArea::all();
         $ticket_prioridad = TicketPrioridad::all();
         $clientes = Cliente::all();
@@ -289,7 +289,7 @@ class TicketController extends Controller
     public function edit($id)
     {
         $ticket_origen = TicketOrigen::all();
-        $ticket_tipo = TicketTipo::all();
+        $ticket_tipo = TicketTipo::query()->where('id','>','1')->get();
         $ticket_area = TicketArea::all();
         $ticket_prioridad = TicketPrioridad::all();
         $ticket_prioridad = TicketPrioridad::all();
