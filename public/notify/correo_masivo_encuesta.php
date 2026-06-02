@@ -113,7 +113,7 @@ function clean_text($string)
                      .titulo{
                          max-height:50px;
                          width:100%;
-                         background-color:#F5BDE6;
+                         background-color:#ffffff;
                          padding:1em;
                          text-align:center;
                          color:#09285B;
@@ -134,19 +134,18 @@ function clean_text($string)
                      }
  
                      .footer{
-                         background-color:#9E9E9E;
+                         
                          max-height:50px;
                          min-height: 50px;
-                         width:100%;
-                         padding:1em;
+                         width:80%;
+                         
                          color:#ffffff;
+                         text-align:center
                      }
                  </style>
                  </head>
                  <body>
-                 <div class="titulo">
-                     Actualización Números de Atención
-                 </div>
+                 
                  <div class="mensaje">
                      <br>
                      <p>
@@ -164,7 +163,7 @@ A partir de ahora, puede contactarnos a través de los siguientes números:
                      <p>+56 65 287 0300</p>
                      <p>+56 9 8153 4249</p>
                      <br>
-                     Le recordamos que también puede comunicarse con nosotros a través de nuestro correo electrónico asistencia@teledata.cl o mediante nuestro sitio web https://home.teledata.cl/
+                     Le recordamos que también puede comunicarse con nosotros a través de nuestro correo electrónico asistencia@teledata.cl o mediante nuestro sitio web https://www.teledata.cl/
                       <br>  
                       Agradecemos su comprensión y quedamos a su disposición para cualquier consulta. <br> Saludos cordiales.
 
@@ -173,7 +172,8 @@ A partir de ahora, puede contactarnos a través de los siguientes números:
                  <p></p>
                
                     <div class="footer">
-                     E-mail generado de forma automática por el sistema Teledata, por favor no responda a este mensaje.
+                    <img src="pie.png" width="40%">
+                     
                  </div>
                  </body>
                  </html>';
@@ -207,11 +207,11 @@ A partir de ahora, puede contactarnos a través de los siguientes números:
                             $mail->setFrom('no-reply@gmail.com', 'no-reply Clientes Teledata');
                             $mail->From = "ndiaz@teledata.cl";					//Sets the From email address for the message
                             $mail->FromName = "Teledata";				//Sets the From name of the message
-                            $destinatario = $main_mail;
+                           $destinatario = $main_mail;
                             //$destinatario = 'rvargas@teledata.cl';;
                             $ArrayCopiados = array();
-                            //$copiados = 'rvargas@teledata.cl, fpezzuto@teledata.cl, sergio@teledata.cl,  iposech@teledata.cl';
-                            $copiados = 'rvargas@teledata.cl';
+                           // $copiados = 'rvargas@teledata.cl, ngamboa@teledata.cl, ventas@teledata.cl';
+                            $copiados = $cc;
                             $ArrayCopiados = explode(", ", $copiados);
 
                             //Para enviar un correo formateado en HTML lo cargamos con la siguiente función. Si no, puedes meterle directamente una cadena de texto.
